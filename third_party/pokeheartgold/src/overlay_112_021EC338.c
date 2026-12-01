@@ -21,14 +21,12 @@ void ov112_021EA570(Ov112PokewalkerApp *arg0);
 s32 ov112_021EC434(Ov112PokewalkerApp *arg0);
 
 s32 ov112_021EC338(Ov112PokewalkerApp *arg0) {
-    u8 *new_var;
     arg0->unk_1F2D0 = (s32)((arg0->unk_1F2D0) + 1);
-    new_var = (u8 *)arg0;
-    if (((s32)(*((s32 *)(new_var + 0x1F2D0)))) > 0xB4) {
+    if (arg0->unk_1F2D0 > 0xB4) {
         ov112_021EA670(arg0, 8);
         return 0x1A;
     }
-    if (((u32)(*((s32 *)(new_var + 0x1F2D0)))) > ((u32)(MTRandom() % 180U))) {
+    if ((u32)arg0->unk_1F2D0 > (u32)(MTRandom() % 180U)) {
         ov112_021EA7D0(arg0);
     }
     return 0x19;

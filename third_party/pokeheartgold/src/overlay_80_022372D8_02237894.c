@@ -12,7 +12,7 @@ s32 ov80_0222A4EC(void *, u16, s32, u8, s32, s32, s32);
 s32 ov80_0222A4EC(void *, u16, s32, s32, s32, s32, s32);
 #endif
 
-u8 ov80_0223796C(s32, s32);
+u8 ov80_0223796C(s32);
 
 struct BattleHallSave;
 struct FieldBattleDTO;
@@ -388,7 +388,7 @@ void ov80_02237894(u8 *arg0, s32 arg1, s32 arg2, u16 *arg3, s32 arg4, s32 arg5, 
     } else if (arg2 == 0x134) {
         v1 = 0x1F;
     } else {
-        v1 = ov80_0223796C(arg1, arg1);
+        v1 = ov80_0223796C(arg1);
     }
     v2 = 0;
     if (arg4 > 0) {

@@ -28,6 +28,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_02208F74
 ov01_02208F74: ; 0x02208F74

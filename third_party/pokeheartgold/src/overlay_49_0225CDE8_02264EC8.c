@@ -1,27 +1,28 @@
 #include "global.h"
 
+#include "pm_string.h"
+#include "overlay_49_unk_struct_ov70_0225_dee8_t.h"
 #include "overlay_45_wifi_plaza_system.h"
 #include "overlay_49.h"
 #include "overlay_49_unk_struct_ov49_02264cf8.h"
 #include "overlay_49_unk_struct_ov70_0225_ec20.h"
 
-s32 ov45_0222B094();
+s16 ov45_0222B094(WiFiPlazaSystem *param0);
 
-s32 ov49_02259FE8(s32);
+WiFiPlazaSystem *ov49_02259FE8(const struct UnkStruct_ov70_0225DEE8_t *param0);
 
-s32 ov49_0225A08C(s32, s32);
+void ov49_0225A08C(struct UnkStruct_ov70_0225DEE8_t *param0, const String *param1);
 
-s32 ov49_0225A0BC(s32);
+BOOL ov49_0225A0BC(const struct UnkStruct_ov70_0225DEE8_t *param0);
 
-s32 ov49_0225A0CC(s32);
+BOOL ov49_0225A0CC(const struct UnkStruct_ov70_0225DEE8_t *param0);
 
-s32 ov49_0225A334(s32, u32, s32);
+void ov49_0225A334(struct UnkStruct_ov70_0225DEE8_t *param0, u32 param1, u32 param2);
 
-s32 ov49_02264C04(s32, u32, s32);
+String *ov49_02264C04(struct UnkStruct_ov70_0225DEE8_t *param0, u32 param1, u32 param2);
 
-void ov49_02264EC8(UnkStruct_ov49_02264CF8 *arg0, s32 arg1) {
-    ov49_02259FE8(arg1);
-    if (ov45_0222B094() == 0x1C2) {
+void ov49_02264EC8(UnkStruct_ov49_02264CF8 *arg0, struct UnkStruct_ov70_0225DEE8_t *arg1) {
+    if (ov45_0222B094(ov49_02259FE8(arg1)) == 0x1C2) {
         ov49_0225A0CC(arg1);
         ov49_0225A334(arg1, arg0->unk_03, 0);
         ov49_0225A08C(arg1, ov49_02264C04(arg1, arg0->unk_03, 0x2AC));
@@ -39,7 +40,7 @@ void ov49_02264F1C(UnkStruct_ov49_02264CF8 *arg0) {
     arg0->unk_0D = 0;
 }
 
-void ov49_02264F24(UnkStruct_ov49_02264CF8 *arg0, s32 arg1) {
+void ov49_02264F24(UnkStruct_ov49_02264CF8 *arg0, struct UnkStruct_ov70_0225DEE8_t *arg1) {
     if ((arg0->unk_0D == 1) && (arg0->unk_0E == 0x1C2)) {
         ov49_0225A334(arg1, arg0->unk_03, 0);
         ov49_0225A08C(arg1, ov49_02264C04(arg1, arg0->unk_03, 0x2AB));

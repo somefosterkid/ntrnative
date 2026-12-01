@@ -13,6 +13,8 @@
 #include "yes_no_prompt.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_45_wifi_plaza_system.h"
+#include "overlay_46_unk_struct_ov67_0225d154.h"
+#include "message_format.h"
 
 s32 ov45_0222A5C0(u32);
 
@@ -28,29 +30,29 @@ s32 ov45_0222E7CC(void);
 
 s32 ov45_0222E7FC(s32 error);
 
-void ov46_02259374(u32 *, u32);
+void ov46_02259374(UnkStruct_ov67_0225D210 *, u32);
 
-void ov46_022593F8(u32 *);
+void ov46_022593F8(UnkStruct_ov67_0225D210 *);
 
-void ov46_02259450(u32 *);
+void ov46_02259450(UnkStruct_ov67_0225D210 *);
 
-void ov46_02259474(u32 *);
+void ov46_02259474(UnkStruct_ov67_0225D210 *);
 
-void ov46_02259534(u32 *, u32);
+void ov46_02259534(MessageFormat **, u32);
 
-u32 ov46_02259550(u32, u32);
+YesNoPrompt *ov46_02259550(BgConfig *, s32);
 
 u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2);
 
 u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
     u8 uVar1;
-    u32 *puVar2;
+    UnkStruct_ov67_0225D154 *puVar2;
     void *pvVar3;
     s32 arg1;
     GameStats *gameStats;
     u32 *puVar4;
     s32 iVar5;
-    u32 uVar6;
+    YesNoPrompt *uVar6;
     YesNoResponse YVar7;
     BOOL BVar8;
     u32 uVar9;
@@ -72,36 +74,36 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
         break;
     case 2:
         if (*(s32 *)((u8 *)pvVar3 + 8) == 0) {
-            ov46_02259374(puVar2 + 0x1c, 0x11);
-            uVar6 = ov46_02259550(puVar2[3], 0x230);
-            puVar2[0x34] = uVar6;
+            ov46_02259374(&puVar2->unk_70, 0x11);
+            uVar6 = ov46_02259550(puVar2->unk_0C, 0x230);
+            puVar2->unk_D0 = uVar6;
             *param_2 = *param_2 + 1;
         } else {
             *param_2 = 4;
         }
         break;
     case 3:
-        YVar7 = YesNoPrompt_HandleInput((YesNoPrompt *)puVar2[0x34]);
+        YVar7 = YesNoPrompt_HandleInput(puVar2->unk_D0);
         if (YVar7 == YESNORESPONSE_YES) {
-            YesNoPrompt_Destroy((YesNoPrompt *)puVar2[0x34]);
+            YesNoPrompt_Destroy(puVar2->unk_D0);
             *param_2 = 4;
         } else if (YVar7 == YESNORESPONSE_NO) {
-            YesNoPrompt_Destroy((YesNoPrompt *)puVar2[0x34]);
-            ov46_022593F8(puVar2 + 0x10);
+            YesNoPrompt_Destroy(puVar2->unk_D0);
+            ov46_022593F8(&puVar2->unk_40);
             *param_2 = 7;
         }
         break;
     case 4:
         arg1 = ov45_0222A5C0(*(u32 *)((u8 *)pvVar3 + 4));
-        sub_0203976C((SaveData *)*puVar2, arg1);
-        ov46_02259374(puVar2 + 0x1c, 0x17);
-        ov46_02259450(puVar2 + 0x1c);
+        sub_0203976C(puVar2->saveData, arg1);
+        ov46_02259374(&puVar2->unk_70, 0x17);
+        ov46_02259450(&puVar2->unk_70);
         *param_2 = *param_2 + 1;
         break;
     case 5:
         BVar8 = sub_020393C8();
         if ((BVar8 != 0) || (BVar8 = sub_020397FC(), BVar8 != 0)) {
-            ov46_02259474(puVar2 + 0x1c);
+            ov46_02259474(&puVar2->unk_70);
             *param_2 = 9;
         }
         uVar1 = sub_020397E4();
@@ -113,13 +115,13 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
     case 6:
         BVar8 = sub_020393C8();
         if ((BVar8 != 0) || (BVar8 = sub_020397FC(), BVar8 != 0)) {
-            ov46_02259474(puVar2 + 0x1c);
+            ov46_02259474(&puVar2->unk_70);
             *param_2 = 9;
         }
         BVar8 = sub_02039274();
         if (BVar8 != 0) {
-            ov46_02259474(puVar2 + 0x1c);
-            gameStats = Save_GameStats_Get((SaveData *)*puVar2);
+            ov46_02259474(&puVar2->unk_70);
+            gameStats = Save_GameStats_Get(puVar2->saveData);
             GameStats_AddScore(gameStats, 0x21);
             sVar10 = GF_RTC_DateTimeToSec();
             **(s64 **)((u8 *)pvVar3 + 0xc) = sVar10;
@@ -138,10 +140,10 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
             uStack_1c = 0x20;
         }
         ov45_0222B270(*(void **)((u8 *)pvVar3 + 4));
-        ov46_022593F8(puVar2 + 0x10);
-        ov46_022593F8(puVar2 + 0x1c);
-        ov46_02259534(puVar2 + 0x28, uVar9);
-        ov46_02259374(puVar2 + 0x28, uStack_1c);
+        ov46_022593F8(&puVar2->unk_40);
+        ov46_022593F8(&puVar2->unk_70);
+        ov46_02259534(&puVar2->unk_A0.unk_00, uVar9);
+        ov46_02259374(&puVar2->unk_A0, uStack_1c);
         *param_2 = *param_2 + 1;
         break;
     case 10:
@@ -161,20 +163,20 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
         }
         break;
     case 0xb:
-        ov46_022593F8(puVar2 + 0x28);
-        ov46_02259374(puVar2 + 0x10, 0x58);
-        uVar6 = ov46_02259550(puVar2[3], 0x230);
-        puVar2[0x34] = uVar6;
+        ov46_022593F8(&puVar2->unk_A0);
+        ov46_02259374(&puVar2->unk_40, 0x58);
+        uVar6 = ov46_02259550(puVar2->unk_0C, 0x230);
+        puVar2->unk_D0 = uVar6;
         *param_2 = *param_2 + 1;
         break;
     case 0xc:
-        YVar7 = YesNoPrompt_HandleInput((YesNoPrompt *)puVar2[0x34]);
+        YVar7 = YesNoPrompt_HandleInput(puVar2->unk_D0);
         if (YVar7 == YESNORESPONSE_YES) {
-            YesNoPrompt_Destroy((YesNoPrompt *)puVar2[0x34]);
+            YesNoPrompt_Destroy(puVar2->unk_D0);
             sub_020397C8();
             *param_2 = 0xd;
         } else if (YVar7 == YESNORESPONSE_NO) {
-            YesNoPrompt_Destroy((YesNoPrompt *)puVar2[0x34]);
+            YesNoPrompt_Destroy(puVar2->unk_D0);
             *param_2 = 0xe;
         }
         break;
@@ -185,17 +187,17 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
         }
         break;
     case 0xe:
-        ov46_022593F8(puVar2 + 0x10);
-        ov46_022593F8(puVar2 + 0x1c);
-        ov46_022593F8(puVar2 + 0x28);
+        ov46_022593F8(&puVar2->unk_40);
+        ov46_022593F8(&puVar2->unk_70);
+        ov46_022593F8(&puVar2->unk_A0);
         sub_020397C8();
         *param_2 = *param_2 + 1;
         break;
     case 0xf:
         BVar8 = sub_02037D78();
         if (BVar8 == 0) {
-            ov46_022593F8(puVar2 + 0x10);
-            ov46_022593F8(puVar2 + 0x1c);
+            ov46_022593F8(&puVar2->unk_40);
+            ov46_022593F8(&puVar2->unk_70);
             *param_2 = 7;
         }
         break;

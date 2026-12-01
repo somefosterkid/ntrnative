@@ -7,7 +7,7 @@
 
 void ov83_0224773C(void *, u32, u32);
 
-void ov83_02247988(u16 *, u16 *, u32, u32);
+void ov83_02247988(void *, void *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 TouchscreenListMenu *ov83_02247CCC(TouchscreenListMenuSpawner *, TouchscreenListMenuHeader *, u8, u8, u8);
@@ -25,7 +25,7 @@ void ov83_02242AEC(BattleCastleSelfApp *app, u8 numWindows, u32 param_3, u32 par
     TouchscreenListMenuHeader header;
     u32 val;
 
-    ov83_02247988(&pos[1], &pos[0], param_3, param_4);
+    ov83_02247988(&pos[1], &pos[0]);
     template = *(const TouchscreenListMenuTemplate *)(_02247D0C + 0x1E);
     template.baseTile = pos[1];
     template.charOffset = pos[1] + pos[0] - 27;

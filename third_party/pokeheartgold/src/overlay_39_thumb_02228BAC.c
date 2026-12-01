@@ -36,29 +36,16 @@
 #include "union_room_manager.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "save_palpad.h"
+#include "unk_0205C22C.h"
+#include "field/terrain_collision_manager.h"
 
-struct UnkStruct_ov39_02228BAC {
-    u8 unk_0[0x4];
-    void *unk_4;
-    s32 unk_8;
-    u8 unk_C[0x20];
-    s32 unk_2C;
-    u8 unk_30[0x10];
-    s32 unk_40;
-    u8 unk_44[0x40];
-    YesNoPrompt *unk_84;
-    u8 unk_88[0x8];
-    s32 unk_90;
-    u32 unk_94;
-};
 
 s32 ov39_02228A70(s32);
 
 YesNoPrompt *ov39_02228AC0(BgConfig *, s32);
 
-s32 ov39_02228B04(void *, s32, s32, s32, s32);
 
-struct ApplicationManager;
+struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
 struct BattleRegulation;
@@ -96,26 +83,8 @@ struct UnionRoomManager;
 struct UnkStruct_0205C22C_t;
 struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
-typedef struct ApplicationManager ApplicationManager;
-struct ApplicationManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
-typedef struct {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    int unk_08;
-    u8 unk_0C;
-    u8 padding_0D[3];
-} UnkStruct_0203E6C0;
 typedef u16 charcode_t;
 typedef struct BattleRegulation BattleRegulation;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -759,7 +728,6 @@ struct FieldTask {
 typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -784,10 +752,9 @@ int ov39_02228D0C(UnkStruct_ov61_0222C664 *param0);
 int ov39_02228D90(UnkStruct_ov61_0222C664 *param0);
 int ov39_02228DA0(UnkStruct_ov61_0222C664 *param0);
 
-s32 ov39_02228BAC(UnkStruct_ov39_02228BAC *arg0) {
+s32 ov39_02228BAC(UnkStruct_ov61_0222C664 *arg0) {
     enum YesNoResponse v1;
     u32 v0;
-    u8 *sum;
 
     if (ov39_02228A70(arg0->unk_40) == 1) {
         return 0;
@@ -795,60 +762,53 @@ s32 ov39_02228BAC(UnkStruct_ov39_02228BAC *arg0) {
     v0 = arg0->unk_94;
     switch (v0) {
     case 0:
-        sum = (u8 *)&arg0->unk_94;
-        *(u32 *)(sum) = (u32)(*(u32 *)(sum) + 1);
+        arg0->unk_94++;
         break;
     case 1:
         ov39_02228B04(arg0, arg0->unk_2C, 0x11, arg0->unk_90, 0xF0F);
-        arg0->unk_94 = (u32)(arg0->unk_94 + 1);
+        arg0->unk_94++;
         break;
     case 2:
-        arg0->unk_84 = ov39_02228AC0(arg0->unk_4, 0x234);
-        arg0->unk_94 = (u32)(arg0->unk_94 + 1);
+        arg0->unk_84 = ov39_02228AC0(arg0->unk_04, 0x234);
+        arg0->unk_94++;
         break;
     case 3:
         v1 = YesNoPrompt_HandleInput(arg0->unk_84);
         if (v1 == YESNORESPONSE_YES) {
             YesNoPrompt_Destroy(arg0->unk_84);
-            arg0->unk_94 = (u32)(arg0->unk_94 + 1);
+            arg0->unk_94++;
         } else if (v1 == YESNORESPONSE_NO) {
             YesNoPrompt_Destroy(arg0->unk_84);
-            arg0->unk_8 = 8;
+            arg0->unk_08 = 8;
         }
         break;
     case 4:
-        arg0->unk_8 = 1;
+        arg0->unk_08 = 1;
         break;
     }
     return 0;
 }
 
-void ov39_02228A8C(s32 *);
-
-u32 ov39_02228C78(s32 *param_1) {
-    s32 iVar1;
-
-    iVar1 = param_1[0x25];
-    switch (iVar1) {
+u32 ov39_02228C78(UnkStruct_ov61_0222C664 *param_1) {
+    switch (param_1->unk_94) {
     case 0:
-        sub_02039418(*(SaveData **)(*(u8 **)*param_1 + 4));
+        sub_02039418(param_1->unk_00->unk_00->saveData);
         Sys_SetSleepDisableFlag(4);
         sub_0203A880();
-        ov39_02228B04(param_1, param_1[10], 1, param_1[0x24], 0xf0f);
+        ov39_02228B04(param_1, param_1->unk_28, 1, param_1->unk_90, 0xf0f);
         ov39_02228A8C(param_1);
-        param_1[0x25] = param_1[0x25] + 1;
+        param_1->unk_94++;
         break;
     case 1:
-        iVar1 = ov39_02228A70(param_1[0x10]);
-        if (iVar1 == 0) {
-            param_1[0x25] = param_1[0x25] + 1;
+        if (ov39_02228A70(param_1->unk_40) == 0) {
+            param_1->unk_94++;
         }
         break;
     case 2:
-        DWC_InitInetEx((DWCInetControl *)(*param_1 + 0x14), 2, 1, 0x14);
+        DWC_InitInetEx(&param_1->unk_00->unk_20, 2, 1, 0x14);
         DWC_SetAuthServer(DWC_CONNECTINET_AUTH_RELEASE);
         DWC_ConnectInetAsync();
-        param_1[2] = 2;
+        param_1->unk_08 = 2;
         break;
     }
     return 0;

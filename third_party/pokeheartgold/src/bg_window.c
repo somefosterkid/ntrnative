@@ -776,7 +776,11 @@ static void CopyOrUncompressTilemapData(const void *src, void *dest, u32 size) {
         return;
     }
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    if ((((uintptr_t)src) % 4) == 0 && (((uintptr_t)dest) % 4) == 0 && (((u16)size) % 4) == 0) {
+#else
     if ((((u32)src) % 4) == 0 && (((u32)dest) % 4) == 0 && (((u16)size) % 4) == 0) {
+#endif
         MI_CpuCopy32(src, dest, size);
         return;
     }

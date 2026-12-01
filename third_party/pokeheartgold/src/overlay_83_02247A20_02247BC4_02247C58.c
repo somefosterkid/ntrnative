@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_83_battle_castle_self_app.h"
 
-void ov83_02242AC0(BattleCastleSelfApp *, u32, u32, u32);
+void ov83_02242AC0(BattleCastleSelfApp *, u16, u16, u32);
 
 void ov83_02242AE0(BattleCastleSelfApp *, s32);
 

@@ -10,9 +10,9 @@ u8 sub_02035FF0(void);
 
 void sub_02037974(void);
 
-BOOL sub_02037108(s32 param_1, void *param_2, s32 param_3);
+BOOL sub_02037108(int param_1, void *param_2, int param_3);
 
-BOOL sub_02037108(s32 param_1, void *param_2, s32 param_3) {
+BOOL sub_02037108(int param_1, void *param_2, int param_3) {
     u8 uVar1;
     u16 uVar2;
     BOOL BVar3;

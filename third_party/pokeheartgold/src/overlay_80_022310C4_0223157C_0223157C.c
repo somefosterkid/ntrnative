@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "wild_encounter.h"
 #include "seal_case.h"
@@ -12,6 +13,8 @@
 #include "save_palpad.h"
 #include "battle_castle_save.h"
 #include "save_frontier.h"
+#include "constants/battle.h"
+#include "overlay_80_battle_hall.h"
 
 struct Bag;
 
@@ -305,7 +308,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -398,34 +401,6 @@ enum BattleBackground {
     BACKGROUND_BATTLE_ARCADE,
     BACKGROUND_BATTLE_CASTLE,
     BACKGROUND_BATTLE_HALL,
-};
-
-enum BattleTerrain {
-    TERRAIN_PLAIN = 0,
-    TERRAIN_SAND = 1,
-    TERRAIN_GRASS = 2,
-    TERRAIN_PUDDLE = 3,
-    TERRAIN_MOUNTAIN = 4,
-    TERRAIN_CAVE = 5,
-    TERRAIN_SNOW = 6,
-    TERRAIN_WATER = 7,
-    TERRAIN_ICE = 8,
-    TERRAIN_BUILDING = 9,
-    TERRAIN_GREAT_MARSH = 10,
-    TERRAIN_BRIDGE = 11,
-    TERRAIN_AARON = 12,
-    TERRAIN_BERTHA = 13,
-    TERRAIN_FLINT = 14,
-    TERRAIN_LUCIAN = 15,
-    TERRAIN_CYNTHIA = 16,
-    TERRAIN_DISTORTION_WORLD = 17,
-    TERRAIN_BATTLE_TOWER = 18,
-    TERRAIN_BATTLE_FACTORY = 19,
-    TERRAIN_BATTLE_ARCADE = 20,
-    TERRAIN_BATTLE_CASTLE = 21,
-    TERRAIN_BATTLE_HALL = 22,
-    TERRAIN_GIRATINA = 23,
-    TERRAIN_MAX = 24,
 };
 
 enum EvolutionMethod {
@@ -1370,55 +1345,6 @@ u8 sub_02030BD0(u8 idx, u8 *typeRanks);
 extern BattleHallStreakFlags *sub_02030C5C(SaveData *saveData);
 
 void sub_02030C6C(BattleHallStreakFlags *flags, u8 field, u8 challengeType, u8 unused, u8 *value);
-
-typedef struct BattleHall {
-    int unused;
-    u8 challengeType;
-    u8 currentBattle;
-    u8 saveStreak;
-    u8 opponentsLevel;
-    u16 currentStreak;
-    u16 currentRound;
-    fx32 playerLevelSqrt;
-    u32 unk_10;
-    int wonBattle;
-    u16 trainerIDs[10 * 2];
-    FrontierOpponent opponents[2];
-    u8 partySlots[2];
-    Party *party;
-    u16 monIndices[10 * 2];
-    FrontierPokemon opponentMons[10 * 2];
-    u16 unk_6F0;
-    u16 selectedTypeIdx2;
-    u8 selectedType;
-    u8 selectedTypeIdx;
-    BattleHallSave *hallSave;
-    SaveData *saveData;
-    FieldBattleDTO *dto;
-    u8 typeRanks[4][9];
-    u16 heldItems[2];
-    u16 commBuffer[44];
-    u8 commHugeBuffer[512];
-    u8 unk_984[2][512];
-    u16 unk_D84[2];
-    u8 unk_D88;
-    Pokemon *partnersMon;
-    u8 msgsReceived;
-    u32 unk_D94;
-} BattleHall;
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum BattleFrontierStatsIndex sub_0205C0CC(u8 challengeType);
 

@@ -9,7 +9,7 @@ struct UnkStruct_ov14_boxapp;
 void ov14_021F1004(UnkStruct_ov14_boxapp *arg0, s32 arg1);
 s32 ov14_021F1504(struct UnkStruct_ov14_boxapp *arg0, s32 arg1);
 s32 ov14_021F2270(void *, s32, s32);
-void ov14_021F1534(void *arg0);
+void ov14_021F1534(void *arg0, s32);
 
 s32 ov14_021F1504(UnkStruct_ov14_boxapp *arg0, s32 arg1) {
     ov14_021F1004(arg0, arg1);
@@ -18,6 +18,6 @@ s32 ov14_021F1504(UnkStruct_ov14_boxapp *arg0, s32 arg1) {
     return 0x61;
 }
 
-void ov14_021F1534(void *arg0) {
+void ov14_021F1534(void *arg0, s32 unused1) {
     ov14_021F2270(arg0, 0xA, 0x62);
 }

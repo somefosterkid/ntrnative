@@ -4,7 +4,7 @@
 #include "overlay_67_app.h"
 #include "sys_task.h"
 
-SysTask *ov67_021E6A00(void);
+void ov67_021E6A00(void);
 
 void ov67_021E5BE0(void *data);
 

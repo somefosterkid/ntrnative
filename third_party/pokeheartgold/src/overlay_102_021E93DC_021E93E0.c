@@ -11,12 +11,8 @@
 #include "overlay_74_main_menu_util.h"
 #include "pokepic.h"
 #include "msgdata.h"
+#include "overlay_102_app_021e937c.h"
 
-typedef struct UnkStruct_ov102_021E93E0_arg {
-    u8 unk_0[0x20];
-    BgConfig *unk_20;
-    SpriteList *unk_24;
-} UnkStruct_ov102_021E93E0_arg;
 
 struct BgConfig;
 
@@ -188,9 +184,9 @@ enum PoffinCutsceneState PlayPokemonCry(PoffinCutscene *app, PoffinCutsceneTaskM
 
 enum PoffinCutsceneState PrintFeedMessage(PoffinCutscene *app);
 
-void ov102_021E93E0(void *unused, UnkStruct_ov102_021E93E0_arg *arg);
+void ov102_021E93E0(void *unused, Ov102App_021E937C *arg);
 
-void ov102_021E93E0(void *unused, UnkStruct_ov102_021E93E0_arg *arg) {
+void ov102_021E93E0(void *unused, Ov102App_021E937C *arg) {
     DoScheduledBgGpuUpdates(arg->unk_20);
     SpriteList_RenderAndAnimateSprites(arg->unk_24);
     OamManager_ApplyAndResetBuffers();

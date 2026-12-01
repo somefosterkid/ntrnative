@@ -6,20 +6,20 @@
 #include "unk_0208805C.h"
 #include "screen_fade.h"
 
-s32 sub_02089658(void);
+s32 sub_02089658(PokemonSummary *);
 
-s32 sub_02089670(void);
+s32 sub_02089670(PokemonSummary *);
 
 u8 sub_02089680(PokemonSummary *dummy);
 
-s32 sub_02089658(void) {
+s32 sub_02089658(PokemonSummary * unused0) {
     if (3 & gSystem.newKeys) {
         return 0x15;
     }
     return 0x12;
 }
 
-s32 sub_02089670(void) {
+s32 sub_02089670(PokemonSummary * unused0) {
     App_StartScreenFade(1U, HEAP_ID_19);
     return 0x16;
 }

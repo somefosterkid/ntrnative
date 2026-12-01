@@ -10,16 +10,16 @@ struct UnkStruct_02017498;
 #include "unk_020915B0.h"
 #include "unk_struct_02017498.h"
 
-s32 sub_020194F8();
+void sub_020194F8(UnkStruct_02017498 *param0);
 
 s32 sub_02019490(OverlayManager *man, s32 *state);
 
 s32 sub_02019490(OverlayManager *man, s32 *state) {
-    void **v0;
+    UnkStruct_02017498 *v0;
 
     v0 = OverlayManager_GetData(man);
-    sub_020194F8();
-    Heap_Free(*v0);
+    sub_020194F8(v0);
+    Heap_Free(v0->unk_00);
     OverlayManager_FreeData(man);
     Heap_Destroy(HEAP_ID_123);
     return 1;

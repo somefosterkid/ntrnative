@@ -42,9 +42,9 @@ u32 ov14_021F74B0(void *);
 s32 ov14_021F7AC4(UnkStruct_ov14_boxsys *, s32, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov14_021F40DC(void *);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #else
-s32 ov14_021F40DC(void *);
+s32 ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #endif
 
 s32 ov14_021EA674(UnkStruct_ov14_boxapp *app);

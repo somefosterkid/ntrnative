@@ -254,6 +254,46 @@ def rom_index(rom_path, idx=None):
     return idx, n, gen
 
 
+def cache_dir():
+    return os.environ.get('BWPORT_ROM_TEXT_CACHE') or os.path.join(
+        os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'bwport', 'rom_text_idx')
+
+
+def rom_index_cached(rom_path, idx):
+    """rom_index through a disk cache: building the seven ROMs' index takes ~15 s, loading it a fraction of that. A cache file
+    is the ROM's message count and generation, then its 8-byte run hashes (nothing readable); its name is a hash of the ROM's
+    path, size and mtime and of this script's bytes (a change of the decoding or of RUN starts a new one). Stored outside
+    the repo (BWPORT_ROM_TEXT_CACHE=DIR; `0`: no cache)."""
+    d = cache_dir()
+    if d == '0':
+        return rom_index(rom_path, idx)
+    st = os.stat(rom_path)
+    with open(__file__, 'rb') as f:
+        me = hashlib.sha1(f.read()).hexdigest()
+    key = hashlib.sha1(('%s %d %d %s' % (os.path.realpath(rom_path), st.st_size, st.st_mtime_ns, me)).encode()).hexdigest()[:20]
+    path = os.path.join(d, key + '.idx')
+    try:
+        with open(path, 'rb') as f:
+            head, _, body = f.read().partition(b'\n')
+        n, gen = (int(x) for x in head.split())
+        if len(body) % 8 == 0:
+            idx.update(body[i:i + 8] for i in range(0, len(body), 8))
+            return idx, n, gen
+    except (OSError, ValueError):
+        pass
+    one, n, gen = rom_index(rom_path)
+    idx |= one
+    try:
+        os.makedirs(d, exist_ok=True)
+        tmp = '%s.tmp%d' % (path, os.getpid())
+        with open(tmp, 'wb') as f:
+            f.write(b'%d %d\n' % (n, gen) + b''.join(one))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+    return idx, n, gen
+
+
 # ---------------------------------------------------------------- the files' words
 
 WORD = re.compile(r"[A-Za-z0-9_À-ɏ'’]+")
@@ -364,7 +404,7 @@ def main(argv=None):
     idx, nmsg = set(), 0
     for r in roms:
         before = len(idx)
-        _, n, gen = rom_index(r, idx)
+        _, n, gen = rom_index_cached(r, idx)
         nmsg += n
         print('rom_text_check: %s: Gen %d, %d messages, %d new runs' % (os.path.basename(r), gen, n, len(idx) - before),
               file=sys.stderr)

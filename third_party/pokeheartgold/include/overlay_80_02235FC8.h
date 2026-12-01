@@ -3,6 +3,9 @@
 
 #include "global.h"
 
-void ov80_02235FC8(s32 arg0);
+struct SaveData;
+struct WFCFacilitySelector;
+
+struct WFCFacilitySelector *ov80_02235FC8(struct SaveData *saveData);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_02235FC8_H

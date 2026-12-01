@@ -23,7 +23,7 @@ typedef struct UnkStruct_ov40_0223F3E4_temp_r4 {
     s32 unk_510;
 } UnkStruct_ov40_0223F3E4_temp_r4;
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222D66C(void *, void *, s32);
 
@@ -49,9 +49,9 @@ s32 ov40_0222FA88(void *);
 
 s32 ov40_0222FE68(void *);
 
-void *ov40_0222FE98(void *);
+void ov40_0222FE98(void *);
 
-s32 ov40_02230944(void *);
+void ov40_02230944(void *);
 
 s32 ov40_0223D874(void *);
 

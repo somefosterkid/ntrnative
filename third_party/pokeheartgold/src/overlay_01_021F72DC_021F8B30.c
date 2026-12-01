@@ -2,37 +2,23 @@
 
 #include "billboard.h"
 #include "billboard_gfx_sequence.h"
+#include "overlay_01_021F944C.h"
 #include "field_types_def.h"
 #include "sys_task.h"
 #include "map_object.h"
 
 
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    fx32 unk_04;
-} UnkStruct_ov5_021ED01C;
 
 int ov01_021FA2D4(LocalMapObject *param0);
 
-BOOL ov01_021FA3E8(LocalMapObject *param0, Billboard *param1);
 
-typedef struct {
-    s8 unk_00;
-    s8 unk_01;
-    s8 unk_02;
-    u8 unk_03_0 : 1;
-    u8 unk_03_1 : 7;
-    Billboard *unk_04;
-    UnkStruct_ov5_021ED01C unk_08;
-} UnkStruct_ov5_021EBA0C;
 
 void ov01_021F8C88(LocalMapObject *mapObj, Billboard *param1);
 
 void ov01_021F8BE0(LocalMapObject *mapObj, Billboard *param1, int param2);
 
-extern void (*const ov01_022089CC[])(LocalMapObject *, Billboard *, UnkStruct_ov5_021EBA0C *, int);
+extern void (*const ov01_022089CC[])(LocalMapObject *, Billboard *, MapObjectBillboardWorkE *, int);
 
 void ov01_021F8B30(LocalMapObject *mapObj);
 
@@ -805,16 +791,16 @@ s32 sub_02023EE0(Billboard *, s32);
 s32 sub_02023F04(Billboard *, s32);
 s32 sub_02023F40(Billboard *, s32);
 extern s32 ov01_02208A28;
-void ov01_021F8BA8(LocalMapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EBA0C *param2, s32 param3);
+void ov01_021F8BA8(LocalMapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, s32 param3);
 
 void ov01_021F8B30(LocalMapObject *mapObj) {
     int v0;
     int v1;
-    UnkStruct_ov5_021EBA0C *v2 = (UnkStruct_ov5_021EBA0C *)sub_0205F40C(mapObj);
-    Billboard *v3 = v2->unk_04;
+    MapObjectBillboardWorkE *v2 = (MapObjectBillboardWorkE *)sub_0205F40C(mapObj);
+    Billboard *v3 = v2->billboard;
     if ((v3 == 0L) || (ov01_021FA2D4(mapObj) == 1)) {
         return;
-        v2 = (UnkStruct_ov5_021EBA0C *)sub_0205F40C(mapObj);
+        v2 = (MapObjectBillboardWorkE *)sub_0205F40C(mapObj);
     }
     v0 = MapObject_GetFacingDirection(mapObj);
     v1 = sub_0205F330(mapObj);
@@ -827,7 +813,7 @@ void ov01_021F8B30(LocalMapObject *mapObj) {
     ov01_021F8C88(mapObj, v3);
 }
 
-void ov01_021F8BA8(LocalMapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EBA0C *param2, s32 param3) {
+void ov01_021F8BA8(LocalMapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, s32 param3) {
     if ((param3 != param2->unk_00) || (param2->unk_02 != 0)) {
         sub_02023EE0(param1, *(s32 *)(&ov01_02208A28 + param3));
         sub_02023F40(param1, 0);

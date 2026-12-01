@@ -19,11 +19,11 @@ struct GraphicsModes;
 
 void SetBothScreensModesAndDisable(const GraphicsModes *graphicsModes);
 
-void ov97_0221E814(void);
+void ov97_0221E814(void *unused0);
 
 extern const GraphicsModes ov97_0221FCA8;
 
-void ov97_0221E814(void) {
+void ov97_0221E814(void *unused0) {
     GraphicsModes modes = ov97_0221FCA8;
 
     SetBothScreensModesAndDisable(&modes);

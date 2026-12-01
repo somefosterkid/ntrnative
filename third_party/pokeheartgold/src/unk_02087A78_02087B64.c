@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -56,6 +57,7 @@
 #include "overlay_40_unk_struct_0208_b878.h"
 #include "overlay_40_unk_struct_ov62_02241204.h"
 #include "field/terrain_collision_manager.h"
+#include "unk_0205C22C.h"
 
 struct OverlayManager;
 
@@ -708,8 +710,6 @@ typedef struct {
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 void *OverlayManager_GetData(OverlayManager *appMan);
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -1437,7 +1437,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

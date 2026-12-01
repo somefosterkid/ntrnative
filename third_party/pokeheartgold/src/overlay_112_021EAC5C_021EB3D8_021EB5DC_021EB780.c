@@ -3,11 +3,11 @@
 #include "error_handling.h"
 #include "overlay_112_pokewalker_app.h"
 
-void ov112_021EA570(Ov112PokewalkerApp *arg0, s32);
+void ov112_021EA570(void *);
 
 u32 ov112_021EB780(Ov112PokewalkerApp *param_1, s32 arg1) {
     Ov112PokewalkerApp *new_var;
-    ov112_021EA570(param_1, arg1);
+    ov112_021EA570(param_1);
     new_var = param_1;
     switch (param_1->unk_1EC50) {
     case 0:

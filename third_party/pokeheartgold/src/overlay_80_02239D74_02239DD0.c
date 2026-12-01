@@ -3,6 +3,7 @@
 #include "filesystem_files_def.h"
 #include "bg_window.h"
 #include "filesystem.h"
+#include "overlay_80_02239DD0.h"
 
 struct BgConfig;
 
@@ -23,15 +24,6 @@ void *GfGfxLoader_GetScrnDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL co
 void Heap_Free(void *ptr);
 
 SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
-
-typedef struct {
-    SysTask *unk_00;
-    BgConfig *unk_04;
-    u16 unk_08[2][2048];
-    u8 unk_2008[2][65536];
-    u8 unk_22008;
-    u8 unk_22009;
-} UnkStruct_ov104_0223DB34;
 
 void ov80_02239ED8(SysTask *param0, void *param1);
 

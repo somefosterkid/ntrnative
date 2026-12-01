@@ -8,6 +8,7 @@
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "trainer_case.h"
+#include "trainer_card_main.h"
 
 struct BgConfig;
 struct SpriteList;
@@ -59,46 +60,11 @@ typedef struct TrainerCaseSpriteData {
     void *badgePaletteBuffers[MAX_BADGES];
     NNSG2dPaletteData *badgePalettes[MAX_BADGES];
 } TrainerCaseSpriteData;
-typedef struct TrainerCaseApp {
-    BgConfig *bgConfig;
-    Window windows[TRAINER_CARD_WINDOW_COUNT];
-    TrainerCase *trainerCase;
-    u8 signature[24 * 8 * (8 * 8)];
-    void *trainerSprite;
-    NNSG2dCharacterData *trainerCharacterData;
-    BOOL viewingBack;
-    BOOL polishingEnabled;
-    fx32 cardXScale;
-    fx32 cardYScale;
-    fx32 badgeCaseCoverYScale;
-    int touchedRectangleIndex;
-    BOOL badgeCaseCoverMoving;
-    int lastTouchedX;
-    int lastTouchedY;
-    TrainerCaseSpriteData spriteData;
-    int cardScalingSpeed;
-    u8 padding[4];
-    BOOL badgeCaseButtonPushed;
-    BadgeChimeState badgeChimeState;
-    void *trainerScreenDataNSCRBuffer;
-    NNSG2dScreenData *trainerScreenData;
-    BadgePolishingState badgePolishingState;
-    String *unusedString;
-    String *colonString;
-    u8 polishingProgress[MAX_BADGES];
-    u8 badgeCaseOpenState;
-    u8 badgeCaseTransitionIndex;
-    u8 subState;
-    u8 badgeCaseButtonAnimTimer;
-    u8 badgeCaseButtonAnimIndex;
-    u8 badgeCaseButtonState;
-    u8 timer;
-} TrainerCaseApp;
 
-void ov51_021E6CCC(TrainerCaseApp *trainerCaseApp);
+void ov51_021E6CCC(TrainerCardMain *trainerCaseApp);
 void ov51_021E6CF0(const u8 *signature1Bpp, u8 *signature8BppOut);
 
-void ov51_021E6CCC(TrainerCaseApp *trainerCaseApp) {
+void ov51_021E6CCC(TrainerCardMain *trainerCaseApp) {
     FillBgTilemapRect(trainerCaseApp->bgConfig, GF_BG_LYR_SUB_3, 0, 20, 6, 6, 9, 16);
 }
 

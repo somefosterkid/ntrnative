@@ -192,7 +192,7 @@ u8 ov44_0223689C[4] = { 126, 127, 127, 127 };
 
 FS_EXTERN_OVERLAY(OVY_42);
 
-void ov44_02232EA8(OverlayManager *overlayMananger) {
+void ov44_02232EA8(OverlayManager *overlayMananger, int * unused1) {
     UnkStruct_ov44_args *temp_r5 = OverlayManager_GetArgs(overlayMananger);
     HandleLoadOverlay(FS_OVERLAY_ID(OVY_42), OVY_LOAD_ASYNC);
     GF_ASSERT(sub_02039998() == 1);
@@ -274,7 +274,7 @@ s32 ov44_02232F64(OverlayManager *overlayManager, u32 *arg1) {
     return 0;
 }
 
-s32 ov44_022330A8(OverlayManager *arg0) {
+s32 ov44_022330A8(OverlayManager *arg0, int * unused1) {
     UnkStruct_ov44_02235340 *temp_r4;
 
     temp_r4 = OverlayManager_GetData(arg0);

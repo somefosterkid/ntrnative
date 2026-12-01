@@ -192,7 +192,11 @@ struct _VCTSession {
 BOOL VCT_Init(VCTConfig *config);
 BOOL VCT_SetCodec(VCTCodec codec);
 void VCT_EnableEchoCancel(BOOL flag);
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/unk_02037C94.c (tools/pokehg_abi.py)
+u8 sub_0203993C(void);
+#else
 int sub_0203993C(void);
+#endif
 BOOL sub_02034084(int param0);
 enum VoiceChatState {
     VOICE_CHAT_STATE_INIT,

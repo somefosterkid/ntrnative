@@ -32,15 +32,15 @@ void ov96_021EF818(UnkStruct_ov96_021EF610 *arg0) {
     sp14 = ov96_0221BAA0;
     sp0 = ov96_0221BA54;
     sp0.w[0] = 4;
-    temp_r0 = SpriteSystem_Alloc(*((enum HeapID *)&arg0->unk_C));
-    *((SpriteSystem * *)&arg0->unk_10) = temp_r0;
-    *((SpriteManager * *)&arg0->unk_14) = SpriteManager_New(temp_r0);
-    SpriteSystem_Init(*((SpriteSystem * *)&arg0->unk_10), &sp14, (OamCharTransferParam *)&sp0, 0x20);
-    SpriteSystem_InitSprites(*((SpriteSystem * *)&arg0->unk_10), *((SpriteManager * *)&arg0->unk_14), 4);
-    SpriteSystem_InitManagerWithCapacities(*((SpriteSystem * *)&arg0->unk_10), *((SpriteManager * *)&arg0->unk_14), &sp34);
+    temp_r0 = SpriteSystem_Alloc(arg0->unk_C);
+    arg0->unk_10 = temp_r0;
+    arg0->unk_14 = SpriteManager_New(temp_r0);
+    SpriteSystem_Init(arg0->unk_10, &sp14, (OamCharTransferParam *)&sp0, 0x20);
+    SpriteSystem_InitSprites(arg0->unk_10, arg0->unk_14, 4);
+    SpriteSystem_InitManagerWithCapacities(arg0->unk_10, arg0->unk_14, &sp34);
     GfGfx_EngineATogglePlanes(0x10U, 1U);
     GfGfx_EngineBTogglePlanes(0x10U, 1U);
-    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(*((SpriteSystem * *)&arg0->unk_10)), 0, 0x200000);
+    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(arg0->unk_10), 0, 0x200000);
     ov96_021EF8C0(arg0);
     ov96_021EF99C(arg0);
 }

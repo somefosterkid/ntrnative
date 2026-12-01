@@ -10,6 +10,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _020FC5FC
 _020FC5FC:

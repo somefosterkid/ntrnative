@@ -7,12 +7,11 @@
 #include "sprite.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "unk_struct_02013034.h"
+#include "unk_struct_02013910.h"
 #include "unk_02013534_font_system.h"
 
-SysTask *sub_02013E24(SysTaskFunc callback, void *param, u32 priority);
 
-SysTask *sub_02013948(SysTaskFunc callback, void *param, int priority);
-
+typedef struct UnkStruct_02013910 UnkStruct_02013910;
 struct FontOAM;
 struct UnkStruct_02012744_t;
 struct UnkStruct_02012B20_t;
@@ -40,11 +39,13 @@ void sub_02013C5C(const Window *param0, const UnkStruct_02013034 *param1, NNSG2d
 void sub_02013E78(const UnkStruct_020127E8 *param0, const UnkStruct_02013034 *param1, const NNSG2dImageProxy *param2, FontOAM *param3);
 FontOAM *TextOBJ_Create(const UnkStruct_020127E8 *param0, const UnkStruct_02012B20 *param1);
 
-SysTask *FontOAM_Delete(SysTaskFunc callback, void *param, u32 priority);
-SysTask *TextOBJ_Destroy(SysTaskFunc callback, void *param, int priority);
+int sub_02013E24(const UnkStruct_02013034 *param0, int param1);
+u32 sub_02013948(UnkStruct_02013910 *a0, NNS_G2D_VRAM_TYPE vramType);
+void FontOAM_Delete(FontOAM *param0);
+void TextOBJ_Destroy(FontOAM *param0);
 
-SysTask *sub_02013948(SysTaskFunc callback, void *param, int priority) {
-    return sub_02013E24(callback, param, priority);
+u32 sub_02013948(UnkStruct_02013910 *a0, NNS_G2D_VRAM_TYPE vramType) {
+    return sub_02013E24(&a0->unk_00, vramType);
 }
 
 FontOAM *TextOBJ_Create(const UnkStruct_020127E8 *param0, const UnkStruct_02012B20 *param1) {
@@ -72,6 +73,6 @@ FontOAM *TextOBJ_Create(const UnkStruct_020127E8 *param0, const UnkStruct_02012B
     return v0;
 }
 
-SysTask *TextOBJ_Destroy(SysTaskFunc callback, void *param, int priority) {
-    return FontOAM_Delete(callback, param, priority);
+void TextOBJ_Destroy(FontOAM *param0) {
+    FontOAM_Delete(param0);
 }

@@ -11,12 +11,12 @@
 
 void sub_0203A880(void);
 
-void ov70_02245124(void);
+void ov70_02245124(void *unused);
 
 void ov70_0224512C(GTSApplicationState *arg0, s32 arg1);
 void ov70_022451A8(GTSApplicationState *arg0, s32 arg1, s32 arg2);
 
-void ov70_02245124(void) {
+void ov70_02245124(void *unused) {
     sub_0203A880();
 }
 

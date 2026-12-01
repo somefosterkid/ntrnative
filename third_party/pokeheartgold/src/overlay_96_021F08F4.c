@@ -29,8 +29,8 @@ void ov96_0221A56C(void *, u32);
 BOOL ov96_021F08F4(PokeathlonCourseData *param_1, int unused);
 
 s32 ov96_021E9C0C(void *);
-SysTask *ov96_021F30BC(void *);
-s32 ov96_021F3C38(void *);
+void ov96_021F30BC(void *);
+s32 ov96_021F3C38(struct Ov96Hud *);
 BOOL ov96_021F095C(PokeathlonCourseData *arg0, int unused);
 
 BOOL ov96_021F08F4(PokeathlonCourseData *param_1, int unused) {

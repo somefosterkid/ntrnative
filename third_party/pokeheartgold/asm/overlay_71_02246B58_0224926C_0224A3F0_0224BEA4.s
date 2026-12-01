@@ -77,5 +77,7 @@ ov71_0224BEC0:
 	.byte 0, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00
 
 	.global ov71_0224BEE8
-ov71_0224BEE8: ; 0x0224BEE8
-	.byte 0x20, 0x00, 0x60, 0x00, 0xA0, 0x00, 0xE0, 0x00
+ov71_0224BEE8:
+	.global hgasset_asm_overlay_71_02246B58_0224926C_0224A3F0_0224BEA4_s_ov71_0224BEE8
+	.set hgasset_asm_overlay_71_02246B58_0224926C_0224A3F0_0224BEA4_s_ov71_0224BEE8, ov71_0224BEE8 ; 0x0224BEE8
+	.byte 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00

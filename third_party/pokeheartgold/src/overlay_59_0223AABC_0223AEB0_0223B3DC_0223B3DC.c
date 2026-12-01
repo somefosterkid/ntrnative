@@ -4,7 +4,7 @@
 #include "sprite_system.h"
 #include "vram_transfer_manager.h"
 
-void ov59_0223C374(void *);
+void ov59_0223C374(UnkStruct_ov59_0223C5B0 *);
 void ov59_0223B3DC(void *param_1);
 void ov59_0223B3DC(void *param_1) {
     Ov59JuiceFeedApp *work = param_1;

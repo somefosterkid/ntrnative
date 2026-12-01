@@ -2,15 +2,14 @@
 #include "overlay_102_easy_chat_app.h"
 #include "overlay_102_easy_chat_app.h"
 struct EasyChatApp;
-struct PMSInputWork;
 
-s32 ov102_021E7A58(void *, u32 *);
+u32 ov102_021E7A58(EasyChatApp *, void *);
 
 s32 ov102_021E8178(void *, u32 *);
 
 int ov102_021E821C(struct EasyChatApp *arg0, int *arg1);
 
-s32 ov102_021E8580(void *, s32 *);
+void ov102_021E8580(EasyChatApp *, int *);
 s32 ov102_021E9464(void *);
 s32 ov102_021E947C(void *, s32);
 

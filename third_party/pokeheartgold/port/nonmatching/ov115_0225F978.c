@@ -2038,7 +2038,7 @@ typedef struct SpriteResourcesHeader {
 void SpriteList_RenderAndAnimateSprites(const SpriteList *collection);
 void Sprite_Delete(Sprite *gfxElem);
 void Sprite_SetMatrix(Sprite *sprite, const VecFx32 *position);
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
+void Sprite_SetDrawFlag(Sprite *sprite, uintptr_t draw);
 void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 void Sprite_SetAnimSpeed(Sprite *sprite, fx32 speed);
 void Sprite_SetAnimCtrlSeq(Sprite *sprite, u32 animID);

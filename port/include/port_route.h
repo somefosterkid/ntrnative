@@ -44,8 +44,26 @@ typedef struct {
     unsigned key;        // HeartGold / SoulSilver (port/game/route_gen4.c): the key that moves the cursor a step toward SAVE on
                          // the game's own move table (0: not given, the grid's way)
     unsigned pokeKey;    // HeartGold / SoulSilver: the same toward the POKEMON entry (F:fly)
+    unsigned bagKey;     // HeartGold / SoulSilver: the same toward the BAG entry (F:teach)
+    int gearSlot;        // HeartGold / SoulSilver: the POKEGEAR entry's slot (-1: none): F:radio
+    unsigned gearKey;    // HeartGold / SoulSilver: the key toward the POKEGEAR entry
 } PortRouteMenu;
 extern PortRouteMenu gPortRouteMenu;
+// HeartGold / SoulSilver (port/game/route_gen4.c, pokeheartgold-route.patch): the Pokegear, each frame its main task runs
+// (Pokegear_Main) and each frame the radio app takes input (PokegearRadio_MainTask_InputLoop): F:radio
+typedef struct {
+    unsigned vblank;      // the Pokegear's last frame (0: not yet)
+    int app;              // GEAR_APP_*: the app that runs (0 menu, 1 radio, 2 map, 3 phone)
+    int inZone;           // the cursor is on the app buttons (A takes the button, B leaves the Pokegear)
+    int button;           // GEAR_APP_* of the button under that cursor (-1 none)
+    unsigned radioVblank; // the radio app's last input frame (0: not yet)
+    int cx, cy;           // the tuning cursor (pixels)
+    int station, signal;  // the station under it (255 none) and its signal (2 clear, 1 static, 0 none)
+    int active;           // the station plays
+    int selection;        // RADIO_STATION_SELECTION_*: 2 = Kanto with the Expansion Card (the Poke Flute channel is there)
+    int seq;              // SndRadio_GetSeqNo(): the sequence the radio plays now (0 none)
+} PortRouteGear;
+extern PortRouteGear gPortRouteGear;
 // The battle's menus (port/extern/src/ov093/btlv_core.c, port/extern_b2w2/src/ov167/btlv_core.c: stand-ins of the action menu's poll
 // and the Bag's update), for the pilot's C:ball (a wild catch): each is the V-blank of its last update (a closed menu stops updating)
 typedef struct {
@@ -91,6 +109,8 @@ typedef struct {
     int items[128];       // the pocket's items in list order (the first 128)
     int menuCursor, menuActions[4], menuLive;   // the item menu's cursor and its entries' actions (0 = Use); live: a menu is up
     int result;           // the bag's result (6: teach the TM, then the Pokemon list)
+    int cell, scroll;     // HeartGold / SoulSilver (route_gen4.c PortRoute4_Bag): the cursor's cell on the page (0-5, -1 off the cells), the page's
+                          // first index; there pocket is the game's POCKET_ id (3: TMs and HMs), index = scroll + cell, phase 1 / 2 as above
 } PortRouteBag;
 extern PortRouteBag gPortRouteBag;
 // F:teach: the summary's move page in its forget mode (port/extern/src/ov131/p_sta_skill.c), each frame of the page

@@ -139,7 +139,7 @@ void ov73_021E7AC0(SaveData *saveData, TVWifiEpisode *param1, TVSegmentInstance 
 
 TVWifiEpisode *ov73_021E7B3C(SaveData *saveData, enum HeapID heapID, u32 param2);
 
-s32 ov73_021E7D54(u32 arg0, s32 arg1, s32 arg2);
+const void **ov73_021E7D54(u32 arg0, const void **arg1, const void **arg2);
 
 TVWifiEpisode *ov73_021E7B3C(SaveData *saveData, enum HeapID heapID, u32 param2) {
     TVWifiEpisode *v0 = Heap_AllocAtEnd(heapID, param2);
@@ -247,14 +247,14 @@ BOOL ov73_021E7CD8(TVWifiEpisode *param0, int param1, const TVWifiEpisode *param
     return 0;
 }
 
-s32 ov73_021E7D54(u32 a0, s32 arg1, s32 arg2) {
+const void **ov73_021E7D54(u32 a0, const void **arg1, const void **arg2) {
     PlayerProfile *profile;
-    s32 v0;
+    const void **v0;
 
     v0 = arg2;
     profile = sub_02034818(a0);
     if (profile == NULL) {
-        return 0;
+        return NULL;
     }
     if (PlayerProfile_GetVersion(profile) != 0) {
         v0 = arg1;

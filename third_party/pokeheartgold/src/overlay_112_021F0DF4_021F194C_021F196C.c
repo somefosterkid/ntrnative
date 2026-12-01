@@ -1,6 +1,18 @@
 #include "global.h"
 #include "constants/heap.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "overlay_40_unk_struct_0208_b878.h"
+#include "filesystem.h"
+#include "palette.h"
+#include "sprite.h"
+#include "sprite_system.h"
+#include "sys_task.h"
+#include "unk_02013534.h"
+#include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "overlay_112_sprite_app.h"
+#include "pokepic.h"
+#include "overlay_40_unk_struct_ov62_02233310.h"
+#include "overlay_40_unk_struct_ov62_0223118c.h"
 
 struct BgConfig;
 
@@ -40,7 +52,7 @@ struct MessageFormat;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct TouchHitboxController;
 
@@ -60,26 +72,6 @@ typedef struct UnkStruct_0202F41C_t UnkStruct_0202F41C;
 
 typedef struct UnkStruct_02030A80_t UnkStruct_02030A80;
 
-typedef struct {
-    int unk_00;
-    enum HeapID heapID;
-    int unk_08;
-    int unk_0C;
-    fx32 unk_10;
-} UnkStruct_0208B284;
-
-typedef struct NARC NARC;
-
-typedef struct PaletteData PaletteData;
-
-typedef struct CharTransferTemplateWithModes {
-    int maxTasks;
-    int sizeMain;
-    int sizeSub;
-    GXOBJVRamModeChar modeMain;
-    GXOBJVRamModeChar modeSub;
-} CharTransferTemplateWithModes;
-
 typedef struct CharTransferAllocation {
     u32 size;
     u32 offset;
@@ -87,112 +79,24 @@ typedef struct CharTransferAllocation {
     u16 atEnd;
 } CharTransferAllocation;
 
-typedef struct RenderOamTemplate {
-    int mainOamStart;
-    int mainOamCount;
-    int mainAffineOamStart;
-    int mainAffineOamCount;
-    int subOamStart;
-    int subOamCount;
-    int subAffineOamStart;
-    int subAffineOamCount;
-} RenderOamTemplate;
-
-typedef struct ManagedSprite ManagedSprite;
-
-typedef struct G2dRenderer G2dRenderer;
-
 void G2dRenderer_SetSubSurfaceCoords(G2dRenderer *g2dRenderer, fx32 x, fx32 y);
 
-typedef struct SpriteSystem SpriteSystem;
-
-typedef struct SpriteManager SpriteManager;
-
-typedef union SpriteResourceCapacities {
-    int asArray[GF_GFX_RES_TYPE_MAX];
-    struct {
-        int charCapacity;
-        int plttCapacity;
-        int cellCapacity;
-        int animCapacity;
-        int mcellCapacity;
-        int manimCapacity;
-    } asStruct;
-} SpriteResourceCapacities;
-
-SpriteSystem *SpriteSystem_Alloc(enum HeapID heapID, s32);
+SpriteSystem *SpriteSystem_Alloc(enum HeapID heapID);
 
 SpriteManager *SpriteManager_New(SpriteSystem *spriteSys);
 
 G2dRenderer *SpriteSystem_GetRenderer(SpriteSystem *spriteSys);
 
-BOOL SpriteSystem_Init(SpriteSystem *spriteSys, const RenderOamTemplate *oamTemplate, const CharTransferTemplateWithModes *transferTemplate, int plttCapacity);
+BOOL SpriteSystem_Init(SpriteSystem *spriteSys, const OamManagerParam *oamTemplate, const OamCharTransferParam *transferTemplate, int plttCapacity);
 
 BOOL SpriteSystem_InitSprites(SpriteSystem *spriteSys, SpriteManager *spriteMan, int maxSprites);
 
-BOOL SpriteSystem_InitManagerWithCapacities(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteResourceCapacities *capacities);
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    PaletteData *unk_0C;
-} UnkStruct_0208B878_sub1;
-
-typedef struct {
-    ManagedSprite *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    int unk_08;
-    int unk_0C;
-} UnkStruct_0208B878_sub2;
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
+BOOL SpriteSystem_InitManagerWithCapacities(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteResourceCountsListUnion *capacities);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct {
-    UnkStruct_0208B878_sub1 unk_00;
-    UnkStruct_0208B284 unk_10;
-    UnkStruct_0208B878_sub2 unk_24[12];
-    int unk_E4;
-    int unk_E8;
-    int unk_EC;
-    BOOL unk_F0;
-    SysTask *unk_F4;
-    int unk_F8;
-    int unk_FC;
-    int unk_100;
-    int unk_104;
-} UnkStruct_0208B878;
 
 typedef struct {
     BOOL unk_00;
@@ -226,8 +130,6 @@ struct UnkStruct_020F3DCC_t {
     int unk_1C;
     const UnkStruct_020F3DCC *unk_20;
 };
-
-typedef struct TextOBJ TextOBJ;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
@@ -292,16 +194,6 @@ typedef struct {
     int unk_28;
     int unk_2C;
 } UnkStruct_ov62_02230C28;
-
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
-
-typedef struct String String;
-
-typedef struct MailMessage {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} MailMessage;
 
 typedef struct {
     u16 unk_00;
@@ -495,14 +387,6 @@ typedef struct {
     UnkStruct_ov62_02239DA4_sub1 unk_1BEC;
 } UnkStruct_ov61_0222BED8_sub2;
 
-typedef struct SaveData SaveData;
-
-typedef struct MsgData MsgData;
-
-typedef struct PokepicManager PokepicManager;
-
-typedef struct MessageFormat MessageFormat;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -541,38 +425,6 @@ typedef struct {
     const TouchScreenRect *unk_28;
 } UnkStruct_ov62_02248CDC;
 
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    s16 unk_08;
-    u8 padding_0A[2];
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    Window unk_18;
-    const UnkStruct_ov62_02248CDC *unk_28;
-    ManagedSprite *unk_2C[2];
-    MsgData *unk_34;
-    UnkStruct_ov62_02233310_sub1 unk_38;
-    BOOL unk_48;
-    u8 padding_4C[4];
-} UnkStruct_ov62_02233310;
-
 typedef struct {
     int unk_00;
     BOOL unk_04;
@@ -587,35 +439,6 @@ typedef struct {
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
 typedef struct TouchHitboxController TouchHitboxController;
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    u8 padding_0C[4];
-    BgConfig *unk_10;
-    PaletteData *unk_14;
-    TouchHitboxController *unk_18;
-    TouchScreenRect pad_1C[5];
-    BOOL unk_30;
-    MsgData *unk_34;
-    MsgData *unk_38;
-    UnkStruct_02012744 *unk_3C;
-    int unk_40;
-    int unk_44;
-    u8 unk_48;
-    u8 padding_49[3];
-    G3DPipelineBuffers *unk_4C;
-    PokepicManager *unk_50;
-    struct { struct SaveData *saveData; void *unk_04; void *unk_08; struct { s32 unk_00; u8 unk_04; u8 language; s8 unk_06[301]; u8 padding[5]; } unk_0C; u32 heapID; int unk_148; int unk_14C; struct { void *unk_00; void *unk_04; void *unk_08; void *unk_0C; void *unk_10; void *unk_14; void *unk_18; void *unk_1C; void *unk_20; void *unk_24; void *unk_28; } unk_150; struct { BOOL unk_00; int unk_04; int unk_08; int unk_0C; } unk_17C; void *unk_18C; struct { u8 unk_0_anon[540]; u8 unk_21C[8]; } unk_190; void *unk_3B4; int unk_3B8; int unk_3BC; int unk_3C0; BOOL unk_3C4; BOOL unk_3C8; struct { int unk_00; int unk_04; int unk_08; } unk_3CC; int unk_3D8; int unk_3DC; int unk_3E0; int unk_3E4; int unk_3E8; int unk_3EC; int unk_3F0; struct MsgData *unk_3F4; struct MessageFormat *unk_3F8; struct String *unk_3FC; struct { void *unk_00; u16 unk_04; u16 unk_06; u8 unk_08; u8 unk_C_pad[3]; void *unk_0C; } unk_400; u8 unk_40D; u8 unk_40E; u8 unk_412_tail[2]; } unk_54;
-    UnkStruct_ov62_0223359C unk_46C;
-    UnkStruct_ov62_02233310 unk_48C;
-    u8 padding_4D8[24];
-    UnkStruct_ov62_0223118C_sub1 unk_4F0;
-    BOOL unk_510;
-    BOOL unk_514;
-    u8 pad_518[4];
-} UnkStruct_ov62_0223118C;
 
 typedef struct {
     int unk_00;
@@ -644,76 +467,41 @@ typedef struct {
     u8 unk_3904[32];
 } UnkStruct_ov62_02233828;
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int *unk_10;
-    u8 pad_14[80];
-    UnkStruct_ov62_0223118C unk_14;
-    UnkStruct_ov62_02233750 unk_52C;
-    UnkStruct_ov62_022307C0 unk_534;
-    UnkStruct_0208B878 *unk_6F0;
-    UnkStruct_0208B878 *unk_6F4;
-    UnkStruct_ov62_02230C28 unk_6F8[6];
-    const UnkStruct_020F3DCC *unk_818;
-    const UnkStruct_020F3DCC *unk_81C[5];
-    SaveData *saveData;
-    u16 unk_834;
-    u16 unk_836;
-    UnkStruct_0208C06C_sub1 unk_838;
-    void *unk_860;
-    u8 padding_864[4];
-    UnkStruct_0208BA84 *unk_868;
-    int unk_86C;
-    BOOL unk_870;
-    u32 unk_874;
-    u8 *unk_878;
-    UnkStruct_0202F41C *unk_87C[4];
-    UnkStruct_02030A80 *unk_88C[4];
-    BOOL unk_89C;
-    BOOL unk_8A0;
-    Window unk_8A4;
-    UnkStruct_ov62_02233828 unk_8B4;
-    UnkStruct_0208C06C_sub2 unk_41D8;
-    SysTask *unk_41E8;
-} UnkStruct_0208C06C;
 
 void ov40_0222C23C(u32 param0, enum TouchScreenButtonState param1, void *param2);
 
-void ov112_021F196C(UnkStruct_0208C06C *param0, s32 arg1, s32 arg2);
+void ov112_021F196C(Ov112SpriteApp *param0);
 
 void GfGfx_EngineATogglePlanes(u8 planeMask, u8 enable);
 
 void GfGfx_EngineBTogglePlanes(u8 planeMask, u8 enable);
 
-extern const RenderOamTemplate ov112_021FF330;
+extern const OamManagerParam ov112_021FF330;
 
-extern const CharTransferTemplateWithModes ov112_021FF304;
+extern const OamCharTransferParam ov112_021FF304;
 
-extern const SpriteResourceCapacities ov112_021FF318;
+extern const SpriteResourceCountsListUnion ov112_021FF318;
 
-void ov112_021F196C(UnkStruct_0208C06C *param0, s32 arg1, s32 arg2) {
-    param0->unk_14.unk_04 = SpriteSystem_Alloc((enum HeapID)param0->unk_04, arg1);
-    param0->unk_14.unk_08 = SpriteManager_New(param0->unk_14.unk_04);
+void ov112_021F196C(Ov112SpriteApp *param0) {
+    param0->spriteSystem = SpriteSystem_Alloc(param0->heapID);
+    param0->spriteManager = SpriteManager_New(param0->spriteSystem);
     {
-        const RenderOamTemplate v0 = ov112_021FF330;
-        CharTransferTemplateWithModes v1 = ov112_021FF304;
+        const OamManagerParam v0 = ov112_021FF330;
+        OamCharTransferParam v1 = ov112_021FF304;
 
         v1.maxTasks = 16 + 16;
-        SpriteSystem_Init(param0->unk_14.unk_04, &v0, &v1, 16 + 16);
+        SpriteSystem_Init(param0->spriteSystem, &v0, &v1, 16 + 16);
     }
 
-    SpriteSystem_InitSprites(param0->unk_14.unk_04, param0->unk_14.unk_08, 32);
+    SpriteSystem_InitSprites(param0->spriteSystem, param0->spriteManager, 32);
 
     {
-        const SpriteResourceCapacities v3 = ov112_021FF318;
+        const SpriteResourceCountsListUnion v3 = ov112_021FF318;
 
-        SpriteSystem_InitManagerWithCapacities(param0->unk_14.unk_04, param0->unk_14.unk_08, &v3);
+        SpriteSystem_InitManagerWithCapacities(param0->spriteSystem, param0->spriteManager, &v3);
     }
 
-    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(param0->unk_14.unk_04), 0, 0x20C000);
+    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(param0->spriteSystem), 0, 0x20C000);
     GfGfx_EngineATogglePlanes(16, 1);
     GfGfx_EngineBTogglePlanes(16, 1);
 }

@@ -1,19 +1,14 @@
 #include "global.h"
 
+#include "overlay_96_unk_struct_ov96_0220_b9_a8.h"
+
 s32 ov96_0220C578(void *, s32);
 
-typedef struct UnkStruct_ov96_0220B95C {
-    u32 a : 16;
-    u32 cnt : 8;
-    u32 b : 8;
-} UnkStruct_ov96_0220B95C;
+void ov96_0220B95C(UnkStruct_ov96_0220B9A8 *arg0);
 
-void ov96_0220B95C(void *arg0);
-
-void ov96_0220B95C(void *arg0) {
-    UnkStruct_ov96_0220B95C *p = (UnkStruct_ov96_0220B95C *)((u8 *)arg0 + 0x44);
-    p->cnt++;
-    if (p->cnt >= 0xA) {
+void ov96_0220B95C(UnkStruct_ov96_0220B9A8 *arg0) {
+    arg0->phase++;
+    if (arg0->phase >= 0xA) {
         ov96_0220C578(arg0, 0);
     }
 }

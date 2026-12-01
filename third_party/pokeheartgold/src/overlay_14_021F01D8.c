@@ -55,10 +55,10 @@ s32 ov14_021F0254(UnkStruct_ov14_boxapp *arg0, s16 arg1) {
     return 7;
 }
 
-void ov14_021F027C(void *arg0, s8 arg1);
+int ov14_021F027C(void *arg0, s8 arg1);
 
-void ov14_021F027C(void *arg0, s8 arg1) {
+int ov14_021F027C(void *arg0, s8 arg1) {
     *((s8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk_1E[0]) = arg1;
     *((s32 *)&((UnkStruct_ov14_boxapp *)arg0)->unk30) = 9;
-    ov14_021F0204(arg0, 1);
+    return ov14_021F0204(arg0, 1);
 }

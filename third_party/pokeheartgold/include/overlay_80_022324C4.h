@@ -12,6 +12,6 @@ void ov80_022329B4(struct BattleCastle *arg0);
 
 u8 ov80_02232E58(struct BattleCastle *arg0);
 
-SysTask *ov80_02232F00(SysTaskFunc callback, void *param, int priority);
+void ov80_02232F00(struct BattleCastle *battleCastle);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_022324C4_H

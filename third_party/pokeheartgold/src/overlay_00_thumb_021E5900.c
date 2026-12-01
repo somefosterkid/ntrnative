@@ -17,7 +17,7 @@ int ov00_021E5900(SaveData *saveData, enum HeapID heapID, int heapSize, int maxP
     void *wfcManAllocPtr = Heap_Alloc(heapID, sizeof(NintendoWFCManager) + 32);
     MI_CpuClear8(wfcManAllocPtr, sizeof(NintendoWFCManager) + 32);
 
-    _0221A680 = (NintendoWFCManager *)((void *)(((u32)(wfcManAllocPtr) + (32 - 1)) / (32) * (32)));
+    _0221A680 = (NintendoWFCManager *)((void *)(((size_t)(wfcManAllocPtr) + (32 - 1)) / (32) * (32)));
     _0221A680->allocStartPtr = wfcManAllocPtr;
     _0221A680->saveData = saveData;
     _0221A680->dataTransferServerCallback = 0L;
@@ -29,7 +29,7 @@ int ov00_021E5900(SaveData *saveData, enum HeapID heapID, int heapSize, int maxP
     _0221A680->heapSize = heapSize;
     _0221A680->heap1AllocPtr = Heap_Alloc(heapID, heapSize + (4096 * 3) + 32);
     _0221A680->heap2AllocPtr = 0L;
-    _0221A680->heap1 = NNS_FndCreateExpHeapEx(((void *)(((u32)(_0221A680->heap1AllocPtr) + (32 - 1)) / (32) * (32))), heapSize, 0);
+    _0221A680->heap1 = NNS_FndCreateExpHeapEx(((void *)(((size_t)(_0221A680->heap1AllocPtr) + (32 - 1)) / (32) * (32))), heapSize, 0);
     _0221A680->heap2 = 0L;
     _0221A680->voiceChatCodec = 0;
     _0221A680->hostFriendIdx = -1;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "pm_string.h"
 #include "pokemon_types_def.h"
@@ -14,14 +15,12 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatMode {
     GROUP_MODE = 0,
     ABC_MODE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 
@@ -33,8 +32,8 @@ typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);
 
 void ov102_021E8FFC(const EasyChatApp *easyChatApp, u32 param1, String *param2);
 
-s32 ov102_021E878C(void *);
-s32 ov102_021E9028(void *arg0);
+s32 ov102_021E878C(const UnkStruct_ov20_021D18BC *);
+s32 ov102_021E9028(const EasyChatApp *arg0);
 
 void ov102_021E8FFC(const EasyChatApp *easyChatApp, u32 param1, String *param2) {
     if (easyChatApp->mode == GROUP_MODE) {
@@ -44,9 +43,9 @@ void ov102_021E8FFC(const EasyChatApp *easyChatApp, u32 param1, String *param2) 
     }
 }
 
-s32 ov102_021E9028(void *arg0) {
-    if (*(u16 *)((u8 *)arg0 + 0x60) != 0) {
+s32 ov102_021E9028(const EasyChatApp *arg0) {
+    if (arg0->unk_54.unk_0C.unk_00 != 0) {
         return -1;
     }
-    return ov102_021E878C(arg0 + 0x54);
+    return ov102_021E878C(&arg0->unk_54);
 }

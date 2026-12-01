@@ -4,7 +4,7 @@
 #include "heap.h"
 #include "unk_020932E0.h"
 
-void sub_02094668(UnkStruct_020932E0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
+void sub_02094668(UnkStruct_020932E0 *arg0, u8 arg1, u8 arg2, s32 arg3) {
     void *buf;
     NARC *narc;
     s32 i;

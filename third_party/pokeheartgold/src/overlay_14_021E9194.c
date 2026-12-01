@@ -4,7 +4,6 @@
 #include "overlay_14_box_funcs.h"
 
 s32 ov14_021E65C4(void *);
-s32 ov14_021E7148(void *, void *);
 s32 ov14_021E9194(UnkStruct_ov14_boxapp *arg0);
 
 s32 sub_02019978(void *, s32);

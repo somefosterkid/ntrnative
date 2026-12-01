@@ -9,7 +9,7 @@ void sub_02013FA8(void *arg0);
 
 void sub_02013FC0(struct UnkStruct_02013034 *arg0, void *arg1);
 void sub_02013728(TextOBJ *param0);
-void sub_02013FD0(void *arg0, s32 arg1);
+void sub_02013FD0(TextOBJ *textObj, const Sprite *sprite);
 
 // the list links are UnkStruct_02013034's unk_0C / unk_10 (DS offsets 0xC / 0x10; 0x10 / 0x18 on the host)
 void sub_02013FA8(void *arg0) {
@@ -33,7 +33,7 @@ void sub_02013FC0(UnkStruct_02013034 *arg0, void *arg1) {
     *((void * *)&((UnkStruct_02013034 *)arg1)->unk_0C) = arg0;
 }
 
-void sub_02013FD0(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 8) = arg1;
-    sub_02013728(arg0);
+void sub_02013FD0(TextOBJ *textObj, const Sprite *sprite) {
+    textObj->unk_08 = sprite;
+    sub_02013728(textObj);
 }

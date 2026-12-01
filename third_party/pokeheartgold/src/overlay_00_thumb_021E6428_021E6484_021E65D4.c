@@ -26,9 +26,9 @@ void *ov00_021E65D4(u32 param_1, u32 param_2, s32 param_3) {
     return pvVar1;
 }
 
-void ov00_021E6638(u32 param_1, void *param_2);
+void ov00_021E6638(u32 param_1, void *param_2, u32 unused2);
 
-void ov00_021E6638(u32 param_1, void *param_2) {
+void ov00_021E6638(u32 param_1, void *param_2, u32 unused2) {
     u16 uVar1;
     OSIntrMode state;
 

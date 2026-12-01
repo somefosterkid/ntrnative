@@ -2,20 +2,16 @@
 
 #include "overlay_07_bg_scroll_context.h"
 
-s32 sub_02014A60(BufferManager *);
-
 s32 sub_02014AA0();
-
-s32 sub_02014AB0(s32, void *, s32, s32);
 
 void ov07_02222BA4(CustomBgScrollContext *ctx);
 
 void ov07_02222BA4(CustomBgScrollContext *ctx) {
-    s32 v0;
+    const void *v0;
 
     v0 = sub_02014A60(ctx->bufferManager);
     sub_02014AA0();
-    sub_02014AB0(v0, ctx->offsetReg, 4, 1);
+    sub_02014AB0(v0, ctx->offsetReg, 4, BUFFER_MANAGER_DMA_TYPE_32BIT);
 }
 
 s32 sub_02014A8C(BufferManager *);

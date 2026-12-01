@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "constants/heap.h"
 
@@ -6,11 +7,11 @@
 #include "sprite_resources_header.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-Sprite *ov102_021EA2B4(struct UnkStruct_ov20_021D2128_t *parent, SpriteResourcesHeader *header, u32 x, u32 y, u32 arg4, int arg5);
+Sprite *ov102_021EA2B4(struct Ov102App_021E937C *parent, SpriteResourcesHeader *header, u32 x, u32 y, u32 arg4, int arg5);
 
 s32 ov102_021E8F6C(struct EasyChatApp *app);
 
-s32 ov102_021EA270(struct UnkStruct_ov20_021D2128_t *parent, SpriteResourcesHeader *header, s32 arg2, s32 arg3);
+s32 ov102_021EA270(struct Ov102App_021E937C *parent, SpriteResourcesHeader *header, s32 arg2, s32 arg3);
 
 void ov102_021EA920(EasyChatSentenceView *view) {
     SpriteResourcesHeader sp30;

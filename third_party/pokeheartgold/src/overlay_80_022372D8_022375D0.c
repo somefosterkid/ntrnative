@@ -1,7 +1,18 @@
 #include "global.h"
+#include "save_layout.h"
 #include "field_system_def.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "player_data.h"
+#include "seal_case.h"
+#include "mail_message_types.h"
+#include "overlay_55.h"
+#include "constants/battle.h"
+#include "bag_types_def.h"
+#include "save_palpad.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_hall.h"
+#include "overlay_80_field_frontier_dto.h"
 
 struct Bag;
 
@@ -25,9 +36,9 @@ struct BoxPokemon;
 
 struct CaptureAttempt;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct EncodingSeed;
 
@@ -62,7 +73,7 @@ struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct Party;
 
@@ -94,9 +105,9 @@ struct SavePageInfo;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct WiFiHistory;
 
@@ -106,144 +117,7 @@ typedef struct BallSeal {
     u8 y;
 } BallSeal;
 
-typedef struct BallCapsule {
-    BallSeal seals[8];
-} BallCapsule;
-
 typedef u16 charcode_t;
-
-enum HeapID {
-    HEAP_ID_SYSTEM = 0,
-    HEAP_ID_SAVE,
-    HEAP_ID_DEBUG,
-    HEAP_ID_APPLICATION,
-    HEAP_ID_FIELD1,
-    HEAP_ID_BATTLE,
-    HEAP_ID_BAG,
-    HEAP_ID_POKETCH_MAIN,
-    HEAP_ID_POKETCH_APP,
-    HEAP_ID_BOX_DATA,
-    HEAP_ID_BOX_GRAPHICS,
-    HEAP_ID_FIELD2,
-    HEAP_ID_PARTY_MENU,
-    HEAP_ID_13,
-    HEAP_ID_14,
-    HEAP_ID_COMMUNICATION,
-    HEAP_ID_16,
-    HEAP_ID_TOWN_MAP,
-    HEAP_ID_NAMING_SCREEN_APP,
-    HEAP_ID_POKEMON_SUMMARY_SCREEN,
-    HEAP_ID_20,
-    HEAP_ID_21,
-    HEAP_ID_22,
-    HEAP_ID_23,
-    HEAP_ID_24,
-    HEAP_ID_TRAINER_CASE,
-    HEAP_ID_TRADE_ROOM,
-    HEAP_ID_27,
-    HEAP_ID_28,
-    HEAP_ID_MINING,
-    HEAP_ID_DISTORTION_WORLD_WARP,
-    HEAP_ID_31,
-    HEAP_ID_FIELD3,
-    HEAP_ID_UNDERGROUND,
-    HEAP_ID_34,
-    HEAP_ID_35,
-    HEAP_ID_BERRY_TAG,
-    HEAP_ID_POKEDEX,
-    HEAP_ID_OPTIONS_MENU,
-    HEAP_ID_DRAWING,
-    HEAP_ID_MAIL,
-    HEAP_ID_MAIL_VIEWER,
-    HEAP_ID_JOURNAL,
-    HEAP_ID_43,
-    HEAP_ID_POFFIN_CASE,
-    HEAP_ID_POFFIN_MANAGER,
-    HEAP_ID_POFFIN_CUTSCENE,
-    HEAP_ID_CHOOSE_STARTER_APP,
-    HEAP_ID_48,
-    HEAP_ID_NINTENDO_WFC,
-    HEAP_ID_50,
-    HEAP_ID_51,
-    HEAP_ID_52,
-    HEAP_ID_53,
-    HEAP_ID_54,
-    HEAP_ID_POFFIN_BERRY_SELECTION,
-    HEAP_ID_56,
-    HEAP_ID_TRADE_SEQUENCE,
-    HEAP_ID_TRADE_SEQUENCE_PHASE,
-    HEAP_ID_59,
-    HEAP_ID_60,
-    HEAP_ID_PC_HALL_OF_FAME,
-    HEAP_ID_62,
-    HEAP_ID_HALL_OF_FAME,
-    HEAP_ID_64,
-    HEAP_ID_65,
-    HEAP_ID_66,
-    HEAP_ID_MOVE_REMINDER,
-    HEAP_ID_68,
-    HEAP_ID_69,
-    HEAP_ID_70,
-    HEAP_ID_EGG_HATCH,
-    HEAP_ID_BOAT_CUTSCENE,
-    HEAP_ID_EVOLUTION,
-    HEAP_ID_BATTLE_TOWER_RECORDS_APP,
-    HEAP_ID_END_CREDITS,
-    HEAP_ID_76,
-    HEAP_ID_GAME_START,
-    HEAP_ID_MIGRATE_FROM_GBA,
-    HEAP_ID_79,
-    HEAP_ID_RANKINGS_MACHINE,
-    HEAP_ID_MAIN_MENU,
-    HEAP_ID_ROWAN_INTRO,
-    HEAP_ID_ROWAN_INTRO_TV,
-    HEAP_ID_DIPLOMA,
-    HEAP_ID_RANGER_LINK,
-    HEAP_ID_MYSTERY_GIFT_APP,
-    HEAP_ID_WONDER_CARDS_APP,
-    HEAP_ID_88,
-    HEAP_ID_89,
-    HEAP_ID_90,
-    HEAP_ID_NETWORK_ICON,
-    HEAP_ID_92,
-    HEAP_ID_BATTLE_FACTORY_APP,
-    HEAP_ID_94,
-    HEAP_ID_95,
-    HEAP_ID_96,
-    HEAP_ID_97,
-    HEAP_ID_BATTLE_HALL_APP,
-    HEAP_ID_99,
-    HEAP_ID_BATTLE_CASTLE_APP,
-    HEAP_ID_101,
-    HEAP_ID_102,
-    HEAP_ID_BATTLE_ARCADE_APP,
-    HEAP_ID_104,
-    HEAP_ID_105,
-    HEAP_ID_106,
-    HEAP_ID_107,
-    HEAP_ID_108,
-    HEAP_ID_109,
-    HEAP_ID_110,
-    HEAP_ID_SPEAR_PILLAR_CUTSCENE,
-    HEAP_ID_112,
-    HEAP_ID_113,
-    HEAP_ID_FRONTIER_RECORD_APP,
-    HEAP_ID_SCRATCH_OFF_CARD_APP,
-    HEAP_ID_116,
-    HEAP_ID_117,
-    HEAP_ID_118,
-    HEAP_ID_119,
-    HEAP_ID_LIBRARY_TV,
-    HEAP_ID_PARTY_MENU1,
-    HEAP_ID_PARTY_MENU2,
-    HEAP_ID_MAX,
-};
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
 
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
@@ -327,174 +201,6 @@ typedef struct SaveDataState {
     volatile BOOL locked;
 } SaveDataState;
 
-typedef struct SaveData {
-    BOOL backupExists;
-    BOOL dataExists;
-    BOOL isNewGameData;
-    BOOL fullSaveRequired;
-    u32 loadCheckStatus;
-    SaveDataBody body;
-    u32 globalCounter;
-    u32 blockCounters[SAVE_BLOCK_ID_MAX];
-    u8 blockOffsets[SAVE_BLOCK_ID_MAX];
-    SavePageInfo pageInfo[SAVE_TABLE_ENTRY_MAX];
-    SaveBlockInfo blockInfo[SAVE_BLOCK_ID_MAX];
-    SaveDataState state;
-    int sectorSwitch;
-    u32 sectorCounter;
-} SaveData;
-
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
-
-typedef struct Mail {
-    u32 trainerID;
-    u8 trainerGender;
-    u8 language;
-    u8 gameVersion;
-    u8 mailType;
-    charcode_t trainerName[7 + 1];
-    MailIconData iconData[3];
-    u16 platExclusiveFormIcons;
-    EasyChatSentence sentences[3];
-} Mail;
-
-typedef struct PokemonDataBlockA {
-    u16 species;
-    u16 heldItem;
-
-    u32 otID;
-    u32 exp;
-
-    u8 friendship;
-    u8 ability;
-    u8 markings;
-    u8 originLanguage;
-
-    u8 hpEV;
-    u8 atkEV;
-    u8 defEV;
-    u8 speedEV;
-    u8 spAtkEV;
-    u8 spDefEV;
-
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-
-    u32 ribbonsDS1;
-} PokemonDataBlockA;
-
-typedef struct PokemonDataBlockB {
-    u16 moves[4];
-    u8 moveCurrentPPs[4];
-    u8 movePPUps[4];
-
-    u32 hpIV : 5;
-    u32 atkIV : 5;
-    u32 defIV : 5;
-    u32 speedIV : 5;
-    u32 spAtkIV : 5;
-    u32 spDefIV : 5;
-    u32 isEgg : 1;
-    u32 hasNickname : 1;
-
-    u32 ribbonsGBA;
-    u8 fatefulEncounter : 1;
-    u8 gender : 2;
-    u8 form : 5;
-    u8 sLotoId;
-    u16 unused2;
-
-    u16 EggLocation_PtHGSS;
-    u16 MetLocation_PtHGSS;
-} PokemonDataBlockB;
-
-typedef struct PokemonDataBlockC {
-    charcode_t nickname[10 + 1];
-
-    u8 unused;
-    u8 originGame;
-
-    u64 ribbonsDS2;
-} PokemonDataBlockC;
-
-typedef struct PokemonDataBlockD {
-    u16 otName[7 + 1];
-
-    u8 eggYear;
-    u8 eggMonth;
-    u8 eggDay;
-
-    u8 metYear;
-    u8 metMonth;
-    u8 metDay;
-
-    u16 EggLocation_DP;
-    u16 MetLocation_DP;
-
-    u8 pokerus;
-    u8 pokeball;
-    u8 metLevel : 7;
-    u8 otGender : 1;
-    u8 metTerrain;
-    u16 unused;
-} PokemonDataBlockD;
-
-typedef union {
-    PokemonDataBlockA blockA;
-    PokemonDataBlockB blockB;
-    PokemonDataBlockC blockC;
-    PokemonDataBlockD blockD;
-} PokemonDataBlock;
-
-typedef struct BoxPokemon {
-    u32 personality;
-    u16 partyDecrypted : 1;
-    u16 boxDecrypted : 1;
-    u16 checksumFailed : 1;
-    u16 unused : 13;
-    u16 checksum;
-    union { PokemonDataBlockA blockA; struct { u16 moves[4]; u8 moveCurrentPPs[4]; u8 movePPUps[4]; u32 hpIV : 5; u32 atkIV : 5; u32 defIV : 5; u32 speedIV : 5; u32 spAtkIV : 5; u32 spDefIV : 5; u32 isEgg : 1; u32 hasNickname : 1; u32 ribbonsGBA; u8 fatefulEncounter : 1; u8 gender : 2; u8 form : 5; u8 HGSS_shinyLeaves : 6; u8 unused1 : 2; u16 unused2; u16 EggLocation_PtHGSS; u16 MetLocation_PtHGSS; } blockB; PokemonDataBlockC blockC; struct { u16 otName[8]; u8 eggYear; u8 eggMonth; u8 eggDay; u8 metYear; u8 metMonth; u8 metDay; u16 EggLocation_DP; u16 MetLocation_DP; u8 pokerus; u8 pokeball; u8 metLevel : 7; u8 otGender : 1; u8 metTerrain; u8 HGSS_Pokeball; s8 mood; } blockD; } dataBlocks[4];
-} BoxPokemon;
-
-typedef struct PartyPokemon {
-    u32 status;
-    u8 level;
-    u8 ballCapsuleID;
-    u16 hp;
-    u16 maxHP;
-    u16 attack;
-    u16 defense;
-    u16 speed;
-    u16 spAtk;
-    u16 spDef;
-    Mail mail;
-    BallCapsule ballCapsule;
-} PartyPokemon;
-
-typedef struct Pokemon {
-    BoxPokemon box;
-    PartyPokemon party;
-} Pokemon;
-
-enum PokemonStat {
-    STAT_HP = 0,
-    STAT_ATTACK = 1,
-    STAT_DEFENSE = 2,
-    STAT_SPEED = 3,
-    STAT_SPECIAL_ATTACK = 4,
-    STAT_SPECIAL_DEFENSE = 5,
-    STAT_MAX = 6,
-};
 
 typedef struct FrontierTrainerBase {
     u16 trainerType;
@@ -526,34 +232,6 @@ enum BattleBackground {
     BACKGROUND_BATTLE_ARCADE,
     BACKGROUND_BATTLE_CASTLE,
     BACKGROUND_BATTLE_HALL,
-};
-
-enum BattleTerrain {
-    TERRAIN_PLAIN = 0,
-    TERRAIN_SAND = 1,
-    TERRAIN_GRASS = 2,
-    TERRAIN_PUDDLE = 3,
-    TERRAIN_MOUNTAIN = 4,
-    TERRAIN_CAVE = 5,
-    TERRAIN_SNOW = 6,
-    TERRAIN_WATER = 7,
-    TERRAIN_ICE = 8,
-    TERRAIN_BUILDING = 9,
-    TERRAIN_GREAT_MARSH = 10,
-    TERRAIN_BRIDGE = 11,
-    TERRAIN_AARON = 12,
-    TERRAIN_BERTHA = 13,
-    TERRAIN_FLINT = 14,
-    TERRAIN_LUCIAN = 15,
-    TERRAIN_CYNTHIA = 16,
-    TERRAIN_DISTORTION_WORLD = 17,
-    TERRAIN_BATTLE_TOWER = 18,
-    TERRAIN_BATTLE_FACTORY = 19,
-    TERRAIN_BATTLE_ARCADE = 20,
-    TERRAIN_BATTLE_CASTLE = 21,
-    TERRAIN_BATTLE_HALL = 22,
-    TERRAIN_GIRATINA = 23,
-    TERRAIN_MAX = 24,
 };
 
 enum MapHeaderID {
@@ -1155,58 +833,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-enum EvolutionMethod {
-    EVO_NONE = 0,
-    EVO_LEVEL_HAPPINESS = 1,
-    EVO_LEVEL_HAPPINESS_DAY = 2,
-    EVO_LEVEL_HAPPINESS_NIGHT = 3,
-    EVO_LEVEL = 4,
-    EVO_TRADE = 5,
-    EVO_TRADE_WITH_HELD_ITEM = 6,
-    EVO_USE_ITEM = 7,
-    EVO_LEVEL_ATK_GT_DEF = 8,
-    EVO_LEVEL_ATK_EQ_DEF = 9,
-    EVO_LEVEL_ATK_LT_DEF = 10,
-    EVO_LEVEL_PID_LOW = 11,
-    EVO_LEVEL_PID_HIGH = 12,
-    EVO_LEVEL_NINJASK = 13,
-    EVO_LEVEL_SHEDINJA = 14,
-    EVO_LEVEL_BEAUTY = 15,
-    EVO_USE_ITEM_MALE = 16,
-    EVO_USE_ITEM_FEMALE = 17,
-    EVO_LEVEL_WITH_HELD_ITEM_DAY = 18,
-    EVO_LEVEL_WITH_HELD_ITEM_NIGHT = 19,
-    EVO_LEVEL_KNOW_MOVE = 20,
-    EVO_LEVEL_SPECIES_IN_PARTY = 21,
-    EVO_LEVEL_MALE = 22,
-    EVO_LEVEL_FEMALE = 23,
-    EVO_LEVEL_MAGNETIC_FIELD = 24,
-    EVO_LEVEL_MOSS_ROCK = 25,
-    EVO_LEVEL_ICE_ROCK = 26,
-};
-
-typedef struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-} ChatotCry;
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
-typedef struct Trainer {
-    TrainerHeader header;
-    charcode_t name[7 + 1];
-    EasyChatSentence winMsg;
-    EasyChatSentence loseMsg;
-} Trainer;
-
 typedef struct WiFiHistory {
     u32 unused_00;
     u8 hasInteractedOutsideOfJapan;
@@ -1229,18 +855,6 @@ typedef struct BagItem {
     u16 quantity;
 } BagItem;
 
-typedef struct Bag {
-    BagItem items[165];
-    BagItem keyItems[50];
-    BagItem TMsHMs[101];
-    BagItem mail[12];
-    BagItem medicine[40];
-    BagItem berries[64];
-    BagItem balls[24];
-    BagItem battleItems[30];
-    u16 registeredItems[2];
-} Bag;
-
 typedef struct FieldBagCursor {
     u8 scroll[8];
     u8 index[8];
@@ -1256,519 +870,6 @@ typedef struct BattleBagCursor {
     u16 currentCategory;
 } BattleBagCursor;
 
-typedef struct BagCursor {
-    FieldBagCursor field;
-    BattleBagCursor battle;
-} BagCursor;
-
-typedef struct Options {
-    u16 textSpeed : 4;
-    u16 soundMode : 2;
-    u16 battleStyle : 1;
-    u16 battleScene : 1;
-    u16 buttonMode : 2;
-    u16 frame : 5;
-    u16 : 1;
-} Options;
-
-enum Species {
-    SPECIES_NONE = 0,
-    SPECIES_BULBASAUR = 1,
-    SPECIES_IVYSAUR = 2,
-    SPECIES_VENUSAUR = 3,
-    SPECIES_CHARMANDER = 4,
-    SPECIES_CHARMELEON = 5,
-    SPECIES_CHARIZARD = 6,
-    SPECIES_SQUIRTLE = 7,
-    SPECIES_WARTORTLE = 8,
-    SPECIES_BLASTOISE = 9,
-    SPECIES_CATERPIE = 10,
-    SPECIES_METAPOD = 11,
-    SPECIES_BUTTERFREE = 12,
-    SPECIES_WEEDLE = 13,
-    SPECIES_KAKUNA = 14,
-    SPECIES_BEEDRILL = 15,
-    SPECIES_PIDGEY = 16,
-    SPECIES_PIDGEOTTO = 17,
-    SPECIES_PIDGEOT = 18,
-    SPECIES_RATTATA = 19,
-    SPECIES_RATICATE = 20,
-    SPECIES_SPEAROW = 21,
-    SPECIES_FEAROW = 22,
-    SPECIES_EKANS = 23,
-    SPECIES_ARBOK = 24,
-    SPECIES_PIKACHU = 25,
-    SPECIES_RAICHU = 26,
-    SPECIES_SANDSHREW = 27,
-    SPECIES_SANDSLASH = 28,
-    SPECIES_NIDORAN_F = 29,
-    SPECIES_NIDORINA = 30,
-    SPECIES_NIDOQUEEN = 31,
-    SPECIES_NIDORAN_M = 32,
-    SPECIES_NIDORINO = 33,
-    SPECIES_NIDOKING = 34,
-    SPECIES_CLEFAIRY = 35,
-    SPECIES_CLEFABLE = 36,
-    SPECIES_VULPIX = 37,
-    SPECIES_NINETALES = 38,
-    SPECIES_JIGGLYPUFF = 39,
-    SPECIES_WIGGLYTUFF = 40,
-    SPECIES_ZUBAT = 41,
-    SPECIES_GOLBAT = 42,
-    SPECIES_ODDISH = 43,
-    SPECIES_GLOOM = 44,
-    SPECIES_VILEPLUME = 45,
-    SPECIES_PARAS = 46,
-    SPECIES_PARASECT = 47,
-    SPECIES_VENONAT = 48,
-    SPECIES_VENOMOTH = 49,
-    SPECIES_DIGLETT = 50,
-    SPECIES_DUGTRIO = 51,
-    SPECIES_MEOWTH = 52,
-    SPECIES_PERSIAN = 53,
-    SPECIES_PSYDUCK = 54,
-    SPECIES_GOLDUCK = 55,
-    SPECIES_MANKEY = 56,
-    SPECIES_PRIMEAPE = 57,
-    SPECIES_GROWLITHE = 58,
-    SPECIES_ARCANINE = 59,
-    SPECIES_POLIWAG = 60,
-    SPECIES_POLIWHIRL = 61,
-    SPECIES_POLIWRATH = 62,
-    SPECIES_ABRA = 63,
-    SPECIES_KADABRA = 64,
-    SPECIES_ALAKAZAM = 65,
-    SPECIES_MACHOP = 66,
-    SPECIES_MACHOKE = 67,
-    SPECIES_MACHAMP = 68,
-    SPECIES_BELLSPROUT = 69,
-    SPECIES_WEEPINBELL = 70,
-    SPECIES_VICTREEBEL = 71,
-    SPECIES_TENTACOOL = 72,
-    SPECIES_TENTACRUEL = 73,
-    SPECIES_GEODUDE = 74,
-    SPECIES_GRAVELER = 75,
-    SPECIES_GOLEM = 76,
-    SPECIES_PONYTA = 77,
-    SPECIES_RAPIDASH = 78,
-    SPECIES_SLOWPOKE = 79,
-    SPECIES_SLOWBRO = 80,
-    SPECIES_MAGNEMITE = 81,
-    SPECIES_MAGNETON = 82,
-    SPECIES_FARFETCHD = 83,
-    SPECIES_DODUO = 84,
-    SPECIES_DODRIO = 85,
-    SPECIES_SEEL = 86,
-    SPECIES_DEWGONG = 87,
-    SPECIES_GRIMER = 88,
-    SPECIES_MUK = 89,
-    SPECIES_SHELLDER = 90,
-    SPECIES_CLOYSTER = 91,
-    SPECIES_GASTLY = 92,
-    SPECIES_HAUNTER = 93,
-    SPECIES_GENGAR = 94,
-    SPECIES_ONIX = 95,
-    SPECIES_DROWZEE = 96,
-    SPECIES_HYPNO = 97,
-    SPECIES_KRABBY = 98,
-    SPECIES_KINGLER = 99,
-    SPECIES_VOLTORB = 100,
-    SPECIES_ELECTRODE = 101,
-    SPECIES_EXEGGCUTE = 102,
-    SPECIES_EXEGGUTOR = 103,
-    SPECIES_CUBONE = 104,
-    SPECIES_MAROWAK = 105,
-    SPECIES_HITMONLEE = 106,
-    SPECIES_HITMONCHAN = 107,
-    SPECIES_LICKITUNG = 108,
-    SPECIES_KOFFING = 109,
-    SPECIES_WEEZING = 110,
-    SPECIES_RHYHORN = 111,
-    SPECIES_RHYDON = 112,
-    SPECIES_CHANSEY = 113,
-    SPECIES_TANGELA = 114,
-    SPECIES_KANGASKHAN = 115,
-    SPECIES_HORSEA = 116,
-    SPECIES_SEADRA = 117,
-    SPECIES_GOLDEEN = 118,
-    SPECIES_SEAKING = 119,
-    SPECIES_STARYU = 120,
-    SPECIES_STARMIE = 121,
-    SPECIES_MR_MIME = 122,
-    SPECIES_SCYTHER = 123,
-    SPECIES_JYNX = 124,
-    SPECIES_ELECTABUZZ = 125,
-    SPECIES_MAGMAR = 126,
-    SPECIES_PINSIR = 127,
-    SPECIES_TAUROS = 128,
-    SPECIES_MAGIKARP = 129,
-    SPECIES_GYARADOS = 130,
-    SPECIES_LAPRAS = 131,
-    SPECIES_DITTO = 132,
-    SPECIES_EEVEE = 133,
-    SPECIES_VAPOREON = 134,
-    SPECIES_JOLTEON = 135,
-    SPECIES_FLAREON = 136,
-    SPECIES_PORYGON = 137,
-    SPECIES_OMANYTE = 138,
-    SPECIES_OMASTAR = 139,
-    SPECIES_KABUTO = 140,
-    SPECIES_KABUTOPS = 141,
-    SPECIES_AERODACTYL = 142,
-    SPECIES_SNORLAX = 143,
-    SPECIES_ARTICUNO = 144,
-    SPECIES_ZAPDOS = 145,
-    SPECIES_MOLTRES = 146,
-    SPECIES_DRATINI = 147,
-    SPECIES_DRAGONAIR = 148,
-    SPECIES_DRAGONITE = 149,
-    SPECIES_MEWTWO = 150,
-    SPECIES_MEW = 151,
-    SPECIES_CHIKORITA = 152,
-    SPECIES_BAYLEEF = 153,
-    SPECIES_MEGANIUM = 154,
-    SPECIES_CYNDAQUIL = 155,
-    SPECIES_QUILAVA = 156,
-    SPECIES_TYPHLOSION = 157,
-    SPECIES_TOTODILE = 158,
-    SPECIES_CROCONAW = 159,
-    SPECIES_FERALIGATR = 160,
-    SPECIES_SENTRET = 161,
-    SPECIES_FURRET = 162,
-    SPECIES_HOOTHOOT = 163,
-    SPECIES_NOCTOWL = 164,
-    SPECIES_LEDYBA = 165,
-    SPECIES_LEDIAN = 166,
-    SPECIES_SPINARAK = 167,
-    SPECIES_ARIADOS = 168,
-    SPECIES_CROBAT = 169,
-    SPECIES_CHINCHOU = 170,
-    SPECIES_LANTURN = 171,
-    SPECIES_PICHU = 172,
-    SPECIES_CLEFFA = 173,
-    SPECIES_IGGLYBUFF = 174,
-    SPECIES_TOGEPI = 175,
-    SPECIES_TOGETIC = 176,
-    SPECIES_NATU = 177,
-    SPECIES_XATU = 178,
-    SPECIES_MAREEP = 179,
-    SPECIES_FLAAFFY = 180,
-    SPECIES_AMPHAROS = 181,
-    SPECIES_BELLOSSOM = 182,
-    SPECIES_MARILL = 183,
-    SPECIES_AZUMARILL = 184,
-    SPECIES_SUDOWOODO = 185,
-    SPECIES_POLITOED = 186,
-    SPECIES_HOPPIP = 187,
-    SPECIES_SKIPLOOM = 188,
-    SPECIES_JUMPLUFF = 189,
-    SPECIES_AIPOM = 190,
-    SPECIES_SUNKERN = 191,
-    SPECIES_SUNFLORA = 192,
-    SPECIES_YANMA = 193,
-    SPECIES_WOOPER = 194,
-    SPECIES_QUAGSIRE = 195,
-    SPECIES_ESPEON = 196,
-    SPECIES_UMBREON = 197,
-    SPECIES_MURKROW = 198,
-    SPECIES_SLOWKING = 199,
-    SPECIES_MISDREAVUS = 200,
-    SPECIES_UNOWN = 201,
-    SPECIES_WOBBUFFET = 202,
-    SPECIES_GIRAFARIG = 203,
-    SPECIES_PINECO = 204,
-    SPECIES_FORRETRESS = 205,
-    SPECIES_DUNSPARCE = 206,
-    SPECIES_GLIGAR = 207,
-    SPECIES_STEELIX = 208,
-    SPECIES_SNUBBULL = 209,
-    SPECIES_GRANBULL = 210,
-    SPECIES_QWILFISH = 211,
-    SPECIES_SCIZOR = 212,
-    SPECIES_SHUCKLE = 213,
-    SPECIES_HERACROSS = 214,
-    SPECIES_SNEASEL = 215,
-    SPECIES_TEDDIURSA = 216,
-    SPECIES_URSARING = 217,
-    SPECIES_SLUGMA = 218,
-    SPECIES_MAGCARGO = 219,
-    SPECIES_SWINUB = 220,
-    SPECIES_PILOSWINE = 221,
-    SPECIES_CORSOLA = 222,
-    SPECIES_REMORAID = 223,
-    SPECIES_OCTILLERY = 224,
-    SPECIES_DELIBIRD = 225,
-    SPECIES_MANTINE = 226,
-    SPECIES_SKARMORY = 227,
-    SPECIES_HOUNDOUR = 228,
-    SPECIES_HOUNDOOM = 229,
-    SPECIES_KINGDRA = 230,
-    SPECIES_PHANPY = 231,
-    SPECIES_DONPHAN = 232,
-    SPECIES_PORYGON2 = 233,
-    SPECIES_STANTLER = 234,
-    SPECIES_SMEARGLE = 235,
-    SPECIES_TYROGUE = 236,
-    SPECIES_HITMONTOP = 237,
-    SPECIES_SMOOCHUM = 238,
-    SPECIES_ELEKID = 239,
-    SPECIES_MAGBY = 240,
-    SPECIES_MILTANK = 241,
-    SPECIES_BLISSEY = 242,
-    SPECIES_RAIKOU = 243,
-    SPECIES_ENTEI = 244,
-    SPECIES_SUICUNE = 245,
-    SPECIES_LARVITAR = 246,
-    SPECIES_PUPITAR = 247,
-    SPECIES_TYRANITAR = 248,
-    SPECIES_LUGIA = 249,
-    SPECIES_HO_OH = 250,
-    SPECIES_CELEBI = 251,
-    SPECIES_TREECKO = 252,
-    SPECIES_GROVYLE = 253,
-    SPECIES_SCEPTILE = 254,
-    SPECIES_TORCHIC = 255,
-    SPECIES_COMBUSKEN = 256,
-    SPECIES_BLAZIKEN = 257,
-    SPECIES_MUDKIP = 258,
-    SPECIES_MARSHTOMP = 259,
-    SPECIES_SWAMPERT = 260,
-    SPECIES_POOCHYENA = 261,
-    SPECIES_MIGHTYENA = 262,
-    SPECIES_ZIGZAGOON = 263,
-    SPECIES_LINOONE = 264,
-    SPECIES_WURMPLE = 265,
-    SPECIES_SILCOON = 266,
-    SPECIES_BEAUTIFLY = 267,
-    SPECIES_CASCOON = 268,
-    SPECIES_DUSTOX = 269,
-    SPECIES_LOTAD = 270,
-    SPECIES_LOMBRE = 271,
-    SPECIES_LUDICOLO = 272,
-    SPECIES_SEEDOT = 273,
-    SPECIES_NUZLEAF = 274,
-    SPECIES_SHIFTRY = 275,
-    SPECIES_TAILLOW = 276,
-    SPECIES_SWELLOW = 277,
-    SPECIES_WINGULL = 278,
-    SPECIES_PELIPPER = 279,
-    SPECIES_RALTS = 280,
-    SPECIES_KIRLIA = 281,
-    SPECIES_GARDEVOIR = 282,
-    SPECIES_SURSKIT = 283,
-    SPECIES_MASQUERAIN = 284,
-    SPECIES_SHROOMISH = 285,
-    SPECIES_BRELOOM = 286,
-    SPECIES_SLAKOTH = 287,
-    SPECIES_VIGOROTH = 288,
-    SPECIES_SLAKING = 289,
-    SPECIES_NINCADA = 290,
-    SPECIES_NINJASK = 291,
-    SPECIES_SHEDINJA = 292,
-    SPECIES_WHISMUR = 293,
-    SPECIES_LOUDRED = 294,
-    SPECIES_EXPLOUD = 295,
-    SPECIES_MAKUHITA = 296,
-    SPECIES_HARIYAMA = 297,
-    SPECIES_AZURILL = 298,
-    SPECIES_NOSEPASS = 299,
-    SPECIES_SKITTY = 300,
-    SPECIES_DELCATTY = 301,
-    SPECIES_SABLEYE = 302,
-    SPECIES_MAWILE = 303,
-    SPECIES_ARON = 304,
-    SPECIES_LAIRON = 305,
-    SPECIES_AGGRON = 306,
-    SPECIES_MEDITITE = 307,
-    SPECIES_MEDICHAM = 308,
-    SPECIES_ELECTRIKE = 309,
-    SPECIES_MANECTRIC = 310,
-    SPECIES_PLUSLE = 311,
-    SPECIES_MINUN = 312,
-    SPECIES_VOLBEAT = 313,
-    SPECIES_ILLUMISE = 314,
-    SPECIES_ROSELIA = 315,
-    SPECIES_GULPIN = 316,
-    SPECIES_SWALOT = 317,
-    SPECIES_CARVANHA = 318,
-    SPECIES_SHARPEDO = 319,
-    SPECIES_WAILMER = 320,
-    SPECIES_WAILORD = 321,
-    SPECIES_NUMEL = 322,
-    SPECIES_CAMERUPT = 323,
-    SPECIES_TORKOAL = 324,
-    SPECIES_SPOINK = 325,
-    SPECIES_GRUMPIG = 326,
-    SPECIES_SPINDA = 327,
-    SPECIES_TRAPINCH = 328,
-    SPECIES_VIBRAVA = 329,
-    SPECIES_FLYGON = 330,
-    SPECIES_CACNEA = 331,
-    SPECIES_CACTURNE = 332,
-    SPECIES_SWABLU = 333,
-    SPECIES_ALTARIA = 334,
-    SPECIES_ZANGOOSE = 335,
-    SPECIES_SEVIPER = 336,
-    SPECIES_LUNATONE = 337,
-    SPECIES_SOLROCK = 338,
-    SPECIES_BARBOACH = 339,
-    SPECIES_WHISCASH = 340,
-    SPECIES_CORPHISH = 341,
-    SPECIES_CRAWDAUNT = 342,
-    SPECIES_BALTOY = 343,
-    SPECIES_CLAYDOL = 344,
-    SPECIES_LILEEP = 345,
-    SPECIES_CRADILY = 346,
-    SPECIES_ANORITH = 347,
-    SPECIES_ARMALDO = 348,
-    SPECIES_FEEBAS = 349,
-    SPECIES_MILOTIC = 350,
-    SPECIES_CASTFORM = 351,
-    SPECIES_KECLEON = 352,
-    SPECIES_SHUPPET = 353,
-    SPECIES_BANETTE = 354,
-    SPECIES_DUSKULL = 355,
-    SPECIES_DUSCLOPS = 356,
-    SPECIES_TROPIUS = 357,
-    SPECIES_CHIMECHO = 358,
-    SPECIES_ABSOL = 359,
-    SPECIES_WYNAUT = 360,
-    SPECIES_SNORUNT = 361,
-    SPECIES_GLALIE = 362,
-    SPECIES_SPHEAL = 363,
-    SPECIES_SEALEO = 364,
-    SPECIES_WALREIN = 365,
-    SPECIES_CLAMPERL = 366,
-    SPECIES_HUNTAIL = 367,
-    SPECIES_GOREBYSS = 368,
-    SPECIES_RELICANTH = 369,
-    SPECIES_LUVDISC = 370,
-    SPECIES_BAGON = 371,
-    SPECIES_SHELGON = 372,
-    SPECIES_SALAMENCE = 373,
-    SPECIES_BELDUM = 374,
-    SPECIES_METANG = 375,
-    SPECIES_METAGROSS = 376,
-    SPECIES_REGIROCK = 377,
-    SPECIES_REGICE = 378,
-    SPECIES_REGISTEEL = 379,
-    SPECIES_LATIAS = 380,
-    SPECIES_LATIOS = 381,
-    SPECIES_KYOGRE = 382,
-    SPECIES_GROUDON = 383,
-    SPECIES_RAYQUAZA = 384,
-    SPECIES_JIRACHI = 385,
-    SPECIES_DEOXYS = 386,
-    SPECIES_TURTWIG = 387,
-    SPECIES_GROTLE = 388,
-    SPECIES_TORTERRA = 389,
-    SPECIES_CHIMCHAR = 390,
-    SPECIES_MONFERNO = 391,
-    SPECIES_INFERNAPE = 392,
-    SPECIES_PIPLUP = 393,
-    SPECIES_PRINPLUP = 394,
-    SPECIES_EMPOLEON = 395,
-    SPECIES_STARLY = 396,
-    SPECIES_STARAVIA = 397,
-    SPECIES_STARAPTOR = 398,
-    SPECIES_BIDOOF = 399,
-    SPECIES_BIBAREL = 400,
-    SPECIES_KRICKETOT = 401,
-    SPECIES_KRICKETUNE = 402,
-    SPECIES_SHINX = 403,
-    SPECIES_LUXIO = 404,
-    SPECIES_LUXRAY = 405,
-    SPECIES_BUDEW = 406,
-    SPECIES_ROSERADE = 407,
-    SPECIES_CRANIDOS = 408,
-    SPECIES_RAMPARDOS = 409,
-    SPECIES_SHIELDON = 410,
-    SPECIES_BASTIODON = 411,
-    SPECIES_BURMY = 412,
-    SPECIES_WORMADAM = 413,
-    SPECIES_MOTHIM = 414,
-    SPECIES_COMBEE = 415,
-    SPECIES_VESPIQUEN = 416,
-    SPECIES_PACHIRISU = 417,
-    SPECIES_BUIZEL = 418,
-    SPECIES_FLOATZEL = 419,
-    SPECIES_CHERUBI = 420,
-    SPECIES_CHERRIM = 421,
-    SPECIES_SHELLOS = 422,
-    SPECIES_GASTRODON = 423,
-    SPECIES_AMBIPOM = 424,
-    SPECIES_DRIFLOON = 425,
-    SPECIES_DRIFBLIM = 426,
-    SPECIES_BUNEARY = 427,
-    SPECIES_LOPUNNY = 428,
-    SPECIES_MISMAGIUS = 429,
-    SPECIES_HONCHKROW = 430,
-    SPECIES_GLAMEOW = 431,
-    SPECIES_PURUGLY = 432,
-    SPECIES_CHINGLING = 433,
-    SPECIES_STUNKY = 434,
-    SPECIES_SKUNTANK = 435,
-    SPECIES_BRONZOR = 436,
-    SPECIES_BRONZONG = 437,
-    SPECIES_BONSLY = 438,
-    SPECIES_MIME_JR = 439,
-    SPECIES_HAPPINY = 440,
-    SPECIES_CHATOT = 441,
-    SPECIES_SPIRITOMB = 442,
-    SPECIES_GIBLE = 443,
-    SPECIES_GABITE = 444,
-    SPECIES_GARCHOMP = 445,
-    SPECIES_MUNCHLAX = 446,
-    SPECIES_RIOLU = 447,
-    SPECIES_LUCARIO = 448,
-    SPECIES_HIPPOPOTAS = 449,
-    SPECIES_HIPPOWDON = 450,
-    SPECIES_SKORUPI = 451,
-    SPECIES_DRAPION = 452,
-    SPECIES_CROAGUNK = 453,
-    SPECIES_TOXICROAK = 454,
-    SPECIES_CARNIVINE = 455,
-    SPECIES_FINNEON = 456,
-    SPECIES_LUMINEON = 457,
-    SPECIES_MANTYKE = 458,
-    SPECIES_SNOVER = 459,
-    SPECIES_ABOMASNOW = 460,
-    SPECIES_WEAVILE = 461,
-    SPECIES_MAGNEZONE = 462,
-    SPECIES_LICKILICKY = 463,
-    SPECIES_RHYPERIOR = 464,
-    SPECIES_TANGROWTH = 465,
-    SPECIES_ELECTIVIRE = 466,
-    SPECIES_MAGMORTAR = 467,
-    SPECIES_TOGEKISS = 468,
-    SPECIES_YANMEGA = 469,
-    SPECIES_LEAFEON = 470,
-    SPECIES_GLACEON = 471,
-    SPECIES_GLISCOR = 472,
-    SPECIES_MAMOSWINE = 473,
-    SPECIES_PORYGON_Z = 474,
-    SPECIES_GALLADE = 475,
-    SPECIES_PROBOPASS = 476,
-    SPECIES_DUSKNOIR = 477,
-    SPECIES_FROSLASS = 478,
-    SPECIES_ROTOM = 479,
-    SPECIES_UXIE = 480,
-    SPECIES_MESPRIT = 481,
-    SPECIES_AZELF = 482,
-    SPECIES_DIALGA = 483,
-    SPECIES_PALKIA = 484,
-    SPECIES_HEATRAN = 485,
-    SPECIES_REGIGIGAS = 486,
-    SPECIES_GIRATINA = 487,
-    SPECIES_CRESSELIA = 488,
-    SPECIES_PHIONE = 489,
-    SPECIES_MANAPHY = 490,
-    SPECIES_DARKRAI = 491,
-    SPECIES_SHAYMIN = 492,
-    SPECIES_ARCEUS = 493,
-    SPECIES_EGG = 494,
-    SPECIES_BAD_EGG = 495,
-};
 
 void Heap_Free(void *ptr);
 
@@ -1970,61 +1071,18 @@ enum NarcID {
     NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA_GIRA,
 };
 
-typedef struct Party {
-    int capacity;
-    int currentCount;
-    Pokemon pokemon[6];
-} Party;
-
 void Party_InitWithMaxSize(Party *party, int capacity);
 
 Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 
 Party *SaveArray_Party_Get(SaveData *saveData);
 
-typedef struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} TrainerInfo;
-
-void PlayerProfile_Copy(const TrainerInfo *src, TrainerInfo *dst);
+void PlayerProfile_Copy(const PlayerProfile *src, PlayerProfile *dst);
 
 Pokemon *AllocMonZeroed(enum HeapID heapID);
 
-void CopyPokemonToPokemon(Pokemon *src, Pokemon *dest);
 
 void UpdateMonAbility(Pokemon *mon);
-
-typedef struct Pokedex {
-    u32 magic;
-    u32 caughtPokemon[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 seenPokemon[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 recordedGenders[2][((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 spindaForm;
-    u8 shellosFormsSeen;
-    u8 gastrodonFormsSeen;
-    u8 burmyFormsSeen;
-    u8 wormadamFormsSeen;
-    u8 unownFormsSeen[28];
-    u8 recordedLanguages[SPECIES_BAD_EGG + 1];
-    u8 canDetectForms;
-    u8 canDetectLanguages;
-    u8 pokedexObtained;
-    u8 nationalDexObtained;
-    u32 rotomFormsSeen;
-    u8 shayminFormsSeen;
-    u8 giratinaFormsSeen;
-
-} Pokedex;
 
 typedef struct EncodingSeed {
     u16 byteSum;
@@ -2067,20 +1125,6 @@ typedef struct JournalEntry {
     JournalEntryTrainer trainer;
     u8 onlineEvents[2][42];
 } JournalEntry;
-
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
 
 typedef struct PCBoxes {
     u32 currentBoxID;
@@ -2163,71 +1207,13 @@ void ov80_0222A140(const FrontierPokemon *frontierMon, Pokemon *mon, s32 setLeve
 
 void ov80_0222A480(FieldBattleDTO *battleDTO, FrontierTrainer *trainer, int unused, int battlerId, enum HeapID heapID);
 
-typedef struct BattleHallSave {
-    u8 challengeType : 3;
-    u8 didSave : 1;
-    u8 currentBattleNum;
-    u8 partySlots[2];
-    u16 trainerIDs[10 * 2];
-    u16 monIndices[10 * 2];
-} BattleHallSave;
-
 u8 sub_02030BD0(u8 idx, u8 *typeRanks);
 
-typedef struct BattleHall {
-    int unused;
-    u8 challengeType;
-    u8 currentBattle;
-    u8 saveStreak;
-    u8 opponentsLevel;
-    u16 currentStreak;
-    u16 currentRound;
-    fx32 playerLevelSqrt;
-    u32 unk_10;
-    int wonBattle;
-    u16 trainerIDs[10 * 2];
-    FrontierOpponent opponents[2];
-    u8 partySlots[2];
-    Party *party;
-    u16 monIndices[10 * 2];
-    FrontierPokemon opponentMons[10 * 2];
-    u16 unk_6F0;
-    u16 selectedTypeIdx2;
-    u8 selectedType;
-    u8 selectedTypeIdx;
-    BattleHallSave *hallSave;
-    SaveData *saveData;
-    FieldBattleDTO *dto;
-    u8 typeRanks[4][9];
-    u16 heldItems[2];
-    u16 commBuffer[44];
-    u8 commHugeBuffer[512];
-    u8 unk_984[2][512];
-    u16 unk_D84[2];
-    u8 unk_D88;
-    Pokemon *partnersMon;
-    u8 msgsReceived;
-    u32 unk_D94;
-} BattleHall;
-
-typedef struct FieldFrontierDTO {
-    void *facilityData;
-    const Options *options;
-    SaveData *saveData;
-    JournalEntry *journalEntry;
-    BagCursor *bagCursor;
-    int unk_14;
-    int mapHeaderID;
-    u8 *subscreenCursorOn;
-    u8 sceneID;
-    FieldSystem *fieldSystem;
-} FieldFrontierDTO;
-
-u8 ov80_0223787C(u8 challengeType, FieldFrontierDTO *, s32);
+u8 ov80_0223787C(u8 challengeType);
 
 u8 BattleHall_GetOpponentPartySize(u8 challengeType);
 
-TrainerInfo *sub_02034818(int netId);
+PlayerProfile *sub_02034818(int netId);
 
 u16 sub_0203769C(void);
 
@@ -2243,7 +1229,7 @@ u16 ov80_02237980(BattleHall *battleHall, u8 battleNum, u8 rank);
 
 BOOL ov80_02237820(BattleHall *battleHall, u8 index);
 
-FieldBattleDTO *ov80_022375D0(BattleHall *battleHall, FieldFrontierDTO *fieldData, s32 arg2);
+FieldBattleDTO *ov80_022375D0(BattleHall *battleHall, FieldFrontierDTO *fieldData);
 
 u8 ov80_02237888(u8 challengeType);
 
@@ -2257,21 +1243,21 @@ void sub_02051D18(FieldBattleDTO *dto, const FieldSystem *fieldSystem, SaveData 
 
 extern void ov80_02237894(FrontierPokemon *frontierMon, s32 typeRank, s32 trainerID, u16 opponentIndices[], int partySize, int heapID, int narcID);
 
-FieldBattleDTO *ov80_022375D0(BattleHall *battleHall, FieldFrontierDTO *fieldData, s32 arg2) {
+FieldBattleDTO *ov80_022375D0(BattleHall *battleHall, FieldFrontierDTO *fieldData) {
     int i;
     u8 rank;
     Pokemon *mon;
     FrontierTrainer trainer;
 
     u8 offset = battleHall->currentBattle * 2;
-    u8 playerPartySize = ov80_0223787C(battleHall->challengeType, fieldData, arg2);
+    u8 playerPartySize = ov80_0223787C(battleHall->challengeType);
     u8 opponentPartySize = ov80_02237888(battleHall->challengeType);
     Party *party = SaveArray_Party_Get(battleHall->saveData);
 
     HealParty(party);
 
     FieldBattleDTO *battleDTO = BattleSetup_New(HEAP_ID_FIELD2, ov80_02237850(battleHall->challengeType));
-    sub_02051D18(battleDTO, NULL, fieldData->saveData, fieldData->mapHeaderID, fieldData->journalEntry, fieldData->subscreenCursorOn);
+    sub_02051D18(battleDTO, NULL, fieldData->saveData, fieldData->mapHeaderID, fieldData->bagCursor, fieldData->subscreenCursorOn);
 
     battleDTO->battleBg = BACKGROUND_BATTLE_HALL;
     battleDTO->background = TERRAIN_BATTLE_HALL;

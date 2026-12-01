@@ -107,6 +107,9 @@ def asmdata_refs(root):
 
 
 ASMDATA_REFS = asmdata_refs(HG)
+# rp41: labels two overlays define (ov72 and ov74 both have _0223B330, different bytes): ov74's own .global stays, the other
+# stays local (GLOBALS.txt names it for ov74's C extern; globalising both is a multiple definition)
+LOCAL_DUPS = set()  # rp44: upstream renamed ov72 _0223B330; mechanism kept
 
 
 def host(text, dirs, seen=None):
@@ -120,7 +123,7 @@ def host(text, dirs, seen=None):
         if lab.endswith(":") and lab[:-1] in C_DATA:
             out.append(lab[:-1] + "__ds:")
             continue
-        if lab.endswith(":") and lab[:-1] in ASMDATA_REFS:
+        if lab.endswith(":") and lab[:-1] in ASMDATA_REFS and lab[:-1] not in LOCAL_DUPS:
             out.append("\t.global " + lab[:-1])
         if line.split()[:1] in ([".global"], [".public"]) and line.split()[1:] and line.split()[1] in C_DATA:
             continue
@@ -350,6 +353,10 @@ def assemble(cc, cpp_args, f, obj, root=HG):
     dirs = [os.path.dirname(src)] + [os.path.join(root, d) for d in ("asm", "asm/include", "include", ".")]
     seen = set()   # (its .include files: --depfile)
     text = natural(host(r.stdout, dirs, seen))
+    if not (COFF or MACHO):
+        # rp42: a file of .short-only tables has section alignment 1 under GNU as (mwasm aligns each item itself): the link put
+        # the sECMenu_* u16 word tables at odd addresses and ECMenuBuild_Generic wrote 7 KB past its word list
+        text = '\t.section .data.rel.ro,"aw"\n\t.p2align 3\n\t.data\n\t.p2align 3\n' + text
     with open(obj + ".d", "a") as d:
         d.write("\n" + " ".join(os.path.abspath(x) for x in sorted(seen)) + "\n")
     if COFF:
@@ -396,7 +403,9 @@ def main():
             res = list(ex.map(lambda j: assemble(cc, cpp_args, j[0], j[1], a.root), jobs))
         bad = [(f, e) for f, e in res if e]
         if a.depfile:
-            deps = {os.path.abspath(os.path.join(a.root, p)) for p in ["main.lsf.in", "port/asmdata/LABELS.txt"] + fl
+            # (GLOBALS.txt too, asd1: host() reads it for the labels it makes global; a table copy's new extern left hg_data.o
+            # stale in a warm build dir: the link had that copy's labels as undefined data)
+            deps = {os.path.abspath(os.path.join(a.root, p)) for p in ["main.lsf.in", "port/asmdata/LABELS.txt", "port/asmdata/GLOBALS.txt"] + fl
                     if os.path.exists(os.path.join(a.root, p))}
             for _, o in jobs:
                 if os.path.exists(o + ".d"):

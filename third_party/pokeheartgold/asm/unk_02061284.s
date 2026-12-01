@@ -34,6 +34,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public _020FD4EC
 	.global _020FD4EC
@@ -91,7 +92,7 @@ _020FD5A0:
 	.word sub_020618C8
 	.global _020FD5B0
 _020FD5B0:
-	.word 1, 2, 3, 0
+	.word 0, 0, 0, 0
 	.global _020FD5C0
 _020FD5C0:
 	.word 1, 3, 0, 2

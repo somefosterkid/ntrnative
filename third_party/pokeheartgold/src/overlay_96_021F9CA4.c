@@ -4,8 +4,8 @@
 
 #include "overlay_96_ov96_icon_work.h"
 #include "overlay_96_unk_struct_ov96_021_f94a8.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB5BC(void *param_1);
 
 BOOL ov96_021F9CA4(PokeathlonCourseData *param_1, int unused);
 

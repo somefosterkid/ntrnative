@@ -14,7 +14,7 @@ extern void sub_020053A8(u8 a0, BOOL a1);
 
 extern u8 GF_GetPlayerNoBySeq(u16 seqNo);
 
-extern void GF_GetBankInfoBySeqNo(u16 seqNo);
+extern const NNSSndArcBankInfo *GF_GetBankInfoBySeqNo(int seqNo);
 
 extern void sub_02005464(int seqNo, int a1);
 

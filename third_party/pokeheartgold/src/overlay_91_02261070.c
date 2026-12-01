@@ -66,18 +66,6 @@ typedef struct {
 } UnkStruct_ov115_022617E8;
 
 typedef struct {
-    Field3dObject unk_00[3];
-    Field3dModel unk_168[3];
-    Field3DModelAnimation unk_198[6];
-    u16 unk_210;
-    u16 unk_212;
-    Field3DModelAnimation unk_214[1];
-    fx32 unk_228;
-    u16 unk_22C;
-    u16 unk_22E;
-} UnkStruct_ov115_02263DF8;
-
-typedef struct {
     u16 unk_00;
     u16 unk_02;
     VecFx32 unk_04;
@@ -125,45 +113,10 @@ typedef struct {
 } UnkStruct_ov115_02264BA0;
 
 typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-    VecFx32 unk_08;
-    s32 unk_14;
-    BOOL unk_18;
-} UnkStruct_ov115_02264D80;
-
-typedef struct {
-    UnkStruct_ov115_02264D80 unk_00[8];
-} UnkStruct_ov115_02264C90;
-
-typedef struct {
-    Sprite *unk_00[3];
-    u32 unk_0C[3];
-    VecFx32 unk_18[3];
-    BOOL unk_3C;
-} UnkStruct_ov115_022615B0;
-
-typedef struct {
-    UnkStruct_ov115_022615B0 unk_00[4];
-} UnkStruct_ov115_02261574;
-
-typedef struct {
     u32 unk_00;
     u32 unk_04;
     UnkStruct_ov115_02261304 unk_08;
 } UnkStruct_ov115_02261ADC_sub1;
-
-typedef struct {
-    Field3dObject unk_00[3];
-    Field3dModel unk_168[3];
-    Field3DModelAnimation unk_198[3];
-    fx32 unk_1D4;
-    u8 unk_1D8;
-    u8 unk_1D9;
-    s16 unk_1DA;
-    fx32 unk_1DC;
-    fx32 unk_1E0;
-} UnkStruct_ov115_02264FA0;
 
 typedef struct {
     u16 unk_00;
@@ -274,13 +227,13 @@ void ov91_022610A8(UnkStruct_ov115_02264FA0 *param0) {
     }
 }
 
-void ov91_022611D0(void *arg0) {
-    sub_020182A0(arg0, 0);
-    sub_020182A0(arg0 + 0x78, 1);
-    *((s32 *)&((UnkStruct_ov115_02264FA0 *)arg0)->unk_1DC) = 0;
-    *((s32 *)&((UnkStruct_ov115_02264FA0 *)arg0)->unk_1E0) = 0x1000;
-    *((s8 *)&((UnkStruct_ov115_02264FA0 *)arg0)->unk_1D8) = 1;
-    *((s8 *)&((UnkStruct_ov115_02264FA0 *)arg0)->unk_1D9) = 0;
+void ov91_022611D0(UnkStruct_ov115_02264FA0 *arg0) {
+    sub_020182A0(&arg0->unk_00[0], 0);
+    sub_020182A0(&arg0->unk_00[1], 1);
+    arg0->unk_1DC = 0;
+    arg0->unk_1E0 = 0x1000;
+    arg0->unk_1D8 = 1;
+    arg0->unk_1D9 = 0;
 }
 
 void ov91_02261200(void *arg0, s32 arg1) {

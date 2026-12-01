@@ -12,7 +12,7 @@ s32 ov96_021EC298(Ov96App_021ED1D0 *, u8);
 #endif
 s32 ov96_021ECC38(Ov96PlayerSlot *, s32, s32);
 s32 ov96_021ED5AC(PokeathlonCourseData *, s32, s32);
-s32 ov96_021EDDA4(PokeathlonCourseData *arg0, s32 (*arg1)(PokeathlonCourseData *, u8, u8), u32 arg2);
+s32 ov96_021EDDA4(PokeathlonCourseData *arg0, s32 (*arg1)(PokeathlonCourseData *, s32, s32), u32 arg2);
 
 s32 ov96_021EDD64(Ov96App_021ED1D0 *arg0) {
     arg0->monIdx = (u8)(arg0->monIdx + 1);
@@ -26,7 +26,7 @@ s32 ov96_021EDD64(Ov96App_021ED1D0 *arg0) {
     return 0;
 }
 
-s32 ov96_021EDDA4(PokeathlonCourseData *data, s32 (*arg1)(PokeathlonCourseData *, u8, u8), u32 arg2) {
+s32 ov96_021EDDA4(PokeathlonCourseData *data, s32 (*arg1)(PokeathlonCourseData *, s32, s32), u32 arg2) {
     u8 v1;
     u32 v4;
     u8 *v0;

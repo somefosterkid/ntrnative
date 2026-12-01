@@ -764,7 +764,7 @@ typedef struct MapNamePopUp MapNamePopUp;
 typedef struct BerryPatchManager BerryPatchManager;
 
 void ov01_021FC14C(BgConfig *param0);
-void ov01_021FC1A4(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3);
+void ov01_021FC1A4(LinearInterpolationTaskS32 *task, fx32 start, fx32 end, int numSteps);
 BOOL ov01_021FC1B4(LinearInterpolationTaskS32 *task);
 void ov01_021FC1E0(FieldSystem *fieldSystem);
 void ov01_021FC1EC(FieldSystem *fieldSystem);
@@ -783,12 +783,12 @@ void ov01_021FC14C(BgConfig *param0) {
     BgFillTilemapBufferAndCommit(param0, 2, (6 << 12) | 1);
 }
 
-void ov01_021FC1A4(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3) {
-    param0->unk_00 = param1;
-    param0->unk_04 = param1;
-    param0->unk_08 = param2 - param1;
-    param0->unk_10 = param3;
-    param0->unk_0C = 0;
+void ov01_021FC1A4(LinearInterpolationTaskS32 *task, fx32 start, fx32 end, int numSteps) {
+    task->currentValue = start;
+    task->startValue = start;
+    task->delta = end - start;
+    task->numSteps = numSteps;
+    task->currentStep = 0;
 }
 
 BOOL ov01_021FC1B4(LinearInterpolationTaskS32 *task) {

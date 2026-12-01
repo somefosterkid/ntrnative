@@ -1,13 +1,12 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 #include "mail_message.h"
 #include "pokemon_types_def.h"
 #include "touch_hitbox_controller.h"
 #include "mail_misc.h"
 #include "overlay_102_easy_chat_app.h"
 
-s32 ov102_021E8D58(void *);
 
-void ov102_021E8F5C(void *, s8, s8);
 
 s32 ov102_021E940C(void *, s32);
 
@@ -22,8 +21,6 @@ struct EasyChatApp;
 struct EasyChatArgs;
 struct EasyChatWordList;
 struct TouchHitboxController;
-struct UnkStruct_ov20_021D2128_t;
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 BOOL sub_02090DC0(const EasyChatArgs *args, const u16 *words, const MailMessage *sentence);
 typedef struct EasyChatWordList EasyChatWordList;
 typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);

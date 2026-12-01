@@ -4,9 +4,9 @@
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-void ov14_021F6338(UnkStruct_ov14_boxsys *arg0, s32 arg1, s32 arg2);
+void ov14_021F6338(UnkStruct_ov14_boxsys *arg0, s32 arg1, s32 arg2, s32);
 
-void ov14_021F6338(UnkStruct_ov14_boxsys *arg0, s32 arg1, s32 arg2) {
+void ov14_021F6338(UnkStruct_ov14_boxsys *arg0, s32 arg1, s32 arg2, s32 unused3) {
     s32 sp14;
     s32 var_r4;
     s32 var_r6;

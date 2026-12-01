@@ -20,6 +20,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_022096CC
 ov01_022096CC: ; 0x022096CC

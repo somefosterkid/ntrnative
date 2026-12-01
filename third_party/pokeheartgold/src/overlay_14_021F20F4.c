@@ -18,15 +18,15 @@ s32 ov14_021E88F8(void *);
 s32 ov14_021F29E4(UnkStruct_ov14_boxsys *, s32, s32);
 s32 ov14_021F391C(UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F6654(void *, s32);
-s32 ov14_021F68C0(void *, s32, s32);
+void ov14_021F68C0(UnkStruct_ov14_boxapp *, u32, s32);
 s32 ov14_021F3488(void *, s32, s32);
 s32 ov14_021F43F4(struct UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F685C(void *, s32, s32, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov14_021F40DC(void *);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #else
-s32 ov14_021F40DC(void *);
+s32 ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #endif
 
 s32 ov14_021F20F4(void *arg0) {

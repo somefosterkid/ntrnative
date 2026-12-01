@@ -233,17 +233,17 @@ static const u8 sMemoInputGridDrawParam[4][4] = {
     { 13, 9,  VF_SPRITE_TOGGLE_MEMO_THREE,   MEMO_THREE   },
 };
 
-static OamCharTransferParam sOamCharTransferParam __attribute__((section(BWPORT_DATA_SECTION))) = {
+static const OamCharTransferParam sOamCharTransferParam = {
     0,
-    0,
-    0,
+    0x00020000,
+    0x00004000,
     GX_OBJVRAMMODE_CHAR_1D_32K,
     GX_OBJVRAMMODE_CHAR_1D_32K,
 };
 
-static SpriteResourceCountsListUnion sResourceCounts __attribute__((section(BWPORT_DATA_SECTION))) = { 0, 0, 0, 0, 0, 0 };
+static const SpriteResourceCountsListUnion sResourceCounts = { 2, 2, 2, 2, 0, 0 };
 
-static OamManagerParam sOamManagerParam __attribute__((section(BWPORT_DATA_SECTION))) = { 0, 0, 0, 0, 0, 0, 0, 0 };
+static const OamManagerParam sOamManagerParam = { 0, 126, 0, 32, 1, 126, 0, 32 };
 
 static const GraphicsBanks sVoltorbFlipGraphicsBanks = {
     GX_VRAM_BG_128_B,
@@ -2403,12 +2403,6 @@ void PORT_AssetAdd(const char *game, const char *name, void *p, unsigned long si
 __attribute__((constructor)) static void hgasset_register_src_voltorb_flip_voltorb_flip_c_0(void) {
     PORT_AssetAdd("IPKE", "src/voltorb_flip/voltorb_flip.c:sMemoRenderOverrides", (void *)&sMemoRenderOverrides, sizeof(sMemoRenderOverrides), "u8");
     PORT_AssetAdd("IPGE", "src/voltorb_flip/voltorb_flip.c:sMemoRenderOverrides", (void *)&sMemoRenderOverrides, sizeof(sMemoRenderOverrides), "u8");
-    PORT_AssetAdd("IPKE", "src/voltorb_flip/voltorb_flip.c:sOamCharTransferParam", (void *)&sOamCharTransferParam, sizeof(sOamCharTransferParam), "u8");
-    PORT_AssetAdd("IPGE", "src/voltorb_flip/voltorb_flip.c:sOamCharTransferParam", (void *)&sOamCharTransferParam, sizeof(sOamCharTransferParam), "u8");
-    PORT_AssetAdd("IPKE", "src/voltorb_flip/voltorb_flip.c:sOamManagerParam", (void *)&sOamManagerParam, sizeof(sOamManagerParam), "u8");
-    PORT_AssetAdd("IPGE", "src/voltorb_flip/voltorb_flip.c:sOamManagerParam", (void *)&sOamManagerParam, sizeof(sOamManagerParam), "u8");
-    PORT_AssetAdd("IPKE", "src/voltorb_flip/voltorb_flip.c:sResourceCounts", (void *)&sResourceCounts, sizeof(sResourceCounts), "u8");
-    PORT_AssetAdd("IPGE", "src/voltorb_flip/voltorb_flip.c:sResourceCounts", (void *)&sResourceCounts, sizeof(sResourceCounts), "u8");
     PORT_AssetAdd("IPKE", "src/voltorb_flip/voltorb_flip.c:sSpriteTemplate_Sub", (void *)&sSpriteTemplate_Sub, sizeof(sSpriteTemplate_Sub), "u8");
     PORT_AssetAdd("IPGE", "src/voltorb_flip/voltorb_flip.c:sSpriteTemplate_Sub", (void *)&sSpriteTemplate_Sub, sizeof(sSpriteTemplate_Sub), "u8");
 }

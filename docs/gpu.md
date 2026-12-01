@@ -220,7 +220,7 @@ R/P/C = in which pass.
 | clear colour/depth/ID/fog; the rear-plane bitmap (54) scrolled by CLRIMAGE_OFFSET | R (G6) | exact | the bitmap sampled nearest at (x/N, y/N) |
 | edge marking (51): an edge pixel with a 4-neighbour of another ID and greater depth takes EDGE_COLOR[id >> 3] | P (G6) | exact | neighbours N x pixels away: a 1-N x-pixel outline (`Edge=fine`) or an outline N pixels wide (`Edge=ds`, default: the DS's 1 DS pixel); `Antialiasing=Smooth edges` (one sample) draws either with its coverage (docs/gpu-cost.md "Antialiasing for less") |
 | fog (51): density by depth >> 9 from the 32-entry table with the shift, colour and alpha or alpha only | P (G6) | exact (integers) | unchanged per pixel |
-| antialiasing (51): an opaque edge pixel's alpha = its coverage, blended with the farthest 4-neighbour behind | P (G6) | exact (p19's rule; coverage from the record's edge params) | the coverage of the N x pixel (smooth edges at the finer grid); neighbours 1 N x pixel away |
+| antialiasing (51): an opaque edge pixel's alpha = its coverage, blended with the farthest 4-neighbour behind (none behind and unmarked: as drawn; `BWPORT_AA_INNER=0`, uEdgeFine bit 2: the old alpha = coverage) | P (G6) | exact (p19's rule; coverage from the record's edge params) | the coverage of the N x pixel (smooth edges at the finer grid); neighbours 1 N x pixel away |
 | the 3D layer's BG0HOFS scroll (55) | C (G7) | exact | the scroll times N |
 | depth precision: 24-bit z, w 20.12 | R | uint compares, fp32 lerp | unchanged: N doesn't change depths |
 

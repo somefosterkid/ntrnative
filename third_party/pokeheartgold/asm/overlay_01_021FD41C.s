@@ -27,6 +27,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_02208E90
 ov01_02208E90: ; 0x02208E90

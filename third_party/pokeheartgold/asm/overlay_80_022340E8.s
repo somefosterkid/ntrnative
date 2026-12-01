@@ -27,6 +27,7 @@
     .text
 
     .data
+	.balign 4, 0
 
 	.global ov80_0223DCA0
 ov80_0223DCA0: ; 0x0223DCA0

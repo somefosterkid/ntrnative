@@ -63,7 +63,7 @@ void ov102_021E8820(EasyChatApp *arg0, s32 *arg1) {
             return;
         }
         if (1 & temp_r1) {
-            if (*((u16 *)&arg0->unk_60.unk_00) != 0) {
+            if (arg0->unk_54.unk_0C.unk_00 != 0) {
                 PlaySE(0x5DCU);
                 ov102_021E940C(*((void **)&arg0->unk_14), 0xC);
                 arg0->nextMainFunc = ov102_021E8240;
@@ -71,7 +71,7 @@ void ov102_021E8820(EasyChatApp *arg0, s32 *arg1) {
                 return;
             }
             PlaySE(0x5DCU);
-            *((u16 *)&arg0->unk_60.unk_02) = 0xFFFF;
+            arg0->unk_54.unk_0C.unk_02 = 0xFFFF;
             ov102_021E8CA4(arg0);
             arg0->nextMainFunc = ov102_021E7AA4;
             ov102_021E940C(*((void **)&arg0->unk_14), 0xD);

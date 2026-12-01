@@ -5,7 +5,7 @@
 #include "heap.h"
 #include "overlay_96_ov96_arena_work.h"
 
-s32 ov96_021F3CBC(void *);
+s32 ov96_021F3CBC(struct Ov96Hud *);
 
 void ov96_021F0D60(Ov96ArenaWork *arg0);
 

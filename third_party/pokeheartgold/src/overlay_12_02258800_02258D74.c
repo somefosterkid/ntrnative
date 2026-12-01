@@ -59,7 +59,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -104,7 +105,7 @@ void ov07_022344D0(UnkBallData *param0, u16 param1);
 extern const u8 ov12_0226D120[];
 void ov12_02258DB0(BattleSystem *battleSys, OpponentData *battlerData, int ballID, int unused);
 
-void *ov12_02258D74(u32 param_1, u8 *param_2) {
+OpponentData *ov12_02258D74(BattleSystem *battleSys, u8 *param_2) {
     OpponentData *destp;
     NARC *pNVar1;
 

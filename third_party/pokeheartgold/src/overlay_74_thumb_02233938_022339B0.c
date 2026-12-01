@@ -1,6 +1,8 @@
 #include "global.h"
 
-extern void *sPmAgbCartridgeSpec;
+#include "overlay_74_gba_cart_info.h"
+
+extern const GBAPokemonCartInfo *sPmAgbCartridgeSpec;
 
 void PmAgbCartridgeUnlinkSpec(void);
 
@@ -11,11 +13,11 @@ void PmAgbCartridgeUnlinkSpec(void) {
 u8 PmAgbCartridge_GetVersionInternal(void);
 
 u8 PmAgbCartridge_GetVersionInternal(void) {
-    return *(u8 *)((u8 *)sPmAgbCartridgeSpec + 5);
+    return sPmAgbCartridgeSpec->gameType;
 }
 
 u16 PmAgbCartridge_GetLanguage(void);
 
 u16 PmAgbCartridge_GetLanguage(void) {
-    return *(u16 *)((u8 *)sPmAgbCartridgeSpec + 6);
+    return sPmAgbCartridgeSpec->language;
 }

@@ -27,7 +27,11 @@
 #include "msgdata.h"
 #include "unk_struct_0209_c194.h"
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+extern s32 (*ov85_021EA51C[])(void *);
+#else
 extern u32 ov85_021EA51C;
+#endif
 
 struct GameStats;
 struct JournalEntry;
@@ -71,7 +75,11 @@ void ov85_021E7B8C(SysTask *param0, void *param1) {
     s32 iVar1;
 
     do {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        iVar1 = ov85_021EA51C[*(s32 *)param1](param1);
+#else
         iVar1 = (**(s32 (**)(void *))(&ov85_021EA51C + *(s32 *)param1))(param1);
+#endif
     } while (iVar1 == 1);
     if (iVar1 == 2) {
         *(u32 *)(*(u8 **)((u8 *)param1 + 0x10) + 8) = 1;

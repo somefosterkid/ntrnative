@@ -4,6 +4,12 @@
 #include "overlay_80_field_frontier_dto.h"
 #include "constants/heap.h"
 #include "bg_window.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
+#include "frontier_graphics.h"
+#include "screen_scroll_manager.h"
+#include "overlay_80_unk_struct_ov104_0223f174.h"
+#include "bag_cursor.h"
 
 struct BagCursor;
 struct BattleFrontier;
@@ -20,92 +26,19 @@ struct ScreenScrollManager;
 struct String;
 struct MessageFormat;
 struct SysTask;
-struct SysTaskManager;
+struct SysTaskQueue;
 struct PlayerProfile;
 struct UnkStruct_ov104_0223EBD0_t;
 struct UnkStruct_ov104_0223F174_t;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-typedef struct String String;
-typedef struct MsgData MsgData;
 typedef struct ListMenu2D ListMenu2D;
-typedef struct SysTaskManager SysTaskManager;
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-typedef struct MessageFormat MessageFormat;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    ListMenu2D *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
-typedef struct FrontierGraphics FrontierGraphics;
 void Heap_Free(void *ptr);
 typedef struct UnkStruct_ov104_0223EBD0_t UnkStruct_ov104_0223EBD0;
-typedef struct ScreenScrollManager ScreenScrollManager;
 typedef struct {
     ScreenScrollManager *screenScrollMgr;
     SysTask *unk_04;
     u32 unk_08;
 } UnkStruct_ov104_0223F094;
-typedef struct UnkStruct_ov104_0223F174_t UnkStruct_ov104_0223F174;
 void *Frontier_GetData(BattleFrontier *frontier);
 void Frontier_SetData(BattleFrontier *frontier, void *facilityData);
 void sub_0200FBF4(enum GFScreen screen, u16 color);
@@ -141,9 +74,6 @@ enum Gender {
     GENDER_FEMALE = 1,
     GENDER_NONE = 2,
 };
-typedef struct SaveData SaveData;
-typedef struct PlayerProfile PlayerProfile;
-u32 PlayerProfile_GetTrainerGender(const PlayerProfile *info);
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 enum ObjectEventGfx {
     OBJ_EVENT_GFX_PLAYER_M = 0,
@@ -426,8 +356,6 @@ enum ObjectEventGfx {
     OBJ_EVENT_GFX_INVISIBLE = 8192,
     OBJ_EVENT_GFX_SENTINEL_ID = 65535,
 };
-typedef struct Options Options;
-typedef struct BagCursor BagCursor;
 typedef struct JournalEntry JournalEntry;
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
 

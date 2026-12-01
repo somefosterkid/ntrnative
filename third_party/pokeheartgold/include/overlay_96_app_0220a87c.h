@@ -13,13 +13,23 @@ struct SpriteManager;
 struct SpriteSystem;
 struct UnkStruct_ov96_0220B148;
 
+// one 0x14-byte slot of Ov96App_0220A87C.unk_14 (16 of them)
+typedef struct Ov96App_0220A87C_Slot {
+    struct ManagedSprite *sprite;
+    s32 active;
+    s32 velX;
+    s32 velY;
+    s16 x;
+    s16 y;
+} Ov96App_0220A87C_Slot;
+
 typedef struct Ov96App_0220A87C {
     struct PokeathlonCourseData *course;
     struct SpriteSystem *spriteSystem;
     struct SpriteManager *spriteManager;
     struct ManagedSprite *unk_C;
     struct ManagedSprite *unk_10;
-    u8 unk_14[0x140];
+    Ov96App_0220A87C_Slot unk_14[16];
     struct UnkStruct_ov96_0220B148 *unk_154[10];
     u32 unk_17C;
     s32 unk_180;

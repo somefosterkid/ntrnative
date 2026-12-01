@@ -3,9 +3,9 @@
 #include "overlay_81.h"
 #include "unk_02019BA4.h"
 
-s32 ov81_022413F4();
+s32 ov81_022413F4(void *, s32);
 
-s32 ov81_0224141C();
+s32 ov81_0224141C(void *, s32);
 
 extern GridCallbacks ov81_02243648;
 extern TouchscreenHitbox ov81_02243668;
@@ -21,12 +21,12 @@ s32 ov81_02242704(s32);
 #endif
 void ov81_02243314(GridInputHandler *arg0, s32 arg1, s32 arg2);
 
-void ov81_02243298(s32 arg0, s32 arg1) {
+void ov81_02243298(void *arg0, s32 arg1) {
     if (arg1 >= 6) {
-        ov81_0224141C();
+        ov81_0224141C(arg0, arg1);
         return;
     }
-    ov81_022413F4();
+    ov81_022413F4(arg0, arg1);
 }
 
 GridInputHandler *ov81_022432AC(void *callbackParam, u8 initialPos) {

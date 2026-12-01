@@ -5,5 +5,5 @@
 
 void ov10_0221CB64(BattleSystem *battleSys, BattleContext *ctx) {
     ov10_0221EF24(ctx, 1);
-    ctx->trainerAIData.unk8 = ctx->totalTurns;
+    ctx->trainerAIData.calcTemp = ctx->totalTurns;
 }

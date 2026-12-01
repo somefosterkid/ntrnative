@@ -1,5 +1,4 @@
 #include "global.h"
-
 #include "overlay_70_gtsapplication_state.h"
 
 #include "constants/heap.h"
@@ -44,6 +43,8 @@
 #include "list_menu_2d.h"
 #include "game_stats.h"
 #include "gts_player_data.h"
+
+struct PokemonStorageSystem;
 
 typedef struct JournalEntry JournalEntry;
 typedef struct WiFiHistory WiFiHistory;
@@ -268,18 +269,18 @@ s32 ov70_02238D84(GTSApplicationState *, s32, s32);
 
 s32 ov70_0223D690(GTSApplicationState *, s32);
 
-BoxPokemon *ov70_0223E49C(Party *, PCBoxes *, u32, s32);
+BoxPokemon *ov70_0223E49C(Party *, struct PokemonStorageSystem *, u32, s32);
 
-s32 ov70_0223E4DC(Party *, PCBoxes *, int, int);
+s32 ov70_0223E4DC(Party *, struct PokemonStorageSystem *, int, int);
 
-s32 ov70_0223E5C8(Party *, PCBoxes *, int, s32);
+s32 ov70_0223E5C8(Party *, struct PokemonStorageSystem *, int, s32);
 
 int ov70_0223E658(BoxPokemon *boxMon, GTSPokemonRequirements *requirements);
 
 void ov70_0223D588(GTSApplicationState *arg0);
 
 extern TouchscreenHitbox ov70_02245884;
-void ov70_0223D680(void);
+int ov70_0223D680(void);
 
 void ov70_0223D588(GTSApplicationState *arg0) {
     s32 arg3;
@@ -325,6 +326,6 @@ void ov70_0223D588(GTSApplicationState *arg0) {
     }
 }
 
-void ov70_0223D680(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&ov70_02245884);
+int ov70_0223D680(void) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov70_02245884);
 }

@@ -3,6 +3,7 @@
 #include "save_special_ribbons.h"
 #include "unk_02088288.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 typedef struct UnkStruct_ov70_022413AC_v0 {
     u8 unk_0[0x8];
@@ -42,13 +43,13 @@ s32 ov70_022413AC(GTSApplicationState *arg0) {
     arg0->pokemonSummary.partySlot = 0;
     arg0->pokemonSummary.unk12 = 1;
     arg0->pokemonSummary.moveToLearn = 0;
-    arg0->pokemonSummary.unk2C = sub_02088288(*(SaveData **)((u8 *)arg0->playerData + 0x20));
-    arg0->pokemonSummary.natDexEnabled = (s32) * (s32 *)((u8 *)arg0->playerData + 0x30);
-    arg0->pokemonSummary.options = *(Options **)((u8 *)arg0->playerData + 0x24);
-    arg0->pokemonSummary.ribbons = Save_SpecialRibbons_Get(*(SaveData **)((u8 *)arg0->playerData + 0x20));
-    arg0->pokemonSummary.isFlag982Set = sub_0208828C(*(SaveData **)((u8 *)arg0->playerData + 0x20));
+    arg0->pokemonSummary.unk2C = sub_02088288(arg0->playerData->saveData);
+    arg0->pokemonSummary.natDexEnabled = arg0->playerData->natDexEnabled;
+    arg0->pokemonSummary.options = arg0->playerData->options;
+    arg0->pokemonSummary.ribbons = Save_SpecialRibbons_Get(arg0->playerData->saveData);
+    arg0->pokemonSummary.isFlag982Set = sub_0208828C(arg0->playerData->saveData);
     sub_02089D40(&arg0->pokemonSummary, &ov70_02245D48);
-    sub_0208AD34(&arg0->pokemonSummary, *(PlayerProfile **)((u8 *)arg0->playerData + 0x1C));
+    sub_0208AD34(&arg0->pokemonSummary, arg0->playerData->trainerInfo);
     arg0->appMan = OverlayManager_New(&gOverlayTemplate_PokemonSummary, &arg0->pokemonSummary, HEAP_ID_61);
     arg0->appManActive = 1;
     return 2;

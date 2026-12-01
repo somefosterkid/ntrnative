@@ -74,7 +74,7 @@ void ov85_021EA39C(UnkStruct_ov109_021D5140 *param0, int param1);
 
 int ov85_021EA3F0(UnkStruct_ov109_021D5140 *param0, int param1);
 
-void ov85_021EA4EC(void);
+void ov85_021EA4EC(void *unused0, const void *unused1);
 
 int ov85_021EA3F0(UnkStruct_ov109_021D5140 *param0, int param1) {
     int v0 = ov85_021E9FD0();
@@ -136,5 +136,5 @@ int ov85_021EA3F0(UnkStruct_ov109_021D5140 *param0, int param1) {
     return 1;
 }
 
-void ov85_021EA4EC(void) {
+void ov85_021EA4EC(void *unused0, const void *unused1) {
 }

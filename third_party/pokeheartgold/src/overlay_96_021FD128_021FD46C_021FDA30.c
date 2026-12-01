@@ -38,8 +38,8 @@ void ov96_021FDA30(Ov96RowerWork *work, Ov96RowerPacket *pkt) {
         a += r->unkA2 << 2;
         hi += r->unk9E << (i * 2);
         b = (r->unk9D << 7) + r->unk9C;
-        pkt->y[i] = r->unk80 / FX32_ONE;
-        pkt->x[i] = r->unk7C / FX32_ONE;
+        pkt->y[i] = r->pos.y / FX32_ONE;
+        pkt->x[i] = r->pos.x / FX32_ONE;
         pkt->a[i] = a;
         pkt->b[i] = b;
         for (k = 0; k < 3; k++) {

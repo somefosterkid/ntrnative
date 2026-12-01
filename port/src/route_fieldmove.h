@@ -15,7 +15,8 @@
 //                       one push, so a key held until the player moves pushed it twice). Done when the field is free.
 //   F:push:UID:DIR[:N]  the same push, Strength already on (no A). A boulder that does not move for 120 frames (blocked:
 //                       StrengthRockSpaceCheck wants every tile in front free or every one a hole) is "boulder UID stuck".
-//                       Into a Strength hole: the boulder drops in (collision off) and the hole is floor from then on.
+//                       Into a Strength hole: the boulder drops in (collision off) and the hole is floor from then on. A scene
+//                       after the push (HeartGold's fall into a floor hole: Ice Path B1F) is pressed through (it waits for a press).
 //   F:surf:X,Z:DIR      Surf: walk to the shore tile X,Z (land, the water or the shore's edge tile next to it in DIR), face
 //                       DIR, A + Yes, wait for the start event to end (the player ends on the water, 1 or 2 tiles on).
 //   F:surf              the same from the nearest land tile (by steps over the dump's walkable tiles) that faces water, or an
@@ -52,6 +53,8 @@
 //                       SPECIES through the game's menus (X, Bag, the TMs and HMs pocket, Use, Yes, the Pokemon; with 4 moves Yes
 //                       to forgetting one and the move FORGET (a move id, required then) on the summary's move page); Black and
 //                       White only. Its own file: port/src/route_teach.h (the phases and every "stuck: F:teach: ..." line).
+//   F:radio:flute       HeartGold / SoulSilver: tune the Pokegear radio to the Poke Flute channel through the UI (Kanto dial,
+//                       Expansion Card needed); the radio keeps playing on the map. Its own file: port/src/route_radio.h.
 //   Flash and Dive: not written yet.
 static int FmDir(const char *s) {
     switch (*s) {
@@ -117,6 +120,9 @@ static int FieldMoveStep(const PortRouteState *st, const char *tok, int age) {
 
     if (strncmp(tok, "F:fly:", 6) == 0) {   // route_fly.h
         return FlyStep(st, tok, age);
+    }
+    if (strncmp(tok, "F:radio:", 8) == 0) {   // route_radio.h
+        return RadioStep(st, tok, age);
     }
     if (strncmp(tok, "F:teach:", 8) == 0) {   // route_teach.h
         return TeachStep(st, tok, age);
@@ -381,7 +387,13 @@ static int FieldMoveStep(const PortRouteState *st, const char *tok, int age) {
             SetKeys(kDirKey[sDir]);
             return 0;
         }
-        SetKeys(0);
+        // a scene after the push (HeartGold: the boulder's fall into a floor hole, Ice Path B1F) is pressed through as every token
+        // does: it waits for a press (the hang watchdog's 3000 frames otherwise); no event: no key
+        if (st->event) {
+            PressEvent(st);
+        } else {
+            SetKeys(0);
+        }
         sFree = st->event ? 0 : sFree + 1;
         if (sFree >= 20) {
             fprintf(stderr, "pilot: %.*s done at %d,%d zone %u (V-blank %u)\n", (int)(NextTok(tok) - tok), tok, st->gx, st->gz,

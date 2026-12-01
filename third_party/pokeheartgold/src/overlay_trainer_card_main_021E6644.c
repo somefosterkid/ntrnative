@@ -24,7 +24,7 @@ void ov51_021E6644(BgConfig *bgConfig) {
     Heap_Free(bgConfig);
 }
 
-s32 ov51_021E6CCC(void *);
+void ov51_021E6CCC(TrainerCardMain *);
 
 s32 ov51_021E74D4(void *, u8, u8);
 

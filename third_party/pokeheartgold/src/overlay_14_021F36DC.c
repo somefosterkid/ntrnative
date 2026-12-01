@@ -11,7 +11,7 @@
 
 void ov14_021F3844(UnkStruct_ov14_boxsys *arg0, u16 arg1);
 
-void ov14_021F395C(void *param_1, s16 param_2, s16 param_3);
+void ov14_021F395C(UnkStruct_ov14_boxsys *param_1, s16 param_2, s16 param_3);
 
 void ov14_021F38B0(void *arg0, u16 arg1);
 void ov14_021F391C(UnkStruct_ov14_boxsys *arg0, s32 arg1);
@@ -86,7 +86,7 @@ void ov14_021F391C(UnkStruct_ov14_boxsys *arg0, s32 arg1) {
     ManagedSprite_SetAffineOverwriteMode(arg0->sprites[11], 0U);
 }
 
-void ov14_021F395C(void *param_1, s16 param_2, s16 param_3) {
-    ManagedSprite_SetPositionXY(((UnkStruct_ov14_boxsys *)param_1)->sprites[11], param_2, param_3);
+void ov14_021F395C(UnkStruct_ov14_boxsys *param_1, s16 param_2, s16 param_3) {
+    ManagedSprite_SetPositionXY(param_1->sprites[11], param_2, param_3);
     return;
 }

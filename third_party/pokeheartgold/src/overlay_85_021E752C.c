@@ -63,9 +63,9 @@ void ov85_021E75C8(UnkStruct_ov109_021D0F70 *param0);
 void sub_020699D0(Simple3DRenderObj *renderObj, const VecFx32 *position, const VecFx32 *scale, const Simple3DRotationAngles *rotation);
 void ov85_021E7628(UnkStruct_ov109_021D0F70 *param0);
 void ov85_021E7644(UnkStruct_ov109_021D2AE4 *param0, fx32 param1);
-SysTask *ov85_021E7660(SysTaskFunc callback, void *param, u32 priority);
-SysTask *ov85_021E7734(SysTaskFunc callback, void *param, u32 priority);
-SysTask *ov85_021E7658(SysTaskFunc callback, void *param, int priority);
+void ov85_021E7660(UnkStruct_ov109_021D0F70 *param0);
+void ov85_021E7734(UnkStruct_ov109_021D0F70 *param0);
+void ov85_021E7658(UnkStruct_ov109_021D0F70 *param0);
 
 void ov85_021E752C(UnkStruct_ov109_021D0F70 *param0) {
     int v0;
@@ -121,10 +121,10 @@ void ov85_021E7644(UnkStruct_ov109_021D2AE4 *param0, fx32 param1) {
     ov85_021E8530(&param0->unk_3C, param1);
 }
 
-SysTask *ov85_021E7650(SysTaskFunc callback, void *param, int priority) {
-    return ov85_021E7660(callback, param, priority);
+void ov85_021E7650(UnkStruct_ov109_021D0F70 *param0) {
+    ov85_021E7660(param0);
 }
 
-SysTask *ov85_021E7658(SysTaskFunc callback, void *param, int priority) {
-    return ov85_021E7734(callback, param, priority);
+void ov85_021E7658(UnkStruct_ov109_021D0F70 *param0) {
+    ov85_021E7734(param0);
 }

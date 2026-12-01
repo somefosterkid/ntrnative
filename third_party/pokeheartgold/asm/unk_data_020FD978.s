@@ -13,6 +13,7 @@
 	.include "global.inc"
 
 	.rodata
+	.balign 4, 0
 
 gMovementCmdSteps_001:
 	.word MapObjectMovementCmd001_Step0

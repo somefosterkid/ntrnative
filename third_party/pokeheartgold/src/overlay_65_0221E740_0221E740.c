@@ -302,7 +302,6 @@ int ov65_0221E72C(UnkStruct_ov65_0221E740_0221E740_1B61 *);
 int ov65_0221E740(UnkStruct_ov65_0221E740_0221E740_1B61 *tradeRoom);
 
 int ov65_0221E740(UnkStruct_ov65_0221E740_0221E740_1B61 *tradeRoom) {
-    UnkStruct_ov65_0221E740_0221E740_1B61 *var_r4;
     WiFiList *temp_r6;
     s32 var_r4_2;
     s32 var_r6;
@@ -310,13 +309,11 @@ int ov65_0221E740(UnkStruct_ov65_0221E740_0221E740_1B61 *tradeRoom) {
     tradeRoom->registrationTargetNetId = -1;
     var_r6 = 0;
     if (sub_02037454() > 0) {
-        var_r4 = tradeRoom;
 loop_2:
-        if (var_r4->pendingRegistrationFlags[0] == 2) {
+        if (tradeRoom->pendingRegistrationFlags[var_r6] == 2) {
             tradeRoom->registrationTargetNetId = var_r6;
-            *(s32 *)((u8 *)(((u8 *)tradeRoom) + (var_r6 * 4)) + 0x35F8) = 0;
+            tradeRoom->pendingRegistrationFlags[var_r6] = 0;
         } else {
-            var_r4 = (void *)((u8 *)var_r4 + (4));
             var_r6 += 1;
             if (var_r6 < sub_02037454()) {
                 goto loop_2;

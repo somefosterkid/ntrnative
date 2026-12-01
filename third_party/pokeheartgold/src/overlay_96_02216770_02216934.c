@@ -4,6 +4,7 @@
 #include "sprite_system.h"
 
 #include "overlay_96_ov96_rd_work.h"
+#include "overlay_96_ov96_digit_work.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_022193CC(s32, s32);
@@ -12,9 +13,9 @@ s32 ov96_022193CC(s32, s32);
 #endif
 
 
-void ov96_02216934(Ov96RdSlot *slot, s16 *arg1, void *arg2, u32 arg3, void *arg4, s32 arg5, s32 arg6);
+void ov96_02216934(Ov96RdSlot *slot, s16 *arg1, Ov96DigitWork *arg2, u32 arg3, void *arg4, s32 arg5, s32 arg6);
 
-void ov96_02216934(Ov96RdSlot *slot, s16 *arg1, void *arg2, u32 arg3, void *arg4, s32 arg5, s32 arg6) {
+void ov96_02216934(Ov96RdSlot *slot, s16 *arg1, Ov96DigitWork *arg2, u32 arg3, void *arg4, s32 arg5, s32 arg6) {
     s16 sp0[2];
 
     switch (slot->state) {

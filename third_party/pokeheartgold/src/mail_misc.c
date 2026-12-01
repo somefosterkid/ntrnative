@@ -112,14 +112,14 @@ u8 sub_02090D88(EasyChatArgs *args) {
     return args->unk5;
 }
 
-void sub_02090D8C(EasyChatArgs *args, MailMessage *msg1, MailMessage *msg2) {
+void sub_02090D8C(EasyChatArgs *args, u16 *words, MailMessage *msg2) {
     switch (args->unk0) {
     case 0:
-        msg1->msg_bank = args->unk1C[0];
+        words[0] = args->unk1C[0];
         return;
     case 1:
-        msg1->msg_bank = args->unk1C[0];
-        msg1->msg_no = args->unk1C[1];
+        words[0] = args->unk1C[0];
+        words[1] = args->unk1C[1];
         return;
     case 2:
         *msg2 = args->mailMessage;

@@ -2,8 +2,14 @@
 #include "global.h"
 #include "nitro/types.h"
 
-extern u32 ov93_022630E4;
+extern char ov93_02262710[];
+extern char ov93_02262714[];
+extern char ov93_02262718[];
+extern char ov93_0226273C[];
+extern char ov93_02262760[];
+extern char sub_020342C0[];
+extern void *ov93_022630E4[12];
 
-/* ov93_022630E4: asm overlay_93_thumb_2.s rodata+0x478 (4 bytes) */
-u32 ov93_022630E4 = 0;
+/* ov93_022630E4: asm overlay_93_thumb_2.s rodata+0x478 (48 bytes) */
+void *ov93_022630E4[12] = { 0, (void *)&sub_020342C0, 0, (void *)&ov93_02262760, (void *)&ov93_02262714, 0, (void *)&ov93_02262718, (void *)&ov93_02262710, 0, (void *)&ov93_0226273C, (void *)&sub_020342C0, 0 };
 

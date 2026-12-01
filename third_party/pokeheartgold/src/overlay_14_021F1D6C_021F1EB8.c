@@ -10,11 +10,11 @@
 
 BoxPokemon *ov14_021E60C0(UnkStruct_ov14_boxapp *param_1, u32 param_2, u32 param_3);
 s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 nextState);
-void ov14_021F027C(UnkStruct_ov14_boxapp *param_1, s8 param_2);
+int ov14_021F027C(UnkStruct_ov14_boxapp *param_1, s8 param_2);
 void ov14_021F2A18(struct UnkStruct_ov14_boxsys *param_1, s32 param_2, s32 param_3);
 s32 ov14_021E9450(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F1EB8(UnkStruct_ov14_boxapp *param_1) {
+int ov14_021F1EB8(UnkStruct_ov14_boxapp *param_1) {
     UnkStruct_ov14_boxsys *sys;
     BoxPokemon *boxMon;
     u32 uVar2;
@@ -27,8 +27,7 @@ void ov14_021F1EB8(UnkStruct_ov14_boxapp *param_1) {
         uVar2 = GetBoxMonData(boxMon, 0x4c, (void *)0x0);
         if (uVar2 == 0) {
             param_1->unk2C = 0x24;
-            ov14_021F027C(param_1, 1);
-            return;
+            return ov14_021F027C(param_1, 1);
         }
         uVar3 = 0x7c;
     } else {
@@ -36,6 +35,5 @@ void ov14_021F1EB8(UnkStruct_ov14_boxapp *param_1) {
         uVar3 = 0x78;
     }
     ov14_021E84A4(param_1->sys->unk_2F0);
-    ov14_021F0234(param_1, ov14_021E9450, uVar3);
-    return;
+    return ov14_021F0234(param_1, ov14_021E9450, uVar3);
 }

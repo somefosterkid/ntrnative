@@ -6,6 +6,7 @@
 
 #include "bg_window.h"
 #include "gf_3d_loader.h"
+#include "pokemon_preview.h"
 #include "pokemon_types_def.h"
 #include "seal_case.h"
 #include "sprite.h"
@@ -17,21 +18,8 @@
 
 
 
-typedef struct PokemonPreview {
-    FieldSpriteManager spriteManager;
-    ManagedSprite *managedSprite;
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 x;
-    u8 y;
-    u8 state;
-} PokemonPreview;
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-PokemonPreview *sub_0200F5C4(BgConfig *bgConfig, s8 bgLayer, s8 x, s8 y, u32 heapID);
-#else
 PokemonPreview *sub_0200F5C4(BgConfig *bgConfig, u8 bgLayer, u8 x, u8 y, u32 heapID);
-#endif
 
 void sub_0200F600(PokemonPreview *preview, u32 heapID);
 

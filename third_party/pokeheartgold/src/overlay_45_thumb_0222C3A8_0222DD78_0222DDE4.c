@@ -15,17 +15,6 @@ typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
 BOOL ov45_0222DD44(const UnkStruct_ov66_0223177C *param0);
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
-
 typedef struct UnkStruct_ov66_02231FB0_t {
     u8 unk_00;
     u32 unk_04[3];

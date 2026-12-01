@@ -1,8 +1,7 @@
 #include "global.h"
 
 #include "overlay_96_ov96_rower_work.h"
-
-s32 ov96_021EB630(void *, s32);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 void ov96_021FFB44(Ov96Obstacle *arg0);
 

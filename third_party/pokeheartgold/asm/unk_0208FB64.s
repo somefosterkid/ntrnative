@@ -28,6 +28,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _021059DC
 _021059DC:

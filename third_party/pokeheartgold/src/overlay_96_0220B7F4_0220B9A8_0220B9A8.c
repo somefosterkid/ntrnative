@@ -31,8 +31,8 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
 
     switch (p->state) {
     case 0:
-        ManagedSprite_ResetSpriteAnimCtrlState(p->spr1C);
-        ManagedSprite_SetDrawFlag(p->spr1C, 1);
+        ManagedSprite_ResetSpriteAnimCtrlState(p->sprites[3]);
+        ManagedSprite_SetDrawFlag(p->sprites[3], 1);
         PlaySE(0x8B4);
         p->state++;
         return;
@@ -41,17 +41,17 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
         if (p->cnt < 2) {
             return;
         }
-        ManagedSprite_ResetSpriteAnimCtrlState(p->spr20);
-        ManagedSprite_SetAnimateFlag(p->spr20, 0);
-        ManagedSprite_SetDrawFlag(p->spr20, 1);
-        ManagedSprite_SetDrawFlag(p->spr10, 0);
-        ManagedSprite_SetDrawFlag(p->spr14, 0);
-        ManagedSprite_SetDrawFlag(p->spr18, 0);
+        ManagedSprite_ResetSpriteAnimCtrlState(p->sprites[4]);
+        ManagedSprite_SetAnimateFlag(p->sprites[4], 0);
+        ManagedSprite_SetDrawFlag(p->sprites[4], 1);
+        ManagedSprite_SetDrawFlag(p->sprites[0], 0);
+        ManagedSprite_SetDrawFlag(p->sprites[1], 0);
+        ManagedSprite_SetDrawFlag(p->sprites[2], 0);
         p->cnt = 0;
         p->state++;
         return;
     case 2:
-        ManagedSprite_GetPositionXY(p->spr20, &v[2][1], &v[2][0]);
+        ManagedSprite_GetPositionXY(p->sprites[4], &v[2][1], &v[2][0]);
         t = v[2][0];
         d = -0x40 - t;
         d = (s32)((d + ((u32)(d >> 1) >> 0x1E)) << 0xE) >> 0x10;
@@ -68,8 +68,8 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
             p->state++;
             return;
         }
-        ManagedSprite_SetPositionXYWithSubscreenOffset(p->spr20, v[2][1], t + d, 0x100000);
-        ManagedSprite_GetPositionXYWithSubscreenOffset(p->spr28, &v[2][1], &v[2][0], 0x100000);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(p->sprites[4], v[2][1], t + d, 0x100000);
+        ManagedSprite_GetPositionXYWithSubscreenOffset(p->sprites[6], &v[2][1], &v[2][0], 0x100000);
         d = 0x110 - v[2][0];
         if (d < 0) {
             d = -d;
@@ -83,7 +83,7 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
         ov96_0220C90C(p, 6, v[2][1], v[2][0]);
         return;
     case 3:
-        ManagedSprite_GetPositionXYWithSubscreenOffset(p->spr24, &v[1][1], &v[1][0], 0x100000);
+        ManagedSprite_GetPositionXYWithSubscreenOffset(p->sprites[5], &v[1][1], &v[1][0], 0x100000);
         t = v[1][0];
         d = 0x88 - t;
         if (d < 0) {
@@ -96,7 +96,7 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
             }
             v[1][0] += step;
             ov96_0220C90C(p, 5, v[1][1], v[1][0]);
-            ManagedSprite_GetPositionXYWithSubscreenOffset(p->spr28, &v[1][1], &v[1][0], 0x100000);
+            ManagedSprite_GetPositionXYWithSubscreenOffset(p->sprites[6], &v[1][1], &v[1][0], 0x100000);
             v[1][0] += step;
             ov96_0220C90C(p, 6, v[1][1], v[1][0]);
         }
@@ -105,23 +105,23 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
             return;
         }
         {
-            ManagedSprite *tmp = p->spr24;
-            s32 tw;
-            p->spr24 = p->spr28;
-            p->spr28 = tmp;
-            tw = p->w2C;
-            p->w2C = p->w30;
-            p->w30 = tw;
+            ManagedSprite *tmp = p->sprites[5];
+            ManagedSprite *tw;
+            p->sprites[5] = p->sprites[6];
+            p->sprites[6] = tmp;
+            tw = p->sprites[7];
+            p->sprites[7] = p->sprites[8];
+            p->sprites[8] = tw;
         }
         ov96_0220C90C(p, 5, 0x28, 0x30);
         ov96_0220C90C(p, 6, 0x28, 0x88);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(p->spr20, 0x88, -8, 0x100000);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(p->sprites[4], 0x88, -8, 0x100000);
         PlaySE(0x8B5);
         p->cnt = 0;
         p->state++;
         return;
     case 4:
-        ManagedSprite_GetPositionXY(p->spr20, &v[0][1], &v[0][0]);
+        ManagedSprite_GetPositionXY(p->sprites[4], &v[0][1], &v[0][0]);
         d = -0x18 - v[0][0];
         if (d < 0) {
             d = -d;
@@ -134,18 +134,18 @@ void ov96_0220B9A8(UnkStruct_ov96_0220B9A8 *p) {
         t = v[0][0];
         if (t >= 0x70) {
             PlaySE(0x8B6);
-            ManagedSprite_SetPositionXY(p->spr20, 0x88, 0x70);
-            ManagedSprite_SetAnimateFlag(p->spr20, 1);
-            ManagedSprite_ResetSpriteAnimCtrlState(p->spr1C);
+            ManagedSprite_SetPositionXY(p->sprites[4], 0x88, 0x70);
+            ManagedSprite_SetAnimateFlag(p->sprites[4], 1);
+            ManagedSprite_ResetSpriteAnimCtrlState(p->sprites[3]);
             p->state++;
             return;
         }
-        ManagedSprite_SetPositionXYWithSubscreenOffset(p->spr20, v[0][1], t, 0x100000);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(p->sprites[4], v[0][1], t, 0x100000);
         return;
     case 5:
         p->cnt++;
         if (p->cnt >= 2) {
-            ManagedSprite_SetDrawFlag(p->spr20, 0);
+            ManagedSprite_SetDrawFlag(p->sprites[4], 0);
             ov96_0220C54C(p, 0, ov96_021E5F24(p->course), p->sel, 1);
             p->cnt = 0;
             p->state++;

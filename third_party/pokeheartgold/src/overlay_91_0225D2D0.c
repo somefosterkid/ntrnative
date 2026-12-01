@@ -1290,6 +1290,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 typedef struct AreaDataManager AreaDataManager;
 typedef struct AreaLightManager AreaLightManager;
@@ -1434,7 +1437,7 @@ void ov91_0225EED0(UnkStruct_ov115_02262E64 *param0, const UnkStruct_ov115_02262
 void ov91_0225F3A0(UnkStruct_ov115_022632C8 *param0, u32 param1, u32 param2);
 void ov91_0225EEBC(UnkStruct_ov115_02262E64 *param0, const UnkStruct_ov115_02262F50 *param1, const UnkStruct_ov115_022612BC *param2);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-SysTask *ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262E64 *param1);
+void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262E64 *param1);
 #else
 void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262E64 *param1);
 #endif

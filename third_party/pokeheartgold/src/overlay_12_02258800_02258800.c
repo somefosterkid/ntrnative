@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "sprite_resources_header.h"
 #include "filesystem_files_def.h"
 #include "unk_02013534.h"
@@ -2012,7 +2013,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {

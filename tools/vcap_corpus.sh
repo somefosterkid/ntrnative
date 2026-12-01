@@ -52,6 +52,7 @@ record() {
   rm -rf "${run:?}" "${dir:?}"
   mkdir -p "$dir"
   export BWPORT_VCAPTURE=$dir,$spec
+  export BWPORT_VCAPTURE_TAGS=${BWPORT_VCAPTURE_TAGS:-1}   # like the Mac sweeps; =0 for untagged
   export BWPORT_CFGSCRIPT="f1100:$CFG;f$((last + 10)):quit=1"
   if [ "$(uname)" = Darwin ]; then
     "$REPO/tools/mac_run.sh" --save "$save" "$run" $secs "$keys" > "$OUT/$name.log" 2>&1

@@ -5,10 +5,10 @@
 struct PokeathlonMedals;
 
 
-void ov99_021E718C(struct PokeathlonMedals *arg0);
+u16 ov99_021E718C(struct PokeathlonMedals *arg0);
 
-void ov99_021E718C(PokeathlonMedals *arg0) {
-    ov98_0221F024(arg0->args->unk4);
+u16 ov99_021E718C(PokeathlonMedals *arg0) {
+    return ov98_0221F024(arg0->args->unk4);
 }
 
 u8 ov99_021E7180(PokeathlonMedals *arg0, s32 arg1);

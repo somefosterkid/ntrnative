@@ -2,8 +2,7 @@
 
 #include "error_handling.h"
 #include "overlay_96_ov96hurdle_hud.h"
-
-void ov96_021EB564(void *param_1, s32 param_2);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 void ov96_02208840(Ov96HurdleHud *hud, s32 param_2, u32 param_3);
 

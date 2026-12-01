@@ -11,7 +11,6 @@
 #include "unk_0203A3B0.h"
 #include "overlay_96_ov96_sprite_mgr.h"
 
-s32 ov96_021EE5E0(void *);
 
 s32 ov96_021EE808(void *);
 
@@ -19,7 +18,7 @@ s32 ov96_021F84E4(UnkStruct_ov96_021F7934 *);
 
 s32 ov96_021F8728(void *);
 
-s32 ov96_021F8F0C(void *);
+void ov96_021F8F0C(struct Ov96Panel *);
 
 extern u8 ov96_0221C290;
 

@@ -10,7 +10,7 @@
 
 BOOL ov96_021EBA98(PokeathlonCourseData *arg0, u8 *arg1);
 
-s32 ov96_021EDA58(PokeathlonCourseData *);
+void ov96_021EDA58(PokeathlonCourseData *);
 BOOL ov96_021EBAFC(PokeathlonCourseData *arg0, u8 *arg1);
 
 BOOL ov96_021EBA98(PokeathlonCourseData *data, u8 *arg1) {

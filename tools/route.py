@@ -46,15 +46,26 @@ one README line. In a battle the pilot presses A and answers the forget-a-move a
               run" for the verdict, the end position, the end frame and the save bytes (the run's save.bin). With --shot the
               screen hash is printed too, as info only (animated screens make it flaky). The exit code is 1 for a DIFFERENT.
               (Legs with battles are not pinned: docs/port-worker.md)
+              The N runs start together with the first (Linux, no gdb): a leg's wall time is one run's. A run's dir lives in a
+              sibling of RUN_WORK with a name of the same length (work_slot); the first run's verdict decides what counts
+              (with --learn the repeats ran against the placeholder end and pass against the learned one). --serial-repeat:
+              one after the other, only after a first run that passed
 --skip N      the picture one frame in N (default 8; a leg flagged `noskip` stays at 1). Linux only
 --gpu         GALLIUM_DRIVER=d3d12: the game draws on the GPU through WSL's D3D12 (the default under Xvfb is llvmpipe, on the CPU). Linux only.
               11-13: the same wall time as llvmpipe (the 7 legs aspc-alder..gym-cheren at -j 1: 25-29 s both ways, -j 2: 15 s) with
               ~30% less CPU, ~0.5 s more start-up a leg; the 3x of 11-08 (71 s against 24 s) did not come back, with or without gdb
+explore       `route.py GAME explore SAVE [--to-warp ZONE | --to-npc UID | --to-trig N | --to-bg N | --to X,Z | --tok TOKENS] ... [--wf N]`: several hops of a
+              look in one run (a dump after each) and the TABLE of the final map's warps (-> zone), actors (uid, script), triggers, BG events, each
+              with the planner's view of the way; a hop that stops says where and why (tools/route_explore.py, docs/route-writer.md)
+why-stuck     `route.py GAME why-stuck SAVE TOKENS` (or `--log RUN.log`): plays the tokens, then names the blocking tile behaviour / collision /
+              rule from the pilot's tile lines, the pilot function that refused (file:line) and what to try (tools/route_why.py)
 add           `route.py GAME add "name | start | tokens | end-or-? | save" [--desc TEXT] [--comment LINE] [--from-file SPEC]`: the leg written to
               the route file, learned, repeated twice, its save + README line stored when SAME; at most ~8 lines printed
               (tools/route_add.py, docs/route-writer.md)
 state         `route.py GAME state SAVE`: what a save holds (zone + tile, badges, money, party, bag, key items/HMs, story counts), numbers
               only; `route.py GAME diff SAVE_A SAVE_B`: what changed (tools/route_state.py, docs/route-writer.md)
+tail, tokens  `route.py GAME tail [N]`: the last N (5) legs of the chain and the end save's state; `route.py GAME tokens`: a pilot token
+              cheat sheet from port/src/route_test.c's header (tools/route_tail.py, docs/route-writer.md)
 ROUTE_TRACE=1 (env, with -j 1) a table of each leg's phases and their seconds (root copy, Xvfb, gdb, exe, first frame, the
               field up, the pilot's end, teardown) after its line: where a slow leg's time went
 --remote [M]  (any command above: look, add, legs, --chain) the same run on a free slot of another machine M (auto, laptop, bd,
@@ -94,6 +105,7 @@ G:zone:N      in a leg's tokens: expanded before the run into the G:warp:Z hops 
 """
 import argparse
 import atexit
+import concurrent.futures
 import hashlib
 import os
 import re
@@ -105,6 +117,7 @@ import sys
 import threading
 import time
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -516,7 +529,23 @@ def save_waits(jobs, library):
     return waits
 
 
-def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
+def work_slot(slot):
+    """the directory a run's own files (run dir, map dump) live in: WORK for the first run of a leg, and for the runs of a
+    parallel --repeat a sibling whose name has the same length (the game's behaviour once depended on the length of the
+    paths in its environment: see run_leg's "the run's directory")"""
+    if not slot:
+        return WORK
+    ch = [c for c in "0123456789" if c != WORK.name[-1]][slot - 1]
+    return WORK.with_name(WORK.name[:-1] + ch)
+
+
+def parallel_repeat(args):
+    """--repeat's runs start together with the first run (Linux; not under gdb): the runs are the same pinned run and a leg's
+    wall time is one run's, not 1 + N. --serial-repeat: after the first run, only when it passed"""
+    return bool(args.repeat) and LINUX and not args.serial_repeat and not getattr(args, "gdb", False) and not os.environ.get("ROUTE_GDB")
+
+
+def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False, slot=0):
     """Run one leg: (verdict, where, produced save or None). st (a dict) gets the numbers --repeat and --chain compare and
     report: secs, v (the end V-blank), pos, png, save (a hash of the run's save.bin). tag names the files of a repeat's run
     apart: a repeat is the same run (the same cfgscript, no screenshot of its own, --shot's if given). Linux: the exe runs
@@ -531,7 +560,8 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
     # layout (the leg to-floccesy ended at another V-blank when its directory name was 3 characters longer): buildSeed hashed
     # 20 bytes of host stack, pointers among them (port/extern/lib/gfl/src/gf_standard.c now zeroes them). The same name
     # stays: a cheap guard should another such read turn up
-    run = WORK / f"run-{game}-{leg['name']}"
+    wdir = work_slot(slot)
+    run = wdir / f"run-{game}-{leg['name']}"
     log = WORK / f"{game}-{name}.log"
     WORK.mkdir(parents=True, exist_ok=True)
     prepare_run_dir(run, base_root(game))
@@ -576,14 +606,19 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
     # CPU 80.8 s (sd 4) against 93.6 s (sd 22), the same verdicts; set LP_NUM_THREADS to override. (An environment string of
     # another length no longer moves a leg's end V-blank: see "the run's directory" above.)
     env.setdefault("LP_NUM_THREADS", "2")
+    # Nobody hears a leg: the sound core advances its channels' timers and positions (the busy bits and ends the game reads) without
+    # making and mixing samples (port/acore ac_ch_skip: about half of a leg's game thread was that). BWPORT_ACORE_SKIP=0 sets it off.
+    env.setdefault("BWPORT_ACORE_SKIP", "1")
     # Max (ff=1) still presents up to 60 pictures a second (libntr-ios-pace.patch: at most one a display refresh), and each is
     # a full draw and swap on the frame loop's thread: ~4.4 ms on llvmpipe + Xvfb, so a third of a leg's wall time. Nobody
     # watches a leg (its shots force their frames, the pilot _exit()s), so Max presents 10 a second (BWPORT_PANELHZ: the panel
     # rate Max's present slots follow; at 100 ms a refresh no other pacing path takes it as a display link). The 7 legs
     # aspc-alder..gym-cheren, -j 1, alternating runs: 28/34 -> 22/24 s on a quiet pool, 82/68 -> 40/27 s at load ~20, the same
     # end V-blanks; --gpu 28/29 -> 25/27 s. Realtime legs keep their pace (60 fps capped: not Max). Set it to override.
+    # 1 a second (rpf2, the HG chain of 94 legs, one slot: 220 -> 139 cpu-s; --skip 32 / 64 saved less than that and
+    # nothing more on top of it; every leg's zone and v= the same): the pictures a leg needs (shots, looks) force their own.
     if LINUX and "realtime" not in leg["flags"]:
-        env.setdefault("BWPORT_PANELHZ", "10")
+        env.setdefault("BWPORT_PANELHZ", "1")
     env.pop("BWPORT_WARP_HINTS", None)
     hints = warp_hints(game, leg["pilot"])
     if hints:
@@ -613,7 +648,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
         env["GALLIUM_DRIVER"] = "d3d12"   # the game's GL on the GPU through WSL's D3D12 (the default under Xvfb: llvmpipe, on the CPU)
     # every run has a map dump at its end (and at an Md token, a hang, no path): RUN_WORK/GAME-LEG-map/, kept below unless the leg is ok
     mapdir = WORK / f"{game}-{name}-map"
-    envmap = WORK / f"{game}-{leg['name']}-map"   # what the game's environment says: the same for every run of a leg (see run above)
+    envmap = wdir / f"{game}-{leg['name']}-map"   # what the game's environment says: the same for every run of a leg (see run above)
     shutil.rmtree(envmap, ignore_errors=True)
     envmap.mkdir(parents=True)
     env["BWPORT_MAPDUMP"] = str(envmap)
@@ -628,7 +663,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
     trace("port_run returned")
     if envmap != mapdir:
         shutil.rmtree(mapdir, ignore_errors=True)
-        envmap.rename(mapdir)
+        shutil.move(str(envmap), str(mapdir))
     logf = run / "out/log.txt" if LINUX else run / "log.txt"
     text = logf.read_text(errors="replace") if logf.exists() else ""
     if logf.exists():   # the game's whole log (and gdb's backtraces) stays: RUN_WORK/GAME-LEG.game.log
@@ -650,6 +685,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
     # every line ends with the wall seconds and the game frames (V-blanks since the boot: a leg from a save starts at the load's)
     extra = f" {secs:.0f}s" + (f" wild={wild}" if wild else "")
     st.update(secs=secs, pos=pos, v=int(vb.group(1)) if vb else None, png=None, save=None)
+    st["done"] = bool(done)
     of = OPENFILES.search(text)
     st["openfiles"] = int(of.group(2)) if of else None   # the most host files the game had open at once
     if save_bin.exists():   # what --repeat compares: the save bytes the run ended with
@@ -669,6 +705,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
     out = None
     # a leg that makes a save must change save.bin (the start save was copied in; a save the keys missed leaves it as it was)
     saved = save_bin.exists() and (start == "NEWGAME" or save_bin.read_bytes() != (saves / f"{start}.bin").read_bytes())
+    st["saved"] = bool(saved)
     if leg["save"] != "-" and saved and pos == leg["end"] and done:
         out = WORK / f"{game}-{name}.save.bin"
         shutil.copy(save_bin, out)
@@ -695,7 +732,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False):
         for f in (log, WORK / f"{game}-{name}.game.log"):
             if f.exists():
                 f.replace(f.with_name(f.name.replace(".log", ".nogdb.log")))
-        v2, where2, out2 = run_leg(game, leg, args, produced, st, tag, under_gdb=True)
+        v2, where2, out2 = run_leg(game, leg, args, produced, st, tag, under_gdb=True, slot=slot)
         if again_under_gdb(v2, ""):
             return v2, where2, out2
         return verdict, where + f" (not reproduced under gdb: {v2})", None
@@ -742,6 +779,9 @@ def arg_parser():
     ap.add_argument("--repeat", type=int, default=0, metavar="N",
                     help="after its run each leg runs N more times, the same run (no screenshot of its own); prints SAME or "
                          "DIFFERENT (verdict, end position, end frame, save bytes)")
+    ap.add_argument("--serial-repeat", action="store_true",
+                    help="--repeat's runs one after the other and only when the first one passed (default on Linux: all at once, "
+                         "the first run's verdict decides what counts)")
     ap.add_argument("--skip", type=int, default=8, metavar="N",
                     help="frame skip: the picture one frame in N (default 8; a leg flagged noskip stays at 1). Linux")
     ap.add_argument("--gpu", action="store_true",
@@ -863,12 +903,24 @@ def main():
     if len(sys.argv) > 2 and sys.argv[1] in GAMES and sys.argv[2] == "add":   # one command a leg: tools/route_add.py
         import route_add
         sys.exit(route_add.main(sys.argv[1], sys.argv[3:], ROOT, SAVES, WORK, store))
+    if len(sys.argv) > 3 and sys.argv[1] in GAMES and sys.argv[2] == "why-stuck":   # why a walk stopped: tools/route_why.py
+        import route_why
+        sys.exit(route_why.main(sys.argv[1], sys.argv[3:], ROOT, SAVES, WORK, store))
+    if len(sys.argv) > 3 and sys.argv[1] in GAMES and sys.argv[2] == "explore":   # several hops of a look + the table of targets: tools/route_explore.py
+        import route_explore
+        sys.exit(route_explore.main(sys.argv[1], sys.argv[3:], ROOT, SAVES, WORK, store))
     if len(sys.argv) > 3 and sys.argv[1] in GAMES and sys.argv[2] == "look":   # a look leg without the routes file: tools/route_add.py
         import route_add
         sys.exit(route_add.look(sys.argv[1], sys.argv[3:], ROOT, SAVES, WORK, store))
     if len(sys.argv) > 3 and (sys.argv[1] in GAMES or sys.argv[1] == "pt") and sys.argv[2] in ("state", "diff"):   # a save's contents: tools/route_state.py
         import route_state
         sys.exit(route_state.main(sys.argv[1], sys.argv[2:]))
+    if len(sys.argv) > 3 and sys.argv[1] in GAMES and sys.argv[2] in ("seam", "seamcheck"):   # seam saves for parallel segments: tools/route_seam.py
+        import route_seam
+        sys.exit(route_seam.main(sys.argv[1], sys.argv[2:], ROOT, SAVES, WORK, store))
+    if len(sys.argv) > 2 and (sys.argv[1] in GAMES or sys.argv[1] == "pt") and sys.argv[2] in ("tail", "tokens"):   # tools/route_tail.py
+        import route_tail
+        sys.exit(route_tail.main(sys.argv[1], sys.argv[2:], ROOT))
     if sys.argv[1:2] == ["port"]:   # route.py port SRC DST ...: the version port (tools/route_port.py)
         import route_port
         sys.exit(route_port.main(sys.argv[2:]))
@@ -924,11 +976,15 @@ def main():
             return g, e["verdict"], (leg["name"], e["frames"], e["secs"], e["verdict"]), None
         if lc and args.chain:
             base_root(g)
+        futs, reps, learned_ok = [], [], False
         try:
             leg = zone_leg(g, leg, args, produced)   # G:zone:N tokens, expanded once for every run of the leg
         except ValueError as e:
             verdict, where, out = "no-path", str(e), None
         else:
+            reps = [(i, {}) for i in range(1, args.repeat + 1)] if parallel_repeat(args) else []
+            ex = ThreadPoolExecutor(max_workers=len(reps)) if reps else None
+            futs = [ex.submit(run_leg, g, leg, args, dict(produced), s, f"-r{i}", False, i) for i, s in reps]
             verdict, where, out = run_leg(g, leg, args, produced, st)
         st["verdict"] = verdict
         if k and verdict in lc["mod"].PASS:
@@ -940,7 +996,7 @@ def main():
         if out is not None and (args.store or args.replace):
             note = " " + store(leg["save"], out, args.replace)
         if verdict in ("off-route", "look") and args.learn:
-            f = ROOT / "tools/routes" / f"{g}.txt"
+            f = Path(os.environ.get("BWPORT_ROUTES_DIR") or ROOT / "tools/routes") / f"{g}.txt"   # the file read_legs read
             got = re.split(r" (?:\d+s|wild=|v=|png=)", where.split(" (want")[0])[0]
             lines = f.read_text().split("\n")
             for i, l in enumerate(lines):
@@ -948,6 +1004,11 @@ def main():
                     lines[i] = l.replace(f" | {leg['end']}", f" | {got}", 1)
             f.write_text("\n".join(lines))
             note += f" (end learned: {got})"
+            if futs and st.get("pos") and st.get("done") and (leg["save"] == "-" or st.get("saved")):
+                # the runs of --repeat already ran beside this one: the learned end is this run's, it passes against it
+                learned_ok = True
+                verdict, where, st["verdict"] = "ok", re.sub(r" \(want [^)]*\)", "", where), "ok"
+                leg = dict(leg, end=st["pos"])
         print(f"{g} {leg['name']}: {verdict} {where}{note}", flush=True)
         if verdict not in ("ok", "look"):   # why it failed and what to try, 1-3 lines (tools/route_triage.py)
             import route_triage
@@ -959,7 +1020,14 @@ def main():
         same = None
         if args.repeat and verdict == "ok":
             runs = [st]   # each repeat is the first run again: same keys, same cfgscript, nothing taken mid-run
-            for i in range(1, args.repeat + 1):
+            if futs:   # they ran beside the first run (parallel_repeat)
+                for (i, s), f in zip(reps, futs):
+                    s["verdict"] = f.result()[0]
+                    if s["verdict"] in ("off-route", "look") and note.endswith(")") and "end learned" in note and s.get("pos") == leg["end"] \
+                            and s.get("done") and (leg["save"] == "-" or s.get("saved")):
+                        s["verdict"] = "ok"   # a learning run's repeat: ran against the placeholder end, passes against the learned one
+                    runs.append(s)
+            for i in range(len(runs), args.repeat + 1):
                 s = {}
                 s["verdict"] = run_leg(g, leg, args, dict(produced), s, tag=f"-r{i}")[0]
                 runs.append(s)
@@ -967,13 +1035,13 @@ def main():
             last = runs[-1]
             print(f"{g} {leg['name']}: repeat x{len(runs)} " + (f"SAME {last['pos']} v={last['v']} save={last['save']}" if same else f"DIFFERENT {why}")
                   + png_info(runs), flush=True)
+        concurrent.futures.wait(futs)   # a first run that failed leaves the repeats' to finish: nothing runs on past the leg
         peaks.append((st.get("openfiles"), f"{g} {leg['name']}"))
         return g, verdict, (leg["name"], st.get("v"), st.get("secs", 0.0), verdict), same
 
     if args.chain:
         results = [one(j) for j in jobs]
     else:
-        from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=max(1, args.j)) as ex:
             results = list(ex.map(one, jobs))
     for g, v, _, same in results:

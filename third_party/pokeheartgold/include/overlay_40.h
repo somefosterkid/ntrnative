@@ -31,7 +31,7 @@ void ov40_0222FBBC(SysTask *param0, void *param1);
 
 void ov40_0222FE68(void *arg0);
 
-void ov40_0222FF64(u32 param_1, u32 param_2, ManagedSprite *param_3);
+void ov40_0222FF64(struct UnkStruct_0208C06C *param_1, int param_2, ManagedSprite *param_3);
 
 s32 ov40_022306F0(void *arg0);
 void ov40_02230738(void);
@@ -105,7 +105,7 @@ u32 ov40_0223B5B0(struct UnkStruct_0208C06C *param_1);
 s32 ov40_0223C240(void *arg0);
 s32 ov40_0223C258(struct UnkStruct_0208C06C *arg0);
 
-void ov40_0223C710(void *arg0, s32 arg1);
+void ov40_0223C710(void *arg0, s32 arg1, BOOL arg2);
 
 void ov40_0223CE64(u32 param0, enum TouchScreenButtonState param1, void *param2);
 void ov40_0223CF00(u32 param0, enum TouchScreenButtonState param1, void *param2);
@@ -123,7 +123,7 @@ s32 ov40_0223F860(void *arg0);
 s32 ov40_0223FD38(void *arg0);
 s32 ov40_0223FD50(struct UnkStruct_0208C06C *arg0);
 s32 ov40_0223FD68(void *arg0);
-s32 ov40_0223FD80(void);
+s32 ov40_0223FD80(void *arg0);
 
 s32 ov40_02240238(struct UnkStruct_0208C06C *arg0);
 
@@ -142,7 +142,7 @@ s32 ov40_0224141C(void *arg0);
 s32 ov40_02241434(void *arg0);
 s32 ov40_0224144C(void *arg0);
 s32 ov40_02241464(void *arg0);
-s32 ov40_0224147C(void);
+s32 ov40_0224147C(void *arg0);
 
 s32 ov40_022417A4(void *arg0);
 

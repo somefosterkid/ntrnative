@@ -17,8 +17,8 @@ void ov96_021EFACC(UnkStruct_ov96_021EF610 *arg0) {
     spC[2] = 0;
     spC[3] = temp_r0;
     OS_WaitVBlankIntr();
-    SetBgAffine(*((BgConfig * *)&arg0->unk_4), 7U, (MtxFx22 *)spC, 0x80, 0x60);
-    SetBgAffine(*((BgConfig * *)&arg0->unk_4), 6U, (MtxFx22 *)spC, 0x80, 0x60);
+    SetBgAffine(arg0->unk_4, 7U, (MtxFx22 *)spC, 0x80, 0x60);
+    SetBgAffine(arg0->unk_4, 6U, (MtxFx22 *)spC, 0x80, 0x60);
     if (((s32)(arg0->unk_1C)) >= 0xE) {
         arg0->unk_1C = 0;
         arg0->unk_2C = 0;

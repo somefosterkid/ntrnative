@@ -8,11 +8,10 @@ struct UnkStruct_ov61_0222C664;
 #include "pm_string.h"
 #include "render_window.h"
 #include "text.h"
+#include "overlay_39_thumb.h"
 #include "overlay_39_unk_struct_ov61_0222_c664.h"
 
-void ov39_02228B04(UnkStruct_ov61_0222C664 *arg0, MsgData *arg1, s32 arg2, u32 arg3);
-
-void ov39_02228B04(UnkStruct_ov61_0222C664 *arg0, MsgData *msgData, s32 strno, u32 textSpeed) {
+void ov39_02228B04(UnkStruct_ov61_0222C664 *arg0, MsgData *msgData, s32 strno, u32 textSpeed, u32 unused) {
     String *string;
 
     string = NewString_ReadMsgData(msgData, strno);

@@ -1,8 +1,8 @@
 #include "global.h"
 
-u8 ov112_021E98F8(void *arg0, s32 arg1, s32 arg2);
+u8 ov112_021E98F8(const void *arg0, s32 arg1, s32 arg2);
 
-u8 ov112_021E98F8(void *arg0, s32 arg1, s32 arg2) {
+u8 ov112_021E98F8(const void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
     int temp_r4;
 

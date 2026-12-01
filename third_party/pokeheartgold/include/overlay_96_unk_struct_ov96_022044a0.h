@@ -5,10 +5,18 @@
 // src/overlay_96_022044A0_022044A0.c) and 19 accesses; fields at every accessed offset, pads elsewhere.
 
 
+#include "overlay_96_ov96_02203468work.h"
+
+typedef struct UnkStruct_ov96_022044A0_c {
+    Ov96_02203468Work_Item *a;
+    u16 idx;
+    u16 val;
+} UnkStruct_ov96_022044A0_c;
+
 typedef struct UnkStruct_ov96_022044A0 {
-    void *a[12];
-    void *b[12];
-    struct { void *a; u16 idx; u16 val; } c[12];
+    Ov96_02203468Work_Item *a[12];
+    Ov96_02203468Work_Ball *b[12];
+    UnkStruct_ov96_022044A0_c c[12];
     u32 unk_C0;
     u8 unk_C4;
     u8 unk_C5;

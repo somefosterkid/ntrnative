@@ -18,9 +18,9 @@ u8 ov81_02240F18(u8);
 s32 ov81_02240F18(u8);
 #endif
 
-SysTask *ov81_02241BC8(void *);
+void ov81_02241BC8(void *);
 
-SysTask *ov81_02243220(void *);
+void ov81_02243220(void *);
 
 FS_EXTERN_OVERLAY(OVY_80);
 

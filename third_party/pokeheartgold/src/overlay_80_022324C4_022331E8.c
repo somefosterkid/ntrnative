@@ -419,6 +419,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     MsgData *msgLoader;
     u8 *script;
     MessageFormat *strTemplate;

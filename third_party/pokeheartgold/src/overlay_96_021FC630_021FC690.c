@@ -1,11 +1,8 @@
 #include "global.h"
 
-#include "sys_task.h"
+#include "heap.h"
+#include "overlay_96_ov96_effect_work.h"
 
-void Heap_Free(void *ptr);
-
-void ov96_021FC690(void *ptr);
-
-void ov96_021FC690(void *ptr) {
-    Heap_Free(ptr);
+void ov96_021FC690(Ov96EffectWork *work) {
+    Heap_Free(work);
 }

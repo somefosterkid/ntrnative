@@ -17,9 +17,10 @@
 	.public ov01_021FD378
 	.public ov01_021FD37C
 	.public ov01_021FD3E0
-	.data
+	.text
 
-	.data
+	.rodata
+	.balign 4, 0
 
 	.global ov01_02208E1C
 ov01_02208E1C: ; 0x02208E1C
@@ -30,9 +31,7 @@ ov01_02208E1C: ; 0x02208E1C
 	.word ov01_021FD3E0
 
 	.global ov01_02208E30
-ov01_02208E30:
-	.global hgasset_asm_overlay_01_021FD1B8_s_ov01_02208E30
-	.set hgasset_asm_overlay_01_021FD1B8_s_ov01_02208E30, ov01_02208E30 ; 0x02208E30
+ov01_02208E30: ; 0x02208E30
 	.word 0, 0
 	.word 0, 0
 	.word 0, 0

@@ -3,14 +3,14 @@
 #include "unk_02005D10.h"
 #include "sprite.h"
 #include "overlay_96_sprite_res_man.h"
+#include "overlay_96_unk_struct_ov96_0220_b9_a8.h"
 
-void ov96_021EAF94(Ov96SpriteSetElem *elem, u32 param1, u32 param2);
 
 void ov96_0220C844(Ov96SpriteSet *arg0, s32 arg1);
 
 void ov96_0220C8B8(ManagedSprite *arg0, s32 arg1, s32 arg2);
 
-void ov96_0220C90C(void *param_1, u32 param_2, s16 param_3, s16 param_4);
+void ov96_0220C90C(UnkStruct_ov96_0220B9A8 *param_1, u32 param_2, s16 param_3, s16 param_4);
 
 void ov96_0220C844(Ov96SpriteSet *arg0, s32 arg1) {
     s32 v2;
@@ -73,8 +73,8 @@ void ov96_0220C8B8(ManagedSprite *managedSprite, s32 arg1, s32 arg2) {
     ManagedSprite_SetDrawFlag(managedSprite, 1);
 }
 
-void ov96_0220C90C(void *param_1, u32 param_2, s16 param_3, s16 param_4) {
-    ManagedSprite_SetPositionXYWithSubscreenOffset(*(ManagedSprite **)(param_1 + param_2 * 4 + 0x10), param_3, param_4, FX32_CONST(256));
-    ManagedSprite_SetPositionXYWithSubscreenOffset(*(ManagedSprite **)(param_1 + (param_2 * 4 + 0x18)), param_3, param_4 + -0x18, FX32_CONST(256));
+void ov96_0220C90C(UnkStruct_ov96_0220B9A8 *param_1, u32 param_2, s16 param_3, s16 param_4) {
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param_1->sprites[param_2], param_3, param_4, FX32_CONST(256));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param_1->sprites[param_2 + 2], param_3, param_4 + -0x18, FX32_CONST(256));
     return;
 }

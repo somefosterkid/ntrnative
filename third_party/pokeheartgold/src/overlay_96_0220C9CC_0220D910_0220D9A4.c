@@ -5,6 +5,7 @@
 #include "pokeathlon/pokeathlon.h"
 
 #include "error_handling.h"
+#include "overlay_96_sprite_res_man.h"
 
 void ov96_021E8228(PokeathlonCourseData *param_1, u32 param_2, u32 param_3, s32 param_4, u32 param_5);
 
@@ -61,3 +62,54 @@ void ov96_0220D9A4(UnkStruct_ov96_0220E3F0_Unit *param_1, PokeathlonCourseData *
     }
     return;
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+extern s16 ov96_0221CFBC[][6];
+u32 ov96_021EB0CC(void *elem, fx32 x, fx32 y, s32 arg3, s32 arg4);
+s8 ov96_0220DAA0(UnkStruct_ov96_0220E3F0_Unit *units, s16 arg1, s32 arg2);
+
+void ov96_0220D910(UnkStruct_ov96_0220E3F0_Unit *param_1) {
+    s32 spot = (u8)((param_1->unk_40.raw << 12) >> 28);
+    s32 row = spot / 3;
+    s32 col = spot % 3;
+    s32 x;
+    s32 y;
+
+    ov96_021EB0A4(param_1->unk_4, ov96_0221CFBC[row][col * 2], ov96_0221CFBC[row][col * 2 + 1], &x, &y);
+    param_1->unk_1C.x = x << 12;
+    param_1->unk_1C.y = y << 12;
+    param_1->unk_10.x = x << 12;
+    param_1->unk_10.y = y << 12;
+    param_1->unk_34.x = 0;
+    param_1->unk_34.y = 0;
+    param_1->unk_34.z = 0;
+    param_1->unk_40.bits.unk_20 = 2;
+    param_1->unk_40.bits.unk_26 = 0;
+}
+
+s8 ov96_0220DAA0(UnkStruct_ov96_0220E3F0_Unit *units, s16 arg1, s32 arg2) {
+    s32 best = 12;
+    s32 dist[3] = { 0x100000, 0x100000, 0x100000 };
+    s32 min = 1 << 20;
+    VecFx32 diff;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if (ov96_021EB0CC(units[i].unk_4, units[i].unk_1C.x, units[i].unk_1C.y, arg1, arg2)) {
+            diff.x = 0;
+            diff.y = 0;
+            diff.z = 0;
+            diff.x = MATH_ABS((arg1 << 12) - units[i].unk_1C.x);
+            diff.y = MATH_ABS((arg2 << 12) - units[i].unk_1C.y);
+            dist[i] = VEC_Mag(&diff);
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (dist[i] < min) {
+            min = dist[i];
+            best = i;
+        }
+    }
+    return best;
+}
+#endif

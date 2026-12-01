@@ -1,4 +1,6 @@
 #include "global.h"
+#include "managed_sprite_template.h"
+#include "save_layout.h"
 #include "sys_task.h"
 #include "overlay_39_unk_struct_ov62_022349_a8.h"
 #include "overlay_40_unk_struct_ov62_02233310.h"
@@ -351,26 +353,13 @@ typedef struct SpriteSystem SpriteSystem;
 
 typedef struct SpriteManager SpriteManager;
 
-typedef struct SpriteTemplate {
-    s16 x;
-    s16 y;
-    s16 z;
-    u16 animIdx;
-    int priority;
-    int plttIdx;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    int resources[SPRITE_RESOURCE_MAX];
-    int bgPriority;
-    BOOL vramTransfer;
-} SpriteTemplate;
-
 u8 SpriteSystem_LoadPaletteBuffer(PaletteData *paletteData, enum PaletteBufferID bufferID, SpriteSystem *spriteSys, SpriteManager *spriteMan, enum NarcID narcID, int memberIdx, BOOL compressed, int paletteIdx, enum NNS_G2D_VRAM_TYPE vramType, int resourceID);
 
 BOOL SpriteSystem_LoadCellResObj(SpriteSystem *spriteSys, SpriteManager *spriteMan, enum NarcID narcID, int memberIdx, BOOL compressed, int resourceID);
 
 BOOL SpriteSystem_LoadAnimResObj(SpriteSystem *spriteSys, SpriteManager *spriteMan, enum NarcID narcID, int memberIdx, BOOL compressed, int resourceID);
 
-ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteTemplate *template);
+ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const ManagedSpriteTemplate *template);
 
 void ManagedSprite_SetAnim(ManagedSprite *managedSprite, u32 animID);
 
@@ -906,6 +895,7 @@ typedef struct PokemonSpriteTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokemonSpriteTemplate;
@@ -944,7 +934,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -1110,7 +1101,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 
@@ -1165,7 +1156,7 @@ void ov40_02237284(UnkStruct_0208C06C *param0) {
     SpriteSystem *v1;
     SpriteManager *v2;
     PaletteData *v3;
-    SpriteTemplate v4;
+    ManagedSpriteTemplate v4;
 
     v1 = param0->unk_14.unk_04;
     v2 = param0->unk_14.unk_08;
@@ -1196,18 +1187,18 @@ void ov40_02237284(UnkStruct_0208C06C *param0) {
             v4.x = 110 + ((v5 % 6) * 24);
             v4.y = 48 + ((v5 / 6) * 22);
             v4.z = 0;
-            v4.animIdx = 0;
-            v4.priority = 0;
-            v4.plttIdx = 0;
-            v4.vramType = NNS_G2D_VRAM_TYPE_2DMAIN;
+            v4.animation = 0;
+            v4.drawPriority = 0;
+            v4.pal = 0;
+            v4.vram = NNS_G2D_VRAM_TYPE_2DMAIN;
             v4.bgPriority = 0;
             v4.vramTransfer = 0;
-            v4.resources[0] = 100000 + v5;
-            v4.resources[1] = 100000;
-            v4.resources[2] = 100000;
-            v4.resources[3] = 100000;
-            v4.resources[4] = -1;
-            v4.resources[5] = -1;
+            v4.resIdList[0] = 100000 + v5;
+            v4.resIdList[1] = 100000;
+            v4.resIdList[2] = 100000;
+            v4.resIdList[3] = 100000;
+            v4.resIdList[4] = -1;
+            v4.resIdList[5] = -1;
 
             v0->unk_2B4[v5] = SpriteSystem_NewSprite(v1, v2, &v4);
             v8 = GetMonIconPaletteEx(v7, v6, v9);

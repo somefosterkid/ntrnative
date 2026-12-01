@@ -6,7 +6,8 @@
 void ov80_0222AEF8(int dummy1, int sLotoId, void *dummy2, void *battleHall);
 void ov80_0222AF3C(int dummy1, int sLotoId, void *dummy2, void *battleHall);
 
-s32 ov80_0222AF54(void *arg0);
+struct BattleHall;
+s32 ov80_0222AF54(struct BattleHall *battleHall);
 
 void ov80_0222AF84(int netID, int unused, void *trainerIDs, void *battleHall);
 void ov80_0222AFEC(int netID, int unused, void *monIndices, void *battleHall);

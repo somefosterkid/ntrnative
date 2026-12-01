@@ -25,7 +25,7 @@ void ov83_022416A0(BattleCastleSelfApp *arg0, s32 arg1, u16 arg2) {
     Pokemon *temp_r0;
     unsigned int new_var;
     new_var = arg1;
-    temp_r0 = Party_GetMonByIndex(arg0->party, ov83_02247768(arg0->numSlots));
+    temp_r0 = Party_GetMonByIndex(arg0->party, ov83_02247768(arg0->numSlots, arg1));
     SetMonData(temp_r0, 6, &arg2);
     if (arg0->selectedMonSlot == new_var) {
         ov83_02241E18(arg0);

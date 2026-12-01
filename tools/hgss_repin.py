@@ -28,7 +28,8 @@ PIN the old commit), made again from the clone at HASH by the commit step. Exit 
 5. pokehg_gen.py with the mtimes of before step 2 kept on the files whose content is the same (ninja rebuilds only what
    changed; ccache has the rest); the typedef check; ninja.
 6. The boot run (tools/port_run.py, tools/hgss_repin_keys.txt, BWPORT_HGTRACE) against the baseline, the test battle
-   (battle()), then the commit.
+   (battle()), then the commit: the vendor step, then (rp35) pokehg_gen + the configure refresh + ninja + a short boot
+   again on the vendored tree (the exe must print its `assets: IPKE: N tables` line), then the asset rows and git.
 
 The boot runs end on a GAME FRAME (port_run --frames N: the exe ends itself at V-blank N), never on a wall time: a loaded host
 reached fewer frames in the old `-t` seconds and the run read as worse. The baseline and the new run both go to --frames
@@ -69,6 +70,31 @@ class Killed(Exception):
     """SIGTERM / SIGHUP (a watchdog's timeout, a closed ssh): run()'s finally puts the aside patches back"""
 
 
+HG_TABLES = 2834        # the HG exe's asset tables (rp32 11-28); a build.ninja without hg_rom_assets.c links 178
+HG_TABLES_MIN = HG_TABLES // 2
+POST_FRAMES = 600       # the short boot after the vendor step (the tables line is printed at start)
+
+
+def asset_tables(text):
+    """The largest N of the exe's `assets: IPKE: N tables` log lines (None: no such line)."""
+    n = [int(m.group(1)) for m in re.finditer(r'^assets: IPKE: (\d+) tables', text, re.M)]
+    return max(n) if n else None
+
+
+def tables_error(text, strict=False):
+    """A message when the boot's exe loaded far fewer asset tables than expected (a stale meson configure), else ''.
+    strict: a missing `assets: IPKE` line is an error too (rp34 11-28: an exe linked without port/asmdata/hg_rom_assets.c
+    prints no line and the check passed); the pre-vendor boot is not strict, its tree has no hg_rom_assets.c yet."""
+    n = asset_tables(text)
+    if n is None and strict:
+        return ('the exe printed no `assets: IPKE: N tables` line (expected ~%d): linked without '
+                'port/asmdata/hg_rom_assets.c? touch port/meson.build, meson setup --reconfigure, ninja' % HG_TABLES)
+    if n is None or n >= HG_TABLES_MIN:
+        return ''
+    return ('the exe loaded %d asset tables (expected ~%d): stale build.ninja without port/asmdata/hg_rom_assets.c? '
+            'touch port/meson.build, meson setup --reconfigure, ninja' % (n, HG_TABLES))
+
+
 def killed(sig, _frame):
     raise Killed('killed by signal %d' % sig)
 
@@ -93,6 +119,15 @@ def post_abi():
     place, pokehg_abi.py's checkout applied it without zzabi and 150 of its 156 files failed)."""
     names = {os.path.basename(f)[len('pokeheartgold-'):-len('.patch')] for f in glob.glob(patch_path('*'))}
     return sorted(n for n in names | set(REGEN) if n > ABI)
+
+
+def dirty_generated(root):
+    """the GENERATED patches whose worktree copy differs from HEAD's: rebase() reads HEAD's, so a hand edit to one is
+    ignored unless committed (rp29: the edit of wideprotos was ignored for two runs)."""
+    r = subprocess.run(['git', '-C', root, 'status', '--porcelain', '--'] +
+                       ['port/subprojects/pokeheartgold-%s.patch' % n for n in GENERATED],
+                       stdout=subprocess.PIPE, text=True, check=True)
+    return [x[3:] for x in r.stdout.splitlines() if x]
 
 
 def patch_path(n):
@@ -144,6 +179,18 @@ def split_blocks(text):
     blocks = [(p, ''.join(lines[s:starts[k + 1][0] if k + 1 < len(starts) else len(lines)]))
               for k, (s, p) in enumerate(starts)]
     return ''.join(lines[:starts[0][0]]), blocks
+
+
+def drop_retired(text, retired):
+    """(text without the blocks of the files in `retired`, [those files]): a pin that retires upstream files (the
+    port/nonmatching copies, rp25 11-27) leaves hand-patch hunks for files that are gone; they broke the abi/compile step."""
+    head, blocks = split_blocks(text)
+    if not blocks:
+        return text, []
+    gone = [p for p, b in blocks if p in retired]
+    if not gone:
+        return text, []
+    return head + ''.join(b for p, b in blocks if p not in retired), sorted(set(gone))
 
 
 def block_hunks(block):
@@ -273,21 +320,49 @@ def drop_landed(text, landed):
     return head + ''.join(keep), got
 
 
-def parse_deps(text, builddir, work):
-    """{source: [headers]} (paths relative to work, the ones outside it left out) of `ninja -t deps`'s output."""
-    out, cur, rel = {}, None, {}
+def parse_deps(text, builddir, work, sources=None):
+    """{source: [headers]} (paths relative to work, the ones outside it left out) of `ninja -t deps`'s output.
+    The source of an entry is its first path in `sources` (a set of paths relative to work); without `sources` its first
+    path. Since the forced prefix header (port/pch/gen4_prefix.h) the first path of every entry is that header, not the
+    .c: taking the first path keyed every entry to the prefix, deps came out empty and the re-pin's casts compile (and
+    zzzdecl) analysed all 10208 files whatever had changed (fast1, 11-27: 761 s for 57 changed files)."""
+    ents, cur, rel = [], None, {}
     for line in text.splitlines():
         if not line.strip():
             cur = None
         elif not line[0].isspace():
             cur = []
+            ents.append(cur)
         elif cur is not None:
             d = line.strip()
-            p = rel.get(d) or rel.setdefault(d, os.path.relpath(os.path.normpath(os.path.join(builddir, d)), work))
-            if not cur:
-                out[p] = cur
-            cur.append(p)
-    return {s: [d for d in ds[1:] if not d.startswith('..')] for s, ds in out.items() if not s.startswith('..')}
+            cur.append(rel.get(d) or rel.setdefault(d, os.path.relpath(os.path.normpath(os.path.join(builddir, d)), work)))
+    out = {}
+    for ds in ents:
+        s = next((p for p in ds if p in sources), None) if sources else (ds[0] if ds else None)
+        if s is not None and not s.startswith('..'):
+            out[s] = [d for d in ds if d != s and not d.startswith('..')]
+    return out
+
+
+def reach_why(changed, deps, sources, top=3):
+    """Why a casts reach is what it is: 'no deps for N' (units ninja has no deps for: a fallback, not a header) and the
+    changed files that reach the most units ('include/battle/battle.h 9800'). The re-pin line says it (cov1, 11-27)."""
+    n = {}
+    for s in sources:
+        for d in (deps.get(s) or ()):
+            if d in changed:
+                n[d] = n.get(d, 0) + 1
+    parts = []
+    if not deps:
+        parts.append('no ninja deps at all: every unit analysed')
+    else:
+        nodep = sum(1 for s in sources if s not in deps)
+        if nodep:
+            parts.append('no deps for %d units' % nodep)
+    best = sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    if best:
+        parts.append('widest: ' + ', '.join('%s %d' % kv for kv in best))
+    return '; '.join(parts)
 
 
 def affected(changed, deps, sources):
@@ -403,7 +478,8 @@ class Repin:
 
     # steps
     def boot(self, d, frames):
-        """The boot run to V-blank `frames` (port_run --frames), --secs the watchdog; the verdict line."""
+        """The boot run to V-blank `frames` (port_run --frames), --secs the watchdog; the verdict line. The asset check
+        reads the exe's log of `new` (strict when the build tree has hg_rom_assets.c) and of `post` (always strict)."""
         d = os.path.join(OUT, d)
         # not rmtree(d): the test battle runs at the same time and keeps its own files in d/battle (rp15: its makedirs came
         # between this rmtree and the makedirs below: FileExistsError, or the battle's run dir deleted under it)
@@ -420,6 +496,15 @@ class Repin:
         open(os.path.join(d, 'run.txt'), 'w').write(r.stdout)
         v = ([x for x in r.stdout.splitlines() if x.strip()] or ['no output'])[-1]
         open(os.path.join(d, 'verdict.txt'), 'w').write(v + '\n')
+        if os.path.basename(d) in ('new', 'post'):    # the baseline is the old exe as it is
+            try:
+                err = tables_error(open(os.path.join(d, 'run', 'log.txt'), errors='replace').read(),
+                                   strict=os.path.basename(d) == 'post' or
+                                   os.path.exists(os.path.join(W, 'port/asmdata/hg_rom_assets.c')))
+            except OSError:
+                err = ''
+            if err:
+                raise RuntimeError(err)
         return v
 
     def battle(self, d):
@@ -499,7 +584,7 @@ class Repin:
                 self.heads[n] = split_patch(text)[0]
                 ins[n] = os.path.join(OUT, n + '.head.patch')
                 open(ins[n], 'w').write(text)
-        self.drop, self.hbad, self.hrep = set(), {}, {}
+        self.drop, self.hbad, self.hrep, self.partdrop, tried = set(), {}, {}, set(), set()
         for _ in range(6):
             self.git(W, 'checkout', '-q', '-f', '--detach', self.new)
             self.git(W, 'clean', '-fdq', '-e', '/gen', '-e', '/hbuild', '-e', '/.bwport-stamp')
@@ -526,6 +611,12 @@ class Repin:
                     more = set(FAILED_FILE.findall(r.stdout)) - bad - self.drop
                     if not more:
                         raise RuntimeError('git apply %s: %s' % (n, r.stdout[-2000:]))
+                    first = {f for f in more if (n, f) not in tried}
+                    tried |= {(n, f) for f in more}
+                    if first:       # per hunk first: a file keeps the hunks that still apply
+                        more = set(self.split_failing(ins[n], first)) | (more - first)
+                        if not more:
+                            continue
                     bad |= more
                 if not os.path.exists(ins[n]):
                     continue
@@ -583,6 +674,68 @@ class Repin:
         return '%d landed IDs (%d by trailer), %d blocks dropped%s' % (
             len(landed), n_tr, len(gone), '; partly landed (hunk by hunk): ' + part if part else '')
 
+    def retired(self):
+        """Drops the hand-patch blocks of files the new pin no longer has (they were in the old pin: a block that creates
+        its file is not touched) and lists them. REGEN patches are made again later. zhostfix too (tl2 11-27: rp26 had to
+        --zdrop 8 hunks of retired files by hand); the block's other files stay, the zcheck step judges the rest."""
+        def has(rev, f):
+            return not subprocess.call(['git', '-C', DECOMP, 'cat-file', '-e', '%s:%s' % (rev, f)],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        out = []
+        for p in sorted(glob.glob(patch_path('*'))):
+            n = os.path.basename(p)[len('pokeheartgold-'):-len('.patch')]
+            if n in REGEN:
+                continue
+            text = open(p).read()
+            paths = sorted({f for f, _ in split_blocks(text)[1]})
+            retired = {f for f in paths if has(self.old, f) and not has(self.new, f)}
+            new, gone = drop_retired(text, retired)
+            if gone:
+                open(p, 'w').write(new)
+                self.hdrop.setdefault(n, 'kept')
+                out += ['%s:%s' % (n, f) for f in gone]
+                for f in gone:
+                    self.say('%s: dropped the block of %s (retired upstream)' % (n, f))
+        return '%d blocks dropped%s' % (len(out), ': ' + ' '.join(out) if out else '')
+
+    def empties(self):
+        """Deletes the hand patches left with no hunk (zhostfix after --zdrop took the last one: git apply fails on a head
+        with no hunk, rp29) and lists them."""
+        gone = []
+        for p in sorted(glob.glob(patch_path('*'))):
+            n = os.path.basename(p)[len('pokeheartgold-'):-len('.patch')]
+            if n in GENERATED or not G4.patch_empty(p):
+                continue
+            os.remove(p)
+            self.hdrop[n] = 'deleted'
+            gone.append(n)
+            self.say('%s: no hunk left: patch deleted' % n)
+        return '%d deleted%s' % (len(gone), ': ' + ' '.join(gone) if gone else '')
+
+    def split_failing(self, ins, files):
+        """The generated patch file `ins`, whose `files` fail to apply on W: each of them keeps the hunks that apply (a
+        hunk upstream has, or that FAILS, goes: tl3 11-28, rp29: a whole header block was dropped for one stale hunk and
+        sub_02037030 stayed int in the header against a uintptr_t definition). The files with no hunk left are returned
+        (dropped whole as before); the protos step derives the dropped hunks again."""
+        head, parts = split_patch(open(ins).read())
+        whole, partly = [], []
+        for f in sorted(files):
+            if f not in parts:
+                whole.append(f)
+                continue
+            hs = self.hunks(parts[f])
+            bad = [s for s, _, _, v in hs if v != 'applies']
+            if len(bad) == len(hs) or not bad:
+                whole.append(f)
+                continue
+            parts[f] = zdrop(parts[f], bad)[0]
+            partly.append('%s (%d of %d hunks dropped)' % (f, len(bad), len(hs)))
+            self.partdrop.add(f)
+        if partly:
+            open(ins, 'w').write(head + ''.join(parts.values()))
+            self.say('%s: only the failing hunks dropped: %s' % (os.path.basename(ins), '; '.join(partly)))
+        return whole
+
     def hunks(self, body):
         """[('PATH:LINE' (zdrop()'s spec), the block's Handover-IDs, hunk, 'applies' | 'upstream has' | 'FAILS')] of one
         file's diff (each of its blocks with its own header) on W as it is."""
@@ -603,10 +756,17 @@ class Repin:
     def prune(self, body):
         """A partly landed block on W: (the block without its hunks upstream has, or '' when none is left; None when a
         hunk FAILS: a person reads it)."""
-        hs = self.hunks(body)
-        if any(v == 'FAILS' for *_, v in hs):
-            return None
-        return zdrop(body, [s for s, _, _, v in hs if v != 'applies'])[0]
+        specs = []
+        for _, b in split_blocks(body)[1]:
+            hs = self.hunks(b)
+            if hs and hs[0][-1] == 'upstream has':
+                # rp27: the block's head hunk is upstream, so is the block: its other hunks (a trailing #endif) go too
+                specs += [s for s, *_ in hs]
+                continue
+            if any(v == 'FAILS' for *_, v in hs):
+                return None
+            specs += [s for s, _, _, v in hs if v != 'applies']
+        return zdrop(body, specs)[0]
 
     def hand_report(self, n):
         """Hand patch n, hunk by hunk, on W as it is now (11-15, hg36: hk404 rewrote half of widepointers3's context and
@@ -687,14 +847,14 @@ class Repin:
     def casts(self):
         import pokehg_cc as C
         changed = set(self.git(DECOMP, 'diff', '--name-only', self.old, self.new).split())
-        changed |= self.drop | self.tsv
+        changed |= self.drop | self.tsv | self.partdrop
         snap = json.load(open(os.path.join(OUT, 'mtimes.json')))      # the generated headers (message IDs, .naix)
         changed |= {'gen/' + p for p, (h, t) in G4.snapshot(os.path.join(W, 'gen')).items()
                     if snap.get('gen/' + p, [None])[0] != h}
         t = time.time()
         r = self.sh(['ninja', '-C', BUILD, '-t', 'deps'], check=False)
-        deps = parse_deps(r.stdout, os.path.join(ROOT, BUILD), W) if not r.returncode else {}
         srcs = [os.path.relpath(s, W) for s in C.sources()]
+        deps = parse_deps(r.stdout, os.path.join(ROOT, BUILD), W, set(srcs)) if not r.returncode else {}
         todo = affected(changed, deps, srcs) if deps else srcs
         # the cache only when few units are reached (hg_unitcache.cache_wanted): otherwise the old path, no -M keys
         use_cache = bool(deps) and UC.cache_wanted(len(todo), len(srcs))
@@ -746,8 +906,10 @@ class Repin:
         t2 = time.time()
         self.sh([sys.executable, 'tools/pokehg_widen.py', '--casts', cc], log='widen_casts.log')
         n = self.fold()
-        return '%d changed files reach %d of %d C files (%.0f s); compiled in %.0f s (%d failed; unit cache %s, %d hits), widened %d files' % (
-            len(changed), len(todo), len(srcs), t1 - t, t2 - t1, failed, 'on' if use_cache else 'off: reach too wide', hits, len(n))
+        why = reach_why(changed, deps, srcs) if len(todo) * 2 > len(srcs) else ''
+        return '%d changed files reach %d of %d C files%s (%.0f s); compiled in %.0f s (%d failed; unit cache %s, %d hits), widened %d files' % (
+            len(changed), len(todo), len(srcs), ' [%s]' % why if why else '', t1 - t, t2 - t1, failed,
+            'on' if use_cache else 'off: reach too wide', hits, len(n))
 
     def meson(self):
         self.sh(['meson', 'setup', '--reconfigure', BUILD, 'port'], log='meson.log')
@@ -797,7 +959,8 @@ class Repin:
 
     def fsview(self):
         """zfsview made again: pokehg_fsview.py's diff on the tree with zhostfix applied too."""
-        self.sh(['git', '-C', W, 'apply', '--index', '--whitespace=nowarn', patch_path(HAND)])
+        if not G4.patch_empty(patch_path(HAND)):
+            self.sh(['git', '-C', W, 'apply', '--index', '--whitespace=nowarn', patch_path(HAND)])
         before = self.state()
         self.sh([sys.executable, 'tools/pokehg_fsview.py', '--build', os.path.join(ROOT, BUILD)], log='fsview.log')
         body = self.diff(before, self.state())
@@ -865,36 +1028,99 @@ class Repin:
         self.typedefs = r.stdout.splitlines()
         return 'typedef check: %d' % len(self.typedefs)
 
+    def refresh(self):
+        """Reconfigure when the generators added port/asmdata or port/nonmatching files after the meson step (rp32:
+        stale build.ninja, no hg_rom_assets object, an exe with 178 asset tables instead of 2834). True when it did."""
+        import port_wraps as PW
+        if not PW.hg_list_pending(os.path.join(ROOT, BUILD)):
+            return False
+        self.sh(['meson', 'setup', '--reconfigure', BUILD, 'port'], log='meson2.log')
+        return True
+
     def ninja(self):
+        self.refresh()
         r = self.sh(['nice', '-n', '10', 'ninja', '-k', '0', '-j', JOBS, '-C', BUILD, 'bwport'], log='ninja.log',
                     check=False)
-        self.errors = [x[:250] for x in r.stdout.splitlines() if x.startswith('FAILED') or ': error:' in x][:40]
+        if not self.errors_of(r) and self.refresh():     # the build itself wrote the list: configure again, build the rest
+            r = self.sh(['nice', '-n', '10', 'ninja', '-k', '0', '-j', JOBS, '-C', BUILD, 'bwport'], log='ninja.log',
+                        check=False)
+        self.errors = self.errors_of(r)
         steps = re.findall(r'^\[(\d+)/(\d+)\]', r.stdout, re.M)
         return 'exit %d, %s steps' % (r.returncode, steps[-1][1] if steps else 0) if r.returncode or self.errors \
             else 'ok, %s steps' % (steps[-1][1] if steps else 0)
+
+    @staticmethod
+    def errors_of(r):
+        return [x[:250] for x in r.stdout.splitlines() if x.startswith('FAILED') or ': error:' in x][:40]
+
+    def asset_rows(self):
+        """port/asset_rows_fnv.tsv again from the ROMs (tools/port_assets.py fnv): a pin that adds or moves an hg/ss
+        asset row changes its signature and the PC build stops ("no line for hg's rows") until it is rewritten. Goes
+        into the re-pin's commit; a missing ROM is said in the summary (the file is left as it is)."""
+        tsv = 'port/asset_rows_fnv.tsv'
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/port_assets.py'), 'fnv'], cwd=ROOT,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+        if r.returncode:
+            self.lines.append('asset_rows_fnv.tsv NOT refreshed (port_assets.py fnv exit %d: %s)' % (
+                r.returncode, r.stdout.strip().splitlines()[-1][:150] if r.stdout.strip() else ''))
+            return
+        n = self.git(ROOT, 'diff', '--numstat', '--', tsv).split()
+        self.git(ROOT, 'add', '--', tsv)
+        self.lines.append('asset_rows_fnv.tsv refreshed (%s lines changed)' % (
+            int(n[0]) + int(n[1]) if len(n) >= 2 and n[0].isdigit() and n[1].isdigit() else 0))
+
+    def post_vendor(self):
+        """rp35 11-28 (rp34's tool gap): the vendored tree has port/asmdata/hg_rom_assets.c (hg_assets fills it from the
+        ROM at vendor time) which the boot's tree lacked. The build tree again from it (HGSS_SRC / HGSS_REV, which made
+        pokehg_gen.py and meson's runs of it take the decomp clone again, are out of the environment meanwhile: first
+        try, the tree came out the same), the stale configure refreshed (port_wraps), ninja, then a short boot whose
+        exe must print its asset tables (a missing line is an error)."""
+        saved = {k: os.environ.pop(k) for k in ('HGSS_SRC', 'HGSS_REV') if k in os.environ}
+        try:
+            self.sh([sys.executable, 'tools/pokehg_gen.py', '--mtimes', os.path.join(OUT, 'mtimes.json')], log='gen3.log')
+            self.say('post-vendor ninja: ' + self.step('ninja', self.ninja))
+            if self.errors:
+                raise RuntimeError('the build after the vendor step failed: ' + '; '.join(self.errors[:3]))
+            self.step('post-boot', self.boot, 'post', POST_FRAMES)
+            shutil.rmtree(os.path.join(OUT, 'post'), ignore_errors=True)
+        finally:
+            os.environ.update(saved)
 
     def commit(self, run):
         subj = self.git(DECOMP, 'log', '-1', '--format=%s', self.new).strip()
         import hg_vendor
         hg_vendor.vendor(DECOMP, self.new)   # the new pin's tree (its own working copy: W stays as built)
+        self.asset_rows()     # rp36 11-28: before the post-vendor build (a pin that moves an asset row stops asset_rows.c)
+        self.post_vendor()
         msg = os.path.join(OUT, 'commit.txt')
         open(msg, 'w').write('HGSS: re-pin to hgss-port %s (%s)\n\ntools/hgss_repin.py:\n%s\nWorker: %s\n' % (
             self.new[:9], subj[:120], '\n'.join('  ' + x for x in self.lines), self.worker))
         self.git(ROOT, 'add', '-A', SUB, *[os.path.relpath(patch_path(n), ROOT) for n in GENERATED + late_names()
                                      if os.path.exists(patch_path(n))])
+        # cov1 11-27: hand edits to any patch made before the run (rp25's compile.patch fix) go in the same commit
+        self.git(ROOT, 'add', '-u', '--', 'port/subprojects/*.patch')
         for n in getattr(self, 'hdrop', {}):    # hand patches hand_upstream() rewrote or deleted
-            self.git(ROOT, 'add', '-A', '--', os.path.relpath(patch_path(n), ROOT))
+            if os.path.exists(patch_path(n)):    # rp30: `add -A -- GONE` is fatal once `add -u` staged the deletion
+                self.git(ROOT, 'add', '-A', '--', os.path.relpath(patch_path(n), ROOT))
         self.git(ROOT, 'commit', '-q', '-F', msg)
         return self.git(ROOT, 'rev-parse', '--short', 'HEAD').strip()
 
     def run(self):
         self.say('re-pin %s -> %s' % (self.old[:9], self.new[:9]))
+        for x in dirty_generated(ROOT):
+            self.say('WARNING: %s is modified in the worktree: the re-pin reads the generated patches from git HEAD, so '
+                     'that edit is IGNORED (and rewritten by this run) unless you commit it first' % x)
         gone = missing_patches(ROOT)
         if gone:    # rpz1 11-15: a run killed while they were aside; the next one said "0 of 0 files apply"
             raise RuntimeError('%s missing: a re-pin killed halfway left it aside (build/hgss_repin/*.aside.patch); '
                                '`git checkout -- %s`, then run again' % (' '.join(gone), ' '.join(gone)))
-        self.step('baseline', self.baseline)
+        # fast1 11-27: the baseline boot run (+ battle) needs only the exe of the old pin, which nothing replaces before the ninja step:
+        # it runs alongside the generator steps instead of 200-600 s in front of them (kept baselines take no time either way)
+        import concurrent.futures as cf
+        bpool = cf.ThreadPoolExecutor(1)
+        base_fut = bpool.submit(self.step, 'baseline', self.baseline)
         self.step('handover', self.handovers)
+        self.step('retired', self.retired)
         if self.zdrop and os.path.exists(patch_path(HAND)):
             text, dropped, unused = zdrop(open(patch_path(HAND)).read(), self.zdrop)
             open(patch_path(HAND), 'w').write(text)
@@ -903,6 +1129,7 @@ class Repin:
                 self.say('zhostfix: --zdrop dropped %s' % x)
             if unused:
                 self.say('zhostfix: --zdrop matched nothing: %s' % ' '.join(unused))
+        self.step('empties', self.empties)
         json.dump(G4.snapshot(W), open(os.path.join(OUT, 'mtimes.json'), 'w'))
         late, aside = late_names(), []
         try:
@@ -928,6 +1155,7 @@ class Repin:
             for n in aside:
                 shutil.copyfile(os.path.join(OUT, n + '.aside.patch'), patch_path(n))
         self.step('zhostfix', self.zcheck)
+        self.step('empties', self.empties)
         if self.zbad:
             for f, e in self.zbad.items():
                 self.say('  FAIL %s: %s' % (f, ' | '.join(x for x in e if not x.startswith(('hunks ', 'ZDROP ')))[:300]))
@@ -967,6 +1195,8 @@ class Repin:
         if self.typedefs:
             self.say('\n'.join('  ' + x for x in self.typedefs[:20]))
             return 3
+        base_fut.result()       # the old exe is run: ninja may replace it now (a baseline failure raises here)
+        bpool.shutdown()
         self.step('ninja', self.ninja)
         if self.errors:
             self.say('\n'.join('  ' + x for x in self.errors))

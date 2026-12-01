@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "sprite_resources_header.h"
 
 #include "constants/heap.h"
@@ -688,19 +689,12 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 
 void ov01_021F06EC(UnkStruct_ov5_021DE47C *param0, UnkStruct_ov5_021DE5A4 *param1);

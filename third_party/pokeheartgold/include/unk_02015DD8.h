@@ -3,9 +3,12 @@
 
 #include "global.h"
 
-void *sub_02015F8C(s32 *arg0);
+struct SoftwareSprite;
+struct SoftwareSpriteTemplate;
 
-s32 sub_02015FCC(void *arg0);
+struct SoftwareSprite *sub_02015F8C(const struct SoftwareSpriteTemplate *template);
+
+NNSG2dSVec2 sub_02015FCC(struct SoftwareSprite *sprite);
 
 NNSGfdTexKey sub_02016170(NNSG2dCharacterData *charsData);
 NNSGfdPlttKey sub_02016184(int paletteSlot);

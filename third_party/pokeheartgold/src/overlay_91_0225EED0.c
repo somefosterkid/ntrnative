@@ -31,10 +31,12 @@ typedef struct {
 void ov91_0225F05C(const UnkStruct_ov115_02262F50 *param0, const UnkStruct_ov115_022612BC *param1, u32 param2, UnkStruct_ov115_02262DC4 *param3);
 
 void ov91_0225EED0(UnkStruct_ov115_02262E64 *param0, const UnkStruct_ov115_02262F50 *param1, const UnkStruct_ov115_022612BC *param2, u16 param3, u16 param4);
+struct UnkStruct_ov115_02260D78_t;
+typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
 BOOL ov91_0225EF70(UnkStruct_ov115_02262E64 *param0);
 
-SysTask *ov91_0225F010(SysTaskFunc callback, void *param, u32 priority);
-SysTask *ov91_0225F008(SysTaskFunc callback, void *param, int priority);
+void ov91_0225F010(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262DC4 *param1);
+void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262DC4 *param1);
 
 void ov91_0225EED0(UnkStruct_ov115_02262E64 *param0, const UnkStruct_ov115_02262F50 *param1, const UnkStruct_ov115_022612BC *param2, u16 param3, u16 param4) {
     UnkStruct_ov115_02262DC4 v0, v1;
@@ -81,6 +83,6 @@ BOOL ov91_0225EF70(UnkStruct_ov115_02262E64 *param0) {
     return 0;
 }
 
-SysTask *ov91_0225F008(SysTaskFunc callback, void *param, int priority) {
-    return ov91_0225F010(callback, param, priority);
+void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262DC4 *param1) {
+    ov91_0225F010(param0, param1);
 }

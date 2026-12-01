@@ -1435,7 +1435,7 @@ void BattleController_SetMoveAnimation(BattleSystem *battleSystem, BattleContext
         if (ctx->movePower) {
             animation->power = ctx->movePower;
         } else {
-            animation->power = ctx->trainerAIData.moveData[move].power;
+            animation->power = ctx->trainerAIData.moveTable[move].power;
         }
 
         animation->friendship = ctx->battleMons[attacker].friendship;

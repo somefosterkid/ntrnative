@@ -154,7 +154,7 @@ def step_cost(grid, p, q, dirn):
     return 1 if cls == "." else 300 if cls == "L" else COST[cls]
 
 
-def blocker_text(d, path, game, zone):
+def blocker_text(d, path, game, zone, surfing=False):
     """(what blocks, the suggestion) for blockers()'s path"""
     kinds = []
     for cls, _ in path:
@@ -177,6 +177,10 @@ def blocker_text(d, path, game, zone):
         return (f"only a one-way ledge leads there (entered the wrong way at {cells[0][0]},{cells[0][1]})",
                 "a ledge is jumped one way only: go round it (another warp or side), or come from the other side first")
     if cls == "~":
+        if surfing:   # the player already surfs (F:surf done / "already surfing"): the water is not what blocks
+            return (f"water ({len(cells)} tiles) on the shortest way, but the player already surfs: the water here is cut off",
+                    "the water region is split by walls, whirlpools (F:whirlpool) or a waterfall (F:waterfall), or the shore is not entered "
+                    "from here: `route.py --full-map`; BWPORT_MAPDUMP_H=x0,z0,x1,z1 lists heights and pass bits; try a shore tile on the water's other side")
         return f"water ({len(cells)} tiles) is in the way", "needs Surf: a TOOL GAP unless the leg has it (story.py GAME who-sets flag ... for the HM)"
     if cls == "?":
         return "the way goes through tiles not loaded yet", "walk closer with G:X,Z (a tile near the target) first, then the token"
@@ -270,7 +274,9 @@ def classify_no_path(game, leg, why, tok, logs, d):
         return f"{tok}: no free tile to stand on next to the target{reach}", "it stands in a niche or behind a counter: G:X,Z next to it, or :nota; the dump grid around it"
     path = blockers(d, goals)
     if path:
-        what, tip = blocker_text(d, path, game, zone)
+        text = logs.get("game") or logs.get("log") or ""
+        surfing = bool(re.search(r"already surfing|pilot: F:surf\S* done", text))
+        what, tip = blocker_text(d, path, game, zone, surfing)
         return f"{tok}: {what}{reach}", tip.replace("GAME", game).replace(" Z", f" {zone}")
     return f"{tok}: unreachable: no way to it in the loaded grid{reach}", "the dump's grid: where the walls are; a gate/door the story opens (story.py " + game + f" who-warps {zone})"
 

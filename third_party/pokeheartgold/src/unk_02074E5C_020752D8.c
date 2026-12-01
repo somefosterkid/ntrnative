@@ -1,4 +1,5 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
 
 #include "unk_020379A0.h"
 #include "bg_window.h"
@@ -14,18 +15,6 @@ s32 sub_020752D8(u8 *arg0);
 
 struct FieldBattleDTO;
 struct SavePalPad;
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    SavePalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 void sub_0207530C(int param0, int param1, void *param2, void *commState);
 
 s32 sub_020752D8(u8 *arg0) {

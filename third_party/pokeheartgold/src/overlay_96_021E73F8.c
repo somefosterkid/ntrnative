@@ -22,7 +22,7 @@ BOOL ov96_021E73F8(PokeathlonCourseData *data, u8 *unused) {
     SaveApricornBox *saveApricornBox;
     u32 size;
 
-    (*(s32(**)(PokeathlonCourseData *, s32))((u8 *)data->state + 0xC))(data, 0);
+    data->state->funcs[3](data, 0);
     if (data->heapAllocPtr4 != NULL) {
         GF_AssertFail();
     }

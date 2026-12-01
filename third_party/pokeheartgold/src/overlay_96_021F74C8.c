@@ -12,9 +12,9 @@ void ov96_021F74C8(UnkStruct_ov96_021F74A4 *ptr) {
     Heap_Free(ptr);
 }
 
-void ov96_021F74D0(UnkStruct_ov96_021F74A4 *arg0, void *arg1, s32 arg2);
+void ov96_021F74D0(UnkStruct_ov96_021F74A4 *arg0, Ov96SpriteMgr *arg1, s32 arg2);
 
-void ov96_021F74D0(UnkStruct_ov96_021F74A4 *arg0, void *arg1, s32 arg2) {
+void ov96_021F74D0(UnkStruct_ov96_021F74A4 *arg0, Ov96SpriteMgr *arg1, s32 arg2) {
     void *v0;
     s32 v2;
     UnkStruct_ov96_021F74A4_Entry *v1;

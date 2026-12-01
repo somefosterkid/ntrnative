@@ -2,6 +2,7 @@
 
 #include "error_handling.h"
 #include "math_util.h"
+#include "overlay_96_unk_struct_ov96_022044a0.h"
 
 float _d2f(void);
 
@@ -27,46 +28,6 @@ void ov96_02204320(s32 param_1, VecFx32 *param_2);
 
 s32 ov96_0220472C(s32 param_1, void *param_2, void *param_3);
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 f10;
-    u16 f14;
-    s16 f16;
-    u8 pad18;
-    u8 f19;
-} UnkStruct_ov96_022044A0_sub1;
-
-typedef struct {
-    u8 pad0[0xc];
-    s32 state;
-    VecFx32 pos;
-    VecFx32 vel;
-    u8 pad28[0x44 - 0x28];
-    u16 cnt;
-    u16 lvl;
-} UnkStruct_ov96_022044A0_sub2;
-
-typedef struct {
-    UnkStruct_ov96_022044A0_sub1 *a;
-    u16 idx;
-    u16 val;
-} UnkStruct_ov96_022044A0_sub3;
-
-typedef struct {
-    UnkStruct_ov96_022044A0_sub1 *a[12];
-    UnkStruct_ov96_022044A0_sub2 *b[12];
-    UnkStruct_ov96_022044A0_sub3 c[12];
-    u32 unk_C0;
-    u8 unk_C4;
-    u8 unk_C5;
-    u8 unk_C6;
-    u8 unk_C7;
-    u8 unk_C8;
-    u8 unk_C9;
-    u8 unk_CA;
-    u8 pad_CB[1];
-} UnkStruct_ov96_022044A0;
-
 extern VecFx32 ov96_0221CA30[];
 
 void ov96_022044A0(UnkStruct_ov96_022044A0 *p, u8 param_2, u8 param_3, s32 param_4);
@@ -76,14 +37,14 @@ void ov96_022044A0(UnkStruct_ov96_022044A0 *p, u8 param_2, u8 param_3, s32 param
     s32 n;
     u32 r;
     float f;
-    UnkStruct_ov96_022044A0_sub3 *pc[12];
-    UnkStruct_ov96_022044A0_sub3 *res[9];
+    UnkStruct_ov96_022044A0_c *pc[12];
+    UnkStruct_ov96_022044A0_c *res[9];
     VecFx32 dir;
     s32 q;
 
-    if (LCRandom() % 51 + p->a[param_3]->f16 <= 120 && p->b[param_3]->cnt < 4) {
+    if (LCRandom() % 51 + p->a[param_3]->unk_16 <= 120 && p->b[param_3]->unk_44 < 4) {
         if (p->b[param_3]->state == 0) {
-            p->b[param_3]->cnt = 1;
+            p->b[param_3]->unk_44 = 1;
             p->b[param_3]->state = 2;
             p->b[param_3]->pos = ov96_0221CA30[param_3];
             return;
@@ -91,15 +52,15 @@ void ov96_022044A0(UnkStruct_ov96_022044A0 *p, u8 param_2, u8 param_3, s32 param
         if (p->b[param_3]->state != 2) {
             GF_AssertFail();
         }
-        p->b[param_3]->cnt++;
-        if (p->b[param_3]->cnt <= 1) {
-            p->b[param_3]->lvl = 0;
-        } else if (p->b[param_3]->cnt <= 2) {
-            p->b[param_3]->lvl = 1;
-        } else if (p->b[param_3]->cnt <= 3) {
-            p->b[param_3]->lvl = 2;
+        p->b[param_3]->unk_44++;
+        if (p->b[param_3]->unk_44 <= 1) {
+            p->b[param_3]->unk_46 = 0;
+        } else if (p->b[param_3]->unk_44 <= 2) {
+            p->b[param_3]->unk_46 = 1;
+        } else if (p->b[param_3]->unk_44 <= 3) {
+            p->b[param_3]->unk_46 = 2;
         } else {
-            p->b[param_3]->lvl = 3;
+            p->b[param_3]->unk_46 = 3;
         }
         return;
     }
@@ -107,12 +68,12 @@ void ov96_022044A0(UnkStruct_ov96_022044A0 *p, u8 param_2, u8 param_3, s32 param
         p->c[i].a = p->a[i];
         p->c[i].idx = i;
         r = LCRandom();
-        q = p->a[i]->f14 / 20;
+        q = p->a[i]->unk_14 / 20;
         p->c[i].val = q + (s32)r % 21;
-        if (p->a[i]->f19 == 1) {
+        if (p->a[i]->unk_19 == 1) {
             p->c[i].val++;
         }
-        p->c[i].val += (120 - p->a[i]->f16) / 20;
+        p->c[i].val += (120 - p->a[i]->unk_16) / 20;
     }
     for (i = 0; i < 12; i++) {
         pc[i] = &p->c[i];
@@ -126,8 +87,8 @@ void ov96_022044A0(UnkStruct_ov96_022044A0 *p, u8 param_2, u8 param_3, s32 param
         VEC_Subtract(&ov96_0221CA30[(u8)res[sel]->idx], src, &dir);
         VEC_Normalize(&dir, &dir);
         ov96_02204320(3, &dir);
-        ov96_02204320((u8)p->a[param_3]->f10, &dir);
-        f = (float)param_4 / 40.0 + ((float)p->a[param_3]->f16 / 50.0 + (float)(LCRandom() % 51));
+        ov96_02204320((u8)p->a[param_3]->unk_10, &dir);
+        f = (float)param_4 / 40.0 + ((float)p->a[param_3]->unk_16 / 50.0 + (float)(LCRandom() % 51));
         if ((double)f > 2.0) {
             f = 2.0f;
         } else if ((double)f < 1.0) {

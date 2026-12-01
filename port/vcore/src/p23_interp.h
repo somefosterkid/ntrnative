@@ -156,6 +156,16 @@ int vc_ip_texwrap_on(void);
  * order within 12 world units), from BWPORT_INTERP_RESTPX (p23_interp.c rest_jumped) */
 extern int vc_ip_restpxon;
 int vc_ip_restpx_on(void);
+/* vc_ip_groupcam_on: 1 (default) or 0 = a D two signatures unique in both frames voted for is a rigid group even when the camera's
+ * motion explains them as lists leaving and entering the view, from BWPORT_INTERP_GROUPCAM (p23_interp.c ident_pair's rule 2) */
+extern int vc_ip_groupcamon;
+int vc_ip_groupcam_on(void);
+/* vc_ip_moved_off: 1 when list l of frame r, moved by the affine (da, dt) (r's camera space to o's: v x da + dt, a 4x3 matrix's rows),
+ * would be outside o's view under o's projection with the list's projection hash: every vertex beyond one clip plane (what
+ * vc_ip_list_seen calls not seen), or every vertex in front (w > 0) and the convex hull of their screen points off the screen past a
+ * corner (below for some, left for the rest: vc_ip_list_seen calls that seen); 0 when it would not, or the projection is not in o, or it
+ * is singular */
+int vc_ip_moved_off(const VC_IpRec *r, const VC_IpList *l, const VC_IpRec *o, const double *da, const double *dt);
 void vc_ip_free(VC_IpRec *r);
 /* runs the geometry engine over s's command stream and leaves the vertices in s->p23.rec (copy with vc_ip_take) */
 void vc_ip_record(struct VCoreState *s);
@@ -250,13 +260,17 @@ int vc_ip_cut_id(const VC_IpRec *a, const VC_IpRec *b, const int *map, const u8 
  * sprite (both lists of one owner and instance, VC_IP_TAG_SPRITE) is held on both axes when its state (the image) or any texcoord differs,
  * else blended: the tag says what a cell step is, no threshold (M4's rule, after the rule above: before M5 in vc_ip_state; with
  * BWPORT_INTERP_STATE=0 not applied: M3). */
-/* pstep: the pair before's nstep (2 ints per list of b, or NULL), nstep: out, 2 ints per list of a (zeroed by the caller): a big list's
- * axis step that is the same as in the pair before is a steady scroll and is not held */
+/* pstep: the pair before's nstep (2 ints per list of b, or NULL), nstep: out, 2 ints per list of a (zeroed by the caller; every uniform
+ * step of a big list's axis): a big list's axis step that is the same as in the pair before is a steady scroll and is not held; one
+ * that is no cell but differs from the pair before's moving step by thr or more, both the short way across a wrap, is a restart and
+ * is held (vc_ip_restart_on: 1 default, 0 = blended as before, from BWPORT_INTERP_RESTART) */
 void vc_ip_texhold(const VC_IpRec *a, const VC_IpRec *b, const int *map, u8 *texhold, int thr, double maxpx, const int *pstep,
                    int *nstep);
 /* pass this as pstep for the first pair after a cut or an unpaired keyframe: there is no pair before to say the scroll is steady, and
  * holding its first step (8 texels at once) shows one jump of a scroll that then runs blended. (NULL holds, for one-pair tools.) */
 extern const int vc_ip_nostep[1];
+extern int vc_ip_restarton;
+int vc_ip_restart_on(void);
 
 /* ---- M4: state and kinds (docs/interp-sweep.md m4; INTERP-ARCH 3.2, 3.3, 3.5). vc_ip_state_on: 1 (default) or 0 = M3, from
  * BWPORT_INTERP_STATE (-1 = not read yet): with it off nothing below runs and vc_ip_windows makes no VC_IP_SWAP ---- */

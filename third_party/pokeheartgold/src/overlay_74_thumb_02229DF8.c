@@ -3,8 +3,9 @@
 #include "heap.h"
 #include "unk_02037C94.h"
 #include "unk_02033AE0.h"
+#include "overlay_74_mystery_gift_link.h"
 
-extern void *ov74_0223D0A4;
+extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
 void ov74_02229DF8(void);
 

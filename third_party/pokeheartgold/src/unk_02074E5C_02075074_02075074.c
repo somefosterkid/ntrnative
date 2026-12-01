@@ -1,4 +1,6 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
+#include "save_layout.h"
 
 #include "wild_encounter.h"
 #include "constants/heap.h"
@@ -913,7 +915,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -1109,19 +1111,6 @@ typedef struct CaptureAttempt {
     u16 nickname[11];
     u16 pokeballItemID;
 } CaptureAttempt;
-
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    SavePalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 
 BOOL sub_02037030(int cmd, const void *data, int size);
 

@@ -865,6 +865,7 @@ void vc_n_post_rows(VCoreState *s, int phase, int y0, int y1) {
   }
 
   if (!aa || F->src == NULL) return;
+  int inner = vc_aa_inner_on(); /* p19's rule: an unmarked edge pixel with no 4-neighbour behind stays as drawn */
   for (int y = y0; y < y1; y++)
     for (int x = 0; x < W; x++) {
       size_t i = (size_t)y * W + x;
@@ -873,6 +874,7 @@ void vc_n_post_rows(VCoreState *s, int phase, int y0, int y1) {
       u32 a = F->cov[i] > 31 ? 31 : F->cov[i];
       if (F->mark[i] | F->thick[i]) a = smooth ? edge_a0(fine, a) : 16; /* Smooth edges: the marked pixel by its coverage */
       u32 p = F->src[i], under = 0, udep = F->depth[i];
+      int behind = 0;
       for (int k = 0; k < 4; k++) {
         int nx = x + dxs[k], ny = y + dys[k];
         if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
@@ -880,8 +882,10 @@ void vc_n_post_rows(VCoreState *s, int phase, int y0, int y1) {
         if (F->depth[j] > udep) {
           udep = F->depth[j];
           under = F->src[j];
+          behind = 1;
         }
       }
+      if (!behind && !(F->mark[i] | F->thick[i]) && inner) continue;
       u32 ua = VC_A5(under);
       if (ua == 0) {
         F->out[i] = (p & 0xFFFFFF) | (a << 24);

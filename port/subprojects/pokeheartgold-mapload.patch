@@ -1,0 +1,256 @@
+pokeheartgold-mapload.patch (docs/speed-options.md): the next maps' models whole in the frame the loader asks for them.
+The DS reads a map's model 0xE000 bytes a task tick, then binds its texture and sets up its render object a tick each
+(ov01_021F6620, the model task); at the port's faster speeds the map can come into view before that (the clear colour
+where its ground belongs). With BWPORT_MAPLOAD_SYNC on (the default; port/src/map_load.c) ov01_021F676C reads, binds and
+sets up the model (the area's map animation too) when it starts the task, ov01_021F4BE8 gives it the outdoor light the
+finish step gives it, and it is drawn from then on; the task still runs the DS's ticks before it ends, so the BDHC task
+(which waits for it), the pair's second map and the loaded callback keep the DS's frames (the DS reads the map's props
+and permissions when the load starts too; the props are drawn with the model, from the start). A texture not yet in VRAM
+at the start is bound by the DS's bind step. =0: the DS's load, the game's own code unchanged. BWPORT_MAPLOAD_CHECK=1 logs each map in view whose model is not drawn
+(MapLoadManager_PortCheckView, from MapLoadManager_RenderLoadedMaps). BWPORT_RNGLOG=1 (port/src/rng_log.c) logs
+LCRandom's and MTRandom's draws per V-blank, for A/B runs of the switch.
+
+diff --git a/include/overlay_01_021F4704.h b/include/overlay_01_021F4704.h
+--- a/include/overlay_01_021F4704.h
++++ b/include/overlay_01_021F4704.h
+@@ -23,6 +23,9 @@
+     BOOL *loading;
+     struct FieldSystemUnkSubCC *areaMapAnimation;
+     int bytesRead;
++    // bw-port: the model was read, bound and set up when the task started (ov01_021F676C, port/src/map_load.c,
++    // BWPORT_MAPLOAD_SYNC); the task's steps then only keep the DS's pace for what waits on it. 2: its texture was bound
++    BOOL portLoaded;   // then too (1: not yet in VRAM then, the DS's bind step binds it)
+ } MapModelLoadTask;
+ 
+ void ov01_021F477C(MapLoadSlot *slot);
+diff --git a/src/overlay_01_021F4704_021F635C_021F6620_021F6620.c b/src/overlay_01_021F4704_021F635C_021F6620_021F6620.c
+--- a/src/overlay_01_021F4704_021F635C_021F6620_021F6620.c
++++ b/src/overlay_01_021F4704_021F635C_021F6620_021F6620.c
+@@ -42,7 +42,9 @@
+             var_r0 = 1;
+         }
+         task->state = var_r0;
+-        NARC_ReadFile(task->narc, (u32)var_r5, (u8 *)*task->modelFile + task->bytesRead);
++        if (!task->portLoaded) {
++            NARC_ReadFile(task->narc, (u32)var_r5, (u8 *)*task->modelFile + task->bytesRead);
++        }
+         task->bytesRead = (s32)(task->bytesRead + var_r5);
+         return;
+     case 1:
+@@ -54,7 +56,9 @@
+         } else {
+             var_r6 = 1;
+         }
+-        NARC_ReadFile(task->narc, (u32)var_r5_2, (u8 *)*task->modelFile + temp_r2);
++        if (!task->portLoaded) {
++            NARC_ReadFile(task->narc, (u32)var_r5_2, (u8 *)*task->modelFile + temp_r2);
++        }
+         if (var_r6 != 0) {
+             task->state = 2U;
+             return;
+@@ -63,12 +67,17 @@
+         return;
+     case 2:
+         temp_r0_2 = task->texture;
+-        if ((temp_r0_2 != NULL) && (GF3dRender_ResTexIsLoaded(temp_r0_2) == 1)) {
++        if ((temp_r0_2 != NULL) && task->portLoaded != 2 && (GF3dRender_ResTexIsLoaded(temp_r0_2) == 1)) {
+             GF3dRender_BindModelSet(*task->modelFile, task->texture);
+         }
+         task->state = 3U;
+         return;
+     case 3:
++        // bw-port: set up when the task started (ov01_021F676C)
++        if (task->portLoaded) {
++            task->state = 5U;
++            return;
++        }
+         temp_r0_3 = NNS_G3dGetMdlSet(*task->modelFile);
+         if (temp_r0_3->dict.numEntry != 1) {
+             GF_AssertFail();
+diff --git a/src/overlay_01_021F4704_021F635C_021F676C.c b/src/overlay_01_021F4704_021F635C_021F676C.c
+--- a/src/overlay_01_021F4704_021F635C_021F676C.c
++++ b/src/overlay_01_021F4704_021F635C_021F676C.c
+@@ -4,6 +4,22 @@
+ #include "overlay_01_021F4704.h"
+ #include "sys_task_api.h"
+ 
++#include "error_handling.h"
++#include "field/overlay_01_02204004.h"
++#include "gf_3d_render.h"
++
++// bw-port (port/src/map_load.c, docs/speed-options.md): the next maps' models whole in the frame the loader asks for them, so
++// the ground is drawn before it comes into view at the faster port speeds. The DS reads a model 0xE000 bytes a task tick
++// (ov01_021F6620), then binds its texture and sets up its render object a tick each; the BDHC (heights) task waits for
++// that task to end, and the pair's second map waits for both. With BWPORT_MAPLOAD_SYNC on (the default) the read, the
++// bind and the setup (the area's map animation too) all happen here, the model is drawn from now on (with the outdoor light
++// the finish step gives it: ov01_021F4BE8), and the task still takes the DS's ticks before it says it is done: the BDHC, the
++// pair's second map and the loaded callback keep the DS's frames (the DS reads props and permissions at the start too). =0: DS load
++int PortMapLoad_Sync(void);
++unsigned long long PortMapLoad_Clock(void);
++void PortMapLoad_LogLoad(const char *game, unsigned frame, unsigned id, unsigned size, int calls, unsigned long long t0);
++s32 sub_02054E20(s32);
++
+ SysTask *ov01_021F676C(NARC *narc, u32 modelNo, int modelSize, NNSG3dRenderObj *renderObj, NNSG3dResFileHeader **modelFile, NNSG3dResTex *texture, struct FieldSystemUnkSubCC *areaMapAnimation, BOOL *modelLoaded, BOOL *loading) {
+     MapModelLoadTask *task;
+ 
+@@ -20,5 +36,35 @@
+     *modelLoaded = 0;
+     task->loading = loading;
+     task->cancel = 0;
++    task->portLoaded = FALSE;
++    if (PortMapLoad_Sync()) {
++        unsigned long long t0 = PortMapLoad_Clock();
++        NNSG3dResMdl *model;
++
++        NARC_ReadFile(narc, (u32)modelSize, *modelFile);
++        task->portLoaded = TRUE;
++        if (texture != NULL && GF3dRender_ResTexIsLoaded(texture) == 1) {
++            GF3dRender_BindModelSet(*modelFile, texture);
++            task->portLoaded = 2;
++        }
++        if (NNS_G3dGetMdlSet(*modelFile)->dict.numEntry != 1) {
++            GF_AssertFail();
++        }
++        model = NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(*modelFile), 0);
++        if (model == NULL) {
++            GF_AssertFail();
++        }
++        NNS_G3dRenderObjInit(renderObj, model);
++        if (renderObj->anmMat != NULL) {
++            GF_AssertFail();
++        }
++        renderObj->anmMat = NULL;
++        if ((ov01_02204698(areaMapAnimation) != 0) && (sub_02054E20(modelNo) == 0)) {
++            ov01_02204678(areaMapAnimation, renderObj);
++        }
++        *modelLoaded = 1;
++        // the DS's ticks to the drawn model: the reads (0xE000 each), the bind, the setup
++        PortMapLoad_LogLoad("gen4", OS_GetVBlankCount(), modelNo, (unsigned)modelSize, (modelSize + 0xE000 - 1) / 0xE000 + 2, t0);
++    }
+     return SysTask_CreateOnMainQueue(ov01_021F6620, task, 1U);
+ }
+diff --git a/src/overlay_01_021F4704_021F4A50.c b/src/overlay_01_021F4704_021F4A50.c
+--- a/src/overlay_01_021F4704_021F4A50.c
++++ b/src/overlay_01_021F4704_021F4A50.c
+@@ -9,8 +9,11 @@
+ #include "safari_zone.h"
+ #include "overlay_01_021F4704.h"
+ #include "overlay_01_021FB04C.h"
++#include "overlay_01_021FB878.h"
+ 
++void ov01_021EA3B0(NNSG3dResMdl *model);
+ 
++
+ u16 ov01_021F4A50(u32 *header, MapLoadManager *mapLoadManager, MapMatrix *map_matrix, LoadedMap *map, s32 map_no, s32 arg5, s32 arg6) {
+     u16 v0;
+ 
+@@ -96,6 +99,10 @@
+     slot->tasks.modelLoading = slot->tasks.modelLoading + 1;
+     texture = AreaDataManager_GetMapTexture(areaDataManager);
+     slot->modelTask = ov01_021F676C(mapLoadManager->narc, modelNo, header[1], &map->renderObj, &map->modelFile, texture, mapLoadManager->areaMapAnimation, &map->modelLoaded, &slot->tasks.modelLoading);
++    // bw-port: a model set up at once (ov01_021F676C, BWPORT_MAPLOAD_SYNC) gets now the outdoor light the finish step gives it
++    if (map->modelLoaded == 1 && ov01_021FBA00(areaDataManager) == 1) {
++        ov01_021EA3B0(NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(map->modelFile), 0));
++    }
+     if (loadBdhc != 0) {
+         slot->tasks.bdhcLoading = slot->tasks.bdhcLoading + 1;
+         slot->bdhcTask = ov01_021FB308(mapLoadManager->narc, header[2], map->bdhc, &slot->tasks.bdhcLoading, &map->bdhcBuffer, &slot->tasks.modelLoading);
+diff --git a/src/overlay_01_021F4704_021F613C.c b/src/overlay_01_021F4704_021F613C.c
+--- a/src/overlay_01_021F4704_021F613C.c
++++ b/src/overlay_01_021F4704_021F613C.c
+@@ -28,12 +28,70 @@
+     }
+ }
+ 
++int PortMapLoad_CheckOn(void);
++void PortMapLoad_CheckBegin(const char *game, unsigned frame, const int *cam43, const int *proj44, int px, int py, int pz);
++int PortMapLoad_CheckBlock(int bx, int bz, int x0, int z0, int x1, int z1, int state);
++void PortMapLoad_CheckView(int wx0, int wz0, int wx1, int wz1, int tile);
++
++// bw-port (BWPORT_MAPLOAD_CHECK, port/src/map_load.c): each real map of the matrix within two maps of the player's whose ground
++// square is in this frame's view: drawn (its model loaded), loading (in a slot, not loaded yet) or outside the loaded maps
++static void MapLoadManager_PortCheckView(const MapLoadManager *mapLoadManager) {
++    const VecFx32 *pos = mapLoadManager->tracking.target;
++    const fx32 span = 32 * 16 * FX32_ONE;
++    int wx0 = 0x7fffffff, wz0 = 0x7fffffff, wx1 = -0x7fffffff, wz1 = -0x7fffffff;
++    int pmx, pmz, mx, mz;
++    u8 i;
++
++    if (mapLoadManager->tracking.enabled != TRUE || pos == NULL) {
++        return;
++    }
++    PortMapLoad_CheckBegin("gen4", OS_GetVBlankCount(), (const int *)NNS_G3dGlbGetCameraMtx(), (const int *)NNS_G3dGlbGetProjectionMtx(), pos->x, pos->y, pos->z);
++    pmx = pos->x / span;
++    pmz = pos->z / span;
++    for (mz = pmz - 2; mz <= pmz + 2; mz++) {
++        for (mx = pmx - 2; mx <= pmx + 2; mx++) {
++            int index, state = 2;
++
++            if (mx < 0 || mz < 0 || mx >= mapLoadManager->width || mz >= mapLoadManager->height) {
++                continue;
++            }
++            index = mx + mz * mapLoadManager->width;
++            if (GetMapModelNo((u32)index, mapLoadManager->mapMatrix) == 0xFFFF) {
++                continue;
++            }
++            for (i = 0; i < 4; i++) {
++                if (mapLoadManager->maps[i]->matrixIndex == index) {
++                    state = mapLoadManager->maps[i]->modelLoaded == TRUE ? 0 : 1;
++                    break;
++                }
++            }
++            PortMapLoad_CheckBlock(mx, mz, mx * span, mz * span, (mx + 1) * span, (mz + 1) * span, state);
++        }
++    }
++    for (i = 0; i < 4; i++) {
++        int index = mapLoadManager->maps[i]->matrixIndex;
++
++        if (index != -1) {
++            int x0 = (index % mapLoadManager->width) * span, z0 = (index / mapLoadManager->width) * span;
++
++            wx0 = x0 < wx0 ? x0 : wx0;
++            wz0 = z0 < wz0 ? z0 : wz0;
++            wx1 = x0 + span > wx1 ? x0 + span : wx1;
++            wz1 = z0 + span > wz1 ? z0 + span : wz1;
++        }
++    }
++    PortMapLoad_CheckView(wx0, wz0, wx1, wz1, 16 * FX32_ONE);
++}
++
+ void MapLoadManager_RenderLoadedMaps(const MapLoadManager *mapLoadManager, ModelAttributes *const modelAttrs) {
+     for (u8 i = 0; i < 4; i++) {
+         if (mapLoadManager->maps[i]->matrixIndex != -1) {
+             MapLoadManager_RenderLoadedMap(i, mapLoadManager, modelAttrs);
+         }
+     }
++    if (PortMapLoad_CheckOn()) {
++        MapLoadManager_PortCheckView(mapLoadManager);
++    }
+ }
+ 
+ void ov01_021F61DC(fx32 objectPositionX, fx32 objectPositionZ, int *tileX, int *tileZ) {
+diff --git a/src/math_util.c b/src/math_util.c
+--- a/src/math_util.c
++++ b/src/math_util.c
+@@ -67,9 +67,13 @@
+     sLCRNG_State = seed;
+ }
+ 
++// bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
++void PortRngLog(unsigned value);
++
+ u16 LCRandom(void) {
+     sLCRNG_State *= 1103515245;
+     sLCRNG_State += 24691;
++    PortRngLog(sLCRNG_State / 65536);
+     return sLCRNG_State / 65536;
+ }
+ 
+@@ -115,6 +119,7 @@
+     val ^= (val << 15) & 0xefc60000;
+     val ^= val >> 18;
+ 
++    PortRngLog(val);
+     return val;
+ }
+ 

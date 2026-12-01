@@ -5,11 +5,11 @@
 
 u8 ov99_021E7180(void *, s32);
 
-void *ov99_021E728C(void *, u32 *, s32, s32);
+void *ov99_021E728C(void *, u32 *);
 
-void ov99_021E72C0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void ov99_021E72C0(void *arg0);
 
-void ov99_021E72C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void ov99_021E72C0(void *arg0) {
     u32 sp0;
     s32 temp_r1;
     s32 temp_r3;
@@ -19,7 +19,7 @@ void ov99_021E72C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 var_r7;
     u8 *sum;
 
-    *((void **)&((PokeathlonMedals *)arg0)->speciesOrder) = ov99_021E728C(arg0, &sp0, arg2, arg3);
+    *((void **)&((PokeathlonMedals *)arg0)->speciesOrder) = ov99_021E728C(arg0, &sp0);
     var_r7 = 0;
     if (var_r7 < sp0) {
         var_r6 = var_r7;

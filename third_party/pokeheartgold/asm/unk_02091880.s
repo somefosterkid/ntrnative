@@ -16,6 +16,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 _02106944:
 	.global hgasset_asm_unk_02091880_s__02106944
@@ -130,8 +131,6 @@ _021069B6:
 	.short 0
 
 sECMenu_Misc:
-	.global hgasset_asm_unk_02091880_s_sECMenu_Misc
-	.set hgasset_asm_unk_02091880_s_sECMenu_Misc, sECMenu_Misc
 	.short EC_WORD_UNION_BATTLE_TOWER
 	.short EC_WORD_UNION_CHAT
 	.short EC_WORD_UNION_COLOSSEUM
@@ -155,7 +154,7 @@ sECMenu_Misc:
 	.short EC_WORD_UNION_UNION
 	.short EC_WORD_UNION_VOICE_CHAT
 	.short EC_WORD_UNION_WI_FI
-	.short 0
+	.short 0xFFFF
 
 _02106A14:
 	.global hgasset_asm_unk_02091880_s__02106A14
@@ -252,8 +251,6 @@ sECMenu_TrendySayings:
 	.short 0xFFFF
 
 sECMenu_Greetings:
-	.global hgasset_asm_unk_02091880_s_sECMenu_Greetings
-	.set hgasset_asm_unk_02091880_s_sECMenu_Greetings, sECMenu_Greetings
 	.short EC_WORD_PEOPLE_ADULT
 	.short EC_WORD_PEOPLE_ALLY
 	.short EC_WORD_PEOPLE_AUNT
@@ -287,7 +284,7 @@ sECMenu_Greetings:
 	.short EC_WORD_PEOPLE_UNCLE
 	.short EC_WORD_PEOPLE_WHO
 	.short EC_WORD_PEOPLE_YOU
-	.short 0
+	.short 0xFFFF
 
 _02106B00:
 	.global hgasset_asm_unk_02091880_s__02106B00
@@ -330,8 +327,6 @@ _02106B00:
 	.short 0
 
 sECMenu_People:
-	.global hgasset_asm_unk_02091880_s_sECMenu_People
-	.set hgasset_asm_unk_02091880_s_sECMenu_People, sECMenu_People
 	.short EC_WORD_TRAINER_ACE_CARD
 	.short EC_WORD_TRAINER_ATTACK
 	.short EC_WORD_TRAINER_BATTLE
@@ -370,7 +365,7 @@ sECMenu_People:
 	.short EC_WORD_TRAINER_VICTORY
 	.short EC_WORD_TRAINER_WEAK
 	.short EC_WORD_TRAINER_WINS
-	.short 0
+	.short 0xFFFF
 
 _02106B96:
 	.global hgasset_asm_unk_02091880_s__02106B96
@@ -969,8 +964,6 @@ _02106F98:
 
 	.global sECMenuSpecs
 sECMenuSpecs:
-	.global hgasset_asm_unk_02091880_s_sECMenuSpecs
-	.set hgasset_asm_unk_02091880_s_sECMenuSpecs, sECMenuSpecs
 	.word ECMenuBuild_Pokemon, sECMenu_Pokemon_AtoL, 0
 	.word ECMenuBuild_Pokemon, sECMenu_Pokemon_MtoZ, 0
 	.word ECMenuBuild_Move, sECMenu_Move_AtoL, 0
@@ -1522,8 +1515,6 @@ sECMenu_Lifestyle:
 	.short 0xFFFF
 
 sECMenu_Feelings:
-	.global hgasset_asm_unk_02091880_s_sECMenu_Feelings
-	.set hgasset_asm_unk_02091880_s_sECMenu_Feelings, sECMenu_Feelings
 	.short EC_WORD_LIFESTYLE_ADVENTURE
 	.short EC_WORD_LIFESTYLE_ANIME
 	.short EC_WORD_LIFESTYLE_ANNIVERSARY
@@ -1628,7 +1619,7 @@ sECMenu_Feelings:
 	.short EC_WORD_LIFESTYLE_WORK
 	.short EC_WORD_LIFESTYLE_WORLD
 	.short EC_WORD_LIFESTYLE_YESTERDAY
-	.short 0
+	.short 0xFFFF
 
 _02107590:
 	.global hgasset_asm_unk_02091880_s__02107590
@@ -1862,8 +1853,6 @@ _02107664:
 	.short 0
 
 sECMenu_TypesAndAbilities:
-	.global hgasset_asm_unk_02091880_s_sECMenu_TypesAndAbilities
-	.set hgasset_asm_unk_02091880_s_sECMenu_TypesAndAbilities, sECMenu_TypesAndAbilities
 	.short EC_WORD_ABILITY(ABILITY_ADAPTABILITY)
 	.short EC_WORD_ABILITY(ABILITY_AFTERMATH)
 	.short EC_WORD_ABILITY(ABILITY_AIR_LOCK)
@@ -2002,7 +1991,7 @@ sECMenu_TypesAndAbilities:
 	.short EC_WORD_ABILITY(ABILITY_WATER_VEIL)
 	.short EC_WORD_ABILITY(ABILITY_WHITE_SMOKE)
 	.short EC_WORD_ABILITY(ABILITY_WONDER_GUARD)
-	.short 0
+	.short 0xFFFF
 
 _02107864:
 	.global hgasset_asm_unk_02091880_s__02107864

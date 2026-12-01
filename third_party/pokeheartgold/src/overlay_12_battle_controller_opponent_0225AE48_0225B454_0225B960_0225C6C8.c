@@ -74,7 +74,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -150,7 +151,7 @@ void ov07_02234A20(BattlerSpriteContext *battlerSpriteCtx, enum HeapID heapID);
 
 Pokepic *ov12_022612A4(BattleSystem *battleSys, PokepicManager *monSpriteMan, void *spriteTemplate, int x, int y, int z, int yOffset, int height, int xOffset, int shadowSize, int battler, SpriteAnimFrame *animFrames, PokemonSpriteCallback *callback);
 
-s32 ov12_02261B80(BattleSystem *, void *, u32 *, MoveAnimation *);
+s32 ov12_02261B80(BattleSystem *, void *, struct BattleAnimSystem *, MoveAnimation *);
 
 s32 ov12_02261CA8(BattleSystem *, void *, BattlerSpriteContext *, int);
 
@@ -166,8 +167,8 @@ void ov12_0225C6C8(SysTask *arg0, void *arg1) {
     BattlerSpriteContext spA4;
     MoveAnimation sp4C;
     PokepicManager *temp_r5_2;
-    u32 *temp_r0;
-    u32 *temp_r5;
+    struct BattleAnimSystem *temp_r0;
+    struct BattleAnimSystem *temp_r5;
     u8 temp_r1;
     u8 temp_r1_2;
     u8 temp_r1_3;

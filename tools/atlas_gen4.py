@@ -123,11 +123,20 @@ def parse_events4(b):
     return bg, npcs, warps, trigs, p == len(b) or not any(b[p:])
 
 
-def chunk_walk4(b, attr):
-    """the 32 x 32 tiles of a land data file, True where the collision bit is clear (None: not a land data file)."""
+def chunk_attrs4(b, attr):
+    """the 32 x 32 attribute words of a land data file (None: not a land data file). HGSS (attr 0x14): the header's
+    u16 at 0x12 is the size of an extra section between the header and the attributes (magic 0x1234 at 0x10)."""
+    if attr == 0x14 and len(b) >= 0x14:
+        attr += struct.unpack_from("<H", b, 0x12)[0]
     if len(b) < attr + 0x800:
         return None
-    return [not t >> 15 for t in struct.unpack_from("<1024H", b, attr)]
+    return struct.unpack_from("<1024H", b, attr)
+
+
+def chunk_walk4(b, attr):
+    """the 32 x 32 tiles of a land data file, True where the collision bit is clear (None: not a land data file)."""
+    a = chunk_attrs4(b, attr)
+    return None if a is None else [not t >> 15 for t in a]
 
 
 def build4(rom, game, arc_path, matrix_edges):

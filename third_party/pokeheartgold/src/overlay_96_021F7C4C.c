@@ -4,8 +4,8 @@
 
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 #include "sprite_system.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB5BC(void *param_1);
 
 void ov96_021F87D0(void *param_1);
 

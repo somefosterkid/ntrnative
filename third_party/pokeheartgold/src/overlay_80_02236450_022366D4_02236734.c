@@ -17,9 +17,9 @@ extern const u16 ov80_0223C048[];
 
 void ov80_02229EF4(void *param_1, s32 param_2, NarcId param_3);
 
-u32 ov80_02236734(u8 *battleTower, FrontierMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID);
+u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID);
 
-u32 ov80_02236734(u8 *battleTower, FrontierMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID) {
+u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID) {
     u16 monData[8];
     u32 friendship;
     u32 personality;
@@ -29,7 +29,7 @@ u32 ov80_02236734(u8 *battleTower, FrontierMon *dto, u16 setID, u32 otID, u32 gi
     int count;
     int ability;
 
-    MI_CpuFill8(dto, 0, sizeof(FrontierMon));
+    MI_CpuFill8(dto, 0, sizeof(BattleTowerMon));
     ov80_02229EF4(monData, setID, (NarcId)(ov80_02236AF0(battleTower[0xf])));
 
     dto->species = monData[0];

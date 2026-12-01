@@ -4,23 +4,23 @@
 #include "constants/heap.h"
 #include "bg_window.h"
 #include "overlay_80_brightness_fade_task.h"
-#include "overlay_01_unk_struct_ov83_0223_d9_ec.h"
+#include "linear_interpolation_task.h"
 
 s32 ov80_0223AD5C(s32, s32);
 
 void ov80_0223ADA4(SysTask *arg0, void *arg1);
 
-void ov80_0223ADB8(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3);
+void ov80_0223ADB8(LinearInterpolationTaskS32 *param0, fx32 param1, fx32 param2, int param3);
 
 void ov80_0223ADA4(SysTask *task, void *arg1) {
     ov80_0223AD5C(*((s32 *)&((BrightnessFadeTask *)arg1)->screen), *(s32 *)arg1);
     SysTask_Destroy(task);
 }
 
-void ov80_0223ADB8(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3) {
-    param0->unk_00 = param1;
-    param0->unk_04 = param1;
-    param0->unk_08 = param2 - param1;
-    param0->unk_10 = param3;
-    param0->unk_0C = 0;
+void ov80_0223ADB8(LinearInterpolationTaskS32 *param0, fx32 param1, fx32 param2, int param3) {
+    param0->currentValue = param1;
+    param0->startValue = param1;
+    param0->delta = param2 - param1;
+    param0->numSteps = param3;
+    param0->currentStep = 0;
 }

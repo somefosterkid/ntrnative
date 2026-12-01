@@ -22,6 +22,7 @@
 #include "overlay_49_unk_struct_ov70_0225f350.h"
 #include "overlay_49_unk_struct_ov70_0225_dee8_t.h"
 #include "overlay_49_unk_struct_ov70_0226_c6f8.h"
+#include "overlay_49_plaza_api.h"
 
 struct G3DPipelineBuffers;
 struct MsgData;
@@ -41,11 +42,7 @@ struct UnkStruct_ov70_022630A4_t;
 struct UnkStruct_ov70_02269204_t;
 struct UnkStruct_ov70_0226C6F8_t;
 typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
-typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
-typedef struct UnkStruct_ov70_02260AD4_t UnkStruct_ov70_02260AD4;
 typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
-typedef struct UnkStruct_ov70_022630A4_t UnkStruct_ov70_022630A4;
 typedef struct UnkStruct_ov70_02269204_t UnkStruct_ov70_02269204;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 void ov49_0225B178(UnkStruct_ov70_0225EFD4 *param0, u16 param1, u16 param2, u16 param3, u16 param4);

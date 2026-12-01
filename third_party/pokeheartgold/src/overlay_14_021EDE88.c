@@ -16,14 +16,14 @@ s32 ov14_021E765C(void *);
 s32 ov14_021E7F4C(void *);
 s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 nextState);
 s32 ov14_021F08F0(void *);
-void ov14_021EDF08(void *arg0);
+int ov14_021EDF08(void *arg0);
 s32 ov14_021F6678(void *, s32);
 s32 ov14_021F685C(void *, u32, s32, s32);
 s32 ov14_021F2A18(UnkStruct_ov14_boxsys *, s32, s32);
 
 s32 ov14_021E9518(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EDE88(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EDE88(UnkStruct_ov14_boxapp *arg0) {
     u8 py[2];
 
     PlaySE(0x5EAU);
@@ -35,14 +35,14 @@ void ov14_021EDE88(UnkStruct_ov14_boxapp *arg0) {
     ov14_021F08F0(arg0);
     ov14_021E765C(arg0);
     ov14_021E7F4C(((u8 *)arg0->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E9518, 0x56);
+    return ov14_021F0234(arg0, ov14_021E9518, 0x56);
 }
 
 s32 ov14_021E95B4(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EDF08(void *arg0) {
+int ov14_021EDF08(void *arg0) {
     ov14_021E8328(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0);
-    ov14_021F0234(arg0, ov14_021E95B4, 0x52);
+    return ov14_021F0234(arg0, ov14_021E95B4, 0x52);
 }
 
 s32 ov14_021EDF28(UnkStruct_ov14_boxapp *arg0) {

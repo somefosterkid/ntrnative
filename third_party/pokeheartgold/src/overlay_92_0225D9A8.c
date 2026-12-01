@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "overlay_92.h"
+#include "overlay_92_unk_struct_ov116_02262a8c.h"
 #include "constants/heap.h"
 #include "field/overlay_01_021FB878.h"
 #include "filesystem.h"
@@ -10,76 +11,20 @@
 #include "sys_task.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-s32 sub_02018030(s32, s32, s32, s32);
 
-typedef union {
-    struct {
-        f32 val1_00;
-        f32 val1_04;
-        f32 val1_08;
-        f32 val1_0C;
-    };
-    f32 val2[4];
-} UnkUnion_ov116_02266FEC;
-typedef union {
-    struct {
-        f32 val1_00;
-        f32 val1_04;
-        f32 val1_08;
-        f32 val1_0C;
-        f32 val1_10;
-        f32 val1_14;
-        f32 val1_18;
-        f32 val1_1C;
-        f32 val1_20;
-        f32 val1_24;
-        f32 val1_28;
-        f32 val1_2C;
-        f32 val1_30;
-        f32 val1_34;
-        f32 val1_38;
-        f32 val1_3C;
-    };
-    f32 val2[4][4];
-    f32 val3[16];
-} UnkUnion_ov116_022671EC;
-enum RotationAxis {
-    ROTATION_AXIS_X = 0,
-    ROTATION_AXIS_Y,
-    ROTATION_AXIS_Z,
-    ROTATION_AXIS_COUNT
-};
-void sub_020181B0(Field3dObject *obj, Field3dModel *model);
-void sub_020182A0(Field3dObject *obj, BOOL visible);
-void sub_020182A8(Field3dObject *obj, fx32 x, fx32 y, fx32 z);
-void sub_020182C4(Field3dObject *obj, fx32 x, fx32 y, fx32 z);
-typedef struct {
-    Field3dObject unk_00;
-    Field3dModel unk_78;
-    Field3DModelAnimation unk_88[10];
-    UnkUnion_ov116_022671EC unk_150;
-    UnkUnion_ov116_02266FEC unk_190;
-    UnkUnion_ov116_02266FEC unk_1A0;
-    MtxFx43 unk_1B0;
-    VecFx32 unk_1E0;
-    BOOL unk_1EC;
-    BOOL unk_1F0;
-    int unk_1F4;
-    int unk_1F8;
-    f32 unk_1FC;
-    f32 unk_200;
-    f32 unk_204;
-    f32 unk_208;
-} UnkStruct_ov116_0226501C;
+
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 void sub_02018068(Field3dModel *model);
-void ov92_0225D9B4(UnkStruct_ov116_0226501C *param0, int param1);
-void ov92_0225DA2C(UnkStruct_ov116_0226501C *param0);
+void sub_020181B0(Field3dObject *obj, Field3dModel *model);
+void sub_020182A0(Field3dObject *obj, BOOL visible);
+void sub_020182A8(Field3dObject *obj, fx32 x, fx32 y, fx32 z);
+void sub_020182C4(Field3dObject *obj, fx32 x, fx32 y, fx32 z);
+void sub_02018030(Field3dModel *model, NARC *narc, u32 memberIndex, u32 heapID);
 
-void ov92_0225D9A8(s32 arg0, s32 arg1, s32 arg2) {
-    sub_02018030(arg0 + 0x78, arg1, arg2, 0x71);
+void ov92_0225D9A8(UnkStruct_ov116_0226501C *arg0, NARC *arg1, int arg2) {
+    sub_02018030(&arg0->unk_78, arg1, arg2, 0x71);
 }
 
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {

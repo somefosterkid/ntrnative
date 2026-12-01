@@ -24,9 +24,9 @@ s32 ov74_0222A504(OverlayManager *man) {
 
 s32 ov74_022365FC(void);
 
-s32 ov74_0222A538(void);
+s32 ov74_0222A538(OverlayManager *man);
 
-s32 ov74_0222A538(void) {
+s32 ov74_0222A538(OverlayManager *man) {
     if (((ov74_0223D0A8.state == WIRELESS_DISTRIBUTION_STATE_40) || (ov74_0223D0A8.state == WIRELESS_DISTRIBUTION_STATE_41) || (ov74_0223D0A8.state == WIRELESS_DISTRIBUTION_STATE_48)) && (ov74_022365FC() != 0)) {
         ov74_0223D0A8.state = WIRELESS_DISTRIBUTION_STATE_43;
     }

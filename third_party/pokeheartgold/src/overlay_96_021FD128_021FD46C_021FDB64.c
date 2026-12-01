@@ -7,20 +7,16 @@
 #include "sprite.h"
 #include "system.h"
 #include "touchscreen.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 void ov96_021E8228(PokeathlonCourseData *, u32, u32, s32, s32);
 
-s32 ov96_021E8324(PokeathlonCourseData *, s32 *);
 
 s32 ov96_021EB144(void *, s32);
 
-s32 ov96_021EB52C(void *, s32, s32);
-
-s32 ov96_021EB63C(void *, s32);
-
 s32 ov96_021FDC7C(PokeathlonCourseData *);
 
-extern s32 ov96_021FFEE8;
+void ov96_021FFEE8(PokeathlonCourseData *);
 
 s32 ov96_021FDB64(PokeathlonCourseData *arg0);
 
@@ -45,7 +41,7 @@ s32 ov96_021FDB64(PokeathlonCourseData *data) {
         Sprite_SetDrawFlag(v0->score.digit1, 0);
         ov96_021EB63C(v0->unk18, 1);
         ov96_021EB144(v0->unk3C8, 1);
-        ov96_021E8324(data, &ov96_021FFEE8);
+        ov96_021E8324(data, ov96_021FFEE8);
         if (ov96_021E5F24(data) == 0) {
             v5 = 0;
             do {

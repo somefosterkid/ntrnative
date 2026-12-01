@@ -362,7 +362,11 @@ if build_white and not is_mac
     output: 'w_rename.h',
     depend_files: repo / 'tools/port_rename.py',
     command: [python, repo / 'tools/port_rename.py', '--nm', nm, '--prefix', 'w_', '-o', '@OUTPUT@', game, entry])
-  white_args = ['-include', meson.current_build_dir() / 'w_rename.h', '-DWHITE']
+  # 11-28: the RELATIVE name (clang looks for an -include file in its cwd, the build dir, first). With the absolute one every
+  # depfile named <build dir>/w_rename.h, a node ninja does not know is the custom target's "w_rename.h": a build that regenerated the
+  # header (Black gained or lost a global) kept White's old .pch and its compiles failed "w_rename.h has been modified since the
+  # precompiled header was built: size changed" (one ninja in one slot, no other job running there).
+  white_args = ['-include', 'w_rename.h', '-DWHITE']
   foreach a : game_args
     white_args += a == black_asset_inc ? white_asset_inc : a
   endforeach

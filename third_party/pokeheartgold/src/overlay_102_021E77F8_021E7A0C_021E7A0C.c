@@ -1,7 +1,7 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
 
-u32 ov102_021E7A0C(s16 *param_1);
 
-u32 ov102_021E7A0C(s16 *param_1) {
-    return (s32)((s8 *)param_1)[2] + (s32)*param_1 * (s32) * (s8 *)((u8 *)param_1 + 3) & 0xff;
+u32 ov102_021E7A0C(const UnkStruct_ov20_021D0F64 *param0) {
+    return (s32)param0->unk_02 + (s32)param0->unk_00 * (s32)param0->unk_03 & 0xff;
 }

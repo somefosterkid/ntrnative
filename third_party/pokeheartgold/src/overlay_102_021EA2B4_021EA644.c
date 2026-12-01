@@ -1,9 +1,9 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-BgConfig *ov102_021EA268(struct UnkStruct_ov20_021D2128_t *parent);
 
 void ov102_021EA644(void *view_) {
     EasyChatSentenceView *view = view_;

@@ -2,22 +2,12 @@
 
 #include "error_handling.h"
 #include "pm_string.h"
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
+#include "overlay_45_unk_struct_ov66_02231d38.h"
 
 u32 ov45_0222DEE0(const UnkStruct_ov66_02231D38 *param0, u32 param1);
 
 s32 ov45_0222DF14(u8 *arg0, u32 arg1);
-u16 ov45_0222DF38(s32 arg0, u32 arg1);
+u16 ov45_0222DF38(const UnkStruct_ov66_02231D38 *arg0, u32 arg1);
 u16 ov45_0222DF50(void *arg0);
 s32 ov45_0222DF58(void *arg0, u32 arg1);
 void ov45_0222DF78(void *arg0, enum HeapID arg1);
@@ -56,11 +46,11 @@ s32 ov45_0222DF14(u8 *arg0, u32 arg1) {
     return 0;
 }
 
-u16 ov45_0222DF38(s32 arg0, u32 arg1) {
+u16 ov45_0222DF38(const UnkStruct_ov66_02231D38 *arg0, u32 arg1) {
     if (arg1 >= 0x14U) {
         GF_AssertFail();
     }
-    return *(u16 *)((u8 *)(arg0 + (arg1 * 4)) + 2);
+    return arg0->unk_00[arg1].unk_02;
 }
 
 u16 ov45_0222DF50(void *arg0) {

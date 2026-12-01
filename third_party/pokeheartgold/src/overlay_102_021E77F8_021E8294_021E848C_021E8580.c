@@ -1,18 +1,17 @@
 #include "global.h"
-#include "overlay_102_pmsinput_work.h"
-struct PMSInputWork;
+#include "overlay_102_easy_chat_app.h"
 
-s32 ov102_021E7A58(void *);
+u32 ov102_021E7A58(EasyChatApp *, void *);
 
-s32 ov102_021E8294(void *, void *);
+void ov102_021E8294(EasyChatApp *, int *);
 
-s32 ov102_021E848C(void *, void *);
+void ov102_021E848C(EasyChatApp *, int *);
 
-void ov102_021E8580(struct PMSInputWork *arg0, void *arg1);
+void ov102_021E8580(EasyChatApp *arg0, int *arg1);
 
-void ov102_021E8580(PMSInputWork *arg0, void *arg1) {
-    if (ov102_021E7A58(arg0) == 0) {
-        if (*((s32 *)&arg0->ktChangeFunc) == 0) {
+void ov102_021E8580(EasyChatApp *arg0, int *arg1) {
+    if (ov102_021E7A58(arg0, arg1) == 0) {
+        if (arg0->unk_74 == 0) {
             ov102_021E8294(arg0, arg1);
             return;
         }

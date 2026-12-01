@@ -32,7 +32,7 @@ typedef struct Unk0208E600 {
 void MonSetTrainerMemo(Pokemon *mon, PlayerProfile *profile, int strat, int mapsec, enum HeapID heapID);
 void BoxMonSetTrainerMemo(BoxPokemon *boxMon, PlayerProfile *profile, int strat, int mapsec, enum HeapID heapID);
 BOOL MonMetadataMatchesEvent(u8 eventNo, Pokemon *mon, BOOL isMine);
-Unk0208E600 *sub_0208E600(Pokemon *a0, int a1, enum HeapID a2, int a3);
+Unk0208E600 *sub_0208E600(Pokemon *a0, int a1, enum HeapID a2);
 void sub_0208E994(Unk0208E600 *a0);
 
 #endif // POKEHEARTGOLD_TRAINER_MEMO_H

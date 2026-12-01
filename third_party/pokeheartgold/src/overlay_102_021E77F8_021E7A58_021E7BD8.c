@@ -4,16 +4,16 @@
 
 extern TouchscreenHitbox ov102_021EC610;
 
-void ov102_021E7BD8(void);
+int ov102_021E7BD8(void *unused0);
 
-void ov102_021E7BD8(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&ov102_021EC610);
+int ov102_021E7BD8(void *unused0) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov102_021EC610);
 }
 
 extern TouchscreenHitbox ov102_021EC620;
 
-void ov102_021E7BE8(void);
+int ov102_021E7BE8(void *unused0);
 
-void ov102_021E7BE8(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&ov102_021EC620);
+int ov102_021E7BE8(void *unused0) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov102_021EC620);
 }

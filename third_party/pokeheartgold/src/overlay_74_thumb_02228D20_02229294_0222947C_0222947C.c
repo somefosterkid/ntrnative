@@ -14,9 +14,9 @@
 s32 ov74_02235A68(s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov74_02235DC4(void *, MysteryGift *);
+void ov74_02235DC4(void *, WonderCard *);
 #else
-s32 ov74_02235DC4(void *, MysteryGift *);
+s32 ov74_02235DC4(void *, WonderCard *);
 #endif
 
 void ov74_0222947C(RangerLinkManager *arg0);
@@ -56,5 +56,5 @@ void ov74_0222947C(RangerLinkManager *arg0) {
     DestroyMsgData(msgData);
     SaveMysteryGift_TryInsertGift(arg0->mysteryGift, (MysteryGift *)wonderCard, 3);
     GfGfx_EngineBTogglePlanes(1, 0);
-    ov74_02235DC4(arg0->bgConfig, (MysteryGift *)wonderCard);
+    ov74_02235DC4(arg0->bgConfig, wonderCard);
 }

@@ -5,6 +5,7 @@
 #include "heap.h"
 #include "main.h"
 #include "overlay_manager.h"
+#include "overlay_74_main_menu_data.h"
 #include "pm_string.h"
 #include "title_screen.h"
 
@@ -15,12 +16,12 @@ s32 ov74_022338D4(OverlayManager *arg0);
 BOOL PmAgbCartridgeHasFlash(void);
 
 s32 ov74_022338D4(OverlayManager *man) {
-    void *v0;
+    UnkStruct_ov74_02233230_OverlayManager_CreateAndGetData *v0;
 
     v0 = OverlayManager_GetData(man);
-    String_Delete(*(String **)((u8 *)v0 + 0x12608));
-    String_Delete(*(String **)((u8 *)v0 + 0x1260C));
-    Heap_Free(*(void **)((u8 *)v0 + 0x20));
+    String_Delete(v0->unk_12608);
+    String_Delete(v0->unk_1260C);
+    Heap_Free(v0->unk_20);
     RegisterMainOverlay(FS_OVERLAY_ID(intro_title), &gApplication_TitleScreen);
     OverlayManager_FreeData(man);
     Heap_Destroy(HEAP_ID_76);

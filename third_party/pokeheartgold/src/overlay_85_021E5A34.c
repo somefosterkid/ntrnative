@@ -14,7 +14,7 @@ s32 ov85_021E67CC(void *);
 
 s32 ov85_021E75B8(void *);
 
-SysTask *ov85_021E7658(void *);
+void ov85_021E7658(void *);
 
 s32 ov85_021E7D40(void *);
 

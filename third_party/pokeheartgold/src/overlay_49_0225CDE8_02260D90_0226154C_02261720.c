@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_45_unk_struct_ov66_02234548.h"
+
 #include "constants/heap.h"
 
 #include "billboard.h"
@@ -34,7 +36,6 @@ typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
-typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
 
 typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
 
@@ -89,17 +90,6 @@ typedef union {
     } val4;
 } UnkStruct_ov70_0225CC54_sub1;
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
-
 struct UnkStruct_ov70_0225C894_t {
     UnkStruct_ov63_0222BCE8 *unk_00;
 };
@@ -131,21 +121,7 @@ struct UnkStruct_ov66_02231FB0_t {
     struct UnkStruct_ov66_02231FB0_t *unk_30;
 };
 
-typedef struct {
-    Field3dModel unk_00;
-    u32 unk_10;
-} UnkStruct_ov66_02234958;
 
-struct UnkStruct_ov66_02234548_t {
-    GF_2DGfxRawResMan *unk_00;
-    GF_2DGfxRawResMan *unk_04;
-    TextureResourceManager *unk_08;
-    BillboardList *unk_0C;
-    UnkStruct_ov66_02234798 *unk_10;
-    u32 unk_14;
-    UnkStruct_ov66_02234958 unk_18;
-    int unk_2C;
-};
 
 struct UnkStruct_ov70_0225CC54_t {
     UnkStruct_ov63_0222BEC0 *unk_00;

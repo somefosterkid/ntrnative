@@ -106,6 +106,7 @@ __attribute__((section(".ovltab"), used)) static const u32 sPortOvlTabAnchor = B
 static const PortOvlTable *sTable;
 static u8 *sSnapshot;
 static u8 sLoaded[BWOVL_MAX];
+static u32 sGen;   // counts the changes of sLoaded (screen_log.c's SCREEN line compares it, not the table)
 static BOOL sInit;
 static BOOL sLog;
 static BOOL sPoison;
@@ -419,6 +420,7 @@ static BOOL PortOvl_BattleIn(void) {
 // An in-process restart (machine.c put the overlays' data back as linked): nothing is loaded, no battle
 void PortOvl_Reset(void) {
     memset(sLoaded, 0, sizeof(sLoaded));
+    sGen++;
     sBattleIdle = FALSE;
     sEncounter = FALSE;
     SIM_SetBattle(0);
@@ -479,6 +481,7 @@ BOOL FS_LoadOverlay(MIProcessor target, FSOverlayID id) {
                 e ? (unsigned)e->dataSize : 0u, e ? (unsigned)e->bssSize : 0u);
     }
     sLoaded[id] = TRUE;
+    sGen++;
     SIM_SetBattle(PortOvl_BattleIn());
     return TRUE;
 }
@@ -500,6 +503,7 @@ BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id) {
         PortOvl_Print("ovl: [f%u t%u] unload ov%03u%s\n", (unsigned)OS_GetVBlankCount(), PortOvl_Ms(), (unsigned)id, sLoaded[id] ? "" : " (wasn't loaded)");
     }
     sLoaded[id] = FALSE;
+    sGen++;
     if (id == PORT_Game->ovlBattle) {
         sBattleIdle = FALSE;
     }
@@ -581,6 +585,15 @@ void PortOvl_LoadedList(char *buf, size_t n) {
             len += (size_t)snprintf(buf + len, n - len, "%s%u", len ? "," : "", (unsigned)i);
         }
     }
+}
+
+// screen_log.c: the change counter, and whether the game's battle overlay is in
+u32 PortOvl_Gen(void) {
+    return sGen;
+}
+
+int PortOvl_BattleLoaded(void) {
+    return PORT_Game != NULL && PORT_Game->ovlBattle < BWOVL_MAX && sLoaded[PORT_Game->ovlBattle];
 }
 
 u32 PortOvl_Count(void) {

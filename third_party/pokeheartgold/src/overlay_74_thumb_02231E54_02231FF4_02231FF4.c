@@ -2,6 +2,17 @@
 #include "sprite_resources_header.h"
 #include "filesystem_files_def.h"
 #include "constants/heap.h"
+#include "screen_fade.h"
+#include "save.h"
+#include "options.h"
+#include "pm_string.h"
+#include "filesystem.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "sys_task.h"
+#include "player_data.h"
+#include "screen_fade_internal.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct BgConfig;
 
@@ -39,7 +50,7 @@ struct MessageFormat;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct System;
 
@@ -254,52 +265,6 @@ u32 AGB_GetBoxMonData(GBABoxPokemon *gbaBoxMon, int field, u8 *data);
 
 int TranslateAgbSpecies(int species);
 
-enum FadeType {
-    FADE_TYPE_BRIGHTNESS_OUT = 0,
-    FADE_TYPE_BRIGHTNESS_IN = 1,
-    FADE_TYPE_DOWNWARD_OUT = 2,
-    FADE_TYPE_DOWNWARD_IN = 3,
-    FADE_TYPE_UPWARD_OUT = 4,
-    FADE_TYPE_UNK_5 = 5,
-    FADE_TYPE_UNK_6 = 6,
-    FADE_TYPE_UNK_7 = 7,
-    FADE_TYPE_UNK_8 = 8,
-    FADE_TYPE_UNK_9 = 9,
-    FADE_TYPE_UNK_10 = 10,
-    FADE_TYPE_UNK_11 = 11,
-    FADE_TYPE_UNK_12 = 12,
-    FADE_TYPE_UNK_13 = 13,
-    FADE_TYPE_UNK_14 = 14,
-    FADE_TYPE_UNK_15 = 15,
-    FADE_TYPE_CIRCLE_OUT = 16,
-    FADE_TYPE_CIRCLE_IN = 17,
-    FADE_TYPE_TOP_HALF_CIRCLE_OUT = 18,
-    FADE_TYPE_TOP_HALF_CIRCLE_IN = 19,
-    FADE_TYPE_UNK_20 = 20,
-    FADE_TYPE_UNK_21 = 21,
-    FADE_TYPE_UNK_22 = 22,
-    FADE_TYPE_UNK_23 = 23,
-    FADE_TYPE_UNK_24 = 24,
-    FADE_TYPE_UNK_25 = 25,
-    FADE_TYPE_UNK_26 = 26,
-    FADE_TYPE_UNK_27 = 27,
-    FADE_TYPE_UNK_28 = 28,
-    FADE_TYPE_UNK_29 = 29,
-    FADE_TYPE_UNK_30 = 30,
-    FADE_TYPE_UNK_31 = 31,
-    FADE_TYPE_UNK_32 = 32,
-    FADE_TYPE_UNK_33 = 33,
-    FADE_TYPE_UNK_34 = 34,
-    FADE_TYPE_UNK_35 = 35,
-    FADE_TYPE_UNK_36 = 36,
-    FADE_TYPE_UNK_37 = 37,
-    FADE_TYPE_UNK_38 = 38,
-    FADE_TYPE_UNK_39 = 39,
-    FADE_TYPE_CLAMP_OUT = 40,
-    FADE_TYPE_CLAMP_IN = 41,
-    FADE_TYPE_MAX = 42,
-};
-
 typedef struct BgConfig BgConfig;
 
 typedef struct Window {
@@ -315,116 +280,22 @@ typedef struct Window {
     void *pixels;
 } Window;
 
-typedef struct SaveData SaveData;
-
-typedef struct Options Options;
-
-typedef struct String String;
-
-typedef struct NARC NARC;
-
-NARC *NARC_New(enum NarcId narcID, enum HeapID heapID, s32);
+NARC *NARC_New(enum NarcId narcID, enum HeapID heapID);
 
 void NARC_Delete(NARC *narc);
 
 typedef u32 TextColor;
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct PlayerProfile PlayerProfile;
-
 typedef struct MessageFormat MessageFormat;
 
-void *Heap_AllocAtEnd(u32 heapID, u32 size);
 
 void Heap_Free(void *ptr);
-
-typedef void (*Callback)(void *);
 
 typedef void (*UnkCallback)(void);
 
@@ -435,10 +306,10 @@ typedef struct System {
     void *hBlankIntrArg;
     UnkCallback unk10;
     UnkCallback unk14;
-    SysTaskManager *mainTaskQueue;
-    SysTaskManager *vblankTaskQueue;
-    SysTaskManager *vwaitTaskQueue;
-    SysTaskManager *printTaskQueue;
+    SysTaskQueue *mainTaskQueue;
+    SysTaskQueue *vblankTaskQueue;
+    SysTaskQueue *vwaitTaskQueue;
+    SysTaskQueue *printTaskQueue;
     u32 *unk28;
     u32 vblankCounter;
     u32 frameCounter;
@@ -527,13 +398,6 @@ typedef struct {
 } UnkStruct_ov97_02233B8C;
 
 typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
-
-typedef struct {
     int gbaVersion;
     int canMigrateStatus;
     int messageEntryID;
@@ -597,13 +461,13 @@ void ov74_02232910(GBAMigrator *migrator, enum FadeType fadeType, int param2, in
 
 void ov74_02232940(GBAMigrator *migrator, enum FadeType fadeType, int param2, int *state);
 
-void ov74_02231FF4(GBAMigrator *migrator, s32 arg1, s32 arg2);
+void ov74_02231FF4(GBAMigrator *migrator);
 
-void ov74_02231FF4(GBAMigrator *migrator, s32 arg1, s32 arg2) {
+void ov74_02231FF4(GBAMigrator *migrator) {
     int i, speciesGBA, isEgg, gbaVersion, form;
     u32 personality;
     void *v6;
-    NARC *v7 = NARC_New((enum NarcId)20, HEAP_ID_76, arg2);
+    NARC *v7 = NARC_New((enum NarcId)20, HEAP_ID_76);
     v6 = Heap_AllocAtEnd(HEAP_ID_76, 4096);
 
     for (i = 0; i < (5 * 6); i++) {

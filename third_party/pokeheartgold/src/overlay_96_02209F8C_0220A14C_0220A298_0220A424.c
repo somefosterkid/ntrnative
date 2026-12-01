@@ -5,15 +5,15 @@
 
 u16 ov96_0220AD4C(void *arg0);
 
-u32 ov96_0220B730(void *arg0);
+u32 ov96_0220B730(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-void *ov96_0220B758(void *arg0);
+u32 *ov96_0220B758(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-u32 ov96_0220B774(void *arg0);
+u32 ov96_0220B774(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-u8 ov96_0220B7B4(void *arg0);
+u8 ov96_0220B7B4(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-s32 ov96_0220B79C(void *);
+s32 ov96_0220B79C(struct UnkStruct_ov96_0220B9A8 *);
 
 void ov96_0220A424(PokeathlonCourseData *arg0);
 

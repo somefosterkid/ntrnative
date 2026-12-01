@@ -44,17 +44,6 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
-
 struct UnkStruct_ov66_02231FB0_t {
     u8 unk_00;
     u32 unk_04[3];

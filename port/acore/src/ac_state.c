@@ -281,11 +281,27 @@ void ac_hw_sample(AcoreState *s) {
  * running (and no solo or quality fade) each channel's k outputs are made in a row, then mixed sample by sample. The same
  * steps in the same order per channel as k ac_hw_sample calls, so the same samples; fewer calls and a channel's state stays hot. */
 static void hw_block(AcoreState *s, u64 k) {
-  if (k < 2 || s->p05.u[0].running || s->p05.u[1].running || s->hq_fade || s->bus.solo) {
+  if (k < 2 || ((s->p05.u[0].running || s->p05.u[1].running) && !s->skip_out) || s->hq_fade || s->bus.solo) {
     while (k--) ac_hw_sample(s);
     return;
   }
   int dom = s->bus.dom;
+  if (s->skip_out) { /* nobody listens: the channels' state moves on, no samples are made; silence goes out */
+    for (int ch = 0; ch < AC_NCH; ch++)
+      if (dom == 0 || ac_dom_ch(s, ch)) ac_ch_skip(s, ch, k);
+    if (s->p05.u[0].running || s->p05.u[1].running) { /* a capture unit (the games' reverb) goes on recording: its buffer position and the */
+      s32 zmix[2] = {0, 0}, zch[AC_NCH] = {0};         /* end of a one-shot are state; what it records is silence, as the mix is */
+      for (u64 i = 0; i < k; i++) ac_cap_sample(s, zmix, zch);
+    }
+    size_t at = (size_t)(s->nsamples - s->pcm_off);
+    while (2 * (at + (size_t)k) > s->pcm_cap) {
+      s->pcm_cap = s->pcm_cap ? s->pcm_cap * 2 : 1 << 16;
+      s->pcm = realloc(s->pcm, s->pcm_cap * sizeof *s->pcm);
+    }
+    memset(s->pcm + 2 * at, 0, 2 * (size_t)k * sizeof *s->pcm);
+    s->nsamples += k;
+    return;
+  }
   s32 buf[AC_NCH][AC_BLOCK];
   while (k) {
     int n = k < AC_BLOCK ? (int)k : AC_BLOCK;

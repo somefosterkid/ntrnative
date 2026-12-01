@@ -52,13 +52,13 @@ struct StringTemplateArg {
 
 void ov74_02236ABC(void);
 
-extern s32 ov74_0223E304;
+#include "overlay_74_mg_wifi_shutdown.h"
 
 void ov74_02236A78(MysteryGiftAppData *param0, s32 param1, s32 *param2, s32 param3, s32 param4);
 
 void ov74_02236A78(MysteryGiftAppData *param0, s32 param1, s32 *param2, s32 param3, s32 param4) {
-    *(s32 *)((u8 *)(&ov74_0223E304) + 4) = 0;
-    *(s32 *)((u8 *)(&ov74_0223E304) + 8) = param1;
+    ov74_0223E304.cleanupDone = 0;
+    ov74_0223E304.result = param1;
     param0->unk_16B0 = param3;
     *param2 = 0x1013;
     if (DWC_NdCleanupAsync(ov74_02236ABC) == 0) {

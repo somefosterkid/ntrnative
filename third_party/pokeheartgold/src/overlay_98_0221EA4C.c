@@ -44,6 +44,6 @@ void ov98_0221EA4C(Sprite **arg0, enum NarcId narcId, s32 arg2, s32 arg3, s32 ar
     }
 }
 
-void ov98_0221EAA8(void *arg0, s32 memberNo, NNSG2dCharacterData **ppCharData) {
-    GfGfxLoader_GetCharDataFromOpenNarc(*(NARC **)((u8 *)arg0 + 0x10), memberNo, 0, ppCharData, *(enum HeapID *)arg0);
+void *ov98_0221EAA8(PokeathlonSpriteContext *ctx, s32 memberNo, NNSG2dCharacterData **ppCharData) {
+    return GfGfxLoader_GetCharDataFromOpenNarc(ctx->narc, memberNo, 0, ppCharData, ctx->heapId);
 }

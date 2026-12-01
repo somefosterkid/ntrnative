@@ -10,7 +10,11 @@ extern void *ov70_022464FE;
 
 extern void *ov70_02246500;
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+extern u32 (*ov70_02246528[])(GTSApplicationState *);
+#else
 extern u32 ov70_02246528;
+#endif
 
 u32 ov70_0223B6EC(GTSApplicationState *param_1);
 
@@ -20,7 +24,11 @@ u32 ov70_0223B6EC(GTSApplicationState *param_1) {
     s32 iVar3;
 
     iVar3 = param_1->currentScreenInstruction;
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    uVar1 = ov70_02246528[iVar3](param_1);
+#else
     uVar1 = (*(u32(**)(GTSApplicationState *))(((u8 *)&ov70_02246528) + iVar3 * 4))(param_1);
+#endif
     iVar3 = 0;
     iVar3 = 0;
     do {

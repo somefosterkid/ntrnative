@@ -4,9 +4,9 @@ struct EasyChatApp;
 
 u32 ov102_021E7AB8(void *, u32);
 
-u32 ov102_021E7BD8(void *);
+int ov102_021E7BD8(void *);
 
-u32 ov102_021E7BE8(void *);
+int ov102_021E7BE8(void *);
 
 void ov102_021E940C(void *, u32);
 

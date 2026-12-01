@@ -166,8 +166,13 @@ void ov87_021E74F4(ScratchOffCardApp *app, s32 cellIdx) {
         var_r4 = app;
         sp0 = (s32) * (u8 *)((u8 *)temp_r5 + 2);
         do {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+            temp_r1 = app->tpBuffer.buffer[var_r6].x;
+            temp_r2 = app->tpBuffer.buffer[var_r6].y;
+#else
             temp_r1 = var_r4->tpBuffer.buffer[0].x;
             temp_r2 = var_r4->tpBuffer.buffer[0].y;
+#endif
             if ((sp0 <= (s32)temp_r1) && ((s32)temp_r1 <= (s32) * (u8 *)((u8 *)temp_r5 + 3)) && ((s32) * (u8 *)temp_r5 <= (s32)temp_r2) && ((s32)temp_r2 <= (s32) * (u8 *)((u8 *)temp_r5 + 1))) {
                 ov87_021E7A44(app, (s32)temp_r1, (s32)temp_r2);
             }

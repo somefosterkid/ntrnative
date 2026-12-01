@@ -34,21 +34,11 @@
 #include "overlay_39_unk_struct_ov61_0222_c664.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "save_palpad.h"
+#include "unk_0205C22C.h"
+#include "field/terrain_collision_manager.h"
 
-struct UnkStruct_ov39_02228FC8 {
-    u8 unk_0[0x8];
-    s32 unk_8;
-    u8 unk_C[0x18];
-    void *unk_24;
-    u8 unk_28[0x18];
-    s32 unk_40;
-    u8 unk_44[0x4C];
-    s32 unk_90;
-    u32 unk_94;
-    s32 unk_98;
-};
 
-struct ApplicationManager;
+struct OverlayManager;
 
 struct AreaDataManager;
 
@@ -126,32 +116,9 @@ struct UnkStruct_ov56_02256468_t;
 
 struct UnkStruct_ov5_021EB0E0;
 
-typedef struct ApplicationManager ApplicationManager;
-
-struct ApplicationManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
-
-
-typedef struct {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    int unk_08;
-    u8 unk_0C;
-    u8 padding_0D[3];
-} UnkStruct_0203E6C0;
-
 typedef u16 charcode_t;
 
 typedef struct BattleRegulation BattleRegulation;
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -756,7 +723,6 @@ typedef struct JournalEntry JournalEntry;
 
 s32 ov39_02228B74(s32, s32);
 s32 ov39_02228AA8(void *);
-s32 ov39_02228B04(void *, MsgData *, s32, s32, s32);
 s32 ov39_02228B6C(void *, s32, s32);
 s32 ov39_02228A70(s32);
 
@@ -890,8 +856,6 @@ typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
 
-typedef struct TerrainCollisionManager TerrainCollisionManager;
-
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -994,36 +958,36 @@ int ov39_02228EA4(UnkStruct_ov61_0222C664 *param0)
     return 0;
 }
 
-s32 ov39_02228EC8(void *arg0) {
+s32 ov39_02228EC8(UnkStruct_ov61_0222C664 *arg0) {
     if ((1 & gSystem.newKeys) || (2 & gSystem.newKeys) || (System_GetTouchNew() == 1)) {
-        ClearWindowPixelBuffer(arg0 + 0x64, 0);
-        *(s32 *)((u8 *)arg0 + 0x94) = 0;
-        if (ov39_02228B74(0 - *(s32 *)((u8 *)arg0 + 0x18), *(s32 *)((u8 *)arg0 + 0x1C)) == 1) {
-            *(s32 *)((u8 *)arg0 + 8) = 0;
+        ClearWindowPixelBuffer(&arg0->unk_64, 0);
+        arg0->unk_94 = 0;
+        if (ov39_02228B74(0 - arg0->unk_18, arg0->unk_1C) == 1) {
+            arg0->unk_08 = 0;
         } else {
-            *(s32 *)((u8 *)arg0 + 8) = 8;
+            arg0->unk_08 = 8;
         }
     }
     return 0;
 }
 
-s32 ov39_02228F18(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 8) != 9) {
+s32 ov39_02228F18(UnkStruct_ov61_0222C664 *arg0) {
+    if (arg0->unk_08 != 9) {
         sub_0203946C();
     }
     sub_0203A914();
     ov39_02228AA8(arg0);
     BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, 0U, 6, 1, HEAP_ID_124);
-    *(s32 *)((u8 *)arg0 + 8) = 0;
+    arg0->unk_08 = 0;
     return 1;
 }
 
-s32 ov39_02228F54(void *arg0) {
+s32 ov39_02228F54(UnkStruct_ov61_0222C664 *arg0) {
     s32 v1;
     u32 v0;
 
     v1 = 0;
-    v0 = *(s32 *)((u8 *)arg0 + 0x10) + 0xF;
+    v0 = arg0->unk_10 + 0xF;
     switch (v0) {
     case 16:
         v1 = 0x96;
@@ -1043,12 +1007,12 @@ s32 ov39_02228F54(void *arg0) {
         v1 = 0x9B;
         break;
     }
-    ov39_02228B04(arg0, *(void **)((u8 *)arg0 + 0x24), v1, *(s32 *)((u8 *)arg0 + 0x90), 0xF0F);
+    ov39_02228B04(arg0, arg0->unk_24, v1, arg0->unk_90, 0xF0F);
     ov39_02228B6C(arg0, 0xC, 0xB);
     return 0;
 }
 
-s32 ov39_02228FC8(UnkStruct_ov39_02228FC8 *arg0) {
+s32 ov39_02228FC8(UnkStruct_ov61_0222C664 *arg0) {
     u32 v0;
 
     v0 = arg0->unk_94;
@@ -1076,46 +1040,46 @@ s32 ov39_02228FC8(UnkStruct_ov39_02228FC8 *arg0) {
     default:
         arg0->unk_98 = (s32)(arg0->unk_98 + 1);
         if ((s32) arg0->unk_98 > 0x1E) {
-            arg0->unk_8 = 8;
+            arg0->unk_08 = 8;
         }
         break;
     }
     return 0;
 }
 
-s32 ov39_0222908C(void *arg0) {
-    if (ov39_02228A70(*(s32 *)((u8 *)arg0 + 0x40)) == 0) {
-        *(s32 *)((u8 *)arg0 + 8) = (s32) * (s32 *)((u8 *)arg0 + 0xC);
+s32 ov39_0222908C(UnkStruct_ov61_0222C664 *arg0) {
+    if (ov39_02228A70(arg0->unk_40) == 0) {
+        arg0->unk_08 = arg0->unk_0C;
     }
     return 0;
 }
 
-s32 ov39_022290A4(void *arg0) {
+s32 ov39_022290A4(UnkStruct_ov61_0222C664 *arg0) {
     u32 v0;
 
-    if (ov39_02228A70(*(s32 *)((u8 *)arg0 + 0x40)) == 1) {
+    if (ov39_02228A70(arg0->unk_40) == 1) {
         return 0;
     }
-    v0 = *(u32 *)((u8 *)arg0 + 0x94);
+    v0 = arg0->unk_94;
     switch (v0) {
     case 0:
-        ov39_02228B04(arg0, *(void **)((u8 *)arg0 + 0x2C), 0x1A, *(s32 *)((u8 *)arg0 + 0x90), 0xF0F);
-        *(u32 *)((u8 *)arg0 + 0x94) = (u32)(*(u32 *)((u8 *)arg0 + 0x94) + 1);
+        ov39_02228B04(arg0, arg0->unk_2C, 0x1A, arg0->unk_90, 0xF0F);
+        arg0->unk_94 = (u32)(arg0->unk_94 + 1);
         break;
     case 1:
         DWC_CleanupInet();
         sub_0203946C();
-        *(u32 *)((u8 *)arg0 + 0x94) = (u32)(*(u32 *)((u8 *)arg0 + 0x94) + 1);
+        arg0->unk_94 = (u32)(arg0->unk_94 + 1);
         break;
     case 2:
         sub_0203A914();
-        ov39_02228B04(arg0, *(void **)((u8 *)arg0 + 0x2C), 0x1B, *(s32 *)((u8 *)arg0 + 0x90), 0xF0F);
-        *(u32 *)((u8 *)arg0 + 0x94) = (u32)(*(u32 *)((u8 *)arg0 + 0x94) + 1);
+        ov39_02228B04(arg0, arg0->unk_2C, 0x1B, arg0->unk_90, 0xF0F);
+        arg0->unk_94 = (u32)(arg0->unk_94 + 1);
         break;
     case 3:
-        *(s32 *)((u8 *)arg0 + 0x98) = (s32)(*(s32 *)((u8 *)arg0 + 0x98) + 1);
-        if ((s32) * (s32 *)((u8 *)arg0 + 0x98) > 0x1E) {
-            *(s32 *)((u8 *)arg0 + 8) = (s32) * (s32 *)((u8 *)arg0 + 0xC);
+        arg0->unk_98 = (s32)(arg0->unk_98 + 1);
+        if (arg0->unk_98 > 0x1E) {
+            arg0->unk_08 = arg0->unk_0C;
         }
         break;
     }

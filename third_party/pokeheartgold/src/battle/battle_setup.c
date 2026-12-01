@@ -33,7 +33,7 @@ static void BattleSetup_SetParty(BattleSetup *setup, Party *party, int battlerId
 static void BattleSetup_SetProfile(BattleSetup *setup, PlayerProfile *profile, int battlerId);
 static void BattleSetup_SetChatotVoiceClip(BattleSetup *setup, SOUND_CHATOT *chatot, int battlerId);
 static void sub_0205230C(FieldSystem *fieldSystem, PlayerProfile *profile1, PlayerProfile *profile2);
-static Terrain FieldSystem_GetTerrainFromStandingTile(FieldSystem *fieldSystem, BattleBg battleBg);
+static BattleTerrain FieldSystem_GetTerrainFromStandingTile(FieldSystem *fieldSystem, BattleBg battleBg);
 static void sub_02052504(BattleSetup *setup, FieldSystem *fieldSystem);
 
 BattleSetup *BattleSetup_New(enum HeapID heapID, u32 battleTypeFlags) {
@@ -460,7 +460,7 @@ void sub_02052444(BattleSetup *setup, FieldSystem *fieldSystem) {
     Pokedex_Copy(setup->pokedex, pokedex);
 }
 
-static const Terrain _020FC4C0[] = {
+static const BattleTerrain _020FC4C0[] = {
     [BATTLE_BG_GENERAL] = TERRAIN_PLAIN,
     [BATTLE_BG_OCEAN] = TERRAIN_WATER,
     [BATTLE_BG_CITY] = TERRAIN_BUILDING,
@@ -486,7 +486,7 @@ static const Terrain _020FC4C0[] = {
     [BATTLE_BG_BATTLE_HALL] = TERRAIN_BATTLE_HALL,
 };
 
-static Terrain FieldSystem_GetTerrainFromStandingTile(FieldSystem *fieldSystem, BattleBg battleBg) {
+static BattleTerrain FieldSystem_GetTerrainFromStandingTile(FieldSystem *fieldSystem, BattleBg battleBg) {
     u8 behavior = GetMetatileBehavior(fieldSystem, fieldSystem->location->x, fieldSystem->location->y);
 
     if (MetatileBehavior_IsIce(behavior)) {

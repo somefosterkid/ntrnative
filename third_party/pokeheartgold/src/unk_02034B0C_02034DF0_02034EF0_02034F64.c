@@ -16,14 +16,14 @@ int sub_02033298(void);
 
 void sub_020337D0(WirelessManagerRecvFunc recvFunction, int port);
 
-void sub_02034E8C(BOOL);
+void sub_02034E8C(void);
 
 void sub_02034C20(WMBssDesc *param0);
 
 BOOL sub_02034F64(BOOL param0, BOOL param1);
 
 BOOL sub_02034F64(BOOL param0, BOOL param1) {
-    sub_02034E8C(param0);
+    sub_02034E8C();
 
     if (param1) {
         sub_02034E2C();

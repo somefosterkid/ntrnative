@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -832,14 +833,6 @@ typedef struct StringTemplate StringTemplate;
 
 void StringExpandPlaceholders(const StringTemplate *template, String *dst, const String *fmtString);
 
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-
 s32 ov01_021FCAFC(void);
 s32 ov01_021FCBCC(void *arg0);
 
@@ -1318,11 +1311,11 @@ u16 ov01_021FCC00(enum EncounterFishingRodType rodType);
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 
 typedef struct BattleTower BattleTower;
@@ -1457,8 +1450,8 @@ struct TradeRoom {
     G2dRenderer spriteRenderer;
     struct SpriteResourceCollection *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
-    struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } mainSpriteResourcesHeader;
-    struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } subSpriteResourcesHeader;
+    SpriteResourcesHeader mainSpriteResourcesHeader;
+    SpriteResourcesHeader subSpriteResourcesHeader;
     struct Sprite *cursorSprites[14];
     struct Sprite *iconSprites[12];
     struct Sprite *itemIconSprites[12];
@@ -1523,6 +1516,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 
 
@@ -1685,9 +1681,17 @@ void ov01_021FCB90(FishingTask *fishingTask, u32 messageID)
 }
 
 s32 ov01_021FCBCC(void *arg0) {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    FishingTask *fishingTask = arg0; // printerID and window sit at their DS offsets (+0x28, +0x38) only on the DS
+
+    if ((DialogBox_IsPrintFinished(fishingTask->printerID) == 1) && (ov01_021FCAFC() == 1)) {
+        ClearFrameAndWindow2(&fishingTask->window, 0);
+        RemoveWindow(&fishingTask->window);
+#else
     if ((DialogBox_IsPrintFinished(*(u8 *)((u8 *)arg0 + 0x28)) == 1) && (ov01_021FCAFC() == 1)) {
         ClearFrameAndWindow2(arg0 + 0x38, 0);
         RemoveWindow(arg0 + 0x38);
+#endif
         return 1;
     }
     return 0;

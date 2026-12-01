@@ -85,6 +85,17 @@ def test_refresh_wipes_once():   # a dir that stays stale after the wipe (its re
         W.sh = real_sh
 
 
+def test_buildtype_drift():   # bdx1: a warm -O0 dir is reconfigured to the native file's debugoptimized; a matching or unknown dir is left alone
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, 'n.ini').write_text("[binaries]\nc = 'clang'\n[built-in options]\n# buildtype = 'plain'\nbuildtype = 'debugoptimized'\n")
+        args = ['--native-file', os.path.join(d, 'n.ini')]
+        b = Path(d, 'build', 'meson-info'); b.mkdir(parents=True)
+        assert W.buildtype_drift(str(b.parent), args) is None   # no options json
+        for have, want in (('debug', 'debugoptimized'), ('debugoptimized', None)):
+            b.joinpath('intro-buildoptions.json').write_text('[{"name": "buildtype", "value": "%s"}]' % have)
+            assert W.buildtype_drift(str(b.parent), args) == want, have
+
+
 def pch_case(ninja, sum_exists=False, listing='cc other\n/x/port/machine/ccache-nopch clang -o a.p/pch/a.h.pch -c a.h\n'):
     """-> the commands refresh()'s pch_sums ran, as (argv, CCACHE_NOPCH_SUMONLY)"""
     calls = []

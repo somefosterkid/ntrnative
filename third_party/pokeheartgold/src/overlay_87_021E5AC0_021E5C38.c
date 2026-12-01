@@ -166,7 +166,7 @@ BOOL ov87_021E5C38(ScratchOffCardApp *app) {
             app->subStateTimer--;
         }
 
-        int selectedCard = (int)((const union TouchscreenHitbox *)(TouchscreenHitbox_FindRectAtTouchHeld((const TouchscreenHitbox *)(ov87_021E81C0))));
+        int selectedCard = TouchscreenHitbox_FindRectAtTouchHeld((const TouchscreenHitbox *)(ov87_021E81C0));
 
         if (selectedCard != -1) {
             GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG2, 0);

@@ -6,6 +6,7 @@ a game's test-battle hooks, many cases per battle, crash-and-continue, one resul
     python3 tools/battle_sweep.py run --adapter hg --what species-foe --ids 1-40,151 --out DIR
     python3 tools/battle_sweep.py submit --adapter hg --shards bd:3,bd:3,laptop:1 --what moves --out DIR --commit REF
     python3 tools/battle_sweep.py summary --out DIR
+    python3 tools/battle_sweep.py merge --out DIR --merge DIR1 DIR2 ...   # the shards' out dirs (run --shard I/N) -> one table + summary
     python3 tools/battle_sweep.py report --out DIR --md FILE      # ranked markdown: names, backtraces, culprit side, repro
 
 What a case is (the exe's side: the game's own test hook prints the protocol lines on stderr, port/src/run_frames.c):
@@ -76,6 +77,24 @@ def make_cases(ad, what, ids):
     if what == 'moves':
         return [(f'm{m}-{foe_partner(m, ad.MAX_MOVE)}', 'moves', m, foe_partner(m, ad.MAX_MOVE)) for m in ids]
     return [(f'{"f" if what == "species-foe" else "o"}{n}', what, n, 0) for n in ids]
+
+
+def slot_jobs(env=None):
+    """The slot's CPU share ($NTR_SLOT_JOBS, set for every job on a queue slot), else 4; a bad value is 4."""
+    try:
+        return max(1, int((os.environ if env is None else env).get('NTR_SLOT_JOBS', '')))
+    except ValueError:
+        return 4
+
+
+def jobs(a, env=None):
+    return a.j if a.j else slot_jobs(env)
+
+
+def submit_j(a):
+    """-j of a shard's command: the user's, else the shell on the shard's slot expands its own share (tl4 11-28: submit
+    used to bake in its OWN host's value, 4, so every BD shard ran 4 instances whatever its slot's share; rp32: load 79)."""
+    return a.j if a.j else '"${NTR_SLOT_JOBS:-4}"'
 
 
 def make_pairs(spec):
@@ -456,7 +475,7 @@ def isolate(a, ad, rows, record_iso):
     bad = [r for r in rows if r['kind'] == 'moves' and r['outcome'] in ('crash', 'hang', 'heap', 'cap')]
     sp = ad.HARMLESS
     pool = queue.Queue()
-    for i in range(100, 100 + max(1, a.j)):
+    for i in range(100, 100 + jobs(a)):
         pool.put(i)
 
     specs = {c[0]: c[4] for c in make_pairs(a.pairs)} if a.pairs else {}   # --pairs keys (p433-153@...): their foe species
@@ -477,7 +496,7 @@ def isolate(a, ad, rows, record_iso):
         bits = [s for s in ('our', 'foe') if res[s] not in ('ok', 'ok-end')]
         r['culprit'] = '+'.join(bits) if bits else 'state'   # neither alone: it needs the pair or the battle's earlier state
         record_iso(r)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs(a)) as ex:
         list(ex.map(one, bad))
 
 
@@ -515,7 +534,7 @@ def run_core(a, ad):
     if a.pairs:
         cases = make_pairs(a.pairs)
     else:
-        cases = shard_slice(make_cases(ad, a.what, parse_ids(a.ids, top)), a.shard, a.weights)
+        cases = shard_slice(make_cases(ad, a.what, parse_ids(a.ids, top))[:a.limit or None], a.shard, a.weights)
     if not a.redo:
         nh = drop_harness_rows(a.out)
         if nh:
@@ -552,8 +571,8 @@ def run_core(a, ad):
                 write_progress(msg)
 
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
-            for f in [ex.submit(worker, i) for i in range(max(1, a.j))]:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs(a)) as ex:
+            for f in [ex.submit(worker, i) for i in range(jobs(a))]:
                 f.result()
         if a.isolate:
             isolate(a, ad, table.rows, lambda r: None)
@@ -581,6 +600,25 @@ def rewrite(a, changed, allrows):
 
 
 # ---------------------------------------------------------------- submit (shards over machines)
+
+def cmd_merge(a, ad):
+    """merge --out DIR --merge D1 D2..: the shards' results.tsv rows into DIR/results.tsv (first-seen order; a case in two shards: the
+    later dir's row), their runs/<case>/ (failure logs, bt.txt) copied, and the summary an unsharded run writes"""
+    os.makedirs(a.out, exist_ok=True)
+    rows = collections.OrderedDict()
+    for d in a.merge:
+        for r in load_rows(d):
+            rows[r['case']] = r
+        src = os.path.join(d, 'runs')
+        if os.path.isdir(src) and os.path.abspath(d) != os.path.abspath(a.out):
+            shutil.copytree(src, os.path.join(a.out, 'runs'), dirs_exist_ok=True)
+    with open(os.path.join(a.out, 'results.tsv'), 'w') as f:
+        f.write('\t'.join(HEAD) + '\n')
+        for r in rows.values():
+            f.write('\t'.join(str(r.get(h, '')).replace('\t', ' ').replace('\n', ' ') for h in HEAD) + '\n')
+    print(summarize(a, ad))
+    return 0
+
 
 def decode_rows(line):
     """the rows of one `BSROWS <base64 of gzip>` line; a line a flaky ssh/wsl hop cut or mixed with noise gives [] (never an exception)"""
@@ -618,6 +656,10 @@ def peek_progress(runner, log_path):
         return ''
 
 
+def drop_off_names():
+    return [m for m in os.environ.get('BATTLE_SWEEP_OFF', '').split(',') if m]
+
+
 def cmd_submit(a, ad):
     """jobs through the runner: `--shards bd:3,bd:3,laptop:1` = MACHINE[:WEIGHT] per job. The jobs of one machine share ONE slice of
     the case list (the machine's weights summed) and ONE dynamic queue (each instance takes the next unit: no straggler holds a
@@ -635,49 +677,82 @@ def cmd_submit(a, ad):
     weights = ','.join(f'{sum(groups[m]):g}' for m in names)
     rid = time.strftime('%m%d%H%M%S') + f'{os.getpid() % 1000:03d}'   # two submits in one second must not share out dirs or queues
     base = a.remote_out or '/tmp'
-    procs = []
+    n_g = len(names)
+    top = ad.MAX_MOVE if a.what == 'moves' else ad.MAX_SPECIES
+    allc = make_pairs(a.pairs) if a.pairs else make_cases(ad, a.what, parse_ids(a.ids, top))[:a.limit or None]
+    want = [[c[0] for c in (allc if a.pairs else shard_slice(allc, f'{g}/{n_g}', weights))] for g in range(1, n_g + 1)]
     t0 = time.time()
-    for g, m in enumerate(names, 1):
-        for k, w in enumerate(groups[m], 1):
-            tag = f'{rid}-{g}{chr(96 + k)}'
-            inner = (f'python3 tools/battle_sweep.py run --adapter {a.adapter} --game {a.game} --what {a.what} --ids {a.ids} -j {a.j} '
-                     f'--batch {a.batch} --case-frames {a.case_frames} --watchdog {a.watchdog} --shard {g}/{len(names)} --weights {weights} '
-                     f'--queue /tmp/bsq-{rid}-{g} --out {base}/bs-{tag} --redo --rows' + (' --isolate' if a.isolate else '')
-                     + (f' --pairs {a.pairs}' if a.pairs else '') + (' --keep-work' if a.keep_work else ''))
-            cmd = runner + ['--commit', a.commit] + list(getattr(ad, 'RUNNER_ARGS', ['--hg', '--family', 'hgss', '--no-port'])) \
-                + ['--on', m, '--wait', str(a.wait), '--cmd', inner]
-            log = open(os.path.join(a.out, f'shard-{g}{chr(96 + k)}.log'), 'w')
-            procs.append((f'{g}{chr(96 + k)}', m, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=a.cwd or None), log))
-            print(f'job {g}{chr(96 + k)} on {m} (slice {g}/{len(names)}, machine weight {sum(groups[m]):g}): started', flush=True)
+
+    def launch(g, tag, m, j):
+        inner = (f'python3 tools/battle_sweep.py run --adapter {a.adapter} --game {a.game} --what {a.what} --ids {a.ids} -j {submit_j(a)} '
+                 f'--batch {a.batch} --case-frames {a.case_frames} --watchdog {a.watchdog} --shard {g}/{n_g} --weights {weights} '
+                 f'--queue /tmp/bsq-{rid}-{tag} --out {base}/bs-{rid}-{tag} --redo --rows' + (' --isolate' if a.isolate else '')
+                 + (f' --pairs {a.pairs}' if a.pairs else '') + (f' --limit {a.limit}' if a.limit else '') + (' --keep-work' if a.keep_work else ''))
+        cmd = runner + ['--commit', a.commit] + list(getattr(ad, 'RUNNER_ARGS', ['--hg', '--family', 'hgss', '--no-port'])) \
+            + ['--on', m, '--wait', str(a.wait), '--cmd', inner]
+        log = open(os.path.join(a.out, f'shard-{tag}.log'), 'w')
+        p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=a.cwd or None)
+        print(f'job {tag} on {m} (slice {g}/{n_g}, machine weight {sum(groups[names[g - 1]]):g}): started', flush=True)
+        return tag, m, p, log, g
+
+    procs = [launch(g, f'{g}{chr(96 + k)}', m, w) for g, m in enumerate(names, 1) for k, w in enumerate(groups[m], 1)]
+    got = [collections.OrderedDict() for _ in names]   # per slice: case -> row line (a case twice: the later row)
+    tp = time.time()
+
+    def collect(procs):
+        nonlocal tp
+        for tag, m, p, log, g in procs:
+            while a.progress:   # --progress SECS: one line per live shard every SECS (each shard's own `[Ns] n/N cases` line, via the runner's --peek)
+                try:
+                    rc = p.wait(timeout=max(1, tp + a.progress - time.time()))
+                    break
+                except subprocess.TimeoutExpired:
+                    tp = time.time()
+                    for t2, m2, p2, _, _ in procs:
+                        if p2.poll() is None:
+                            print(f'progress {t2} on {m2}: {peek_progress(runner, os.path.join(a.out, f"shard-{t2}.log")) or "(no progress yet)"}', flush=True)
+            else:
+                rc = p.wait()
+            log.close()
+            n = 0
+            for line in open(os.path.join(a.out, f'shard-{tag}.log'), errors='replace'):
+                if line.startswith('BSROWS '):
+                    rows = decode_rows(line)
+                    if not rows:
+                        print(f'job {tag} on {m}: a BSROWS line could not be decoded (cut or mixed with noise); see shard-{tag}.log', flush=True)
+                    for row in rows:
+                        got[g - 1][row.split('\t')[0]] = row
+                        n += 1
+            print(f'job {tag} on {m}: rc {rc}, {n} rows' + ('   <- NO ROWS: its machine had no free slot or the job died (shard-' + tag + '.log)' if not n else ''), flush=True)
+
+    collect(procs)
+    # tl2 11-27: a shard that came back short (unreachable machine: rc 3 and no rows, rp26 got 117 of 467 moves) is run again, the
+    # missing slice on another machine (then the local one), until every case has a row or the tries are used up
+    for attempt in range(1, a.retries + 1):
+        short = [g for g in range(1, n_g + 1) if any(c not in got[g - 1] for c in want[g - 1])]
+        if not short:
+            break
+        retry = []
+        for g in short:
+            alt = [m for m in names if m != names[g - 1]] + ['local']
+            alt = [m for i, m in enumerate(alt) if m not in alt[:i] and m not in drop_off_names()]
+            m = alt[(attempt - 1) % len(alt)] if alt else 'local'
+            miss = sum(c not in got[g - 1] for c in want[g - 1])
+            print(f'RETRY {attempt}/{a.retries}: slice {g}/{n_g} is short ({len(want[g - 1]) - miss} of {len(want[g - 1])} cases): again on {m}', flush=True)
+            retry.append(launch(g, f'{g}r{attempt}', m, 1.0))
+        collect(retry)
     table = Table(a.out)
     open(table.path, 'w').write('\t'.join(HEAD) + '\n')
-    tp = time.time()
-    for tag, m, p, log in procs:
-        while a.progress:   # --progress SECS: one line per live shard every SECS (each shard's own `[Ns] n/N cases` line, via the runner's --peek)
-            try:
-                rc = p.wait(timeout=max(1, tp + a.progress - time.time()))
-                break
-            except subprocess.TimeoutExpired:
-                tp = time.time()
-                for t2, m2, p2, _ in procs:
-                    if p2.poll() is None:
-                        print(f'progress {t2} on {m2}: {peek_progress(runner, os.path.join(a.out, f"shard-{t2}.log")) or "(no progress yet)"}', flush=True)
-        else:
-            rc = p.wait()
-        log.close()
-        n = 0
-        for line in open(os.path.join(a.out, f'shard-{tag}.log'), errors='replace'):
-            if line.startswith('BSROWS '):
-                rows = decode_rows(line)
-                if not rows:
-                    print(f'job {tag} on {m}: a BSROWS line could not be decoded (cut or mixed with noise); see shard-{tag}.log', flush=True)
-                for row in rows:
-                    open(table.path, 'a').write(row + '\n')
-                    n += 1
-        print(f'job {tag} on {m}: rc {rc}, {n} rows' + ('   <- NO ROWS: its machine had no free slot or the job died (shard-' + tag + '.log)' if not n else ''), flush=True)
+    for d in got:
+        for row in d.values():
+            open(table.path, 'a').write(row + '\n')
+    n_want = sum(len(w) for w in want)
+    n_got = sum(sum(c in d for c in w) for d, w in zip(got, want))
     print(summarize(a, ad))
+    print(f'rows: expected {n_want}, got {n_got}' + ('' if n_got == n_want else f'   <- SHORT BY {n_want - n_got}: ' + ', '.join(
+        f'slice {g}/{n_g} {sum(c in got[g - 1] for c in want[g - 1])}/{len(want[g - 1])}' for g in range(1, n_g + 1) if any(c not in got[g - 1] for c in want[g - 1]))), flush=True)
     print(f'wall {time.time() - t0:.0f} s')
-    return 0
+    return 0 if n_got == n_want else 1
 
 
 # ---------------------------------------------------------------- report (ranked markdown)
@@ -744,13 +819,16 @@ def load_adapter(name):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('mode', choices=['run', 'submit', 'summary', 'report'])
+    ap.add_argument('mode', choices=['run', 'submit', 'summary', 'report', 'merge'])
+    ap.add_argument('--merge', nargs='+', metavar='DIR', help='merge: the shards\' --out dirs')
+    ap.add_argument('--limit', type=int, default=0, help='only the first N cases of the list (before --shard): a small test subset')
     ap.add_argument('--adapter', default='hg', help='tools/battle_sweep_<name>.py')
     ap.add_argument('--game', default='heartgold', help='the adapter\'s game (hg: heartgold | soulsilver)')
     ap.add_argument('--what', choices=KINDS, default='moves')
     ap.add_argument('--ids', default='all', help='all | 1-40,151 (move or species numbers)')
     ap.add_argument('--out', required=True)
-    ap.add_argument('-j', type=int, default=int(os.environ.get('NTR_SLOT_JOBS', '4')), help='instances at once')
+    ap.add_argument('-j', type=int, default=None, help='instances at once (default: $NTR_SLOT_JOBS, the slot\'s CPU share, else 4; '
+                    'submit leaves it to each shard\'s own slot)')
     ap.add_argument('--batch', type=int, default=12, help='cases per battle (moves)')
     ap.add_argument('--case-frames', type=int, default=8000, help='V-blanks one case may take before it is a hang')
     ap.add_argument('--pulse-to', type=int, default=0, help='frame cap of an instance (default: from --batch and --case-frames, <= 150000)')
@@ -773,6 +851,7 @@ def main():
     ap.add_argument('--cwd')
     ap.add_argument('--md', help='report: write the markdown here')
     ap.add_argument('--progress', type=int, default=0, metavar='SECS', help='submit: print each live shard\'s progress line every SECS')
+    ap.add_argument('--retries', type=int, default=2, help='submit: a shard that returns short is run again this many times (on another machine, then local)')
     ap.add_argument('--remote-out', help="submit: each job keeps its out dir under this path on its machine (default /tmp)")
     a = ap.parse_args()
     ad = load_adapter(a.adapter)
@@ -784,6 +863,8 @@ def main():
     if a.mode == 'summary':
         print(summarize(a, ad))
         return 0
+    if a.mode == 'merge':
+        return cmd_merge(a, ad) if a.merge else sys.exit('merge: --merge DIR... needed')
     return cmd_run(a, ad) if a.mode == 'run' else cmd_submit(a, ad)
 
 

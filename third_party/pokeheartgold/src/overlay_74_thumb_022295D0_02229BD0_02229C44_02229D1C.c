@@ -4,6 +4,7 @@
 #include "unk_02035900.h"
 #include "unk_02037C94.h"
 #include "main.h"
+#include "overlay_74_mystery_gift_link.h"
 
 void ov74_02229B68(void *);
 
@@ -25,11 +26,11 @@ void ov74_02229D1C(void *arg0, s8 arg1) {
 
 extern s32 ov74_02229C60;
 
-extern void *ov74_0223D0A4;
+extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
 void ov74_02229D50(s8 arg0);
 
 void ov74_02229D50(s8 arg0) {
-    *(s8 *)((u8 *)ov74_0223D0A4 + 0x27) = arg0;
+    ov74_0223D0A4->unk_27 = arg0;
     ov74_02229BC0(&ov74_02229C60, 0);
 }

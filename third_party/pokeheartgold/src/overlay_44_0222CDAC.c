@@ -1513,8 +1513,7 @@ s32 ov44_0222B528(UnkStruct_ov44_022319EC *arg0, s32 arg1) {
         sub_0202C03C(arg0->unk0);
         void *saveArray = SaveArray_Get(arg0->saveData, 31);
         sub_02031710(saveArray);
-        Save_Frontier_GetStatic(arg0->saveData);
-        sub_02031188();
+        sub_02031188(Save_Frontier_GetStatic(arg0->saveData));
         arg0->unk348 = 14;
         arg0->unk4 = sub_020396FC(arg0->saveData, 1188);
         ov44_0222F510(arg0, 23, 1);
@@ -3084,8 +3083,7 @@ void ov44_0222E030(void) {
         return;
     }
     u16 bgm = GF_GetCurrentPlayingBGM();
-    GF_GetCurrentPlayingBGM();
-    GF_SetVolumeBySeqNo(bgm, GF_GetVolumeBySeqNo());
+    GF_SetVolumeBySeqNo(bgm, GF_GetVolumeBySeqNo(GF_GetCurrentPlayingBGM()));
 }
 
 BOOL ov44_0222E074(void) {
@@ -4032,7 +4030,7 @@ u8 ov44_0222F8F0(UnkStruct_ov44_022319EC *arg0) {
 
 void ov44_0222F910(UnkStruct_ov44_022319EC *arg0) {
     if (arg0->unk18C != 0) {
-        sub_0200F478();
+        sub_0200F478(arg0->unk18C);
         arg0->unk18C = 0;
         if (WindowIsInUse(&arg0->unk2D0) != 0) {
             ClearFrameAndWindow2(&arg0->unk2D0, 0);

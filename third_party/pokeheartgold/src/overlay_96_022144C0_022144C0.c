@@ -1,17 +1,19 @@
 #include "global.h"
 
+#include "overlay_96_app_02210C98.h"
+
 struct UnkPair_ov96_022144C0;
 
 typedef struct UnkPair_ov96_022144C0 {
     u8 *key;
-    u8 *entry;
+    Ov96App_02210C98_Unit *entry;
 } UnkPair_ov96_022144C0;
 
 void ov96_021EABA8(void *arg0, u32 priority);
 
-void ov96_022144C0(u8 *param_1, u8 *param_2);
+void ov96_022144C0(Ov96App_02210C98_Unit *param_1, u8 *param_2);
 
-void ov96_022144C0(u8 *param_1, u8 *param_2) {
+void ov96_022144C0(Ov96App_02210C98_Unit *param_1, u8 *param_2) {
     UnkPair_ov96_022144C0 pairs[3];
     UnkPair_ov96_022144C0 *slots[3];
     UnkPair_ov96_022144C0 *hi;
@@ -20,7 +22,7 @@ void ov96_022144C0(u8 *param_1, u8 *param_2) {
 
     for (i = 0; i < 3; i++) {
         pairs[i].key = param_2 + i;
-        pairs[i].entry = param_1 + 0x7c * i;
+        pairs[i].entry = &param_1[i];
     }
 
     if (*pairs[0].key >= *pairs[1].key) {
@@ -48,6 +50,6 @@ void ov96_022144C0(u8 *param_1, u8 *param_2) {
     }
 
     for (i = 0; i < 3; i++) {
-        ov96_021EABA8(*(void **)(slots[i]->entry), i + 8);
+        ov96_021EABA8(slots[i]->entry->unk_0, i + 8);
     }
 }

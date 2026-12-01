@@ -1,12 +1,10 @@
 #include "global.h"
 
 #include "overlay_96_ov96hurdle_hud.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-s32 ov96_021EB52C(void *, s32, s32);
 
-s32 ov96_021EB564(void *, s32);
 
-s32 ov96_021EB588(void *, VecFx32 *);
 
 void ov96_0220831C(Ov96HurdleHud *, s32, s32);
 

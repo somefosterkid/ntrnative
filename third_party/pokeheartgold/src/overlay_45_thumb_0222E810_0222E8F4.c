@@ -15,11 +15,11 @@ s32 ov45_0222E8F4(void) {
     return 0;
 }
 
-s32 ov45_0222F74C();
+BOOL ov45_0222F74C(PPW_LOBBY_RESULT param0);
 
 s32 ov45_0222F78C(void);
 
-s32 ov45_02231490();
+PPW_LOBBY_RESULT ov45_02231490();
 
 void ov45_0222E91C(void);
 
@@ -28,8 +28,7 @@ void ov45_0222E91C(void) {
         GF_AssertFail();
     }
     ov45_0222F78C();
-    ov45_02231490();
-    if (ov45_0222F74C() == 0) {
+    if (ov45_0222F74C(ov45_02231490()) == 0) {
         GF_AssertFail();
     }
 }

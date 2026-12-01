@@ -9,6 +9,25 @@ u64 _f2d(void);
 
 u32 _fflt(u32);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "overlay_96_ov96_02203468work.h"
+
+// PC form: the item holds a pointer first, so its fields are not at the DS offsets; the soft-float chain
+// (_fflt, _f2d, _ddiv by 10.0, _d2f) is plain float math.
+void ov96_0220329C(PokeathlonCourseData *param_1, u8 *param_2, s32 param_3, s32 param_4, Ov96_02203468Work_Item *param_5) {
+    PokeathlonMonKinds *kinds = ov96_021E60D8(param_1, param_3, param_4);
+    u32 *table = (u32 *)param_2;
+
+    param_5->unk_4 = (f32)((f64)(f32)(s32)table[kinds->statIdx[4]] / 10.0);
+    param_5->unk_8 = (f32)((f64)(f32)(s32)table[kinds->statIdx[0] + 5] / 10.0);
+    param_5->unk_10 = table[kinds->statIdx[4] + 10];
+    param_5->unk_C = (f32)(s32)table[kinds->statIdx[3] + 15];
+    param_5->unk_14 = 0;
+    param_5->unk_18 = 0;
+    param_5->unk_19 = 0;
+    param_5->unk_16 = 0x78;
+}
+#else
 void ov96_0220329C(PokeathlonCourseData *param_1, u8 *param_2, s32 param_3, s32 param_4, u8 *param_5);
 
 void ov96_0220329C(PokeathlonCourseData *param_1, u8 *param_2, s32 param_3, s32 param_4, u8 *param_5) {
@@ -36,3 +55,4 @@ void ov96_0220329C(PokeathlonCourseData *param_1, u8 *param_2, s32 param_3, s32 
     *(u16 *)(param_5 + 0x16) = 0x78;
     return;
 }
+#endif

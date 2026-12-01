@@ -26,7 +26,7 @@ void ov45_0222BE00(UnkStruct_ov66_0222FC68 *param0, u16 param1);
 void ov45_0222BE48(UnkStruct_ov66_0222FC68 *param0);
 void ov45_0222BE28(WiFiPlazaSystem *param0, s32 param1);
 BOOL ov45_0222BE74(const UnkStruct_ov66_0222FC68 *param0);
-void ov45_0222BE94(UnkStruct_ov66_0222FC68 *param0);
+s16 ov45_0222BE94(UnkStruct_ov66_0222FC68 *param0);
 void ov45_0222AE64(WiFiPlazaSystem *param0);
 BOOL ov45_0222AE74(WiFiPlazaSystem *param0, u32 param1);
 void ov45_0222AED8(WiFiPlazaSystem *param0, u16 param1);
@@ -40,7 +40,7 @@ int ov45_0222B034(const WiFiPlazaSystem *param0);
 u16 ov45_0222B040(const WiFiPlazaSystem *param0);
 BOOL ov45_0222B048(const WiFiPlazaSystem *param0, u32 param1);
 BOOL ov45_0222B06C(const WiFiPlazaSystem *param0);
-void ov45_0222B094(WiFiPlazaSystem *param0);
+s16 ov45_0222B094(WiFiPlazaSystem *param0);
 void ov45_0222B0A4(WiFiPlazaSystem *param0);
 BOOL ov45_0222B0B0(const WiFiPlazaSystem *param0);
 
@@ -218,8 +218,8 @@ BOOL ov45_0222B06C(const WiFiPlazaSystem *param0) {
     return 0;
 }
 
-void ov45_0222B094(WiFiPlazaSystem *param0) {
-    ov45_0222BE94(&param0->unk_1C0);
+s16 ov45_0222B094(WiFiPlazaSystem *param0) {
+    return ov45_0222BE94(&param0->unk_1C0);
 }
 
 void ov45_0222B0A4(WiFiPlazaSystem *param0) {

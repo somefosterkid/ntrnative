@@ -9,7 +9,11 @@
 
 u32 ov02_0224C4B4(void *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_01_022053EC_02205F00_022062CC.c (tools/pokehg_abi.py)
+u8 ov01_022062CC(FieldSystem *);
+#else
 s32 ov01_022062CC(FieldSystem *);
+#endif
 
 u32 ov02_0224C4B4(void *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
     u32 gender;

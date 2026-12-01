@@ -120,6 +120,13 @@ arm64-v8a)`). `--abi x86_64` switches back over the same install.
 - Speed: under translation the game runs ~1.5-3x slower than x86_64 in the same emulator (Black ~30 against ~45 fps, HeartGold ~16 against ~48 fps at Max); the vcore renderer is the one to use
   (gpu on SwiftShader under translation drew 7 fps).
 
+## Dual screen (ads5, 11-26; docs/android-dual-screen.md)
+
+- A second display for presentations shows the other DS screen (Settings -> Controller -> Dual screen: Auto / Off / Swap; iOS has no
+  equivalent). DualScreen.java + hooks in BwportActivity; the emulator's overlay display tested: both draw, touch on the second display
+  reaches the game, hot-plug both ways, HOME and back, Off, Swap, no second display unchanged. A real dual-screen device is untested
+  (flags, touch accuracy, pacing, gamepad focus: the doc lists them).
+
 ## Open, ranked (size: S under 2 h, M a day, L more)
 
 1. GLES shader portability: DONE in (ag1; docs/gpu-compat.md). g07_compose.frag#1+C_PLAN used `?:` on a struct, which ANGLE

@@ -1,27 +1,25 @@
 #include "global.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #include "error_handling.h"
 
-s32 ov96_021EB52C(void *, s32, s32);
 
 void ov96_021F3298(void *arg0, s32 arg1);
 
 void ov96_021F3298(void *arg0, s32 arg1) {
-    s32 v0;
-    void *v1;
+    Ov96ArenaItemSlots *slots = arg0;
+    s32 i;
 
-    v1 = arg0;
-    v0 = 0;
-    do {
-        if (arg1 == *(s32 *)((u8 *)v1 + 8)) {
-            *(s32 *)((u8 *)v1 + 8) = 0xF;
-            *(s32 *)((u8 *)v1 + 4) = 0;
-            *(s32 *)v1 = 0;
-            ov96_021EB52C(*(void **)((u8 *)v1 + 0xC), 0, 0);
+    for (i = 0; i < 8; i++) {
+        Ov96ArenaItemSlot *slot = &slots->slot[i];
+
+        if (arg1 == slot->kind) {
+            slot->kind = 0xF;
+            slot->spawn = NULL;
+            slot->used = 0;
+            ov96_021EB52C(slot->obj, 0, 0);
         }
-        v0 += 1;
-        v1 += 0x10;
-    } while (v0 < 8);
+    }
 }
 
 s32 ov96_021F32C4(u32 arg0);

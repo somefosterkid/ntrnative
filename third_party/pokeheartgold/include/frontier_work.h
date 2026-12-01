@@ -6,7 +6,7 @@
 
 struct FieldFrontierDTO;
 struct FrontierMap;
-struct FrontierSystem;
+struct FrontierScriptManager;
 struct OverlayManager;
 
 typedef struct FrontierWork {
@@ -16,7 +16,7 @@ typedef struct FrontierWork {
     void *childCallback;
     u8 freeChildArg;
     u8 padding_011[3];
-    struct FrontierSystem *system;
+    struct FrontierScriptManager *system;
     struct FrontierMap *map;
     u8 padding_01C;
     u8 mapCreated;

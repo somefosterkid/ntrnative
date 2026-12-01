@@ -2,6 +2,15 @@
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "bg_window.h"
+#include "palette.h"
+#include "sprite.h"
+#include "sprite_system.h"
+#include "overlay_07_battle_anim_context.h"
+#include "overlay_07_battle_bg_anim.h"
+#include "overlay_07_battle_anim_tracking.h"
+#include "overlay_07_battle_anim_system.h"
+#include "overlay_73_wifi_battle_tower_app_state.h"
 
 struct BattleAnimContext;
 struct BattleAnimSystem;
@@ -13,30 +22,8 @@ struct PaletteData;
 struct SpriteManager;
 struct SpriteTrackingTask;
 struct SysTask;
-struct SysTaskManager;
-typedef struct BgConfig BgConfig;
-typedef struct PaletteData PaletteData;
+struct SysTaskQueue;
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
-typedef struct ManagedSprite ManagedSprite;
-typedef struct SpriteManager SpriteManager;
-typedef struct ManagedSpriteTemplate {
-    s16 x;
-    s16 y;
-    s16 z;
-    u16 animIdx;
-    int priority;
-    int plttIdx;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    int resources[GF_GFX_RES_TYPE_MAX];
-    int bgPriority;
-    BOOL vramTransfer;
-} ManagedSpriteTemplate;
 typedef struct BattleBackgroundReference {
     int narcID;
     int tilesNarcMemberIdx;
@@ -45,31 +32,9 @@ typedef struct BattleBackgroundReference {
     int paletteDestStart;
     int paletteSrcSize;
 } BattleBackgroundReference;
-typedef struct SysTask SysTask;
-typedef struct SysTaskManager SysTaskManager;
-typedef void (*SysTaskFunc)(SysTask *, void *);
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
-};
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
 };
 enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_BATT_BG = 0,
@@ -81,7 +46,6 @@ enum BattleAnimSystemArc {
 
     BATTLE_ANIM_SYSTEM_ARC_COUNT,
 };
-typedef struct BattleAnimContext BattleAnimContext;
 typedef struct BattleAnimScriptLoop {
     u32 *startPos;
     u8 curIteration;
@@ -94,63 +58,9 @@ typedef struct PokemonSpriteDrawContext {
     ManagedSprite *sprite;
     BOOL active;
 } PokemonSpriteDrawContext;
-typedef struct BattleBgAnim BattleBgAnim;
-typedef struct SpriteTrackingTask SpriteTrackingTask;
-typedef struct BgTrackingTask BgTrackingTask;
-typedef struct BattleAnimSystem {
-    enum HeapID heapID;
-    enum NarcId moveArcID;
-    BOOL isContest;
-    BOOL isActive;
-    BOOL moveActive;
-    void *scriptData;
-    u32 *scriptPtr;
-    u32 *callStack[3];
-    BattleAnimScriptLoop loopStack[3];
-    PokemonSpriteDrawContext pokemonSpriteDrawContexts[2];
-    u8 cameraProjections[16];
-    u8 particleSystemCameraFlip[16];
-    s8 unused_88;
-    u8 scriptDelay;
-    u16 activeAnimTasks;
-    u16 activeSoundTasks;
-    u8 pad_92[2];
-    s32 scriptVars[10];
-    void *executeAnimScriptFunc;
-    BattleAnimContext *context;
-    BgConfig *bgConfig;
-    PaletteData *paletteData;
-    SpriteManager *spriteManagers[4];
-    ManagedSprite *sprites[10];
-    ManagedSpriteTemplate lastSpriteTemplate;
-    SpriteManager *pokemonSpriteManager;
-    ManagedSprite *pokemonSprites[5];
-    BOOL usedPokemonSprites[5];
-    SpriteTrackingTask *spriteTrackingTasks[5];
-    BgTrackingTask *bgTrackingTask;
-    u8 bgSwitchState;
-    u8 soundEffectWaitTimer;
-    u8 endDelayFrames;
-    u8 unused_17B;
-    BattleBgAnim *bgAnim;
-    BattleBackgroundReference battleBgRefs;
-    int baseBgPalettes;
-    u8 bgLayerPriorities[4];
-    NARC *arcs[BATTLE_ANIM_SYSTEM_ARC_COUNT];
-    u8 pad_1BC[12];
-} BattleAnimSystem;
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 void Heap_Free(void *ptr);
 void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
-typedef struct {
-    SysTask *unk_00;
-    BOOL unk_04;
-    u16 unk_08[4][16];
-    u16 unk_88[21][16];
-    s16 unk_328;
-    s8 unk_32A;
-    u8 unk_32B;
-} UnkStruct_ov61_0222C3B0;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {

@@ -12,6 +12,7 @@ struct GTSApplicationState;
 #include "options.h"
 #include "render_window.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 s32 ov70_022392BC(BgConfig *bgConfig);
 
@@ -45,7 +46,7 @@ void ov70_02239330(GTSApplicationState *arg0) {
     narc = NARC_New(NARC_a_1_0_0, HEAP_ID_61);
     GfGfxLoader_GXLoadPalFromOpenNarc(narc, 4, GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_0_OFFSET, 0x60U, HEAP_ID_61);
     LoadFontPal1(GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_13_OFFSET, HEAP_ID_61);
-    LoadUserFrameGfx2(bgConfig, GF_BG_LYR_MAIN_FIRST, 1U, 0xEU, (u8)(u8)Options_GetFrame(*(Options **)((u8 *)(arg0->playerData) + 0x24)), HEAP_ID_61);
+    LoadUserFrameGfx2(bgConfig, GF_BG_LYR_MAIN_FIRST, 1U, 0xEU, (u8)(u8)Options_GetFrame(arg0->playerData->options), HEAP_ID_61);
     LoadUserFrameGfx1(bgConfig, GF_BG_LYR_MAIN_FIRST, 0x1FU, 0xBU, 0U, HEAP_ID_61);
     GfGfxLoader_LoadCharDataFromOpenNarc(narc, 0x10, bgConfig, GF_BG_LYR_SUB_0_F, 0U, 0xC00U, 1, HEAP_ID_61);
     GfGfxLoader_LoadScrnDataFromOpenNarc(narc, 0x27, bgConfig, GF_BG_LYR_SUB_0_F, 0U, 0x600U, 1, HEAP_ID_61);

@@ -4,6 +4,7 @@
 #include "constants/heap.h"
 
 #include "bg_window.h"
+#include "overlay_96_sub_bg.h"
 #include "sprite_system.h"
 
 // The 0xAC-byte work object of the ov96 app run by ov96_021F7934 (PokeathlonCourse_AllocPtr4FromHeap),
@@ -22,7 +23,7 @@ typedef struct UnkStruct_ov96_021F8128 {
 // sizeof(UnkStruct_ov96_021F8128) == 0x10
 
 typedef struct UnkStruct_ov96_021F8094 {
-    void *scene;                      // 0x00 0x334-byte sprite scene (ov96_021F86E8)
+    struct Ov96Scene *scene;          // 0x00 0x334-byte sprite scene (ov96_021F86E8)
     UnkStruct_ov96_021F8128 slots[4]; // 0x04 ring of pending slides
     UnkStruct_ov96_021F8128 extra;    // 0x44
     s32 holdFrames;                   // 0x54 countdown of state 3
@@ -42,10 +43,10 @@ typedef struct UnkStruct_ov96_021F7934 {
     u8 unk_04[8];                      // 0x04
     BgConfig *bgConfig;                // 0x0C
     struct Ov96SpriteMgr *unk_10;      // 0x10 ov96_021EB180
-    void *unk_14;                      // 0x14 ov96_021F8EB0
+    struct Ov96Panel *unk_14;          // 0x14 ov96_021F8EB0
     struct Ov96TextBox *unk_18;        // 0x18 ov96_021EE740
     UnkStruct_ov96_021F8094 unk_1C;    // 0x1C
-    void *unk_80;                      // 0x80 ov96_021EE5B4
+    Ov96SubBg *unk_80;                 // 0x80 ov96_021EE5B4
     Window window;                     // 0x84
     SpriteSystem *spriteSystem;        // 0x94
     SpriteManager *spriteManager;      // 0x98

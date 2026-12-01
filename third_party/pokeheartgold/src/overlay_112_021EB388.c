@@ -6,7 +6,7 @@ void ov112_021EA570(Ov112PokewalkerApp *);
 
 s32 ov112_021E7CA4(void *, s32, s32);
 u8 ov112_021E9FA4(void *, s32, String *, s32, s32);
-extern void *ov112_021FF090;
+extern s32 ov112_021FF090[];
 
 s32 ov112_021EB388(Ov112PokewalkerApp *arg0) {
     s32 v0;
@@ -40,6 +40,6 @@ s32 ov112_021EB3D8(Ov112PokewalkerApp *arg0) {
     ov112_021E9FA4(arg0, 4, arg0->unk_1E460, 4, 0xF0100);
     ov112_021E9F40(arg0, 1);
     arg0->unk_1EC50 = 0;
-    ov112_021EA51C(arg0, *(s32 *)(&ov112_021FF090 + arg0->unk_1EC50));
+    ov112_021EA51C(arg0, ov112_021FF090[arg0->unk_1EC50]);
     return 0xD;
 }

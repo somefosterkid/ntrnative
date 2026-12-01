@@ -10,7 +10,7 @@
 struct ApplicationManager;
 struct BattleHallAppSprite;
 struct BgConfig;
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 struct MsgData;
 struct NARC;
 struct NNSG2dImagePaletteProxy;
@@ -71,7 +71,7 @@ typedef struct BattleHallApp {
     u32 unk_8C;
     u8 pad_90[0x4];
     struct PaletteData *plttData;
-    struct FontSpecialCharsContext *specialChars;
+    struct MessagePrinter *specialChars;
     struct Options *options;
     struct SaveData *saveData;
     struct PokemonSummary *monSummary;

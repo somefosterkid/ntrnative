@@ -7,16 +7,9 @@
 #include "overlay_71_palette_shimmer_effect.h"
 #include "overlay_71_trade_pokemon_reveal_phase.h"
 #include "particle_system.h"
+#include "unk_struct_ov59_0223c5b0.h"
 
-typedef struct UnkStruct_ov59_0223C3DC {
-    u8 unk_0[0x24];
-    ParticleSystem *unk_24;
-} UnkStruct_ov59_0223C3DC;
 
-typedef struct UnkStruct_ov59_0223C3C0 {
-    u8 unk_0[0x24];
-    ParticleSystem *unk_24;
-} UnkStruct_ov59_0223C3C0;
 
 struct BgConfig;
 
@@ -36,9 +29,7 @@ struct TradePokemonRevealPhase;
 
 struct TradeSequenceData;
 
-typedef struct Trade3DScene Trade3DScene;
 
-void Pokepic_Delete(Trade3DScene *tradeScene);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
@@ -47,28 +38,28 @@ enum TaskState {
 
 typedef struct BgScaleAnimation BgScaleAnimation;
 
-void ov59_0223C3AC(TradePokemonRevealPhase *tprPhase);
+void ov59_0223C3AC(UnkStruct_ov59_0223C5B0 *tprPhase);
 
-void ov59_0223C3AC(TradePokemonRevealPhase *tprPhase)
+void ov59_0223C3AC(UnkStruct_ov59_0223C5B0 *tprPhase)
 {
-    if (tprPhase->scene) {
-        Pokepic_Delete(tprPhase->scene);
-        tprPhase->scene = 0L ;
+    if (tprPhase->unk_20) {
+        Pokepic_Delete(tprPhase->unk_20);
+        tprPhase->unk_20 = 0L ;
     }
 }
 
 void ov59_0223C4EC(SPLEmitter *);
 
-void ov59_0223C3C0(UnkStruct_ov59_0223C3C0 *arg0, s32 arg1);
+void ov59_0223C3C0(UnkStruct_ov59_0223C5B0 *arg0, s32 arg1);
 
-void ov59_0223C3C0(UnkStruct_ov59_0223C3C0 *arg0, s32 arg1) {
+void ov59_0223C3C0(UnkStruct_ov59_0223C5B0 *arg0, s32 arg1) {
     sub_02015494(arg0->unk_24, arg1, ov59_0223C4EC, arg0);
     sub_02015528(arg0->unk_24, 1);
 }
 
-s32 ov59_0223C3DC(UnkStruct_ov59_0223C3DC *arg0);
+s32 ov59_0223C3DC(UnkStruct_ov59_0223C5B0 *arg0);
 
-s32 ov59_0223C3DC(UnkStruct_ov59_0223C3DC *arg0) {
+s32 ov59_0223C3DC(UnkStruct_ov59_0223C5B0 *arg0) {
     if (sub_020154B0(arg0->unk_24) != 0) {
         return 1;
     }

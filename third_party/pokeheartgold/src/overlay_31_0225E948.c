@@ -10,8 +10,8 @@
 
 String *ov31_0225E95C(MartData *arg0, MsgData *arg1);
 
-u32 ov31_0225E948(u32 param_1, s32 param_2) {
-    if (param_2 == 1) {
+BOOL ov31_0225E948(TextPrinterTemplate *template, u16 glyphId) {
+    if (glyphId == 1) {
         PlaySE(0x643);
     }
     return 0;

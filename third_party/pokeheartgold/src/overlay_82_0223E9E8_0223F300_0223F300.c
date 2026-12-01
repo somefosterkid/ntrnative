@@ -15,7 +15,7 @@ extern void ov82_0223FCBC(void *obj, u16 x, u16 y);
 extern void ov82_0223FCBC(void *obj, u32 x, u32 y);
 #endif
 
-extern void ov82_0223FCFC(void *obj, u32 mode);
+void ov82_0223FCFC(struct BattleHallAppSprite *obj, u32 mode);
 
 void ov82_0223F300(BattleHallApp *app);
 
@@ -106,13 +106,13 @@ void ov82_0223F300(BattleHallApp *app) {
         PlaySE(0x5dc);
         x = ov82_0223F558(app);
         y = ov82_0223F570(app);
-        ov82_0223FCBC(((void *)app->cursorSprite), x, y);
+        ov82_0223FCBC(app->cursorSprite, x, y);
     }
 
     if (ov80_02237920(app->cursorPos) == 0xfe) {
-        ov82_0223FCFC(((void *)app->cursorSprite), 2);
-        ov82_0223FCBC(((void *)app->cursorSprite), 0x80, 0xa8);
+        ov82_0223FCFC(app->cursorSprite, 2);
+        ov82_0223FCBC(app->cursorSprite, 0x80, 0xa8);
         return;
     }
-    ov82_0223FCFC(((void *)app->cursorSprite), 1);
+    ov82_0223FCFC(app->cursorSprite, 1);
 }

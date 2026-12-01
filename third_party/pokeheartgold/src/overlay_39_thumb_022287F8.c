@@ -1,4 +1,6 @@
 #include "global.h"
+#include "save.h"
+#include "unk_struct_02017498.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -97,49 +99,6 @@ struct ApplicationManager {
     ApplicationManager *parent;
     ApplicationManager *child;
 };
-typedef enum {
-    DWC_WDS_STATE_IDLE = 0,
-    DWC_WDS_STATE_PROCESS = 1,
-    DWC_WDS_STATE_COMPLETED = 2,
-    DWC_WDS_STATE_FAILED = 3,
-    DWC_WDS_STATE_ERROR = 4
-} DWCWDSState;
-typedef struct tagDWCWDSData {
-    u8 ssid[32];
-    u8 wep[32];
-    int wepMode;
-    char apnum[10];
-} DWCWDSData;
-typedef struct DWCstInetControl {
-    volatile int ac_state;
-    u16 state;
-    u16 online;
-    u16 dmaNo;
-    u16 powerMode;
-    u8 wontExecuteWDS;
-    DWCWDSState processWDSstate;
-    DWCWDSData nspotInfo;
-
-} DWCInetControl;
-typedef struct WiFiList WiFiList;
-typedef struct SaveData SaveData;
-typedef struct {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    int unk_08;
-    u8 unk_0C;
-    u8 padding_0D[3];
-} UnkStruct_0203E6C0;
-typedef struct {
-    UnkStruct_0203E6C0 *unk_00;
-    BOOL unk_10;
-    ApplicationManager *appMan;
-    void *unk_18;
-    NNSFndHeapHandle unk_1C;
-    DWCInetControl unk_20;
-    int unk_88;
-    BOOL unk_8C;
-} UnkStruct_02017498;
 typedef struct SysTaskManager SysTaskManager;
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
@@ -791,6 +750,7 @@ typedef struct PokemonSpriteTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokemonSpriteTemplate;
@@ -1044,6 +1004,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 typedef struct MapPropAnimationManager MapPropAnimationManager;
 typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;
@@ -1173,7 +1136,7 @@ void ov39_0222899C(Window *param0, String *param1, int param2, int param3, int p
 void ov39_022288A0(UnkStruct_ov61_0222C664 *param0);
 void ov39_02228948(UnkStruct_ov61_0222C664 *param0);
 
-void ov39_022287F8(s32 arg0, void *arg1) {
+void ov39_022287F8(SysTask *arg0, void *arg1) {
     u32 v0;
 
     if ((*(s32 *)((u8 *)arg1 + 4) != 0) && (*(u8 *)((u8 *)arg1 + 0x32B) = (u8)(*(u8 *)((u8 *)arg1 + 0x32B) ^ 1), ((1 & *(u8 *)((u8 *)arg1 + 0x32B)) == 0))) {

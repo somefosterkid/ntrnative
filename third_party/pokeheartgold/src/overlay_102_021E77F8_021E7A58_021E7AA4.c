@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 #include "overlay_102_easy_chat_app.h"
 #include "mail_misc.h"
 #include "touch_hitbox_controller.h"
@@ -13,7 +14,6 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatType {
     EASY_CHAT_TYPE_ONE_WORD = 0,
@@ -21,7 +21,6 @@ enum EasyChatType {
     EASY_CHAT_TYPE_SENTENCE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 

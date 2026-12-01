@@ -19,6 +19,7 @@
 #include "particle_system.h"
 #include "frontier_graphics.h"
 #include "screen_scroll_manager.h"
+#include "overlay_80_unk_struct_ov104_0223f174.h"
 
 struct BattleFrontier;
 
@@ -331,23 +332,6 @@ typedef struct {
     SysTask *unk_04;
     u32 unk_08;
 } UnkStruct_ov104_0223F094;
-
-typedef struct UnkStruct_ov104_0223F174_t UnkStruct_ov104_0223F174;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    u32 unk_08;
-    u32 unk_0C;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    u32 unk_18;
-    u32 unk_1C;
-} UnkStruct_ov104_0223F1B4;
 
 void ov80_0223AC24(int param0, u32 param1, u32 param2, BOOL *param3, u32 param4);
 

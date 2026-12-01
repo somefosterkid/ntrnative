@@ -106,7 +106,11 @@ void ov88_0225918C(void *, void *, void *, void *, u32);
 void ov88_022590C0(void *param_1, void *param_2, void *param_3, void *param_4, void *param_5);
 
 void ov88_022590D4(void);
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_45_thumb_0222C3A8_0222DCE8.c (tools/pokehg_abi.py)
+u16 ov45_0222DD38(u8 *);
+#else
 s32 ov45_0222DD38(u8 *);
+#endif
 s32 ov88_022590D8(void *arg0, void *arg1);
 
 void ov88_02258F88(WiFiPlazaNewsCountdown *countdown, WiFiPlazaNewsDigits *digits, WiFiPlazaNewsGraphics *graphics) {

@@ -15,6 +15,7 @@
 #include "player_data.h"
 #include "message_format.h"
 #include "yes_no_prompt.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct SpriteList;
 struct SpriteResourceCollection;
@@ -163,12 +164,6 @@ typedef struct {
     int unk_04;
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
 typedef struct {
     int gbaVersion;
     int canMigrateStatus;

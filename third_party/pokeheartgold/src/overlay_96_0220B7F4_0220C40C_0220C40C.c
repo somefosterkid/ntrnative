@@ -6,52 +6,32 @@
 #include "sprite_system.h"
 #include "overlay_96_unk_struct_ov96_0220_be28.h"
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void ov96_0220C004(void *, void *);
-#else
-s32 ov96_0220C004(void *, void *);
-#endif
+void ov96_0220C004(UnkStruct_ov96_0220BE28 *arg0, Ov96PowerRaceEntry *arg1);
 
-s32 ov96_0220C0DC(void *, void *);
+void ov96_0220C0DC(UnkStruct_ov96_0220BE28 *arg0, Ov96PowerRaceEntry *arg1);
 
-u32 ov96_0220C3E0(void *);
+void ov96_0220C3E0(UnkStruct_ov96_0220BE28 *arg0);
 
-typedef struct {
-    u32 state : 2;
-    u32 unk_2 : 12;
-    u32 lock : 1;
-    u32 unk_15 : 8;
-    u32 cur : 2;
-    u32 idx : 2;
-    u32 unk_27 : 5;
-} UnkStruct_ov96_0220C40C_Bits38;
+void ov96_0220C40C(UnkStruct_ov96_0220BE28 *arg0);
 
-typedef struct {
-    u32 unk_0 : 24;
-    u32 val : 2;
-    u32 unk_26 : 6;
-} UnkStruct_ov96_0220C40C_Entry;
-
-void ov96_0220C40C(void *arg0);
-
-void ov96_0220C40C(void *arg0) {
-    UnkStruct_ov96_0220C40C_Entry *data;
+void ov96_0220C40C(UnkStruct_ov96_0220BE28 *arg0) {
+    Ov96PowerRaceEntry *data;
 
     u32 idx;
-    data = (UnkStruct_ov96_0220C40C_Entry *)ov96_021E8A20(PokeathlonCourse_GetDataCopyArea(*((PokeathlonCourseData **)arg0)) + 0xF0);
-    idx = ((UnkStruct_ov96_0220C40C_Bits38 *)(((u8 *)arg0) + 0x38))->idx;
-    if (((UnkStruct_ov96_0220C40C_Bits38 *)(((u8 *)arg0) + 0x38))->cur == data[idx].val) {
+    data = ov96_021E8A20(PokeathlonCourse_GetDataCopyArea(arg0->course) + 0xF0);
+    idx = arg0->a;
+    if (arg0->cur == data[idx].val) {
         ov96_0220C004(arg0, &data[idx]);
     } else {
-        ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr24, 0);
-        ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, 0);
+        ManagedSprite_SetDrawFlag(arg0->sprites[2], 0);
+        ManagedSprite_SetDrawFlag(arg0->sprites[3], 0);
     }
     ov96_0220C0DC(arg0, &data[idx]);
-    if (((UnkStruct_ov96_0220C40C_Bits38 *)(((u8 *)arg0) + 0x38))->lock == 0 && ((UnkStruct_ov96_0220C40C_Bits38 *)(((u8 *)arg0) + 0x38))->cur != data[idx].val) {
+    if (arg0->busy == 0 && arg0->cur != data[idx].val) {
         if (data[idx].val >= 3) {
             GF_AssertFail();
         }
-        ((UnkStruct_ov96_0220C40C_Bits38 *)(((u8 *)arg0) + 0x38))->state = data[idx].val;
+        arg0->target = data[idx].val;
         ov96_0220C3E0(arg0);
     }
 }

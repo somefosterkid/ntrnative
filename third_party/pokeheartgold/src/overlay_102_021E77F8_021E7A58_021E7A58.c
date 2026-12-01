@@ -1,31 +1,31 @@
 #include "global.h"
 
+#include "overlay_102_easy_chat_app.h"
+#include "system.h"
 #include "touchscreen.h"
 
-extern u8 gSystem;
+u32 ov102_021E7A58(EasyChatApp *param_1, void *unused1);
 
-u32 ov102_021E7A58(void *param_1);
-
-u32 ov102_021E7A58(void *param_1) {
+u32 ov102_021E7A58(EasyChatApp *param_1, void *unused1) {
     BOOL BVar1;
 
-    if (*(s32 *)(param_1 + 0x74) == 1) {
+    if (param_1->unk_74 == 1) {
         BVar1 = System_GetTouchHeld();
         if (BVar1 != 0) {
             return 0;
         }
-        if (((s32 *)&gSystem)[0x11] != 0) {
-            *(u32 *)(param_1 + 0x38) = 4;
-            *(u32 *)(param_1 + 0x74) = 0;
+        if (gSystem.heldKeys != 0) {
+            param_1->touchedButtonIndex = 4;
+            param_1->unk_74 = 0;
             return 0;
         }
     } else {
-        if (((s32 *)&gSystem)[0x11] != 0) {
+        if (gSystem.heldKeys != 0) {
             return 0;
         }
         BVar1 = System_GetTouchHeld();
         if (BVar1 != 0) {
-            *(u32 *)(param_1 + 0x74) = 1;
+            param_1->unk_74 = 1;
             return 0;
         }
     }

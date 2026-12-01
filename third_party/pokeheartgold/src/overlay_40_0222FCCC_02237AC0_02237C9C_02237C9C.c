@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "constants/heap.h"
 #include "font.h"
 #include "pokemon_types_def.h"
@@ -835,7 +836,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

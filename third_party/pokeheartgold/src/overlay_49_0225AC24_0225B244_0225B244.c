@@ -6,12 +6,12 @@
 #include "touch_hitbox_controller.h"
 #include "unk_0200A090.h"
 
-SysTask *RemoveWindow(SysTaskFunc callback, void *param, u32 priority);
+SysTask *RemoveWindow(SysTaskFunc callback);
 
-SysTask *ov49_0225B244(SysTaskFunc callback, void *param, int priority);
+SysTask *ov49_0225B244(SysTaskFunc callback);
 
-SysTask *ov49_0225B244(SysTaskFunc callback, void *param, int priority) {
-    return RemoveWindow(callback, param, priority);
+SysTask *ov49_0225B244(SysTaskFunc callback) {
+    return RemoveWindow(callback);
 }
 
 struct BgConfig;

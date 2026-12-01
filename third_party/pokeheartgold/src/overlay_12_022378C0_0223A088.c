@@ -1,4 +1,5 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
 #include "overlay_12_field_battle_dto.h"
 #include "constants/heap.h"
 #include "save_palpad.h"
@@ -46,18 +47,6 @@ G3DPipelineBuffers *GF_3DVramMan_Create(enum HeapID heapID, enum VramManagerType
 static inline G3DPipelineBuffers *G3DPipeline_Init(enum HeapID heapID, enum TextureVramSize texVramSize, enum PaletteVramSize plttVramSize, G3DPipelineSetupCallback cb) {
     return GF_3DVramMan_Create(heapID, VRAM_MANAGER_TYPE_LINKED_LIST, texVramSize, VRAM_MANAGER_TYPE_LINKED_LIST, plttVramSize, cb);
 }
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    SavePalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 void GfGfx_EngineATogglePlanes(u8 layerMask, u8 enable);
 typedef void (*Callback)(void *);
 void Main_SetVBlankIntrCB(Callback cb, void *data);

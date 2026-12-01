@@ -9,7 +9,7 @@
 #include "unk_02005D10.h"
 #include "unk_0201956C.h"
 
-void ov80_02236DD4(u8, u32);
+void ov80_02236DD4(u8);
 
 s32 ov80_02237254(u8);
 
@@ -28,13 +28,13 @@ void ov81_02242F60(BattleFactoryAppPokeballSprite *ballSprite);
 void ov81_02242F94(BattleFactoryAppPokeballSprite *ballSprite, u32 animID);
 
 
-u32 ov81_0223FC74(BattleFactoryApp *app, u32 param_2, u32 param_3, u32 param_4);
+u32 ov81_0223FC74(BattleFactoryApp *app);
 
-u32 ov81_0223FC74(BattleFactoryApp *app, u32 param_2, u32 param_3, u32 param_4) {
+u32 ov81_0223FC74(BattleFactoryApp *app) {
     s32 iVar2;
     u32 uVar3;
     s32 iVar4;
-    ov80_02236DD4(app->challengeType, param_2);
+    ov80_02236DD4(app->challengeType);
     switch (app->subState) {
     case 0:
         app->clearPartnerInfo = TRUE;

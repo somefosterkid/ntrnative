@@ -2,9 +2,13 @@
 #include "save.h"
 #include "save_frontier.h"
 #include "unk_02030A98.h"
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_43_0222AB20.c (tools/pokehg_abi.py)
+s32 ov43_0222ABFC(void *, s32);
+#else
 s32 ov43_0222ABFC(void *, u16);
-s32 ov43_0222DEF8(s32, s32);
-s32 ov43_0222EC58(s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32);
+#endif
+s32 ov43_0222DEF8(uintptr_t, s32);
+s32 ov43_0222EC58(uintptr_t, s32, s32, void *, void *, s32, s32, s32, s32, uintptr_t, uintptr_t, s32);
 
 void ov43_0222E0E8(s32 arg0, void *arg1, void *arg2)
 {

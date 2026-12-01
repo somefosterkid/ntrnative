@@ -11,11 +11,7 @@ s8 sub_020132E8(s32, s32);
 
 u8 sub_0201333C(s32);
 
-s32 sub_02013440(s32, u32, s32, s32, s32);
-
-s32 sub_02013468(s32, u32, s32, s32);
-
-void sub_02010FEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void sub_02010FEC(HardwareWindowSettings *arg0, int arg1, enum DSScreen arg2, BOOL arg3) {
     s32 v0;
 
     *(u8 *)((u8 *)(&v0) + 1) = sub_020132E8(arg1, arg2);

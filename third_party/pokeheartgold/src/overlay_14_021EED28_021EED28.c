@@ -8,16 +8,16 @@ struct UnkStruct_ov14_boxapp;
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-s32 ov14_021F2A04(struct UnkStruct_ov14_boxsys *, s32, s32, s32);
+s32 ov14_021F2A04(struct UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
 s32 ov14_021F391C(UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F5FBC(void *, s32);
-s32 ov14_021F68C0(void *, s32, s32);
+void ov14_021F68C0(UnkStruct_ov14_boxapp *, u32, s32);
 
 s32 ov14_021EED28(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 sp0[2];
     u16 var_r4;
-    if (ov14_021F2A04(arg0->sys, 0xB, arg2, arg3) == 0) {
+    if (ov14_021F2A04(arg0->sys, 0xB) == 0) {
         var_r4 = arg0->unk21;
         if (((u32)var_r4) >= 0x1EU) {
             var_r4 = (u16)(var_r4 - 0x1E);

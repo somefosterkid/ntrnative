@@ -5,9 +5,9 @@
 
 void ov112_021F0D04(Ov112SubScreenSprites *arg0);
 void ov112_021F0C8C(Ov112SubScreenSprites *arg0, void *arg1);
-void ov112_021F0908(Ov112SubScreen *param_1, u8 *param_2);
+void ov112_021F0908(Ov112SubScreen *param_1, Ov112SubScreenCard *param_2);
 
-void ov112_021F0908(Ov112SubScreen *param_1, u8 *param_2) {
+void ov112_021F0908(Ov112SubScreen *param_1, Ov112SubScreenCard *param_2) {
     u32 uVar1;
     Ov112SubScreenSprites *iVar2;
 
@@ -17,7 +17,7 @@ void ov112_021F0908(Ov112SubScreen *param_1, u8 *param_2) {
     Sprite_SetDrawFlag(param_1->sprites.monSprite, 1);
     uVar1 = 0;
     do {
-        if (*(u8 *)(param_2 + uVar1 + 0x20) != 0) {
+        if (param_2->flags[uVar1] != 0) {
             Sprite_SetDrawFlag(iVar2->slotSprites[uVar1], 1);
             Sprite_SetAnimCtrlSeq(iVar2->slotSprites[uVar1], uVar1 * 2 + 1);
         } else {

@@ -14,20 +14,20 @@ s32 ov82_0223EBB8(BgConfig *);
 
 s32 ov82_0223FBBC(BattleHallAppSpriteManager *);
 
-void *ov82_0223FC9C();
+void *ov82_0223FC9C(struct BattleHallAppSprite *sprite);
 
 s32 ov82_0223FD5C(Window *);
 
-SysTask *ov82_0223FDC0(void *);
+void ov82_0223FDC0(void *);
 
 void ov82_0223E8C4(BattleHallApp *arg0) {
     s32 v0;
 
-    if (*((s32 *)&arg0->cursorSprite) != 0) {
-        ov82_0223FC9C();
+    if (arg0->cursorSprite != NULL) {
+        ov82_0223FC9C(arg0->cursorSprite);
     }
-    if (*((s32 *)&arg0->monSprite) != 0) {
-        ov82_0223FC9C();
+    if (arg0->monSprite != NULL) {
+        ov82_0223FC9C(arg0->monSprite);
     }
     ov82_0223FDC0(*((void **)&arg0->unk_8C));
     sub_0203A914();

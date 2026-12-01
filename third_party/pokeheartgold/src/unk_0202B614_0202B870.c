@@ -1,6 +1,7 @@
 #include "global.h"
 #include "sys_task.h"
 #include "mail_message_types.h"
+#include "fashion_case_types.h"
 
 struct SysTask;
 struct SysTaskQueue;
@@ -130,11 +131,6 @@ enum Accessory {
     ACCESSORY_COMET,
     ACCESSORY_COUNT,
 };
-typedef struct FashionCase {
-    u32 nonUniqueAccessoryFlags[8];
-    u32 uniqueAccessoryFlags[2];
-    u32 backdropFlags[6];
-} FashionCase;
 void sub_0202B870(u32 *flags, u8 count, u8 backdropID);
 typedef struct PhotoAccessory {
     u8 unk_00;
@@ -424,7 +420,7 @@ u32 Save_FashionData_sizeof(void);
 int sub_0202B994(void);
 DressUpPhoto *sub_0202B998(u32 heapID);
 DressUpPhoto *sub_0202B9B8(ImageClips *imageClips, int slot);
-FashionCase *Save_FashionData_GetFashionCase(ImageClips *imageClips);
+FashionCase *Save_FashionData_GetFashionCase(SaveFashionData *fashionData);
 
 void sub_0202B870(u32 *flags, u8 count, u8 backdropID) {
     u8 v0;
@@ -521,6 +517,6 @@ DressUpPhoto *sub_0202B9B8(ImageClips *imageClips, int slot) {
     return &imageClips->savedPhotos[slot];
 }
 
-FashionCase *Save_FashionData_GetFashionCase(ImageClips *imageClips) {
-    return &imageClips->fashionCase;
+FashionCase *Save_FashionData_GetFashionCase(SaveFashionData *fashionData) {
+    return &fashionData->fashionCase;
 }

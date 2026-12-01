@@ -192,7 +192,7 @@ typedef struct Easy3DObject {
 } Easy3DObject;
 
 typedef struct {
-    Easy3DObject unk_00;
+    Field3dObject unk_00;
     Field3dModel unk_78;
     Field3DModelAnimation unk_88[10];
     UnkUnion_ov116_022671EC unk_150;
@@ -382,9 +382,9 @@ void ov92_0225C564(int param0, int param1, void *param2, void *param3) {
     v0->unk_04->unk_2858[param0].unk_00 = v1->unk_00;
 }
 
-void ov92_0225C578(s32 param_1, u32 param_2, u32 *param_3, s32 param_4) {
-    *(u32 *)(param_4 + param_1 * 8 + 0x24) = *param_3;
-    return;
+void ov92_0225C578(int param0, int param1, void *param2, void *param3) {
+    UnkStruct_ov116_0226139C *v0 = param3;
+    v0->unk_24.unk_00[param0].unk_00 = *(u32 *)param2;
 }
 
 void ov92_0225C584(void) {

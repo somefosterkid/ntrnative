@@ -3,6 +3,7 @@
 #include "unk_02005D10.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
+#include "overlay_14_unk_struct_ov14_boxapp.h"
 
 s32 ov14_021E7AD4(UnkStruct_ov14_boxapp *, u16, u32, s32);
 s32 ov14_021F29E4(UnkStruct_ov14_boxsys *, s32, s32);
@@ -11,7 +12,7 @@ s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
 s32 ov14_021F391C(UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021EA928(UnkStruct_ov14_boxapp *arg0);
 
-s32 ov14_021E7B8C();
+s32 ov14_021E7B8C(UnkStruct_ov14_boxapp *param0);
 
 s32 ov14_021EA928(UnkStruct_ov14_boxapp *arg0) {
     UnkStruct_ov14_boxapp *var_r5;
@@ -42,7 +43,7 @@ s32 ov14_021EA928(UnkStruct_ov14_boxapp *arg0) {
         var_r4->unk_10 = 3U;
         break;
     case 3:
-        if (ov14_021E7B8C() == 0) {
+        if (ov14_021E7B8C(arg0) == 0) {
             PlaySE(0x5EAU);
             var_r4->unk_10 = 4U;
         }

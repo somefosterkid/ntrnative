@@ -8,7 +8,7 @@
 #include "unk_02005D10.h"
 #include "pokemon_types_def.h"
 
-u32 sub_0205D658(PlayerAvatar *, u32);
+int sub_0205D658(PlayerAvatar *, u32);
 
 void sub_0205D684(PlayerAvatar *);
 

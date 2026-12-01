@@ -65,7 +65,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -554,7 +555,7 @@ void ov12_02261AD4(BattleSystem *battleSystem, OpponentData *arg1, BattleMessage
     BattleSystem_SetBattleOutcomeFlags(battleSystem, 0xC2U);
 }
 
-void ov12_02261B2C(BattleSystem *param_1, u32 param_2, s32 param_3, s32 param_4, BOOL param_5, s16 param_6, s16 param_7) {
+ManagedSprite *ov12_02261B2C(BattleSystem *param_1, u32 param_2, s32 param_3, s32 param_4, BOOL param_5, s16 param_6, s16 param_7) {
     SpriteSystem *renderer;
     SpriteManager *gfxHandler;
     PaletteData *plttData;
@@ -568,6 +569,5 @@ void ov12_02261B2C(BattleSystem *param_1, u32 param_2, s32 param_3, s32 param_4,
     } else {
         battlerPosition = 0;
     }
-    sub_02070C24(renderer, gfxHandler, plttData, (s32)param_6, (s32)param_7, param_3, battlerPosition, param_5, param_4, HEAP_ID_BATTLE);
-    return;
+    return sub_02070C24(renderer, gfxHandler, plttData, (s32)param_6, (s32)param_7, param_3, battlerPosition, param_5, param_4, HEAP_ID_BATTLE);
 }

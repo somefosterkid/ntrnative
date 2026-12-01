@@ -8,7 +8,6 @@
 
 void ov96_021E8228(PokeathlonCourseData *, u32, s32, s32, s32);
 
-s32 ov96_021E8324(PokeathlonCourseData *, s32 *);
 
 s32 ov96_021EB144(void *, s32);
 
@@ -16,7 +15,7 @@ s32 ov96_021EB63C(void *arg0, s32 arg1);
 
 s32 ov96_02205D30(PokeathlonCourseData *);
 
-extern s32 ov96_02207C64;
+void ov96_02207C64(PokeathlonCourseData *);
 
 s32 ov96_02205C94(PokeathlonCourseData *arg0);
 
@@ -42,7 +41,7 @@ s32 ov96_02205C94(PokeathlonCourseData *arg0) {
     if (bit != 0) {
         ov96_021EB63C(var_r6->unk_20, 1);
         ov96_021EB144(var_r6->unk_348, 1);
-        ov96_021E8324(var_r5, &ov96_02207C64);
+        ov96_021E8324(var_r5, ov96_02207C64);
         return 1;
     }
     if (System_GetTouchNew() != 0) {

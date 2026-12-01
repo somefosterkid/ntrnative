@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "constants/heap.h"
 
@@ -230,7 +231,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {

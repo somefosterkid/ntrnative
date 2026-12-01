@@ -1,17 +1,11 @@
 #include "global.h"
 
 #include "bg_window.h"
+#include "overlay_96_ov96_pic_panel.h"
 
-typedef struct UnkStruct_ov96_02203BD0 {
-    u8 unk_0[0x8];
-    BgConfig *unk_8;
-    u8 unk_C[0x14];
-    u8 *unk_20;
-} UnkStruct_ov96_02203BD0;
+void ov96_02203BD0(Ov96PicPanel *arg0, s32 arg1);
 
-void ov96_02203BD0(UnkStruct_ov96_02203BD0 *arg0, s32 arg1);
-
-void ov96_02203BD0(UnkStruct_ov96_02203BD0 *arg0, s32 arg1) {
+void ov96_02203BD0(Ov96PicPanel *arg0, s32 arg1) {
     u8 sp1C[8];
     u8 *new_var;
     u8(*p)[8] = &sp1C;
@@ -29,8 +23,8 @@ void ov96_02203BD0(UnkStruct_ov96_02203BD0 *arg0, s32 arg1) {
     (*p)[2] = (t / 5) * 8;
     i = 0;
     do {
-        CopyRectToBgTilemapRect(arg0->unk_8, 5U, (u8)((i * 4) + 0x13), 0x10U, 4U, 8U, (const void *)((arg0->unk_20) + 0xC), *(new_var + i), sp1C[i], 0x14U, 0x14U);
+        CopyRectToBgTilemapRect(arg0->bgConfig, 5U, (u8)((i * 4) + 0x13), 0x10U, 4U, 8U, arg0->scrnData->rawData, *(new_var + i), sp1C[i], 0x14U, 0x14U);
         i += 1;
     } while (i < 3U);
-    ScheduleBgTilemapBufferTransfer(arg0->unk_8, 5U);
+    ScheduleBgTilemapBufferTransfer(arg0->bgConfig, 5U);
 }

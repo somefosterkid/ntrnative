@@ -8,7 +8,7 @@
 #include "sprite.h"
 #include "application/pokedex/pokedex_internal.h"
 
-s32 ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
+void ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
 
 void *ov18_021F148C(PokedexAppData *, u32, u32, NNSG2dCharacterData **);
 

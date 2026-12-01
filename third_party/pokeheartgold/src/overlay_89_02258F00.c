@@ -39,7 +39,7 @@ s32 ov89_02259C00(void *);
 
 s32 ov89_02259D50(void *);
 
-SysTask *ov89_02259E10(void *);
+void ov89_02259E10(void *);
 
 s32 ov89_0225A47C(void *);
 
@@ -242,7 +242,7 @@ struct UnkStruct_ov113_0225DBCC_t {
     int unk_190;
     UnkStruct_ov113_0225EB20 unk_194;
     UnkStruct_ov113_02260818 unk_8D8[6];
-    u8 unk_920;
+    s8 unk_920;
     u8 unk_921;
     u8 pad_922[2];
     ManagedSprite *unk_924[6];

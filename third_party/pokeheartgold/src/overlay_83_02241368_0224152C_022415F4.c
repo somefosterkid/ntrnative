@@ -13,7 +13,7 @@ s32 ov83_02240C60(void *, s32, BoxPokemon *);
 
 s32 ov83_0224152C(Pokemon *, u16);
 
-u8 ov83_02247768(u8);
+u8 ov83_02247768(u8, u8);
 
 u8 ov83_0224777C(SaveData *, u8, u8);
 
@@ -21,12 +21,12 @@ s32 ov83_02247944(Window *window, u32);
 
 extern void *_02247D0C;
 
-void ov83_022415F4(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2);
+void ov83_022415F4(BattleCastleSelfApp *arg0, u8 arg1, s32 arg2);
 
-void ov83_022415F4(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2) {
+void ov83_022415F4(BattleCastleSelfApp *arg0, u8 arg1, s32 arg2) {
     Pokemon *temp_r6;
 
-    temp_r6 = Party_GetMonByIndex(arg0->party, ov83_02247768(arg0->numSlots));
+    temp_r6 = Party_GetMonByIndex(arg0->party, ov83_02247768(arg0->numSlots, arg1));
     ov83_0224777C(arg0->saveData, arg0->challengeType, 0);
     ov83_02240C60(arg0, 0, Mon_GetBoxMon(temp_r6));
     ov83_02247944(&arg0->windows[6], Options_GetFrame(arg0->options));

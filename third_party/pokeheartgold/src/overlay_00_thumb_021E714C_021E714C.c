@@ -41,7 +41,7 @@ void ov00_021E7220(s32 arg0) {
     *((s8 *)&_0221A680->disconnectIfAlone) = (s8)arg0;
 }
 
-s32 ov00_021E6638(s32, void *, s32);
+s32 ov00_021E6638(s32, void *, u32);
 
 void ov00_021E7234(s32 arg0);
 

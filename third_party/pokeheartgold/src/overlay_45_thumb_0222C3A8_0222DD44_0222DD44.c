@@ -1,29 +1,12 @@
 #include "global.h"
 
 #include "pm_string.h"
+#include "overlay_88_unk_struct_ov66_02231428.h"
+#include "overlay_45_unk_struct_ov66_02231d38.h"
 
 struct UnkStruct_ov66_0223177C_t;
 
-typedef struct {
-    u8 pad_0[4];
-    u8 unk_4;
-    u8 unk_5;
-    u16 unk_6;
-    u32 unk_8;
-} UnkStruct_ov66_02231428;
-
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
 
 typedef struct UnkStruct_ov66_02231FB0_t {
     u8 unk_00;

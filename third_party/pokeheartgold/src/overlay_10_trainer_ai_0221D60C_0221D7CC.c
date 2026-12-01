@@ -34,14 +34,14 @@ void ov10_0221D7CC(BattleSystem *arg0, BattleContext *arg1) {
     temp_r4 = ov10_0221EEF0(arg1);
     sp1C = ov10_0221EEF0(arg1);
     if (temp_r4 == 1) {
-        sp18 = (s32)arg1->trainerAIData.unk18[arg1->trainerAIData.unk1];
+        sp18 = (s32)arg1->trainerAIData.moveDamageRolls[arg1->trainerAIData.moveSlot];
     } else {
         sp18 = 0x64;
     }
     var_r1 = ov10_0222B098;
-    temp_r3 = arg1->trainerAIData.unk2;
+    temp_r3 = arg1->trainerAIData.move;
     var_r0 = 0;
-    temp_r3_2 = arg1->trainerAIData.moveData[temp_r3].effect;
+    temp_r3_2 = arg1->trainerAIData.moveTable[temp_r3].effect;
 loop_4:
     if (temp_r3_2 != (*var_r1)) {
         var_r1 += 1;
@@ -62,18 +62,18 @@ loop_7:
         }
     }
 
-    if ((ov10_0222B080[var_r1_2] != 0xFFFF) || ((((u32)arg1->trainerAIData.moveData[temp_r3].power) > 1U) && (ov10_0222B098[var_r0] == 0xFFFF))) {
+    if ((ov10_0222B080[var_r1_2] != 0xFFFF) || ((((u32)arg1->trainerAIData.moveTable[temp_r3].power) > 1U) && (ov10_0222B098[var_r0] == 0xFFFF))) {
         var_r4 = 0;
         var_r5 = sp20;
         do {
-            *var_r5 = (s8)BattleMon_Get(arg1, (s32)arg1->trainerAIData.battlerIdAttacker, var_r4 + 0xA, 0L);
+            *var_r5 = (s8)BattleMon_Get(arg1, (s32)arg1->trainerAIData.attacker, var_r4 + 0xA, 0L);
             var_r4 += 1;
             var_r5 += 1;
         } while (var_r4 < 6);
-        temp_r4_2 = arg1->trainerAIData.battlerIdAttacker;
+        temp_r4_2 = arg1->trainerAIData.attacker;
         temp_r3_2 = temp_r4_2;
         var_r4 = GetBattlerAbility(arg1, (s32)temp_r3_2);
-        if (arg1->battleMons[arg1->trainerAIData.battlerIdTarget].hp <= ov10_0221F084(sp14, arg1, arg1->trainerAIData.unk2, arg1->battleMons[temp_r4_2].item, sp20, temp_r4_2, var_r4, arg1->battleMons[temp_r3_2].unk88.embargoFlag, (u8)sp18)) {
+        if (arg1->battleMons[arg1->trainerAIData.defender].hp <= ov10_0221F084(sp14, arg1, arg1->trainerAIData.move, arg1->battleMons[temp_r4_2].item, sp20, temp_r4_2, var_r4, arg1->battleMons[temp_r3_2].unk88.embargoFlag, (u8)sp18)) {
             ov10_0221EF24(arg1, sp1C);
         }
     }

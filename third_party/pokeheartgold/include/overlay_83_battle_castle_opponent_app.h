@@ -20,7 +20,7 @@ struct BattleCastleSave;
 struct BoxPokemon;
 struct FrontierSave;
 struct BgConfig;
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 struct ListMenu;
 struct Menu;
 struct MsgData;

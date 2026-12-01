@@ -21,7 +21,7 @@ void ov14_021F395C(struct UnkStruct_ov14_boxsys *, s16, s16);
 #else
 void ov14_021F395C(struct UnkStruct_ov14_boxsys *, s32, s32);
 #endif
-void ov14_021F3B5C(void *);
+void ov14_021F3B5C(struct UnkStruct_ov14_boxsys *);
 
 s32 ov14_021E6AA0(UnkStruct_ov14_boxapp *, s32, s32);
 void ov14_021E7AD4(UnkStruct_ov14_boxapp *, u16, u32, u32);
@@ -33,7 +33,7 @@ void ov14_021F40E8(UnkStruct_ov14_boxapp *, u32);
 
 void ov14_021E8620(UnkStruct_0201956C *arg0);
 
-s32 ov14_021E7B8C(UnkStruct_ov14_boxapp *);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *);
 
 void sub_02019978(void *, s32);
 

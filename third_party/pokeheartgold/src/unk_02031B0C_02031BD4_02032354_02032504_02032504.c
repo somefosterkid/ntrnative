@@ -1,8 +1,8 @@
 #include "global.h"
 
-u32 sub_02032504(s32 param_1, u32 param_2);
+u32 sub_02032504(s32 param_1, u32 param_2, u16);
 
-u32 sub_02032504(s32 param_1, u32 param_2) {
+u32 sub_02032504(s32 param_1, u32 param_2, u16 unused2) {
     if (param_2 == 0) {
         return 0;
     }

@@ -14,7 +14,7 @@ void ov14_021F4F00(u8 *param_1) {
 
     uVar1 = 0;
     do {
-        RemoveWindow((Window *)(((u8 *)((UnkStruct_ov14_boxapp *)param_1)->sys) + 0x30 + uVar1 * sizeof(Window)));
+        RemoveWindow(&((UnkStruct_ov14_boxapp *)param_1)->sys->windows[uVar1]);
         uVar1 = uVar1 + 1 & 0xffff;
     } while (uVar1 < 0x2c);
     FontID_Release(FONT_UNK_4);

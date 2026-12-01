@@ -1,12 +1,12 @@
 #include "global.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #include "sprite.h"
 
-Sprite *ov96_021EB5B8(s32 idx);
 
-void ov96_021F4E9C(u8 frame, s32 *posY, s32 idx);
+void ov96_021F4E9C(u8 frame, s32 *posY, struct Ov96Obj *idx);
 
-void ov96_021F4E9C(u8 frame, s32 *posY, s32 idx) {
+void ov96_021F4E9C(u8 frame, s32 *posY, struct Ov96Obj *idx) {
     s32 y, start, diff;
     Sprite *sprite;
     VecFx32 pos;

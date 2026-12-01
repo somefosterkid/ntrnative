@@ -1,10 +1,10 @@
 #include "global.h"
 
 #include "overlay_102_app_021e937c.h"
+#include "overlay_102_easy_chat_categories_context.h"
+#include "overlay_102_easy_chat_sentence_view.h"
 
-void ov102_021E94A4(void *);
 
-void ov102_021EAE40(u8 *, u32);
 
 void ov102_021EA05C(u32 param_1, UnkStruct_ov102_021E978C *param_2);
 

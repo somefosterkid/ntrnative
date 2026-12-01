@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "overlay_70_gtsapplication_state.h"
+#include "save_wifi_history.h"
 
 #include "unk_02037C94.h"
 #include "bag_types_def.h"
@@ -1502,7 +1503,7 @@ void TVBroadcast_UpdateGTSData(TVBroadcast *broadcast);
 
 void GTSNetworkHandler_LogTradeInJournal(JournalEntry *journalEntry, GTSPokemonListing *listing);
 
-void ov70_02240CE4(WiFiHistory *wiFiHistory, GTSPokemonListing *listing);
+void ov70_02240CE4(SaveWiFiHistory *wiFiHistory, GTSPokemonListing *listing);
 
 void ov70_02240B9C(GTSApplicationState *appState, Pokemon *mon, int boxIndex);
 

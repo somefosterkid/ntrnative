@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "pokemon_types_def.h"
 #include "touch_hitbox_controller.h"
@@ -13,9 +14,7 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 
@@ -53,9 +52,9 @@ enum EasyChatTask {
     EASY_CHAT_SYSTASK_28,
 };
 
-void ov102_021E940C(UnkStruct_ov20_021D2128 *param0, int param1);
+void ov102_021E940C(Ov102App_021E937C *param0, int param1);
 
-BOOL ov102_021E9464(UnkStruct_ov20_021D2128 *param0);
+BOOL ov102_021E9464(Ov102App_021E937C *param0);
 
 int ov102_021E8D1C(EasyChatApp *easyChatApp, int *param1);
 

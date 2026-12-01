@@ -2,6 +2,7 @@
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "overlay_85_ov109_021D5140.h"
+#include "unk_0205A44C.h"
 #include "save.h"
 #include "options.h"
 #include "overlay_41_sprite_resource_collection.h"
@@ -137,14 +138,13 @@ enum UnionRoomStatus {
     UR_STATUS_SPIN_TRADING,
 };
 
-void sub_0205A904(enum UnionRoomStatus status, int);
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 
 int ov85_021E9C50(UnkStruct_ov109_021D5140 *param0, int param1);
 
 int ov85_021E9C50(UnkStruct_ov109_021D5140 *param0, int param1) {
-    sub_0205A904(UR_STATUS_UNK_12, param1);
+    sub_0205A904(UR_STATUS_UNK_12);
     BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_CIRCLE_OUT, FADE_TYPE_CIRCLE_OUT, (((0) << 10) | ((0) << 5) | (0)), 16, 1, HEAP_ID_102);
 
     param0->unk_08 = 1;

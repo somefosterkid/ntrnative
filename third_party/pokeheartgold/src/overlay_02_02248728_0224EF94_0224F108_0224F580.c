@@ -26,7 +26,7 @@ void ov02_0224F580(FieldSystem *arg0, FollowMonInteractWork *arg1) {
                     var_r4 += 1;
                 }
                 var_r6 += 1;
-                var_r5 = (BgEvent *)((u8 *)var_r5 + 0x14);
+                var_r5++;
             } while (var_r6 < ((s32)temp_r0));
         }
     }

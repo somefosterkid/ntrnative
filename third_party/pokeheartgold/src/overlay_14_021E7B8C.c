@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "constants/heap.h"
 #include "overlay_49_unk_struct_ov70_02263344_t.h"
 #include "overlay_103_unk_struct_ov70_022630_a4_t.h"
@@ -30,10 +31,10 @@ typedef struct {
     u32 unk_0C;
 } UnkStruct_ov70_0226308C;
 
-void ov14_021E7B04(UnkStruct_ov70_022630A4 *param0, u32 param1);
+BOOL ov14_021E7B04(UnkStruct_ov14_boxapp *param0, BOOL hand);
 
-void ov14_021E7B8C(UnkStruct_ov70_022630A4 *param0);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *param0);
 
-void ov14_021E7B8C(UnkStruct_ov70_022630A4 *param0) {
-    ov14_021E7B04(param0, 1);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *param0) {
+    return ov14_021E7B04(param0, 1);
 }

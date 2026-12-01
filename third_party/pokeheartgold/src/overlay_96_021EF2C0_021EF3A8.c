@@ -12,19 +12,18 @@ struct UnkStruct_ov96_021EF610;
 
 typedef enum GFPalSlotOffset GFPalSlotOffset;
 
-void ov96_021EE644(enum HeapID *param_1);
 
 void ov96_021EF3A8(struct UnkStruct_ov96_021EF610 *param_1);
 
 void ov96_021EF3A8(UnkStruct_ov96_021EF610 *param_1) {
-    LoadFontPal0(GF_PAL_LOCATION_SUB_BGEXT, (GFPalSlotOffset)(0x4000), *((enum HeapID *)&param_1->unk_C));
-    ov96_021EE644(*((enum HeapID * *)&param_1->unk_34));
-    GfGfxLoader_GXLoadPalFromOpenNarc(*((NARC * *)&param_1->unk_8), 4, GF_PAL_LOCATION_SUB_BG, GF_PAL_SLOT_0_OFFSET, 0, *((enum HeapID *)&param_1->unk_C));
-    GfGfxLoader_LoadCharDataFromOpenNarc(*((NARC * *)&param_1->unk_8), 5, *((BgConfig * *)&param_1->unk_4), GF_BG_LYR_MAIN_CNT, 0, 0, 1, *((enum HeapID *)&param_1->unk_C));
-    if (*((s32 *)&param_1->unk_28) != 0) {
-        GfGfxLoader_LoadScrnDataFromOpenNarc(*((NARC * *)&param_1->unk_8), 10, *((BgConfig * *)&param_1->unk_4), GF_BG_LYR_MAIN_CNT, 0, 0, 1, *((enum HeapID *)&param_1->unk_C));
+    LoadFontPal0(GF_PAL_LOCATION_SUB_BGEXT, (GFPalSlotOffset)(0x4000), param_1->unk_C);
+    ov96_021EE644(param_1->unk_34);
+    GfGfxLoader_GXLoadPalFromOpenNarc(param_1->unk_8, 4, GF_PAL_LOCATION_SUB_BG, GF_PAL_SLOT_0_OFFSET, 0, param_1->unk_C);
+    GfGfxLoader_LoadCharDataFromOpenNarc(param_1->unk_8, 5, param_1->unk_4, GF_BG_LYR_MAIN_CNT, 0, 0, 1, param_1->unk_C);
+    if (param_1->unk_28 != 0) {
+        GfGfxLoader_LoadScrnDataFromOpenNarc(param_1->unk_8, 10, param_1->unk_4, GF_BG_LYR_MAIN_CNT, 0, 0, 1, param_1->unk_C);
         return;
     }
-    GfGfxLoader_LoadScrnDataFromOpenNarc(*((NARC * *)&param_1->unk_8), 9, *((BgConfig * *)&param_1->unk_4), GF_BG_LYR_MAIN_CNT, 0, 0, 1, *((enum HeapID *)&param_1->unk_C));
+    GfGfxLoader_LoadScrnDataFromOpenNarc(param_1->unk_8, 9, param_1->unk_4, GF_BG_LYR_MAIN_CNT, 0, 0, 1, param_1->unk_C);
     return;
 }

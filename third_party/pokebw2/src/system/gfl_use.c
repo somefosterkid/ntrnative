@@ -220,6 +220,27 @@ void GFL_RandomInit(void) {
     GFL_RandomUpdateMT(GFL_RandomLC(0));
 }
 
+#ifdef SDK_PORT
+// bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
+void PortRngLog(unsigned value);
+
+u32 GFL_RandomLC(u32 max) {
+    u32 value = MATH_Rand32(&sWork->rand, max);
+
+    PortRngLog(value);
+    return value;
+}
+
+u32 GFL_RandomLCAlt(u32 max) {
+    MATHRandContext32 *context = &sWork->rand;
+    u32 value;
+
+    context->x = context->mul * context->x + context->add;
+    value = (u32)(((context->x >> 32) * max) >> 32);
+    PortRngLog(value);
+    return value;
+}
+#else
 u32 GFL_RandomLC(u32 max) {
     return MATH_Rand32(&sWork->rand, max);
 }
@@ -230,6 +251,7 @@ u32 GFL_RandomLCAlt(u32 max) {
     context->x = context->mul * context->x + context->add;
     return (u32)(((context->x >> 32) * max) >> 32);
 }
+#endif
 
 const char *GFL_ArcSysGetResourcePath(u32 arcId) {
     return NARC_PATH_LIST[arcId];

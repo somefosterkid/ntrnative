@@ -1,16 +1,14 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 
-void sub_020127B4(void);
+void sub_020127B4(UnkStruct_02011AFC *);
 
 struct HardwareWindowSettings;
 struct ScreenFade;
 struct ScreenFadeHBlanks;
 int sub_020109D8(int param0, int param1);
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
-void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
-void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
 void sub_02010710(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 void sub_02010E48(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5);
 void sub_02010FC0(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
@@ -30,17 +28,13 @@ enum {
     GX_BLEND_BGALL = GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3,
     GX_BLEND_ALL = GX_BLEND_BGALL | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD,
 };
-void sub_020110DC(ScreenFadeHBlanks *param0, UnkStruct_0201076C *param1, u32 heapID);
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void sub_02011080(UnkStruct_0201076C *param0, s8 screen, s8 param2, int param3, int param4);
 #else
 void sub_02011080(UnkStruct_0201076C *param0, enum DSScreen screen, int param2, int param3, int param4);
 #endif
 void sub_020110C4(UnkStruct_0201076C *param0);
-void sub_020110F4(ScreenFadeHBlanks *param0, UnkStruct_0201076C *param1, u32 param2);
 void sub_02012A90(UnkStruct_020120D4 *param0);
-void sub_020110F4(ScreenFadeHBlanks *param0, UnkStruct_0201076C *param1, u32 heapID);
 void sub_020127B8(UnkStruct_02011E04 *param0);
 void sub_02012884(UnkStruct_02011C7C *param0, int param1, int param2);
 void sub_0201289C(ScreenFade *param0, UnkStruct_0200FE6C *param1);
@@ -48,7 +42,7 @@ BOOL sub_020128E0(ScreenFade *param0);
 void sub_02012940(UnkStruct_020120D4 *param0, UnkStruct_0200FE6C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 BOOL sub_02012A2C(UnkStruct_020120D4 *param0);
 
-void sub_020127B4(void) {
+void sub_020127B4(UnkStruct_02011AFC * unused0) {
 }
 
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {

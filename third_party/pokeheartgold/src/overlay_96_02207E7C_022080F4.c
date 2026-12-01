@@ -8,10 +8,9 @@
 #include "heap.h"
 #include "overlay_96_ov96hurdle_hud.h"
 #include "pokemon_icon_idx.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB52C(void *param_1, s32 param_2, s32 param_3);
 
-void ov96_021EB588(void *param_1, VecFx32 *param_2);
 
 void ov96_0220831C(Ov96HurdleHud *hud, s32 param_2, s32 param_3);
 

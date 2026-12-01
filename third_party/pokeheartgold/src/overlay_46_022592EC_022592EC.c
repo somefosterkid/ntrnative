@@ -65,7 +65,7 @@ void ov46_022592EC(UnkStruct_ov67_0225D210 *param0, BgConfig *param1, u32 param2
     Options *options;
 
     pMVar2 = MessageFormat_New(heapID);
-    param0->unk_00 = (StringTemplate *)pMVar2;
+    param0->unk_00 = pMVar2;
     pMVar3 = (MsgData *)NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, NARC_msgdata_msg, param3, heapID);
     param0->unk_04 = pMVar3;
     pSVar4 = String_New(0x100, heapID);

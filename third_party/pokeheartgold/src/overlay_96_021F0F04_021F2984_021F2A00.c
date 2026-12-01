@@ -1,8 +1,7 @@
 #include "global.h"
 
 #include "overlay_96_ov96_arena_work.h"
-
-s32 ov96_021EB0A4(void *, s32, s32, s32 *, s32 *);
+#include "overlay_96_sprite_res_man.h"
 
 extern s32 ov96_0221BDD4;
 

@@ -31,13 +31,13 @@ u16 ov80_0222A30C(u8 trainerClass);
 
 typedef struct BattleArcadeSave BattleArcadeSave;
 
-u32 ov80_022347A8(BattleArcade *arcade, u32 trainerSlot, s32);
+u32 ov80_022347A8(BattleArcade *arcade, u32 trainerSlot);
 
-u16 ov80_02234774(BattleArcade *arcade, u8 trainerSlot, s32 arg2);
+u16 ov80_02234774(BattleArcade *arcade, u8 trainerSlot);
 
-u16 ov80_02234774(BattleArcade *arcade, u8 trainerSlot, s32 arg2) {
+u16 ov80_02234774(BattleArcade *arcade, u8 trainerSlot) {
     UnkStruct_ov80_022340E8_02234774_02234774_2D1E trainer;
-    u8 offset = ov80_022347A8(arcade, trainerSlot, arg2);
+    u8 offset = ov80_022347A8(arcade, trainerSlot);
 
     Heap_Free(ov80_02229F04(&trainer, arcade->trainerIDs[offset], HEAP_ID_FIELD2, (enum NarcId)204));
 

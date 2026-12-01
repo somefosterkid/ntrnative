@@ -1,6 +1,21 @@
 #ifndef POKEHEARTGOLD_OVERLAY_112_SUB_SCREEN_H
 #define POKEHEARTGOLD_OVERLAY_112_SUB_SCREEN_H
 
+// Ov112SubScreenCard: the Pokemon info the panel draws (built by ov112_021EF3F8; read by ov112_021F04DC / 021F06CC / 021F0908).
+typedef struct Ov112SubScreenCard {
+    u32 personality;
+    u16 species;
+    u8 shiny;
+    u8 level;
+    u8 unk8;
+    u8 unk9;
+    u16 nickname[11];
+    u8 flags[6];
+    u16 item;
+    u8 unk28;
+    u8 pad[3];
+} Ov112SubScreenCard; // 0x2C
+
 // Ov112SubScreen: overlay 112's sub-screen info panel (the Pokemon/item card on the bottom screen), Heap_Alloc'd by
 // ov112_021F039C (sizeof, HEAP_ID 0x9A), set up by ov112_021F03BC, drawn by ov112_021F04DC, freed by ov112_021F051C.
 // Closed object (only ov112 code touches it); fields sit at the DS offsets in the comments, the DS size is 0x258
@@ -48,5 +63,7 @@ typedef struct Ov112SubScreen {
 typedef char Ov112SubScreenSprites_size_is_0x1E4[(sizeof(Ov112SubScreenSprites) == 0x1E4) ? 1 : -1];
 typedef char Ov112SubScreen_size_is_0x258[(sizeof(Ov112SubScreen) == 0x258) ? 1 : -1];
 #endif
+
+void ov112_021F04DC(Ov112SubScreen *arg0, Ov112SubScreenCard *arg1);
 
 #endif // POKEHEARTGOLD_OVERLAY_112_SUB_SCREEN_H

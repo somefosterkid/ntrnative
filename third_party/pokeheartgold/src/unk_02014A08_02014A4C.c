@@ -5,12 +5,9 @@
 struct BufferManager;
 BufferManager *sub_02014A08(enum HeapID heapID, void *buffer1, void *buffer2);
 void *sub_02014A4C(const BufferManager *bufferManager);
-const void *sub_02014A60(const BufferManager *bufferManager);
 void sub_02014A78(BufferManager *bufferManager, u8 mode);
 void sub_02014A8C(BufferManager *bufferManager);
 void sub_02014AA0(void);
-void sub_02014AB0(const void *src, void *dst, int size, enum BufferManagerDMAType dmaType);
-
 void *sub_02014A4C(const BufferManager *bufferManager)
 {
     ((bufferManager) ? (void)0 : GF_AssertFail()) ;

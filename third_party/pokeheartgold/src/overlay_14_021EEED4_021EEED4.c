@@ -8,7 +8,7 @@
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_box_funcs.h"
 
-s32 ov14_021F68C0(void *, s32, s32);
+void ov14_021F68C0(UnkStruct_ov14_boxapp *, u32, s32);
 
 s32 ov14_021EEED4(UnkStruct_ov14_boxapp *arg0) {
     u8 sp0[2];

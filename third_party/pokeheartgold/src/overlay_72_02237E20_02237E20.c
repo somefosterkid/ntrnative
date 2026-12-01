@@ -298,7 +298,7 @@ BOOL NintendoWfc_Init(OverlayManager *man, int *state) {
         {
             GraphicsModes modes;
             NintendoWfcConnect *wfc;
-            Main_SetVBlankIntrCB((void *)new_var, (void *)new_var);
+            Main_SetVBlankIntrCB(NULL, NULL);
             HBlankInterruptDisable();
             GfGfx_DisableEngineAPlanes();
             GfGfx_DisableEngineBPlanes();
@@ -323,7 +323,11 @@ BOOL NintendoWfc_Init(OverlayManager *man, int *state) {
             ov72_022387D8(wfc);
             Sound_SetSceneAndPlayBGM(52, new_var, new_var);
             wfc->heapMem = Heap_Alloc(HEAP_ID_67, 0x20020);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+            wfc->expHeap = NNS_FndCreateExpHeapEx((void *)((((uintptr_t)wfc->heapMem) + 31) & (~(uintptr_t)31)), 0x20000, new_var);
+#else
             wfc->expHeap = NNS_FndCreateExpHeapEx((void *)((((u32)wfc->heapMem) + 31) & (~31)), 0x20000, new_var);
+#endif
             Sound_SetSceneAndPlayBGM(11, 1149, 1);
             TextFlags_SetCanTouchSpeedUpPrint(1);
             reg_GX_POWCNT |= 0x8000;

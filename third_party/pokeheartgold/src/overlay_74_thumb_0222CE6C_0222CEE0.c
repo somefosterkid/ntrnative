@@ -17,6 +17,7 @@
 #include "sys_task.h"
 #include "screen_fade_internal.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "overlay_74_mystery_gift_animation.h"
 
 struct OverlayManager;
 
@@ -822,12 +823,6 @@ enum MysteryGiftAppState {
     MG_APP_KEEP_PREVIOUS_STATE = -1,
 };
 
-enum MysteryGiftAnimationStatus {
-    MG_ANIMATION_STATUS_DONE = 0,
-    MG_ANIMATION_STATUS_BEGIN,
-    MG_ANIMATION_STATUS_PROCEED_IMPLOSION
-};
-
 typedef struct MysteryGiftEventData {
     UnkWonderCardSubstruct_104 header;
     WonderCard wonderCard;
@@ -839,8 +834,8 @@ struct MysteryGiftAppData {
     BgConfig *bgConfig;
     SaveData *saveData;
     Options *options;
-    MessageFormat *strTemplate;
-    MsgData *msgLoader;
+    MessageFormat *msgFmt;
+    MsgData *msgData;
     String *string;
     Window messageBox;
     Window menuWindows[3];
@@ -854,20 +849,20 @@ struct MysteryGiftAppData {
     int canReceiveGiftStatus;
     int foundGiftType;
     int unused_88;
-    struct { u8 header[80]; struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard; } eventData;
+    MysteryGiftEventData eventData;
     int wirelessCommsTimeout;
     int unk_438;
     int delay;
     BOOL exitToWondercardsApp;
     SpriteList *unusedSpriteList;
-    struct { struct { struct { struct NNSG2dRndCoreSurface *pCurrentTargetSurface; u32 affineOverwriteMode; struct NNSG2dImageProxy *pImgProxy; struct NNSG2dImagePaletteProxy *pPltProxy; u32 base2DCharOffset; u32 baseTexAddr3D; u32 basePltAddr3D; void *pFuncOamRegister; void *pFuncOamAffineRegister; u32 flipFlag; struct NNSG2dRndCore2DMtxCache *pCurrentMtxCacheFor2D; void *pCurrentMxt; BOOL bDrawEnable; fx32 zFor3DSoftwareSprite; struct { u8 unk_0_anon[4]; u8 unk_4_anon[4]; } currentOam; u8 mtxFor3DGE[48]; } rendererCore; struct NNSG2dRenderSurface *pTargetSurfaceList; struct NNSG2dRenderSurface *pCurrentSurface; struct NNSG2dPaletteSwapTable *pPaletteSwapTbl; u32 opzHint; fx32 spriteZoffsetStep; u32 overwriteEnableFlag; u16 overwritePriority; u16 overwritePlttNo; u32 overwriteObjMode; BOOL overwriteMosaicFlag; u16 overwritePlttNoOffset; u16 pad16_; } rendererInstance; struct { u8 unk_0_anon[40]; void *pFuncOamRegister; void *pFuncOamAffineRegister; void *pNextSurface; void *pFuncVisibilityCulling; void *pBeforeDrawCellBackFunc; void *pAfterDrawCellBackFunc; void *pBeforeDrawOamBackFunc; void *pAfterDrawOamBackFunc; } renderSurface[2]; } unusedG2dRenderer;
+    G2dRenderer unusedG2dRenderer;
     SpriteResourceCollection *unusedSpriteResourceCollections[GF_GFX_RES_TYPE_MAX];
     SpriteResource *unusedSpriteResources[GF_GFX_RES_TYPE_MAX];
     SpriteResourcesHeader unusedSpriteResourcesHeader;
     Sprite *dowloadArrowSprite;
-    int unk_62C;
-    int unk_630;
-    int unk_634;
+    int unk_5C8;
+    int unk_5CC;
+    int unk_5D0;
     u8 wirelessDistributionBuffer[4096];
     int receptionMethod;
     enum MysteryGiftAppState *statePtr;
@@ -890,7 +885,7 @@ struct MysteryGiftAppData {
     BOOL wifiExitRequested;
     void *dwcCallback;
     Window wifiCommErrorWindow;
-    struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard;
+    WonderCard wonderCard;
     void *mainCallback;
     BOOL cancelSave;
     void *waitDial;

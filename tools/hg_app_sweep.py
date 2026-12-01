@@ -37,7 +37,9 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hg_sweep as H   # the runner conventions, crash_info (gdb backtrace -> top / text / id), Symbols (coverage), spawn
+import screen_at       # the exe's SCREEN lines (docs/screen-log.md): where each play ended
 import sweep_wall      # no wall watchdog
+import sweepcache      # cch1 11-27: a play that already ran on this exe returns its stored row (--no-cache plays it again)
 
 REPO = H.REPO
 START = 1600   # the first key's V-blank: the reload is over (hg_sweep.WALK_FROM)
@@ -55,7 +57,10 @@ def Seq(text, start=START):
     for tok in text.split():
         m = re.match(r'^(.*?)(?:\+(\d+))?$', tok)
         name, wait = m.group(1), int(m.group(2)) if m.group(2) else 45
-        if name != 'wait':
+        if name.startswith('sdrag:'):   # sdrag:X0,Y0,X1,Y1: the stylus dragged between two DS pixels over 24 frames, or `*N` frames (keys_script.c stylus:X0,Y0,X1,Y1@fA-fB)
+            pos, _, dur = name[6:].partition('*')
+            out.append('stylus:%s@f%d-f%d' % (pos, f, f + (int(dur) if dur else 24)))
+        elif name != 'wait':
             if name.startswith('icon:'):
                 name = 'stylus:%d,%d' % ICON[name[5:]]
             hold = ''
@@ -73,8 +78,9 @@ def rep(tok, n):
 
 class Play:
     def __init__(self, pid, name, keys, need=(), warp=None, face=None, save='hg-r30c', cheat=CHEAT_ALL, tail=300, game='heartgold', env=None, script=None,
-                 reload=None):
+                 reload=None, title_end=False):
         self.id, self.name, self.save, self.cheat, self.game, self.env = pid, name, save, cheat, game, env or {}
+        self.title_end = title_end   # the play ends on the title screen (no field frame, no END marker): no crash is the pass
         self.reload = reload   # keys before START instead of hg_sweep.RELOAD (the title / main menu plays: no Continue)
         self.face = face   # 0 north, 1 south (default), 2 west, 3 east: the facing after the warp (BWPORT_HG_WARP_DIR)
         self.keys, end = Seq(keys)
@@ -99,8 +105,16 @@ SESSION = {
                        'sub_02034B0C) allocates it and the warp skips that. The desk itself is link-union (offline: no peer, no session)',
 }
 SESSION_FAIL = ('crash', 'hang', 'stub', 'timeout', 'no-field')   # not heap: a heap-check finding is memory corruption, a session cannot explain it
+# Plays added to reach code no other play runs (pl1 11-27) and found a crash of the port on the way: a failure verdict is reported as
+# `known-bug` (kept out of crash_groups.tsv, listed with its reason in summary.txt) until the crash is fixed; an `ok` row stays ok, so the
+# play turns green by itself when the fix lands and its `need` functions then count. Evidence: the repro command in each reason.
+KNOWN_BUG = {}   # rp37 11-28 (pin f684ddbe4): pa-later (ov96 rower AI) and pa-ev-power (arena item slots) no longer crash: pa-ev-power is ok to f18441, pa-later runs to f23800 (end) without reaching ov96_021F8448 (unreached)
+# ec-violet (rp43 11-30): no known bug now: the f2386 crash was ov102_021E93E0 reading its task data (Ov102App_021E937C) at DS offsets 0x20/0x24 (zhostfix block rp43); ok to f5160 HG and SS.
+SESSION.update(KNOWN_BUG)
 def session_verdict(pid, verdict):
-    return 'needs-session' if pid in SESSION and verdict in SESSION_FAIL else verdict
+    if pid in SESSION and verdict in SESSION_FAIL + (('heap',) if pid in KNOWN_BUG else ()):
+        return 'known-bug' if pid in KNOWN_BUG else 'needs-session'
+    return verdict
 def plays():
     P = []
     a = P.append
@@ -161,6 +175,9 @@ def plays():
     a(Play('field-bicycle', 'Bicycle: use the key item, ride, walk', MENU + ' icon:bag+700 ' + rep('right+200', 7) + ' a+250 a+300 a+300 wait+200 up*16+30 up*16+30 right*16+30 right*16+30', [], ))
     a(Play('field-registered', 'Registered key item: Y', MENU + ' icon:bag+700 ' + rep('right+200', 7) + ' a+250 down+60 a+250 b+250 b+250 b+250 y+250 a+300 a+300', []))
     P += plays2()
+    P += plays3()
+    P += plays4()
+    P += plays5()
     return P
 
 
@@ -184,6 +201,17 @@ def plays2():
     # ---- the Pokeathlon Dome: the 1F reception counters, the 2F entrance clerks
     a(Play('pa-reception', 'Pokeathlon Dome: the 1F reception', 'wait+200 ' + mash(30), [], warp=(281, 23, 9), face=0))
     a(Play('pa-reception2', 'Pokeathlon Dome: the 1F second desk', 'wait+200 ' + mash(30), [], warp=(281, 11, 9), face=0))
+    # the 1F reception's team select (rp18): a Pokemon icon must be DRAGGED to each of the 3 slots (the icons sit at DS (18|43|68, 45), the
+    # slots at (212, 48|87|127)); the first touch after the screen opens is lost, so a tap on an empty spot comes first; then A answers
+    # "Are these three OK?" and the course's first event starts (pa-speed: the desk's first menu item = Speed Course; the others: the
+    # course list's d-pad moves, see below)
+    DRAG = 'stylus:128,120+160 sdrag:18,45,212,48*40+200 sdrag:43,45,212,87*40+200 sdrag:68,45,212,127*40+200 a+300 wait+1500'
+    a(Play('pa-speed', 'Pokeathlon: Speed Course, 3 icons dragged, the first event', 'wait+200 ' + rep('a+180', 8) + ' wait+600 ' + DRAG, [], warp=(281, 23, 9), face=0))
+    # the desk's course list is a 2-column grid on the touch screen (Speed Power / Skill Stamina / Jump Exit): the d-pad moves the cursor
+    # after the question text has finished (wait+300), A picks, A answers the yes/no
+    for c, nm, mv in [('power', 'Power', 'right+40'), ('skill', 'Skill', 'down+40'), ('stamina', 'Stamina', 'down+40 right+40'), ('jump', 'Jump', 'down+40 down+40')]:
+        a(Play('pa-' + c, 'Pokeathlon: %s Course, 3 icons dragged, the first event' % nm,
+               'wait+200 a+170 wait+300 ' + mv + ' wait+30 a+170 a+170 ' + rep('a+180', 5) + ' wait+600 ' + DRAG, [], warp=(281, 23, 9), face=0))
     a(Play('pa-2f', 'Pokeathlon Dome: the 2F clerk', 'wait+200 ' + mash(30), [], warp=(282, 26, 13), face=0))
     # ---- Safari Zone (the entrance interior's clerk, then the walk in) and the Bug-Catching Contest (the gatehouse's clerk, the park)
     a(Play('safari-gate', 'Safari Zone: the clerk, pay, enter, walk', 'wait+200 ' + mash(20) + ' wait+300 ' + rep('up*16+30 right*16+30', 8), [], warp=(173, 10, 8), face=0))
@@ -205,6 +233,95 @@ def plays2():
     return P
 
 
+def plays3():
+    """pl1 (11-27): plays for the typed PC C of hgss-port 151a7e5df (int19) that no earlier play ran. Each `need` list is the proof: on the coverage
+    build `reached yes` says the function ran. Not reachable offline / not found yet (see docs/hgss.md "App sweep 3"): ov74_02228D20 (the Ranger link
+    app: the main menu draws its button only from a wireless beacon), FadeFunc_02 (fade type 2: the Unown Report's sub screen, the accessory
+    portrait), ov02_0224D488 (the Waterfall climb: needs the surf state), ov74_02235708 / ov74_022360B0 / ov74_02236128 (Mystery Gift's Wonder Card
+    view and the save after a gift: the app crashes first), the 10 ov96 functions after the team reveal."""
+    P = []
+    a = P.append
+    mash = lambda n, w=60: rep('a+%d' % w, n)
+    # a played trainer battle: the first trainer south-west of the Route 30 corridor (the save is after the lab: the trainers are active), A at him from the tile south of him
+    # (his party has more than one Pokemon: the AI's switch checks run every turn), then A through the whole battle: ov12_0225A07C is the trainer slide-in,
+    # ov10_0221F7F0 one of the AI's switch rules. The test cheats of the sweep's runs win the battle.
+    a(Play('trainer-r30', 'Route 30: A at a trainer, a whole battle played (trainer AI, trainer slide-in)', 'wait+100 ' + mash(100), ['ov12_0225A07C', 'ov10_0221F7F0'],
+           save='hg-r30n', warp=(34, 552, 326), face=0))
+    # the Pokeathlon team select by the d-pad instead of the stylus: the cursor navigation (sub_02095BF0) moves between the party and the slots
+    PRE = 'wait+200 ' + rep('a+180', 8) + ' wait+600 '
+    a(Play('pa-pad', 'Pokeathlon: Speed Course team select by the d-pad (cursor navigation)', PRE + 'right+80 left+80 down+80 up+80 right+60 right+60 a+200 down+60 a+200 left+60 a+200 wait+600',
+           ['sub_02095BF0'], warp=(281, 23, 9), face=0))
+    # the course's later stages: the first screen after the team drag (overlay 98) runs ~4600 frames, then its cleanup and the next stage start
+    DRAG = 'stylus:128,120+160 sdrag:18,45,212,48*40+200 sdrag:43,45,212,87*40+200 sdrag:68,45,212,127*40+200 a+300 wait+1500'
+    a(Play('pa-later', 'Pokeathlon: Speed Course past the first screen (later stages)', PRE + DRAG + ' ' + rep('a+70 stylus:128,96+40 stylus:225,183+40 left*20+20 right*20+20', 90),
+           ['ov96_021F8448'], warp=(281, 23, 9), face=0))
+    # the Safari Zone decoration app: the game's own global script 8800 (ScrCmd_717), started on a map of the Safari Zone. The A at frame 2008 (the script is
+    # waiting for it from ~1900) opens the app 36 frames later: the sweep's coverage file is dumped every 256 frames by the field hook only, the dump at f2048
+    # is the last one before the app's crash, so the timing is the proof for ov02_0224E828 / ov02_0224EB48 (SafariDecoration_CreateArgs).
+    a(Play('safari-deco', 'Safari Zone: the decoration app (the args of the placement, the app)', 'wait+408 ' + rep('a+150', 3), ['ov02_0224E828', 'ov02_0224EB48'],
+           warp=(343, 20, 20), face=0, script=8800, tail=100))
+    # the title's main menu (reload= keys replace the sweep's Continue keys): Continue is the first button, Pokewalker, Mystery Gift (once the old researcher's
+    # script has set it and the Pokedex is on), the Ranger link (only after a wireless beacon). The first D-pad press of the menu wakes the cursor,
+    # so Pokewalker is two presses and Mystery Gift three. Back out and Continue to reach the field (the END marker is a field frame).
+    BACK = ' b+200 b+200 b+200 up+100 up+100 up+100 up+100 a+300 wait+500'
+    MENU = 'start@f200 a@f275 start@f350 a@f425 down@f580 down@f640 %s a@f%d'
+    a(Play('menu-mgift', 'Title main menu: Mystery Gift', 'wait+400 ' + rep('a+100', 3) + ' down+100 a+100' + BACK, [], save='hg-r30n',
+           reload=MENU % ('down@f700', 760), title_end=True))   # the app returns to the title at ~f2920 (no Wonder Card source offline): rp26
+    a(Play('menu-pokewalker', 'Title main menu: Connect to Pokewalker', 'wait+400 ' + rep('a+100', 3) + BACK, [], save='hg-r30n', reload=MENU % ('', 700), title_end=True))   # ov112 runs ~2600 frames, then the game is back on the title (f3328): rp26
+    return P
+
+
+def plays4():
+    """pl2 (11-28): Pokeathlon events of slots 3, 4 and 5 and the Battle Hall app (see docs/hgss.md "App sweep 4")."""
+    P = []
+    a = P.append
+    DRAG = 'stylus:128,120+160 sdrag:18,45,212,48*40+200 sdrag:43,45,212,87*40+200 sdrag:68,45,212,127*40+200 a+300 wait+1500'
+    # the desk's course list (d-pad moves, see plays2): the course picked, then the 3 icons dragged
+    COURSE = {'speed': '', 'power': 'right+40', 'skill': 'down+40', 'stamina': 'down+40 right+40', 'jump': 'down+40 down+40'}
+    # power: event 3 first (need: its lane sprites, then the stylus hit test once a tap lands); jump: event 5 first (its race tables), then event 4
+    # (its frame sprites; the stylus drags of a unit to a goal are not written yet: ov96_0220DAA0 / ov96_0220D910)
+    # rp34 (11-28): ov96_021F6524 / ov96_0220D910 run (5397 / 4 hits under gdb) but the -O2 coverage exe inlines them (no flag set): the jump need is the
+    # two event-4 functions that stay out of line (ov96_0220DAA0 the goal hit test, ov96_0221075C the event's frame update)
+    NEED = {'power': ['ov96_02209F8C'], 'jump': ['ov96_0220DAA0', 'ov96_0221075C']}
+    # jump: event 5's taps until event 4 is up (~f15700, rp32), then every one of the 12 units of the board (4 columns x 3 lanes) is dragged from its
+    # spot out of the field (lane 1 up, lane 2 left / right, lane 3 down: ov96_0220D8C4 sees an edge = goal, ov96_0220D910 resets the unit 90 frames later)
+    EV5 = rep('a+70 stylus:128,96+40 stylus:225,183+40 left*20+20 right*20+20', 47)
+    EV4 = ' '.join('sdrag:%d,%d,%d,%d*30+100' % (x, y, ex, ey) for x, y, ex, ey in (
+        (39, 51, 39, 2), (109, 51, 109, 2), (155, 51, 155, 2), (209, 51, 209, 2),
+        (39, 87, 2, 87), (109, 87, 2, 87), (155, 87, 253, 87), (209, 87, 253, 87),
+        (39, 150, 39, 190), (109, 150, 109, 190), (155, 150, 155, 190), (209, 150, 209, 190))) + ' wait+300'
+    for c in ('power', 'jump'):
+        a(Play('pa-ev-' + c, 'Pokeathlon: %s Course, events explored' % c,
+               'wait+200 a+170 wait+300 ' + COURSE[c] + ' wait+30 a+170 a+170 ' + rep('a+180', 5) + ' wait+600 ' + DRAG + ' ' +
+               (EV5 + ' wait+40 ' + EV4 if c == 'jump' else rep('a+70 stylus:128,96+40 stylus:225,183+40 left*20+20 right*20+20', 60)),
+               NEED[c], warp=(281, 23, 9), face=0))
+    return P
+
+
+def plays5():
+    """pl3 (11-28): plays that open the overlays the offline-code class scan flags (raw DS offsets): EasyChat (ov102), the scratch-off cards (ov87),
+    the Pokeathlon Dome's four B1F record displays (ov99), the Battle Frontier's facilities. The `ovl=` of the run's SCREEN lines is the proof (screens.txt)."""
+    P = []
+    a = P.append
+    mash = lambda n, w=60: rep('a+%d' % w, n)
+    # Violet City's Pokemon Center 1F: A at the instructor from the tile south of him (his script asks for easy-chat words twice: EasyChat_LaunchApp, ov102)
+    a(Play('ec-violet', 'Violet Pokemon Center: the instructor, the easy chat app (ov102)', 'wait+200 ' + mash(14, 90) + ' wait+300 ' + 'a+120 down+60 a+120 right+60 a+120 start+120 ' + mash(10, 90),
+           [], warp=(158, 12, 12), face=0))
+    # the game's own std script 10490 (std_scratch_card): the scratch-off app (ov87), then the prize messages
+    a(Play('scratch-card', 'Scratch-off cards: the std script (ov87)', 'wait+300 ' + mash(12, 90) + ' sdrag:60,60,200,60*40+100 sdrag:60,100,200,100*40+100 ' + mash(12, 90),
+           [], warp=(69, 4, 9), face=0, script=10490))
+    # the Pokeathlon Dome's B1F rooms: the BG event of a display (A from the tile south of it, facing north) opens one of ScrCmd_712's apps (ov99)
+    # (room 3, ScrCmd_712 3, the statue's app: not reached yet, the Dome keeper's scene script takes the first A's and the walk north leaves the statue's tile)
+    for i, (m, x, z) in enumerate([(284, 7, 9), (285, 7, 10), (286, 7, 12)]):
+        a(Play('pa-room%d' % i, 'Pokeathlon Dome B1F room %d: the display app (ov99)' % i, 'wait+200 ' + mash(8, 90) + ' wait+300 ' + mash(8, 120) + ' b+100 b+100',
+               [], warp=(m, x, z), face=0))
+    # Surf (sf1 11-28, F:surf SIGSEGV ~8 frames onto the water: the reflection billboard manager's init read a NULL source billboard, ov01_021FDEAC / 021FDD94):
+    # Route 35's pond from its west shore tile, facing the water; the cheat party's Mew has Surf, the badges are cheated. A answers the surf prompt, then 3 steps west on the water.
+    a(Play('field-surf', 'Surf: the Route 35 pond (the reflection billboard manager, ov01_021FDEAC)', 'wait+200 ' + rep('a+250', 6) + ' left*16+40 left*16+40 left*16+40 wait+300',
+           ['ov01_021FDD94'], warp=(39, 371, 292), face=2))
+    # not reached yet: the scratch-off app needs battle points (the script's CheckBattlePoints; the sweep's cheats give none), the Battle Hall / Castle apps
+    # (ov82 / ov83) need the challenge past the party select (the clerk's party menu opens, an A there opens the summary instead of picking: docs/hgss.md "App sweep 5")
+    return P
 PLAYS = None
 
 
@@ -218,7 +335,49 @@ def pick(spec):
     return list(dict.fromkeys(out))
 
 
-HEAD = ['id', 'name', 'verdict', 'frame', 'top', 'bt_id', 'reached', 'missing', 'wall_s']
+def shard(ps, spec):
+    """Every N-th play from the I-th of the selection (`I/N`, 1-based); the whole selection without a spec."""
+    if not spec:
+        return ps
+    m = re.fullmatch(r'(\d+)/(\d+)', spec)
+    if not m or not 1 <= int(m.group(1)) <= int(m.group(2)):
+        sys.exit(f'hg_app_sweep: --shard {spec}: want I/N with 1 <= I <= N')
+    return ps[int(m.group(1)) - 1::int(m.group(2))]
+
+
+HEAD = ['id', 'name', 'verdict', 'frame', 'top', 'bt_id', 'reached', 'missing', 'wall_s', 'last_screen']
+_NAMES = {}
+
+
+def screen_names(exe):
+    """the exe's function names for the SCREEN lines' addresses (nm, once a run)"""
+    if exe not in _NAMES:
+        try:
+            _NAMES[exe] = screen_at.Names.from_exe(exe)
+        except OSError:
+            _NAMES[exe] = None
+    return _NAMES[exe]
+
+
+HITS = []   # ids of the plays answered by the result cache
+CACHEABLE = ('ok', 'unreached', 'crash', 'heap', 'stub')   # not hang / harness / no-field / timeout: those depend on the machine's load
+RUNNER_FILES = ('hg_app_sweep.py', 'sweep_wall.py', 'hg_sweep.py', 'port_run.py', 'play_pin.py', 'screen_at.py')
+
+
+def cache_key(a, p, env):
+    """The result-cache key of one play: the exe's content (a coverage or heapcheck build is another exe), the play definition, the save's
+    content, the game ROMs' size+mtime, every BWPORT_* of its environment (but the per-slot paths), the frame-skip / shots options and the
+    runner code. None = do not cache."""
+    es = sweepcache.file_sha(os.path.join(REPO, a.build, 'bwport'))
+    if not es or getattr(a, "no_cache", False) or os.environ.get('BWPORT_SWEEP_NOCACHE'):
+        return None
+    tools = os.path.dirname(os.path.abspath(__file__))
+    saves = os.environ.get('BWPORT_SAVES') or os.path.join(os.path.expanduser('~'), 'saves')
+    roms = [(f, os.stat(os.path.join(REPO, 'orig', f)).st_size, os.stat(os.path.join(REPO, 'orig', f)).st_mtime_ns)
+            for f in sorted(os.listdir(os.path.join(REPO, 'orig'))) if f.endswith('.nds')] if os.path.isdir(os.path.join(REPO, 'orig')) else []
+    envk = {k: v for k, v in env.items() if k.startswith('BWPORT_') and k not in ('BWPORT_BUILD', 'BWPORT_HG_COV', 'BWPORT_HG_WARP_LOG')}
+    return sweepcache.key('hg_app_sweep', es, vars(p), sweepcache.file_sha(os.path.join(saves, p.save + '.bin')), roms, envk, a.skip, a.shots,
+                          [sweepcache.file_sha(os.path.join(tools, f)) for f in RUNNER_FILES])
 
 
 def run_play(a, p, slot, syms):
@@ -242,6 +401,13 @@ def run_play(a, p, slot, syms):
            '--dir', run_dir, '--out', out_dir, '-t', sweep_wall.NO_WALL_CAP, '--frames', str(p.end + sweep_wall.END_SLACK),
            '--shots', str(a.shots), '--hang', '30', '--hang-stop',
            '--skip', str(a.skip)]
+    ck = cache_key(a, p, env)
+    meta = sweepcache.get(ck, d) if ck else None
+    if meta:
+        HITS.append(p.id)
+        row = meta['row']
+        row[2], row[8] = session_verdict(p.id, row[2]), '0'
+        return row, meta['text']
     t0 = time.time()
     r = subprocess.run(['nice', '-n', '10'] + cmd, env=env, capture_output=True, text=True, cwd=REPO)
     wall = time.time() - t0
@@ -255,6 +421,13 @@ def run_play(a, p, slot, syms):
         log = open(os.path.join(out_dir, 'log.txt'), errors='replace').read()
     except OSError:
         log = r.stdout + r.stderr
+    # where the game was: the SCREEN lines of the log (the timeline in plays/ID/screens.txt, the last one in the row: a crash row
+    # says which screen it was on)
+    screens = screen_at.parse(log)
+    names = screen_names(os.path.join(REPO, a.build, 'bwport')) if screens else None
+    if screens:
+        open(os.path.join(d, 'screens.txt'), 'w').write('\n'.join(screen_at.show(s, names) for s in screens) + '\n')
+    last_screen = screen_at.short(screens[-1], names) if screens else ''
     warp = open(os.path.join(d, 'warp.txt')).read() if os.path.exists(os.path.join(d, 'warp.txt')) else ''
     m = re.search(r'frame (\d+)', line)
     frame = m.group(1) if m else ''
@@ -281,7 +454,7 @@ def run_play(a, p, slot, syms):
         verdict = 'ok'
         frame = re.search(r'^end (\d+)', warp, re.M).group(1)
     elif not warp:
-        verdict = 'no-field'
+        verdict = 'ok' if p.title_end else 'no-field'
     else:
         verdict = 'timeout'
     funcs = syms.funcs(os.path.join(run_dir, 'cov.bin')) if syms else None
@@ -304,8 +477,11 @@ def run_play(a, p, slot, syms):
     if os.path.exists(os.path.join(run_dir, 'cov.bin')):
         os.remove(os.path.join(run_dir, 'cov.bin'))
     shutil.rmtree(out_dir, ignore_errors=True)
-    verdict = session_verdict(p.id, verdict)
-    return [p.id, p.name, verdict, frame, top, bid, reached, ','.join(miss), f'{wall:.0f}'], text
+    row = [p.id, p.name, verdict, frame, top, bid, reached, ','.join(miss), f'{wall:.0f}', last_screen]
+    if ck and verdict in CACHEABLE:
+        sweepcache.put(ck, d, {'row': row, 'text': text})
+    row[2] = session_verdict(p.id, verdict)
+    return row, text
 
 
 def rescore(a):
@@ -323,6 +499,25 @@ def rescore(a):
         if r[2] in ('ok', 'unreached'):
             r[2] = 'unreached' if miss else 'ok'
     open(path, 'w').write('\n'.join('\t'.join(r) for r in rows) + '\n')
+
+
+def merge(a):
+    """The shards' --out dirs into a.out: their sweep.tsv rows (sorted by play id; a play in two shards: the later dir's row)
+    and plays/ID dirs, then the summary a one-piece run writes."""
+    rows = {}
+    for d in a.merge:
+        p = os.path.join(d, 'sweep.tsv')
+        if os.path.exists(p):
+            for l in list(open(p))[1:]:
+                if l.strip():
+                    rows[l.split('\t')[0]] = l if l.endswith('\n') else l + '\n'
+        pd = os.path.join(d, 'plays')
+        if os.path.isdir(pd) and os.path.abspath(pd) != os.path.join(a.out, 'plays'):
+            shutil.copytree(pd, os.path.join(a.out, 'plays'), dirs_exist_ok=True)
+    with open(os.path.join(a.out, 'sweep.tsv'), 'w') as f:
+        f.write('\t'.join(HEAD) + '\n')
+        f.writelines(rows[k] for k in sorted(rows))
+    summarize(a)
 
 
 def summarize(a):
@@ -357,7 +552,8 @@ def summarize(a):
              'play  verdict  reached  frame  top   (missing needs)']
     for r in rows:
         lines.append(f'{r[0]:18} {r[2]:10} {r[6]:3} {r[3]:>6}  {r[4]}' + (f'   missing: {r[7]}' if r[7] else '')
-                     + (f'   [{SESSION[r[0]]}]' if r[2] == 'needs-session' else ''))
+                     + (f'   [{SESSION[r[0]]}]' if r[2] in ('needs-session', 'known-bug') else '')
+                     + (f'   screen: {r[9]}' if len(r) > 9 and r[9] and r[2] not in ('ok',) else ''))
     lines += ['', 'count  kind   top function   (first play)']
     for (kind, top), g in order:
         lines.append(f'{len(g["plays"]):5}  {kind:5}  {top}   ({g["plays"][0]}; {",".join(g["plays"][:12])})')
@@ -365,11 +561,19 @@ def summarize(a):
     print('\n'.join(lines[:60]))
 
 
+def slot_jobs(env=None):
+    """-j default: the slot's CPU share ($NTR_SLOT_JOBS, set for every job on a queue slot), else 4 (a bad value: 4)."""
+    try:
+        return max(1, int((os.environ if env is None else env).get('NTR_SLOT_JOBS', '')))
+    except ValueError:
+        return 4
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--plays', default='all', help='all | ids or id prefixes: dex,x-,pc-,field-')
     ap.add_argument('--out')
-    ap.add_argument('-j', type=int, default=4)
+    ap.add_argument('-j', type=int, default=None, help='parallel plays (default: $NTR_SLOT_JOBS, else 4)')
     ap.add_argument('--save', default=None, help="override every play's save (default: each play's, hg-r30c)")
     ap.add_argument('--game', choices=('heartgold', 'soulsilver'), default='heartgold',
                     help="soulsilver: every play runs SoulSilver from the save's ss- twin (hg-r30c -> ss-r30c)")
@@ -385,10 +589,14 @@ def main():
     ap.add_argument('--script', type=int, help='the ad-hoc play starts this script id of the game after the warp (2010 = the PC)')
     ap.add_argument('--cheat', default=CHEAT_ALL, help='BWPORT_HG_CHEAT words of the ad-hoc play (default %(default)s)')
     ap.add_argument('--redo', action='store_true')
+    ap.add_argument('--no-cache', action='store_true', help='play every play even when the result cache (tools/sweepcache.py) has it for this exe')
+    ap.add_argument('--shard', metavar='I/N', help='run only plays I, I+N, I+2N, ... (1-based) of the selection: split one sweep over N slots, then --merge')
+    ap.add_argument('--merge', nargs='+', metavar='DIR', help="join the sweep.tsv rows and plays/ of these --out dirs (shards) into --out and write the summary (no run)")
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--summary', action='store_true')
     ap.add_argument('--rescore', action='store_true', help="recompute reached / unreached of the rows in DIR/sweep.tsv from the saved plays/ID/cov.txt.gz with the current `need` lists (no run)")
     a = ap.parse_args()
+    a.j = a.j or slot_jobs()
     if a.list:
         for p in plays():
             print(f'{p.id:18} save {p.save} warp {p.warp} end {p.end} need {p.need}  {p.name}')
@@ -399,6 +607,9 @@ def main():
     if a.heapcheck is not None:
         os.environ['BWPORT_HEAPCHECK'] = a.heapcheck
     os.makedirs(os.path.join(a.out, 'plays'), exist_ok=True)
+    if a.merge:
+        merge(a)
+        return
     if a.rescore:
         rescore(a)
     if a.summary or a.rescore:
@@ -414,7 +625,7 @@ def main():
         todo = [Play('adhoc', 'ad hoc', a.keys, warp=w, face=a.face, cheat=a.cheat, script=a.script)]
         a.redo = True
     else:
-        todo = [p for p in pick(a.plays) if a.redo or p.id not in done]
+        todo = [p for p in shard(pick(a.plays), a.shard) if a.redo or p.id not in done]
     if a.game == 'soulsilver':
         for p in todo:
             p.game, p.save = 'soulsilver', re.sub(r'^hg-', 'ss-', p.save)
@@ -431,7 +642,7 @@ def main():
         print(f'hg_app_sweep: {a.build} has no coverage (meson -Dhgss_cov=true): reached stays ?')
         syms = None
     slots = queue.Queue()
-    for i in range(a.j):
+    for i in range(a.j):   # a.j is set right after parse_args
         slots.put(i)
     lock = threading.Lock()
     t0 = time.time()
@@ -452,6 +663,8 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(a.j) as ex:
         list(ex.map(job, todo))
+    if HITS:
+        print(f'hg_app_sweep: {len(HITS)} of {len(todo)} plays came from the result cache (same exe, play, save, env, runner; --no-cache plays them)')
     summarize(a)
 
 

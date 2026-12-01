@@ -23,4 +23,13 @@ s32 ov12_0223A5E4(OverlayManager *man);
 
 void ov12_0223A7A0(void);
 
+struct BattleSystem;
+struct FieldBattleDTO;
+struct OpponentData;
+
+u32 ov12_022395BC(s32 trainerClass);
+void ov12_0223A664(struct BattleSystem *battleSys, struct FieldBattleDTO *dto);
+void ov12_02260EA4(struct BattleSystem *battleSystem, struct OpponentData *battlerData);
+void sub_02074E5C(struct BattleSystem *battleSystem);
+
 #endif // POKEHEARTGOLD_OVERLAY_12_022378C0_H

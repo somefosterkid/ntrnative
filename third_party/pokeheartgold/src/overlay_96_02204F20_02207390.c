@@ -1,4 +1,7 @@
 #include "global.h"
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "overlay_96_ov96hurdle_work.h"
+#endif
 
 fx32 ov96_02207390(VecFx32 *param_1, VecFx32 *param_2, VecFx32 *param_3, s32 param_4);
 
@@ -23,13 +26,19 @@ fx32 ov96_02207390(VecFx32 *param_1, VecFx32 *param_2, VecFx32 *param_3, s32 par
     return fVar1;
 }
 
-void _ffltu(u8);
+#if !(defined(SDK_PORT) || defined(NONMATCHING))
+f32 _ffltu(u8);
+#endif
 
-void ov96_022073F0(void *param_1, s32 param_2);
+f32 ov96_022073F0(void *param_1, s32 param_2);
 
-void ov96_022073F0(void *param_1, s32 param_2) {
-    _ffltu(*(u8 *)(param_1 + param_2 * 0x14 + 0x1c));
-    return;
+f32 ov96_022073F0(void *param_1, s32 param_2) {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    // PC: _ffltu is the DS soft-float u32 -> f32 helper; plain conversion here.
+    return (f32)((Ov96HurdleRunner *)param_1)->mons[param_2].stamina;
+#else
+    return _ffltu(*(u8 *)(param_1 + param_2 * 0x14 + 0x1c));
+#endif
 }
 
 void ov96_02207400(s32 *param_1, s32 *param_2, s32 *param_3);

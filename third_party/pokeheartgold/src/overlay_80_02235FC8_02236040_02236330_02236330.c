@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "heap.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -823,6 +825,7 @@ typedef struct PokepicTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokepicTemplate;
@@ -974,8 +977,6 @@ void sub_02089D40(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 *summa
 void sub_0208AD34(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 *summary, const PlayerProfile *trainerInfo);
 
 typedef struct MapObjectManager MapObjectManager;
-
-void *Heap_AllocAtEnd(u32 heapID, u32 size, FieldSystem *, enum HeapID);
 
 typedef struct JournalEntry JournalEntry;
 
@@ -1358,7 +1359,7 @@ BOOL sub_0208828C(SaveData *);
 void ov80_02236330(BattleFrontier *frontier, WFCFacilitySelector *selector, FieldSystem *fieldSystem, enum HeapID heapID) {
     extern const u8 ov80_0223C040[];
 
-    selector->summaryApp = Heap_AllocAtEnd(heapID, sizeof(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28), fieldSystem, heapID);
+    selector->summaryApp = Heap_AllocAtEnd(heapID, sizeof(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28));
     MI_CpuClear8(selector->summaryApp, sizeof(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28));
 
     selector->summaryApp->options = Save_PlayerData_GetOptionsAddr(selector->saveData);

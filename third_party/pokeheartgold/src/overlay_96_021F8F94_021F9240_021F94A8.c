@@ -7,14 +7,17 @@
 #include "font.h"
 #include "gf_gfx_planes.h"
 #include "heap.h"
+#include "math_util.h"
 #include "screen_fade.h"
 #include "sprite.h"
 #include "system.h"
 #include "unk_0200B150.h"
 #include "unk_0203A3B0.h"
 
+#include "overlay_96_ov96_effect_work.h"
 #include "overlay_96_ov96_icon_work.h"
 #include "overlay_96_unk_struct_ov96_021_f94a8.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 PokeathlonMonPerf *ov96_021E60C0(PokeathlonCourseData *, s32, s32);
 
@@ -24,17 +27,14 @@ s32 ov96_021E6168(PokeathlonCourseData *, s32, s32, s32 *);
 
 Sprite **ov96_021E6290(PokeathlonCourseData *, s32, void *, void *);
 
-s32 ov96_021E634C(PokeathlonCourseData *, s32, void *, void *, s32, u8, s32 *);
-
-s32 ov96_021E6670(PokeathlonCourseData *, s32);
 
 s32 ov96_021E92B0(s32 *, s32, s32, s32, s32);
 
 void *ov96_021E9A78(enum HeapID, s32, s32);
 
-Sprite *ov96_021EA374(void *, s32, s32, enum HeapID);
+Sprite *ov96_021EA374(void *, SpriteList *, s32, enum HeapID);
 
-void *ov96_021EA854(enum HeapID, s32, s32, void *, s32);
+void *ov96_021EA854(enum HeapID, s32, s32, void *, SpriteList *);
 
 SysTask *ov96_021EA8A8(void *, s32, s32 *, s32 *, s32, s32);
 
@@ -44,36 +44,6 @@ void *ov96_021EAA04(void *, s32);
 
 s32 ov96_021EAB38(void *, s32);
 
-void *ov96_021EB180(enum HeapID, s32 *);
-
-s32 ov96_021EB29C(void *, s32, s32);
-
-s32 ov96_021EB2BC(void *, s32, s32, s32, s32);
-
-s32 ov96_021EB2F4(enum HeapID *, s32, s32, s32, s32, u8);
-
-s32 ov96_021EB334(void *, s32, s32, s32);
-
-s32 ov96_021EB36C(void *, s32, s32, s32);
-
-s32 ov96_021EB3A4(void *);
-
-void *ov96_021EB3E4(enum HeapID *, s32, s32, u8, u8);
-
-Sprite *ov96_021EB408(enum HeapID *, s32, s32, u8, u8);
-
-s32 ov96_021EB52C(void *, s32, s32);
-
-s32 ov96_021EB564(void *, s32);
-
-s32 ov96_021EB588(void *, s32 *);
-
-s32 ov96_021EB5C8(u8 *, s32, s32, s32, s32);
-
-s32 ov96_021EB5E8(void *);
-
-s32 ov96_021EB630(void *, s32);
-
 s32 ov96_021F9E3C(void);
 
 s32 ov96_021F9E5C(BgConfig *);
@@ -82,7 +52,14 @@ void ov96_021F9FE8(BgConfig *, enum HeapID);
 
 void ov96_021FA020(BgConfig *, enum HeapID);
 
-s32 ov96_021FA0E8(PokeathlonCourseData *, s32 *, s32 *, void *, void *, void *, s32, UnkStruct_ov96_021FAB24 *);
+struct Ov96SpriteSet;
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021FA0E8(PokeathlonCourseData *, s32 *, s32 *, struct Ov96LaneFx *, struct Ov96SpriteMgr *, struct Ov96SpriteSet *, s32, UnkStruct_ov96_021FAB24 *);
+#else
+s32 ov96_021FA0E8(PokeathlonCourseData *, s32 *, s32 *, struct Ov96LaneFx *, struct Ov96SpriteMgr *, void *, s32, UnkStruct_ov96_021FAB24 *);
+#endif
+
 
 void ov96_021FB7C8(UnkStruct_ov96_021F94A8 *);
 
@@ -92,21 +69,17 @@ void ov96_021FBBB4(PokeathlonCourseData *, s32 *);
 s32 ov96_021FBBB4(PokeathlonCourseData *, s32 *);
 #endif
 
-u32 *ov96_021FC028(enum HeapID);
+struct Ov96LaneFx *ov96_021FC028(enum HeapID);
 
-s32 ov96_021FC07C(u32 *, void *);
+s32 ov96_021FC07C(struct Ov96LaneFx *, struct Ov96SpriteMgr *);
 
-u8 *ov96_021FC0E4(void *);
+u8 *ov96_021FC0E4(struct Ov96LaneFx *);
 
 u8 *ov96_021FC0E8(void *);
 
-u32 ov96_021FC0F4(void *);
+u32 ov96_021FC0F4(struct Ov96LaneFx *);
 
-s32 ov96_021FC144(void *);
-
-void *ov96_021FC618(enum HeapID);
-
-s32 ov96_021FC630(void *, void *, u8);
+s32 ov96_021FC144(struct Ov96LaneFx *);
 
 extern u8 ov96_0221C3EC;
 
@@ -193,7 +166,7 @@ BOOL ov96_021F94A8(PokeathlonCourseData *arg0, int unused) {
         break;
     case 1:
         *(VecFx32 *)&sp40[36] = *(VecFx32 *)((u8 *)&ov96_0221C404);
-        temp_r4->unk_224 = ov96_021EB180(temp_r4->heapID, &sp40[36]);
+        temp_r4->unk_224 = ov96_021EB180(temp_r4->heapID, (Ov96SpriteMgrParam *)&sp40[36]);
         ov96_021EB5C8(temp_r4->unk_224, 0, 0x110000, 0, 0);
         ov96_021EB29C(temp_r4->unk_224, 0, 0x65);
         ov96_021EB29C(temp_r4->unk_224, 1, 0x66);
@@ -249,7 +222,7 @@ BOOL ov96_021F94A8(PokeathlonCourseData *arg0, int unused) {
         sp40[35] = 0;
         sp40[33] = 0xA0000;
         sp40[34] = 0x1C8000;
-        ov96_021EB588(temp_r4->unk_3A8, &sp40[33]);
+        ov96_021EB588(temp_r4->unk_3A8, (VecFx32 *)&sp40[33]);
         ov96_021EB52C(temp_r4->unk_3A8, 1, 1);
         ov96_021EB630(temp_r4->unk_3A8, 1);
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -385,7 +358,7 @@ loop_14:
             temp_r0_4 = sp24 + 1;
             sp24 = temp_r0_4;
         } while (temp_r0_4 < 3);
-        ov96_021E634C(arg0, 0, temp_r4->unk_3A0, temp_r4->unk_224, 1, 3, &sp40[0]);
+        ov96_021E634C(arg0, 0, temp_r4->unk_3A0, temp_r4->unk_224, NNS_G2D_VRAM_TYPE_2DMAIN, 3, (u16 *)&sp40[0]);
         if (ov96_021E5F24(arg0) == 0) {
             ov96_021FBBB4(arg0, &sp40[43]);
         }
@@ -416,3 +389,55 @@ loop_14:
     }
     return 0;
 }
+
+// asm-only on the DS (overlay_96_021FA0E8_021FB8FC_021FBBB4.s); C body for the port.
+// table: the a/1/7 member read into the caller's stack buffer (stat tables at +0x28 and +0x3C).
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021FBBB4(PokeathlonCourseData *course, s32 *table) {
+    UnkStruct_ov96_021F94A8 *work = PokeathlonCourse_GetHeapAllocPtr4(course);
+    u8 count = PokeathlonCourse_GetParticipantCount(course);
+    u8 i;
+    u8 j;
+
+    for (i = count; i < 4; i++) {
+        s32 base = (i - count) * 3;
+
+        for (j = 0; j < 3; j++) {
+            UnkStruct_ov96_021FBA3C *cpu = &work->cpu[(u8)(base + j)];
+            PokeathlonMonKinds *kinds = ov96_021E60D8(course, i, j);
+
+            cpu->maxSpeed = (f32)table[15 + kinds->statIdx[1]] / 10.0f;
+            cpu->accel = (f32)table[10 + kinds->statIdx[4]] / 100.0f;
+            switch (LCRandom() % 6) {
+            case 0:
+                cpu->chanceA = 10;
+                cpu->chanceB = 50;
+                break;
+            case 1:
+                cpu->chanceA = 20;
+                cpu->chanceB = 50;
+                break;
+            case 2:
+                cpu->chanceA = 30;
+                cpu->chanceB = 60;
+                break;
+            case 3:
+                cpu->chanceA = 20;
+                cpu->chanceB = 70;
+                break;
+            case 4:
+                cpu->chanceA = 30;
+                cpu->chanceB = 70;
+                break;
+            case 5:
+                cpu->chanceA = 40;
+                cpu->chanceB = 80;
+                break;
+            default:
+                GF_AssertFail();
+                break;
+            }
+        }
+    }
+}
+#endif

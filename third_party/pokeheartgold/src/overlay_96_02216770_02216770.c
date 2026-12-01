@@ -5,14 +5,15 @@
 #include "sprite_system.h"
 
 #include "overlay_96_ov96_rd_work.h"
+#include "overlay_96_ov96_digit_work.h"
 
 void ov96_021EAB38(struct Ov96SpriteSetElem *elem, s32 flag);
 
 void ov96_022193CC(u32 param_1, s32 param_2);
 
-u32 ov96_02219794(u32 *param_1, u32 param_2, u8 param_3);
+u32 ov96_02219794(Ov96DigitWork *work, u32 param_2, u8 param_3);
 
-u32 ov96_02219940(u32 *param_1, u32 param_2, u8 param_3);
+u32 ov96_02219940(Ov96DigitWork *work, u32 param_2, u8 param_3);
 
 typedef struct {
     u32 unk0_0 : 17;
@@ -21,9 +22,9 @@ typedef struct {
 } UnkStruct_ov96_02216770;
 
 
-void ov96_02216770(Ov96RdSlot *slot, s16 *pos, u32 *param_3, u32 param_4, UnkStruct_ov96_02216770 *param_5, s32 param_6, s32 param_7);
+void ov96_02216770(Ov96RdSlot *slot, s16 *pos, Ov96DigitWork *param_3, u32 param_4, UnkStruct_ov96_02216770 *param_5, s32 param_6, s32 param_7);
 
-void ov96_02216770(Ov96RdSlot *slot, s16 *pos, u32 *param_3, u32 param_4, UnkStruct_ov96_02216770 *param_5, s32 param_6, s32 param_7) {
+void ov96_02216770(Ov96RdSlot *slot, s16 *pos, Ov96DigitWork *param_3, u32 param_4, UnkStruct_ov96_02216770 *param_5, s32 param_6, s32 param_7) {
     s16 sStack[2];
 
     switch (slot->state) {

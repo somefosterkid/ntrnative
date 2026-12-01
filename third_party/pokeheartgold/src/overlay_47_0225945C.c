@@ -100,7 +100,7 @@ struct PartyPkm {
 
 void ov47_0225945C(PokemonTradeWork *wk, void *side, void *front, PartyPkm *pkm, BOOL mirror);
 
-SysTask *ov47_02259968(SysTaskFunc callback, void *param, void *priority);
+void ov47_02259968(void *param0, void *param1, void *param2);
 
 void ov47_0225945C(PokemonTradeWork *wk, void *side, void *front, PartyPkm *pkm, BOOL mirror) {
     ov47_02259488(wk, side, front, pkm, mirror);
@@ -194,12 +194,12 @@ typedef struct {
 
 BOOL ov47_02259578(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB70 *param1, UnkStruct_ov68_0225C91C *param2, UnkStruct_ov68_0225D128 *param3, UnkStruct_ov66_02231374 *param4, enum HeapID heapID);
 
-void ov47_0225946C(UnkStruct_ov68_0225D388 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, enum HeapID arg5);
+BOOL ov47_0225946C(UnkStruct_ov68_0225D388 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, enum HeapID arg5);
 
-void ov47_0225946C(UnkStruct_ov68_0225D388 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, enum HeapID arg5) {
-    ov47_02259578(arg0, arg1, arg2, arg3, arg4, arg5);
+BOOL ov47_0225946C(UnkStruct_ov68_0225D388 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, enum HeapID arg5) {
+    return ov47_02259578(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-SysTask *ov47_02259480(SysTaskFunc callback, void *param, void *priority) {
-    return ov47_02259968(callback, param, priority);
+void ov47_02259480(void *param0, void *param1, void *param2) {
+    ov47_02259968(param0, param1, param2);
 }

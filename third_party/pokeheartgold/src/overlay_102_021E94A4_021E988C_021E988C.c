@@ -1,10 +1,8 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
 
 #include "overlay_102_app_021e937c.h"
 
-u16 ov102_021E8FC0(void *);
-
-void ov102_021E94A4(void *);
 
 void ov102_021EAA3C(void *);
 

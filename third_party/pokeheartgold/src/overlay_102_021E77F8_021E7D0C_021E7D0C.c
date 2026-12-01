@@ -1,7 +1,7 @@
 #include "global.h"
 struct EasyChatApp;
 
-s32 ov102_021E7A58(void *, s32 *);
+u32 ov102_021E7A58(void *, void *);
 
 s32 ov102_021E7C84(void *, s32 *);
 

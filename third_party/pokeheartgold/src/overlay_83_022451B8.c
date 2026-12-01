@@ -6,7 +6,7 @@ struct BattleCastleOpponentApp;
 
 void ov83_022451B8(s32 netID, s32 unused, void *data, void *context);
 
-void ov83_02245210(void *arg0, u16 arg1);
+void ov83_02245210(BattleCastleOpponentApp *arg0, u16 arg1);
 
 void ov83_02244D0C(BattleCastleOpponentApp *arg0, u32, u32);
 void ov83_02245220(u32 param_1, u32 param_2, void *param_3, struct BattleCastleOpponentApp *param_4);
@@ -33,9 +33,9 @@ void ov83_022451B8(s32 netID, s32 unused, void *data, void *context) {
     }
 }
 
-void ov83_02245210(void *arg0, u16 arg1) {
-    *(s16 *)((u8 *)arg0 + 0x564) = arg1;
-    *(s16 *)((u8 *)arg0 + 0x566) = (s16) * (u8 *)((u8 *)arg0 + 0xD);
+void ov83_02245210(BattleCastleOpponentApp *arg0, u16 arg1) {
+    arg0->commPayload[0] = arg1;
+    arg0->commPayload[1] = (s16)arg0->selectedMonSlot;
 }
 
 void ov83_02245220(u32 param_1, u32 param_2, void *param_3, BattleCastleOpponentApp *param_4) {

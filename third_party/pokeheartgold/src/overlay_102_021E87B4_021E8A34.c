@@ -4,7 +4,7 @@ struct EasyChatApp;
 #include "unk_02005D10.h"
 #include "overlay_102_easy_chat_app.h"
 
-s32 ov102_021E839C(void *param_1);
+s32 ov102_021E839C(const EasyChatApp *param_1);
 
 u32 ov102_021E896C(void *);
 

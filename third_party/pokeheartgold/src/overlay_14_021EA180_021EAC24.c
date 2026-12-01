@@ -9,7 +9,7 @@ s32 ov14_021F391C(struct UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021EAC24(UnkStruct_ov14_boxapp *arg0);
 struct UnkStruct_ov14_boxsys;
 
-s32 ov14_021E7B98(void *);
+BOOL ov14_021E7B98(UnkStruct_ov14_boxapp *);
 
 s32 sub_02019978(void *, s32);
 

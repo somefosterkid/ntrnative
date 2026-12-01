@@ -28,7 +28,7 @@ BOOL ov96_021FD46C(PokeathlonCourseData *param_1, u8 *param_2) {
     uVar3 = 0;
     rower = work->rowers;
     do {
-        PokeathlonCourse_SetField5E0_AtIndex(param_1, uVar3 & 0xff, (rower->unk7C / 0x1000) + (u16)rower->unk9C * 0x400);
+        PokeathlonCourse_SetField5E0_AtIndex(param_1, uVar3 & 0xff, (rower->pos.x / 0x1000) + (u16)rower->unk9C * 0x400);
         uVar3 = uVar3 + 1;
         rower++;
     } while ((s32)uVar3 < 4);

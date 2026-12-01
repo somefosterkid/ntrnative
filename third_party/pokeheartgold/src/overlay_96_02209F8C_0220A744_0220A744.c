@@ -9,7 +9,7 @@ struct PokeathlonCourseData;
 
 UnkStruct_ov96_0220B148 *ov96_0220AE40(enum HeapID, SpriteSystem *, SpriteManager *, s32);
 
-void ov96_0220B178(ManagedSprite **, SpriteSystem *, SpriteManager *);
+void ov96_0220B178(Ov96App_0220A87C_Slot *, SpriteSystem *, SpriteManager *);
 
 ManagedSprite *ov96_0220D13C(SpriteSystem *, SpriteManager *, s16, u8, u16, u16);
 
@@ -43,6 +43,6 @@ Ov96App_0220A87C *ov96_0220A744(enum HeapID arg0, SpriteSystem *arg1, SpriteMana
         spC->unk_154[var_r4] = ov96_0220AE40(sp8, arg1, arg2, (u16)var_r4);
         var_r4 += 1;
     } while ((s32)var_r4 < 0xA);
-    ov96_0220B178((ManagedSprite **)spC->unk_14, arg1, arg2);
+    ov96_0220B178(spC->unk_14, arg1, arg2);
     return spC;
 }

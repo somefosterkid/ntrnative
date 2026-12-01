@@ -8,7 +8,7 @@
 #include "overlay_49_plaza_api.h"
 #include "overlay_49_unk_struct_ov49_02264cf8.h"
 
-void ov49_02264C50(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2) {
+String *ov49_02264C50(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2) {
     WiFiPlazaSystem *v0;
     BOOL v1;
     BOOL v2;
@@ -25,7 +25,7 @@ void ov49_02264C50(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2) {
     } else if ((v2 == 0) && (v1 == 1)) {
         v3 = 0x2A9;
     }
-    ov49_0225A30C(param0, 3, v3);
+    return ov49_0225A30C(param0, 3, v3);
 }
 
 u32 ov49_02264B94(const WiFiPlazaProfile *param0);

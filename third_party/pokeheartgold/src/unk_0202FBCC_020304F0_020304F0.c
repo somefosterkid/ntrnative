@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "constants/heap.h"
 #include "mail_message_types.h"
 #include "save.h"
@@ -339,7 +340,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 
@@ -1076,7 +1077,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -1292,20 +1293,19 @@ typedef struct FieldBattleDTO {
     Poketch *poketch;
     WiFiHistory *wiFiHistory;
     Options *options;
-
+    struct CaptureAttempt *captureAttempt;
     BattleRecords battleRecords;
-    GameRecords *records;
-    JournalEntry *journalEntry;
+    JournalEntry *records;
     SavePalPad *palPad;
-    enum BattleBackground background;
-    enum BattleTerrain terrain;
+    enum BattleBackground battleBg;
+    enum BattleTerrain background;
+    u32 terrain;
     int mapLabelTextID;
     int mapHeaderID;
-    enum TimeOfDay timeOfDay;
-    enum EvolutionMethod mapEvolutionMethod;
+    enum EvolutionMethod timeOfDay;
+    u32 mapEvolutionMethod;
     BOOL visitedContestHall;
     BOOL metBebe;
-    u8 padHGSS[4]; /* HGSS layout: 4 bytes the Platinum struct lacks */
     int caughtBattlerIdx;
     int fieldWeather;
     int leveledUpMonsMask;
@@ -1349,14 +1349,14 @@ void sub_020304F0(FieldBattleDTO *dto, SaveData *saveData) {
     UnkStruct_0202F298 *v1 = &_021D2AF8->unk_E8;
 
     dto->battleType = v1->unk_00.unk_00;
-    dto->background = (enum BattleBackground)(v1->unk_00.unk_E8);
-    dto->terrain = (enum BattleTerrain)(v1->unk_00.unk_EC);
-    dto->mapLabelTextID = v1->unk_00.unk_F0;
-    dto->mapHeaderID = v1->unk_00.unk_F4;
-    dto->timeOfDay = (enum TimeOfDay)(v1->unk_00.unk_F8);
-    dto->mapEvolutionMethod = (enum EvolutionMethod)(v1->unk_00.unk_FC);
-    dto->visitedContestHall = v1->unk_00.unk_100;
-    dto->metBebe = v1->unk_00.unk_104;
+    dto->battleBg = (enum BattleBackground)(v1->unk_00.unk_E8);
+    dto->background = (enum BattleTerrain)(v1->unk_00.unk_EC);
+    dto->terrain = v1->unk_00.unk_F0;
+    dto->mapLabelTextID = v1->unk_00.unk_F4;
+    dto->mapHeaderID = (enum TimeOfDay)(v1->unk_00.unk_F8);
+    dto->timeOfDay = (enum EvolutionMethod)(v1->unk_00.unk_FC);
+    dto->mapEvolutionMethod = v1->unk_00.unk_100;
+    dto->visitedContestHall = v1->unk_00.unk_104;
     dto->caughtBattlerIdx = v1->unk_00.unk_108;
     dto->fieldWeather = v1->unk_00.unk_10C;
     dto->battleStatusMask = v1->unk_00.unk_124 | (1 << 4);

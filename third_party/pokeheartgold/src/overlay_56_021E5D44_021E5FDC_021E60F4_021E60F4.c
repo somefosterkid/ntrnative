@@ -2,15 +2,16 @@
 
 #include "menu_input_state.h"
 #include "yes_no_prompt.h"
+#include "overlay_56_mail_viewer_app.h"
 
-s32 ov56_021E60F4(u8 *param_1);
+s32 ov56_021E60F4(MailViewerApp *param_1);
 
-s32 ov56_021E60F4(u8 *param_1) {
+s32 ov56_021E60F4(MailViewerApp *param_1) {
     YesNoResponse YVar1;
     MenuInputState MVar2;
     s32 sVar3;
 
-    YVar1 = YesNoPrompt_HandleInput(*(YesNoPrompt **)(param_1 + 0xac));
+    YVar1 = YesNoPrompt_HandleInput(param_1->yesNoPrompt);
     switch (YVar1) {
     case YESNORESPONSE_YES:
         sVar3 = 1;
@@ -21,15 +22,15 @@ s32 ov56_021E60F4(u8 *param_1) {
     default:
         return -1;
     }
-    MVar2 = YesNoPrompt_IsInTouchMode(*(YesNoPrompt **)(param_1 + 0xac));
-    if (MVar2 != *(u8 *)(param_1 + 10)) {
-        if (*(u8 *)(param_1 + 10) == MENU_INPUT_STATE_BUTTONS) {
-            (**(void (**)(u8 *))(param_1 + 0x34))(param_1);
+    MVar2 = YesNoPrompt_IsInTouchMode(param_1->yesNoPrompt);
+    if (MVar2 != param_1->unkA) {
+        if (param_1->unkA == MENU_INPUT_STATE_BUTTONS) {
+            param_1->unk34(param_1);
         } else {
-            (**(void (**)(u8 *))(param_1 + 0x38))(param_1);
+            param_1->unk38(param_1);
         }
-        *(s8 *)(param_1 + 10) = (s8)MVar2;
+        param_1->unkA = (s8)MVar2;
     }
-    YesNoPrompt_Reset(*(YesNoPrompt **)(param_1 + 0xac));
+    YesNoPrompt_Reset(param_1->yesNoPrompt);
     return sVar3;
 }

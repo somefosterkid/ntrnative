@@ -8,6 +8,7 @@
 #include "sys_task_api.h"
 #include "system.h"
 #include "unk_020210A0.h"
+#include "overlay_14.h"
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
@@ -59,7 +60,7 @@ s32 ov14_021EAFAC(UnkStruct_ov14_boxapp *arg0) {
     ov14_021F2F3C(arg0);
     ov14_021E783C(arg0, ov14_021E7930(arg0, arg0->unk1F), 2);
     ov14_021E7BA4(arg0);
-    v0 = *(s32 *)((u8 *)(arg0->unk_0) + 8);
+    v0 = arg0->unk_0->unk8;
     if ((v0 != 1) && (v0 != 0)) {
         ov14_021E81FC(arg0);
         ov14_021E825C(arg0);

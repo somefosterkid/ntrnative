@@ -23,7 +23,7 @@ typedef struct TrainerCase {
     u8 pokedexObtained : 1;
     u8 signatureExists : 1;
     u8 trainerAppearance;
-    u8 padding[2];
+    u16 badgeFlags;
     u16 name[7 + 1];
     const struct PlayTime *playTime;
     u32 money;

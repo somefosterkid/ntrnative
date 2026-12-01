@@ -1,8 +1,10 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "pokemon_types_def.h"
 #include "sprite.h"
 #include "overlay_102_easy_chat_app.h"
+#include "overlay_102_unk_struct_ov20_021d3980.h"
 #include "mail_misc.h"
 #include "touch_hitbox_controller.h"
 #include "overlay_87_scratch_off_card_app.h"
@@ -12,32 +14,13 @@ struct EasyChatApp;
 struct EasyChatArgs;
 struct EasyChatWordList;
 struct TouchHitboxController;
-struct UnkStruct_ov20_021D2128_t;
 struct UnkStruct_ov20_021D3980_t;
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 typedef struct EasyChatWordList EasyChatWordList;
 typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);
-typedef struct UnkStruct_ov20_021D3980_t UnkStruct_ov20_021D3980;
-struct UnkStruct_ov20_021D3980_t {
-    UnkStruct_ov20_021D2128 *unk_00;
-    const EasyChatApp *unk_04;
-    const EasyChatWordList *unk_08;
-    Sprite *unk_0C;
-};
-typedef struct BattleFactoryAppCursorSprite {
-    u8 numSlots;
-    u8 cursorMode;
-    u8 currentSlot;
-    u8 selectionActive;
-    const CoordinatesS16 *positions;
-    const u8 *animIDs;
-    Sprite *sprite;
-    u8 numBallSlots;
-} BattleFactoryAppCursor;
 
 void ov102_021EB50C(UnkStruct_ov20_021D3980 *param0);
 void ov102_021EB518(UnkStruct_ov20_021D3980 *param0);
-void ov102_021EB524(BattleFactoryAppCursor *cursor, BOOL draw);
+void ov102_021EB524(UnkStruct_ov20_021D3980 *param0, BOOL draw);
 
 void ov102_021EB50C(UnkStruct_ov20_021D3980 *param0) {
     Sprite_SetAnimCtrlSeq(param0->unk_0C, 3);
@@ -47,6 +30,6 @@ void ov102_021EB518(UnkStruct_ov20_021D3980 *param0) {
     Sprite_SetAnimCtrlSeq(param0->unk_0C, 2);
 }
 
-void ov102_021EB524(BattleFactoryAppCursor *cursor, BOOL draw) {
-    Sprite_SetDrawFlag(cursor->sprite, draw);
+void ov102_021EB524(UnkStruct_ov20_021D3980 *param0, BOOL draw) {
+    Sprite_SetDrawFlag(param0->unk_0C, draw);
 }

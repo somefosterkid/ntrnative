@@ -54,13 +54,13 @@ void ov07_02222C60(CustomBgScrollContext *ctx) {
 
 void *sub_02014A4C(BufferManager *);
 
-void ov07_02222C84(CustomBgScrollContext *ctx);
+void *ov07_02222C84(CustomBgScrollContext *ctx);
 
-void ov07_02222C84(CustomBgScrollContext *ctx) {
+void *ov07_02222C84(CustomBgScrollContext *ctx) {
     if (ctx == NULL) {
         GF_AssertFail();
     }
-    sub_02014A4C(ctx->bufferManager);
+    return sub_02014A4C(ctx->bufferManager);
 }
 
 s32 ov07_02222B94(void *);

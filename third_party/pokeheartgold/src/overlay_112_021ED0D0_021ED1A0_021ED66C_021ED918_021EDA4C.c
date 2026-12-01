@@ -13,7 +13,7 @@ s32 ov112_021E9290(BoxPokemon *, void *, void *, s32);
 
 u32 ov112_021EDA4C(Ov112PokewalkerApp *param_1) {
     ov112_021E7DA4(param_1);
-    ov112_021E7594(param_1->unk_C910, &param_1->unk_F1D0, param_1->unk_9D70, &param_1->unk_AABC);
+    ov112_021E7594(param_1->unk_C910.raw, &param_1->unk_F1D0, param_1->unk_9D70, &param_1->unk_AABC);
     ov112_021E7CC8(param_1);
     if (param_1->unk_1E42C != NULL) {
         ov112_021E9290(&(param_1->unk_1E42C)->box, param_1->unk_1D7AC, param_1->unk_1D79C, 0);

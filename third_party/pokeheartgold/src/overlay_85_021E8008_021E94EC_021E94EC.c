@@ -184,7 +184,7 @@ BOOL PlaySE(u16 seqID);
 
 BOOL sub_02096D4C(UnkStruct_0209BDF8 *param0, u32 param1, const void *param2, u32 param3);
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 
 void ov85_021EA0EC(UnkStruct_ov109_021D5140 *param0, int param1, int param2);
 

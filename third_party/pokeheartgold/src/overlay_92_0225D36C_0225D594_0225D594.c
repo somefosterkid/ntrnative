@@ -92,7 +92,7 @@ typedef struct GXBanks {
 
 void GfGfx_SetBanks(const GXBanks *banks);
 
-void GfGfx_DisableEngineAPlanes(BgConfig *, void *);
+void GfGfx_DisableEngineAPlanes(void);
 
 void GfGfx_EngineATogglePlanes(u8 layerMask, u8 enable);
 
@@ -149,7 +149,7 @@ typedef struct System {
 
 extern System gSystem;
 
-void ov92_0225D594(BgConfig *param0, void *arg1);
+void ov92_0225D594(BgConfig *param0);
 
 void GfGfx_SwapDisplay(void);
 
@@ -169,8 +169,8 @@ typedef struct {
 
 extern const ov92_022639A4_Array ov92_022639A4;
 
-void ov92_0225D594(BgConfig *param0, void *arg1) {
-    GfGfx_DisableEngineAPlanes(param0, arg1);
+void ov92_0225D594(BgConfig *param0) {
+    GfGfx_DisableEngineAPlanes();
     {
         GraphicsModes v0 = ov92_02263890;
         SetBothScreensModesAndDisable(&v0);

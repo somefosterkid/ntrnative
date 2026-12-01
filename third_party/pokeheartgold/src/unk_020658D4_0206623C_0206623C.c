@@ -1,80 +1,8 @@
 #include "global.h"
+#include "port_ds_addr.h"
+#include "unk_02069F48.h"
 
-struct ActorPositionRail;
-
-struct ArcTool;
-
-struct Field;
-
-struct FieldActor;
-
-struct FieldActorMoveCode;
-
-struct FieldActorSceneNodeVTable;
-
-struct FieldG3DMapper;
-
-struct GameData;
-
-struct MMSys;
-
-struct NoGridMapper;
-
-struct RailPosition;
-
-struct RailUnit;
-
-struct StrengthRockSave;
-
-struct TCB;
-
-struct TCBManager;
-
-typedef struct ArcTool ArcTool;
-
-typedef struct Field Field;
-
-typedef struct FieldActor FieldActor;
-
-typedef struct FieldG3DMapper FieldG3DMapper;
-
-typedef struct GameData GameData;
-
-typedef struct MMSys MMSys;
-
-typedef struct NoGridMapper NoGridMapper;
-
-typedef struct RailPosition RailPosition;
-
-typedef struct RailUnit RailUnit;
-
-typedef struct TCBManager TCBManager;
-
-typedef struct TCB TCB;
-
-typedef struct ActorPositionRail ActorPositionRail;
-
-typedef struct FieldActorMoveCode FieldActorMoveCode;
-
-typedef struct FieldActorSceneNodeVTable FieldActorSceneNodeVTable;
-
-typedef struct StrengthRockSave StrengthRockSave;
-
-typedef u16 HeapID;
-
-struct RailPosition {
-    u16 componentId;
-
-    union {
-        struct {
-            u8 componentIsLine;
-            u8 railDirection;
-        };
-        u16 lineAndDirection;
-    };
-    s16 posSide;
-    u16 posFront;
-};
+#include "field_types_def.h"
 
 s32 GetDeltaXByFacingDirection(u32 direction);
 
@@ -82,174 +10,21 @@ u16 sub_02061200(s32 x1, s32 z1, s32 x2, s32 z2);
 
 s32 GetDeltaYByFacingDirection(s32 direction);
 
-typedef struct {
-    u16 res1;
-    u16 res2;
-    u16 animations[3];
-} FieldActorResGroup;
-
-typedef struct {
-    u16 uid;
-    u8 entityType;
-    u8 sceneNodeType;
-    u8 enableShadow;
-    u8 footprintType;
-    u8 enableReflections;
-    u8 billboardSize;
-    u8 spriteAtlasSize;
-    u8 spriteControllerType;
-    u8 gender;
-    u8 collWidth;
-    u8 collHeight;
-    s8 wPosOffsetX;
-    s8 wPosOffsetY;
-    s8 wPosOffsetZ;
-    FieldActorResGroup rscIndices;
-    u16 padding;
-} FieldActorConfig;
-
-u32 MapObject_GetXCoord(FieldActor *actor);
-
-s16 MapObject_GetZCoord(FieldActor *actor);
-
-s16 MapObject_GetPreviousXCoord(FieldActor *actor);
-
-s16 MapObject_GetPreviousZCoord(FieldActor *actor);
-
-struct ActorPositionRail {
-    union {
-
-        u32 unk0;
-
-        RailUnit *unit;
-    };
-    RailPosition position;
-};
-
-struct FieldActorMoveCode {
-    u32 code;
-    void (*unk4)(FieldActor *actor);
-    void (*unk8)(FieldActor *actor);
-    void (*unkC)(FieldActor *actor);
-    void (*unk10)(FieldActor *actor);
-};
-
-struct StrengthRockSave {
-    VecFx32 pos[30];
-};
-
-void MapObject_ForceSetHeldMovement(FieldActor *actor, u32 acmd);
-
 u16 sub_0206234C(int dir, int acmd);
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} GPosXYZ;
+void MapObject_ForceSetHeldMovement(LocalMapObject *, u32);
 
-struct FieldActor {
-    u32 flags;
-    u32 movementFlags;
-    u16 uid;
-    u16 zoneId;
-    u16 modelId;
-    u16 moveCode;
-    u16 evType;
-    u16 spawnFlag;
-    u16 scrId;
-    u16 defaultDir;
-    u16 faceDir;
-    u16 motionDir;
-    u16 lastFaceDir;
-    u16 lastMotionDir;
-    u16 param0;
-    u16 param1;
-    u16 param2;
-    u16 nextAcmd;
-    u16 acmdState;
-    u16 unk2A;
-    s16 areaW;
-    s16 areaH;
-    GPosXYZ defaultGPos;
+u32 MapObject_GetXCoord(LocalMapObject *actor);
 
-    GPosXYZ initGPos;
-    GPosXYZ gPos;
-    s16 unk42;
-    VecFx32 wPos;
-    VecFx32 wPosOffset;
-    VecFx32 unk5C;
-    VecFx32 unk68;
-    u32 currentTileUnder;
-    u32 currentTileUnderOrigY;
-    u8 collisionWidth;
-    u8 collisionHeight;
-    s8 modelPosOffsetX;
-    s8 modelPosOffsetY;
-    s8 modelPosOffsetZ;
-    u8 shadowGroup;
-    u16 padShadowGroup;
-    TCB *tcb;
-    MMSys *actorSystem;
-    const FieldActorMoveCode *moveCodeVTable;
-    const FieldActorSceneNodeVTable *sceneNodeVTable;
+s16 MapObject_GetZCoord(LocalMapObject *actor);
 
-    union {
-        ActorPositionRail defaultRailPos;
-        u8 moveCodeWork[(0x10)];
-    };
-    u8 unkA4[0x10];
-    u8 unkB4[0x10];
-    u8 blActWork[0x20];
-    FieldActorConfig config;
-};
+s16 MapObject_GetPreviousXCoord(LocalMapObject *actor);
 
-struct MMSys {
-    u32 flags;
-    u16 actorCapacity;
-    s16 actorCount;
-    HeapID heapId;
-    HeapID fieldHeapId;
-    u16 unkC;
-    u16 unkE;
+s16 MapObject_GetPreviousZCoord(LocalMapObject *actor);
 
-    ArcTool *unk10;
-    ArcTool *dataArc;
-    FieldActor *actorHeap;
-    void *tcbMgrHeap;
-    TCBManager *tcbMgr;
-    void *fieldBlAct;
-    void *actorG3DSystem;
-    StrengthRockSave *mmodelSave;
-    GameData *gameData;
-    FieldG3DMapper *g3dMapper;
-    NoGridMapper *noGridMapper;
-    Field *field;
-    u16 *cameraAngle;
-    u16 *actorConfigCache;
-};
+u32 sub_0206623C(LocalMapObject *param_1, UnkStruct_02069F48 *work);
 
-struct FieldActorSceneNodeVTable {
-    void (*onCreate)(FieldActor *actor);
-    void (*update)(FieldActor *actor);
-    void (*onDelete)(FieldActor *actor);
-    void (*suspend)(FieldActor *actor);
-    void (*wakeUp)(FieldActor *actor);
-    u32 (*getBlActIdx)(FieldActor *actor, u32 param);
-};
-
-typedef struct {
-    u8 state;
-    u8 active;
-    s16 x;
-    s16 z;
-    s16 unk6;
-    FieldActor *target;
-} ActorFollowWork;
-
-u32 sub_0206623C(FieldActor *param_1, ActorFollowWork *work);
-
-u32 sub_0206623C(FieldActor *param_1, ActorFollowWork *work) {
+u32 sub_0206623C(LocalMapObject *param_1, UnkStruct_02069F48 *work) {
     int x;
     s32 z;
     int ox;
@@ -261,10 +36,17 @@ u32 sub_0206623C(FieldActor *param_1, ActorFollowWork *work) {
 
     x = MapObject_GetXCoord(param_1);
     z = MapObject_GetZCoord(param_1);
-    ox = MapObject_GetXCoord(work->target);
-    oz = MapObject_GetZCoord(work->target);
-    ix = MapObject_GetPreviousXCoord(work->target);
-    iz = MapObject_GetPreviousZCoord(work->target);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    ox = MapObject_GetXCoord(PortHg_HostAddr(work->unk_08));
+    oz = MapObject_GetZCoord(PortHg_HostAddr(work->unk_08));
+    ix = MapObject_GetPreviousXCoord(PortHg_HostAddr(work->unk_08));
+    iz = MapObject_GetPreviousZCoord(PortHg_HostAddr(work->unk_08));
+#else
+    ox = MapObject_GetXCoord(work->unk_08);
+    oz = MapObject_GetZCoord(work->unk_08);
+    ix = MapObject_GetPreviousXCoord(work->unk_08);
+    iz = MapObject_GetPreviousZCoord(work->unk_08);
+#endif
     if (x == ox && z == oz) {
         return 0;
     }

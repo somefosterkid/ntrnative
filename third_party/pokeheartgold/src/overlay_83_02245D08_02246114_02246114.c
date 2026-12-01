@@ -11,7 +11,7 @@
 
 s32 ov83_02244A98(BattleCastleOpponentApp *app, s32, s32, s32, s32);
 
-s32 ov83_02245D08(void *, void *, MsgData *, s32, u32, u32, s32, s32, s32);
+s32 ov83_02245D08(BattleCastleOpponentApp *, void *, MsgData *, s32, u32, u32, s32, s32, s32);
 
 u8 ov83_02247768(u8, u8);
 

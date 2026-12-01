@@ -647,7 +647,7 @@ enum MapHeaderID {
 
 typedef struct TextureResourceManager TextureResourceManager;
 
-s32 ov32_0225DD24();
+s32 ov32_0225DD24(NamePickerData *param_1, s32 param_2);
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
     location->mapId = mapHeaderID;
@@ -664,8 +664,8 @@ void ov32_0225DDAC(NamePickerData *data) {
 void ov32_0225DDB8(void) {
 }
 
-void ov32_0225DDBC(void) {
-    ov32_0225DD24();
+void ov32_0225DDBC(void *arg0, s32 arg1) {
+    ov32_0225DD24(arg0, arg1);
 }
 
 void ov32_0225DDC4(SysTask *task, void *param) {

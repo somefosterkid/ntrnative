@@ -47,6 +47,14 @@ void sub_0200F1D4(WaitDial *dial, u32 drawMode) {
     u8 y = GetWindowY(dial->window);
     u8 width = GetWindowWidth(dial->window);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    // The owning window may already be removed (RemoveWindow clears bgConfig) while the
+    // dial task still runs; on DS the stale bgConfig read is harmless, on PC it faults.
+    if (dial->window->bgConfig == NULL) {
+        return;
+    }
+#endif
+
     if (drawMode == DIAL_DRAW_MODE_CLEAR) {
         BG_LoadCharTilesData(dial->window->bgConfig, bgLayer, dial->messageBoxPixels, ((8 * (8 / 2)) * (2 * 2)), dial->messageBoxTile + 18);
         FillBgTilemapRect(dial->window->bgConfig, bgLayer, dial->messageBoxTile + 10, x + width + 1, y + 2, 1, 1, 16);

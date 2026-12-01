@@ -673,29 +673,28 @@ typedef struct PGT {
 } PGT;
 
 typedef struct UnkWonderCardSubstruct_104 {
-    u16 title[36];
-    u32 validGames;
+    u16 name[36];
+    u32 version;
     u16 id;
     u8 unique : 1;
-    u8 unk_4E_1 : 1;
-    u8 hasWonderCard : 1;
-    u8 savePgt : 1;
-    u8 shareable : 1;
-    u8 fromSharing : 1;
-    u8 : 2;
-    u8 padding_4F;
+    u8 unk8E_1 : 1;
+    u8 unk8E_2 : 1;
+    u8 unk8E_3 : 1;
+    u8 unk8E_4 : 1;
+    u8 unk8E_5 : 1;
+    u8 unk8E_6 : 2;
 } UnkWonderCardSubstruct_104;
 
 typedef struct WonderCard {
-    PGT pgt;
-    UnkWonderCardSubstruct_104 eventHeader;
-    u16 description[250];
-    u8 sharesLeft;
-    u8 padding_349;
-    u16 spritesSpecies[3];
-    u8 timesShared;
-    u8 padding_351[3];
-    s32 receivedDate;
+    u16 tag;
+    u16 flag;
+    union { struct { BOOL fixedOT; Pokemon mon; u8 ribbons[10]; } pokemon; Pokemon egg; u32 item; struct { u16 name[12]; u16 totalLevel; u8 partyCount; u8 maxLevel; s8 heightLimit; s8 weightLimit; u8 evolvedPokemon : 1; u8 ubersClause : 1; u8 speciesDupeClause : 1; u8 itemDupeClause : 1; u8 dragonRageClause : 1; } ruleset; int baseDecoration; struct { int kind; int id; } monDecoration; u8 pokewalkerCourse; struct { u8 filler_0[4]; u8 gender : 1; u8 iconId : 7; u8 filler_5[2]; u8 numMons; u16 playerName[8]; u16 leadMonNick[12]; u8 avatarStateBak; u16 mapId; u16 x; u16 y; u32 date; u16 hour; u16 min; u16 unk_40[2]; u16 subjectSpriteId; u16 unk_46; struct { fx32 distance; struct { u16 x; u16 y; u16 z; u16 unused; } angle; u16 perspectiveType; u16 perspective; int unk_10[2]; VecFx32 lookAt; } unk_48; struct { u16 species; u8 form; u8 shiny : 1; u8 gender : 1; } party[6]; } photo; u8 raw[256]; } data;
+    UnkWonderCardSubstruct_104 unk104;
+    u16 text[250];
+    u8 shareMax;
+    u16 monIcon[3];
+    u8 shareCount;
+    s32 receiveDate;
 } WonderCard;
 
 typedef struct MysteryGift MysteryGift;
@@ -893,7 +892,7 @@ BOOL ov74_02229294(OverlayManager *appMan, int *state) {
 
         ov74_0222EC08(rangerLinkMan->bgConfig, &rangerLinkMan->manaphyEggWonderCard, (enum HeapID)83);
         ov74_0223539C(FADE_TYPE_BRIGHTNESS_IN, RANGER_LINK_STATE_WAIT_PLAYER_EXIT_WONDERCARD, state, RANGER_LINK_STATE_WAIT_SCREEN_TRANSITION);
-        rangerLinkMan->manaphyEggWonderCard.eventHeader.hasWonderCard = 0;
+        rangerLinkMan->manaphyEggWonderCard.unk104.unk8E_2 = 0;
         break;
     case RANGER_LINK_STATE_WAIT_PLAYER_EXIT_WONDERCARD:
         if (gSystem.newKeys) {

@@ -3,10 +3,9 @@
 #include "constants/heap.h"
 
 #include "overlay_96_ov96hurdle_hud.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB588(void *param_1, VecFx32 *param_2);
 
-VecFx32 *ov96_021EB594(void *param_1);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_022082BC(Ov96HurdleHud *hud, u32 param_2, u32 param_3);

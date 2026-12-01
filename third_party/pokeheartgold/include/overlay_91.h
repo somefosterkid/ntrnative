@@ -5,9 +5,9 @@
 #include "overlay_manager.h"
 #include "constants/heap.h"
 
-s32 ov91_0225C540(OverlayManager *arg0);
+s32 ov91_0225C540(OverlayManager *arg0, int *);
 
-void ov91_0225CAE0(void *param0);
+void ov91_0225CAE0(void *param0, u32 param1);
 void ov91_0225CB58(void *param0);
 
 void *ov91_0225CCC4(enum HeapID arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -29,7 +29,8 @@ void ov91_02260400(s16 param0, s16 param1, VecFx32 *param2);
 void ov91_02260CB4(void *arg0);
 
 
-void ov91_022611D0(void *arg0);
+struct UnkStruct_ov115_02264FA0;
+void ov91_022611D0(struct UnkStruct_ov115_02264FA0 *arg0);
 void ov91_02261200(void *arg0, s32 arg1);
 
 void ov91_02261208(const VecFx32 *param0, const VecFx32 *param1, const VecFx32 *param2, fx32 param3, VecFx32 *param4, fx32 *param5);

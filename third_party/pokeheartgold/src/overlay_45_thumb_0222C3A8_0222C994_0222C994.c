@@ -1237,6 +1237,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 
 

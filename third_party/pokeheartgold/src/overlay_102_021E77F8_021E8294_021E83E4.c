@@ -3,9 +3,9 @@
 #include "system.h"
 #include "touchscreen.h"
 
-s32 ov102_021E83E4(void);
+s32 ov102_021E83E4(void *unused0);
 
-s32 ov102_021E83E4(void) {
+s32 ov102_021E83E4(void *unused0) {
     TouchscreenHitbox sp8;
     s32 sp4;
     s32 sp0;

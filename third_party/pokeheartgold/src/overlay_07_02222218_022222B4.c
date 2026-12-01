@@ -6,18 +6,18 @@
 struct ManagedSprite;
 struct PokemonSprite;
 
-s32 ov07_022222B4(void *arg0);
+s32 ov07_022222B4(XYTransformContext *arg0);
 
-s32 ov07_022222B4(void *arg0) {
+s32 ov07_022222B4(XYTransformContext *arg0) {
     if (arg0 == NULL) {
         GF_AssertFail();
     }
-    if (*(s32 *)((u8 *)arg0 + 4) != 0) {
-        *(s32 *)((u8 *)arg0 + 0x10) = (s32)(*(s32 *)((u8 *)arg0 + 0x10) + *(s32 *)((u8 *)arg0 + 8));
-        *(s32 *)((u8 *)arg0 + 0x14) = (s32)(*(s32 *)((u8 *)arg0 + 0x14) + *(s32 *)((u8 *)arg0 + 0xC));
-        *(s16 *)arg0 = (s16)((s32) * (s32 *)((u8 *)arg0 + 0x10) >> 0xC);
-        *(s16 *)((u8 *)arg0 + 2) = (s16)((s32) * (s32 *)((u8 *)arg0 + 0x14) >> 0xC);
-        *(s32 *)((u8 *)arg0 + 4) = (s32)(*(s32 *)((u8 *)arg0 + 4) - 1);
+    if (arg0->data[0] != 0) {
+        arg0->data[3] = (s32)(arg0->data[3] + arg0->data[1]);
+        arg0->data[4] = (s32)(arg0->data[4] + arg0->data[2]);
+        arg0->x = (s16)((s32)arg0->data[3] >> 0xC);
+        arg0->y = (s16)((s32)arg0->data[4] >> 0xC);
+        arg0->data[0] = (s32)(arg0->data[0] - 1);
         return 1;
     }
     return 0;

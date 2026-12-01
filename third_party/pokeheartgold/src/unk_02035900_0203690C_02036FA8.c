@@ -19,13 +19,13 @@ s32 sub_02036FA8(void) {
     return 0;
 }
 
-s32 sub_02033DF0(CommQueueMan *, s32, void *, s32, s32, s32);
+s32 sub_02033DF0(CommQueueMan *, s32, u8 *, s32, s32, s32);
 
 s32 sub_02037974(void);
 
-s32 sub_02036FD8(s32 arg0, void *arg1, s32 arg2);
+BOOL sub_02036FD8(int cmd, const void *data, int size);
 
-s32 sub_02036FD8(s32 arg0, void *arg1, s32 arg2) {
+BOOL sub_02036FD8(int arg0, const void *arg1, int arg2) {
     if (sub_020373B4(sub_0203769C()) == 0) {
         return 0;
     }

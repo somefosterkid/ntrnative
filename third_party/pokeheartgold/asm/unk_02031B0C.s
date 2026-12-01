@@ -6,6 +6,7 @@
 	.data
 
 	.data
+	.balign 2, 0
 
 	.global _020F68D0
 _020F68D0:

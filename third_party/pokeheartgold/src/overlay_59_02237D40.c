@@ -6,9 +6,9 @@
 
 s32 ov59_02237E94(Ov59ApricornApp *);
 
-s32 ov59_02237F3C();
+s32 ov59_02237F3C(Ov59ApricornApp *);
 
-s32 ov59_02238624(OverlayManager *);
+s32 ov59_02238624(void);
 
 s32 ov59_02237D40(OverlayManager *arg0, s32 *arg1);
 
@@ -19,7 +19,7 @@ s32 ov59_02237D40(OverlayManager *arg0, s32 *arg1) {
     temp_r1 = *arg1;
     switch (temp_r1) {
     case 0:
-        ov59_02238624(arg0);
+        ov59_02238624();
         Heap_Create(HEAP_ID_3, HEAP_ID_134, 0x20000U);
         temp_r0 = OverlayManager_CreateAndGetData(arg0, sizeof(Ov59ApricornApp), HEAP_ID_134);
         MI_CpuFill8(temp_r0, 0U, sizeof(Ov59ApricornApp));
@@ -30,8 +30,7 @@ s32 ov59_02237D40(OverlayManager *arg0, s32 *arg1) {
     default:
         break;
     case 1:
-        OverlayManager_GetData(arg0);
-        if (ov59_02237F3C() != 0) {
+        if (ov59_02237F3C(OverlayManager_GetData(arg0)) != 0) {
             return 1;
         }
         break;

@@ -1,0 +1,246 @@
+pokeplatinum-mapload.patch (docs/speed-options.md): the next maps' models whole in the frame the lazy loader asks for them.
+The DS reads a map's model 0xE000 bytes a task tick, then binds its texture and sets up its render object a tick each
+(land_data.c's LandDataManager_LazyLoadMapModelTask); at the port's faster speeds the map can come into view before that
+(the clear colour where its ground belongs). With BWPORT_MAPLOAD_SYNC on (the default; port/src/map_load.c) the model is read,
+bound and set up when the task starts and drawn from then on, with the outdoor light the finish step gives it
+(LandDataManager_PortSyncLight); the task still runs the DS's ticks before it ends, so the BDHC task (which waits for it),
+the pair's second map and the loaded callback keep the DS's frames (the DS reads the map's props and terrain attributes
+when the load starts too; the props are drawn with the model, from the start). A texture not yet in VRAM at the start is
+bound by the DS's bind step. =0: the DS's load.
+BWPORT_MAPLOAD_CHECK=1 logs each map in view whose model is not drawn (LandDataManager_PortCheckView, from
+LandDataManager_RenderLoadedMaps). BWPORT_RNGLOG=1 (port/src/rng_log.c) logs LCRNG_Next's and MTRNG_Next's draws per V-blank,
+for A/B runs of the switch. With the switch off the game runs its own code unchanged.
+
+diff --git a/src/overlay005/land_data.c b/src/overlay005/land_data.c
+--- a/src/overlay005/land_data.c
++++ b/src/overlay005/land_data.c
+@@ -152,8 +152,35 @@
+     BOOL killLoadTask;
+     int *loadTaskRunning;
+     u32 bytesRead;
++    // bw-port: the model was read, bound and set up when the task started (port/src/map_load.c, BWPORT_MAPLOAD_SYNC);
++    // the task's steps then only keep the DS's pace for what waits on it. 2: its texture was bound then too (1: not yet
++    BOOL portLoaded;   // in VRAM then, the DS's bind step binds it)
+ } MapModelLoaderTaskContext;
+ 
++// bw-port (port/src/map_load.c, docs/speed-options.md): the next maps' models whole in the frame the loader asks for them, so
++// the ground is drawn before it comes into view at the faster port speeds. The DS reads a model 0xE000 bytes a task tick,
++// then binds its texture and sets up its render object a tick each; the BDHC (heights) task waits for that task to end,
++// and the pair's second map waits for both. With BWPORT_MAPLOAD_SYNC on (the default) the read, the bind and the setup
++// all happen when the task starts (the model is drawn from then on, with the outdoor light the finish step gives it), and
++// the task still takes the DS's ticks before it says it is done: the BDHC, the pair's second map and the loaded
++// callback keep the DS's frames (the DS reads the props and attributes at the start too). =0: the DS's spread-out load
++int PortMapLoad_Sync(void);
++unsigned long long PortMapLoad_Clock(void);
++void PortMapLoad_LogLoad(const char *game, unsigned frame, unsigned id, unsigned size, int calls, unsigned long long t0);
++int PortMapLoad_CheckOn(void);
++void PortMapLoad_CheckBegin(const char *game, unsigned frame, const int *cam43, const int *proj44, int px, int py, int pz);
++int PortMapLoad_CheckBlock(int bx, int bz, int x0, int z0, int x1, int z1, int state);
++void PortMapLoad_CheckView(int wx0, int wz0, int wx1, int wz1, int tile);
++
++// The light the finish step (LandDataManager_Tick, LAZY_LOADER_SUBTASK_FINISH_MAP_LOAD) gives an outdoor map's model, at
++// once for a model set up when its task started
++static void LandDataManager_PortSyncLight(const LoadedMap *loadedMap, const AreaDataManager *areaDataMan)
++{
++    if (loadedMap->valid == TRUE && AreaDataManager_IsOutdoorsLighting(areaDataMan) == TRUE) {
++        AreaLight_UseGlobalModelAttributes(NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(loadedMap->mapModelFile), 0));
++    }
++}
++
+ enum LazyLoaderSubTask {
+     LAZY_LOADER_SUBTASK_LOAD_MAP,
+     LAZY_LOADER_SUBTASK_FINISH_MAP_LOAD,
+@@ -497,6 +524,7 @@
+ 
+     loader->mapLoadTasksState.mapModelTaskRunning++;
+     loader->mapModelLoadSysTask = LandDataManager_LazyLoadMapModel(landDataMan->landDataNARC, landDataHeader.mapModelSize, &loader->loadSlots[index]->mapRenderObj, &loader->loadSlots[index]->mapModelFile, AreaDataManager_GetMapTexture(areaDataMan), &loader->loadSlots[index]->valid, &loader->mapLoadTasksState.mapModelTaskRunning);
++    LandDataManager_PortSyncLight(loader->loadSlots[index], areaDataMan);
+ 
+     loader->mapLoadTasksState.bdhcTaskRunning++;
+     loader->bdhcLoadSysTask = BDHC_LazyLoad(landDataMan->landDataNARC, landDataHeader.bdhcSize, loader->loadSlots[index]->bdhc, &loader->mapLoadTasksState.bdhcTaskRunning, &loader->loadSlots[index]->bdhcFile, &loader->mapLoadTasksState.mapModelTaskRunning);
+@@ -522,6 +550,7 @@
+ 
+     loader->mapLoadTasksState.mapModelTaskRunning++;
+     loader->mapModelLoadSysTask = LandDataManager_LazyLoadMapModel(landDataMan->landDataNARC, landDataHeader.mapModelSize, &loader->loadSlots[index]->mapRenderObj, &loader->loadSlots[index]->mapModelFile, AreaDataManager_GetMapTexture(areaDataMan), &loader->loadSlots[index]->valid, &loader->mapLoadTasksState.mapModelTaskRunning);
++    LandDataManager_PortSyncLight(loader->loadSlots[index], areaDataMan);
+ }
+ 
+ static void LandDataManager_LazyLoadWithoutAttributesAndProps(const u8 index, const AreaDataManager *areaDataMan, const MapMatrix *mapMatrix, const int mapMatrixWidth, const int mapMatrixHeight, LandDataManager *landDataMan, MapLazyLoader *loader)
+@@ -540,6 +569,7 @@
+ 
+     loader->mapLoadTasksState.mapModelTaskRunning++;
+     loader->mapModelLoadSysTask = LandDataManager_LazyLoadMapModel(landDataMan->landDataNARC, landDataHeader.mapModelSize, &loader->loadSlots[index]->mapRenderObj, &loader->loadSlots[index]->mapModelFile, AreaDataManager_GetMapTexture(areaDataMan), &loader->loadSlots[index]->valid, &loader->mapLoadTasksState.mapModelTaskRunning);
++    LandDataManager_PortSyncLight(loader->loadSlots[index], areaDataMan);
+ }
+ 
+ static void LandDataManager_Load(const int mapMatrixIndex, const u8 loadedMapIndex, AreaDataManager *const areaDataMan, const MapMatrix *mapMatrix, const int mapMatrixWidth, const int mapMatrixHeight, const BOOL isOutdoorsLighting, const LandDataManager *landDataMan)
+@@ -1642,7 +1672,63 @@
+         // If the tracked target is about to change quadrant within the same map, queue the next map pair to load.
+         LandDataManager_QueueLazyLoadNextMapPair(nextTrackedTargetMapMatrixIndex, trackedTargetDirection, landDataMan);
+         LandData_CalculateNextOppositeQuadrant(trackedTargetDirection, landDataMan->trackedTargetMapQuadrant, &landDataMan->trackedTargetLoadedMapsQuadrant);
++    }
++}
++
++// bw-port (BWPORT_MAPLOAD_CHECK, port/src/map_load.c): each real map of the matrix within two maps of the player's whose ground
++// square is in this frame's view: drawn (its model valid), loading (in a quadrant, not valid yet) or outside the loaded maps
++static void LandDataManager_PortCheckView(const LandDataManager *landDataMan)
++{
++    const VecFx32 *pos = landDataMan->lazyLoaderTrackedTarget.position;
++    const fx32 span = MAP_TILES_COUNT_X * MAP_OBJECT_TILE_SIZE;
++    int wx0 = 0x7fffffff, wz0 = 0x7fffffff, wx1 = -0x7fffffff, wz1 = -0x7fffffff;
++
++    if (landDataMan->lazyLoaderTrackedTarget.tracking != TRUE || pos == NULL || landDataMan->inDistortionWorld) {
++        return;
++    }
++
++    PortMapLoad_CheckBegin("gen4", OS_GetVBlankCount(), (const int *)NNS_G3dGlbGetCameraMtx(), (const int *)NNS_G3dGlbGetProjectionMtx(), pos->x, pos->y, pos->z);
++
++    int pmx = (pos->x - landDataMan->offset.x) / span, pmz = (pos->z - landDataMan->offset.z) / span;
++
++    for (int mz = pmz - 2; mz <= pmz + 2; mz++) {
++        for (int mx = pmx - 2; mx <= pmx + 2; mx++) {
++            if (mx < 0 || mz < 0 || mx >= landDataMan->mapMatrixWidth || mz >= landDataMan->mapMatrixHeight) {
++                continue;
++            }
++
++            int index = mx + mz * landDataMan->mapMatrixWidth, state = 2;
++
++            if (MapMatrix_GetLandDataIDByIndex(index, landDataMan->mapMatrix) == INVALID_LAND_DATA_ID) {
++                continue;
++            }
++
++            for (u8 i = 0; i < QUADRANT_COUNT; i++) {
++                if (landDataMan->loadedMaps[i]->mapMatrixIndex == index) {
++                    state = landDataMan->loadedMaps[i]->valid == TRUE ? 0 : 1;
++                    break;
++                }
++            }
++
++            int x0 = mx * span + landDataMan->offset.x, z0 = mz * span + landDataMan->offset.z;
++            PortMapLoad_CheckBlock(mx, mz, x0, z0, x0 + span, z0 + span, state);
++        }
+     }
++
++    for (u8 i = 0; i < QUADRANT_COUNT; i++) {
++        int index = landDataMan->loadedMaps[i]->mapMatrixIndex;
++
++        if (index != INVALID_MAP_MATRIX_INDEX) {
++            int x0 = (index % landDataMan->mapMatrixWidth) * span + landDataMan->offset.x, z0 = (index / landDataMan->mapMatrixWidth) * span + landDataMan->offset.z;
++
++            wx0 = x0 < wx0 ? x0 : wx0;
++            wz0 = z0 < wz0 ? z0 : wz0;
++            wx1 = x0 + span > wx1 ? x0 + span : wx1;
++            wz1 = z0 + span > wz1 ? z0 + span : wz1;
++        }
++    }
++
++    PortMapLoad_CheckView(wx0, wz0, wx1, wz1, MAP_OBJECT_TILE_SIZE);
+ }
+ 
+ void LandDataManager_RenderLoadedMaps(const LandDataManager *landDataMan, ModelAttributes *const modelAttrs)
+@@ -1652,6 +1738,10 @@
+             LandDataManager_RenderLoadedMap(i, landDataMan, modelAttrs);
+         }
+     }
++
++    if (PortMapLoad_CheckOn()) {
++        LandDataManager_PortCheckView(landDataMan);
++    }
+ }
+ 
+ void LandData_ObjectPosToTilePos(fx32 objectPositionX, fx32 objectPositionZ, int *tileX, int *tileZ)
+@@ -1898,7 +1988,9 @@
+         }
+ 
+         void *buffer = &((u8 *)*ctx->mapModelFile)[ctx->bytesRead];
+-        NARC_ReadFile(ctx->landDataNARC, bytesToRead, buffer);
++        if (!ctx->portLoaded) {
++            NARC_ReadFile(ctx->landDataNARC, bytesToRead, buffer);
++        }
+         ctx->bytesRead += bytesToRead;
+ 
+         break;
+@@ -1916,7 +2008,9 @@
+         }
+ 
+         void *buffer = &((u8 *)*ctx->mapModelFile)[ctx->bytesRead];
+-        NARC_ReadFile(ctx->landDataNARC, bytesToRead, buffer);
++        if (!ctx->portLoaded) {
++            NARC_ReadFile(ctx->landDataNARC, bytesToRead, buffer);
++        }
+ 
+         if (finishedReading) {
+             ctx->currentSubTask = MAP_MODEL_LOADER_SUBTASK_BIND_TEXTURE;
+@@ -1928,7 +2022,7 @@
+     }
+ 
+     case MAP_MODEL_LOADER_SUBTASK_BIND_TEXTURE: {
+-        if (ctx->mapTexture != NULL) {
++        if (ctx->mapTexture != NULL && ctx->portLoaded != 2) {
+             if (Easy3D_IsTextureUploadedToVRAM(ctx->mapTexture) == TRUE) {
+                 BOOL textureBound = Easy3D_BindTextureToResource(*ctx->mapModelFile, ctx->mapTexture);
+             }
+@@ -1948,7 +2042,9 @@
+         mapModel = NNS_G3dGetMdlByIdx(mapModelSet, 0);
+         GF_ASSERT(mapModel);
+ 
+-        NNS_G3dRenderObjInit(ctx->mapRenderObj, mapModel);
++        if (!ctx->portLoaded) {
++            NNS_G3dRenderObjInit(ctx->mapRenderObj, mapModel);
++        }
+ 
+         *ctx->loadedMapValid = TRUE;
+         ctx->currentSubTask = MAP_MODEL_LOADER_SUBTASK_END_TASK;
+@@ -1980,6 +2076,27 @@
+     *ctx->loadedMapValid = FALSE;
+     ctx->loadTaskRunning = loadTaskRunning;
+     ctx->killLoadTask = FALSE;
++    ctx->portLoaded = FALSE;
++
++    if (PortMapLoad_Sync()) {
++        unsigned long long t0 = PortMapLoad_Clock();
++        NNSG3dResMdl *mapModel;
++
++        NARC_ReadFile(landDataNARC, mapModelDataSize, *mapModelFile);
++        ctx->portLoaded = TRUE;
++        if (mapTexture != NULL && Easy3D_IsTextureUploadedToVRAM(mapTexture) == TRUE) {
++            Easy3D_BindTextureToResource(*mapModelFile, mapTexture);
++            ctx->portLoaded = 2;
++        }
++        GF_ASSERT(NNS_G3dGetMdlSet(*mapModelFile)->dict.numEntry == 1);
++        mapModel = NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(*mapModelFile), 0);
++        GF_ASSERT(mapModel);
++        NNS_G3dRenderObjInit(mapRenderObj, mapModel);
++        *loadedMapValid = TRUE;
++        // the DS's ticks to the drawn model: the reads (0xE000 each), the bind, the setup
++        PortMapLoad_LogLoad("gen4", OS_GetVBlankCount(), 0, mapModelDataSize,
++                            (mapModelDataSize + MAP_MODEL_LAZY_LOADER_DATA_CHUNK_SIZE - 1) / MAP_MODEL_LAZY_LOADER_DATA_CHUNK_SIZE + 2, t0);
++    }
+ 
+     return SysTask_Start(LandDataManager_LazyLoadMapModelTask, ctx, 1);
+ }
+diff --git a/src/math_util.c b/src/math_util.c
+--- a/src/math_util.c
++++ b/src/math_util.c
+@@ -77,9 +77,13 @@
+     sLCRNGState = seed;
+ }
+ 
++// bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
++void PortRngLog(unsigned value);
++
+ u16 LCRNG_Next()
+ {
+     sLCRNGState = sLCRNGState * LCRNG_MULTIPLIER + LCRNG_INCREMENT;
++    PortRngLog(sLCRNGState >> 16);
+     return sLCRNGState >> 16;
+ }
+ 
+@@ -147,6 +151,7 @@
+     result ^= (result << MT19937_T) & MT19937_C;
+     result ^= (result >> MT19937_L);
+ 
++    PortRngLog(result);
+     return result;
+ }
+ 

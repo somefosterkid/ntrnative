@@ -8,15 +8,15 @@
 
 extern TouchscreenHitbox ov70_022456C8;
 
-void ov70_0223BD80(void);
+int ov70_0223BD80(void);
 
 s32 ov70_02238D84(void *, s32, s32);
 s32 ov70_0223CAC4(void *, s32, s32, s32, s32);
 s32 ov70_0223EDE4(void *, s32);
 void ov70_0223BD90(void *arg0, u32 arg1);
 
-void ov70_0223BD80(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&ov70_022456C8);
+int ov70_0223BD80(void) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov70_022456C8);
 }
 
 void ov70_0223BD90(void *arg0, u32 arg1) {

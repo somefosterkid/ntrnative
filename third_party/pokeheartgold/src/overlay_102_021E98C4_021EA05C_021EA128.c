@@ -1,10 +1,11 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
 
 #include "overlay_102_app_021e937c.h"
+#include "overlay_102_easy_chat_categories_context.h"
+#include "overlay_102_easy_chat_sentence_view.h"
 
-void ov102_021E94A4(void *);
 
-void ov102_021EAE40(u8 *, u32);
 
 void ov102_021EA128(u32 param_1, UnkStruct_ov102_021E978C *param_2);
 
@@ -16,19 +17,18 @@ void ov102_021EA128(u32 param_1, UnkStruct_ov102_021E978C *param_2) {
     return;
 }
 
-u32 ov102_021E9090(s32);
+u32 ov102_021E9090(const EasyChatApp *);
 
-void ov102_021EB170(void *, u32);
 
-void ov102_021EA144(u32 param_1, s32 *param_2);
+void ov102_021EA144(u32 param_1, UnkStruct_ov102_021E978C *param_2);
 
-void ov102_021EA144(u32 param_1, s32 *param_2) {
+void ov102_021EA144(u32 param_1, UnkStruct_ov102_021E978C *param_2) {
     u32 uVar1;
-    s32 iVar2;
+    Ov102App_021E937C *view;
 
-    iVar2 = *param_2;
-    uVar1 = ov102_021E9090(param_2[1]);
-    ov102_021EB170(*(void **)(iVar2 + 0x1e0), uVar1);
+    view = param_2->unk_0;
+    uVar1 = ov102_021E9090(param_2->unk_4);
+    ov102_021EB170(view->unk_1E0, uVar1);
     ov102_021E94A4(param_2);
     return;
 }

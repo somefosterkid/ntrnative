@@ -5,6 +5,6 @@
 
 void ov89_02259D8C(void);
 
-void ov89_02259D70(enum HeapID heapID) {
-    GF_3DVramMan_Create(heapID, 0, 2, 0, 2, ov89_02259D8C);
+GF3DVramMan *ov89_02259D70(enum HeapID heapID) {
+    return GF_3DVramMan_Create(heapID, 0, 2, 0, 2, ov89_02259D8C);
 }

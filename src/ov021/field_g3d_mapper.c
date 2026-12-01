@@ -644,6 +644,79 @@ void func_ov021_0218cc34(FieldG3DMapper *mapper) {
     }
 }
 
+#ifdef SDK_PORT
+int PortMapLoad_CheckOn(void);
+void PortMapLoad_CheckBegin(const char *game, unsigned frame, const int *cam43, const int *proj44, int px, int py, int pz);
+int PortMapLoad_CheckBlock(int bx, int bz, int x0, int z0, int x1, int z1, int state);
+void PortMapLoad_CheckView(int wx0, int wz0, int wx1, int wz1, int tile);
+
+// bw-port (BWPORT_MAPLOAD_CHECK, port/src/map_load.c): each real block of the map within two blocks of the player's whose
+// ground square is in this frame's view, drawn (its model bound), loading (in the window) or outside the window
+static void PortG3DMapper_CheckView(FieldG3DMapper *mapper, const char *game) {
+    fx32 span = mapper->chunkSpan;
+    fx32 half = span / 2;
+    s32 pbx;
+    s32 pbz;
+    s32 bx;
+    s32 bz;
+    s32 i;
+    s32 wx0 = 0x7fffffff;
+    s32 wz0 = 0x7fffffff;
+    s32 wx1 = -0x7fffffff;
+    s32 wz1 = -0x7fffffff;
+
+    if (mapper->chunkDatIds == NULL || mapper->locatorGenType != 1 || span <= 0) {
+        return;
+    }
+    PortMapLoad_CheckBegin(game, OS_GetVBlankCount(), (const int *)NNS_G3dGlbGetCameraMtx(),
+                           (const int *)NNS_G3dGlbGetProjectionMtx(), mapper->playerPos.x, mapper->playerPos.y,
+                           mapper->playerPos.z);
+    pbx = mapper->playerPos.x / span;
+    pbz = mapper->playerPos.z / span;
+    for (bz = pbz - 2; bz <= pbz + 2; bz++) {
+        for (bx = pbx - 2; bx <= pbx + 2; bx++) {
+            u32 id;
+            s32 state = 2;
+            s32 x0 = bx * span + mapper->chunkBasePos.x;
+            s32 z0 = bz * span + mapper->chunkBasePos.z;
+
+            if (bx < 0 || bz < 0 || bx >= mapper->matrixWidth || bz >= mapper->matrixHeight) {
+                continue;
+            }
+            id = bx + bz * mapper->matrixWidth;
+            if (id >= mapper->chunkIdCount || mapper->chunkDatIds[id] == 0xffffffff) {
+                continue;
+            }
+            for (i = 0; i < mapper->chunkCapacity; i++) {
+                FieldChunk *chunk = mapper->chunkHandles[i].chunk;
+
+                if (FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator)
+                    && FieldChunkLocator_GetChunkID(&mapper->chunkHandles[i].locator) == id) {
+                    state = FieldChunk_IsActive(chunk) && chunk->model->resMdl != NULL ? 0 : 1;
+                    break;
+                }
+            }
+            PortMapLoad_CheckBlock(bx, bz, x0, z0, x0 + span, z0 + span, state);
+        }
+    }
+    for (i = 0; i < mapper->chunkCapacity; i++) {
+        VecFx32 pos;
+
+        if (!FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator)) {
+            continue;
+        }
+        FieldChunk_GetWorldPos(mapper->chunkHandles[i].chunk, &pos);
+        pos.x += mapper->chunkBasePos.x;
+        pos.z += mapper->chunkBasePos.z;
+        wx0 = pos.x - half < wx0 ? pos.x - half : wx0;
+        wz0 = pos.z - half < wz0 ? pos.z - half : wz0;
+        wx1 = pos.x + half > wx1 ? pos.x + half : wx1;
+        wz1 = pos.z + half > wz1 ? pos.z + half : wz1;
+    }
+    PortMapLoad_CheckView(wx0, wz0, wx1, wz1, FX32_CONST(16));
+}
+
+#endif
 void func_ov021_0218cc64(FieldG3DMapper *mapper, void *camera, s32 pass) {
     if (pass != 0 || mapper->phase1MaxChunkCount != 0) {
         s32 i;
@@ -670,6 +743,11 @@ void func_ov021_0218cc64(FieldG3DMapper *mapper, void *camera, s32 pass) {
         }
         if (pass == 1) {
             FieldPropSystem_DrawAllHandles(mapper->propSystem);
+#ifdef SDK_PORT
+            if (PortMapLoad_CheckOn()) {
+                PortG3DMapper_CheckView(mapper, "bw");
+            }
+#endif
         }
     }
 }

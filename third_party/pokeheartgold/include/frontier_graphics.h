@@ -9,7 +9,7 @@
 struct BattleFrontier;
 struct BgConfig;
 struct FrontierParticleSystem;
-struct G3DPipelineBuffers;
+struct GF3DVramMan;
 struct ManagedSprite;
 struct PaletteData;
 struct SpriteManager;
@@ -25,7 +25,7 @@ typedef struct FrontierGraphics {
     struct BgConfig *bgConfig;
     struct PaletteData *plttData;
     struct BattleFrontier *frontier;
-    struct G3DPipelineBuffers *g3dPipeline;
+    struct GF3DVramMan *g3dPipeline;
     struct FrontierParticleSystem *particleSys;
     struct UnkStruct_ov63_0222BE18_t *unk_14;
     struct UnkStruct_ov63_0222BCE8_t *unk_18;
@@ -34,7 +34,7 @@ typedef struct FrontierGraphics {
     struct UnkStruct_ov63_0222D1C0_t *unk_24;
     struct UnkStruct_ov63_0222D1C0_t *unk_28;
     struct UnkStruct_ov63_0222D848_t *unk_2C;
-    struct UnkStruct_ov63_0222D77C_t *unk_30;
+    struct UnkStruct_ov42_022299C0 *unk_30;
     struct SpriteSystem *spriteSystem;
     struct SpriteManager *spriteMan;
     struct { struct ManagedSprite *unk_00[8]; u16 unk_20[8]; u32 unk_30; u16 unk_34[8]; } unk_3C;

@@ -18,8 +18,8 @@ struct NNSG2dScreenData;
 struct Ov96SpriteMgr;
 
 typedef struct UnkStruct_ov96_021F5018_Ball {
-    void *unk_00;     // 0x00 ov96_021EAF94 sprite set
-    void *unk_04;     // 0x04 ov96_021EB3E4
+    struct Ov96SpriteSetElem *unk_00; // 0x00 ov96_021EAF94 sprite set
+    struct Ov96Obj *unk_04;           // 0x04 ov96_021EB3E4
     s32 unk_08;       // 0x08
     s32 unk_0C;       // 0x0C
     u8 unk_10[0x8];   // 0x10
@@ -59,9 +59,9 @@ typedef struct UnkStruct_ov96_021F5018 {
     void *unk_58;                             // 0x058 GfGfxLoader_GetScrnData buffer
     struct NNSG2dScreenData *unk_5C;          // 0x05C
     struct Ov96SpriteMgr *unk_60;             // 0x060 ov96_021EB180
-    void *unk_64;                             // 0x064 ov96_021EB3E4
-    void *unk_68[4];                          // 0x068
-    void *unk_78[3];                          // 0x078
+    struct Ov96Obj *unk_64;                   // 0x064 ov96_021EB3E4
+    struct Ov96Obj *unk_68[4];                // 0x068
+    struct Ov96Obj *unk_78[3];                // 0x078
     Sprite *unk_84[2];                        // 0x084 time digit sprites (ov96_021F6F3C)
     UnkStruct_ov96_021F74A4 *unk_8C;          // 0x08C
     UnkStruct_ov96_021F5018_Ball unk_90[3];   // 0x090

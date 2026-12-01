@@ -9,6 +9,8 @@
 
 s32 ov96_021FB60C(UnkStruct_ov96_021F94A8 *work);
 
+s32 ov96_021FBDEC(s32 arg0);
+
 void ov96_021FBDBC(UnkStruct_ov96_021F94A8 *work);
 
 s32 ov96_021E637C(PokeathlonCourseData *);
@@ -101,3 +103,58 @@ BOOL ov96_021F9240(PokeathlonCourseData *arg0, u8 *arg1) {
     ov96_021FAF1C(arg0);
     return 0;
 }
+
+// asm-only on the DS (overlay_96_021F8F94_021F9240.s); C body for the port.
+#if defined(SDK_PORT) || defined(NONMATCHING)
+BOOL ov96_021F9380(PokeathlonCourseData *course, u8 *state) {
+    UnkStruct_ov96_021F94A8 *work = PokeathlonCourse_GetHeapAllocPtr4(course);
+    u8 idx;
+    s32 sum;
+    s32 i;
+    s32 j;
+    s32 count;
+
+    if (*state == 0) {
+        if (IsPaletteFadeFinished()) {
+            *state = 1;
+        }
+        return FALSE;
+    }
+
+    idx = ov96_021E5F24(course);
+    sum = 0;
+    for (i = 0; i < 3; i++) {
+        sum += work->rows[i].unk_2;
+    }
+    PokeathlonCourse_SetField5E0_AtIndex(course, idx, ov96_021FBDEC(sum));
+
+    if (idx == 0) {
+        count = PokeathlonCourse_GetParticipantCount(course);
+        for (i = count; i < 4; i++) {
+            UnkStruct_ov96_021FBA3C *cpu = &work->cpu[(i - count) * 3];
+
+            sum = 0;
+            for (j = 0; j < 3; j++, cpu++) {
+                if (cpu->finished == 0) {
+                    f32 top = cpu->speed;
+                    f32 t;
+                    s32 frames;
+
+                    if (top < cpu->maxSpeed) {
+                        top = cpu->maxSpeed;
+                    }
+                    t = (f32)(0x1000 - cpu->pos) / top;
+                    frames = (s32)t;
+                    if (t - (f32)frames > 0.0f) {
+                        frames++;
+                    }
+                    cpu->unk1C = work->frameCount + frames;
+                }
+                sum += cpu->unk1C;
+            }
+            PokeathlonCourse_SetField5E0_AtIndex(course, i, ov96_021FBDEC(sum));
+        }
+    }
+    return TRUE;
+}
+#endif

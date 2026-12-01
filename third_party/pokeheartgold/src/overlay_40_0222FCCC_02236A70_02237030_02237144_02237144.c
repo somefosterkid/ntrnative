@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "bg_window.h"
 #include "pm_string.h"
@@ -684,7 +685,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -949,7 +951,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

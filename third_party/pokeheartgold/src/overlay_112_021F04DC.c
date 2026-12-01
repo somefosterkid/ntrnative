@@ -13,18 +13,17 @@
 #include "unk_0200A090.h"
 #include "overlay_112_sub_screen.h"
 
-void ov112_021F06CC(Ov112SubScreen *, void *);
-void ov112_021F0908(Ov112SubScreen *, u8 *);
+void ov112_021F06CC(Ov112SubScreen *, Ov112SubScreenCard *);
+void ov112_021F0908(Ov112SubScreen *, Ov112SubScreenCard *);
 void ov112_021F0980(Ov112SubScreen *);
-void ov112_021F04DC(Ov112SubScreen *arg0, void *arg1);
 void ov112_021F050C(Ov112SubScreen *arg0);
 void ov112_021F05CC(Ov112SubScreenSprites *arg0);
 void ov112_021F051C(Ov112SubScreen *arg0);
 s32 ov112_021F0668(BgConfig *arg0);
 void ov112_021F05FC(BgConfig *arg0, enum HeapID arg1);
 
-void ov112_021F04DC(Ov112SubScreen *arg0, void *arg1) {
-    if (*(u8 *)((u8 *)arg1 + 9) == 2) {
+void ov112_021F04DC(Ov112SubScreen *arg0, Ov112SubScreenCard *arg1) {
+    if (arg1->unk9 == 2) {
         ov112_021F0908(arg0, arg1);
         ov112_021F06CC(arg0, arg1);
         GfGfx_EngineBTogglePlanes(2U, 1U);

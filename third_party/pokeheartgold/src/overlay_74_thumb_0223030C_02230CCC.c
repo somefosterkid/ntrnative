@@ -1,17 +1,19 @@
 #include "global.h"
 
+#include "overlay_74_wifi_state.h"
+
 s32 ov74_02230BB4(void);
 
 s32 ov74_02230C10(void);
 
-void *ov74_02231184(void);
+UnkStruct_ov97_02232AC8 *ov74_02231184(void);
 
 static void ov74_02230CCC(void);
 
 static void ov74_02230CCC(void) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)(ov74_02231184()) + 0x18);
+    v0 = ov74_02231184()->unk_18;
     switch (v0) {
     case 1:
         ov74_02230BB4();
@@ -57,7 +59,7 @@ static void ov74_02230D18(void) {
     }
 }
 
-s32 *ov74_0223105C(void);
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
 u8 ov74_0223107C(void);
 

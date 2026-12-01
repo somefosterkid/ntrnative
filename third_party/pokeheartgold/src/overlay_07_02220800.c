@@ -1,9 +1,12 @@
 #include "global.h"
 
-BOOL ov07_022207D0(void *cmd, const void *data, int size);
+struct SPLEmitter;
+typedef struct SPLEmitter SPLEmitter;
 
-BOOL ov07_02220800(void *cmd);
+void ov07_022207D0(SPLEmitter *emitter, int behaviorMode, int targetMode);
 
-BOOL ov07_02220800(void *cmd) {
-    return ov07_022207D0(cmd, 0L, 0);
+void ov07_02220800(SPLEmitter *emitter);
+
+void ov07_02220800(SPLEmitter *emitter) {
+    ov07_022207D0(emitter, 0L, 0);
 }

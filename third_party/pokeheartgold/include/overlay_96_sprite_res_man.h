@@ -10,6 +10,7 @@
 #include "unk_02009D48.h"
 #include "unk_0200A090.h"
 #include "overlay_96_unk_struct_ov96_021e9a78.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 // Ov96SpriteResDesc: one 0x10-byte sprite description (a Pokemon model texture + palette pick), read by
 // ov96_021E8C70 / ov96_021E9104 / ov96_021E8BB4 and copied into the entry by ov96_021E8FE0.
@@ -116,6 +117,14 @@ void ov96_021EABE0(Ov96SpriteSetElem *elem, u8 affine);
 void ov96_021EABF4(Ov96SpriteSetElem *elem, VecFx32 *vec);
 void ov96_021EAC08(Ov96SpriteSetElem *elem, s32 state);
 void ov96_021EAC0C(Ov96SpriteSetElem *elem, s32 state);
+void ov96_021EB10C(Ov96SpriteSetElem *elem, f32 sx, f32 sy);
+void ov96_021EAD88(Ov96SpriteSetElem *elem, s32 x, s32 y, s32 flag);
+void ov96_021EAE4C(Ov96SpriteSetElem *elem, s32 x, s32 y);
+void ov96_021EAE9C(Ov96SpriteSetElem *elem, s32 *x, s32 *y);
+void ov96_021EAF78(Ov96SpriteSetElem *elem, s32 x, s32 y, s32 *outX, s32 *outY, s32 *outRadius);
+void ov96_021EB03C(Ov96SpriteSetElem *elem, s32 x, s32 y, s32 *outX, s32 *outY);
+void ov96_021EB0A4(Ov96SpriteSetElem *elem, s32 x, s32 y, s32 *outX, s32 *outY);
+void ov96_021EAED4(Ov96SpriteSetElem *elem, s32 param_2, s32 param_3, s32 param_4, s32 param_5);
 BOOL ov96_021E8B88(Ov96SpriteResMan *man);
 u8 ov96_021E90FC(Ov96SpriteResEntry *entry);
 Sprite *ov96_021E8BAC(Ov96SpriteResEntry *entry);
@@ -136,5 +145,10 @@ void ov96_021EAF60(Ov96SpriteSet *set, s32 index, s32 screens, void *pltt);
 void ov96_021E8C70(Ov96SpriteResMan *man, Ov96SpriteResEntry *entry, Ov96SpriteResDesc *desc, s32 vramType, u8 resId, s32 flag);
 void ov96_021E8EE4(Ov96SpriteResMan *man, s32 unk1, s32 unk2, NNS_G2D_VRAM_TYPE vramType, u8 resId, u8 index);
 s32 ov96_021E8FE0(Ov96SpriteResLoadTask *task);
+void ov96_021EAF6C(Ov96SpriteSetElem *elem, BOOL flag);
+void ov96_021EAF70(Ov96SpriteSetElem *elem, s32 arg1, s32 arg2);
+// The elem's collision radius (unk_2C[1], set by ov96_021EAF70); the hurdle runners push off hurdles by it.
+s32 ov96_021EAF8C(Ov96SpriteSetElem *elem);
+void ov96_021EAF94(Ov96SpriteSetElem *elem, s32 x, s32 y);
 
 #endif // POKEHEARTGOLD_OVERLAY_96_SPRITE_RES_MAN_H

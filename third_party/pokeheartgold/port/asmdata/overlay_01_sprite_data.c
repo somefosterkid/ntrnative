@@ -4,7 +4,7 @@
 #include "nitro/fx/fx.h"
 #include "overlay_01_021F944C.h"
 
-/* type copied from src/overlay_01_021F72DC_021F8C88.c:16 (defined in a .c file) */
+/* type copied from src/overlay_01_021F72DC_021F8C88.c:15 (defined in a .c file) */
 enum ObjectEventGfx {
     OBJ_EVENT_GFX_PLAYER_M = 0,
     OBJ_EVENT_GFX_NINJA_BOY = 1,
@@ -286,7 +286,7 @@ enum ObjectEventGfx {
     OBJ_EVENT_GFX_INVISIBLE = 8192,
     OBJ_EVENT_GFX_SENTINEL_ID = 65535,
 };
-/* type copied from src/overlay_01_021F72DC_021F8C88.c:297 (defined in a .c file) */
+/* type copied from src/overlay_01_021F72DC_021F8C88.c:296 (defined in a .c file) */
 typedef struct ObjectEventGfxFieldAnimsInitialPosEntry {
     enum ObjectEventGfx graphicsID;
     VecFx32 initialPos;

@@ -19,6 +19,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.public _02102620
 _02102620:

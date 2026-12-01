@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "frontier/frontier_script_manager.h"
+
 #include "frontier/frontier.h"
 #include "frontier/frontier_script_context.h"
 #include "frontier/overlay_80_0222BDF4.h"
@@ -15,7 +17,7 @@ u32 FrtCmd_130(FrontierScriptContext *param_1) {
     GameStats *gameStats;
     FrontierData *frontierData;
 
-    pFVar1 = Frontier_GetLaunchArgs(param_1->frontierSystem->unk0);
+    pFVar1 = Frontier_GetLaunchArgs(param_1->frontierSystem->frontier);
     addend = FrontierScript_ReadVar(param_1);
     gameStats = Save_GameStats_Get(pFVar1->saveData);
     GameStats_Add(gameStats, 0x45, addend);
@@ -32,7 +34,7 @@ u32 FrtCmd_131(FrontierScriptContext *param_1) {
     GameStats *gameStats;
     FrontierData *frontierData;
 
-    pFVar1 = Frontier_GetLaunchArgs(param_1->frontierSystem->unk0);
+    pFVar1 = Frontier_GetLaunchArgs(param_1->frontierSystem->frontier);
     addend = FrontierScript_ReadVar(param_1);
     gameStats = Save_GameStats_Get(pFVar1->saveData);
     GameStats_Add(gameStats, 0x46, addend);

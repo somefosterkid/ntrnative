@@ -222,7 +222,11 @@ static BOOL CapsuleManager_SelectionActions(CapsuleAppManager *appMan) {
         case LIST_NOTHING_CHOSEN:
             break;
         default:
+#if defined(SDK_PORT) || defined(NONMATCHING)
+            callback = (int (*)(CapsuleAppManager *))gSealListMenuEntries[result].func;
+#else
             callback = (int (*)(CapsuleAppManager *))result;
+#endif
 
             if (callback != NULL) {
                 int result = callback(appMan);

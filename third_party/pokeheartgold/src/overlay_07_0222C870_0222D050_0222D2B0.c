@@ -110,7 +110,7 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
 
-BOOL ov07_0221FB78(BattleAnimSystem *system, void *battlerRole);
+BOOL ov07_0221FB78(BattleAnimSystem *system, int battlerRole);
 
 enum BattleAnimPositionType {
     BATTLE_ANIM_POSITION_MON_X = 0,

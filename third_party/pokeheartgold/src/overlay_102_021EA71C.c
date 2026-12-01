@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "system.h"
 #include "constants/heap.h"
@@ -9,7 +10,6 @@
 #include "sprite_system.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-BgConfig *ov102_021EA268(struct UnkStruct_ov20_021D2128_t *parent);
 
 void ov102_021EA71C(EasyChatSentenceView *view, u8 dir) {
     view->frame = 0;

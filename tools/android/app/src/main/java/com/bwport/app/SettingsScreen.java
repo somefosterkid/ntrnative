@@ -120,7 +120,54 @@ public final class SettingsScreen {
         }
     }
 
+    // the chooser of the second display: Auto, then the displays the system lists (and the chosen name when it is not connected now)
+    private String[] mDualNames = {"Auto"};
+    private int[] mDualVals = {0};
+
+    private void dualNames() {
+        java.util.List<String> n = new java.util.ArrayList<>();
+        n.add("Auto");
+        n.addAll(DualScreen.candidateNames());
+        String pref = DualScreen.prefDisplay();
+        if (pref.length() > 0 && !n.contains(pref)) {
+            n.add(pref);
+        }
+        mDualNames = n.toArray(new String[0]);
+        mDualVals = new int[mDualNames.length];
+        for (int i = 0; i < mDualVals.length; i++) {
+            mDualVals[i] = i;
+        }
+    }
+
+    /** nativeGet, except the second display's own rows (kept in DualScreen's preferences, handed to the native side by nativeSetPlacement). */
+    private int get(String key) {
+        if ("dualdisplay".equals(key)) {
+            return Math.max(0, java.util.Arrays.asList(mDualNames).indexOf(DualScreen.prefDisplay()));
+        }
+        if ("dualrot".equals(key)) {
+            int r = DualScreen.prefRot();
+            return r < 0 ? 0 : 1 + r / 90;
+        }
+        if ("dualfit".equals(key)) {
+            return DualScreen.prefFit();
+        }
+        return nativeGet(key);
+    }
+
+    private void put(String key, int v) {
+        if ("dualdisplay".equals(key)) {
+            DualScreen.setPrefDisplay(v <= 0 || v >= mDualNames.length ? "" : mDualNames[v]);
+        } else if ("dualrot".equals(key)) {
+            DualScreen.setPrefRot(v <= 0 ? -1 : (v - 1) * 90);
+        } else if ("dualfit".equals(key)) {
+            DualScreen.setPrefFit(v);
+        } else {
+            nativeSet(key, v);
+        }
+    }
+
     private Section[] buildSections() {
+        dualNames();
         String[] res = new String[8], ress = new String[8];
         int[] resv = new int[8];
         for (int n = 1; n <= 8; n++) {
@@ -159,7 +206,18 @@ public final class SettingsScreen {
                 menu("soundquality", "Sound quality", new String[] {"DS (exact)", "Enhanced"}, new int[] {0, 1},
                      new String[] {"Exactly the DS's output", "Smoother and cleaner"})),
             section("Controller",
-                row(SWITCH, "hidetouch", "Hide touch controls when a controller is connected")),
+                row(SWITCH, "hidetouch", "Hide touch controls when a controller is connected"),
+                menu("dualscreen", "Dual screen", new String[] {"Auto", "Off", "Swap"}, new int[] {0, 1, 2},
+                     new String[] {"A second display, if the device has one, shows one DS screen and the first display the other, as the device is made (a TV gets the top screen)",
+                                   "Both screens stacked on the first display",
+                                   "Second display shows the top screen; the first display is the touch screen"}),
+                info("Second display", DualScreen.status()),
+                menu("dualdisplay", "Display", mDualNames, mDualVals, null),
+                menu("dualrot", "Second display rotation", new String[] {"Auto", "0°", "90°", "180°", "270°"}, new int[] {0, 1, 2, 3, 4},
+                     new String[] {"90° for a portrait panel", "Picture as it is", "Turned a quarter clockwise", "Upside down",
+                                   "Turned a quarter anticlockwise"}),
+                menu("dualfit", "Second display fit", new String[] {"Fit", "Fill", "Integer"}, new int[] {0, 1, 2},
+                     new String[] {"The largest 4:3 picture, black borders", "The whole panel, stretched", "Whole multiples of the DS screen"})),
             section("Metrics",
                 menu("metrics", "Metrics", new String[] {"Off", "Compact", "Detailed"}, new int[] {0, 1, 2}, null),
                 segment("corner", "Corner", new String[] {"Top left", "Top right"})),
@@ -192,6 +250,10 @@ public final class SettingsScreen {
                 return nativeGet("resolution") > 1;
             case "corner":
                 return nativeGet("metrics") != 0;
+            case "dualdisplay":
+            case "dualrot":
+            case "dualfit":
+                return nativeGet("dualscreen") != 1;
             default:
                 return true;
         }
@@ -409,7 +471,13 @@ public final class SettingsScreen {
     }
 
     private void change(String key, int v) {
-        nativeSet(key, v);
+        put(key, v);
+        if (key.equals("dualscreen")) {
+            DualScreen.refresh();
+        }
+        if (key.startsWith("dual")) {
+            mSections = buildSections();   // the status line and the display names follow
+        }
         if (key.equals("renderer") || key.equals("resolution") || key.equals("metrics") || key.equals("smooth")) {
             mList.post(this::render);
         }
@@ -430,11 +498,14 @@ public final class SettingsScreen {
         if (r.kind == ACTION) {
             t.setTextColor(BLUE);
         }
-        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // an info row: the label keeps its own width and the status text takes the rest (and wraps); a weighted label was squeezed to a letter wide
+        row.addView(t, r.kind == INFO
+            ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            : new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         switch (r.kind) {
             case MENU: {
-                int cur = nativeGet(r.key);
+                int cur = get(r.key);
                 String shown = "";
                 for (int i = 0; i < r.options.length; i++) {
                     if (r.values[i] == cur) shown = r.options[i];
@@ -538,7 +609,7 @@ public final class SettingsScreen {
                 TextView d = text(r.detail, 15, DIM);
                 d.setGravity(Gravity.END);
                 d.setPadding(dp(12), 0, dp(4), 0);
-                row.addView(d, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                row.addView(d, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 break;
             }
             case ACTION:
@@ -557,7 +628,7 @@ public final class SettingsScreen {
 
     /** A single-choice list for a menu row (ios_settings.m's pull-down): the chosen item ticked, subtitles under the titles. */
     private void chooseFrom(final Row r) {
-        int cur = nativeGet(r.key);
+        int cur = get(r.key);
         CharSequence[] items = new CharSequence[r.options.length];
         int checked = -1;
         for (int i = 0; i < items.length; i++) {

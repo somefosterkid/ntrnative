@@ -96,6 +96,8 @@ enum {   // PortMapCell.slide >= PORT_MAP_CANNON: the tile a cannon shoots from 
 enum {   // PortMapCell.slide: a step onto the tile goes on by itself (the planner's slide, port/src/route_slide.c)
     PORT_MAP_ICE = 1,     // on the way the player moves until the next tile is in the way or the tile is not ice
     PORT_MAP_SLOPE = 2,   // + 0 up 1 down 2 left 3 right: that way (and on past the slope) until the next tile is in the way
+    PORT_MAP_ARROW = 6,   // Gen 4's slide tile (Viridian Gym of HeartGold / SoulSilver): the direction in PortMapCell.ihc (0 up 1 down 2 left 3 right);
+                          // the player is pushed along while the tile under it is an arrow, and stops on the first tile that is not (route_slide.c)
 };
 
 // A place on a rail (Gen 5's no-grid maps: Castelia's streets, Skyarrow Bridge): the line (or point) and the tiles along
@@ -113,6 +115,8 @@ typedef struct {
     unsigned zone, dest;  // the zone and the warp it leads to
     int dir;              // the direction the player faces arriving here (DIR_* + 1, 0 none); walking in needs the opposite
     int type;             // the transition type (door, mat, walk-in, gate ... 7: Gen 4's mat, ladder or stairs, route_gen4.c)
+    int stand;            // 1: the key into the warp, pressed while standing on its tile, fires it (HeartGold / SoulSilver's mats, ladders,
+                          // stairs: a G:X,Z that ends on the tile presses it, route_test.c GoStep); 0 none
 } PortMapWarp;
 
 typedef struct {
@@ -268,6 +272,12 @@ typedef struct {
     // at the edge of such a line and waits (bounded) for a turn (then for him to look away): a trainer who turns at random sees a
     // player who stands in his line, walks up to him and stands in the way after the fight (Veilstone Gym's first room, one door)
     int (*watched)(int gx, int gz);
+    // optional (Gen 4): one tile in words for the pilot's stuck / event lines: the behaviour byte, its name, collision, the
+    // directions it does not let the player leave by / enter from (route_test.c LogTiles). Last: some adapters initialise by position
+    void (*tileInfo)(int x, int z, char *buf, int n);
+    // optional (HeartGold, SoulSilver; token G:cans): the Vermilion Gym's two switch cans from the live game state (the gym's
+    // save data: the game picks them at random when the gym loads): 1 and the BG event numbers, 0 when the gym's data is not live
+    int (*cans)(int *first, int *second);
 } PortRouteAdapter;
 
 // the adapter's fill calls it last: a walkable tile next to an unloaded one ('?') may step onto it, and so may the water

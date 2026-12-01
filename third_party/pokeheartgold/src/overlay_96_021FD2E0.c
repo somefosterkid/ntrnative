@@ -4,12 +4,7 @@
 
 #include "screen_fade.h"
 #include "overlay_96_ov96_rower_work.h"
-
-s32 ov96_021EB52C(void *, s32, s32);
-
-s32 ov96_021EB564(void *, s32);
-
-s32 ov96_021EB588(void *, s32 *);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_021FEAEC(void *, s32);
@@ -28,7 +23,7 @@ s32 ov96_021FDB64(PokeathlonCourseData *);
 BOOL ov96_021FD3EC(PokeathlonCourseData *arg0, u8 *arg1);
 
 BOOL ov96_021FD2E0(PokeathlonCourseData *data, u8 *arg1) {
-    s32 v4[3];
+    VecFx32 v4;
     s32 v3;
     Ov96RowerWork *v2;
     u8 *v0;
@@ -57,10 +52,10 @@ BOOL ov96_021FD2E0(PokeathlonCourseData *data, u8 *arg1) {
                 v2->obstacles[v3].unkA = v10;
                 ov96_021EB564(v2->obstacles[v3].unk4, v8 - 1);
                 ov96_021EB52C(v2->obstacles[v3].unk4, 1, 1);
-                v4[2] = 0;
-                v4[0] = (v9 + 0x50) << 0xC;
-                v4[1] = (v10 + 0x20) << 0xC;
-                ov96_021EB588(v2->obstacles[v3].unk4, &v4[0]);
+                v4.z = 0;
+                v4.x = (v9 + 0x50) << 0xC;
+                v4.y = (v10 + 0x20) << 0xC;
+                ov96_021EB588(v2->obstacles[v3].unk4, &v4);
                 ov96_021FFB44(&v2->obstacles[v3]);
             }
         }

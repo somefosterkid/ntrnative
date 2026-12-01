@@ -15,7 +15,7 @@
 
 typedef struct UnkStruct_ov90_02258BD4_Heap_Alloc {
     u8 unk_0[0x8];
-    s32 unk_8;
+    SpriteList *unk_8;
     NARC *unk_C;
     u8 unk_10;
     u8 unk_11[0x17];
@@ -41,7 +41,7 @@ void ov90_02258CF0(UnkStruct_ov114_0225CBF0 *param0, fx32 param1, fx32 param2, f
 BOOL ov90_02258D4C(UnkStruct_ov114_0225CBF0 *param0, s32 param1);
 void ov90_02258DB0(NNSG2dScreenData *param0, u32 param1);
 
-void *ov90_02258BD4(s32 arg0, enum HeapID heapID) {
+void *ov90_02258BD4(SpriteList *arg0, enum HeapID heapID) {
     UnkStruct_ov90_02258BD4_Heap_Alloc *v0;
 
     v0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov90_02258BD4_Heap_Alloc));
@@ -76,8 +76,8 @@ void ov90_02258C38(UnkStruct_ov90_02258C38_ptr *ptr) {
     Heap_Free(ptr);
 }
 
-void ov90_02258C74(void *arg0) {
-    SpriteTransfer_GetPlttOffset(SpriteResourceCollection_Find(*(GF_2DGfxResMan **)((u8 *)arg0 + 0x14), 0x1388), NNS_G2D_VRAM_TYPE_2DMAIN);
+int ov90_02258C74(void *arg0) {
+    return SpriteTransfer_GetPlttOffset(SpriteResourceCollection_Find(*(GF_2DGfxResMan **)((u8 *)arg0 + 0x14), 0x1388), NNS_G2D_VRAM_TYPE_2DMAIN);
 }
 
 void ov90_0225BEE0(SysTask *task, void *data);

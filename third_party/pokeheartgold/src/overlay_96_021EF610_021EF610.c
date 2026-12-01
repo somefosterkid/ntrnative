@@ -27,9 +27,8 @@ struct String;
 
 struct UnkStruct_ov96_021EF610;
 
-void ov96_021EE6A0(void *arg0);
 
-u16 ov96_021EF5F4(u32 *param_1, s32 param_2);
+u16 ov96_021EF5F4(UnkStruct_ov96_021EF610 *param_1, s32 param_2);
 
 void ov96_021EF610(UnkStruct_ov96_021EF610 *param0);
 
@@ -52,7 +51,7 @@ void ov96_021EF610(UnkStruct_ov96_021EF610 *param0) {
     }
     ov96_021EE6A0(param0->unk_34);
     if (param0->unk_28 != 0) {
-        record = ov96_021EF5F4((u32 *)(param0), param0->unk_20);
+        record = ov96_021EF5F4(param0, param0->unk_20);
         if (record == 0xFFFF) {
             record = 0;
         }

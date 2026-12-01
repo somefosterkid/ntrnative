@@ -2,9 +2,9 @@
 
 #include "sys_task.h"
 
-void ov74_02233F5C(void);
+void *ov74_02233F5C(void);
 
-void ov74_02233F84(void);
+void *ov74_02233F84(void);
 
 typedef struct GBAPokemonSubstruct0 {
     u16 species;
@@ -693,8 +693,8 @@ u16 ov74_022344A8(GBABoxPokemon *gbaBoxMon);
 u32 AGB_GetBoxMonData(GBABoxPokemon *gbaBoxMon, int field, u8 *param2);
 void ov74_022348B0(GBABoxPokemon *gbaBoxMon, int field, const u8 *dataArg);
 
-void ov74_02233F84(void) {
-    ov74_02233F5C();
+void *ov74_02233F84(void) {
+    return ov74_02233F5C();
 }
 
 union GBAPokemonSubstruct *ov74_02233F8C(GBABoxPokemon *gbaBoxMon, u32 personality, u8 substructType) {

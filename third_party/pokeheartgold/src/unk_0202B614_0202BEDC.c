@@ -13,7 +13,7 @@
 
 struct CoordinatesS16;
 struct UnlockedEasyChatWords;
-SysTask *sub_0202B730(SysTaskFunc callback, void *param, u32 priority);
+void sub_0202B730(const struct PhotoPokemon *photoMon, Pokemon *mon);
 typedef struct {
     u8 unk_00;
     u8 unk_01;
@@ -45,8 +45,8 @@ u8 sub_0202BEEC(void *arg0) {
     return *(u8 *)((u8 *)arg0 + 0x32);
 }
 
-SysTask *sub_0202BEF4(SysTaskFunc callback, void *param, int priority) {
-    return sub_0202B730(callback, param, priority);
+void sub_0202BEF4(const struct PhotoPokemon *photoMon, Pokemon *mon) {
+    sub_0202B730(photoMon, mon);
 }
 
 u32 sub_0202BEFC(const UnkStruct_ov20_021D1F34 *param0) {

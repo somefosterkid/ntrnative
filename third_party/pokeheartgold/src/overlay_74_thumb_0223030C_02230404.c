@@ -47,7 +47,7 @@ void ov74_02231448(WMErrCode param0);
 
 void ov74_0223144C(WMStateCode param0);
 
-void ov74_02231450(WMBssDesc *param0);
+void ov74_02231450(void *);
 
 void ov74_0222FE4C(void);
 
@@ -140,7 +140,7 @@ u32 ov74_022311BC(void);
 
 u32 ov74_022311CC(void);
 
-void ov74_02231454(UnkStruct_ov97_02232620 *param0);
+void ov74_02231454(void *);
 
 BOOL ov74_0223161C(void);
 

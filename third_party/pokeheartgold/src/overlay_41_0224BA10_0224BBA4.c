@@ -18,13 +18,13 @@ s32 ov41_0224BE34(void *);
 s32 AccessoryPortrait_Exit(OverlayManager *man, s32 *state);
 
 s32 AccessoryPortrait_Exit(OverlayManager *man, s32 *state) {
-    void *v0;
+    UnkStruct_ov22_0225B85C *v0;
 
     v0 = OverlayManager_GetData(man);
-    ov41_0224B57C(*((void **)&((UnkStruct_ov22_0225B85C *)v0)->unk_10));
+    ov41_0224B57C(v0->unk_10);
     ov41_0224BD8C(v0);
     ov41_0224BE34(v0);
-    ov41_02246698(v0 + 0x14);
+    ov41_02246698((u8 *)v0 + 0x14);
     ov41_02246150();
     Main_SetVBlankIntrCB(NULL, NULL);
     HBlankInterruptDisable();

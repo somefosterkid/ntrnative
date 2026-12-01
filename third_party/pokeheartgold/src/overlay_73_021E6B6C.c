@@ -144,8 +144,8 @@ struct GameStats {
 
 s32 ov73_021E6B6C(UnkStruct_020961E8 *param0, s32 param1);
 
-s32 ov73_021E63BC(void *, String *, s32);
-void ov73_021E6B98(void *arg0);
+void ov73_021E63BC(Window *, String *, s32);
+void ov73_021E6B98(UnkStruct_020961E8 *arg0);
 s32 ov73_021E6BC8(void *arg0, s32 arg1);
 s32 ov73_021EA3D0(SaveData *, void *);
 s32 ov73_021E6BF8(void *arg0, s32 arg1);
@@ -162,11 +162,11 @@ s32 ov73_021E6B6C(UnkStruct_020961E8 *param0, s32 param1) {
     return param1;
 }
 
-void ov73_021E6B98(void *arg0) {
-    ReadMsgDataIntoString(*(MsgData **)((u8 *)arg0 + 0x28), 0x12, *(String **)((u8 *)arg0 + 0x48));
-    ov73_021E63BC(arg0 + 0x2D8, *(String **)((u8 *)arg0 + 0x48), 0);
-    Sprite_SetAnimCtrlSeq(*(Sprite **)((u8 *)arg0 + 0x228), 0x25);
-    *(s32 *)((u8 *)arg0 + 0xC) = 1;
+void ov73_021E6B98(UnkStruct_020961E8 *arg0) {
+    ReadMsgDataIntoString(arg0->unk_28, 0x12, arg0->unk_48);
+    ov73_021E63BC(&arg0->unk_2FC[4], arg0->unk_48, 0);
+    Sprite_SetAnimCtrlSeq(arg0->unk_28C[0], 0x25);
+    arg0->unk_0C.unk_00 = 1;
 }
 
 s32 ov73_021E6BC8(void *arg0, s32 arg1) {

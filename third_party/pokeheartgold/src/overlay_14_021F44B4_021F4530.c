@@ -6,15 +6,15 @@ struct UnkStruct_ov14_boxapp;
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-u32 ov14_021E7930(void *, u32, s32);
+u32 ov14_021E7930(void *, u32);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
-void ov14_021F4530(struct UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2);
+void ov14_021F4530(struct UnkStruct_ov14_boxapp *arg0);
 
-void ov14_021F4530(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2) {
+void ov14_021F4530(UnkStruct_ov14_boxapp *arg0) {
     s16 y[2];
     u32 v0;
     UnkStruct_ov14_boxsys *v1;
-    v0 = ov14_021E7930(arg0, arg0->unk25, arg2);
+    v0 = ov14_021E7930(arg0, arg0->unk25);
     v1 = arg0->sys;
     if ((((unsigned int)((u8)(*((u8 *)&v1->unk_44D)))) >> 2) == (v0 >> 2)) {
         ov14_021F2A18(v1, 6, 1);

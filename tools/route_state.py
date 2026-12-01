@@ -35,6 +35,14 @@ GEN4 = {"pt": {"slot": 0x40000, "block": 0xCF2C, "loc": 0x1280, "money": 0x7C, "
                "bag": 0x630, "vars": 0xDAC, "nvars": 288, "nflags": 2912,
                "pockets": (("items", 0, 165), ("key", 660, 50), ("tmhm", 860, 100), ("mail", 1260, 12), ("medicine", 1308, 40),
                            ("berries", 1468, 64), ("balls", 1724, 15), ("battle", 1784, 30))}}
+# HeartGold / SoulSilver (same slots; pokeheartgold's footer is 0x10 bytes: count, size, magic, slot u16, crc u16). The offsets were
+# read from a real save: the party (Pokemon at 0x98, capacity at 0x90), the bag at 0x644 (each pocket starts with its first slot),
+# the vars at 0xDE4 (VAR_PLAYER_STARTER = the starter's species), the Location 4 bytes after the flags; money u32 0x78, the Johto
+# badge bits u8 0x7E. The pockets are save_arrays' Bag struct (bag_types_def.h; 101 TM/HM slots, 24 balls).
+GEN4["hg"] = GEN4["ss"] = {"slot": 0x40000, "block": 0xF628, "foot": 0x10, "ncount": 1, "loc": 0x1234, "money": 0x78, "badges": 0x7E, "badges2": 0x83,
+                           "party": 0x90, "pkm": 0xEC, "bag": 0x644, "vars": 0xDE4, "nvars": 368, "nflags": 2912,
+                           "pockets": (("items", 0, 165), ("key", 660, 50), ("tmhm", 860, 101), ("mail", 1264, 12),
+                                       ("medicine", 1312, 40), ("berries", 1472, 64), ("balls", 1728, 24), ("battle", 1824, 30))}
 HM_ITEMS4 = range(420, 428)                        # HM01-08 in Gen 4 (item numbers)
 
 
@@ -90,11 +98,13 @@ class Save:
         g = GEN4[game]
         best = None
         for slot in (0, g["slot"]):
-            foot = slot + g["block"] - 0x14
-            if len(data) < foot + 0x14:
+            fl = g.get("foot", 0x14)
+            foot = slot + g["block"] - fl
+            if len(data) < foot + fl:
                 continue
-            *counters, size, sig = struct.unpack_from("<4I", data, foot)
-            bid = data[foot + 0x10]
+            n = g.get("ncount", 2)
+            *counters, size, sig = struct.unpack_from("<%dI" % (n + 2), data, foot)
+            bid = data[foot + 4 * (n + 2)]   # Platinum: the block id (0 = general); pokeheartgold: the chunk slot u16 (0 too)
             if size == g["block"] and sig == GEN4_SIGNATURE and bid == 0 and (best is None or counters > best[0]):
                 best = (counters, slot)
         if best is None:
@@ -104,8 +114,9 @@ class Save:
         self.st = None
         zone, _, x, z = struct.unpack_from("<4i", data, c + g["loc"])
         self.zone, self.tile = zone, (x, z)   # the player's Location: map header id, the matrix's tile x,z
+        self.face = struct.unpack_from("<i", data, c + g["loc"] + 16)[0]   # its facing: 0 up 1 down 2 left 3 right (X:warp's DIR)
         self.money = struct.unpack_from("<I", data, c + g["money"])[0]
-        self.badge_bits = data[c + g["badges"]]
+        self.badge_bits = data[c + g["badges"]] | (data[c + g["badges2"]] << 8 if "badges2" in g else 0)   # HG/SS: + the Kanto byte (pret PlayerProfile.kantoBadges)
         self.badges = bin(self.badge_bits).count("1")
         count = struct.unpack_from("<i", data, c + g["party"] + 4)[0]
         self.party = [decode_pkm(data[o:o + g["pkm"]]) for o in (c + g["party"] + 8 + i * g["pkm"] for i in range(max(0, min(count, 6))))]

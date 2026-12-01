@@ -14,14 +14,14 @@ Billboard *ov01_021F771C(MapObjectManager *param_1);
 
 s32 ov01_022039E0(u32);
 
-s32 sub_02023E78(Billboard *, void *);
+void sub_02023E78(Billboard *billboard, const VecFx32 *scale);
 
-extern s32 ov01_022094B0;
+extern const VecFx32 ov01_022094B0;
 
 void ov01_02203890(OverworldAnimManager *arg0, UnkOv01_022031C0_Work *arg1);
 
 void ov01_02203890(OverworldAnimManager *arg0, UnkOv01_022031C0_Work *arg1) {
-    s32 sp0[3];
+    VecFx32 sp0;
     LocalMapObject *temp_r0_2;
     LocalMapObject *temp_r6;
     LocalMapObject *temp_r7;
@@ -51,12 +51,12 @@ void ov01_02203890(OverworldAnimManager *arg0, UnkOv01_022031C0_Work *arg1) {
         arg1->state = (s32)(arg1->state + 1);
 
     case 1:
-        *((VecFx32 *)((u8 *)sp0)) = *((VecFx32 *)((u8 *)(&ov01_022094B0)));
+        sp0 = ov01_022094B0;
         temp_r1 = arg1->counter + 1;
         arg1->counter = temp_r1;
-        sp0[0] = 0x1000 / temp_r1;
-        sp0[1] = 0x1000 / arg1->counter;
-        sub_02023E78(ov01_021F771C(arg1->data.fieldSystem->mapObjectManager), sp0);
+        sp0.x = 0x1000 / temp_r1;
+        sp0.y = 0x1000 / arg1->counter;
+        sub_02023E78(ov01_021F771C(arg1->data.fieldSystem->mapObjectManager), &sp0);
         if (arg1->coordPtr != 0L) {
             temp_r0_2 = FollowMon_GetMapObject(arg1->data.fieldSystem);
             *arg1->coordPtr = arg1->coordStart + (arg1->counter * (arg1->delta << 0xC)) / 4;

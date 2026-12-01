@@ -8,6 +8,7 @@
 #include "overlay_90_unk_struct_ov70_0225_ca20_t.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 struct UnkStruct_ov63_0222BE18_t;
 
@@ -36,8 +37,6 @@ typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
 typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
-
-void Sprite_SetAnimCtrlSeq(UnkStruct_ov66_02234548 *param0, int seq);
 
 typedef struct {
     fx32 unk_00;
@@ -85,59 +84,34 @@ struct UnkStruct_ov70_0225CC54_t {
     void (*unk_24)(struct UnkStruct_ov70_0225CC54_t *, UnkStruct_ov70_0225CA20 *);
 };
 
-void ov96_021EB564(UnkStruct_ov70_0225CA20 *param0, int seq);
 
 // Every caller passes the animation sequence as the second argument (r1, handed straight on to Sprite_SetAnimCtrlSeq).
-void ov96_021EB564(UnkStruct_ov70_0225CA20 *param0, int seq) {
-    Sprite_SetAnimCtrlSeq(param0->unk_04, seq);
+void ov96_021EB564(struct Ov96Obj *obj, s32 seq) {
+    Sprite_SetAnimCtrlSeq(obj->sprite, seq);
 }
 
-void Sprite_TryChangeAnimSeq(UnkStruct_ov66_02234548 *param0, int seq);
-
-void ov96_021EB570(UnkStruct_ov70_0225CA20 *param0, int seq);
-
-void ov96_021EB570(UnkStruct_ov70_0225CA20 *param0, int seq) {
-    Sprite_TryChangeAnimSeq(param0->unk_04, seq);
+void ov96_021EB570(struct Ov96Obj *obj, s32 seq) {
+    Sprite_TryChangeAnimSeq(obj->sprite, seq);
 }
 
-void Sprite_IsAnimated(UnkStruct_ov66_02234548 *param0);
-
-void ov96_021EB57C(UnkStruct_ov70_0225CA20 *param0);
-
-void ov96_021EB57C(UnkStruct_ov70_0225CA20 *param0) {
-    Sprite_IsAnimated(param0->unk_04);
+int ov96_021EB57C(struct Ov96Obj *obj) {
+    return Sprite_IsAnimated(obj->sprite);
 }
 
-void Sprite_SetMatrix(UnkStruct_ov66_02234548 *param0, VecFx32 *vec);
-
-void ov96_021EB588(UnkStruct_ov70_0225CA20 *param0, VecFx32 *vec);
-
-void ov96_021EB588(UnkStruct_ov70_0225CA20 *param0, VecFx32 *vec) {
-    Sprite_SetMatrix(param0->unk_04, vec);
+void ov96_021EB588(struct Ov96Obj *obj, VecFx32 *vec) {
+    Sprite_SetMatrix(obj->sprite, vec);
 }
 
-void Sprite_GetMatrixPtr(UnkStruct_ov66_02234548 *param0);
-
-void ov96_021EB594(UnkStruct_ov70_0225CA20 *param0);
-
-void ov96_021EB594(UnkStruct_ov70_0225CA20 *param0) {
-    Sprite_GetMatrixPtr(param0->unk_04);
+VecFx32 *ov96_021EB594(struct Ov96Obj *obj) {
+    return Sprite_GetMatrixPtr(obj->sprite);
 }
 
-void Sprite_SetScaleAndAffineType(UnkStruct_ov66_02234548 *param0);
-
-void ov96_021EB5A0(UnkStruct_ov70_0225CA20 *param0);
-
-void ov96_021EB5A0(UnkStruct_ov70_0225CA20 *param0) {
-    Sprite_SetScaleAndAffineType(param0->unk_04);
+void ov96_021EB5A0(struct Ov96Obj *obj, VecFx32 *vec, u8 affine) {
+    Sprite_SetScaleAndAffineType(obj->sprite, vec, affine);
 }
 
-void Sprite_SetRotationAndAffineType(UnkStruct_ov66_02234548 *param0);
-
-void ov96_021EB5AC(UnkStruct_ov70_0225CA20 *param0);
-
-void ov96_021EB5AC(UnkStruct_ov70_0225CA20 *param0) {
-    Sprite_SetRotationAndAffineType(param0->unk_04);
+void ov96_021EB5AC(struct Ov96Obj *obj, u32 rotation, u8 affine) {
+    Sprite_SetRotationAndAffineType(obj->sprite, rotation, affine);
 }
 
 enum SaveBlockID {
@@ -908,53 +882,19 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-// The sprite of an Ov96Obj (the 0xC-byte record of overlay_96_ov96_sprite_mgr.h; this TU's view of it is
-// UnkStruct_ov70_0225CA20, whose unk_04 = Ov96Obj.sprite).
-UnkStruct_ov66_02234548 *ov96_021EB5B8(UnkStruct_ov70_0225CA20 *param0);
-
-UnkStruct_ov66_02234548 *ov96_021EB5B8(UnkStruct_ov70_0225CA20 *param0) {
-    return param0->unk_04;
+struct Sprite *ov96_021EB5B8(struct Ov96Obj *obj) {
+    return obj->sprite;
 }
 
-struct TVSegmentInstance;
-
-typedef u16 charcode_t;
-
-typedef struct TVSegmentInstance TVSegmentInstance;
-
-typedef struct TVEpisode {
-    u8 segmentID;
-    u8 gameVersion;
-    u8 language;
-    u8 gender;
-    charcode_t name[8];
-    TVSegmentInstance *details;
-} TVEpisode;
-
-void *SpriteList_RenderAndAnimateSprites(TVSegmentInstance *param0);
-
-void *ov96_021EB5BC(TVEpisode *episode);
-
-void *ov96_021EB5BC(TVEpisode *episode) {
-    return SpriteList_RenderAndAnimateSprites(episode->details);
+void ov96_021EB5BC(Ov96SpriteMgr *mgr) {
+    SpriteList_RenderAndAnimateSprites(mgr->spriteList);
 }
 
-void ov96_021EB5C8(u8 *param_1, fx32 param_2, fx32 param_3, fx32 param_4, fx32 param_5);
-
-void ov96_021EB5C8(u8 *param_1, fx32 param_2, fx32 param_3, fx32 param_4, fx32 param_5) {
-    G2dRenderer_SetSubSurfaceCoords((G2dRenderer *)(param_1 + 0x18), param_4, param_5);
-    G2dRenderer_SetMainSurfaceCoords((G2dRenderer *)(param_1 + 0x18), param_2, param_3);
-    return;
+void ov96_021EB5C8(Ov96SpriteMgr *mgr, fx32 mainX, fx32 mainY, fx32 subX, fx32 subY) {
+    G2dRenderer_SetSubSurfaceCoords(&mgr->renderer, subX, subY);
+    G2dRenderer_SetMainSurfaceCoords(&mgr->renderer, mainX, mainY);
 }
 
-typedef struct {
-    u32 unk_00[4];
-    u32 unk_10;
-    u32 unk_14;
-} UnkStruct_ov115_022632C8;
-
-u32 ov96_021EB5E8(const UnkStruct_ov115_022632C8 *param0);
-
-u32 ov96_021EB5E8(const UnkStruct_ov115_022632C8 *param0) {
-    return param0->unk_14;
+struct SpriteList *ov96_021EB5E8(Ov96SpriteMgr *mgr) {
+    return mgr->spriteList;
 }

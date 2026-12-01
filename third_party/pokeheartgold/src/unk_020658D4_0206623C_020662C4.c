@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0206A0BC.h"
 
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
@@ -26,13 +27,6 @@ void MapObject_ClearSingleMovement(MapObject *mapObj);
 
 void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
 
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    OverworldAnimManager *unk_04;
-} UnkStruct_0206A0BC;
 
 void sub_020662C4(MapObject *mapObj, int param1);
 

@@ -30,6 +30,8 @@
 #include "save_palpad.h"
 #include "overlay_65_trade_room.h"
 #include "font.h"
+#include "unk_0205C22C.h"
+#include "field/terrain_collision_manager.h"
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -176,6 +178,7 @@ typedef struct FieldMenuManager {
     ListMenuItem listMenuChoicesStrings[28 ];
     u16 choicesAltTextStringIDs[28 ];
     u16 cursorPos;
+    u8 pad_2DE[2];
 } FieldMenuManager;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -775,7 +778,6 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {
@@ -830,7 +832,6 @@ struct FieldTask {
 typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,

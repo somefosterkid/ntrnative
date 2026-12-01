@@ -13,10 +13,18 @@
 #include "options.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 #include "bag_types_def.h"
+#include "constants/battle.h"
+#include "frontier/frontier_script_manager.h"
+#include "sav_chatot.h"
+#include "frontier/frontier_menu_manager.h"
+#include "overlay_manager.h"
+#include "pokedex.h"
+#include "game_stats.h"
+#include "save_palpad.h"
 
-struct ApplicationManager;
+struct OverlayManager;
 
-struct ApplicationManagerTemplate;
+struct OverlayManagerTemplate;
 
 struct Bag;
 
@@ -30,9 +38,9 @@ struct BgConfig;
 
 struct CaptureAttempt;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct FieldBattleDTO;
 
@@ -46,19 +54,19 @@ struct FrontierScriptContext;
 
 struct FrontierScriptManager;
 
-struct GameRecords;
+struct GameStats;
 
 struct JournalEntry;
 
 struct Menu;
 
-struct MessageLoader;
+struct MsgData;
 
 struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct Party;
 
@@ -70,17 +78,17 @@ struct SaveData;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct UnkStruct_ov63_0222BB38_t;
 
@@ -94,147 +102,18 @@ struct Window;
 
 typedef struct BattleFrontier BattleFrontier;
 
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-
 typedef u16 charcode_t;
 
-typedef struct MessageLoader MessageLoader;
-
 typedef struct Menu Menu;
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
-typedef struct Trainer {
-    TrainerHeader header;
-    charcode_t name[7 + 1];
-    EasyChatSentence winMsg;
-    EasyChatSentence loseMsg;
-} Trainer;
-
-typedef struct ChatotCry ChatotCry;
-
-typedef struct Party Party;
-
-typedef struct SysTaskManager SysTaskManager;
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct TrainerInfo TrainerInfo;
-
 typedef struct PCBoxes PCBoxes;
 
-typedef struct StringTemplate StringTemplate;
-
-typedef struct FrontierScriptManager FrontierScriptManager;
-
-typedef struct FrontierScriptContext FrontierScriptContext;
-
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-
-typedef struct FrontierMenuManager FrontierMenuManager;
-
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
-
-typedef struct ApplicationManager ApplicationManager;
-
-typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
-
-typedef struct ApplicationManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} ApplicationManagerTemplate;
-
-struct ApplicationManager {
-    ApplicationManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
+typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 typedef struct UnkStruct_ov63_0222BB38_t UnkStruct_ov63_0222BB38;
 
@@ -296,75 +175,11 @@ enum BattleBackground {
     BACKGROUND_BATTLE_HALL,
 };
 
-enum BattleTerrain {
-    TERRAIN_PLAIN = 0,
-    TERRAIN_SAND = 1,
-    TERRAIN_GRASS = 2,
-    TERRAIN_PUDDLE = 3,
-    TERRAIN_MOUNTAIN = 4,
-    TERRAIN_CAVE = 5,
-    TERRAIN_SNOW = 6,
-    TERRAIN_WATER = 7,
-    TERRAIN_ICE = 8,
-    TERRAIN_BUILDING = 9,
-    TERRAIN_GREAT_MARSH = 10,
-    TERRAIN_BRIDGE = 11,
-    TERRAIN_AARON = 12,
-    TERRAIN_BERTHA = 13,
-    TERRAIN_FLINT = 14,
-    TERRAIN_LUCIAN = 15,
-    TERRAIN_CYNTHIA = 16,
-    TERRAIN_DISTORTION_WORLD = 17,
-    TERRAIN_BATTLE_TOWER = 18,
-    TERRAIN_BATTLE_FACTORY = 19,
-    TERRAIN_BATTLE_ARCADE = 20,
-    TERRAIN_BATTLE_CASTLE = 21,
-    TERRAIN_BATTLE_HALL = 22,
-    TERRAIN_GIRATINA = 23,
-    TERRAIN_MAX = 24,
-};
-
-enum EvolutionMethod {
-    EVO_NONE = 0,
-    EVO_LEVEL_HAPPINESS = 1,
-    EVO_LEVEL_HAPPINESS_DAY = 2,
-    EVO_LEVEL_HAPPINESS_NIGHT = 3,
-    EVO_LEVEL = 4,
-    EVO_TRADE = 5,
-    EVO_TRADE_WITH_HELD_ITEM = 6,
-    EVO_USE_ITEM = 7,
-    EVO_LEVEL_ATK_GT_DEF = 8,
-    EVO_LEVEL_ATK_EQ_DEF = 9,
-    EVO_LEVEL_ATK_LT_DEF = 10,
-    EVO_LEVEL_PID_LOW = 11,
-    EVO_LEVEL_PID_HIGH = 12,
-    EVO_LEVEL_NINJASK = 13,
-    EVO_LEVEL_SHEDINJA = 14,
-    EVO_LEVEL_BEAUTY = 15,
-    EVO_USE_ITEM_MALE = 16,
-    EVO_USE_ITEM_FEMALE = 17,
-    EVO_LEVEL_WITH_HELD_ITEM_DAY = 18,
-    EVO_LEVEL_WITH_HELD_ITEM_NIGHT = 19,
-    EVO_LEVEL_KNOW_MOVE = 20,
-    EVO_LEVEL_SPECIES_IN_PARTY = 21,
-    EVO_LEVEL_MALE = 22,
-    EVO_LEVEL_FEMALE = 23,
-    EVO_LEVEL_MAGNETIC_FIELD = 24,
-    EVO_LEVEL_MOSS_ROCK = 25,
-    EVO_LEVEL_ICE_ROCK = 26,
-};
-
 typedef struct WiFiHistory WiFiHistory;
 
 
 
-typedef struct Pokedex Pokedex;
-
-typedef struct GameRecords GameRecords;
-
 typedef struct JournalEntry JournalEntry;
-
-typedef struct PalPad PalPad;
 
 typedef struct Poketch Poketch;
 
@@ -388,7 +203,7 @@ typedef struct CaptureAttempt CaptureAttempt;
 typedef void (*BattleFrontierSubAppCallback)(void *);
 
 
-void Frontier_LaunchApplication(BattleFrontier *frontier, const ApplicationManagerTemplate *appTemplate, void *appArgs, BOOL freeArgsAfter, BattleFrontierSubAppCallback finishCallback);
+void Frontier_LaunchApplication(BattleFrontier *frontier, const OverlayManagerTemplate *appTemplate, void *appArgs, BOOL freeArgsAfter, BattleFrontierSubAppCallback finishCallback);
 
 enum SoundScene {
     SOUND_SCENE_NONE = 0,
@@ -468,7 +283,7 @@ BOOL Sound_SetSceneAndPlayBGM(u8 scene, u16 bgmID, int unused);
 
 BOOL sub_0202FC90(SaveData *saveData, int param1, int *param2, FieldBattleDTO *param3, int param4);
 
-extern const ApplicationManagerTemplate gOverlayTemplate_Battle;
+extern const OverlayManagerTemplate gOverlayTemplate_Battle;
 
 void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
 
@@ -479,8 +294,8 @@ BOOL FrtCmd_110(FrontierScriptContext *ctx, s32 arg1) {
     FieldBattleDTO *dto;
     FieldFrontierDTO *fieldData = Frontier_GetLaunchArgs(ctx->frontierSystem->frontier);
 
-    dto = Heap_Alloc(HEAP_ID_FIELD2, 468);
-    MI_CpuClear8(dto, 468);
+    dto = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldBattleDTO));
+    MI_CpuClear8(dto, sizeof(FieldBattleDTO));
 
     sub_0202FC90(fieldData->saveData, 11, &v0, dto, 0);
     Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, 1117, 1);

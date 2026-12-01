@@ -34,7 +34,7 @@ typedef struct UnkStruct_ov113_0225DBCC_t {
     struct BgConfig *unk_08;
     struct PaletteData *unk_0C;
     struct UnkStruct_02012744_t *unk_10;
-    struct G3DPipelineBuffers *unk_14;
+    struct GF3DVramMan *unk_14;
     struct SysTask *unk_18;
     struct SpriteSystem *unk_1C;
     struct SpriteManager *unk_20;

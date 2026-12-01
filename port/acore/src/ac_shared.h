@@ -136,6 +136,8 @@ typedef struct AcoreState {
   AC_Strm strm;
   int hq;                   /* 1: Enhanced output (acore_set_quality): interpolated channel samples, the mix at 16 bits; 0 = the DS's exact output */
   int hq_fade;              /* mixer samples left of the cross-fade from the other quality's channel output (a switch mid-note) */
+  int skip_out;             /* 1: nobody listens (headless route runs, BWPORT_ACORE_SKIP): blocks of samples advance the channels' timers and
+                               positions (busy bits, ends, loops: all the game can read) without making or mixing samples; silence goes out */
   /* the pieces' own state */
   AC_P01 p01; AC_P02 p02; AC_P03 p03; AC_P04 p04; AC_P05 p05; AC_P06 p06; AC_P07 p07; AC_P08 p08; AC_P09 p09;
   AC_P10 p10; AC_P11 p11; AC_P12 p12; AC_P13 p13; AC_P14 p14; AC_P15 p15; AC_P16 p16; AC_P17 p17;
@@ -212,6 +214,7 @@ void ac_ch_stop(AcoreState *s, int ch);   /* the start bit cleared */
 s32 ac_ch_output(AcoreState *s, int ch);  /* the channel's current sample (-0x8000..0x7FFF, before volume) */
 void ac_ch_step(AcoreState *s, int ch);   /* advance one output sample (512 timer counts) */
 void ac_ch_run(AcoreState *s, int ch, s32 *out, int k); /* k samples in a row: out[i] = ac_ch_output, then ac_ch_step */
+void ac_ch_skip(AcoreState *s, int ch, u64 k);          /* the same k steps, no samples: timer, position, busy bit and end as ac_ch_run leaves them */
 /* 2 IMA-ADPCM (p02_adpcm.c), called by 1 */
 void ac_adpcm_start(AcoreState *s, int ch);          /* read the header word at SAD */
 s32 ac_adpcm_next(AcoreState *s, int ch, u32 nib);   /* decode nibble nib (0 = the first after the header), in order */

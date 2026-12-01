@@ -1,10 +1,9 @@
 #include "global.h"
 
 #include "overlay_96_ov96_rower_work.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 s32 ov96_021EABA8(void *, s32);
-
-s32 ov96_021EB630(void *, s32);
 
 void ov96_021FFB7C(Ov96Rower *arg0, u8 arg1, s32 arg2) {
     Ov96Rower *var_r5;

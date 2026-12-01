@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "frontier/frontier_script_manager.h"
+
 #include "frontier/frontier_script_context.h"
 #include "frontier/overlay_80_0222BDF4.h"
 
@@ -27,7 +29,7 @@ u32 FrtCmd_126(FrontierScriptContext *param_1) {
     param_1->scriptPtr = pbVar5 + 1;
     bVar2 = *pbVar5;
     string = (String *)ov80_0222D0D4(uVar4, 0xb);
-    BufferString(param_1->frontierSystem->unk44, (u32)bVar1, string, (u32)uVar3, (u32)bVar2, 2);
+    BufferString(param_1->frontierSystem->strTemplate, (u32)bVar1, string, (u32)uVar3, (u32)bVar2, 2);
     String_Delete(string);
     return 0;
 }

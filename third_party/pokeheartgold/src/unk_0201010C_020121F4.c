@@ -62,7 +62,6 @@ static inline void inline_020107D8_sub_1(int param0, BOOL param1, int param4, en
         }
     }
 }
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
 static void sub_02012238(UnkStruct_02010588 *param0, UnkStruct_020101B0 *param1);
 
 void sub_020121F4(UnkStruct_0201184C *param0);

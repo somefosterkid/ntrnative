@@ -12,9 +12,9 @@ void ov14_021F2DE8(UnkStruct_ov14_boxapp *param_1, u32 param_2);
 void ov14_021F4848(UnkStruct_ov14_boxapp *param_1);
 s32 ov14_021E92AC(UnkStruct_ov14_boxapp *arg0);
 s32 ov14_021E9370(UnkStruct_ov14_boxapp *arg0);
-void ov14_021F0F0C(UnkStruct_ov14_boxapp *param_1, u32 param_2);
+int ov14_021F0F0C(UnkStruct_ov14_boxapp *param_1, u32 param_2);
 
-void ov14_021F0F0C(UnkStruct_ov14_boxapp *param_1, u32 param_2) {
+int ov14_021F0F0C(UnkStruct_ov14_boxapp *param_1, u32 param_2) {
     u8 bVar1;
     BOOL bVar2;
     u32 uVar3;
@@ -73,6 +73,5 @@ void ov14_021F0F0C(UnkStruct_ov14_boxapp *param_1, u32 param_2) {
         param_1->unk30 = 0x82;
     }
 
-    ov14_021F0234(param_1, pcVar6, param_1->unk30);
-    return;
+    return ov14_021F0234(param_1, pcVar6, param_1->unk30);
 }

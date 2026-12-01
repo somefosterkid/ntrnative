@@ -34,7 +34,6 @@ void ov96_02207E7C(void *arg0, void *arg1) {
 
 Sprite *ov96_021EA2C4(UnkStruct_ov96_021E9A78 *, SpriteList *, s32, enum HeapID);
 
-SpriteList *ov96_021EB5E8(void *);
 
 void ov96_02208914(void *, Ov96HurdleHud *);
 

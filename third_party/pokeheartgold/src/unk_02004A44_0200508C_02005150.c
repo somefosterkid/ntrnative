@@ -9,9 +9,9 @@ u16 GF_GetBankBySeqNo(int);
 
 s32 sub_020059E0(u8);
 
-void sub_02005150(s32 arg0);
+void sub_02005150(s32 arg0, u16);
 
-void sub_02005150(s32 seqNo) {
+void sub_02005150(s32 seqNo, u16 unused1) {
     u16 *v0;
 
     v0 = GF_SdatGetAttrPtr(0x20U);
@@ -58,9 +58,9 @@ void sub_020051A4(s32 seqNo, s32 arg1) {
 
 s32 sub_02005B20(void);
 
-void sub_02005228(u16 arg0);
+void sub_02005228(u16 arg0, int);
 
-void sub_02005228(u16 seqno) {
+void sub_02005228(u16 seqno, int unused1) {
     GF_SdatGetAttrPtr(0x18U);
     sub_02005B20();
     GF_Snd_LoadState(sub_02005328(2));
@@ -78,9 +78,9 @@ s32 sub_02005060(u8);
 s32 sub_02005060(s32);
 #endif
 
-void sub_02005260(u16 arg0);
+void sub_02005260(u16 arg0, int);
 
-void sub_02005260(u16 seqno) {
+void sub_02005260(u16 seqno, int unused1) {
     GF_SdatGetAttrPtr(0x18U);
     Sound_Stop();
     Sound_ClearBGMPauseFlags();
@@ -88,9 +88,9 @@ void sub_02005260(u16 seqno) {
     PlayBGM(seqno);
 }
 
-void sub_02005280(u16 arg0);
+void sub_02005280(u16 arg0, int);
 
-void sub_02005280(u16 seqno) {
+void sub_02005280(u16 seqno, int unused1) {
     GF_SdatGetAttrPtr(0x18U);
     Sound_Stop();
     sub_02005060(6);
@@ -98,9 +98,9 @@ void sub_02005280(u16 seqno) {
     PlayBGM(seqno);
 }
 
-void sub_020052A4(u16 arg0);
+void sub_020052A4(u16 arg0, int);
 
-void sub_020052A4(u16 seqno) {
+void sub_020052A4(u16 seqno, int unused1) {
     GF_SdatGetAttrPtr(0x18U);
     Sound_Stop();
     sub_02005060(7);
@@ -118,9 +118,9 @@ void sub_020052C8(s32 arg0) {
     GF_Snd_SaveState(GF_SdatGetAttrPtr(0x1CU));
 }
 
-void sub_020052E4(s32 arg0, u16 arg1);
+void sub_020052E4(s32 arg0, u16 arg1, int);
 
-void sub_020052E4(s32 arg0, u16 seqno) {
+void sub_020052E4(s32 arg0, u16 seqno, int unused2) {
     GF_SdatGetAttrPtr(0x18U);
     Sound_Stop();
     sub_02005060(arg0);

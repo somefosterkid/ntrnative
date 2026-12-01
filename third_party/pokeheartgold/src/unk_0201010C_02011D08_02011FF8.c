@@ -1,4 +1,5 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "error_handling.h"
 #include "heap.h"
@@ -13,9 +14,6 @@ void sub_02011FF8(ScreenFade *arg0, const UnkStruct_02011738 *arg1) {
     arg0->state++;
 }
 
-void *sub_02010EC8(void *);
-
-void sub_02010F34(s32, HardwareWindowSettings *, enum DSScreen);
 
 s32 sub_020121A4(UnkStruct_0201184C *);
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -696,12 +697,11 @@ typedef struct Options Options;
 typedef struct Party Party;
 typedef struct PokepicTemplate {
     u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
+    u16 charDataID;
+    u16 palDataID;
+    u16 species;
+    u8 isAnimated;
+    u8 filler_9[3];
     u32 personality;
 } PokepicTemplate;
 typedef struct SysTask SysTask;
@@ -802,8 +802,8 @@ typedef struct OverlayManagerTemplate {
 } OverlayManagerTemplate;
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;
@@ -823,19 +823,12 @@ struct TaskManager {
 };
 typedef struct MapObjectManager MapObjectManager;
 typedef struct MessageFormat MessageFormat;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
 typedef struct MapLoadMode MapLoadMode;
@@ -1030,6 +1023,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 typedef struct MapPropAnimationManager MapPropAnimationManager;
 typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;

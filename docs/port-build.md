@@ -79,7 +79,12 @@ ROMs, extract/ or a ~/ref checkout skips itself): one line per file, one summary
   --wipe` (queued, pfx1-sq: the first version also judged a BWPORT_SYSROOT dir stale on every run, because the sysroot's native file
   names the launcher by another path, and wiped it each time; now only the last native file defining `c` counts; the first build of a wiped dir is a cold
   one, ~25 min on a loaded desktop). A "size changed" .pch error in a slot is about the dir's compiler (does build.ninja use
-  `ccache-nopch`?), not about the source.
+  `ccache-nopch`?), not about the source. (3) (11-28) a build that REGENERATED w_rename.h (Black gained or lost a global): White's
+  flags named it by its absolute path, so the .pch's depfile entry was another ninja node than the custom target's `w_rename.h`
+  (`ninja -t deps libgame_w.a.p/bw_prefix.h.pch` showed `<build dir>/w_rename.h`): ninja kept the old .pch and the next compile failed;
+  the rerun passed (ninja 1.13.2; the distro's ninja 1.11.1 rebuilt that .pch all the same). Reproduced on a slot with 1.13.2: an
+  incremental build after adding a Black global failed with 2 such errors at step 10/1081 with the absolute name, passed with the
+  relative one. White now passes `-include w_rename.h` (relative: clang searches its cwd, the build dir, first).
 - (the old finding, why not c_pch) NOT through c_pch on Black 2, White 2, Platinum, HeartGold, SoulSilver (their c_args carry `-include gnu_*_section.h`, a `#pragma clang section`):
   clang bakes the PCH-time `-include` list into the .pch and skips the same names when the .pch is used, and the pragma state is not
   stored in a .pch, so 885 objects put their statics in .bss/.data instead of .plovlbss/.hgovldata (found by comparing every object of

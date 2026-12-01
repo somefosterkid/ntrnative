@@ -35,9 +35,9 @@ void sub_02033AE0(CommRing *ring, u8 *buffer, s16 size);
 void sub_02033AE0(CommRing *ring, u8 *buffer, int size);
 #endif
 
-void sub_02035AE0(s32 arg0);
+void sub_02035AE0(void);
 
-void sub_02035AE0(s32 arg0) {
+void sub_02035AE0(void) {
     int netId, size;
     int maxMachines = sub_02033FC4((int)sub_0203993C()) + 1;
 

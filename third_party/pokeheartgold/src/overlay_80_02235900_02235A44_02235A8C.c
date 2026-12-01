@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -31,6 +32,7 @@
 #include "seal_case.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "overlay_80_frontier_opponent.h"
 
 struct ApplicationManager;
 
@@ -269,7 +271,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -866,6 +868,7 @@ typedef struct PokemonSpriteTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokemonSpriteTemplate;
@@ -1025,6 +1028,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     struct MsgData *msgLoader;
     u8 *script;
     StringTemplate *strTemplate;
@@ -1948,68 +1952,8 @@ typedef struct FieldBattleDTO {
     u32 recordingStopped;
 } FieldBattleDTO;
 
-typedef struct FrontierTrainer {
-    u32 trainerID;
-    u16 trainerType;
-    u16 objectID;
-    u16 trainerName[7 + 1];
-    u16 introMsg[4];
-    u16 winMsg[4];
-    u16 loseMsg[4];
-} FrontierTrainer;
 
-typedef struct FrontierPokemon {
-    struct {
-        u16 species : 11;
-        u16 form : 5;
-    };
-    u16 item;
-    u16 moves[4];
-    u32 otID;
-    u32 personality;
-    union {
-        struct {
-            u32 hpIV : 5;
-            u32 atkIV : 5;
-            u32 defIV : 5;
-            u32 speedIV : 5;
-            u32 spAtkIV : 5;
-            u32 spDefIV : 5;
-            u32 setSpeciesAsNickname : 1;
-            u32 : 1;
-        };
-        u32 combinedIVs;
-    };
-    union {
-        struct {
-            u8 hpEV;
-            u8 atkEV;
-            u8 defEV;
-            u8 speedEV;
-            u8 spAtkEV;
-            u8 spDefEV;
-        };
-        u8 evList[STAT_MAX];
-    };
-    union {
-        struct {
-            u8 move0PPUps : 2;
-            u8 move1PPUps : 2;
-            u8 move2PPUps : 2;
-            u8 move3PPUps : 2;
-        };
-        u8 combinedPPUps;
-    };
-    u8 language;
-    u8 ability;
-    u8 friendship;
-    u16 nickname[10 + 1];
-} FrontierPokemon;
 
-typedef struct FrontierOpponent {
-    FrontierTrainer trainer;
-    FrontierPokemon pokemon[4];
-} FrontierOpponent;
 
 typedef struct WifiBattleTowerRecord {
     u16 battlePoints;

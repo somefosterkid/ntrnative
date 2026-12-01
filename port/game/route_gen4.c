@@ -16,6 +16,11 @@
 
 #if !defined(HEARTGOLD)   // Platinum
 #include "field/field_system.h"
+#include "vars_flags.h"
+#include "trainer_info.h"
+#include "bag.h"
+#include "item_use_pokemon.h"
+#include "port_route_cheat.h"
 #include "field/field_system_sub2_t.h"
 #include "struct_defs/events.h"
 
@@ -85,6 +90,7 @@ void PortRoute4_StartMenu(const StartMenu *menu, int saveOption, int pokemonOpti
 void PortRoute4_YesNo(int row);
 void PortRoute4_Saved(void);
 void PortRoute4_DeepMud(void);
+void PortScreen_Map(int map);   // port/src/screen_log.c: the SCREEN line's map
 
 static int sPr4Mud;   // the deep-mud task ran this frame (pokeplatinum-route.patch: FieldTask_StuckInDeepMud calls PortRoute4_DeepMud)
 
@@ -712,7 +718,40 @@ static int Pr4_Pushed(void) {
            MapObject_IsOnElevatedBridge(obj, MapObject_GetCurrTileBehavior(obj)) == TRUE;
 }
 
-static const PortRouteAdapter kPortRouteGen4 = {"gen4", Pr4_Fill, Pr4_ZoneAt, .bike = Pr4_Bike, .pushed = Pr4_Pushed, .watched = Pr4_Watched};
+// One tile for the pilot's stuck / event lines (route_test.c LogTiles; tools/route_why.py names the rule from them): its behaviour byte
+// with the name of the kinds that matter to a walk, the collision bit, the directions it does not let the player leave by / enter from.
+static void Pr4_TileInfo(int x, int z, char *buf, int n) {
+    static const char kDir[4] = {'U', 'D', 'L', 'R'};
+    u16 a = 0;
+    u8 b;
+    const char *name = "";
+    char ex[5] = "", en[5] = "";
+    int d, i = 0, j = 0;
+
+    if (!Pr4_Attr(x, z, &a)) {
+        snprintf(buf, (size_t)n, "no tile data");
+        return;
+    }
+    b = (u8)(a & 0xff);
+#define PR4_NAME(f) if (name[0] == 0 && TileBehavior_Is##f(b)) { name = #f; }
+    PR4_NAME(DeepMud) PR4_NAME(DeepMudWithGrass) PR4_NAME(Mud) PR4_NAME(MudWithGrass) PR4_NAME(DeepSnow) PR4_NAME(Snow) PR4_NAME(Ice)
+    PR4_NAME(Sand) PR4_NAME(Waterfall) PR4_NAME(Surfable) PR4_NAME(BikeSlope) PR4_NAME(VeryTallGrass) PR4_NAME(TallGrass)
+    PR4_NAME(BridgeOverWater) PR4_NAME(Bridge) PR4_NAME(CaveFloor) PR4_NAME(Table) PR4_NAME(PC) PR4_NAME(Bookshelf1) PR4_NAME(Bookshelf2)
+#undef PR4_NAME
+    for (d = 0; d < 4; d++) {
+        if (kPr4ExitBlock[d](b)) {
+            ex[i++] = kDir[d];
+        }
+        if (kPr4EnterBlock[d](b)) {
+            en[j++] = kDir[d];
+        }
+    }
+    snprintf(buf, (size_t)n, "behavior 0x%02x%s%s%s%s%s%s%s%s", b, name[0] ? " " : "", name, (a >> 15) & 1 ? " collision" : "",
+             i ? " no-leave-" : "", ex, j ? " no-enter-" : "", en, "");
+}
+
+static const PortRouteAdapter kPortRouteGen4 = {"gen4", Pr4_Fill, Pr4_ZoneAt, .bike = Pr4_Bike, .pushed = Pr4_Pushed, .watched = Pr4_Watched,
+                                                .tileInfo = Pr4_TileInfo};
 
 // The pilot's S, Py and Pn on Platinum (pokeplatinum-route.patch's other hunks). The field menu (start_menu.c StartMenu_Main,
 // each frame of its task): while it takes keys (START_MENU_STATE_SELECT) gPortRouteMenu says where the cursor and SAVE are, as
@@ -1430,6 +1469,118 @@ static void Pr4_Sweep(FieldSystem *fs, int up, int freeNow) {
     }
 }
 
+// Platinum's consumer of the pilot's X: cheats (port_route_cheat.h; as HG's below and Gen 5's PortStory_Cheat): money, item, mon, badge,
+// work, flag, heal, lv (a party member's level: a seam save's party) and the warp (the map change of Pr4_Sweep's debug warp, started
+// from a field task when the field is free; done when it has landed). X:mon's MOVE field is not used on Platinum.
+static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
+    PortRouteCheat *c = &gPortRouteCheat;
+    VarsFlags *vf = SaveData_GetVarsFlags(fs->saveData);
+    TrainerInfo *ti = SaveData_GetTrainerInfo(fs->saveData);
+    u16 *w;
+
+    if (c->after == 1 && up && freeNow && sPr4WarpDone) {
+        fprintf(stderr, "cheat: warp landed on map %d at %d,%d\n", (int)fs->location->mapHeaderID,
+                (int)PlayerAvatar_GetXPos(fs->playerAvatar), (int)PlayerAvatar_GetZPos(fs->playerAvatar));
+        c->after = 0;
+        c->done = 1;
+        return;
+    }
+    if (!c->pending || !up || !freeNow) {
+        return;
+    }
+    c->pending = 0;
+    switch (c->kind) {
+    case PORT_CHEAT_MONEY:
+        TrainerInfo_SetMoney(ti, (u32)c->a);
+        fprintf(stderr, "cheat: money set to %u\n", (unsigned)TrainerInfo_Money(ti));
+        break;
+    case PORT_CHEAT_ITEM:
+        fprintf(stderr, "cheat: item %d x%d %s\n", c->a, c->b,
+                Bag_TryAddItem(SaveData_GetBag(fs->saveData), (u16)c->a, (u16)c->b, HEAP_ID_FIELD2) ? "added" : "NOT added");
+        break;
+    case PORT_CHEAT_MON:   // X:mon:SPECIES:LEVEL[:LEAD]
+        {
+            Party *party = SaveData_GetParty(fs->saveData);
+            Pokemon *mon = Pokemon_New(HEAP_ID_FIELD2);
+            int ok, n;
+
+            Pokemon_Init(mon);
+            Pokemon_InitWith(mon, c->a, c->b, INIT_IVS_RANDOM, FALSE, 0, OTID_NOT_SET, 0);
+            Pokemon_SetCatchData(mon, ti, ITEM_POKE_BALL, fs->location->mapHeaderID, 0, HEAP_ID_FIELD2);
+            ok = Party_AddPokemon(party, mon);
+            n = Party_GetCurrentCount(party);
+            Heap_Free(mon);
+            if (ok && c->c == 1 && n > 1) {
+                Party_SwapSlots(party, n - 1, 0);
+            }
+            fprintf(stderr, "cheat: mon %d level %d %s, party %d%s\n", c->a, c->b, ok ? "added" : "NOT added (party full)", n,
+                    ok && c->c == 1 ? " (lead)" : "");
+        }
+        break;
+    case PORT_CHEAT_HEAL:   // X:heal: the Pokemon Center's own heal
+        Party_HealAllMembers(SaveData_GetParty(fs->saveData));
+        fprintf(stderr, "cheat: party healed, party %d\n", Party_GetCurrentCount(SaveData_GetParty(fs->saveData)));
+        break;
+    case PORT_CHEAT_LEVEL:   // X:lv:SLOT:LEVEL
+        {
+            Party *party = SaveData_GetParty(fs->saveData);
+
+            if (c->a < 0 || c->a >= Party_GetCurrentCount(party) || c->b < 1 || c->b > 100) {
+                fprintf(stderr, "cheat: lv slot %d level %d out of range (party %d)\n", c->a, c->b, Party_GetCurrentCount(party));
+                c->done = 2;
+                return;
+            } else {
+                Pokemon *mon = Party_GetPokemonBySlotIndex(party, c->a);
+                u32 exp = Pokemon_GetSpeciesBaseExpAt((int)Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL), c->b);
+                u32 hp;
+
+                Pokemon_SetValue(mon, MON_DATA_EXPERIENCE, &exp);
+                Pokemon_CalcLevelAndStats(mon);
+                hp = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);
+                Pokemon_SetValue(mon, MON_DATA_HP, &hp);
+                fprintf(stderr, "cheat: party slot %d set to level %d, HP %u\n", c->a, (int)Pokemon_GetLevel(mon), (unsigned)hp);
+            }
+        }
+        break;
+    case PORT_CHEAT_BADGE:
+        TrainerInfo_SetBadge(ti, c->a);
+        fprintf(stderr, "cheat: badge %d added\n", c->a);
+        break;
+    case PORT_CHEAT_WORK:
+        w = VarsFlags_GetVarAddress(vf, (u16)c->a);
+        fprintf(stderr, "cheat: work 0x%x was %u, set to %d\n", c->a, w != NULL ? (unsigned)*w : 0u, c->b);
+        if (w != NULL) {
+            *w = (u16)c->b;
+        }
+        break;
+    case PORT_CHEAT_FLAG:
+        fprintf(stderr, "cheat: flag 0x%x was %d, set to %d\n", c->a, (int)VarsFlags_CheckFlag(vf, (u16)c->a), c->b);
+        if (c->b) {
+            VarsFlags_SetFlag(vf, (u16)c->a);
+        } else {
+            VarsFlags_ClearFlag(vf, (u16)c->a);
+        }
+        break;
+    case PORT_CHEAT_WARP:
+        sPr4WarpMap = c->a;
+        sPr4WarpX = c->b;
+        sPr4WarpZ = c->c;
+        sPr4WarpDir = c->d == 0 ? DIR_NORTH : c->d == 2 ? DIR_WEST : c->d == 3 ? DIR_EAST : DIR_SOUTH;
+        sPr4WarpState = 0;
+        sPr4WarpDone = 0;
+        MapNamePopUp_Hide(fs->unk_04->mapPopup);
+        FieldSystem_CreateTask(fs, Pr4_WarpTask, NULL);
+        fprintf(stderr, "cheat: warp to map %d at %d,%d queued\n", c->a, c->b, c->c);
+        c->after = 1;
+        return;
+    default:
+        fprintf(stderr, "cheat: kind %d has no Platinum consumer: refused\n", c->kind);
+        c->done = 2;
+        return;
+    }
+    c->done = 1;
+}
+
 // ---- The interaction sweep (tools/pt_int_sweep.py, docs/platinum.md "Interaction sweep"; crash finding only, as the debug warp;
 // the twin of HG/SS's Pr4_Int* on the hgss branch, same log lines and verdicts) ----
 // BWPORT_PT_WARP=MAP:X:Z lands the player on MAP (Pr4_Sweep), then BWPORT_PT_INT=START[:BUDGET[:MAXN]] runs the map's events from
@@ -2122,14 +2273,53 @@ static void Pr4_LDump(FieldSystem *fs) {
     }
 }
 
+// BWPORT_NPCLOG=1 (the map loading A/B): "npc: GAME id:x,z ... (V-blank N)", every object but the player by its grid
+// tile, each time one of them moves, comes or goes
+static void Pr4_NpcLog(FieldSystem *fs, const char *game) {
+    static int sOn = -1;
+    static unsigned sLast;
+    static char line[4096];
+    MapObject *self, *obj;
+    int idx = 0, n = 0;
+    unsigned h = 2166136261u;
+
+    if (sOn < 0) {
+        const char *e = getenv("BWPORT_NPCLOG");
+
+        sOn = e != NULL && e[0] == '1';
+    }
+    if (!sOn || fs->mapObjMan == NULL || fs->playerAvatar == NULL) {
+        return;
+    }
+    self = PlayerAvatar_GetMapObject(fs->playerAvatar);
+    while (n < (int)sizeof(line) - 40 && MapObjectMan_FindObjectWithStatus(fs->mapObjMan, &obj, &idx, MAP_OBJ_STATUS_0)) {
+        if (obj == self) {
+            continue;
+        }
+        n += snprintf(line + n, sizeof(line) - n, " %u:%d,%d", (unsigned)MapObject_GetLocalID(obj), (int)MapObject_GetX(obj), (int)MapObject_GetZ(obj));
+    }
+    line[n] = 0;
+    for (n = 0; line[n] != 0; n++) {
+        h = (h ^ (unsigned char)line[n]) * 16777619u;
+    }
+    if (h != sLast) {
+        sLast = h;
+        fprintf(stderr, "npc: %s%s (V-blank %u)\n", game, line, (unsigned)OS_GetVBlankCount());
+    }
+}
+
 void PortSave4_Frame(FieldSystem *fs);   // port/game/save_gen4.c: "Save first" (not a test hook: it runs in every game)
 
 void PortRoute4_Frame(FieldSystem *fs) {
     static PortRouteState rs = {PORT_ROUTE_GAME, 0xffff, 0, 0, 1, -1, -1, 0, 0};
 
     PortSave4_Frame(fs);
+    if (fs->location != NULL) {
+        PortScreen_Map((int)fs->location->mapHeaderID);
+    }
 
     Pr4_Sweep(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
+    Pr4_RouteCheat(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
     Pr4_ScriptHook(fs, Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
     Pr4_IntFrame(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
     Pr4_PoketchHook(fs, Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
@@ -2174,6 +2364,7 @@ void PortRoute4_Frame(FieldSystem *fs) {
         }
         rs.save = sPr4Save;
         PortRouteMap_SetAdapter(&kPortRouteGen4);
+        Pr4_NpcLog(fs, rs.game);
     } else {
         sPr4Fs = NULL;
         rs.event = 1;
@@ -2239,6 +2430,8 @@ void PortRoute4_Frame(FieldSystem *fs) {
 #include "constants/pokegear_card.h"
 #include "party_menu.h"
 #include "application/pokegear/map/pokegear_map_internal.h"
+#include "application/pokegear/radio/radio_internal.h"
+#include "sound_radio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -2503,7 +2696,7 @@ static void Pr4_Fill(PortMap *m) {
                       : MetatileBehavior_IsWaterfall(b) ? 'F'   // a waterfall wall: F:waterfall climbs it from the water in front (the player surfs)
                       : MetatileBehavior_IsWhirlpool(b) ? 'W'   // a whirlpool: F:whirlpool crosses it from the water in front (std_field_whirlpool)
                       : coll                            ? (sPr4Lava[z][x] ? 'L' : '#')
-                      : MetatileBehavior_IsSurfableWater(b) ? '~'
+                      : MetatileBehavior_IsSurfableWater(b) && b != 115 ? '~'   // 115 (0x73): a bridge over water (flagged surfable, walked above it: Route 26's pier, height 48 vs 8)
                       : MetatileBehavior_IsTallGrass(b) || MetatileBehavior_IsVeryTallGrass(b) ? ','
                                                                                                 : '.';
             if (MetatileBehavior_IsRockClimbNorthSouth(b)) {
@@ -2513,6 +2706,15 @@ static void Pr4_Fill(PortMap *m) {
             }
             if (c->kind == 'F') {
                 c->flags |= PORT_MAP_FALL;
+            }
+            if (MetatileBehavior_StopSliding(b)) {
+                c->slide = PORT_MAP_ARROW;   // (a stop tile: ihc 4)
+                c->ihc = 4;
+            }
+            if (MetatileBehavior_IsSlideNorth(b) || MetatileBehavior_IsSlideSouth(b) || MetatileBehavior_IsSlideWest(b) || MetatileBehavior_IsSlideEast(b)) {
+                // an arrow tile (Viridian Gym): the planner's slide edge with its own direction (route_slide.c PortRouteSlide_End)
+                c->slide = PORT_MAP_ARROW;
+                c->ihc = MetatileBehavior_IsSlideNorth(b) ? 0 : MetatileBehavior_IsSlideSouth(b) ? 1 : MetatileBehavior_IsSlideWest(b) ? 2 : 3;
             }
             if (MetatileBehavior_IsIce(b)) {
                 fx32 h0 = sPr4H[z][x];
@@ -2579,6 +2781,7 @@ static void Pr4_Fill(PortMap *m) {
             // a mat, ladder or stairs that needs the key held on it: type 7 (route_map.c: on it, or the step from the one side
             // that keeps the press); a door or a tile with no behavior: 0, the Gen 5 "any side" class
             o->type = o->dir != 0 ? 7 : 0;
+            o->stand = o->dir != 0;   // (Ice Path B3F's 24,12: the G:X,Z that ends on it presses the key, the warp fires)
         }
         for (i = 0; ev->coord_events != NULL && i < (int)ev->num_coord_events && m->ntrig < 64; i++) {
             const CoordEvent *g = &ev->coord_events[i];
@@ -2633,8 +2836,8 @@ static void Pr4_Fill(PortMap *m) {
         o->id = (int)MapObject_GetID(obj);
         o->x = (int)MapObject_GetXCoord(obj);
         o->z = (int)MapObject_GetZCoord(obj);
-        o->x0 = (int)MapObject_GetInitialX(obj);
-        o->z0 = (int)MapObject_GetInitialZ(obj);
+        o->x0 = (int)MapObject_GetPreviousXCoord(obj);   // the tile it steps from, as sub_02060BFC holds it with the current one; MovePersonFacing's sub_02060F78 resets it, so a script-moved actor leaves no ghost on its spawn tile
+        o->z0 = (int)MapObject_GetPreviousZCoord(obj);
         o->code = (int)MapObject_GetSpriteID(obj);
         o->move = (int)MapObject_GetMovement(obj);
         o->nocoll = MapObject_GetFlagsBitsMask(obj, MAPOBJECTFLAG_UNK18) ? 1 : 0;   // Platinum's MAP_OBJ_STATUS_18 bit
@@ -2642,7 +2845,50 @@ static void Pr4_Fill(PortMap *m) {
     m->ok = 1;
 }
 
-static const PortRouteAdapter kPortRouteGen4 = {"gen4", Pr4_Fill, Pr4_ZoneAt};
+// HeartGold's twin of the Platinum Pr4_TileInfo above: the behaviour byte, the collision bit and the blocked directions (no names)
+static void Pr4_TileInfo(int x, int z, char *buf, int n) {
+    static const char kDir[4] = {'U', 'D', 'L', 'R'};
+    u16 a = 0;
+    u8 b;
+    char ex[5] = "", en[5] = "";
+    int d, i = 0, j = 0;
+
+    if (!Pr4_Attr(x, z, &a)) {
+        snprintf(buf, (size_t)n, "no tile data");
+        return;
+    }
+    b = (u8)(a & 0xff);
+    for (d = 0; d < 4; d++) {
+        if (_020FD4CC[d](b)) {
+            ex[i++] = kDir[d];
+        }
+        if (_020FD4BC[d](b)) {
+            en[j++] = kDir[d];
+        }
+    }
+    snprintf(buf, (size_t)n, "behavior 0x%02x%s%s%s%s%s%s", b, (a >> 15) & 1 ? " collision" : "", i ? " no-leave-" : "", ex,
+             j ? " no-enter-" : "", en, "");
+}
+
+// G:cans: the Vermilion Gym's switch cans are the BG events of the same numbers (gymmick_init.c PlaceVermilionGymSwitches)
+static int Pr4_Cans(int *first, int *second) {
+    Gymmick *g;
+    GymmickUnion *d;
+
+    if (sPr4Fs == NULL) {
+        return 0;
+    }
+    g = Save_GetGymmickPtr(FieldSystem_GetSaveData(sPr4Fs));
+    if (g == NULL || Save_Gymmick_GetType(g) != GYMMICK_VERMILION) {
+        return 0;
+    }
+    d = Save_Gymmick_AssertMagic_GetData(g, GYMMICK_VERMILION);
+    *first = d->vermilion.switches[0];
+    *second = d->vermilion.switches[1];
+    return 1;
+}
+
+static const PortRouteAdapter kPortRouteGen4 = {"gen4", Pr4_Fill, Pr4_ZoneAt, .tileInfo = Pr4_TileInfo, .cans = Pr4_Cans};
 
 // The pilot's S, Py and Pn. The field menu is the touch screen's icons (overlay 27): FieldSystem_ShouldDrawStartMenuIcon
 // says which of the 7 places (START_MENU_ICON_*: two columns, 0-3 and 4-6) are shown, fs->unkD3 is the cursor as an index
@@ -2720,7 +2966,10 @@ void PortRoute4_StartMenu(FieldSystem *fs) {
     m->saveSlot = shown[START_MENU_ICON_SAVE] ? Pr4_MenuSlot(START_MENU_ICON_SAVE) : -1;
     m->pokeSlot = shown[START_MENU_ICON_POKEMON] ? Pr4_MenuSlot(START_MENU_ICON_POKEMON) : -1;   // F:fly
     m->pokeKey = Pr4_MenuKey(cur, START_MENU_ICON_POKEMON, shown);
-    m->bagSlot = -1;   // (F:teach: not yet)
+    m->bagSlot = shown[START_MENU_ICON_BAG] ? Pr4_MenuSlot(START_MENU_ICON_BAG) : -1;   // F:teach
+    m->bagKey = Pr4_MenuKey(cur, START_MENU_ICON_BAG, shown);
+    m->gearSlot = shown[START_MENU_ICON_POKEGEAR] ? Pr4_MenuSlot(START_MENU_ICON_POKEGEAR) : -1;   // F:radio
+    m->gearKey = Pr4_MenuKey(cur, START_MENU_ICON_POKEGEAR, shown);
     m->onSave = cur == START_MENU_ICON_SAVE;
     m->key = Pr4_MenuKey(cur, START_MENU_ICON_SAVE, shown);
     m->vblank = OS_GetVBlankCount();
@@ -2766,6 +3015,28 @@ void PortRoute4_FieldMenu(const FieldMenuManager *menuManager, int kind, int ans
     }
 }
 
+// A script's touch-screen menu of 2..8 items (ov27_0225CA98, the field menu app: the shrine's quiz, any MenuExec list with the
+// touch buttons), the same gPortRouteList* as PortRoute4_FieldMenu: kind 1 each frame it takes keys (the item count and the
+// cursor's row; the app moves it with up / down), kind 0 when A answers (the row).
+void PortRoute4_TouchMenu(int count, int row, int kind, int answer) {
+    static int sAge;
+
+    if (kind == 0) {
+        gPortRouteList = 0;
+        gPortRouteListResult = answer;
+        sAge = 0;
+        return;
+    }
+    if (sAge < 3) {   // the pilot's pulse key that closed the question's text is still down: the menu's first frames ignore A / B
+        sAge++;
+        gSystem.newKeys &= ~(PAD_BUTTON_A | PAD_BUTTON_B);
+    }
+    gPortRouteList = 1;
+    gPortRouteListCount = count;
+    gPortRouteListRow = row;
+    gPortRouteListHigh = 0;
+}
+
 // touch_save_app.c, after Field_SaveGameNormal (the write, synchronous)
 void PortRoute4_Saved(void) {
     if (sPr4Save >= 0) {
@@ -2784,6 +3055,11 @@ static void Pr4_FlySlot(FieldSystem *fs) {
     int n = Party_GetCount(party), i, m;
 
     gPortRouteFlySlot = gPortRouteFlyMove = -1;
+    for (i = 0; i < 6; i++) {   // F:teach: species and moves (the party's slot, no egg check)
+        for (m = 0; m < 5; m++) {
+            gPortRouteParty[i][m] = i >= n ? 0 : (int)GetMonData(Party_GetMonByIndex(party, i), m == 0 ? MON_DATA_SPECIES : MON_DATA_MOVE1 + m - 1, NULL);
+        }
+    }
     for (i = 0; i < n && gPortRouteFlySlot < 0; i++) {
         Pokemon *mon = Party_GetMonByIndex(party, i);
 
@@ -2797,6 +3073,32 @@ static void Pr4_FlySlot(FieldSystem *fs) {
                 break;
             }
         }
+    }
+}
+
+// bag_app_main.c Bag_Main (pokeheartgold-route.patch), each frame it runs: F:teach's Bag. phase 1 the list takes keys (the cursor
+// cursorPos: the game's BagAppCursorPos, 8-13 the six cells, two columns by three rows), 2 an item's menu (menuCursor, menuMask: its
+// entries; the first is Use for a TM), 0 another state. The pocket's items in list order, the first 128.
+void PortRoute4_Bag(int phase, int state, int pocketId, int cursorPos, int scroll, int count, const u16 *slots, int menuCursor, int menuMask) {
+    PortRouteBag *b = &gPortRouteBag;
+    int i;
+
+    b->vblank = OS_GetVBlankCount();
+    b->alive = 1;
+    b->phase = phase;
+    b->result = state;   // the game's BAG_APP_STATE_* (the log)
+    b->pocket = pocketId;
+    b->count = count;
+    b->scroll = scroll;
+    b->cell = cursorPos >= 8 && cursorPos <= 13 ? cursorPos - 8 : -1;
+    b->index = b->cell >= 0 ? scroll + b->cell : -1;
+    for (i = 0; i < count && i < 128; i++) {
+        b->items[i] = slots[2 * i];
+    }
+    b->menuLive = phase == 2;
+    b->menuCursor = menuCursor;
+    for (i = 0; i < 4; i++) {
+        b->menuActions[i] = (menuMask >> i) & 1 ? i : -1;
     }
 }
 
@@ -2829,6 +3131,40 @@ void PortRoute4_PartyMenu(PartyMenu *pm, int contextMenu) {
         l->menuVblank = OS_GetVBlankCount();
 
     }
+}
+
+// pokegear_main.c Pokegear_Main, every frame of the Pokegear: its app, whether the cursor is on the app buttons and which one
+void PortRoute4_Gear(PokegearAppData *pokegearApp, int state) {
+    PortRouteGear *g = &gPortRouteGear;
+    PokegearCursorManager *cm = pokegearApp->cursorManager;
+
+    g->vblank = OS_GetVBlankCount();
+    g->app = pokegearApp->app;
+    g->inZone = pokegearApp->cursorInAppSwitchZone;
+    g->button = -1;
+    if (cm != NULL && cm->lastCursor != NULL && cm->lastCursor->grid != NULL) {
+        g->button = cm->lastCursor->grid[cm->lastCursor->cursorPos].appId;
+    }
+    if (state == 1 || state == 12) {   // POKEGEAR_APP_MAIN_STATE_TEARDOWN, _QUIT
+        g->vblank = 0;
+    }
+}
+
+// pokegear_radio.c PokegearRadio_MainTask_InputLoop, each frame the radio app takes input (the cursor is the tuning dial's, in pixels
+// over the dial of radius 52 centred 128,92; the game's own Radio_GetTunedStationID says the station and its signal)
+void PortRoute4_Radio(PokegearRadioAppData *radioApp) {
+    PortRouteGear *g = &gPortRouteGear;
+    u8 signal = 0;
+    u8 station = Radio_GetTunedStationID(radioApp, radioApp->cursorX, radioApp->cursorY, &signal);
+
+    g->radioVblank = OS_GetVBlankCount();
+    g->cx = radioApp->cursorX;
+    g->cy = radioApp->cursorY;
+    g->station = station;
+    g->signal = signal;
+    g->active = radioApp->stationActive;
+    g->selection = radioApp->stationSelection;
+    g->seq = SndRadio_GetSeqNo();
 }
 
 // fly_map.c (the Pokegear's map in its fly mode), each frame it takes input and each frame of a flypoint's context menu (A takes
@@ -2979,6 +3315,25 @@ int PortRoute4_BattleMove(BattleSystem *battleSys, int battler, int input, const
         fprintf(stderr, "pilot: battle move: no usable move hurts battler %d: slot %d stays\n", target, input - 1);
     }
     return input;
+}
+
+// The double battle's target menu (battle_input.c BattleInput_CursorMove_TargetMenu, the first key press shows its cursor; the Platinum
+// half's twin): the game puts the cursor on the button it saved at the last pick, whether or not that Pokemon is still there. After
+// the pilot's turn that picked an opponent who has since fainted, that button is blank, A does nothing on it and the menu waits for
+// ever (the Rocket hideout's two-grunt multi battle, third turn). With the pilot on, a saved button without a Pokemon is not
+// restored: the game's own start (the first valid target) is used, as on a first pick. button: 0..3 a target slot, 4 the cancel
+// button (kept). present: the four slots' flags (the menu's moveRange: the move reaches a Pokemon that is there).
+int PortRoute4_TargetCursorKeep(int button, const u8 *present) {
+    if (getenv("BWPORT_PILOT") == NULL) {
+        return 1;
+    }
+    fprintf(stderr, "pilot: target menu: saved button %d, reachable %d%d%d%d at V-blank %u\n", button, present[0], present[1], present[2],
+            present[3], (unsigned)OS_GetVBlankCount());
+    if (button < 0 || button > 3 || present[button] == 1) {
+        return 1;
+    }
+    fprintf(stderr, "pilot: target menu: saved button %d has no Pokemon, cursor restarts on a present one\n", button);
+    return 0;
 }
 
 // The test cheats (docs/platinum.md "Test cheats"; the same switches): side 0 (BattleSystem_GetFieldSide) is the player's.
@@ -3341,20 +3696,50 @@ static void Pr4_AppCheat(FieldSystem *fs, int free) {
     fprintf(stderr, "test: app cheat %s at V-blank %u\n", e, (unsigned)OS_GetVBlankCount());
 }
 
+// The crash sweep's debug warp (tools/hg_sweep.py, docs/hgss.md "Crash sweep"; crash finding only, never in a route or a
+// library save): BWPORT_HG_WARP=MAP:X:Y[:END]. At the first frame the field is free the player is warped to MAP at tile X,Y
+// (global tile coordinates, as a warp event's) by the script command's warp (ScrCmd_Warp's CallTask_ScriptWarp: leave the
+// overworld, the map change, restore it; warpId -1 = the coordinates), called from a field task of ours as a script's task
+// would. (sub_020538C0 is Fly's: its landing task crashes on the pin, ov02_02249444's raw +0x40.) From then on each map the
+// free player stands in is logged, and at V-blank END (0: never) the exe exits 0. BWPORT_HG_WARP_LOG=FILE gets the lines
+// (`warp F Z`, `zone Z X Y F`, `pos F X Z in|off`, `end F`), unbuffered.
+static int sPr4WarpMap = -1, sPr4WarpX, sPr4WarpY, sPr4WarpState;   // -1: no warp (BWPORT_HG_WARP=-1 or unset)
+static int sPr4WarpDir = DIR_SOUTH, sPr4WarpDone, sPr4Landed;   // the facing it lands with; its task is over; the free player stood on MAP (the interaction sweep starts then)
+
+void HgCov_Dump(void);   // port/game/hg_cov.c: the functions reached so far to BWPORT_HG_COV (-Dhgss_cov=true builds)
+
+static BOOL Pr4_WarpTask(TaskManager *taskManager) {
+    if (sPr4WarpState++ == 0) {
+        CallTask_ScriptWarp(taskManager, (u32)sPr4WarpMap, -1, sPr4WarpX, sPr4WarpY, sPr4WarpDir);
+        return FALSE;
+    }
+    sPr4WarpDone = 1;
+    return TRUE;   // the warp's task has ended (TaskManager_Call runs it before this one again)
+}
+
 // The pilot's X: cheats (port/include/port_route_cheat.h; tokens X:money X:item X:mon X:badge X:work X:flag X:heal of port/src/route_test.c,
 // as Gen 5s PortStory_Cheat: the pilot queues one in gPortRouteCheat, this runs it on the next frame
 // the field is up, with the game's own functions on the save (money, bag, party, trainer badges, vars and flags), logs one "cheat:" line
 // and sets done. Test-only, like the battle cheat; a route leg uses it only as a stand-in the brief names. X:mon:SPECIES:LEVEL[:LEAD[:MOVE]]
 // adds the Pokemon (GiveMon: the party, the dex), the lead flag swaps it to slot 0, MOVE is set as its move slot 0 (Pr4_FlySlot then
-// finds a Fly user). The story-moving kinds R:script and X:warp have no HG consumer: refused (done = 2), never silently skipped.
-static void Pr4_RouteCheat(FieldSystem *fs, int up) {
+// finds a Fly user). X:warp:ZONE:X:Y[:DIR] is the sweep's map change below (CallTask_ScriptWarp from a field task, when the field is
+// free; done when it has landed). X:lv:SLOT:LEVEL sets a party member's level (experience, stats, full HP: a seam save's party).
+// R:script has no HG consumer: refused (done = 2), never silently skipped.
+static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
     PortRouteCheat *c = &gPortRouteCheat;
     SaveData *save = fs->saveData;
     PlayerProfile *prof;
     Party *party;
     int ok, n;
 
-    if (!c->pending || !up) {
+    if (c->after == 1 && up && freeNow && sPr4WarpDone) {   // X:warp landed
+        fprintf(stderr, "cheat: warp landed on map %d at %d,%d\n", (int)fs->location->mapId, (int)PlayerAvatar_GetXCoord(fs->playerAvatar),
+                (int)PlayerAvatar_GetZCoord(fs->playerAvatar));
+        c->after = 0;
+        c->done = 1;
+        return;
+    }
+    if (!c->pending || !up || (c->kind == PORT_CHEAT_WARP && !freeNow)) {
         return;
     }
     c->pending = 0;
@@ -3410,33 +3795,40 @@ static void Pr4_RouteCheat(FieldSystem *fs, int up) {
         HealParty(party);
         fprintf(stderr, "cheat: party healed (HP, status, PP), party %d\n", (int)Party_GetCount(party));
         break;
+    case PORT_CHEAT_LEVEL:   // X:lv:SLOT:LEVEL
+        if (c->a < 0 || c->a >= Party_GetCount(party) || c->b < 1 || c->b > 100) {
+            fprintf(stderr, "cheat: lv slot %d level %d out of range (party %d)\n", c->a, c->b, (int)Party_GetCount(party));
+            c->done = 2;
+            return;
+        } else {
+            Pokemon *mon = Party_GetMonByIndex(party, c->a);
+            u32 exp = GetMonExpBySpeciesAndLevel((int)GetMonData(mon, MON_DATA_SPECIES, NULL), c->b);
+            u32 hp;
+
+            SetMonData(mon, MON_DATA_EXPERIENCE, &exp);
+            CalcMonLevelAndStats(mon);
+            hp = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+            SetMonData(mon, MON_DATA_HP, &hp);
+            fprintf(stderr, "cheat: party slot %d set to level %d, HP %u\n", c->a, (int)GetMonData(mon, MON_DATA_LEVEL, NULL), (unsigned)hp);
+        }
+        break;
+    case PORT_CHEAT_WARP:   // X:warp:ZONE:X:Y[:DIR] (global tile, DIR 0 up 1 down 2 left 3 right): the sweep's map change
+        sPr4WarpMap = c->a;
+        sPr4WarpX = c->b;
+        sPr4WarpY = c->c;
+        sPr4WarpDir = c->d == 0 ? DIR_NORTH : c->d == 2 ? DIR_WEST : c->d == 3 ? DIR_EAST : DIR_SOUTH;
+        sPr4WarpState = 0;
+        sPr4WarpDone = 0;
+        FieldSystem_CreateTask(fs, Pr4_WarpTask, NULL);
+        fprintf(stderr, "cheat: warp to map %d at %d,%d queued\n", c->a, c->b, c->c);
+        c->after = 1;
+        return;
     default:
-        fprintf(stderr, "cheat: kind %d (R:script / X:warp) has no HG consumer: refused\n", c->kind);
+        fprintf(stderr, "cheat: kind %d (R:script) has no HG consumer: refused\n", c->kind);
         c->done = 2;
         return;
     }
     c->done = 1;
-}
-
-// The crash sweep's debug warp (tools/hg_sweep.py, docs/hgss.md "Crash sweep"; crash finding only, never in a route or a
-// library save): BWPORT_HG_WARP=MAP:X:Y[:END]. At the first frame the field is free the player is warped to MAP at tile X,Y
-// (global tile coordinates, as a warp event's) by the script command's warp (ScrCmd_Warp's CallTask_ScriptWarp: leave the
-// overworld, the map change, restore it; warpId -1 = the coordinates), called from a field task of ours as a script's task
-// would. (sub_020538C0 is Fly's: its landing task crashes on the pin, ov02_02249444's raw +0x40.) From then on each map the
-// free player stands in is logged, and at V-blank END (0: never) the exe exits 0. BWPORT_HG_WARP_LOG=FILE gets the lines
-// (`warp F Z`, `zone Z X Y F`, `pos F X Z in|off`, `end F`), unbuffered.
-static int sPr4WarpMap = -1, sPr4WarpX, sPr4WarpY, sPr4WarpState;   // -1: no warp (BWPORT_HG_WARP=-1 or unset)
-static int sPr4WarpDir = DIR_SOUTH, sPr4WarpDone, sPr4Landed;   // the facing it lands with; its task is over; the free player stood on MAP (the interaction sweep starts then)
-
-void HgCov_Dump(void);   // port/game/hg_cov.c: the functions reached so far to BWPORT_HG_COV (-Dhgss_cov=true builds)
-
-static BOOL Pr4_WarpTask(TaskManager *taskManager) {
-    if (sPr4WarpState++ == 0) {
-        CallTask_ScriptWarp(taskManager, (u32)sPr4WarpMap, -1, sPr4WarpX, sPr4WarpY, sPr4WarpDir);
-        return FALSE;
-    }
-    sPr4WarpDone = 1;
-    return TRUE;   // the warp's task has ended (TaskManager_Call runs it before this one again)
 }
 
 // BWPORT_HG_SCRIPT=ID[:FROM] (test only, off by default; tools/hg_app_sweep.py): the first free field frame at or after V-blank
@@ -4033,17 +4425,72 @@ static void Pr4_TouchYesNo(FieldSystem *fs) {
     }
 }
 
+// BWPORT_NPCLOG=1 (the map loading A/B): "npc: GAME id:x,z ... (V-blank N)", every object but the player by its grid
+// tile, each time one of them moves, comes or goes
+static void Pr4_NpcLog(FieldSystem *fs, const char *game) {
+    static int sOn = -1;
+    static unsigned sLast;
+    static char line[4096];
+    LocalMapObject *self, *obj;
+    s32 idx = 0;
+    int n = 0;
+    unsigned h = 2166136261u;
+
+    if (sOn < 0) {
+        const char *e = getenv("BWPORT_NPCLOG");
+
+        sOn = e != NULL && e[0] == '1';
+    }
+    if (!sOn || fs->mapObjectManager == NULL || fs->playerAvatar == NULL) {
+        return;
+    }
+    self = PlayerAvatar_GetMapObject(fs->playerAvatar);
+    while (n < (int)sizeof(line) - 40 && MapObjectManager_GetNextObjectWithFlagFromIndex(fs->mapObjectManager, &obj, &idx, MAPOBJECTFLAG_ACTIVE)) {
+        if (obj == self) {
+            continue;
+        }
+        n += snprintf(line + n, sizeof(line) - n, " %u:%d,%d", (unsigned)MapObject_GetID(obj), (int)MapObject_GetXCoord(obj), (int)MapObject_GetZCoord(obj));
+    }
+    line[n] = 0;
+    for (n = 0; line[n] != 0; n++) {
+        h = (h ^ (unsigned char)line[n]) * 16777619u;
+    }
+    if (h != sLast) {
+        sLast = h;
+        fprintf(stderr, "npc: %s%s (V-blank %u)\n", game, line, (unsigned)OS_GetVBlankCount());
+    }
+}
+
 void PortSave4_Frame(FieldSystem *fs);   // port/game/save_gen4.c: "Save first" (not a test hook: it runs in every game)
+
+void PortScreen_Map(int map);   // port/src/screen_log.c: the SCREEN line's map and field task (every game)
+void PortScreen_Task(const void *fn, int script);
+
+// The SCREEN line's field part: the map, and the field's task (+ the script's id when the script engine is it)
+static void Pr4_ScreenHook(FieldSystem *fs) {
+    TaskManager *tm = fs->taskman;
+    ScriptEnvironment *env = tm != NULL ? TaskManager_GetEnvironment(tm) : NULL;
+    int script = -1;
+
+    if (fs->location != NULL) {
+        PortScreen_Map((int)fs->location->mapId);
+    }
+    if (tm != NULL && tm->func == Task_RunScripts && env != NULL && env->check == Unk80_10_C_MAGIC) {
+        script = (int)env->activeScriptNumber;
+    }
+    PortScreen_Task(tm != NULL ? (const void *)tm->func : NULL, script);
+}
 
 void PortRoute4_Frame(FieldSystem *fs) {
     static PortRouteState rs = {"HG", 0xffff, 0, 0, 1, -1, -1, 0, 0};
 
     PortSave4_Frame(fs);
+    Pr4_ScreenHook(fs);
 
     PORT_StateHook = PortRoute_StateLine;   // port/src/run_frames.c prints it at the frame cap
     rs.game = Pr4_Game();
     Pr4_AppCheat(fs, Pr4_FieldUp(fs) && !fs->processManager->isPaused && !FieldSystem_TaskIsRunning(fs));
-    Pr4_RouteCheat(fs, Pr4_FieldUp(fs));
+    Pr4_RouteCheat(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->isPaused && !FieldSystem_TaskIsRunning(fs));
     Pr4_Sweep(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->isPaused && !FieldSystem_TaskIsRunning(fs));
     Pr4_ScriptHook(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->isPaused && !FieldSystem_TaskIsRunning(fs));
     Pr4_IntFrame(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->isPaused && !FieldSystem_TaskIsRunning(fs));
@@ -4076,6 +4523,7 @@ void PortRoute4_Frame(FieldSystem *fs) {
         }
         rs.save = sPr4Save;
         PortRouteMap_SetAdapter(&kPortRouteGen4);
+        Pr4_NpcLog(fs, rs.game);
         gPortRouteStoryFill = Pr4_StoryFill;
         PortRouteStory_Frame(rs.game);
     } else {

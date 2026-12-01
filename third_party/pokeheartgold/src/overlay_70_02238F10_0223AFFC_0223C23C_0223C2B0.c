@@ -23,11 +23,11 @@ s32 ov70_0223C2B0(GTSApplicationState *arg0) {
 s32 ov70_0223C2EC(struct GTSApplicationState *arg0);
 
 s32 ov70_0223C2EC(GTSApplicationState *arg0) {
-    void *v0;
+    GTSSpeciesMenuState *v0;
 
     v0 = arg0->speciesMenuState;
-    if (*(s32 *)((u8 *)v0 + 0x24) == 0) {
-        return *(s32 *)((u8 *)v0 + 0x28);
+    if (v0->requirementsActivePanel == 0) {
+        return v0->leftPanelCursorPos;
     }
-    return *(s32 *)((u8 *)v0 + 0x2C) + 4;
+    return v0->rightPanelCursorPos + 4;
 }

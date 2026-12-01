@@ -8,6 +8,7 @@
 #include "gf_3d_render.h"
 #include "gf_gfx_loader.h"
 #include "heap.h"
+#include "overlay_01_021EA6C4.h"
 #include "sys_task.h"
 #include "sys_task_api.h"
 
@@ -21,8 +22,6 @@ struct BuildModelShapes;
 
 struct NARC;
 
-
-void ov01_021EA7E0(BuildModelShapes *shapes);
 
 void AreaDataManager_Free(AreaDataManager **areaDataManager) {
     int i;

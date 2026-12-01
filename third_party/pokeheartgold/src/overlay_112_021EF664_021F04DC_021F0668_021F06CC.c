@@ -8,9 +8,9 @@
 #include "text.h"
 #include "overlay_112_sub_screen.h"
 
-void ov112_021F06CC(Ov112SubScreen *arg0, void *arg1);
+void ov112_021F06CC(Ov112SubScreen *arg0, Ov112SubScreenCard *arg1);
 
-void ov112_021F06CC(Ov112SubScreen *arg0, void *arg1) {
+void ov112_021F06CC(Ov112SubScreen *arg0, Ov112SubScreenCard *arg1) {
     unsigned int new_var;
     u32 sp10;
     String *temp_r0;
@@ -23,13 +23,13 @@ void ov112_021F06CC(Ov112SubScreen *arg0, void *arg1) {
     u8 temp_r0_2;
     u8 temp_r7;
     u8 temp_r7_2;
-    temp_r7 = *((u8 *)(((u8 *)arg1) + 0x28));
-    sp10 = (u32)(*((u16 *)(((u8 *)arg1) + 0x26)));
-    CopyU16ArrayToString(arg0->string, arg1 + 0xA);
+    temp_r7 = arg1->unk28;
+    sp10 = (u32)(arg1->item);
+    CopyU16ArrayToString(arg0->string, arg1->nickname);
     FillWindowPixelBuffer(&arg0->windows[3], 0U);
     AddTextPrinterParameterizedWithColor(&arg0->windows[3], FONT_SYSTEM, arg0->string, 0U, 0U, 0xFFU, 0x10200U, 0L);
     CopyWindowToVram(&arg0->windows[3]);
-    temp_r0 = GetSpeciesName(*((u16 *)(((u8 *)arg1) + 4)), arg0->heapID);
+    temp_r0 = GetSpeciesName(arg1->species, arg0->heapID);
     BufferString(arg0->msgFormat, 0U, temp_r0, 2, 1, 2);
     String_Delete(temp_r0);
     temp_r6 = ReadMsgData_ExpandPlaceholders(arg0->msgFormat, arg0->msgData, 0U, arg0->heapID);
@@ -45,7 +45,7 @@ void ov112_021F06CC(Ov112SubScreen *arg0, void *arg1) {
     AddTextPrinterParameterizedWithColor(&arg0->windows[1], FONT_SYSTEM, temp_r6_2, new_var, 0U, 0xFFU, 0x10200U, 0L);
     CopyWindowToVram(&arg0->windows[1]);
     String_Delete(temp_r6_2);
-    temp_r0_2 = *((u8 *)(((u8 *)arg1) + 8));
+    temp_r0_2 = arg1->unk8;
     if (temp_r0_2 == 0) {
         temp_r4 = NewString_ReadMsgData(arg0->msgData, 1);
         FillWindowPixelBuffer(&arg0->windows[4], 0U);

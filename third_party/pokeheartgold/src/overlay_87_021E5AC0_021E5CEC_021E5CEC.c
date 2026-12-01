@@ -97,11 +97,11 @@ struct PaletteAnimator {
     u8 unk_4F;
 };
 
-BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx, s32);
+BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx);
 
-BOOL ov87_021E5CEC(ScratchOffCardApp *app, s32 arg1, s32 arg2);
+BOOL ov87_021E5CEC(ScratchOffCardApp *app);
 
-BOOL ov87_021E5CEC(ScratchOffCardApp *app, s32 arg1, s32 arg2) {
+BOOL ov87_021E5CEC(ScratchOffCardApp *app) {
     int selectedIdx = app->selectedCardIdxs[app->currentCard - 1];
 
     switch (app->subState) {
@@ -115,7 +115,7 @@ BOOL ov87_021E5CEC(ScratchOffCardApp *app, s32 arg1, s32 arg2) {
         app->subState = 1;
         break;
     case 1:
-        ov87_021E73E0(app, selectedIdx, arg2);
+        ov87_021E73E0(app, selectedIdx);
 
         app->cardScaleFactor.x += 0x100;
         app->cardScaleFactor.y += 0x100;

@@ -77,6 +77,31 @@ typedef struct Ov112IrXfer {
 
 // sizeof(Ov112IrXfer) == 0x40
 
+typedef struct Ov112IrEntry {
+    u32 unk_00; // big-endian on the wire
+    u8 pad_04[0x74];
+    u16 unk_78;
+    u16 unk_7A;
+    u32 unk_7C;
+    u32 unk_80;
+    u8 pad_84[4];
+} Ov112IrEntry;
+
+// sizeof(Ov112IrEntry) == 0x88
+
+// The received Pokewalker header (ov112_021FFAA4.unk_38, 0xD4C bytes), byte-swapped in place by ov112_021E6164.
+typedef struct Ov112IrHeader {
+    u32 unk_00;
+    u32 unk_04;
+    u8 pad_08[2];
+    u16 unk_0A;
+    u8 pad_0C[0x64];
+    u32 unk_70[7];
+    Ov112IrEntry entries[0x18];
+} Ov112IrHeader;
+
+// sizeof(Ov112IrHeader) == 0xD4C
+
 extern Ov112IrState ov112_021FFAA4;
 extern Ov112IrXfer ov112_021FFB24;
 extern Ov112IrLink _021FF9E0;

@@ -10,6 +10,8 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "sys_task.h"
 #include "player_data.h"
+#include "message_format.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct Background;
 
@@ -57,7 +59,7 @@ struct SpriteResourcesHeader;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct StringTemplateArg;
 
@@ -547,14 +549,6 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct StringTemplate {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} StringTemplate;
-
-
 void GXLayers_SwapDisplay(void);
 
 typedef void (*UnkCallback)(void);
@@ -660,7 +654,7 @@ typedef struct {
     int messageEntryID;
     charcode_t *unk_38;
     String *unk_3C;
-    StringTemplate *unk_40;
+    MessageFormat *unk_40;
     int unk_44;
     int unk_48;
 } UnkStruct_ov97_02233DAC;
@@ -682,13 +676,6 @@ typedef struct {
     int unk_04;
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
 
 void *ov74_02231E00(u32 narcID, u32 memberIndex, NNSG2dCharacterData **param2, enum HeapID heapID);
 

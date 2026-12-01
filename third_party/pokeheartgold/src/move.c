@@ -52,7 +52,11 @@ u32 GetMoveTblAttr(MoveTbl *moveTbl, MoveAttr attr) {
     case MOVEATTR_CONTEST_TYPE:
         return moveTbl->contestType;
     default:
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        return 0; // DS returns the table address here; no caller uses it (a 64-bit pointer does not fit)
+#else
         return (u32)moveTbl;
+#endif
     }
 }
 

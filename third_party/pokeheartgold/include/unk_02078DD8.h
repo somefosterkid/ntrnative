@@ -4,6 +4,6 @@
 #include "global.h"
 #include "sys_task.h"
 
-SysTask *sub_02078E28(SysTaskFunc callback, void *param, int priority);
+void sub_02078E28(void *ptr);
 
 #endif // POKEHEARTGOLD_UNK_02078DD8_H

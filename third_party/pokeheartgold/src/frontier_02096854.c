@@ -12,6 +12,8 @@
 #include "frontier_graphics.h"
 #include "overlay_80_field_frontier_dto.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
 
 
 struct OverlayManager;
@@ -61,43 +63,6 @@ typedef struct {
 } UnkStruct_ov104_0223D3B0;
 typedef void (*BattleFrontierSubAppCallback)(void *);
 typedef struct Menu Menu;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 struct BattleFrontier {
     FieldFrontierDTO *fieldData;
     OverlayManager *appMan;
@@ -119,10 +84,10 @@ struct BattleFrontier {
 UnkStruct_ov104_0223C688 *sub_02096864(BattleFrontier *frontier);
 UnkStruct_ov104_0223C634 *sub_02096868(BattleFrontier *frontier);
 
-void sub_02096854(void *arg0, s8 arg1, s16 arg2) {
-    *(s8 *)((u8 *)(*(void **)arg0) + 0x20) = arg1;
-    *(s8 *)((u8 *)arg0 + 0x1E) = 1;
-    *(s16 *)((u8 *)arg0 + 0x20) = arg2;
+void sub_02096854(BattleFrontier *frontier, s8 sceneID, s16 offsetID) {
+    frontier->fieldData->sceneID = sceneID;
+    frontier->changeScript = 1;
+    frontier->offsetID = offsetID;
 }
 
 UnkStruct_ov104_0223C688 *sub_02096864(BattleFrontier *frontier) {

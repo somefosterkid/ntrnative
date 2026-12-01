@@ -152,6 +152,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     MessageLoader *msgLoader;
     u8 *script;
     StringTemplate *strTemplate;
@@ -1210,6 +1211,7 @@ typedef struct PokemonSpriteTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokemonSpriteTemplate;
@@ -1883,7 +1885,7 @@ BOOL FrtCmd_040(FrontierScriptContext *ctx) {
     FrontierScriptManager *scriptMan = ctx->frontierSystem;
     FrontierGraphics *graphics = sub_0209680C(scriptMan->frontier);
     u16 localID = FrontierScript_ReadVar(ctx);
-    u32 offset = FrontierScriptContext_ReadWord(ctx);
+    s32 offset = FrontierScriptContext_ReadWord(ctx);
     UnkStruct_ov104_0223C634 *object = ov80_02239938(scriptMan->frontier, localID);
 
     if (object == 0L) {

@@ -11,6 +11,7 @@
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
 #include "unk_02037C94.h"
+#include "unk_020379A0.h"
 
 struct BgConfig;
 
@@ -122,14 +123,13 @@ enum FadeMode {
 
 void BeginNormalPaletteFade(enum FadeMode mode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 
-BOOL sub_02037B38(u8 syncState, int);
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 
 int ov85_021E9AB0(UnkStruct_ov109_021D5140 *param0, int param1);
 
 int ov85_021E9AB0(UnkStruct_ov109_021D5140 *param0, int param1) {
-    if (sub_02037B38(202, param1)) {
+    if (sub_02037B38(202)) {
         sub_020398D4(0, 0);
         BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_CIRCLE_OUT, FADE_TYPE_CIRCLE_OUT, (((0) << 10) | ((0) << 5) | (0)), 16, 1, HEAP_ID_102);
         param1 = 3;

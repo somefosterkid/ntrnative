@@ -1,14 +1,11 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 
 #include "heap.h"
-#include "unk_struct_ov66_022342_f4.h"
 #include "sys_task.h"
-#include "ppw_lobby.h"
 
-struct PPW_LobbyVipRecord;
-void sub_02010ED0(UnkStruct_ov66_022342F4 *param0);
 
 struct SysTask;
 struct SysTaskQueue;
@@ -17,19 +14,10 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 void SysTask_Destroy(SysTask *task);
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
-void sub_02010F00(SysTask *param0, void *param1);
 
-s32 sub_02013424(s32, s32, s32);
-s32 sub_02013440(s32, s32, s32, s32, s32);
-s32 sub_02013468(s32, s32, s32, s32);
-s32 sub_02013488(s32, s32, s32, s32, s32, s32, s32);
-void sub_02010F34(s32 arg0, s32 arg1, s32 arg2);
-
-void sub_02010ED0(UnkStruct_ov66_022342F4 *param0) {
-    Heap_Free(param0->lobbyVipRecord);
-    param0->lobbyVipRecord = 0L;
+void sub_02010ED0(UnkStruct_02010588 *param0) {
+    Heap_Free(param0->unk_00);
+    param0->unk_00 = NULL;
 }
 
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {
@@ -110,13 +98,13 @@ void sub_02010F00(SysTask *param0, void *param1) {
     SysTask_Destroy(param0);
 }
 
-void sub_02010F34(s32 arg0, s32 arg1, s32 arg2) {
+void sub_02010F34(int arg0, HardwareWindowSettings *arg1, enum DSScreen arg2) {
     if (arg0 == 0) {
-        sub_02013424(arg1, 0, arg2);
+        sub_02013424(arg1, GX_WNDMASK_NONE, arg2);
         return;
     }
-    sub_02013424(arg1, 1, arg2);
-    sub_02013440(arg1, 0x3F, 0, 0, arg2);
-    sub_02013488(arg1, 0, 0, 0, 0, 0, arg2);
+    sub_02013424(arg1, GX_WNDMASK_W0, arg2);
+    sub_02013440(arg1, 0x3F, 0, HW_WINDOW_WND0, arg2);
+    sub_02013488(arg1, 0, 0, 0, 0, HW_WINDOW_WND0, arg2);
     sub_02013468(arg1, 0x20, 0, arg2);
 }

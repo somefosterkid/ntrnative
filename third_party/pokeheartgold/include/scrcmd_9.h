@@ -15,7 +15,7 @@ struct BattleTowerSave;
 #define TOWER_MODE_WIFI_PRACTICE 5
 #define TOWER_MODE_6             6
 
-typedef struct FrontierMon {
+typedef struct BattleTowerMon {
     u16 species : 11;
     u16 form : 5;
     u16 item;
@@ -40,18 +40,18 @@ typedef struct FrontierMon {
     u8 ability;
     u8 friendship;
     u16 nickname[11];
-} FrontierMon;
+} BattleTowerMon;
 
-typedef struct FrontierTrainer {
+typedef struct BattleTowerTrainer {
     u32 index;
     u16 trainerClass;
     u8 filler06[2];
     u16 name[8];
     MailMessage introMessage;
     u8 filler20[0x10];
-    FrontierMon frontierMons[2];
+    BattleTowerMon frontierMons[2];
     u8 fillera0[0x70];
-} FrontierTrainer; // size: 0x110
+} BattleTowerTrainer; // size: 0x110
 
 typedef struct FrontierMultiBattleAllyData {
     u32 otId;
@@ -91,8 +91,8 @@ typedef struct FrontierFieldSystem {
     u8 filler5a[0x13];
     struct BattleTowerSave *towerSave;
     FrontierData *frontierData;
-    FrontierTrainer unk78[2];
-    FrontierTrainer frontierStatTrainers[5];
+    BattleTowerTrainer unk78[2];
+    BattleTowerTrainer frontierStatTrainers[5];
     FrontierMultiBattleAllyData multiBattleAllyData[5];
     u8 unk838[5]; // Related to multi battle allies' replaced items.
     u8 filler83d;

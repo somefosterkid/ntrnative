@@ -14,8 +14,8 @@ diff --git a/lib/spl/src/spl_emit.c b/lib/spl/src/spl_emit.c
 index 4086d63..de911d4 100644
 --- a/lib/spl/src/spl_emit.c
 +++ b/lib/spl/src/spl_emit.c
-@@ -11,4 +11,6 @@
- #include "spl_resource.h"
+@@ -19,4 +19,6 @@
+ #endif
  
 +#include <simulator/sim_g3tag.h> // bw-port: Smooth motion's tags
 +

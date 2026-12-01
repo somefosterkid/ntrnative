@@ -1,4 +1,6 @@
+#include "map_matrix.h"
 #include "global.h"
+#include "save_layout.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -371,7 +373,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -1957,52 +1959,7 @@ typedef struct TradeRoomArgs {
     Pokemon *receivingMon;
 } TradeRoomArgs;
 
-typedef struct MapPropAnimation {
-    NNSG3dAnmObj *animationObj;
-    BOOL loaded;
-    int currentLoop;
-    int animeArchiveID;
-    BOOL paused;
-    void *animationFile;
-    int loopCount;
-    BOOL looping;
-    BOOL reversed;
-    int pastoriaGymButtonGroup;
-} MapPropAnimation;
-
-typedef struct BicycleSlopeAnimation {
-    BOOL loaded;
-    NNSG3dRenderObj *renderObj;
-    MapPropAnimation *animation;
-    int animeArchiveID;
-} BicycleSlopeAnimation;
-
-typedef struct MapPropAnimationManager {
-    NNSFndAllocator allocator;
-    MapPropAnimation animations[16];
-    BicycleSlopeAnimation bicycleSlopeAnimations[2];
-    NARC *animeNARC;
-    NARC *animeListNARC;
-} MapPropAnimationManager;
-
-typedef struct MapPropOneShotAnimationList {
-    MapPropAnimation *list[4];
-    int count;
-} MapPropOneShotAnimationList;
-
-typedef struct MapPropOneShotAnimation {
-    MapPropOneShotAnimationList animations;
-    NNSG3dRenderObj *mapPropRenderObjs[6];
-    MapPropAnimation *currentAnimation;
-    int mapPropModelID;
-    u8 tag;
-    u8 unk35;
-    u16 unk36;
-} MapPropOneShotAnimation;
-
-typedef struct MapPropOneShotAnimationManager {
-    struct MapPropOneShotAnimation items[16];
-} MapPropOneShotAnimationManager;
+typedef struct MapPropAnimationManager MapPropAnimationManager;
 
 typedef struct MapPropMaterialShapeIDsLocator {
     u16 idsCount;
@@ -2183,22 +2140,6 @@ typedef struct MapHeaderData {
     u32 initScripts[64];
     WildEncounters wildEncounters;
 } MapHeaderData;
-
-typedef struct MapMatrixData {
-    u8 height;
-    u8 width;
-    u16 mapHeaderIDs[(30 * 30)];
-    u8 altitudes[(30 * 30)];
-    u16 landDataIDs[(30 * 30)];
-    char modelNamePrefix[16];
-} MapMatrixData;
-
-typedef struct MapMatrix {
-    u8 width;
-    u8 height;
-    u8 matrixID;
-    MapMatrixData data;
-} MapMatrix;
 
 typedef struct PlayerData {
     u16 cyclingGear;

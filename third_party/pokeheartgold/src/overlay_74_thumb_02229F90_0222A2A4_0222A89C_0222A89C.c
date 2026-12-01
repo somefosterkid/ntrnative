@@ -1,10 +1,19 @@
 #include "global.h"
+#include "overlay_74_mystery_gift_menu.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
 #include "font.h"
 #include "msgdata.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
+#include "mystery_gift.h"
+#include "overlay_manager.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "overlay_74_mystery_gift_animation.h"
+#include "overlay_74_mystery_gift_app_data.h"
 
 struct OverlayManager;
 
@@ -58,7 +67,6 @@ struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
-struct StateTransitionMenuOptionTemplate;
 
 struct String;
 
@@ -72,104 +80,17 @@ struct WonderCard;
 
 struct tagDWCWDSData;
 
-typedef enum {
-    DWC_WDS_STATE_IDLE = 0,
-    DWC_WDS_STATE_PROCESS = 1,
-    DWC_WDS_STATE_COMPLETED = 2,
-    DWC_WDS_STATE_FAILED = 3,
-    DWC_WDS_STATE_ERROR = 4
-} DWCWDSState;
-
-typedef struct tagDWCWDSData {
-    u8 ssid[32];
-    u8 wep[32];
-    int wepMode;
-    char apnum[10];
-} DWCWDSData;
-
-typedef struct DWCstInetControl {
-    volatile int ac_state;
-    u16 state;
-    u16 online;
-    u16 dmaNo;
-    u16 powerMode;
-    u8 wontExecuteWDS;
-    DWCWDSState processWDSstate;
-    DWCWDSData nspotInfo;
-
-} DWCInetControl;
-
-typedef enum {
-    DWC_ETYPE_NO_ERROR = 0,
-    DWC_ETYPE_LIGHT,
-    DWC_ETYPE_SHOW_ERROR,
-    DWC_ETYPE_SHUTDOWN_FM,
-    DWC_ETYPE_SHUTDOWN_GHTTP,
-    DWC_ETYPE_SHUTDOWN_ND,
-    DWC_ETYPE_DISCONNECT,
-    DWC_ETYPE_FATAL,
-    DWC_ETYPE_NUM
-} DWCErrorType;
-
 typedef struct ListMenuCursor ListMenuCursor;
 
 void DestroyMsgData(MsgData *loader);
 
-typedef struct ListMenuItem ListMenuItem;
-
-ListMenuItem *ListMenuItems_New(u32 capacity, u32 heapID);
 
 void ListMenuItems_Delete(ListMenuItem *list);
 
-void ListMenuItems_AppendFromMsgData(ListMenuItem *list, const MsgData *loader, u32 bankEntry, u32 index);
-
-typedef struct ListMenu ListMenu;
 
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-typedef struct ListMenuTemplate {
-    const ListMenuItem *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
 
 ListMenu *ListMenuInit(const ListMenuTemplate *template, u16 startListPos, u16 startCursorPos, enum HeapID heapID);
 
@@ -736,107 +657,9 @@ typedef struct PGT {
     GiftData data;
 } PGT;
 
-typedef struct UnkWonderCardSubstruct_104 {
-    u16 title[36];
-    u32 validGames;
-    u16 id;
-    u8 unique : 1;
-    u8 unk_4E_1 : 1;
-    u8 hasWonderCard : 1;
-    u8 savePgt : 1;
-    u8 shareable : 1;
-    u8 fromSharing : 1;
-    u8 : 2;
-    u8 padding_4F;
-} UnkWonderCardSubstruct_104;
-
-typedef struct WonderCard {
-    u16 tag;
-    u16 flag;
-    union { struct { BOOL fixedOT; Pokemon mon; u8 ribbons[10]; } pokemon; Pokemon egg; u32 item; struct { u16 name[12]; u16 totalLevel; u8 partyCount; u8 maxLevel; s8 heightLimit; s8 weightLimit; u8 evolvedPokemon : 1; u8 ubersClause : 1; u8 speciesDupeClause : 1; u8 itemDupeClause : 1; u8 dragonRageClause : 1; } ruleset; int baseDecoration; struct { int kind; int id; } monDecoration; u8 pokewalkerCourse; struct { u8 filler_0[4]; u8 gender : 1; u8 iconId : 7; u8 filler_5[2]; u8 numMons; u16 playerName[8]; u16 leadMonNick[12]; u8 avatarStateBak; u16 mapId; u16 x; u16 y; u32 date; u16 hour; u16 min; u16 unk_40[2]; u16 subjectSpriteId; u16 unk_46; struct { fx32 distance; struct { u16 x; u16 y; u16 z; u16 unused; } angle; u16 perspectiveType; u16 perspective; int unk_10[2]; VecFx32 lookAt; } unk_48; struct { u16 species; u8 form; u8 shiny : 1; u8 gender : 1; } party[6]; } photo; u8 raw[256]; } data;
-    struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104;
-    u16 text[250];
-    u8 shareMax;
-    u16 monIcon[3];
-    u8 shareCount;
-    s32 receiveDate;
-} WonderCard;
-
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
-
 void *OverlayManager_GetData(OverlayManager *appMan);
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 
 enum MysteryGiftAppState {
     MG_APP_STATE_SETUP = 0,
@@ -907,89 +730,9 @@ enum MysteryGiftAppState {
     MG_APP_KEEP_PREVIOUS_STATE = -1,
 };
 
-enum MysteryGiftAnimationStatus {
-    MG_ANIMATION_STATUS_DONE = 0,
-    MG_ANIMATION_STATUS_BEGIN,
-    MG_ANIMATION_STATUS_PROCEED_IMPLOSION
-};
-
-typedef struct MysteryGiftEventData {
-    UnkWonderCardSubstruct_104 header;
-    WonderCard wonderCard;
-} MysteryGiftEventData;
-
-typedef struct MysteryGiftAppData MysteryGiftAppData;
-
-struct MysteryGiftAppData {
-    BgConfig *bgConfig;
-    SaveData *saveData;
-    Options *options;
-    MessageFormat *strTemplate;
-    MsgData *msgLoader;
-    String *string;
-    Window messageBox;
-    Window menuWindows[3];
-    Window wonderCardTitleWindow;
-    int msgBoxPrinterDelay;
-    int textPrinterId;
-    int unused_70;
-    u32 queuedState;
-    ListMenu *listMenu;
-    ListMenuItem *listMenuOptions;
-    int canReceiveGiftStatus;
-    int foundGiftType;
-    int unused_88;
-    struct { u8 header[80]; struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard; } eventData;
-    int wirelessCommsTimeout;
-    int unk_438;
-    int delay;
-    BOOL exitToWondercardsApp;
-    SpriteList *unusedSpriteList;
-    G2dRenderer unusedG2dRenderer;
-    SpriteResourceCollection *unusedSpriteResourceCollections[GF_GFX_RES_TYPE_MAX];
-    SpriteResource *unusedSpriteResources[GF_GFX_RES_TYPE_MAX];
-    SpriteResourcesHeader unusedSpriteResourcesHeader;
-    Sprite *dowloadArrowSprite;
-    int unk_62C;
-    int unk_630;
-    int unk_634;
-    u8 wirelessDistributionBuffer[4096];
-    int receptionMethod;
-    enum MysteryGiftAppState *statePtr;
-    int giftSearchResultDelay;
-    int nasAuthState;
-    u8 *unused_1648;
-    DWCInetControl unk_164C;
-    BOOL unused_16AC;
-    int unk_16B0;
-    int unk_16B4;
-    s8 wifiDistributionBuffer[4096];
-    int unused_26B8;
-    u32 unk_26BC;
-    u32 unk_26C0;
-    u32 unk_26C4;
-    BOOL wifiCommErrored;
-    int wifiCommErrorStringID;
-    int wifiCommErrorCode;
-    DWCErrorType wifiCommErrorType;
-    BOOL wifiExitRequested;
-    void *dwcCallback;
-    Window wifiCommErrorWindow;
-    struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard;
-    void *mainCallback;
-    BOOL cancelSave;
-    void *waitDial;
-    enum MysteryGiftAnimationStatus animationStatus;
-};
-
 void ov74_02235FF8(ListMenu *param0, u32 param1, u8 param2);
 
 typedef enum MysteryGiftAppState (*StateTransitionFuncPtr)(OverlayManager *);
-
-typedef struct StateTransitionMenuOptionTemplate {
-    int textEntryId;
-    StateTransitionFuncPtr stateTransitionFuncPtr;
-} StateTransitionMenuOptionTemplate;
 
 void ov74_0222AA18(OverlayManager *appMan, Window *window, u32 entryId);
 
@@ -1031,9 +774,9 @@ int ov74_0222ADBC(OverlayManager *appMan, Window *window, int textEntryId, enum 
 
 BOOL ov74_0222C2EC(OverlayManager *appMan, enum MysteryGiftAppState *state);
 
-void ov74_0222A89C(OverlayManager *appMan, StateTransitionMenuOptionTemplate *entries, int numEntries, Window *window, u32 msgBoxEntryId);
+void ov74_0222A89C(OverlayManager *appMan, MysteryGiftMenuOption *entries, int numEntries, Window *window, u32 msgBoxEntryId);
 
-void ov74_0222A89C(OverlayManager *appMan, StateTransitionMenuOptionTemplate *entries, int numEntries, Window *window, u32 msgBoxEntryId) {
+void ov74_0222A89C(OverlayManager *appMan, MysteryGiftMenuOption *entries, int numEntries, Window *window, u32 msgBoxEntryId) {
     MysteryGiftAppData *appData = OverlayManager_GetData(appMan);
 
     if (appData->listMenuOptions) {
@@ -1041,18 +784,18 @@ void ov74_0222A89C(OverlayManager *appMan, StateTransitionMenuOptionTemplate *en
     }
 
     appData->listMenuOptions = ListMenuItems_New(numEntries, HEAP_ID_84);
-    appData->msgLoader = NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, (enum NarcId)27, 247, HEAP_ID_84);
+    appData->msgData = NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, (enum NarcId)27, 247, HEAP_ID_84);
 
     for (int i = 0; i < numEntries; i++) {
-        ListMenuItems_AppendFromMsgData(appData->listMenuOptions, appData->msgLoader, entries[i].textEntryId, (u32)entries[i].stateTransitionFuncPtr);
+        ListMenuItems_AppendFromMsgData(appData->listMenuOptions, appData->msgData, entries[i].textEntryId, entries[i].value);
     }
 
-    DestroyMsgData(appData->msgLoader);
+    DestroyMsgData(appData->msgData);
 
     ListMenuTemplate listMenuTemplate = ov74_0223C270;
 
-    listMenuTemplate.choices = appData->listMenuOptions;
-    listMenuTemplate.count = listMenuTemplate.maxDisplay = numEntries;
+    listMenuTemplate.items = appData->listMenuOptions;
+    listMenuTemplate.totalItems = listMenuTemplate.maxShowed = numEntries;
     listMenuTemplate.window = window;
 
     if (appData->listMenu) {

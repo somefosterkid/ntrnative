@@ -21,7 +21,7 @@ s32 ov40_02231700(void) {
     return 0;
 }
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0223169C(void *);
 

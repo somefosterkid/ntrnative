@@ -33,6 +33,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	; File boundary
 	.global _02108804

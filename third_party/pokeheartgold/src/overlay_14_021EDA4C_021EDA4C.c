@@ -35,7 +35,7 @@ s32 ov14_021F04D4(void *, u32);
 #endif
 s32 ov14_021F1128(void *);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F40E8(void *, s32);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 s32 ov14_021F6654(void *, s32);
 s32 ov14_021F685C(void *, s32, s32, s32);
 s32 ov14_021F7AC4(UnkStruct_ov14_boxsys *, s32, s32);
@@ -60,8 +60,8 @@ s32 ov14_021EDA4C(UnkStruct_ov14_boxapp *arg0) {
     r5 = ov14_021F6A14();
     if (r5 != -1) {
         if (ov14_021E6070(arg0, r5, 0xAC, 0) != 0) {
-            void *t = ST(arg0);
-            System_GetTouchNewCoords((s32 *)((u8 *)t + 0x40B8), (s32 *)((u8 *)t + 0x40BC));
+            UnkStruct_ov14_boxsys *t = ST(arg0);
+            System_GetTouchNewCoords(&t->unk_40B8, &t->unk_40BC);
             if (ov14_021E8544(EX(arg0)) == 0) {
                 ov14_021F5EE4(arg0, &ov14_021F7D2C, 4);
             }

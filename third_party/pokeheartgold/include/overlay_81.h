@@ -76,11 +76,11 @@ void ov81_022430B4(void *arg0, MsgData *arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 
 void ov81_0224323C(void);
 
-void ov81_02243298(s32 arg0, s32 arg1);
+void ov81_02243298(void *arg0, s32 arg1);
 
-void ov81_0224335C(s32 arg0, s32 arg1);
+void ov81_0224335C(void *arg0, s32 arg1);
 
-void ov81_02243444(s32 arg0, s32 arg1);
+void ov81_02243444(void *arg0, s32 arg1);
 
 void ov81_0223EBE4(BattleFactoryApp *app);
 void ov81_0223EF5C(BattleFactoryApp *app);

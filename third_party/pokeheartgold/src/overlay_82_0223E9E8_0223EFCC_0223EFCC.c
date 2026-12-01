@@ -59,7 +59,7 @@ void String_Delete(String *string);
 
 void CopyU16ArrayToString(String *dst, const charcode_t *src);
 
-Pokemon *Party_GetMonByIndex(const Party *party, int slot, u32);
+Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 
 u32 GetMonData(Pokemon *mon, int param, void *dest);
 
@@ -107,7 +107,7 @@ void ov82_0223EFCC(BattleHallApp *app, Window *window, u32 x, u32 y, u8 textColo
 void ov82_0223EFCC(BattleHallApp *app, Window *window, u32 x, u32 y, u8 textColor, u8 shadowColor, u8 bgColor, u8 fontID) {
     u16 name[11];
 
-    Pokemon *mon = Party_GetMonByIndex(app->party, 0, x);
+    Pokemon *mon = Party_GetMonByIndex(app->party, 0);
     GetMonData(mon, MON_DATA_SPECIES_NAME, name);
     FillWindowPixelBuffer(window, bgColor);
 

@@ -34,6 +34,16 @@ typedef struct MemoryBlock {
 #define HEAP_HOST_SIZE(size) (size)
 #endif
 
+// A heap block's alignment where a pointer is 8 bytes: the DS's 4 (or -4, from the heap's end) raised to 8, the sign
+// kept, as its blocks hold pointers (MemoryBlock's 16 bytes keep the caller's pointer at the block's alignment). The
+// child heaps, AllocFromHeapInternal's blocks and the NNS allocators of HeapExp_FndInitAllocator; an alignment of 8 or
+// more is as given.
+#if UINTPTR_MAX > 0xFFFFFFFFu
+#define HEAP_HOST_ALIGN(alignment) ((alignment) >= 0 ? ((alignment) < 8 ? 8 : (alignment)) : ((alignment) > -8 ? -8 : (alignment)))
+#else
+#define HEAP_HOST_ALIGN(alignment) (alignment)
+#endif
+
 static HeapInfo sHeapInfo;
 
 static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, s32 alignment);
@@ -133,7 +143,7 @@ static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, 
     if (sHeapInfo.unallocatedHeapID == ptr[child]) {
         NNSFndHeapHandle parentHeap = sHeapInfo.heapHandles[ptr[parent]];
         if (parentHeap != NULL) {
-            void *newHeapAddr = NNS_FndAllocFromExpHeapEx(parentHeap, HEAP_HOST_SIZE(size), alignment);
+            void *newHeapAddr = NNS_FndAllocFromExpHeapEx(parentHeap, HEAP_HOST_SIZE(size), HEAP_HOST_ALIGN(alignment));
             if (newHeapAddr != NULL) {
                 s32 i = FindFirstAvailableHeapHandle();
                 if (i >= 0) {
@@ -193,7 +203,7 @@ static void *AllocFromHeapInternal(NNSFndHeapHandle heap, u32 size, s32 alignmen
 
     OSIntrMode intrMode = OS_DisableInterrupts();
     size += sizeof(MemoryBlock);
-    void *ptr = NNS_FndAllocFromExpHeapEx(heap, size, alignment);
+    void *ptr = NNS_FndAllocFromExpHeapEx(heap, size, HEAP_HOST_ALIGN(alignment));
 
     OS_RestoreInterrupts(intrMode);
     if (ptr != NULL) {
@@ -306,7 +316,7 @@ u32 HeapExp_FndGetTotalFreeSize(enum HeapID heapID) {
 void HeapExp_FndInitAllocator(NNSFndAllocator *pAllocator, enum HeapID heapID, int alignment) {
     if ((u32)heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
-        NNS_FndInitAllocatorForExpHeap(pAllocator, sHeapInfo.heapHandles[index], alignment);
+        NNS_FndInitAllocatorForExpHeap(pAllocator, sHeapInfo.heapHandles[index], HEAP_HOST_ALIGN(alignment));
         return;
     }
 

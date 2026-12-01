@@ -1,0 +1,29 @@
+The port's SCREEN log line (port/src/screen_log.c, docs/screen-log.md): ApplicationManager_New and _Free tell the host which
+application (its main function) is up, so a run's log says where the game is.
+
+--- a/src/overlay_manager.c
++++ b/src/overlay_manager.c
+@@ -6,6 +6,9 @@
+ #include "game_overlay.h"
+ #include "heap.h"
+ 
++void PortScreen_AppNew(const void *man, const void *fn, long ovy); // the port's SCREEN log line (port/src/screen_log.c)
++void PortScreen_AppDelete(const void *man);
++
+ ApplicationManager *ApplicationManager_New(const ApplicationManagerTemplate *template, void *args, const enum HeapID heapID)
+ {
+     ApplicationManager *appMan = Heap_Alloc(heapID, sizeof(ApplicationManager));
+@@ -18,11 +21,13 @@ ApplicationManager *ApplicationManager_New(const ApplicationManagerTemplate *tem
+     appMan->parent = NULL;
+     appMan->child = NULL;
+ 
++    PortScreen_AppNew(appMan, (const void *)appMan->template.main, (long)appMan->template.overlayID);
+     return appMan;
+ }
+ 
+ void ApplicationManager_Free(ApplicationManager *appMan)
+ {
++    PortScreen_AppDelete(appMan);
+     Heap_Free(appMan);
+ }
+ 

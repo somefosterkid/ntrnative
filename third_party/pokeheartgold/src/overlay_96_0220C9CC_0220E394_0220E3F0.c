@@ -18,7 +18,6 @@ Sprite **ov96_021E61D8(PokeathlonCourseData *, s32, struct UnkStruct_ov96_021E9A
 
 s32 ov96_021E64B8(PokeathlonCourseData *);
 
-s32 ov96_021E6670(PokeathlonCourseData *, s32);
 
 s32 ov96_0220D420(UnkStruct_ov96_0220E3F0_6A8 *, BgConfig *, SpriteSystem *);
 
@@ -34,9 +33,11 @@ s32 ov96_0220EE8C(UnkStruct_ov96_0220E3F0 *);
 
 s32 ov96_0220F3FC(UnkStruct_ov96_0220E3F0 *);
 
-s32 ov96_0220F4A0(UnkStruct_ov96_0220E3F0 *);
+void ov96_0220F4A0(UnkStruct_ov96_0220E3F0 *);
 
+#if !(defined(SDK_PORT) || defined(NONMATCHING))
 s32 ov96_0220FA18(u8 (*)[12], PokeathlonCourseData *);
+#endif
 
 s32 ov96_0220FF64(UnkStruct_ov96_0220E3F0_Score *, UnkStruct_ov96_0220E3F0_Entry *);
 
@@ -110,7 +111,7 @@ BOOL ov96_0220E3F0(PokeathlonCourseData *arg0, int unused) {
         if (ov96_021E5F24(arg0) == 0) {
             temp_r0_3 = ov96_021E8A20(PokeathlonCourse_GetDataCopyArea(arg0) + 0x28);
             temp_r0_3->words[7] = (s32)((0xC0FFFFFF & temp_r0_3->words[7]) | (((u32)((((s32)(temp_r4->timer + 0x1E)) / 30) << 0x1A)) >> 2));
-            ov96_0220FA18(temp_r4->hitFlags, arg0);
+            ov96_0220FA18(OV96_HITSYNC_ARG(temp_r4), arg0);
         }
         ov96_0220FF64(&temp_r4->score, temp_r4->entries);
         GfGfx_EngineATogglePlanes(0x10U, 1U);

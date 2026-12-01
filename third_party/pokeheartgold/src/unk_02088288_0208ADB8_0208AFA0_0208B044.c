@@ -57,3 +57,19 @@ void sub_0208B118(PokemonSummary *arg0) {
     FillBgTilemapRect(arg0->bgConfig, 6U, 1U, 0x18U, 0xDU, 6U, 3U, 0x10U);
     ScheduleBgTilemapBufferTransfer(arg0->bgConfig, 6U);
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+// Port body (the DS build keeps the asm): flash-rect fields of PokemonSummary at their real LP64 offsets (DS +0x7C8..+0x7CF).
+s32 sub_0208AFE8(PokemonSummary *summary, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    summary->flashX = arg2;
+    summary->flashY = arg3;
+    summary->flashWidth = arg4;
+    summary->flashHeight = arg5;
+    summary->flashPalette = arg6;
+    summary->restorePalette = arg7;
+    summary->flashBgId = arg1;
+    summary->flashTimer = 0;
+    summary->flashNextState = arg8;
+    return 0;
+}
+#endif

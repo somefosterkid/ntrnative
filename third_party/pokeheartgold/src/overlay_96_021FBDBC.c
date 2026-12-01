@@ -2,10 +2,11 @@
 #include "constants/heap.h"
 #include "heap.h"
 #include "overlay_96_unk_struct_ov96_021_f94a8.h"
+#include "overlay_96_lane_fx.h"
 
 void ov96_021FBDBC(UnkStruct_ov96_021F94A8 *arg0);
 
-void *ov96_021FBE20(s32 param_1, enum HeapID param_2);
+Ov96Digit *ov96_021FBE20(s32 param_1, enum HeapID param_2);
 
 // Counts frames (frameCount) and race time (raceTime: frames while any lane has not finished).
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -49,10 +50,10 @@ s32 ov96_021FBDEC(s32 arg0) {
     return (0x1E * (arg0 / 30)) + ((s32)(0x1E * ((s32)(0xA * (arg0 % 30)) / 30)) / 10);
 }
 
-void *ov96_021FBE20(s32 param_1, enum HeapID param_2) {
-    void *destp;
+Ov96Digit *ov96_021FBE20(s32 param_1, enum HeapID param_2) {
+    Ov96Digit *destp;
 
-    destp = Heap_Alloc(param_2, param_1 * 0x10);
-    MIi_CpuClearFast(0, destp, param_1 * 0x10);
+    destp = Heap_Alloc(param_2, param_1 * sizeof(Ov96Digit));
+    MIi_CpuClearFast(0, destp, param_1 * sizeof(Ov96Digit));
     return destp;
 }

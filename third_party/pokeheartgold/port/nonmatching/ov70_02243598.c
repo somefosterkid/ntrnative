@@ -7,11 +7,11 @@ extern u8 ov70_02245D76[];
 extern u8 ov70_02245D77[];
 extern void sub_02019688(void *a0, int a1, int a2, int a3, int a4);
 extern void ov70_0224190C(void *work, int a);
-extern int ov70_02243458(void *a, int b, int c, int d, int e, int f);
+extern int ov70_02243458(void *a, uintptr_t b, int c, uintptr_t d, int e, uintptr_t f);
 extern void ov70_022434C0(void *work, int a, int b);
 extern int ov70_02242508(int a, int b);
-extern void ov70_02243F00(void *a, int b, int c, int d, int e);
-extern void ov70_02243EB8(void *a, int b, int c, int d);
+extern void ov70_02243F00(void *a, uintptr_t b, uintptr_t c, int d, int e);
+extern void ov70_02243EB8(void *a, uintptr_t b, uintptr_t c, int d);
 extern void ov70_02238F9C(void *sprite, int x, int y);
 
 int ov70_02243598(u8 *work);

@@ -4,13 +4,13 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 
-void ov112_021EF1CC(void);
+void ov112_021EF1CC(void *unused0);
 
 s32 ov112_021EF1F0(PCStorage *arg0, u32 arg1, u32 arg2, void *arg3);
 
 s32 ov112_021EF298(PCStorage *arg0, u32 arg1, u32 arg2, void *arg3);
 
-void ov112_021EF1CC(void) {
+void ov112_021EF1CC(void *unused0) {
     NNS_G2dInitOamManagerModule();
     OamManager_Create(0, 0x7E, 0, 0x20, 0, 0x7E, 0, 0x20, HEAP_ID_154);
 }

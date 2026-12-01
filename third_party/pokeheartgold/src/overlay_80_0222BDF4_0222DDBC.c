@@ -15,6 +15,10 @@
 #include "sprite.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
+#include "particle_system.h"
+#include "frontier_graphics.h"
 
 struct BattleFrontier;
 
@@ -30,9 +34,9 @@ struct G3DPipelineBuffers;
 
 struct Menu;
 
-struct MessageLoader;
+struct MsgData;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct UnkStruct_ov63_0222BCE8_t;
 
@@ -46,75 +50,7 @@ struct UnkStruct_ov63_0222D848_t;
 
 typedef struct BattleFrontier BattleFrontier;
 
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-
-typedef struct MessageLoader MessageLoader;
-
 typedef struct Menu Menu;
-
-typedef struct StringTemplate StringTemplate;
-
-typedef struct FrontierScriptManager FrontierScriptManager;
-
-typedef struct FrontierScriptContext FrontierScriptContext;
-
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-
-typedef struct FrontierMenuManager FrontierMenuManager;
-
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 
@@ -133,30 +69,6 @@ typedef void (*SPLEmitterCallback)(SPLEmitter *emtr);
 typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
 typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
-
-typedef struct ParticleSystem {
-    SPLManager *manager;
-    void *resource;
-    SPLEmitter *lastAddedEmitter;
-    void *heapStart;
-    void *heap;
-    void *heapEnd;
-    void *texAllocFunc;
-    void *palAllocFunc;
-    Camera *camera;
-    VecFx32 sLotoId;
-    u16 cameraFov;
-    u8 pad_32[2];
-    VecFx32 cameraPos;
-    VecFx32 cameraUp;
-    VecFx32 cameraTarget;
-    u32 texKeys[16];
-    u32 plttKeys[16];
-    u8 vramAutoRelease;
-    u8 unused2;
-    u8 id;
-    u8 cameraProjection;
-} ParticleSystem;
 
 SPLEmitter *sub_02015494(ParticleSystem *particleSystem, int resourceID, SPLEmitterCallback callback, void *param);
 
@@ -194,47 +106,11 @@ typedef struct {
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
-typedef struct FrontierGraphics {
-    BgConfig *bgConfig;
-    PaletteData *plttData;
-    BattleFrontier *frontier;
-    G3DPipelineBuffers *g3dPipeline;
-    FrontierParticleSystem *particleSys;
-    UnkStruct_ov63_0222BE18 *unk_14;
-    UnkStruct_ov63_0222BCE8 *unk_18;
-    UnkStruct_ov44_02232914 unk_1C;
-    UnkStruct_ov42_02228EDC *unk_20;
-    UnkStruct_ov63_0222D1C0 *unk_24;
-    UnkStruct_ov63_0222D1C0 *unk_28;
-    UnkStruct_ov63_0222D848 *unk_2C;
-    UnkStruct_ov63_0222D77C *unk_30;
-    SpriteSystem *spriteSystem;
-    SpriteManager *spriteMan;
-    UnkStruct_ov104_0223D3B0_1 unk_3C;
-    ManagedSprite *unk_80[4];
-    void *unk_90;
-    SysTask *unk_94;
-    SysTask *unk_98;
-    SysTask *unk_9C;
-    SysTask *dummyExecuteOnVBlank;
-    UnkStruct_ov104_0223319C unk_A4;
-    UnkStruct_ov104_022331E8 unk_B0;
-    u16 unk_BC;
-    u16 unk_BE;
-    u8 unk_C0;
-    u8 sceneID;
-    u8 unk_C2;
-    u8 pad_C3[1];
-} FrontierGraphics;
-
-
 BOOL FrtCmd_067(FrontierScriptContext *ctx);
 
-struct ItemFieldUseContext;
-typedef struct ItemFieldUseContext ItemFieldUseContext;
-void *ov80_0222DE00(void *fieldSystem);
-void FrontierScriptContext_Pause(ItemFieldUseContext *usageContext, void *param1);
-BOOL FrtCmd_068(ItemFieldUseContext *usageContext);
+BOOL ov80_0222DE00(FrontierScriptContext *ctx);
+void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);
+BOOL FrtCmd_068(FrontierScriptContext *usageContext);
 
 BOOL FrtCmd_067(FrontierScriptContext *ctx) {
     FrontierScriptManager *scriptMan = ctx->frontierSystem;
@@ -248,7 +124,7 @@ BOOL FrtCmd_067(FrontierScriptContext *ctx) {
     return FALSE;
 }
 
-BOOL FrtCmd_068(ItemFieldUseContext *usageContext) {
+BOOL FrtCmd_068(FrontierScriptContext *usageContext) {
     FrontierScriptContext_Pause(usageContext, ov80_0222DE00);
     return 1;
 }

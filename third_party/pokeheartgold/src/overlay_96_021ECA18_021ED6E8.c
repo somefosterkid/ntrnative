@@ -34,13 +34,13 @@ u8 ov96_021ED6F8(PokeathlonCourseData *data, s32 arg1) {
 
 s32 ov96_021E95D8(void *, s32, s32);
 
-void ov96_021ED728(PokeathlonCourseData *arg0, s32 arg1, u8 arg2);
+s32 ov96_021ED728(PokeathlonCourseData *arg0, s32 arg1, u8 arg2);
 
-void ov96_021ED728(PokeathlonCourseData *data, s32 arg1, u8 index) {
+s32 ov96_021ED728(PokeathlonCourseData *data, s32 arg1, u8 index) {
     u8 v0;
 
     v0 = (u8)PokeathlonCourse_GetField3D8_AtIndex(data, index);
-    ov96_021E95D8(PokeathlonCourse_GetGraphicsSystem(data), v0, arg1);
+    return ov96_021E95D8(PokeathlonCourse_GetGraphicsSystem(data), v0, arg1);
 }
 
 int ov96_021ED748(void);
@@ -61,9 +61,9 @@ int ov96_021ED750(void) {
     return 10;
 }
 
-void ov96_021ED754(PokeathlonCourseData *arg0);
+u32 ov96_021ED754(PokeathlonCourseData *arg0);
 
-void ov96_021ED754(PokeathlonCourseData *data) {
+u32 ov96_021ED754(PokeathlonCourseData *data) {
     u8 *v0;
     PokeathlonTally *v1;
 
@@ -78,12 +78,12 @@ void ov96_021ED754(PokeathlonCourseData *data) {
     if (v1 == NULL) {
         GF_AssertFail();
     }
-    MATH_CountPopulation((u32)(v1->pairs[0].word1 << 5) >> 0x14);
+    return MATH_CountPopulation((u32)(v1->pairs[0].word1 << 5) >> 0x14);
 }
 
-void ov96_021ED78C(PokeathlonCourseData *arg0);
+u32 ov96_021ED78C(PokeathlonCourseData *arg0);
 
-void ov96_021ED78C(PokeathlonCourseData *data) {
+u32 ov96_021ED78C(PokeathlonCourseData *data) {
     u8 *v0;
     PokeathlonTally *v1;
 
@@ -98,12 +98,12 @@ void ov96_021ED78C(PokeathlonCourseData *data) {
     if (v1 == NULL) {
         GF_AssertFail();
     }
-    MATH_CountPopulation((u32)(v1->pairs[1].word0 * 0x10) >> 0x14);
+    return MATH_CountPopulation((u32)(v1->pairs[1].word0 * 0x10) >> 0x14);
 }
 
-void ov96_021ED7C4(PokeathlonCourseData *arg0);
+u32 ov96_021ED7C4(PokeathlonCourseData *arg0);
 
-void ov96_021ED7C4(PokeathlonCourseData *data) {
+u32 ov96_021ED7C4(PokeathlonCourseData *data) {
     u8 *v0;
     PokeathlonTally *v1;
 
@@ -118,12 +118,12 @@ void ov96_021ED7C4(PokeathlonCourseData *data) {
     if (v1 == NULL) {
         GF_AssertFail();
     }
-    MATH_CountPopulation((u32)(v1->pairs[0].word1 << 0x11) >> 0x14);
+    return MATH_CountPopulation((u32)(v1->pairs[0].word1 << 0x11) >> 0x14);
 }
 
-void ov96_021ED7FC(PokeathlonCourseData *param_1, s32 param_2);
+void ov96_021ED7FC(PokeathlonCourseData *param_1, u8 *param_2);
 
-void ov96_021ED7FC(PokeathlonCourseData *param_1, s32 param_2) {
+void ov96_021ED7FC(PokeathlonCourseData *param_1, u8 *param_2) {
     u8 *puVar1;
     u8 *puVar2;
     s32 iVar3;
@@ -141,7 +141,7 @@ void ov96_021ED7FC(PokeathlonCourseData *param_1, s32 param_2) {
     }
     iVar3 = 0;
     do {
-        *(u8 *)(param_2 + iVar3) = puVar2[iVar3 + 0xd];
+        param_2[iVar3] = puVar2[iVar3 + 0xd];
         iVar3 = iVar3 + 1;
     } while (iVar3 < 4);
     return;

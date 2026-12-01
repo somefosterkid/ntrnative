@@ -25,6 +25,7 @@
 #include "pokeathlon/pokeathlon_save.h"
 #include "msgdata.h"
 #include "overlay_99.h"
+#include "overlay_99_pokeathlon_course_record.h"
 
 struct Background;
 
@@ -158,17 +159,6 @@ typedef struct PokeathlonCourseRecordSelection {
     BOOL scrolling;
     BOOL pageChanged;
 } PokeathlonCourseRecordSelection;
-
-typedef struct PokeathlonCourseRecord {
-    PokeathlonCourseRecordArgs *args;
-    BgConfig *bgConfig;
-    NARC *narc;
-    enum HeapID heapId;
-    Ov98TextSys *textContext;
-    PokeathlonSpriteContext *spriteContext;
-    ManagedSprite *sprites[26];
-    PokeathlonCourseRecordSelection selection;
-} PokeathlonCourseRecord;
 
 FS_EXTERN_OVERLAY(OVY_98);
 

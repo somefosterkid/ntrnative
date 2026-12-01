@@ -181,6 +181,72 @@ void ac_ch_step(AcoreState *s, int ch) {
   if (s->p01.ch[ch].run || s->p01.ch[ch].tail) s->p01.ch[ch].due++;
 }
 
+/* k steps of one channel with no output wanted (AcoreState.skip_out). What the game can read of a channel is its busy bit (and
+ * the run state behind it); both follow the timer overflows and the sample position only, never the sample values. So the
+ * k steps of ac_ch_run are done as one: the overflows of the whole stretch are counted (the TMR register cannot change inside a
+ * block), the start delay eats the first, each later one fetches a sample, which here is only the position walking on: one-shot
+ * end (busy bit cleared at the last sample, the run ends at the next fetch), loop wrap. Nothing is read from memory, ADPCM is not
+ * decoded and a PSG/noise channel's generator does not run (their output is not made, so nothing that depends on it is exact
+ * afterwards: the caller only skips when nobody hears the output). Enhanced (hq) is not looked at either: its tail and its
+ * interpolation are audio only, the busy bit is cleared at the last fetch in both. A dead channel takes the exact loop. */
+void ac_ch_skip(AcoreState *s, int ch, u64 k) {
+  AC_P01Ch *c = &s->p01.ch[ch];
+  if (k == 0) return;
+  if (!c->run) { /* ended: only Enhanced's tail (the last samples playing out, audio only) is left of it */
+    c->tail = 0;
+    c->due = 0;
+    return;
+  }
+  c->tail = 0;
+  int plain = !c->dead;
+  if (plain && c->fmt != AC_FMT_PSG && c->rep != AC_REPEAT_ONESHOT && c->total <= c->loopstart) plain = 0;
+  if (!plain) {
+    for (u64 i = 0; i < k; i++) {
+      (void)ch_output(s, ch);
+      if (c->run || c->tail) c->due++;
+    }
+    return;
+  }
+  u64 steps = (u64)(c->due > 0 ? c->due : 0) + (k - 1);
+  u64 t = (u64)c->timer + steps * AC_TICKS_PER_SAMPLE;
+  c->due = 1;
+  if (t < 0x10000u) {
+    c->timer = (u32)t;
+    return;
+  }
+  u32 reload = ac_ch_reg16(s, ch, AC_CH_TMR);
+  u64 period = 0x10000u - reload;
+  u64 o = (t - 0x10000u) / period + 1; /* overflows */
+  c->reload = reload;
+  c->timer = (u32)(t - o * period);
+  u64 d = c->delay > 0 ? (u64)c->delay : 0;
+  if (d > o) d = o;
+  c->delay -= (s32)d;
+  u64 f = o - d; /* fetches */
+  if (f == 0 || c->fmt == AC_FMT_PSG) return;
+  u64 avail = c->total > c->pos ? c->total - c->pos : 0;
+  if (c->rep == AC_REPEAT_ONESHOT) {
+    if (avail > 0 && f >= avail) ac_hw_set_busy(s, ch, 0); /* the fetch of the last sample */
+    if (f <= avail) {
+      c->pos += (u32)f;
+    } else { /* the fetch past the end: the channel stops */
+      if (avail > 0) c->pos = c->total;
+      c->run = 0;
+      c->cur = 0;
+      c->due = 0;
+      c->tail = 0;
+    }
+    return;
+  }
+  u64 loop = c->total - c->loopstart;
+  if (f <= avail) {
+    c->pos += (u32)f;
+  } else {
+    u64 rem = f - avail; /* the fetch after the end wraps to the loop start, reads it and moves on */
+    c->pos = c->loopstart + (u32)((rem - 1) % loop) + 1;
+  }
+}
+
 /* k output samples of one channel, each read and then stepped as ac_hw_sample does (ac_state.c's block: channel by channel) */
 void ac_ch_run(AcoreState *s, int ch, s32 *out, int k) {
   AC_P01Ch *c = &s->p01.ch[ch];

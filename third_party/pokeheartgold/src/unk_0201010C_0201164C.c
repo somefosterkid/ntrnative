@@ -1,4 +1,5 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 
@@ -32,9 +33,6 @@ static inline void inline_0201035C_sub(int param0, int param1, int param2, int p
         }
     }
 }
-void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
-void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 static inline void inline_020107D8_sub(int param0, BOOL param1, enum DSScreen screen) {
     if (screen == DS_SCREEN_MAIN) {
         if (GX_IsHBlank()) {
@@ -147,7 +145,7 @@ void sub_020116EC(ScreenFade *param0, const UnkStruct_0200F980 *param1, const Un
 
     sub_020117A0(&v0->unk_00, param1, param0->steps, param0->framesPerStep, param0->screen, param0->hwSettings);
     sub_020117A0(&v0->unk_4C, param2, param0->steps, param0->framesPerStep, param0->screen, param0->hwSettings);
-    sub_02011068(param0->hwSettings, GX_WNDMASK_W0 | GX_WNDMASK_W1, param0->screen, v0->unk_00.unk_44);
+    sub_02011068(param0->hwSettings, (GXWndMask)(GX_WNDMASK_W0 | GX_WNDMASK_W1), param0->screen, v0->unk_00.unk_44);
 
     param0->state++;
 }

@@ -5,21 +5,21 @@
 
 extern TouchscreenHitbox _021038D4;
 
-void sub_0208ADCC(void);
+s32 sub_0208ADCC(void *unused);
 
 extern TouchscreenHitbox _021038AC;
-s32 sub_0208ADDC(void);
+s32 sub_0208ADDC(void *);
 extern TouchscreenHitbox _021038B0;
 s32 sub_0208AE08(PokemonSummary *summary);
 extern TouchscreenHitbox _021038B4;
-s32 sub_0208AE48(void);
-s32 sub_0208AE88(void);
+s32 sub_0208AE48(void *);
+s32 sub_0208AE88(void *);
 
-void sub_0208ADCC(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&_021038D4);
+s32 sub_0208ADCC(void *unused) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&_021038D4);
 }
 
-s32 sub_0208ADDC(void) {
+s32 sub_0208ADDC(void * unused0) {
     s32 v0;
 
     v0 = TouchscreenHitbox_FindRectAtTouchNew(&_021038D4);
@@ -50,7 +50,7 @@ s32 sub_0208AE08(PokemonSummary *summary) {
     return v0;
 }
 
-s32 sub_0208AE48(void) {
+s32 sub_0208AE48(void * unused0) {
     s32 v0;
 
     v0 = TouchscreenHitbox_FindRectAtTouchNew(&_021038D4);
@@ -67,7 +67,7 @@ s32 sub_0208AE48(void) {
     return v0;
 }
 
-s32 sub_0208AE88(void) {
+s32 sub_0208AE88(void * unused0) {
     if (TouchscreenHitbox_TouchNewIsIn(&_021038B4) == 1) {
         return 0;
     }

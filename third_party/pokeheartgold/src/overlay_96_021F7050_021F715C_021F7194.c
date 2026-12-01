@@ -2,16 +2,13 @@
 
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
+#include "overlay_96_sprite_res_man.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_96_021E8228.c (tools/pokehg_abi.py)
 void ov96_021E8228(PokeathlonCourseData *, u32, u32, s32, s32);
 #else
 void ov96_021E8228(PokeathlonCourseData *, u8, u8, s32, s32);
 #endif
-
-void ov96_021EAF78(void *, s32, s32, s32 *, s32 *, s32 *);
-
-void ov96_021EB0A4(void *, s32, s32, s32 *, s32 *);
 
 u32 ov96_021F6060(VecFx32 *, s32, VecFx32 *, s32);
 

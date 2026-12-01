@@ -4,10 +4,10 @@
 
 #include "error_handling.h"
 #include "overlay_96_app_02210C98.h"
+#include "overlay_96_sprite_res_man.h"
 
 void ov96_021E8228(PokeathlonCourseData *data, u32 player, u32 slot, s32 arg3, s32 arg4);
 
-u32 ov96_021EAF8C(void *mapObj);
 
 s32 ov96_02214DBC(Ov96App_02210C98_Unit *unit, Ov96App_02210C98_Mover *mover, s32 action, s32 area);
 

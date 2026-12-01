@@ -183,18 +183,18 @@ extern u8 ov85_021EA4F0;
 void ov85_021E84EC(UnkStruct_ov109_021D0F70 *param0, s32 param1);
 
 void ov85_021E84EC(UnkStruct_ov109_021D0F70 *param0, s32 param1) {
-    u32 *data;
+    UnkStruct_ov109_021D3948 *data;
     u32 uVar1;
     SysTask *pSVar2;
     u32 auStack_18[2];
 
     auStack_18[0] = ((u32 *)&ov85_021EA4F0)[7];
     auStack_18[1] = ((u32 *)&ov85_021EA4F0)[8];
-    data = Heap_AllocAtEnd(HEAP_ID_102, 0xc);
-    *data = (u32)(param0);
+    data = Heap_AllocAtEnd(HEAP_ID_102, sizeof(UnkStruct_ov109_021D3948));
+    data->unk_00 = param0;
     uVar1 = auStack_18[param1];
-    data[1] = param1;
-    data[2] = uVar1;
+    data->unk_04 = param1;
+    data->unk_08 = uVar1;
     pSVar2 = SysTask_CreateOnMainQueue(ov85_021E84A4, data, 0);
     if (pSVar2 == NULL) {
         GF_AssertFail();

@@ -3,18 +3,18 @@
 #include "overlay_112_sprite_app.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov112_021F1488(s32, u16 *, u8, s32);
+s32 ov112_021F1488(Ov112SpriteApp *, u16 *, u8, s32);
 #else
-s32 ov112_021F1488(s32, u16 *, s32, s32);
+s32 ov112_021F1488(Ov112SpriteApp *, u16 *, s32, s32);
 #endif
 
-s32 ov112_021F1548(s32, s32, s32);
+s32 ov112_021F1548(Ov112SpriteApp *, s32, s32);
 
-void ov112_021F1584(s32 arg0, u16 *arg1, s32 arg2, s32 arg3);
+void ov112_021F1584(Ov112SpriteApp *arg0, u16 *arg1, s32 arg2, s32 arg3);
 
 void ov112_021F15CC(Ov112SpriteApp *arg0, u32 arg1, s32 arg2, u32 arg3, enum PrintingMode arg4);
 
-void ov112_021F1584(s32 arg0, u16 *arg1, s32 arg2, s32 arg3) {
+void ov112_021F1584(Ov112SpriteApp *arg0, u16 *arg1, s32 arg2, s32 arg3) {
     s32 v0;
     s32 v1;
     u16 *v2;

@@ -10,6 +10,7 @@
 
 struct ListMenuItem;
 struct ManagedSprite;
+struct Ov108SpriteManager;
 struct MessageFormat;
 struct MsgData;
 struct NNSG2dScreenData;
@@ -43,7 +44,7 @@ typedef struct SafariAreaCustomizer {
     u8 unk_33C[4];                            // 0x33C
     BgConfig *bgConfig;                       // 0x340
     struct TouchscreenListMenuSpawner *listMenuSpawner; // 0x344
-    void *unk_348;                            // 0x348
+    struct Ov108SpriteManager *unk_348;                          // 0x348
     struct SpriteSystem *spriteSystem;        // 0x34C
     struct SpriteManager *spriteManager;      // 0x350
     struct Sprite *unk_354[4];                // 0x354
@@ -84,5 +85,8 @@ typedef struct SafariAreaCustomizer {
 } SafariAreaCustomizer;
 
 // sizeof(SafariAreaCustomizer) == 0x184EC
+
+u8 ov108_021E7700(SafariAreaCustomizer *app, int windowIdx, int stringIdx, int unused);
+void ov108_021E7CD8(SafariAreaCustomizer *app, u32 areaIdx);
 
 #endif // POKEHEARTGOLD_OVERLAY_108_SAFARI_AREA_CUSTOMIZER_H

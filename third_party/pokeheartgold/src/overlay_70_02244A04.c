@@ -5,6 +5,7 @@
 #include "unk_0203170C.h"
 #include "unk_02037C94.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 void ov70_022378C0(s32, s32, s32);
 
@@ -24,12 +25,12 @@ u32 ov70_02244A04(GTSApplicationState *param_1) {
     s32 sVar1;
     u64 uVar2;
 
-    userdata = sub_0202C08C(*(WiFiList **)((u8 *)param_1->playerData + 0x14));
-    sVar1 = Save_SysInfo_GetDwcProfileId(*(SysInfo **)((u8 *)param_1->playerData + 4));
+    userdata = sub_0202C08C(param_1->playerData->wiFiList);
+    sVar1 = Save_SysInfo_GetDwcProfileId(param_1->playerData->systemData);
     if (sVar1 == 0) {
-        Save_SysInfo_SetDwcProfileId(*(SysInfo **)((u8 *)param_1->playerData + 4), *(s32 *)((u8 *)param_1->playerData + 0x34));
+        Save_SysInfo_SetDwcProfileId(param_1->playerData->systemData, param_1->playerData->dwcProfileId);
     }
-    sVar1 = Save_SysInfo_GetDwcProfileId(*(SysInfo **)((u8 *)param_1->playerData + 4));
+    sVar1 = Save_SysInfo_GetDwcProfileId(param_1->playerData->systemData);
     uVar2 = DWC_CreateFriendKey(userdata);
     ov70_022378C0(sVar1, (s32)uVar2, (s32)(uVar2 >> 0x20));
     param_1->currentScreenInstruction = 7;
@@ -93,7 +94,7 @@ s32 ov70_02244A68(GTSApplicationState *arg0) {
 }
 
 s32 ov70_02244B20(GTSApplicationState *arg0) {
-    sub_0203189C(*(SaveData **)((u8 *)arg0->playerData + 0x20), (Unk020317F4 *)&arg0->worldExchangeTrainer);
+    sub_0203189C(arg0->playerData->saveData, (Unk020317F4 *)&arg0->worldExchangeTrainer);
     ov70_02238304(&arg0->worldExchangeTrainer, &arg0->worldExchangeTrainerError);
     arg0->currentScreenInstruction = 0xA;
     arg0->networkTimeoutCounter = 0;

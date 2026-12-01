@@ -144,8 +144,8 @@ typedef struct SpriteResource {
 typedef struct SpriteResourceCollection {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     GfGfxResType type;
 } SpriteResourceCollection;
 

@@ -4,11 +4,33 @@
 #include "global.h"
 
 #include "heap.h"
+#include "sys_task.h"
 #include "screen_fade_internal.h"
 #include "screen_fade_shape_globals.h"
 
 // The per-effect work records of the screen fade (what ScreenFade.data points to for each FadeType family) and the effect parameter
 // tables they are started from. Pointer members, so offsets differ between DS and 64-bit hosts: use the fields, sizeof(T) for allocation.
+
+// Parameters of the rectangle wipes (FadeFunc_06 and family): start/end rectangle bytes, hardware window and plane masks.
+typedef struct WipeRectParam {
+    u8 start[4];
+    u8 end[4];
+    u8 window;
+    u8 inPlanes;
+    u8 outPlanes;
+    u8 isOut;
+} WipeRectParam;
+
+// Parameters of the circle wipe (FadeFunc_42, started by sub_02012DD8).
+typedef struct CircleWipeParam {
+    s16 unk_00;
+    s16 unk_02;
+    int unk_04;
+    u8 unk_08;
+    u8 inPlanes;
+    u8 outPlanes;
+    u8 isOut;
+} CircleWipeParam;
 
 typedef struct UnkStruct_02010318 {
     int unk_00;
@@ -246,5 +268,39 @@ typedef struct UnkStruct_02010D94 {
     UnkStruct_02010EA4 unk_00;
     UnkStruct_02010EA4 unk_4C;
 } UnkStruct_02010D94;
+
+// The wipe effect of the circle wipe (FadeFunc_42): ScreenFade.data points to one of these.
+typedef struct CircleWipe {
+    UnkStruct_02010588 unk_00;
+    int unk_0C;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    int unk_1C;
+    int unk_20;
+    int unk_24;
+    int unk_28;
+    int unk_2C;
+    enum HeapID heapID;
+    int unk_34;
+    int windowID;
+    enum DSScreen screen;
+    int unk_40;
+    HardwareWindowSettings *unk_44;
+    ScreenFadeHBlanks *unk_48;
+} CircleWipe;
+
+void sub_020110DC(ScreenFadeHBlanks *hblanks, UnkStruct_0201076C *param1, enum HeapID heapID);
+void sub_020110F4(ScreenFadeHBlanks *hblank, UnkStruct_0201076C *lines, enum HeapID heapId);
+void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID);
+void sub_02010EC8(UnkStruct_02010588 *param0);
+void sub_02010ED0(UnkStruct_02010588 *param0);
+UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
+void sub_02010F00(SysTask *param0, void *param1);
+void sub_02012DD8(ScreenFade *screen, const CircleWipeParam *param);
+BOOL sub_02012E10(ScreenFade *screen);
+void sub_02012E6C(CircleWipe *wipe, const CircleWipeParam *param, int steps, int framesPerStep, enum DSScreen screen, HardwareWindowSettings *hwSettings, ScreenFadeHBlanks *hblanks, enum HeapID heapID);
+BOOL sub_02012F54(CircleWipe *wipe);
+void sub_020131AC(CircleWipe *wipe);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_FX_H

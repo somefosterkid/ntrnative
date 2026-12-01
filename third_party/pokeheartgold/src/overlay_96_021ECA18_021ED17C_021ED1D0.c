@@ -77,11 +77,10 @@ void ov96_021EC82C(PokeathlonCourseData *course);
 
 Ov96PlayerSlot *ov96_021ECBB8(u32 heapId, ManagedSprite **sprites);
 
-void *ov96_021ED054(u32 heapId, SpriteSystem *spriteSystem, SpriteManager *spriteManager);
+struct Ov96FallSprites *ov96_021ED054(u32 heapId, SpriteSystem *spriteSystem, SpriteManager *spriteManager);
 
 void ov96_021ECAC4(PokeathlonCourseData *course);
 
-void ov96_021EAF94(Ov96SpriteSetElem *elem, u32 param1, u32 param2);
 
 void ov96_021EC2E8(BgConfig *bgConfig);
 

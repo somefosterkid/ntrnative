@@ -766,7 +766,7 @@ typedef struct StringTemplateArg {
 
 BOOL ov74_02236A2C(MysteryGiftAppData *param0);
 
-extern s32 ov74_0223E304;
+#include "overlay_74_mg_wifi_shutdown.h"
 void ov74_02236A54(struct MysteryGiftAppData *arg0, s32 *arg1, s32 arg2);
 
 BOOL ov74_02236A2C(MysteryGiftAppData *param0) {
@@ -793,8 +793,8 @@ BOOL ov74_02236A2C(MysteryGiftAppData *param0) {
 }
 
 void ov74_02236A54(MysteryGiftAppData *arg0, s32 *arg1, s32 arg2) {
-    *(s32 *)(&ov74_0223E304) = 0;
-    *(s32 *)((u8 *)(&ov74_0223E304) + 0xC) = 0;
+    ov74_0223E304.state = 0;
+    ov74_0223E304.nextState = 0;
     *((s32 *)&arg0->unk_16B0) = arg2;
     *arg1 = 0x1012;
 }

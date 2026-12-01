@@ -18,7 +18,7 @@ s32 ov96_021E7D6C(PokeathlonCourseData *, Pokeathlon_UnkSubStruct_B00 *);
 
 s32 ov96_021E7FA8(PokeathlonCourseData *);
 
-s32 ov96_021E8060();
+s32 ov96_021E8060(PokeathlonSave *save);
 
 s32 ov96_021E8084(PokeathlonCourseData *);
 
@@ -55,8 +55,7 @@ void ov96_021E7718(PokeathlonCourseData *data) {
         if (((u32)(((Ov96App_021E7718 *)pokeathlonFieldData)->unk_1D0 << 0x1F) >> 0x1F) != 0) {
             ov96_021E786C(data, PokeathlonSave_dummy2(pokeathlonSave));
             if (Save_VarsFlags_CheckFlagInArray(varsFlags, 0xEFU) == 0) {
-                PokeathlonSave_dummy2(pokeathlonSave);
-                if (ov96_021E8060() != 0) {
+                if (ov96_021E8060(PokeathlonSave_dummy2(pokeathlonSave)) != 0) {
                     Save_VarsFlags_SetFlagInArray(varsFlags, 0xEFU);
                 }
             }
@@ -67,7 +66,7 @@ void ov96_021E7718(PokeathlonCourseData *data) {
     if ((data->args->mode == 0) && (Save_VarsFlags_CheckFlagInArray(varsFlags, 0xF1U) == 0) && (ov96_021E80C4(data) != 0)) {
         Save_VarsFlags_SetFlagInArray(varsFlags, 0xF1U);
     }
-    *(u16 *)((u8 *)data->args + 0xA) = (u16) ((Ov96App_021E7718 *)pokeathlonFieldData)->unk_1D2;
-    *(u16 *)((u8 *)data->args + 8) = amount;
+    data->args->unk_A = (u16) ((Ov96App_021E7718 *)pokeathlonFieldData)->unk_1D2;
+    data->args->unk_8 = amount;
     data->args->filler_A[3] = (u8)((u32)(((Ov96App_021E7718 *)pokeathlonFieldData)->unk_1D0 << 0x1C) >> 0x1E);
 }

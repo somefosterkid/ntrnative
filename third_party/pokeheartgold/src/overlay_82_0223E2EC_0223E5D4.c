@@ -2,6 +2,18 @@
 #include "constants/heap.h"
 #include "gf_gfx_planes.h"
 #include "font.h"
+#include "yes_no_prompt.h"
+#include "save.h"
+#include "options.h"
+#include "pokemon_types_def.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "message_format.h"
+#include "overlay_manager.h"
+#include "message_printer.h"
+#include "msgdata.h"
+#include "pokemon_summary_app.h"
+#include "list_menu_items.h"
 
 struct OverlayManager;
 
@@ -15,7 +27,7 @@ struct BattleHallAppSpriteManager;
 
 struct BgConfig;
 
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 
 struct G2dRenderer;
 
@@ -53,95 +65,10 @@ struct MessageFormat;
 
 struct Window;
 
-typedef struct SaveData SaveData;
-
-typedef struct Options Options;
-
-int Options_GetFrame(const Options *options);
-
-typedef struct NARC NARC;
-
-typedef struct PaletteData PaletteData;
-
-typedef struct Party Party;
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-typedef struct MessageFormat MessageFormat;
 
 void BattleFrontier_SetPartnerInStrTemplate(MessageFormat *template, u32 idx);
 
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
 
 typedef struct BattleHallAppSpriteManager {
     u8 unk_0[4];
@@ -153,27 +80,15 @@ typedef struct BattleHallAppSpriteManager {
 
 typedef struct BattleHallAppSprite BattleHallAppSprite;
 
+void ov82_0223FCB0(BattleHallAppSprite *sprite, BOOL draw);
+
 void BattleHallAppSprite_SetDrawFlag(BattleHallAppSprite *sprite);
 
 void ScheduleBgTilemapBufferTransfer(BgConfig *bgConfig, u8 bgLayer);
 
 void BattleHallApp_DrawMessageBox(Window *window, int frame);
 
-typedef struct FontSpecialCharsContext FontSpecialCharsContext;
-
-typedef struct MsgData MsgData;
-
-typedef struct PokemonSummary PokemonSummary;
-
 u16 sub_0203769C(void);
-
-typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} ListMenuItem;
 
 typedef struct ListMenu2DTemplate {
     ListMenuItem *choices;
@@ -188,7 +103,7 @@ typedef struct ListMenu2DTemplate {
 
 typedef struct ListMenu2D ListMenu2D;
 
-u32 ov82_0223FE18(ListMenu2D *menu);
+YesNoResponse ov82_0223FE18(YesNoPrompt *);
 
 BOOL PlaySE(u16 seqID);
 
@@ -254,7 +169,7 @@ typedef struct BattleHallApp {
     u16 unused3[8];
     BgConfig *bgConfig;
     Window windows[4];
-    ListMenu2D *yesNoMenu;
+    YesNoPrompt *yesNoPrompt;
     u8 unk_90[12];
     Options *options;
     PokemonSummary *monSummary;
@@ -313,7 +228,6 @@ void ov82_0223F834(BattleHallApp *app);
 
 void ov82_0223F948(s32 delay);
 
-void ov82_0223FCB0(BattleHallAppSprite *sprite, void *arg1);
 
 BOOL ov82_0223E5D4(BattleHallApp *app) {
     switch (app->subState) {
@@ -354,7 +268,7 @@ BOOL ov82_0223E5D4(BattleHallApp *app) {
     case MCONFIRM_STATE_PARTNER_IS_CHOOSING:
         ov82_0223F948(0);
         app->openMenuDelay = 0;
-        ov82_0223FCB0(app->monSprite, 0);
+        ov82_0223FCB0(app->monSprite, FALSE);
         ov82_0223FD78(&app->windows[0], Options_GetFrame(app->options));
         ov80_0222A7CC(app->strTemplate, 0);
 
@@ -395,7 +309,7 @@ BOOL ov82_0223E5D4(BattleHallApp *app) {
         app->subState = MCONFIRM_STATE_PROCESS_YES_NO;
         break;
     case MCONFIRM_STATE_PROCESS_YES_NO:
-        switch (ov82_0223FE18(app->yesNoMenu)) {
+        switch (ov82_0223FE18(app->yesNoPrompt)) {
         case 0:
             break;
         case 1:

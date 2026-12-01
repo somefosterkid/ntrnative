@@ -23,7 +23,7 @@ void YesNoPrompt_Reset(YesNoPrompt *menu);
 void ov37_021E78A4(UnkStruct_02095EAC *param0);
 
 extern TouchscreenHitbox _021E7968;
-s32 ov37_021E78C4(void);
+s32 ov37_021E78C4(UnkStruct_02095EAC *);
 
 void ov37_021E784C(UnkStruct_02095EAC *param0, int param1) {
     if (param0->unk_368 != param0->unk_36C) {
@@ -54,7 +54,7 @@ void ov37_021E78A4(UnkStruct_02095EAC *param0) {
     }
 }
 
-s32 ov37_021E78C4(void) {
+s32 ov37_021E78C4(UnkStruct_02095EAC * unused0) {
     if (TouchscreenHitbox_FindRectAtTouchNew(&_021E7968) != -1) {
         return 1;
     }

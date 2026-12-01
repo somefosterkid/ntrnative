@@ -10,7 +10,7 @@ s32 ov40_0223F830(UnkStruct_0208C06C *arg0) {
     return 0;
 }
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0224222C(UnkStruct_0208C06C *param0);
 

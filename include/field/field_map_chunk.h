@@ -166,6 +166,15 @@ struct FieldChunk {
     FieldChunkLoader loader;
     void *container;
     void *context;
+#ifdef SDK_PORT
+    // port/src/map_load.c: a block loaded at once holds its terrain back for the loader calls the DS's streamed read
+    // would still take (terrainHold), then sets terrainLoadDone to what the loader set (terrainDone). Its props are drawn
+    // from the load on, but linked into the prop system's holders (what the game's prop searches walk) only in the call
+    // the DS's setup would link them (propHold: the calls left until then)
+    u16 terrainHold;
+    u8 terrainDone;
+    u8 propHold;
+#endif
 };
 
 

@@ -25,6 +25,12 @@ typedef struct Ov02Field3dEffectDesc {
     u16 *animIds;
 } Ov02Field3dEffectDesc;
 
+// Row of the effect tables ov02_02253264 (12 bytes on the DS): the effect plus the sound effect played with it.
+typedef struct Ov02Field3dEffectSeDesc {
+    Ov02Field3dEffectDesc desc;
+    u16 seqNo;
+} Ov02Field3dEffectSeDesc;
+
 Ov02App_02245E68 *ov02_02245E04(const Ov02Field3dEffectDesc *desc, enum HeapID heapID);
 void ov02_02245E68(Ov02App_02245E68 *effect);
 void ov02_02245ED8(Ov02App_02245E68 *effect, NarcId narcId, u16 *animIds, u8 animCount);

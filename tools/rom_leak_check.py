@@ -785,6 +785,33 @@ def load_public():
     return runs, files
 
 
+SLACK = 8   # a run may hold a listed run's exact bytes plus at most this many more (an extent that moved by a few bytes)
+
+
+def public_lens(public_rows):
+    """{length: {sha1}} of the listed runs (the 2nd column), for allowed_inside()."""
+    out = {}
+    for line in public_rows:
+        f = line.rstrip("\n").split("\t")
+        if len(f) > 2 and f[0] != "file" and not line.startswith("#") and f[1].isdigit():
+            out.setdefault(int(f[1]), set()).add(f[0])
+    return out
+
+
+def allowed_inside(d, lens, public):
+    """What a run's bytes d are if a listed run's exact bytes sit inside d and d is at most SLACK bytes longer (the same
+    host data cut a few bytes wider after a layout change), else "". Strict: all of d but SLACK bytes must hash to a row
+    (sha1 of the listed length, so no new ROM data of that size can hide), SLACK < MINRUN."""
+    import hashlib
+    for ln, shas in lens.items():
+        if ln < len(d) <= ln + SLACK and ln >= MINRUN - SLACK:
+            for s in range(len(d) - ln + 1):
+                h = hashlib.sha1(d[s:s + ln]).hexdigest()
+                if h in shas:
+                    return public[h]
+    return ""
+
+
 # the launcher's table (port/src/launcher_core.c sGames): a row's game code and the sha1 of its ROM, which a build holds only
 # for the games it plays (White's, Black 2's, ... rows have no sha1 without their C)
 GAME_ROM = {"IRBO": "black", "IRAO": "white", "IREO": "black2", "IRDO": "white2", "CPUE": "platinum", "IPKE": "heartgold",
@@ -820,6 +847,7 @@ def package_check(paths, detail=None):
             runs += r
     runs.sort()
     public, public_files = load_public()
+    lens = public_lens(open(PUBLIC_TABLES)) if os.path.exists(PUBLIC_TABLES) else {}
     file_what = {}
     for label, d in _pkg:
         file_what[label] = public_files.get(hashlib.sha256(d).hexdigest(), "")
@@ -827,7 +855,7 @@ def package_check(paths, detail=None):
     rows = []
     for label, off, ln, src, so in runs:
         h = hashlib.sha1(data[label][off:off + ln]).hexdigest()
-        what = public.get(h, "") or file_what[label]
+        what = public.get(h, "") or file_what[label] or allowed_inside(data[label][off:off + ln], lens, public)
         rows.append((label, off, ln, src, so, h, what))
         t = known if what else total
         n, b, longest = t.get(label, (0, 0, 0))

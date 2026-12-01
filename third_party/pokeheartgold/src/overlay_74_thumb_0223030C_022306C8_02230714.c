@@ -56,7 +56,7 @@ typedef struct {
     UnkStruct_ov97_02233674_sub4 unk_0C;
 } UnkStruct_ov97_02233674;
 
-void ov74_0223145C(UnkStruct_ov97_02233674 *param0);
+void ov74_0223145C(void *);
 
 void ov74_02230714(WMPortRecvCallback *param0);
 

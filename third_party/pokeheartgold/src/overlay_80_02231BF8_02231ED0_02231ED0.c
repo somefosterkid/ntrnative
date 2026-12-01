@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "frontier_launch.h"
 #include "pokemon_summary_args.h"
@@ -393,7 +394,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -648,6 +649,7 @@ typedef struct PokepicTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokepicTemplate;
@@ -763,6 +765,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     MsgData *msgLoader;
     u8 *script;
     MessageFormat *strTemplate;

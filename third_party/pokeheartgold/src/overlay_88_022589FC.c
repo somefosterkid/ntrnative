@@ -43,7 +43,7 @@ typedef struct PoketchAnimation_SpriteData {
     NNSG2dAnimBankData *anim;
     enum HeapID heapID;
 } PoketchAnimation_SpriteData;
-BOOL ov88_02258B20(u32 *activeList, u32 taskId);
+void ov88_02258B20(BgConfig **bgConfig);
 typedef struct CounterData CounterData;
 typedef struct CounterGraphics {
     const CounterData *counterData;
@@ -67,7 +67,7 @@ void ov88_02258F60(WiFiPlazaNewsCountdown *countdown, WiFiPlazaNewsDigits *digit
 void ov88_02259104(WiFiPlazaNewsAnimState *animState, WiFiPlazaNewsDigits *digits, WiFiPlazaNewsGraphics *graphics, const UnkStruct_ov66_0223177C *playerList, const WiFiPlazaSystem *plazaSys);
 void ov88_022594E0(WiFiPlazaNewsNameList *nameList);
 void ov88_02259800(WiFiPlazaNewsCaptions *newsCaptions);
-BOOL ov88_02258A64(CounterGraphics *graphics, enum CounterGraphicsTask taskID);
+void ov88_02258A64(WiFiPlazaNewsData *data);
 void ov88_02258A70(WiFiPlazaNewsData *plazaNewsData, const WiFiPlazaSystem *plazaSys);
 
 s32 ov88_02258B34(void *, enum HeapID);
@@ -93,8 +93,8 @@ s32 ov88_022589FC(OverlayManager *man) {
     return 1;
 }
 
-BOOL ov88_02258A64(CounterGraphics *graphics, enum CounterGraphicsTask taskID) {
-    return ov88_02258B20(graphics->activeTasks, taskID);
+void ov88_02258A64(WiFiPlazaNewsData *data) {
+    ov88_02258B20(&data->graphics.bgConfig);
 }
 
 void ov88_02258A70(WiFiPlazaNewsData *plazaNewsData, const WiFiPlazaSystem *plazaSys) {

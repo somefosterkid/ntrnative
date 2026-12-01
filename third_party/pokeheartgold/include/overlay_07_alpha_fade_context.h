@@ -4,9 +4,10 @@
 // AlphaFadeContext: merged by tools/hg/promote.py from 23 m2c local copies (1 variants, base
 // src/overlay_07_022227D8_02222864_02222AC4_02222AC4.c) and 4 accesses; fields at every accessed offset, pads elsewhere.
 
+#include "overlay_07_battle_anim_common.h"
 
 typedef struct AlphaFadeContext {
-    struct { s16 x; s16 y; s32 data[8]; } lerp;
+    XYTransformContext lerp;
     int done;
 } AlphaFadeContext;
 

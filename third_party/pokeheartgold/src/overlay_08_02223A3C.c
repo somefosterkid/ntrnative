@@ -241,8 +241,8 @@ typedef struct SpriteResource {
 typedef struct SpriteResourceCollection {
     ResourceCollection *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     enum SpriteResourceType type;
 } SpriteResourceCollection;
 typedef struct SpriteResourceTable {

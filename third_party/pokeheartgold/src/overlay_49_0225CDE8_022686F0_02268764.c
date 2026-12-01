@@ -3,6 +3,7 @@
 #include "overlay_45_wifi_plaza_api.h"
 
 #include "overlay_49_getters.h"
+#include "ppw_lobby.h"
 
 #include "heap.h"
 #include "overlay_49_unk_struct_ov70_0226_c6f8.h"
@@ -38,11 +39,11 @@ s32 ov49_0225E760(void *, s32);
 
 void *ov49_02268490(enum HeapID, s32, s32, s32);
 
-s32 ov49_02268974();
+u32 ov49_02268974(PPW_LOBBY_TIME_EVENT);
 
-s32 ov49_022689A0();
+u32 ov49_022689A0(PPW_LOBBY_TIME_EVENT);
 
-s32 ov49_022689D4();
+u32 ov49_022689D4(PPW_LOBBY_TIME_EVENT);
 
 s32 ov49_02268A00(UnkStruct_ov70_0226C6F8 *);
 
@@ -74,12 +75,9 @@ UnkStruct_ov70_0226C6F8 *ov49_02268764(enum HeapID heapID, void *arg1) {
     v2->unk_04 = ov49_02259FE8(arg1);
     v2->unk_08 = ov49_02259FF8(arg1);
     v2->unk_0C = ov49_02259FF0(arg1);
-    ov45_0222A3BC(v2->unk_04);
-    v5 = ov49_02268974();
-    ov45_0222A3D4(v2->unk_04);
-    v1 = ov49_022689A0();
-    ov45_0222A3EC(v2->unk_04);
-    v2->unk_10 = ov49_02268490(heapID, v5, v1, ov49_022689D4());
+    v5 = ov49_02268974((PPW_LOBBY_TIME_EVENT)ov45_0222A3BC(v2->unk_04));
+    v1 = ov49_022689A0((PPW_LOBBY_TIME_EVENT)ov45_0222A3D4(v2->unk_04));
+    v2->unk_10 = ov49_02268490(heapID, v5, v1, ov49_022689D4((PPW_LOBBY_TIME_EVENT)ov45_0222A3EC(v2->unk_04)));
     v2->unk_14 = ov49_02268FAC(arg1, heapID);
     v2->unk_18 = ov49_02268A0C(v2->unk_04, v2->unk_08, heapID);
     ov49_02258BEC(v2->unk_0C, v5);

@@ -10,6 +10,7 @@
 #include "message_format.h"
 #include "msgdata.h"
 #include "yes_no_prompt.h"
+#include "font_types_def.h"
 
 enum {
     MART_SUBSCREEN_WIN_ITEM_0, // 0 - 5: the six listed items
@@ -100,7 +101,7 @@ void ov31_0225E700(MartSubScreen *screen);
 
 s32 ov31_0225E774(MartSubScreen *screen);
 
-u32 ov31_0225E948(u32 param_1, s32 param_2);
+BOOL ov31_0225E948(TextPrinterTemplate *template, u16 glyphId);
 
 void ov31_0225EA08(MartSubScreen *screen);
 

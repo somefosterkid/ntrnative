@@ -14,7 +14,11 @@
 #include "pokemon_types_def.h"
 #include "task.h"
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_01_022053EC_02205F00_022062CC.c (tools/pokehg_abi.py)
+u8 ov01_022062CC(FieldSystem *);
+#else
 s32 ov01_022062CC(FieldSystem *);
+#endif
 
 BOOL Task_UseSweetScentInField(TaskManager *taskManager) {
     FieldSystem *fieldSystem;

@@ -3,18 +3,18 @@
 #include "nitro/fs/overlay.h"
 #include "nitro/types.h"
 
-/* type copied from src/unk_02087A78_02087BE8.c:756 (defined in a .c file) */
-typedef struct ApplicationManager ApplicationManager;
 /* type copied from src/unk_02087A78_02087BE8.c:757 (defined in a .c file) */
-typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
+typedef struct ApplicationManager ApplicationManager;
 /* type copied from src/unk_02087A78_02087BE8.c:758 (defined in a .c file) */
+typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
+/* type copied from src/unk_02087A78_02087BE8.c:759 (defined in a .c file) */
 typedef struct ApplicationManagerTemplate {
     OverlayFunc init;
     OverlayFunc main;
     OverlayFunc exit;
     const FSOverlayID overlayID;
 } ApplicationManagerTemplate;
-/* type copied from src/unk_02087A78_02087BE8.c:764 (defined in a .c file) */
+/* type copied from src/unk_02087A78_02087BE8.c:765 (defined in a .c file) */
 struct ApplicationManager {
     ApplicationManagerTemplate template;
     int execState;

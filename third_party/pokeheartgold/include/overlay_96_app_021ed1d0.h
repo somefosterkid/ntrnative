@@ -49,7 +49,7 @@ typedef struct Ov96App_021ED1D0 {
     ManagedSprite *sprites[26];     // [0..4] per-player icon, [5..20] 4 x 4 (ov96_021EC5C0), [21..23] ov96_021EC68C, [24..25] ov96_021EC70C
     Ov96CryTask *cryTaskData;
     Ov96PlayerSlot *playerSlots;    // array of 4, ov96_021ECBB8
-    void *unk_90;                   // ov96_021ED054 object
+    struct Ov96FallSprites *unk_90; // ov96_021ED054 object
     s32 timer;
     s32 cryRunning;
     Ov96RankEntry rank[4];

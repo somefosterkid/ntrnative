@@ -13,7 +13,7 @@
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
 
-s32 ov85_021E943C(void *);
+void ov85_021E943C(void *);
 
 extern WindowTemplate ov85_021EA8D8;
 

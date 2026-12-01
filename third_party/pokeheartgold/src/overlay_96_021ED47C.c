@@ -29,9 +29,9 @@ s32 ov96_021E9C0C(UnkStruct_ov96_021E9A78 *);
 
 s32 ov96_021EC51C(Ov96App_021ED1D0 *);
 
-SysTask *ov96_021ECBF4(Ov96PlayerSlot *);
+void ov96_021ECBF4(Ov96PlayerSlot *);
 
-s32 ov96_021ED09C(void *);
+void ov96_021ED09C(struct Ov96FallSprites *);
 
 s32 ov96_021EE808(void *);
 
@@ -108,9 +108,9 @@ void ov96_021ED5AC(PokeathlonCourseData *data, s32 index, s32 arg2) {
     ov96_021ED524(data, index, arg2, 1);
 }
 
-void ov96_021ED5E0(PokeathlonCourseData *arg0);
+u32 ov96_021ED5E0(PokeathlonCourseData *arg0);
 
-void ov96_021ED5E0(PokeathlonCourseData *data) {
+u32 ov96_021ED5E0(PokeathlonCourseData *data) {
     u8 *v0;
     PokeathlonTally *v1;
 
@@ -125,7 +125,7 @@ void ov96_021ED5E0(PokeathlonCourseData *data) {
     if (v1 == NULL) {
         GF_AssertFail();
     }
-    MATH_CountPopulation((u32)(v1->pairs[0].word1 << 5) >> 0x14);
+    return MATH_CountPopulation((u32)(v1->pairs[0].word1 << 5) >> 0x14);
 }
 
 s32 ov96_021ED618(PokeathlonCourseData *arg0, s32 arg1, s32 arg2);

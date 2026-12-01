@@ -7,7 +7,7 @@
 
 extern s32 _0221F194;
 
-void ov98_0221E8A8(PokeathlonSpriteContext *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void ov98_0221E8A8(PokeathlonSpriteContext *arg0, const s32 *resIds, s32 arg2, s32 arg3, s32 arg4) {
     u32 v4;
     u32 v3;
     s32 vram;
@@ -35,13 +35,13 @@ void ov98_0221E8A8(PokeathlonSpriteContext *arg0, void *arg1, s32 arg2, s32 arg3
     if (v1 > 0) {
         vram = *(s32 *)(&_0221F194 + v2);
         do {
-            SpriteSystem_LoadCharResObj(spriteSystem, spriteManager, NARC_a_1_7_7, fileId, 1, vram, *(s32 *)arg1 + v5);
+            SpriteSystem_LoadCharResObj(spriteSystem, spriteManager, NARC_a_1_7_7, fileId, 1, vram, resIds[0] + v5);
             v5 += 1;
         } while (v5 < v1);
     }
-    SpriteSystem_LoadCellResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)v4, 0, *(s32 *)((u8 *)arg1 + 8));
-    SpriteSystem_LoadAnimResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)v3, 0, *(s32 *)((u8 *)arg1 + 0xC));
-    if (*(s8 *)((u8 *)v0 + 0x14) == -1) {
-        *(s8 *)((u8 *)v0 + 0x14) = SpriteSystem_LoadPlttResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)sub_02074490(), 0, 3, *(s32 *)(&_0221F194 + v2), *(s32 *)((u8 *)arg1 + 4));
+    SpriteSystem_LoadCellResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)v4, 0, resIds[2]);
+    SpriteSystem_LoadAnimResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)v3, 0, resIds[3]);
+    if (arg0->paletteOffset == -1) {
+        arg0->paletteOffset = SpriteSystem_LoadPlttResObj(spriteSystem, spriteManager, NARC_poketool_icongra_poke_icon, (s32)sub_02074490(), 0, 3, *(s32 *)(&_0221F194 + v2), resIds[1]);
     }
 }

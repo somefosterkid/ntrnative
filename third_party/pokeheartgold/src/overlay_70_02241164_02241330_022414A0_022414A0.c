@@ -3,6 +3,7 @@
 #include "overlay_manager.h"
 #include "pokemon.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 PlayerProfile *ov70_0224182C(GTSPokemonListing *);
 
@@ -66,7 +67,7 @@ s32 ov70_022414A0(GTSApplicationState *arg0) {
         arg0->tradeAnimationConfig.tradeType = 1;
         break;
     }
-    arg0->tradeAnimationConfig.options = *(struct Options **)((u8 *)arg0->playerData + 0x24);
+    arg0->tradeAnimationConfig.options = arg0->playerData->options;
     arg0->appMan = OverlayManager_New(&ov70_02245D50, &arg0->tradeAnimationConfig, HEAP_ID_61);
     arg0->appManActive = 1;
     return 2;

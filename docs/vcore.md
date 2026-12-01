@@ -144,7 +144,13 @@ frame before returning, `BWPORT_VCORE_THREADS=0` also turns the engine threads o
 `port/vcore/tools/vcore_same.py` is the check for any speed change: it renders the pieces' emitted and fuzz scenes (seed
 1, 100 each, kept in <scratch>) and the corpus with a reference `vcore_render` (build it from the
 commit you start from, <scratch>) and with the new one, and compares the screens, the 3D layer, the
-VRAM dump and the geometry dump byte for byte.
+VRAM dump and the geometry dump byte for byte. It compares two vcore builds, not vcore with the GPU (that is
+`port/gpu/tools/gpu_compare.py`). A behaviour change moves some outputs by design: its commit lists them in
+`port/vcore/tools/vcore_same_allow.tsv` (the scene's path and sha1, the output, the new output's sha1, the commit, why;
+a DIFF line prints the sha1s), and such a scene passes (ALLOWED) only when its new output hashes to the listed sha1. Any
+other difference still fails, so the merge gate keeps main as its reference. The first rows are 78c0c2475's
+antialiasing rule (`BWPORT_AA_INNER`): the 3D layer of 9 scenes at 1x (8 fz19 fuzz scenes and p19_aa_flat_mesh, only
+edge pixels with no deeper 4-neighbour, alpha only). The count is the last line; `--allow /dev/null` turns the list off.
 
 ### vcore at N x
 
@@ -531,10 +537,24 @@ bit 14, colour from texture slot 2 and depth/fog from slot 3, scrolled by CLRIMA
 _ATTR mode 2: toon (DISP3DCNT bit 1 = 0) or highlight (= 1) from TOON_TABLE by the vertex colour's red), `vc_3d_post`
 (edge marking: DISP3DCNT bit 5, EDGE_COLOR by the opaque polygon ID where the neighbour's ID differs and is behind;
 fog: bit 7, FOG_COLOR, FOG_OFFSET, the shift (bits 8-11), the 32-entry table interpolated, alpha-only fog (bit 6);
-antialiasing: bit 4, the edge pixels' coverage) into `s->f3d.out`. GBATEK 51, 54, 35, 50. Features: 3d.edge, 3d.fog,
+antialiasing: bit 4, the edge pixels' coverage, blended with what lies behind, for which the farthest strictly deeper
+4-neighbour stands in, as no second layer is kept; an unmarked edge pixel with none behind, an inner edge of a surface at one
+depth, stays as drawn, on GBATEK's "Polygon Size": with antialiasing on, polygons are rendered at full size with all edges
+included, so connected polygons overlap on their shared edges and what lies beneath such a pixel is the mesh itself (GBATEK's
+"not applied on the interiors" is about texture edges inside one polygon). `BWPORT_AA_INNER=0` (a value starting with 0, read
+once by vcore_create) is the old rule, alpha = coverage, which drew every inner edge of a flat mesh as a translucent line, Gen
+5's rival-intro VS. An outer-edge pixel touched only by a nearer occluder, or by a decal drawn with the depth-equal test, has
+no deeper neighbour either and now stays as drawn (opaque; with fog on, at the fog's alpha like the polygon's inside, where
+the old rule's alpha = coverage made a fully covered pixel more opaque than with antialiasing off), where the DS blends it
+with what lies beneath: at most one pixel's coverage at a junction, accepted. Edge-marked and outline-band pixels with nothing behind (the screen border, marked against the rear
+plane's ID; at N x a band pixel that is also edge-flagged) still get alpha 16 against nothing, unchanged) into `s->f3d.out`. GBATEK 51, 54, 35, 50. Features: 3d.edge, 3d.fog,
 3d.aa, 3d.clearimage, 3d.toon. Isolate: 3d. Tests: the clear colour's fields, the rear-plane bitmap's offset wrap,
 toon and highlight values, edge marking between two IDs and against the clear ID, fog density at a depth between
-two table entries, the fog shift, alpha-only fog, antialiasing coverage on a diagonal edge.
+two table entries, the fog shift, alpha-only fog, antialiasing coverage on a diagonal edge, antialiasing with nothing behind
+(an unmarked edge pixel kept, one a depth step in front of its neighbour blended, a marked border pixel at alpha 16, under
+either rule). tests/t21_scale.c runs antialiasing over a mesh through the whole pipeline at 1x, 3x and 3x with 4 samples: a
+diamond fanned at one depth (no hole; the diagonal outline still partially covered), the same with depth steps of one vertex
+z LSB (blended as the old rule blends it), an edge-marked screen border (alpha 16 under either rule).
 
 **20. Integration** — p20_frame.c/.h, tests/t20_frame.c (and tools/vcore_render.c options).
 The frame driver (`vc_render_frame`, `vc_3d_frame`, `vc_render_line`, `vc_bg_line`: written by the skeleton,

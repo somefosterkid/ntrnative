@@ -509,7 +509,7 @@ BattleMonOBJData *ov07_0221FDFC(BattleSystem *battleSys, enum HeapID heapID);
 
 void ov07_0221F81C(BattleAnimSystem *system, s32 arg1, s32 arg2);
 
-s8 ov07_0221F8C8(BattleAnimSystem *system, s8 pan, s32);
+s8 ov07_0221F8C8(BattleAnimSystem *system, s8 pan);
 
 void sub_02071FDC(void *, u32 r5, u16 r4, s32 unused, s32 sp18, u32 sp1C, u32 sp20, u32 sp24);
 
@@ -520,7 +520,7 @@ void ov07_0221F81C(BattleAnimSystem *system, s32 arg1, s32 arg2) {
     BattleAnimScript_Next(system);
 
     s16 pan = (s16)BattleAnimScript_ReadWord(system->scriptPtr);
-    pan = ov07_0221F8C8(system, pan, arg2);
+    pan = ov07_0221F8C8(system, pan);
     BattleAnimScript_Next(system);
 
     int volume = BattleAnimScript_ReadWord(system->scriptPtr);

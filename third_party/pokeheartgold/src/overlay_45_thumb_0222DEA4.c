@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_45_unk_struct_ov66_02231d38.h"
 
 typedef enum {
     UnkEnum_ov66_02231E54_00 = 0,
@@ -13,17 +14,6 @@ enum WiFiPlazaPlayerEvent {
     WIFI_PLAZA_PLAYER_EVENT_JOINED,
     WIFI_PLAZA_PLAYER_EVENT_LEFT,
 };
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
 
 void ov45_0222DEA4(UnkStruct_ov66_02231D38 *param0, enum WiFiPlazaPlayerEvent param1);
 

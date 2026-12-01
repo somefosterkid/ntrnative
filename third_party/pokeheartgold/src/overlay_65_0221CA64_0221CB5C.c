@@ -149,8 +149,8 @@ typedef struct OverlayManagerTemplate {
 
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;
@@ -171,7 +171,7 @@ typedef struct Pokemon Pokemon;
 
 typedef struct Party Party;
 
-Pokemon *Party_GetMonByIndex(const Party *party, int slot, s32, s32);
+Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 
 typedef struct TradeRoom TradeRoom;
 
@@ -211,12 +211,11 @@ void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
 typedef struct PokepicTemplate {
     u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
+    u16 charDataID;
+    u16 palDataID;
+    u16 species;
+    u8 isAnimated;
+    u8 filler_9[3];
     u32 personality;
 } PokepicTemplate;
 
@@ -1350,12 +1349,12 @@ void ov65_0221D8C4(Window *window, int side, TradeRoom *tradeRoom);
 
 void ov65_0221CADC(TradeRoom *tradeRoom, int slotIdx);
 
-void ov65_0221CB5C(TradeRoom *tradeRoom, s32 arg1, s32 arg2, s32 arg3);
+void ov65_0221CB5C(TradeRoom *tradeRoom);
 
-void ov65_0221CB5C(TradeRoom *tradeRoom, s32 arg1, s32 arg2, s32 arg3) {
+void ov65_0221CB5C(TradeRoom *tradeRoom) {
     if (tradeRoom->selectedSlot[0] != (6 * 2)) {
         if (tradeRoom->selectedSlot[0] < 6) {
-            Pokemon *mon = Party_GetMonByIndex(tradeRoom->playerParty, tradeRoom->selectedSlot[0], arg2, arg3);
+            Pokemon *mon = Party_GetMonByIndex(tradeRoom->playerParty, tradeRoom->selectedSlot[0]);
 
             tradeRoom->pendingPreviewLoadSide = ov65_0221D57C(0, mon, tradeRoom->previewSpritePixelBuf[tradeRoom->selectedSlot[0] / 6], &tradeRoom->previewSpriteTemplate[tradeRoom->selectedSlot[0] / 6]);
 

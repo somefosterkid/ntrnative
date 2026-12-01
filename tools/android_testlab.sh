@@ -28,7 +28,8 @@
 # What each run does: Test Lab installs the APK, pushes the ROM and testlab.env into the app's files
 # (/sdcard/Android/data/com.bwport.app/files), starts BwportActivity with the game-loop intent (BwportActivity.testLoop reads
 # testlab.env: BWPORT_RENDERER, BWPORT_RESOLUTION, BWPORT_KEYS, and ends the game after BWPORT_TESTLAB_SECONDS), records a video
-# and logcat, and pulls files/testlab/log.txt. Results land in OUT/<device>/ (logcat, video.mp4, log.txt); the lines to read:
+# and logcat, and pulls files/testlab/log.txt and /sdcard/Download/bwport/log.txt (Android 11+: the app's own files are not readable
+# by Test Lab, LogExport.java writes the second one). Results land in OUT/<device>/ (logcat, video.mp4, log.txt); the lines to read:
 #   bwport: device: ...            the phone, Android, SoC
 #   bwport: GL: system: ...         the GPU and driver (GL_RENDERER, GL_VERSION)
 #   bwport: Renderer=gpu: ...       the GPU path's limits, or why it fell back (a shader's compile log is there in full)
@@ -87,7 +88,7 @@ for res in $RES; do
   "${GC[@]}" firebase test android run --type game-loop --app "$APK" --scenario-numbers 1 \
     "${DEV[@]}" --timeout "$((SECONDS_RUN + 120))s" \
     --other-files "$D/rom.nds=$ROM,$D/testlab.env=$ENV" \
-    --directories-to-pull "$D/testlab" \
+    --directories-to-pull "$D/testlab,/sdcard/Download/bwport" \
     --results-dir "$DIR" ${PROJECT:+--project "$PROJECT"} 2>&1 | tee "$OUT/$DIR.log" || true
   [ $DRY = 1 ] && continue
   # the results: the bucket Test Lab named ("Raw results will be stored in your GCS bucket at [.../storage/browser/BUCKET/DIR/]")

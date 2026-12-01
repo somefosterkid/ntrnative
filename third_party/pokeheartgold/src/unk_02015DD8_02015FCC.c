@@ -1,21 +1,22 @@
 #include "global.h"
 
+#include "software_sprite.h"
 #include "unk_02015DD8.h"
 
 
-void sub_02015FD8(void *arg0, s16 arg1, s16 arg2);
-void sub_02015FE0(void *arg0, s16 arg1, s16 arg2);
+void sub_02015FD8(SoftwareSprite *sprite, s16 x, s16 y);
+void sub_02015FE0(SoftwareSprite *sprite, s16 x, s16 y);
 
-s32 sub_02015FCC(void *arg0) {
-    return (*(u16 *)((u8 *)arg0 + 2) << 0x10) | *(u16 *)arg0;
+NNSG2dSVec2 sub_02015FCC(SoftwareSprite *sprite) {
+    return sprite->position;
 }
 
-void sub_02015FD8(void *arg0, s16 arg1, s16 arg2) {
-    *(s16 *)((u8 *)arg0 + 4) = arg1;
-    *(s16 *)((u8 *)arg0 + 6) = arg2;
+void sub_02015FD8(SoftwareSprite *sprite, s16 x, s16 y) {
+    sprite->center.x = x;
+    sprite->center.y = y;
 }
 
-void sub_02015FE0(void *arg0, s16 arg1, s16 arg2) {
-    *(s16 *)((u8 *)arg0 + 8) = arg1;
-    *(s16 *)((u8 *)arg0 + 0xA) = arg2;
+void sub_02015FE0(SoftwareSprite *sprite, s16 x, s16 y) {
+    sprite->dimensions.x = x;
+    sprite->dimensions.y = y;
 }

@@ -4,8 +4,8 @@
 
 s32 ov96_022143FC(s32, s32);
 
-void ov96_022143DC(Ov96App_02210C98_Mover *arg0);
+s32 ov96_022143DC(Ov96App_02210C98_Mover *arg0);
 
-void ov96_022143DC(Ov96App_02210C98_Mover *arg0) {
-    ov96_022143FC(arg0->unk_8.x / 4096, arg0->unk_8.y / 4096);
+s32 ov96_022143DC(Ov96App_02210C98_Mover *arg0) {
+    return ov96_022143FC(arg0->unk_8.x / 4096, arg0->unk_8.y / 4096);
 }

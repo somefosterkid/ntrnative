@@ -3,10 +3,6 @@ struct ScreenScrollManager;
 #include "error_handling.h"
 #include "overlay_07_bg_scroll_context.h"
 
-const void *sub_02014A60(const BufferManager *bufferManager);
-
-void sub_02014AB0(const void *src, void *dst, int size, enum BufferManagerDMAType dmaType);
-
 void sub_02014D70(struct ScreenScrollManager *arg0);
 
 void sub_02014D70(ScreenScrollManager *arg0) {

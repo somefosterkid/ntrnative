@@ -18,6 +18,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.global ov01_02206C08
 ov01_02206C08:

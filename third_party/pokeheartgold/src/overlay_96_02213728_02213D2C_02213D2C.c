@@ -3,9 +3,9 @@
 #include "error_handling.h"
 #include "unk_02020E80.h"
 
-s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 *arg4);
+s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, VecFx32 *arg2, VecFx32 *arg3, VecFx32 *arg4);
 
-s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 *arg4) {
+s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, VecFx32 *arg2, VecFx32 *arg3, VecFx32 *arg4) {
     VecFx32 sp2C = { 0, 0, 0 };
     VecFx32 sp20;
     s32 sp10[4];
@@ -34,9 +34,9 @@ s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 
     sp10[0] = ((s32)(temp_r1_3 + (((u32)(temp_r1_3 >> 0xB)) >> 0x14))) >> 0xC;
     temp_r1_4 = arg1->y;
     sp10[1] = ((s32)(temp_r1_4 + (((u32)(temp_r1_4 >> 0xB)) >> 0x14))) >> 0xC;
-    temp_r1_5 = *((s32 *)arg2);
+    temp_r1_5 = arg2->x;
     sp0[2] = ((s32)(temp_r1_5 + (((u32)(temp_r1_5 >> 0xB)) >> 0x14))) >> 0xC;
-    temp_r1_6 = *((s32 *)(((u8 *)arg2) + 4));
+    temp_r1_6 = arg2->y;
     sp0[3] = ((s32)(temp_r1_6 + (((u32)(temp_r1_6 >> 0xB)) >> 0x14))) >> 0xC;
     temp_r1_7 = *((s32 *)arg3);
     sp0[0] = ((s32)(temp_r1_7 + (((u32)(temp_r1_7 >> 0xB)) >> 0x14))) >> 0xC;
@@ -49,7 +49,7 @@ s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 
     VEC_Normalize(&sp20, &sp20);
     temp_r1_9 = arg0->y;
     if (temp_r1_9 == arg1->y) {
-        var_r0 = temp_r1_9 - (*((s32 *)(((u8 *)arg2) + 4)));
+        var_r0 = temp_r1_9 - (arg2->y);
         if (var_r0 < new_var) {
             var_r0 *= -1;
         }
@@ -60,14 +60,14 @@ s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 
         if (var_r3 == new_var) {
             return 0;
         }
-        sp2C.x = *((s32 *)arg2);
+        sp2C.x = arg2->x;
         sp2C.y = temp_r1_9;
         VEC_MultAdd(FX_Div(var_r0, var_r0 + var_r3), &sp20, &sp2C, arg4);
         return 1;
     }
     temp_r1_10 = arg0->x;
     if (temp_r1_10 == arg1->x) {
-        var_r0_2 = temp_r1_10 - (*((s32 *)arg2));
+        var_r0_2 = temp_r1_10 - (arg2->x);
         if (var_r0_2 < new_var) {
             var_r0_2 *= -1;
         }
@@ -79,7 +79,7 @@ s32 ov96_02213D2C(VecFx32 *arg0, VecFx32 *arg1, void *arg2, void *arg3, VecFx32 
             return 0;
         }
         sp2C.x = temp_r1_10;
-        sp2C.y = *((s32 *)(((u8 *)arg2) + 4));
+        sp2C.y = arg2->y;
         VEC_MultAdd(FX_Div(var_r0_2, var_r0_2 + var_r3_2), &sp20, &sp2C, arg4);
         return 1;
     }

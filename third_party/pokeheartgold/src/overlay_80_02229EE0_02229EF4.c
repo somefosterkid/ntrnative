@@ -5,7 +5,7 @@
 #include "constants/heap.h"
 #include "msgdata.h"
 #include "pm_string.h"
-#include "scrcmd_9.h"
+#include "overlay_80_frontier_opponent.h"
 
 void ov80_02229EF4(void *param_1, s32 param_2, NarcId param_3);
 
@@ -33,12 +33,12 @@ FrontierTrainerBase *ov80_02229F04(FrontierTrainer *trainer, s32 trainerID, enum
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0x1B, heapID);
     MI_CpuFill8(trainer, 0U, 0x30U);
     frontierTrainerBase = ov80_02229EE0((u16)trainerID, heapID, v0);
-    trainer->index = (u32)trainerID;
-    trainer->introMessage.msg_bank = 0xFFFF;
-    trainer->introMessage.msg_no = trainerID * 3;
-    trainer->trainerClass = frontierTrainerBase->trainerType;
+    trainer->trainerID = (u32)trainerID;
+    trainer->introMsg[0] = 0xFFFF;
+    trainer->introMsg[1] = trainerID * 3;
+    trainer->trainerType = frontierTrainerBase->trainerType;
     string = NewString_ReadMsgData(msgData, trainerID);
-    CopyStringToU16Array(string, trainer->name, 8U);
+    CopyStringToU16Array(string, trainer->trainerName, 8U);
     String_Delete(string);
     DestroyMsgData(msgData);
     return frontierTrainerBase;

@@ -11,7 +11,7 @@ s32 ov112_021EAF48(void);
 void ov112_021E7CA4(Ov112PokewalkerApp *, u32, u32);
 void ov112_021E9C10(Ov112PokewalkerApp *, u32);
 void ov112_021E9FA4(Ov112PokewalkerApp *, s32, String *, u32, u32);
-extern void *ov112_021FF0AC;
+extern s32 ov112_021FF0AC[];
 
 s32 ov112_021EAF48(void) {
     if (IsPaletteFadeFinished() == 1) {
@@ -38,6 +38,6 @@ u32 ov112_021EAF5C(Ov112PokewalkerApp *param_1) {
     } while (iVar1 < 4);
     ov112_021E9F40(param_1, 6);
     param_1->unk_1EC50 = 0;
-    ov112_021EA51C(param_1, *(u32 *)(&ov112_021FF0AC + param_1->unk_1EC50));
+    ov112_021EA51C(param_1, ov112_021FF0AC[param_1->unk_1EC50]);
     return 3;
 }

@@ -11,9 +11,9 @@
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-void ov14_021F3D0C(UnkStruct_ov14_boxsys *param_1, u8 param_2, s32 param_3);
+void ov14_021F3D0C(UnkStruct_ov14_boxsys *param_1, u8 param_2, s32 param_3, s32);
 
-void ov14_021F3D0C(UnkStruct_ov14_boxsys *param_1, u8 param_2, s32 param_3) {
+void ov14_021F3D0C(UnkStruct_ov14_boxsys *param_1, u8 param_2, s32 param_3, s32 unused3) {
     u8 bVar1;
     NarcId narcId;
     s32 iVar2;

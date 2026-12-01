@@ -71,18 +71,18 @@ typedef struct SpriteAnimFrame {
     s8 yOffset;
 } SpriteAnimFrame;
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
-void *Sprite_SetAnimationFrame(Pokepic *monSprite, u16 attribute);
+void Sprite_SetAnimationFrame(Pokepic *monSprite, u16 attribute);
 typedef struct {
     Pokepic *unk_00;
     TouchscreenHitbox unk_04;
     UnkStruct_ov22_022596B0 unk_08;
     Pokemon *unk_0C;
 } UnkStruct_020298D8;
-void *ov41_0224A258(UnkStruct_020298D8 *param0);
+void ov41_0224A258(UnkStruct_020298D8 *param0);
 
 void ov41_0224A254(void) {
 }
 
-void *ov41_0224A258(UnkStruct_020298D8 *param0) {
-    return Sprite_SetAnimationFrame(param0->unk_00, MON_SPRITE_Z_CENTER);
+void ov41_0224A258(UnkStruct_020298D8 *param0) {
+    Sprite_SetAnimationFrame(param0->unk_00, MON_SPRITE_Z_CENTER);
 }

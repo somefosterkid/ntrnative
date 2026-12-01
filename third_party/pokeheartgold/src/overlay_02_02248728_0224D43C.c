@@ -40,7 +40,7 @@
 #include "field/overlay_01_021FB878.h"
 #include "overlay_02_field3d_effects.h"
 
-void ov02_0224D43C(u32 param_1, u32 param_2, void *param_3);
+void ov02_0224D43C(Field3dObjectTask *task, FieldSystem *fieldSystem, void *param_3);
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -852,7 +852,7 @@ enum RotationAxis {
 void ov02_0224D144(UnkStruct_ov6_02248140 *param0, NNSFndAllocator *param1);
 void ov02_0224D468(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
 
-void ov02_0224D43C(u32 param_1, u32 param_2, void *param_3) {
+void ov02_0224D43C(Field3dObjectTask *task, FieldSystem *fieldSystem, void *param_3) {
     UnkStruct_ov6_02248498 *work = param_3;
 
     memset(work, 0, sizeof(*work));

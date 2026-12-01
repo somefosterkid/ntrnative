@@ -2,7 +2,6 @@
 
 #include "screen_fade_fx.h"
 
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *, s32);
 
 s32 sub_02011A44(s32, s32, s32, s32, s32 *, s32 *);
 

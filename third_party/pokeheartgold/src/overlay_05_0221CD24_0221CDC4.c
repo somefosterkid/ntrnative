@@ -4,7 +4,7 @@
 #include "sprite_system.h"
 #include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
 
-void ov05_0221CDC4(UnkStruct_ov10_0221FB28 *arg0, void *arg1) {
+ManagedSprite *ov05_0221CDC4(UnkStruct_ov10_0221FB28 *arg0, void *arg1) {
     ManagedSpriteTemplate unkTemplate;
 
     unkTemplate.x = 0;
@@ -20,5 +20,5 @@ void ov05_0221CDC4(UnkStruct_ov10_0221FB28 *arg0, void *arg1) {
     unkTemplate.resIdList[3] = *(s32 *)((u8 *)arg1 + 0xC);
     unkTemplate.bgPriority = *(s32 *)((u8 *)arg1 + 0x10);
     unkTemplate.vramTransfer = 0;
-    SpriteSystem_NewSprite(arg0->unk_190, arg0->unk_194, &unkTemplate);
+    return SpriteSystem_NewSprite(arg0->unk_190, arg0->unk_194, &unkTemplate);
 }

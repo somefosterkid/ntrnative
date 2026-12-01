@@ -2,6 +2,7 @@
 
 #include "pokemon_icon_idx.h"
 #include "sprite.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct NARC;
 
@@ -507,13 +508,6 @@ enum Species {
 };
 
 int TranslateAgbSpecies(int species);
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
 
 extern UnkStruct_ov97_0223F434 *ov74_0223D338;
 

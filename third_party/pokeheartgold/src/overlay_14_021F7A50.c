@@ -7,10 +7,10 @@
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-s32 ov14_021F7A50(UnkStruct_ov14_boxapp *arg0);
+s32 ov14_021F7A50(UnkStruct_ov14_boxapp *arg0, s32, s32, s32);
 void ov14_021F7AC4(UnkStruct_ov14_boxsys *arg0, s32 arg1, s32 arg2);
 
-s32 ov14_021F7A50(UnkStruct_ov14_boxapp *arg0) {
+s32 ov14_021F7A50(UnkStruct_ov14_boxapp *arg0, s32 unused1, s32 unused2, s32 unused3) {
     s32 v0;
 
     GridInputHandler_ClearEnabledFlag(arg0->sys->unk_2C, 0x2BU);

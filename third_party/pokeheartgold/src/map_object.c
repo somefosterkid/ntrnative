@@ -851,7 +851,11 @@ static void sub_0205F058(LocalMapObject *object, u32 mapNo, ObjectEvent *objectE
 }
 
 u32 MapObject_GetPriorityPlusValue(LocalMapObject *object, u32 value) {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    return MapObject_GetPriority(object) + value;
+#else
     return (u32)((void *)MapObject_GetPriority(object) + value); // MUST be cast to void * to match
+#endif
 }
 
 BOOL sub_0205F0A8(LocalMapObject *object, u32 objectId, u32 mapId) {

@@ -5,6 +5,7 @@
 #include "player_data.h"
 #include "constants/heap.h"
 #include "save.h"
+#include "unk_02078DD8.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_45_wifi_plaza_system.h"
 
@@ -26,7 +27,6 @@ int ov45_0222CB40(const UnkStruct_ov66_022309A4 *param0);
 int ov45_0222CB3C(const UnkStruct_ov66_022309A4 *param0);
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
 UnkStruct_0207E060 *sub_02078DD8(const PlayerProfile *info, enum HeapID heapID);
-void sub_02078E28(UnkStruct_0207E060 *param0);
 int ov45_0222B1DC(const WiFiPlazaSystem *param0);
 int ov45_0222B1EC(const WiFiPlazaSystem *param0);
 void ov45_0222B1FC(WiFiPlazaSystem *param0, const UnkStruct_ov68_0225DC74 *param1);

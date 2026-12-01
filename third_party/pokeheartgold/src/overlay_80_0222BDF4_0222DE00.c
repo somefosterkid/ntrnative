@@ -61,6 +61,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     MessageLoader *msgLoader;
     u8 *script;
     StringTemplate *strTemplate;
@@ -158,11 +159,9 @@ void ov80_0222F4F0(SysTask *param0, void *param1);
 BOOL ov80_0222DE00(FrontierScriptContext *ctx);
 BOOL FrtCmd_076(FrontierScriptContext *ctx);
 
-struct ItemFieldUseContext;
-typedef struct ItemFieldUseContext ItemFieldUseContext;
-void *ov80_0222DE9C(void *fieldSystem);
-void FrontierScriptContext_Pause(ItemFieldUseContext *usageContext, void *param1);
-BOOL FrtCmd_077(ItemFieldUseContext *usageContext);
+BOOL ov80_0222DE9C(FrontierScriptContext *ctx);
+void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);
+BOOL FrtCmd_077(FrontierScriptContext *usageContext);
 
 BOOL ov80_0222DE00(FrontierScriptContext *ctx) {
     FrontierScriptManager *scriptMan = ctx->frontierSystem;
@@ -198,7 +197,7 @@ BOOL FrtCmd_076(FrontierScriptContext *ctx) {
     return 0;
 }
 
-BOOL FrtCmd_077(ItemFieldUseContext *usageContext) {
+BOOL FrtCmd_077(FrontierScriptContext *usageContext) {
     FrontierScriptContext_Pause(usageContext, ov80_0222DE9C);
     return 1;
 }

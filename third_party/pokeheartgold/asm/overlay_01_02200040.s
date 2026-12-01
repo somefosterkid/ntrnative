@@ -20,6 +20,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_02209294
 ov01_02209294: ; 0x02209294

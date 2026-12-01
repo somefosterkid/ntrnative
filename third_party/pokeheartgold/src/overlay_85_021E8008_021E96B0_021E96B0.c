@@ -304,7 +304,7 @@ enum {
     GURU2_RECEIPT_RES_COUNT,
 };
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *wk);
+void ov85_021E943C(void *);
 
 void ov85_021E9458(UnkStruct_ov109_021D5140 *wk, int nextSeq);
 

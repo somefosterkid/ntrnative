@@ -16,7 +16,7 @@ s32 ov14_021EA728(UnkStruct_ov14_boxapp *arg0);
 
 s32 sub_02019978(void *, s32);
 
-s32 ov14_021E7B8C(void *);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *);
 s32 ov14_021EA674(UnkStruct_ov14_boxapp *arg0) {
     s32 v1;
     s32 v2;

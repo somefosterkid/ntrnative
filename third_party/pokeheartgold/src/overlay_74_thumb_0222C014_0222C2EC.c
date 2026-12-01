@@ -5,6 +5,7 @@
 #include "bg_window.h"
 #include "gf_gfx_planes.h"
 #include "heap.h"
+#include "overlay_74_mystery_gift_menu.h"
 #include "overlay_74_mystery_gift_statics.h"
 #include "overlay_74_mystery_gift_templates.h"
 #include "overlay_manager.h"
@@ -26,13 +27,12 @@ s32 ov74_022358C8(s32);
 
 void ov74_0222AB70(OverlayManager *arg0, void *arg1);
 
-void ov74_02229F04(void *arg0);
+void ov74_02229F04(void *);
 
 void ov74_0223539C(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 
 void ov74_022353FC(void *arg0);
 
-void ov74_0222AB0C(OverlayManager *arg0, int *arg1, void *arg2);
 
 void ov74_0222CEE0(void *arg0);
 
@@ -106,9 +106,9 @@ void ov74_0222C04C(SysTask *arg0, void *arg1);
 
 s32 ov74_0222A6C0(OverlayManager *man);
 
-void ov74_0222A2A4(OverlayManager *man);
+s32 ov74_0222A2A4(OverlayManager *man);
 
-void ov74_0222A538(void);
+s32 ov74_0222A538(OverlayManager *man);
 
 BOOL ov74_0222C2EC(OverlayManager *arg0, int *arg1) {
     s32 (*temp_fn)(void *);
@@ -140,13 +140,13 @@ BOOL ov74_0222C2EC(OverlayManager *arg0, int *arg1) {
         ov74_022353FC(arg1);
         break;
     case 3:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A6C0);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A6C0);
         break;
     case 4:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A5AC);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A5AC);
         break;
     case 5:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A2A4);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A2A4);
         break;
     case 27:
         ov74_0222AC1C(arg0, arg1);
@@ -177,7 +177,7 @@ BOOL ov74_0222C2EC(OverlayManager *arg0, int *arg1) {
         }
         break;
     case 31:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A538);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A538);
         ov74_0222CEE0(temp_r4);
         break;
     case 33:
@@ -273,7 +273,7 @@ BOOL ov74_0222C2EC(OverlayManager *arg0, int *arg1) {
         *arg1 = 0x11;
         break;
     case 8:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A494);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A494);
         break;
     case 9:
         temp_r7 = sub_0203769C();
@@ -437,7 +437,7 @@ BOOL ov74_0222C2EC(OverlayManager *arg0, int *arg1) {
         *arg1 = 0x14;
         break;
     case 20:
-        ov74_0222AB0C(arg0, arg1, (void *)ov74_0222A494);
+        ov74_0222AB0C(arg0, arg1, ov74_0222A494);
         break;
     case 21:
         *arg1 = 0x16;

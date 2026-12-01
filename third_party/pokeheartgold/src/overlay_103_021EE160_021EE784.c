@@ -6,9 +6,9 @@
 #include "overlay_103_mail_box_work.h"
 #include "overlay_103_mail_box_view.h"
 
-void ov103_021EE784(MailBoxWork *arg0);
+void ov103_021EE784(MailBoxWork *arg0, s32 unused);
 
-void ov103_021EE784(MailBoxWork *arg0) {
+void ov103_021EE784(MailBoxWork *arg0, s32 unused) {
     Mail *mail;
     String *string;
 

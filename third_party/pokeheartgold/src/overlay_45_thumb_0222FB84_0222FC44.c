@@ -5,7 +5,7 @@
 
 s32 ov45_0222EB94(void);
 
-s32 ov45_0222F74C();
+BOOL ov45_0222F74C(PPW_LOBBY_RESULT param0);
 
 s32 ov45_0222F7A8(s32);
 
@@ -13,7 +13,7 @@ s32 ov45_0222FA74(void *, s32, s32);
 
 s32 ov45_0222FB84(void *, s32);
 
-s32 ov45_02232170(void *, void *);
+PPW_LOBBY_RESULT ov45_02232170(void *, void *);
 
 s32 ov45_02232304(s32, s32, void *, s32);
 
@@ -28,8 +28,7 @@ void ov45_0222FC44(s32 arg0, s32 arg1) {
 
     if (arg1 == 0) {
         _022577C0->unk_5B4 = 0x400;
-        ov45_02232170(_022577C0->unk_1B4, &_022577C0->unk_5B4);
-        if (ov45_0222F74C() == 0) {
+        if (ov45_0222F74C(ov45_02232170(_022577C0->unk_1B4, &_022577C0->unk_5B4)) == 0) {
             GF_AssertFail();
         }
         ov45_02232304(-1, 0, ov45_02254EF0, 0);

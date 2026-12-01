@@ -353,8 +353,8 @@ void ov42_02229600(BgConfig *bgConfig, s32 arg1, NNSG2dScreenData *nnsg2dScreenD
 void ov42_022296F0(BgConfig *bgConfig, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, void *arg6, u8 arg7, u8 arg8, u8 arg9, u8 argA);
 u8 ov42_02229880(u8 arg0, u8 arg1);
 void *ov42_022298B4(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, UnkStruct_ov44_02232914 *arg6);
-UnkStruct_ov42_02229A40 *ov42_02229974(s32 arg0, enum HeapID heapID);
-void ov42_022299AC(u32 *arg0);
+UnkStruct_ov42_022299C0 *ov42_02229974(s32 arg0, enum HeapID heapID);
+void ov42_022299AC(UnkStruct_ov42_022299C0 *arg0);
 void ov42_022299C0(UnkStruct_ov42_022299C0 *arg0, UnkStruct_ov44_02232031 *arg1);
 s32 ov42_02229A08(UnkStruct_ov42_022299C0 *arg0, UnkStruct_ov44_02232031 *arg1);
 UnkStruct_ov42_02229A40 *ov42_02229A40(s32 arg0, enum HeapID heapID);

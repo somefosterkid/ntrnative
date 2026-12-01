@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_struct_02017498.h"
 
 #include "overlay_manager.h"
 #include "field_system_def.h"
@@ -10,79 +11,6 @@ struct SaveData;
 
 struct tagDWCWDSData;
 
-typedef enum {
-    DWC_WDS_STATE_IDLE = 0,
-    DWC_WDS_STATE_PROCESS = 1,
-    DWC_WDS_STATE_COMPLETED = 2,
-    DWC_WDS_STATE_FAILED = 3,
-    DWC_WDS_STATE_ERROR = 4
-} DWCWDSState;
-
-typedef struct tagDWCWDSData {
-    u8 ssid[32];
-    u8 wep[32];
-    int wepMode;
-    char apnum[10];
-} DWCWDSData;
-
-typedef struct DWCstInetControl {
-    volatile int ac_state;
-    u16 state;
-    u16 online;
-    u16 dmaNo;
-    u16 powerMode;
-    u8 wontExecuteWDS;
-    DWCWDSState processWDSstate;
-    DWCWDSData nspotInfo;
-
-} DWCInetControl;
-
-extern WMLinkLevel DWC_GetLinkLevel(void);
-
-extern BOOL DWC_UpdateConnection(void);
-
-typedef enum {
-    DWC_ALLOCTYPE_AUTH,
-    DWC_ALLOCTYPE_AC,
-    DWC_ALLOCTYPE_BM,
-    DWC_ALLOCTYPE_UTIL,
-    DWC_ALLOCTYPE_BASE,
-    DWC_ALLOCTYPE_GS,
-    DWC_ALLOCTYPE_ND,
-
-    DWC_ALLOCTYPE_ENC,
-    DWC_ALLOCTYPE_MAIL,
-
-    DWC_ALLOCTYPE_LAST
-} DWCAllocType;
-
-typedef void *(*DWCAllocEx)(DWCAllocType name, u32 size, int align);
-
-typedef void (*DWCFreeEx)(DWCAllocType name, void *ptr, u32 size);
-
-void DWC_SetMemFunc(DWCAllocEx alloc, DWCFreeEx free);
-
-
-typedef struct SaveData SaveData;
-
-typedef struct {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    int unk_08;
-    u8 unk_0C;
-    u8 padding_0D[3];
-} UnkStruct_0203E6C0;
-
-typedef struct {
-    UnkStruct_0203E6C0 *unk_00;
-    BOOL unk_10;
-    OverlayManager *appMan;
-    void *unk_18;
-    NNSFndHeapHandle unk_1C;
-    DWCInetControl unk_20;
-    int unk_88;
-    BOOL unk_8C;
-} UnkStruct_02017498;
 
 int ov39_02228140(OverlayManager *appMan, int *param1);
 

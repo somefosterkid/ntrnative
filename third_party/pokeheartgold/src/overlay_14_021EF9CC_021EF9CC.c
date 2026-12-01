@@ -24,7 +24,7 @@ s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
 
 s32 ov14_021F2ED0(void *, u32, u32, s32);
 
-s32 ov14_021F34C8(void *, s32, s32, s32);
+s32 ov14_021F34C8(void *, s32, s32);
 
 s32 ov14_021F3844(UnkStruct_ov14_boxsys *, u16);
 
@@ -44,9 +44,9 @@ s32 ov14_021E9970(UnkStruct_ov14_boxapp *app);
 
 s32 ov14_021EAA04(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EF9CC(struct UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3);
+int ov14_021EF9CC(struct UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void ov14_021EF9CC(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
+int ov14_021EF9CC(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r0_5;
     u16 temp_r2_2;
     u16 temp_r5;
@@ -66,15 +66,14 @@ void ov14_021EF9CC(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     UnkStruct_ov14_boxsys *temp_r5_2;
 
     temp_r0 = arg0->sys;
-    ov14_021F34C8(temp_r0, temp_r0->unk_44C, 0, arg3);
+    ov14_021F34C8(temp_r0, temp_r0->unk_44C, 0);
     temp_r0_2 = arg0->sys;
     temp_r1 = temp_r0_2->unk_44C;
     if (temp_r1 == temp_r0_2->unk_88CA) {
         temp_r0_2->unk_88C8 = 0U;
         ov14_021E7588(arg0, arg0->sys->unk_44C);
         ov14_021E8620(arg0->sys->unk_2F0);
-        ov14_021F0234(arg0, ov14_021E9970, 0x82);
-        return;
+        return ov14_021F0234(arg0, ov14_021E9970, 0x82);
     }
     temp_r5 = ov14_021E6070(arg0, temp_r1, 6, 0);
     temp_r3 = ((void *)arg0->sys);
@@ -96,8 +95,7 @@ void ov14_021EF9CC(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r2_3 = arg0->sys;
     if (temp_r2_3->unk_88C8 == 0) {
         ov14_021E8620(*((void **)&temp_r2_3->unk_2F0));
-        ov14_021F0234(arg0, ov14_021E9970, 0x82);
-        return;
+        return ov14_021F0234(arg0, ov14_021E9970, 0x82);
     }
     temp_r2_3->unk_44B = 1;
     ov14_021F2A18(((void *)arg0->sys), 0xB, 0);
@@ -113,5 +111,5 @@ void ov14_021EF9CC(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r0_6 = arg0->sys;
     ov14_021F38B0(temp_r0_6, temp_r0_6->unk_88C8);
     ov14_021E88BC(*(void **)&arg0->sys->unk_2F0);
-    ov14_021F0234(arg0, ov14_021EAA04, 0x88);
+    return ov14_021F0234(arg0, ov14_021EAA04, 0x88);
 }

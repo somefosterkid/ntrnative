@@ -4,9 +4,9 @@
 #include "sprite.h"
 #include "sprite_system.h"
 
-void ov96_0220C490(u32 *param_1, SpriteSystem *param_2, SpriteManager *param_3);
+void ov96_0220C490(ManagedSprite **param_1, SpriteSystem *param_2, SpriteManager *param_3);
 
-void ov96_0220C490(u32 *param_1, SpriteSystem *param_2, SpriteManager *param_3) {
+void ov96_0220C490(ManagedSprite **param_1, SpriteSystem *param_2, SpriteManager *param_3) {
     ManagedSprite *pMVar1;
     s32 iVar2;
     u32 sVar3;
@@ -29,7 +29,7 @@ void ov96_0220C490(u32 *param_1, SpriteSystem *param_2, SpriteManager *param_3) 
     tmpl.bgPriority = 2;
 
     pMVar1 = SpriteSystem_NewSpriteWithYOffset(param_2, param_3, &tmpl, FX32_CONST(256));
-    *param_1 = (u32)(pMVar1);
+    param_1[0] = pMVar1;
     ManagedSprite_SetAnimateFlag(pMVar1, 1);
     iVar2 = 0;
     sVar3 = 0x30;
@@ -43,7 +43,7 @@ void ov96_0220C490(u32 *param_1, SpriteSystem *param_2, SpriteManager *param_3) 
         tmpl.y = sVar3;
         tmpl.drawPriority = iVar2 + 1;
         pMVar1 = SpriteSystem_NewSpriteWithYOffset(param_2, param_3, &tmpl, FX32_CONST(256));
-        param_1[5] = (u32)(pMVar1);
+        param_1[5] = pMVar1;
         ManagedSprite_SetAnimateFlag(pMVar1, 1);
         iVar2 = iVar2 + 1;
         sVar3 = sVar3 + 0x58;

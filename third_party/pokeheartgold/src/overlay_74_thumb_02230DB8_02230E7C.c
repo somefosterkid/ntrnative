@@ -1,11 +1,13 @@
 #include "global.h"
 
-void *ov74_0223105C(void);
+#include "overlay_74_wifi_state.h"
+
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
 enum WMLinkLevel ov74_02230E7C(void);
 
 enum WMLinkLevel ov74_02230E7C(void) {
-    if (*(s32 *)((u8 *)(ov74_0223105C()) + 0x20) != 0) {
+    if (ov74_0223105C()->unk_20 != 0) {
         return WM_LINK_LEVEL_0;
     }
     return WM_GetLinkLevel();

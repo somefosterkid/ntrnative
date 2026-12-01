@@ -79,7 +79,7 @@ typedef struct MysteryGiftAppData {
     int giftSearchResultDelay;
     int nasAuthState;
     u8 *unused_1648;
-    struct { int ac_state; u16 state; u16 online; u16 dmaNo; u16 powerMode; u8 wontExecuteWDS; u8 unk_10_pad[0x3]; u32 processWDSstate; struct { u8 ssid[32]; u8 wep[32]; int wepMode; s8 apnum[10]; u8 unk_4E_tail[0x2]; } nspotInfo; } unk_164C;
+    struct { int ac_state; u16 state; u16 online; u16 dmaNo; u16 powerMode; u8 wontExecuteWDS; u32 processWDSstate; struct { u8 ssid[32]; u8 wep[32]; int wepMode; s8 apnum[10]; } nspotInfo; } unk_164C;
     BOOL unused_16AC;
     int unk_16B0;
     int unk_16B4;

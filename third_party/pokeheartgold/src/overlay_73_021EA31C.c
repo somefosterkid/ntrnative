@@ -7,6 +7,7 @@
 #include "heap.h"
 #include "unk_02069528.h"
 #include "error_handling.h"
+#include "overlay_73_unk_struct_020961_e8_t.h"
 
 SysTask *Save_GetPlayerMixingRankingEntry(SysTaskFunc callback, void *param, u32 priority);
 
@@ -15,8 +16,14 @@ SysTask *ov73_021EA31C(SysTaskFunc callback, void *param, int priority);
 UnkStruct_02069528 *ov73_021EA348(SaveData *arg0, enum HeapID arg1, u32 arg2);
 void ov73_021EA370(void);
 
-extern void *ov73_021EA744;
-void ov73_021EA374(u32 param_1, void *param_2);
+typedef struct OV73_SaveChunk {
+    u32 (*getSize)(SaveData *);
+    void *(*load)(SaveData *, enum HeapID, u32);
+    void *unused;
+} OV73_SaveChunk;
+
+extern const OV73_SaveChunk ov73_021EA744[10];
+void ov73_021EA374(SaveData *saveData, UnkStruct_ov59_021D30E0 *dest);
 
 SysTask *ov73_021EA31C(SysTaskFunc callback, void *param, int priority) {
     return Save_GetPlayerMixingRankingEntry(callback, param, priority);
@@ -63,30 +70,29 @@ UnkStruct_02069528 *ov73_021EA348(SaveData *saveData, enum HeapID heapID, u32 si
 void ov73_021EA370(void) {
 }
 
-void ov73_021EA374(u32 param_1, void *param_2) {
+void ov73_021EA374(SaveData *saveData, UnkStruct_ov59_021D30E0 *dest) {
     u32 size;
-    void *srcp;
-    u32 *puVar1;
-    u32 uVar2;
-    void *pvStack_1c;
-    s32 iStack_18;
+    void *src;
+    const OV73_SaveChunk *chunk;
+    u32 remaining;
+    u8 *dst;
+    s32 i;
 
-    uVar2 = 3000;
-    puVar1 = (u32 *)&ov73_021EA744;
-    iStack_18 = 0;
-    pvStack_1c = param_2;
+    remaining = 3000;
+    chunk = ov73_021EA744;
+    i = 0;
+    dst = dest->unk_00;
     do {
-        size = (*(u32(*)(u32)) * puVar1)(param_1);
-        srcp = (void *)(*(void *(*)(u32, s32, u32))puVar1[1])(param_1, 0x32, size);
-        if (uVar2 <= size) {
+        size = chunk->getSize(saveData);
+        src = chunk->load(saveData, HEAP_ID_50, size);
+        if (remaining <= size) {
             GF_AssertFail();
         }
-        MIi_CpuCopyFast(srcp, pvStack_1c, size);
-        Heap_Free(srcp);
-        uVar2 = uVar2 - size;
-        pvStack_1c = (void *)((u8 *)pvStack_1c + size);
-        puVar1 = puVar1 + 3;
-        iStack_18 = iStack_18 + 1;
-    } while (iStack_18 < 10);
-    return;
+        MIi_CpuCopyFast(src, dst, size);
+        Heap_Free(src);
+        remaining = remaining - size;
+        dst = dst + size;
+        chunk = chunk + 1;
+        i = i + 1;
+    } while (i < 10);
 }

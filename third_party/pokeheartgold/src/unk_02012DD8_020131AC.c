@@ -1,33 +1,31 @@
 #include "global.h"
 
 #include "unk_02012DD8.h"
-#include "unk_struct_ov66_022342_f4.h"
+#include "screen_fade_fx.h"
 #include "bg_window.h"
 #include "screen_fade_internal.h"
 
-void *sub_02010EE0(void *, s32);
 
 s32 sub_02013004(s32, s32, s32, s32, s32, s32, s32 *, s32 *);
 
 void sub_020131F4(GXWndMask windowMask, enum GFScreen screen);
-void sub_02013220(int wnd, BOOL applyColorEffect, enum HardwareWindow windowID, enum GFScreen screen);
+void sub_02013220(int wnd, BOOL applyColorEffect, int windowID, enum GFScreen screen);
 void sub_020132A8(int wnd, BOOL applyColorEffect, enum GFScreen screen);
 
-void sub_020131AC(void *arg0) {
+void sub_020131AC(CircleWipe *wipe) {
     s32 v1;
     s32 v0;
-    s32 v3;
-    void *v2;
+    s32 i;
+    UnkStruct_02010FC0 *buf;
 
-    v2 = sub_02010EE0(arg0, 0);
-    v3 = 0;
+    buf = sub_02010EE0(&wipe->unk_00, 0);
+    i = 0;
     do {
-        sub_02013004(*((s32 *)&((UnkStruct_ov66_022342F4 *)arg0)->unk_14), *((s32 *)&((UnkStruct_ov66_022342F4 *)arg0)->unk_C), *((s32 *)&((UnkStruct_ov66_022342F4 *)arg0)->unk_10), v3, *((s32 *)&((UnkStruct_ov66_022342F4 *)arg0)->unk_18), *((s32 *)&((UnkStruct_ov66_022342F4 *)arg0)->unk_1C), &v1, &v0);
-        *(s16 *)((u8 *)v2 + 0x300) = (s16)v1;
-        *(s16 *)((u8 *)v2 + 0x480) = (s16)v0;
-        v2 += 2;
-        v3 += 1;
-    } while (v3 < 0xC0);
+        sub_02013004(wipe->unk_14, wipe->unk_0C, wipe->unk_10, i, wipe->unk_18, wipe->unk_1C, &v1, &v0);
+        buf->unk_300[0][i] = v1;
+        buf->unk_300[1][i] = v0;
+        i += 1;
+    } while (i < 0xC0);
 }
 
 void sub_020131F4(GXWndMask windowMask, enum GFScreen screen) {
@@ -38,7 +36,7 @@ void sub_020131F4(GXWndMask windowMask, enum GFScreen screen) {
     }
 }
 
-void sub_02013220(int wnd, BOOL applyColorEffect, enum HardwareWindow windowID, enum GFScreen screen) {
+void sub_02013220(int wnd, BOOL applyColorEffect, int windowID, enum GFScreen screen) {
     if (windowID == HW_WINDOW_WND0) {
         if (screen == SCREEN_MAIN) {
             G2_SetWnd0InsidePlane(wnd, applyColorEffect);

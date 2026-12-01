@@ -9,7 +9,9 @@ typedef struct PokeathlonCopyBlock {
 
 s32 ov96_0220F8C8(UnkStruct_ov96_0220E3F0_Entry *, PokeathlonCourseData *);
 
+#if !(defined(SDK_PORT) || defined(NONMATCHING))
 s32 ov96_0220FA18(u8 (*)[12], PokeathlonCourseData *);
+#endif
 
 s32 ov96_02210030(UnkStruct_ov96_0220E3F0_Score *, u8 *, s32);
 
@@ -58,7 +60,7 @@ void ov96_0220F03C(PokeathlonCourseData *arg0) {
     new_var2 = 4;
     sp4 = temp_r0;
     if ((((u32)(*((u32 *)(((u8 *)temp_r0) + 0x20)))) >> 0x1F) != 0) {
-        ov96_0220FA18(temp_r7->hitFlags, sp0);
+        ov96_0220FA18(OV96_HITSYNC_ARG(temp_r7), sp0);
         return;
     }
     temp_r1 = temp_r7->timer;
@@ -108,5 +110,5 @@ void ov96_0220F03C(PokeathlonCourseData *arg0) {
     if (temp_r7->timer <= 0) {
         *((s32 *)(((u8 *)sp4) + 0x20)) = (s32)(((*((s32 *)(((u8 *)sp4) + 0x20))) & 0x7FFFFFFF) | 0x80000000);
     }
-    ov96_0220FA18(temp_r7->hitFlags, sp0);
+    ov96_0220FA18(OV96_HITSYNC_ARG(temp_r7), sp0);
 }

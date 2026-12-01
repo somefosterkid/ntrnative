@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "overlay_manager.h"
 #include "battle_castle_app_sprite_manager.h"
 #include "pm_string.h"
 #include "save.h"
@@ -16,6 +18,8 @@
 #include "gf_gfx_planes.h"
 #include "font.h"
 #include "overlay_83_battle_castle_opponent_app.h"
+#include "save_frontier.h"
+#include "message_printer.h"
 
 struct OverlayManager;
 
@@ -29,13 +33,13 @@ struct BattleCastlePersistentSave;
 
 struct BattleCastleSave;
 
-struct BattleFrontierSave;
+struct FrontierSave;
 
 struct BgConfig;
 
 struct ListMenuCursor;
 
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 
 struct ListMenu;
 
@@ -63,32 +67,10 @@ struct MessageFormat;
 
 struct Window;
 
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
-
-void *OverlayManager_GetData(OverlayManager *appMan, int *);
 
 void ov80_0222A7CC(MessageFormat *template, u32 idx);
-
-typedef struct BattleFrontierSave BattleFrontierSave;
 
 void *ov83_0224753C(BattleCastleAppSprite *sprite);
 
@@ -136,8 +118,6 @@ typedef struct ListMenu2DTemplate {
 typedef struct ListMenu2D ListMenu2D;
 
 BOOL ov80_02237D8C(u8 challengeType);
-
-typedef struct FontSpecialCharsContext FontSpecialCharsContext;
 
 enum BattleCastleAppState {
     STATE_FADE_IN = 0,
@@ -189,7 +169,7 @@ void SetStringTemplateNumber(BattleCastleOpponentApp *app, u32 idx, s32 num, u32
 BOOL ov83_02243108(OverlayManager *appMan, int *state);
 
 BOOL ov83_02243108(OverlayManager *appMan, int *state) {
-    BattleCastleOpponentApp *app = OverlayManager_GetData(appMan, state);
+    BattleCastleOpponentApp *app = OverlayManager_GetData(appMan);
 
     if (app->partnerIsExiting == 1) {
         switch (*state) {

@@ -471,14 +471,14 @@ typedef struct {
     enum HeapID heapID;
     int unk_148;
     int unk_14C;
-    UnkStruct_ov62_022349A8_sub2 unk_150;
+    struct { void *unk_00; void *unk_04; void *unk_08; void *unk_0C; void *unk_10; void *unk_14; void *unk_18; void *unk_1C; void *unk_20; void *unk_24; void *unk_28; } unk_150;
     UnkStruct_ov62_0223CAA4 unk_17C;
     void *unk_18C;
-    UnkStruct_ov62_022349A8_sub3 unk_190;
+    struct { u8 unk_0_anon[540]; u8 unk_220_pad[4]; u8 unk_21C[8]; } unk_190;
     void *unk_3B4;
     int unk_3B8;
     int unk_3BC;
-    int unk_3C0;
+    BOOL unk_3C0;
     BOOL unk_3C4;
     BOOL unk_3C8;
     UnkStruct_ov61_0222B138 unk_3CC;
@@ -489,12 +489,13 @@ typedef struct {
     int unk_3E8;
     int unk_3EC;
     int unk_3F0;
-    MsgData *unk_3F4;
-    MessageFormat *unk_3F8;
-    String *unk_3FC;
-    UnkStruct_ov61_0222B920 unk_400;
+    MessageFormat *unk_3F4;
+    String *unk_3F8;
+    struct String *unk_3FC;
+    struct { void *unk_00; u16 unk_04; u16 unk_06; u8 unk_08; u8 unk_C_pad[3]; void *unk_0C; } unk_400;
     u8 unk_40D;
     u8 unk_40E;
+    u8 pad_416[2];
 } UnkStruct_ov62_022349A8;
 typedef struct {
     int unk_00;
@@ -549,7 +550,7 @@ typedef struct {
     BgConfig *unk_10;
     PaletteData *unk_14;
     TouchHitboxController *unk_18;
-    TouchscreenHitbox unk_1C[5];
+    TouchscreenHitbox pad_1C[5];
     BOOL unk_30;
     MsgData *unk_34;
     MsgData *unk_38;
@@ -560,13 +561,14 @@ typedef struct {
     u8 padding_49[3];
     G3DPipelineBuffers *unk_4C;
     PokepicManager *unk_50;
-    UnkStruct_ov62_022349A8 unk_54;
+    struct { struct SaveData *saveData; void *unk_04; void *unk_08; struct { s32 unk_00; u8 unk_04; u8 language; s8 unk_06[301]; u8 padding[5]; } unk_0C; u32 heapID; int unk_148; int unk_14C; struct { void *unk_00; void *unk_04; void *unk_08; void *unk_0C; void *unk_10; void *unk_14; void *unk_18; void *unk_1C; void *unk_20; void *unk_24; void *unk_28; } unk_150; struct { BOOL unk_00; int unk_04; int unk_08; int unk_0C; } unk_17C; void *unk_18C; struct { u8 unk_0_anon[540]; u8 unk_21C[8]; } unk_190; void *unk_3B4; int unk_3B8; int unk_3BC; int unk_3C0; BOOL unk_3C4; BOOL unk_3C8; struct { int unk_00; int unk_04; int unk_08; } unk_3CC; int unk_3D8; int unk_3DC; int unk_3E0; int unk_3E4; int unk_3E8; int unk_3EC; int unk_3F0; struct MsgData *unk_3F4; struct StringTemplate *unk_3F8; struct String *unk_3FC; struct { void *unk_00; u16 unk_04; u16 unk_06; u8 unk_08; u8 unk_C_pad[3]; void *unk_0C; } unk_400; u8 unk_40D; u8 unk_40E; u8 unk_412_tail[2]; } unk_54;
     UnkStruct_ov62_0223359C unk_46C;
     UnkStruct_ov62_02233310 unk_48C;
     u8 padding_4D8[24];
     UnkStruct_ov62_0223118C_sub1 unk_4F0;
     BOOL unk_510;
     BOOL unk_514;
+    u8 pad_518[4];
 } UnkStruct_ov62_0223118C;
 typedef struct {
     int unk_00;
@@ -597,7 +599,7 @@ typedef struct {
     int unk_08;
     int unk_0C;
     int *unk_10;
-    UnkStruct_ov62_0223118C unk_14;
+    struct { struct NARC *unk_00; struct SpriteSystem *unk_04; struct SpriteManager *unk_08; u8 padding_0C[4]; struct BgConfig *unk_10; struct PaletteData *unk_14; struct TouchHitboxController *unk_18; union TouchscreenHitbox unk_1C[5]; BOOL unk_30; struct MsgData *unk_34; struct MsgData *unk_38; struct UnkStruct_02012744_t *unk_3C; int unk_40; int unk_44; u8 unk_48; u8 padding_49[3]; struct GF3DVramMan *unk_4C; struct PokemonSpriteManager *unk_50; struct { struct SaveData *saveData; void *unk_04; void *unk_08; struct { s32 unk_00; u8 unk_04; u8 language; char unk_06[301]; u8 padding[5]; } unk_0C; u32 heapID; int unk_148; int unk_14C; struct { void *unk_00; void *unk_04; void *unk_08; void *unk_0C; void *unk_10; void *unk_14; void *unk_18; void *unk_1C; void *unk_20; void *unk_24; void *unk_28; } unk_150; struct { BOOL unk_00; int unk_04; int unk_08; int unk_0C; } unk_17C; void *unk_18C; struct { u8 unk_0_anon[540]; union { struct { u8 unk_00; u8 unk_01; u8 unk_02[2]; } val1; struct { u16 unk_00; u16 unk_02; } val2; struct { u64 unk_00; } val3; } unk_21C; } unk_190; void *unk_3B4; int unk_3B8; int unk_3BC; int unk_3C0; BOOL unk_3C4; BOOL unk_3C8; struct { int unk_00; int unk_04; int unk_08; } unk_3CC; int unk_3D8; int unk_3DC; int unk_3E0; int unk_3E4; int unk_3E8; int unk_3EC; int unk_3F0; struct MsgData *unk_3F4; struct MessageFormat *unk_3F8; struct String *unk_3FC; struct { void *unk_00; u16 unk_04; u16 unk_06; u8 unk_08; u8 padding_9[3]; void *unk_0C; } unk_400; u8 unk_40D; u8 unk_40E; u8 padding_412[2]; } unk_54; struct { int unk_00; BOOL unk_04; u32 unk_08; u32 unk_0C; s16 unk_10; u8 padding_12[2]; BOOL unk_14; struct ManagedSprite *unk_18[2]; } unk_46C; struct { int unk_00; int unk_04; s16 unk_08; u8 padding_0A[2]; int unk_0C; int unk_10; int unk_14; Window unk_18; struct UnkStruct_ov62_02248CDC *unk_28; struct ManagedSprite *unk_2C[2]; struct MsgData *unk_34; struct { int unk_00; int unk_04; int unk_08; int unk_0C; } unk_38; BOOL unk_48; u8 padding_4C[4]; } unk_48C; u8 padding_4D8[24]; struct { int unk_00; int unk_04; int unk_08; int unk_0C; int unk_10; int unk_14; BOOL unk_18; u8 padding_1C[4]; } unk_4F0; BOOL unk_510; BOOL unk_514; } unk_14;
     UnkStruct_ov62_02233750 unk_52C;
     UnkStruct_ov62_022307C0 unk_534;
     UnkStruct_0208B878 *unk_6F0;

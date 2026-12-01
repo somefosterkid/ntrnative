@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 struct BattleRegulation;
 
@@ -1322,6 +1323,7 @@ typedef struct PokemonSpriteTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokemonSpriteTemplate;
@@ -1360,7 +1362,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -1500,7 +1503,7 @@ typedef struct Window {
 
 void ScheduleWindowCopyToVram(Window *window);
 
-void FillWindowPixelBuffer(Window *window, u8 val, s32);
+void FillWindowPixelBuffer(Window *window, u8 val);
 
 typedef struct {
     int unk_00;
@@ -1669,7 +1672,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 
@@ -1740,11 +1743,11 @@ extern const u32 Unk_ov62_02248DA8[3];
 
 extern const u32 Unk_ov62_02248D78[3];
 
-void ov40_022371E4(UnkStruct_0208C06C *param0, int param1, s32 arg2);
+void ov40_022371E4(UnkStruct_0208C06C *param0, int param1);
 
 BOOL ov40_022371D4(int param0, int param1);
 
-void ov40_022371E4(UnkStruct_0208C06C *param0, int param1, s32 arg2) {
+void ov40_022371E4(UnkStruct_0208C06C *param0, int param1) {
     UnkStruct_ov62_02239DBC *v0 = param0->unk_860;
     Window *v1;
     String *v2;
@@ -1753,7 +1756,7 @@ void ov40_022371E4(UnkStruct_0208C06C *param0, int param1, s32 arg2) {
     u16 v5[255];
 
     v1 = &v0->unk_1B4[0];
-    FillWindowPixelBuffer(v1, 0, arg2);
+    FillWindowPixelBuffer(v1, 0);
     v4 = v0->unk_04.unk_28[param1];
 
     if (v4 == 0) {

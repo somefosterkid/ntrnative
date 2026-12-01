@@ -21,7 +21,7 @@ BoxPokemon *ov14_021E60C0(void *param_1, u32 param_2, u32 param_3);
 
 extern const u8 ov14_021F7D0C[];
 
-u32 ov14_021E89B8(UnkStruct_ov14_boxapp *param_1) {
+int ov14_021E89B8(UnkStruct_ov14_boxapp *param_1) {
     s32 uVar1;
     PokemonSummaryArgs *parentWork;
     Party *pPVar2;
@@ -54,7 +54,7 @@ u32 ov14_021E89B8(UnkStruct_ov14_boxapp *param_1) {
     parentWork->unk12 = 0;
     sub_02089D40(parentWork, (u8 *)ov14_021F7D0C);
     parentWork->unk16 = 0;
-    ((u8 *)parentWork)[0x17] = 0;
+    parentWork->unk17 = 0;
     parentWork->moveToLearn = 0;
     BVar5 = SaveArray_IsNatDexEnabled(param_1->unk_0->saveData);
     parentWork->natDexEnabled = BVar5;

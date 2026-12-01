@@ -5,9 +5,9 @@ struct UnkStruct_ov112_021EA230;
 #include "overlay_112_unk_struct_ov112_021_ea230.h"
 #include "overlay_112_pokewalker_app.h"
 
-void ov112_021E9C94(void);
+void ov112_021E9C94(void *unused0);
 
-void ov112_021E9C94(void) {
+void ov112_021E9C94(void *unused0) {
 }
 
 void ov112_021E9C98(Ov112PokewalkerApp *param_1) {

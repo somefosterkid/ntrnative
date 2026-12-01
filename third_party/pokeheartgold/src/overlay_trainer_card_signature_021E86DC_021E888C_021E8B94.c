@@ -158,7 +158,7 @@ void ov52_021E8B94(SignatureApp *signatureApp) {
     RemoveWindow(&signatureApp->messageWindow);
 }
 
-void ov52_021E8BD8(void);
+void ov52_021E8BD8(SignatureApp *);
 
-void ov52_021E8BD8(void) {
+void ov52_021E8BD8(SignatureApp * unused0) {
 }

@@ -1,8 +1,23 @@
 #include "global.h"
+#include "save_layout.h"
+#include "constants/heap.h"
+#include "overlay_manager.h"
+#include "save.h"
+#include "options.h"
+#include "seal_case.h"
+#include "mail_message_types.h"
+#include "pokemon_types_def.h"
+#include "mystery_gift.h"
+#include "sprite.h"
+#include "sys_task.h"
+#include "player_data.h"
+#include "overlay_74_wifi_state.h"
+#include "pokedex.h"
+#include "screen_fade_internal.h"
 
-struct ApplicationManager;
+struct OverlayManager;
 
-struct ApplicationManagerTemplate;
+struct OverlayManagerTemplate;
 
 struct BallCapsule;
 
@@ -14,7 +29,7 @@ struct BgConfig;
 
 struct BoxPokemon;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct Mail;
 
@@ -58,11 +73,11 @@ struct StringTemplate;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct System;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct WaitDial;
 
@@ -70,153 +85,7 @@ struct Window;
 
 struct WonderCard;
 
-enum HeapID {
-    HEAP_ID_SYSTEM = 0,
-    HEAP_ID_SAVE,
-    HEAP_ID_DEBUG,
-    HEAP_ID_APPLICATION,
-    HEAP_ID_FIELD1,
-    HEAP_ID_BATTLE,
-    HEAP_ID_BAG,
-    HEAP_ID_POKETCH_MAIN,
-    HEAP_ID_POKETCH_APP,
-    HEAP_ID_BOX_DATA,
-    HEAP_ID_BOX_GRAPHICS,
-    HEAP_ID_FIELD2,
-    HEAP_ID_PARTY_MENU,
-    HEAP_ID_13,
-    HEAP_ID_14,
-    HEAP_ID_COMMUNICATION,
-    HEAP_ID_16,
-    HEAP_ID_TOWN_MAP,
-    HEAP_ID_NAMING_SCREEN_APP,
-    HEAP_ID_POKEMON_SUMMARY_SCREEN,
-    HEAP_ID_20,
-    HEAP_ID_21,
-    HEAP_ID_22,
-    HEAP_ID_23,
-    HEAP_ID_24,
-    HEAP_ID_TRAINER_CASE,
-    HEAP_ID_TRADE_ROOM,
-    HEAP_ID_27,
-    HEAP_ID_28,
-    HEAP_ID_MINING,
-    HEAP_ID_DISTORTION_WORLD_WARP,
-    HEAP_ID_31,
-    HEAP_ID_FIELD3,
-    HEAP_ID_UNDERGROUND,
-    HEAP_ID_34,
-    HEAP_ID_35,
-    HEAP_ID_BERRY_TAG,
-    HEAP_ID_POKEDEX,
-    HEAP_ID_OPTIONS_MENU,
-    HEAP_ID_DRAWING,
-    HEAP_ID_MAIL,
-    HEAP_ID_MAIL_VIEWER,
-    HEAP_ID_JOURNAL,
-    HEAP_ID_43,
-    HEAP_ID_POFFIN_CASE,
-    HEAP_ID_POFFIN_MANAGER,
-    HEAP_ID_POFFIN_CUTSCENE,
-    HEAP_ID_CHOOSE_STARTER_APP,
-    HEAP_ID_48,
-    HEAP_ID_NINTENDO_WFC,
-    HEAP_ID_50,
-    HEAP_ID_51,
-    HEAP_ID_52,
-    HEAP_ID_53,
-    HEAP_ID_54,
-    HEAP_ID_POFFIN_BERRY_SELECTION,
-    HEAP_ID_56,
-    HEAP_ID_TRADE_SEQUENCE,
-    HEAP_ID_TRADE_SEQUENCE_PHASE,
-    HEAP_ID_59,
-    HEAP_ID_60,
-    HEAP_ID_PC_HALL_OF_FAME,
-    HEAP_ID_62,
-    HEAP_ID_HALL_OF_FAME,
-    HEAP_ID_64,
-    HEAP_ID_65,
-    HEAP_ID_66,
-    HEAP_ID_MOVE_REMINDER,
-    HEAP_ID_68,
-    HEAP_ID_69,
-    HEAP_ID_70,
-    HEAP_ID_EGG_HATCH,
-    HEAP_ID_BOAT_CUTSCENE,
-    HEAP_ID_EVOLUTION,
-    HEAP_ID_BATTLE_TOWER_RECORDS_APP,
-    HEAP_ID_END_CREDITS,
-    HEAP_ID_76,
-    HEAP_ID_GAME_START,
-    HEAP_ID_MIGRATE_FROM_GBA,
-    HEAP_ID_79,
-    HEAP_ID_RANKINGS_MACHINE,
-    HEAP_ID_MAIN_MENU,
-    HEAP_ID_ROWAN_INTRO,
-    HEAP_ID_ROWAN_INTRO_TV,
-    HEAP_ID_DIPLOMA,
-    HEAP_ID_RANGER_LINK,
-    HEAP_ID_MYSTERY_GIFT_APP,
-    HEAP_ID_WONDER_CARDS_APP,
-    HEAP_ID_88,
-    HEAP_ID_89,
-    HEAP_ID_90,
-    HEAP_ID_NETWORK_ICON,
-    HEAP_ID_92,
-    HEAP_ID_BATTLE_FACTORY_APP,
-    HEAP_ID_94,
-    HEAP_ID_95,
-    HEAP_ID_96,
-    HEAP_ID_97,
-    HEAP_ID_BATTLE_HALL_APP,
-    HEAP_ID_99,
-    HEAP_ID_BATTLE_CASTLE_APP,
-    HEAP_ID_101,
-    HEAP_ID_102,
-    HEAP_ID_BATTLE_ARCADE_APP,
-    HEAP_ID_104,
-    HEAP_ID_105,
-    HEAP_ID_106,
-    HEAP_ID_107,
-    HEAP_ID_108,
-    HEAP_ID_109,
-    HEAP_ID_110,
-    HEAP_ID_SPEAR_PILLAR_CUTSCENE,
-    HEAP_ID_112,
-    HEAP_ID_113,
-    HEAP_ID_FRONTIER_RECORD_APP,
-    HEAP_ID_SCRATCH_OFF_CARD_APP,
-    HEAP_ID_116,
-    HEAP_ID_117,
-    HEAP_ID_118,
-    HEAP_ID_119,
-    HEAP_ID_LIBRARY_TV,
-    HEAP_ID_PARTY_MENU1,
-    HEAP_ID_PARTY_MENU2,
-    HEAP_ID_MAX,
-};
-
-typedef struct ApplicationManager ApplicationManager;
-
-typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
-
-typedef struct ApplicationManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} ApplicationManagerTemplate;
-
-struct ApplicationManager {
-    ApplicationManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
+typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 enum BgLayer {
     BG_LAYER_MAIN_0 = 0,
@@ -252,10 +121,6 @@ enum SaveResult {
     SAVE_RESULT_OK,
     SAVE_RESULT_CORRUPT,
 };
-
-typedef struct SaveData SaveData;
-
-typedef struct Options Options;
 
 typedef u16 charcode_t;
 
@@ -778,16 +643,6 @@ typedef struct BallSeal {
     u8 y;
 } BallSeal;
 
-typedef struct BallCapsule {
-    BallSeal seals[8];
-} BallCapsule;
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
-
 typedef union MailIconData {
     struct {
         u16 spriteIndex : 12;
@@ -795,135 +650,6 @@ typedef union MailIconData {
     } asStruct;
     u16 asValue;
 } MailIconData;
-
-typedef struct Mail {
-    u32 trainerID;
-    u8 trainerGender;
-    u8 language;
-    u8 gameVersion;
-    u8 mailType;
-    charcode_t trainerName[7 + 1];
-    MailIconData iconData[3];
-    u16 platExclusiveFormIcons;
-    EasyChatSentence sentences[3];
-} Mail;
-
-typedef struct PokemonDataBlockA {
-    u16 species;
-    u16 heldItem;
-
-    u32 otID;
-    u32 exp;
-
-    u8 friendship;
-    u8 ability;
-    u8 markings;
-    u8 originLanguage;
-
-    u8 hpEV;
-    u8 atkEV;
-    u8 defEV;
-    u8 speedEV;
-    u8 spAtkEV;
-    u8 spDefEV;
-
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-
-    u32 ribbonsDS1;
-} PokemonDataBlockA;
-
-typedef struct PokemonDataBlockB {
-    u16 moves[4];
-    u8 moveCurrentPPs[4];
-    u8 movePPUps[4];
-    u32 hpIV : 5;
-    u32 atkIV : 5;
-    u32 defIV : 5;
-    u32 speedIV : 5;
-    u32 spAtkIV : 5;
-    u32 spDefIV : 5;
-    u32 isEgg : 1;
-    u32 hasNickname : 1;
-    u32 ribbonsGBA;
-    u8 fatefulEncounter : 1;
-    u8 gender : 2;
-    u8 form : 5;
-    u8 HGSS_shinyLeaves : 6;
-    u8 unused1 : 2;
-    u16 unused2;
-    u16 EggLocation_PtHGSS;
-    u16 MetLocation_PtHGSS;
-} PokemonDataBlockB;
-
-typedef struct PokemonDataBlockC {
-    charcode_t nickname[10 + 1];
-
-    u8 unused;
-    u8 originGame;
-
-    u64 ribbonsDS2;
-} PokemonDataBlockC;
-
-typedef struct PokemonDataBlockD {
-    u16 otName[7 + 1];
-    u8 eggYear;
-    u8 eggMonth;
-    u8 eggDay;
-    u8 metYear;
-    u8 metMonth;
-    u8 metDay;
-    u16 EggLocation_DP;
-    u16 MetLocation_DP;
-    u8 pokerus;
-    u8 pokeball;
-    u8 metLevel : 7;
-    u8 otGender : 1;
-    u8 metTerrain;
-    u8 HGSS_Pokeball;
-    s8 mood;
-} PokemonDataBlockD;
-
-typedef union {
-    PokemonDataBlockA blockA;
-    PokemonDataBlockB blockB;
-    PokemonDataBlockC blockC;
-    PokemonDataBlockD blockD;
-} PokemonDataBlock;
-
-typedef struct BoxPokemon {
-    u32 personality;
-    u16 partyDecrypted : 1;
-    u16 boxDecrypted : 1;
-    u16 checksumFailed : 1;
-    u16 unused : 13;
-    u16 checksum;
-    union { PokemonDataBlockA blockA; PokemonDataBlockB blockB; PokemonDataBlockC blockC; PokemonDataBlockD blockD; } dataBlocks[4];
-} BoxPokemon;
-
-typedef struct PartyPokemon {
-    u32 status;
-    u8 level;
-    u8 ballCapsuleID;
-    u16 hp;
-    u16 maxHP;
-    u16 attack;
-    u16 defense;
-    u16 speed;
-    u16 spAtk;
-    u16 spDef;
-    Mail mail;
-    BallCapsule ballCapsule;
-} PartyPokemon;
-
-typedef struct Pokemon {
-    BoxPokemon box;
-    PartyPokemon party;
-} Pokemon;
 
 typedef struct BattleRegulation {
     u16 name[12];
@@ -992,57 +718,12 @@ typedef struct MysteryGiftEventHeader {
     u8 padding_4F;
 } MysteryGiftEventHeader;
 
-typedef struct WonderCard {
-    u16 tag;
-    u16 flag;
-    union { struct { BOOL fixedOT; Pokemon mon; u8 ribbons[10]; } pokemon; Pokemon egg; u32 item; struct { u16 name[12]; u16 totalLevel; u8 partyCount; u8 maxLevel; s8 heightLimit; s8 weightLimit; u8 evolvedPokemon : 1; u8 ubersClause : 1; u8 speciesDupeClause : 1; u8 itemDupeClause : 1; u8 dragonRageClause : 1; } ruleset; int baseDecoration; struct { int kind; int id; } monDecoration; u8 pokewalkerCourse; struct { u8 filler_0[4]; u8 gender : 1; u8 iconId : 7; u8 filler_5[2]; u8 numMons; u16 playerName[8]; u16 leadMonNick[12]; u8 avatarStateBak; u16 mapId; u16 x; u16 y; u32 date; u16 hour; u16 min; u16 unk_40[2]; u16 subjectSpriteId; u16 unk_46; struct { fx32 distance; struct { u16 x; u16 y; u16 z; u16 unused; } angle; u16 perspectiveType; u16 perspective; int unk_10[2]; VecFx32 lookAt; } unk_48; struct { u16 species; u8 form; u8 shiny : 1; u8 gender : 1; } party[6]; } photo; u8 raw[256]; } data;
-    struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104;
-    u16 text[250];
-    u8 shareMax;
-    u16 monIcon[3];
-    u8 shareCount;
-    s32 receiveDate;
-} WonderCard;
-
-typedef struct MysteryGift MysteryGift;
-
-typedef struct Sprite Sprite;
-
 void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct TrainerInfo TrainerInfo;
 
 typedef struct StringTemplate StringTemplate;
 
@@ -1089,15 +770,6 @@ void ov74_02236128(void);
 
 int ov74_0223615C(void);
 
-typedef struct {
-    u32 unk_00_0 : 8;
-    u32 unk_00_8 : 4;
-    u32 unk_00_12 : 4;
-    u32 unk_00_16 : 16;
-    const u16 *unk_04;
-    const u16 *unk_08;
-} UnkStruct_ov97_02232E38;
-
 void ov74_02230A84(UnkStruct_ov97_02232E38 *param0, u8 *param1);
 
 extern void ov74_02230D28(void);
@@ -1138,8 +810,6 @@ void sub_0203A914(void);
 
 void sub_0203A930(int networkStrength);
 
-typedef struct Pokedex Pokedex;
-
 typedef struct WaitDial WaitDial;
 
 void *WaitingIcon_New(Window *window, u32 baseTile);
@@ -1147,8 +817,6 @@ void *WaitingIcon_New(Window *window, u32 baseTile);
 void sub_0200F450(void *taskData);
 
 BOOL PlaySE(u16 seqID);
-
-typedef void (*Callback)(void *);
 
 typedef void (*UnkCallback)(void);
 
@@ -1166,10 +834,10 @@ typedef struct System {
     void *hBlankIntrArg;
     UnkCallback unk10;
     UnkCallback unk14;
-    SysTaskManager *mainTaskQueue;
-    SysTaskManager *vblankTaskQueue;
-    SysTaskManager *vwaitTaskQueue;
-    SysTaskManager *printTaskQueue;
+    SysTaskQueue *mainTaskQueue;
+    SysTaskQueue *vblankTaskQueue;
+    SysTaskQueue *vwaitTaskQueue;
+    SysTaskQueue *printTaskQueue;
     u32 *unk28;
     u32 vblankCounter;
     u32 frameCounter;
@@ -1253,7 +921,7 @@ typedef struct RangerLinkManager {
     BgConfig *bgConfig;
     SaveData *saveData;
     Pokedex *pokedex;
-    TrainerInfo *trainerInfo;
+    PlayerProfile *trainerInfo;
     Options *options;
     Window stdWindow;
     Window messageBoxWindow;
@@ -1272,7 +940,7 @@ typedef struct RangerLinkManager {
     int unk_164;
     int unk_168;
     u8 wirelessCommBuffer[12288];
-    ApplicationManager *appMan;
+    OverlayManager *appMan;
     Sprite *downloadArrow;
     MysteryGift *mysteryGift;
     int unused_3178;
@@ -1290,17 +958,20 @@ extern UnkStruct_ov97_02232E38 ov74_0223BD5C;
 void ov74_02228D20(RangerLinkManager *param0);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-extern const u16 ov74_0223D090;
-extern const u16 ov74_0223D080;
+extern u16 ov74_0223D090[6];
+extern u16 ov74_0223D080[14];
 
 UnkStruct_ov97_02232E38 ov74_0223BD5C = {
     .unk_00_0 = 0x16,
     .unk_00_8 = 1,
     .unk_00_12 = 0,
     .unk_00_16 = 0x15,
-    .unk_04 = &ov74_0223D090,
-    .unk_08 = &ov74_0223D080,
+    .unk_04 = ov74_0223D090,
+    .unk_08 = ov74_0223D080,
 };
+
+u16 ov74_02228C84(charcode_t platinumCharcode);
+void ov74_IntToWstring5(u16 *dest, int id);
 #endif
 
 extern void ov74_0222947C(RangerLinkManager *param0);

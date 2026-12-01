@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 #include "mail_message_types.h"
 #include "mail_misc.h"
 #include "touch_hitbox_controller.h"
@@ -14,7 +15,6 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatType {
     EASY_CHAT_TYPE_ONE_WORD = 0,
@@ -27,7 +27,6 @@ enum EasyChatMode {
     ABC_MODE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 
 typedef struct EasyChatWordList EasyChatWordList;
@@ -47,7 +46,7 @@ u32 ov102_021E8798(const UnkStruct_ov20_021D18BC *param0);
 BOOL ov102_021E8CA4(EasyChatApp *easyChatApp);
 
 BOOL ov102_021E8CA4(EasyChatApp *easyChatApp) {
-    u32 v0 = *(u16 *)&easyChatApp->unk_60.unk_02;
+    u32 v0 = easyChatApp->unk_54.unk_0C.unk_02;
     u16 v1;
     if (v0 == 0xFFFF) {
         v0 = ov102_021E8798(&easyChatApp->unk_54);

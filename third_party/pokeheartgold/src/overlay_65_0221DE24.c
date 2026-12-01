@@ -1,6 +1,7 @@
 #include "global.h"
 struct TradeRoom;
 
+#include "party.h"
 #include "unk_02035900.h"
 #include "overlay_65_trade_room.h"
 
@@ -8,7 +9,7 @@ void ov65_0221DE10(int, s32, s32);
 
 void ov65_0221DE24(struct TradeRoom *param_1, s32 param_2, s32 param_3);
 
-s32 ov65_0221DE58(s32 arg0, s32 arg1);
+void *ov65_0221DE58(Party *party, int index);
 
 void ov65_0221DE24(TradeRoom *param_1, s32 param_2, s32 param_3) {
     u16 uVar1;
@@ -22,6 +23,6 @@ void ov65_0221DE24(TradeRoom *param_1, s32 param_2, s32 param_3) {
     return;
 }
 
-s32 ov65_0221DE58(s32 arg0, s32 arg1) {
-    return arg0 + (0x590 * arg1);
+void *ov65_0221DE58(Party *party, int index) {
+    return (u8 *)party + (0x590 * index);
 }

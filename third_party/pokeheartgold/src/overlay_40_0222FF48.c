@@ -15,7 +15,7 @@ void ov40_0222FF48(UnkStruct_0208C06C *arg0, s32 arg1, ManagedSprite *managedSpr
     }
 }
 
-void ov40_0222FF64(u32 param_1, u32 param_2, ManagedSprite *param_3) {
+void ov40_0222FF64(UnkStruct_0208C06C *param_1, int param_2, ManagedSprite *param_3) {
     if (param_3 != NULL) {
         Sprite_DeleteAndFreeResources(param_3);
     }

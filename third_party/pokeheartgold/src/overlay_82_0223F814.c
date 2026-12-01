@@ -16,8 +16,7 @@ u8 ov82_0223EF7C(void *, s32, u8);
 s32 ov82_0223EFB4(void *, s32, s32);
 u8 ov82_0223F6C4(u8);
 s32 ov82_0223F6E4(void *);
-s32 ov82_0223FCB0(void *, void *);
-s32 ov82_0223FCFC(void *, s32);
+void ov82_0223FCFC(struct BattleHallAppSprite *, u32);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov82_0223FD78(Window *, u8);
 #else
@@ -51,7 +50,7 @@ void ov82_0223F84C(BattleHallApp *arg0) {
     s32 v0;
     u8 v1;
 
-    ov82_0223FCB0(*((void **)&arg0->monSprite), 0);
+    ov82_0223FCB0(arg0->monSprite, FALSE);
     ov82_0223FD78(&arg0->windows[0], Options_GetFrame(arg0->options));
     BufferTypeName(((MessageFormat *)arg0->strTemplate), 0U, ov80_02237920(arg0->cursorPos));
     v1 = sub_02030BD0(ov82_0223F6C4(arg0->cursorPos), *((void **)&arg0->typeRanks)) + 1;
@@ -65,7 +64,7 @@ void ov82_0223F84C(BattleHallApp *arg0) {
         v0 = 0x18;
     }
     *((s8 *)&arg0->printerID) = ov82_0223EF7C(arg0, v0, 1);
-    ov82_0223FCFC(*((void **)&arg0->cursorSprite), 0);
+    ov82_0223FCFC(arg0->cursorSprite, 0);
     ov82_0223FDC8(*((void **)&arg0->unk_8C), *((void **)&arg0->bgConfig), *((u8 *)&arg0->pad_90[0]));
     *((s8 *)&arg0->yesNoMenuOpen) = 1;
 }
@@ -74,5 +73,5 @@ void ov82_0223F8E4(BattleHallApp *arg0) {
     ov82_0223F90C(arg0);
     ov82_0223F5E0(arg0->bgConfig, arg0->cursorPos, 0);
     ScheduleBgTilemapBufferTransfer(arg0->bgConfig, 3U);
-    ov82_0223FCFC(*((void **)&arg0->cursorSprite), 1);
+    ov82_0223FCFC(arg0->cursorSprite, 1);
 }

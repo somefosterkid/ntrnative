@@ -1,31 +1,14 @@
 #include "global.h"
 
-typedef struct {
-    s16 left[192];
-    s16 right[192];
-} WipeScanLines;
+#include "screen_fade_fx.h"
 
-typedef struct {
-    WipeScanLines lines;
-    WipeScanLines next;
-    u32 window;
-} WipeScanBuf;
-
-typedef struct {
-    WipeScanBuf *buf;
-    s32 count;
-    s32 screen;
-} WipeScanWnd;
-
-WipeScanBuf *sub_02010EE0(WipeScanWnd *scan, s32 index);
-
-static inline void WipeScanWnd_SetLine(WipeScanWnd *scan, s32 index, s32 line) {
-    WipeScanBuf *buf = sub_02010EE0(scan, index);
+static inline void WipeScanWnd_SetLine(UnkStruct_02010588 *scan, s32 index, s32 line) {
+    UnkStruct_02010FC0 *buf = sub_02010EE0(scan, index);
     s32 screen = scan->screen;
-    s16 right = buf->lines.right[line];
-    s16 left = buf->lines.left[line];
+    s16 right = buf->unk_00[1][line];
+    s16 left = buf->unk_00[0][line];
 
-    if (buf->window == 0) {
+    if (buf->unk_600 == 0) {
         if (screen == 0) {
             if (GX_IsHBlank()) {
                 G2_SetWnd0Position(left, 0, right, 192);
@@ -48,10 +31,9 @@ static inline void WipeScanWnd_SetLine(WipeScanWnd *scan, s32 index, s32 line) {
     }
 }
 
-void sub_02010C38(void *data);
 
 void sub_02010C38(void *data) {
-    WipeScanWnd *scan = data;
+    UnkStruct_02010588 *scan = data;
     if (scan == NULL) {
         GF_AssertFail();
     }
@@ -62,7 +44,7 @@ void sub_02010C38(void *data) {
         if (line > 191) {
             line -= 192;
         }
-        if (scan->count == 1) {
+        if (scan->unk_04 == 1) {
             WipeScanWnd_SetLine(scan, 0, line);
         } else {
             WipeScanWnd_SetLine(scan, 0, line);

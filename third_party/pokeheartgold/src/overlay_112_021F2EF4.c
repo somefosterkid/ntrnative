@@ -131,7 +131,7 @@ int ov112_021F3018(OverlayManager *param_1, int *param_2) {
     }
     iVar1 = ov112_021F0EB4(arg0);
     if (iVar1 != 0) {
-        remainder = *((s8 *)(((u8 *)arg0) + 0x13d));
+        remainder = arg0->curIdx;
         if (remainder != 0) {
             ((Ov112SpriteApp *)arg0)->curIdx = remainder + (-1);
         }
@@ -140,7 +140,7 @@ int ov112_021F3018(OverlayManager *param_1, int *param_2) {
     } else {
         iVar1 = ov112_021F0EFC(arg0);
         if (iVar1 != 0) {
-            remainder = ((s32)((*((u8 *)(((u8 *)arg0) + 0x13d))) + 1)) % ((s32)(*((u8 *)(((u8 *)arg0) + 0x13e))));
+            remainder = ((s32)((arg0->curIdx) + 1)) % ((s32)(arg0->count));
             ((Ov112SpriteApp *)arg0)->curIdx = remainder;
             ov112_021F2CC4(arg0);
             PlaySE(0x5dc);

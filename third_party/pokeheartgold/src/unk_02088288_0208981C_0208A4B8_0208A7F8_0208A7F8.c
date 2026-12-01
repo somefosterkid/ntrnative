@@ -124,13 +124,13 @@ void sub_0208D9A0(PokemonSummary *summaryScreen, u16 move);
 void sub_0208D9A0(PokemonSummary *summaryScreen, u32 move);
 #endif
 
-void sub_0208DAD4(PokemonSummary *summaryScreen, u32);
+void sub_0208DAD4(PokemonSummary *summaryScreen);
 
 void sub_0208A7F8(PokemonSummary *summaryScreen, u32 move);
 
 void sub_0208A7F8(PokemonSummary *summaryScreen, u32 move) {
     if (move == -1) {
-        sub_0208DAD4(summaryScreen, move);
+        sub_0208DAD4(summaryScreen);
         thunk_Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_MOVE_CATEGORY_ICON], 0);
     } else {
         sub_0208D9A0(summaryScreen, move);

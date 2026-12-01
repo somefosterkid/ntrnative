@@ -14,7 +14,7 @@ void ov74_02229E68(OverlayManager *param_1);
 s32 ov74_0223563C(void);
 s32 ov74_02235690();
 s32 ov74_02235728(s32, s32, s32, s32, s32, s32);
-void ov74_02229F04(void);
+void ov74_02229F04(void *unused0);
 
 void ov74_02229E68(OverlayManager *param_1) {
     MysteryGiftAppData *appData;
@@ -72,7 +72,7 @@ void ov74_02229E68(OverlayManager *param_1) {
     return;
 }
 
-void ov74_02229F04(void) {
+void ov74_02229F04(void *unused0) {
     ov74_0223563C();
     ov74_02235690();
     ov74_02235728(0x71, 0xE, 0xB, 0xD, 0xC, 0);

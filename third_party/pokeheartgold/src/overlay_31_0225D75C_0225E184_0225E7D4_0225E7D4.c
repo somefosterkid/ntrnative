@@ -60,5 +60,5 @@ void ov31_0225E7D4(MartSubScreen *arg0) {
     String_Delete(var_r5);
     FillWindowPixelBuffer(&arg0->msgWindow, 0xFU);
     DrawFrameAndWindow2(&arg0->msgWindow, 1, 0x1B5U, 5U);
-    arg0->martData->printerID = AddTextPrinterParameterized(&arg0->msgWindow, FONT_MESSAGE, arg0->string, 0U, 0U, (u32)Options_GetTextFrameDelay(arg0->options), (PrinterCallback_t)(ov31_0225E948));
+    arg0->martData->printerID = AddTextPrinterParameterized(&arg0->msgWindow, FONT_MESSAGE, arg0->string, 0U, 0U, (u32)Options_GetTextFrameDelay(arg0->options), ov31_0225E948);
 }

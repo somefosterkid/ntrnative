@@ -36,7 +36,7 @@ s32 ov14_021F6AC0(void *, s32, s32);
 
 extern s32 ov14_021F7D3C;
 
-void ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
     u8 sp0[2];
     BoxPokemon *temp_r6;
     s32 var_r4;
@@ -144,5 +144,5 @@ void ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
     } else if ((arg0->unk_1C) != 0) {
         ov14_021E892C(arg0->sys->unk_2F0);
     }
-    ov14_021F01D8(arg0, var_r4);
+    return ov14_021F01D8(arg0, var_r4);
 }

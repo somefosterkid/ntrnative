@@ -331,12 +331,13 @@ typedef struct PlayerProfile {
     u32 money;
     u8 gender;
     u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
+    u8 johtoBadges;
+    u8 avatar;
+    u8 version;
+    u8 gameClear : 1;
+    u8 natDex : 1;
+    u8 dummy;
+    u8 kantoBadges;
 } PlayerProfile;
 
 typedef struct StringTemplateArgHeader {
@@ -510,12 +511,12 @@ typedef struct {
     SelectedMonData selectedMonData[6];
     int selectedCount;
     Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
+    UnkStruct_ov97_02233DAC unk_42C;
+    Window unk_478;
+    Window unk_488;
+    Window unk_498;
+    int unk_4A8;
+    int unk_4AC;
     GBASaveSlot saveSlot;
     GBAPokemonStorage *pokemonStorage;
     int currentBox;
@@ -609,6 +610,6 @@ void ov74_02232BD4(GBAMigrator *migrator) {
     LoadUserFrameGfx2(migrator->bgConfig, GF_BG_LYR_MAIN_0, 0x3F0 - (18 + 12), 13, migrator->messageBoxFrame, HEAP_ID_76);
 
     ov74_02232B18(migrator);
-    migrator->unk_490.messageEntryID = 10;
-    ov74_02231A1C(migrator, &migrator->unk_490, 0x8 | 0x10);
+    migrator->unk_42C.messageEntryID = 10;
+    ov74_02231A1C(migrator, &migrator->unk_42C, 0x8 | 0x10);
 }

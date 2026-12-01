@@ -1,14 +1,14 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 
-void sub_02012A8C(void);
+void sub_02012A8C(UnkStruct_020120D4 *);
 
 struct HardwareWindowSettings;
 struct ScreenFade;
 struct ScreenFadeHBlanks;
 void sub_02012ACC(const UnkStruct_0200F898 *param0, UnkStruct_02012174 *param1, int param2, int param3);
-void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
 void sub_02010710(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 void sub_02010E48(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5);
 void sub_02010FC0(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
@@ -26,7 +26,6 @@ void Heap_Free(void *ptr);
 BOOL sub_02012C68(UnkStruct_02012290 *param0, ScreenFade *param1);
 BOOL sub_02012D4C(UnkStruct_02012290 *param0, ScreenFade *param1);
 void sub_020117A0(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5);
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 BOOL sub_020117FC(UnkStruct_02010EA4 *param0);
 void sub_02012940(UnkStruct_020120D4 *param0, UnkStruct_0200FE6C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 BOOL sub_02012A2C(UnkStruct_020120D4 *param0);
@@ -39,7 +38,7 @@ BOOL sub_02012C68(UnkStruct_02012290 *param0, ScreenFade *param1);
 void sub_02012CDC(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 BOOL sub_02012D4C(UnkStruct_02012290 *param0, ScreenFade *param1);
 
-void sub_02012A8C(void) {
+void sub_02012A8C(UnkStruct_020120D4 * unused0) {
 }
 
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {

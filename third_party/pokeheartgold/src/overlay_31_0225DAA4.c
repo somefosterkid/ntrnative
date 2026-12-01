@@ -7,7 +7,7 @@
 #include "font.h"
 #include "gf_gfx_loader.h"
 
-extern u32 _0225EF40;
+extern TouchscreenHitbox *_0225EF40[];
 
 extern BgTemplate ov31_0225EED0;
 extern BgTemplate ov31_0225EEEC;
@@ -18,7 +18,7 @@ s32 ov31_0225DAA4(MartSubScreen *param_1, s32 param_2) {
     if ((param_2 != 0) && (param_2 != 1)) {
         GF_AssertFail();
     }
-    return TouchscreenHitbox_FindRectAtTouchNew(*(TouchscreenHitbox **)(&_0225EF40 + param_2));
+    return TouchscreenHitbox_FindRectAtTouchNew(_0225EF40[param_2]);
 }
 
 void ov31_0225DAC4(MartSubScreen *arg0) {

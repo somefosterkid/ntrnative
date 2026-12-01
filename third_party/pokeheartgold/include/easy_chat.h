@@ -8,6 +8,16 @@
 
 typedef u16 ecword_t;
 
+struct EasyChatWordList;
+
+typedef u32 (*ProcessWordsFunc)(struct EasyChatWordList *wordList, const u16 *words, u32 length, u16 *outList);
+
+typedef struct ECMenuSpec {
+    ProcessWordsFunc processFunc;
+    const u16 *words;
+    u32 length;
+} ECMenuSpec;
+
 typedef struct EasyChatManager {
     enum HeapID heapID;
     MsgData *msgData[EC_GROUP_MAX];

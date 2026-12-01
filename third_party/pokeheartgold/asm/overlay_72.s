@@ -83,9 +83,9 @@
 
 	.data
 
-_0223B330:
-	.global hgasset_asm_overlay_72_s__0223B330
-	.set hgasset_asm_overlay_72_s__0223B330, _0223B330
+ov72_0223B330:
+	.global hgasset_asm_overlay_72_s_ov72_0223B330
+	.set hgasset_asm_overlay_72_s_ov72_0223B330, ov72_0223B330
 	.byte 0x00, 0, 0, 0, 0, 0, 0x00, 0x00
 
 	.global ov72_0223B338

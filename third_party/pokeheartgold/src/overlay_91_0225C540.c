@@ -9,7 +9,7 @@ s32 ov90_02258800(void *, BOOL, void *, BOOL, void *);
 
 s32 ov91_0225CBE4(void *, s32);
 
-s32 ov91_0225C540(OverlayManager *man) {
+s32 ov91_0225C540(OverlayManager *man, int * unused1) {
     void *v0;
     UnkStruct_ov115_02260440 *v1;
 

@@ -134,6 +134,10 @@ static void PortStory_Cheat(GameSystem *gsys) {
         PokeParty_RecoverAll(GameData_GetParty(gd));
         fprintf(stderr, "cheat: party healed (HP, status, PP), party %d\n", (int)PokeParty_GetPkmCount(GameData_GetParty(gd)));
         break;
+    default:   // X:lv (Gen 4 only) and any later kind: refused, the pilot ends the leg
+        fprintf(stderr, "cheat: kind %d has no Gen 5 consumer: refused\n", c->kind);
+        c->done = 2;
+        return;
     }
     c->done = 1;
 }

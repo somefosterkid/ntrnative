@@ -12,6 +12,8 @@
 #include "save.h"
 #include "sys_task.h"
 #include "overlay_80_field_frontier_dto.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
 
 struct BattleFrontier;
 struct FrontierMenuManager;
@@ -19,69 +21,11 @@ struct FrontierScriptContext;
 struct FrontierScriptManager;
 struct JournalEntry;
 struct Menu;
-struct MessageLoader;
-struct StringTemplate;
-SysTask *NamingScreen_DeleteArgs(SysTaskFunc callback, void *param, u32 priority);
+struct MsgData;
+struct MessageFormat;
+void NamingScreen_DeleteArgs(void *args);
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-typedef struct MessageLoader MessageLoader;
 typedef struct Menu Menu;
-typedef struct StringTemplate StringTemplate;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 typedef struct JournalEntry JournalEntry;
 void sub_0202FBF0(SaveData *saveData, enum HeapID heapID, int *resultCode);
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
@@ -133,14 +77,14 @@ typedef enum {
     UnkEnum_0202F510_38 = 0xff,
 } UnkEnum_0202F510;
 
-SysTask *ov80_0222CB94(SysTaskFunc callback, void *param, int priority);
+void ov80_0222CB94(void *args);
 BOOL FrtCmd_108(FrontierScriptContext *ctx);
 BOOL FrtCmd_109(FrontierScriptContext *ctx);
 static BOOL ov80_0222CC20(FrontierScriptContext *ctx);
 static int ov80_0222CC70(u16 param0, u16 param1);
 
-SysTask *ov80_0222CB94(SysTaskFunc callback, void *param, int priority) {
-    return NamingScreen_DeleteArgs(callback, param, priority);
+void ov80_0222CB94(void *args) {
+    NamingScreen_DeleteArgs(args);
 }
 
 BOOL FrtCmd_108(FrontierScriptContext *ctx) {

@@ -2,6 +2,7 @@
  * OWNED BY PIECE 19. Spec: GBATEK 51 (toon, edge, fog, antialiasing), 54 (rear plane), 35 (DISP3DCNT), 50 (toon,
  * highlight). Where GBATEK leaves a detail open the oracle was probed as a black box (noted below). */
 #include "vc_shared.h"
+#include <stdlib.h>
 
 /* 5 -> 6 bit colour widening of the 3D engine: X > 0 -> X * 2 + 1 (GBATEK 50) */
 static inline u32 w6(u32 c5) { return c5 ? c5 * 2 + 1 : 0; }
@@ -97,6 +98,17 @@ static u32 fog_density(const VCoreState *s, u32 d15) {
 u32 vc_p19_fog_density(const VCoreState *s, u32 d15) { return fog_density(s, d15); }
 
 /* ---- edge marking, fog, antialiasing (GBATEK 51) ---- */
+/* BWPORT_AA_INNER, read once by vcore_create before any frame is drawn: the frame's threads (p20's pool at N x, the GPU's
+ * uniform setup) only read it. -1 until then reads as on. */
+int vc_aa_inner = -1;
+void vc_aa_inner_init(void) {
+  if (vc_aa_inner < 0) {
+    const char *e = getenv("BWPORT_AA_INNER");
+    vc_aa_inner = e == NULL || e[0] != '0';
+  }
+}
+int vc_aa_inner_on(void) { return vc_aa_inner != 0; }
+
 void vc_3d_post(VCoreState *s) {
   VC_Frame3D *f = &s->f3d;
   u32 d3 = vc_io16(s, VC_REG_DISP3DCNT);
@@ -153,24 +165,34 @@ void vc_3d_post(VCoreState *s) {
 
   /* antialiasing: an opaque polygon's edge pixel gets alpha = its coverage (16 when edge-marked) and is blended
    * with what lies behind it as a translucent pixel is (skipped when the pixel behind is alpha 0). What lies
-   * behind is not stored by the rendering engine: taken as the farthest 4-neighbour that is behind this pixel. */
+   * behind is not stored by the rendering engine: taken as the farthest 4-neighbour that is behind this pixel.
+   * With none behind (an inner edge of a surface at one depth: the VS of Gen 5's rival intro, a flat mesh whose
+   * neighbours all lie at its depth) an unmarked pixel stays as drawn. GBATEK "Polygon Size": with antialiasing on,
+   * polygons are rendered at full size with all edges included, so connected polygons overlap on their shared edges;
+   * what lies beneath such an edge pixel is the mesh itself, and with no second layer kept, "as drawn" stands in for
+   * blending with it. The old rule took "none" for the clear plane at alpha 0: every inner edge a translucent line
+   * (BWPORT_AA_INNER=0). Marked pixels with none behind keep alpha 16 against nothing, as before. */
   if (aa) {
     static u32 src[VC_H][VC_W];
     memcpy(src, f->out, sizeof src);
+    int inner = vc_aa_inner_on();
     for (int y = 0; y < VC_H; y++)
       for (int x = 0; x < VC_W; x++) {
         if (!(f->flags[y][x] & VC_F3_EDGE) || (f->flags[y][x] & VC_F3_TRANS)) continue;
         u32 a = marked[y][x] ? 16 : f->coverage[y][x];
         if (a > 31) a = 31;
         u32 p = src[y][x], under = 0, udep = f->depth[y][x];
+        int behind = 0;
         for (int k = 0; k < 4; k++) {
           int nx = x + dx[k], ny = y + dy[k];
           if (nx < 0 || ny < 0 || nx >= VC_W || ny >= VC_H) continue;
           if (f->depth[ny][nx] > udep) {
             udep = f->depth[ny][nx];
             under = src[ny][nx];
+            behind = 1;
           }
         }
+        if (!behind && !marked[y][x] && inner) continue;
         u32 ua = VC_A5(under);
         if (ua == 0) {
           f->out[y][x] = (p & 0xFFFFFF) | (a << 24);

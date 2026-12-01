@@ -48,7 +48,7 @@ void ov99_021E7A54(void *);
 
 s32 ov99_021E7A78(void *);
 
-s32 ov99_021E7D30(void *);
+void ov99_021E7D30(PokeathlonMedals *);
 
 s32 ov99_021E7DA4(void *);
 

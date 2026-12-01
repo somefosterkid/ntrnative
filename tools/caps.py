@@ -9,10 +9,12 @@ PLAY is a tools/plays NAME (its header's `# game:` picks the game), SPEC the BWP
 The cache is $BW_CAPS (default ~/bw-cache/caps), one directory per (game, play, spec, KEY). KEY hashes the files that
 change what a capture records: the play script and its runner, libntr's capture writer and the patches that hook it
 (KEYFILES), plus the game's source tree with --src (a game-code change can move a frame: use it when yours does), and whether
-BWPORT_VCAPTURE_TAGS is on (tagged captures are a set of their own).
+BWPORT_VCAPTURE_TAGS is on (the default, like the Mac's sweeps; BWPORT_VCAPTURE_TAGS=0 records untagged captures, a set of their own).
 Captures hold ROM data: the cache lives outside the repo, never commit it. Concurrent calls wait on one lock per entry.
 """
-import fcntl, hashlib, os, re, shutil, subprocess, sys
+import fcntl, hashlib, json, os, re, shutil, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import play_pin
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get('BW_CAPS') or os.path.expanduser('~/bw-cache/caps')
@@ -20,6 +22,11 @@ KEYFILES = ['tools/play_script.py', 'port/subprojects/libntr/libraries/sim/src/s
             'port/subprojects/libntr/libraries/sim/src/sim_g3_CommandProcessor.cpp',
             'port/subprojects/pokeplatinum-tags.patch', 'port/subprojects/pokeheartgold-tags.patch']
 SRC_TREES = ['src', 'include', 'port/src', 'port/game']
+
+
+def tags_on(env=None):
+    """Captures carry Smooth motion's tag records unless the caller sets BWPORT_VCAPTURE_TAGS=0 (the Mac sweeps' standard)."""
+    return (os.environ if env is None else env).get('BWPORT_VCAPTURE_TAGS', '1') not in ('', '0')
 
 
 def play_file(play):
@@ -30,14 +37,16 @@ def play_file(play):
     return hits[0], (game.group(1) if game else os.path.basename(os.path.dirname(hits[0])))
 
 
-def key(play_path, src):
+def key(play_path, src, game=None):
     h = hashlib.sha1()
+    if game not in (None, 'platinum', 'heartgold', 'soulsilver'):   # a Gen 5 --play run is pinned since tools/play_pin.py: older captures of it are other frames
+        h.update(json.dumps(play_pin.PIN, sort_keys=True).encode())
     paths = [os.path.relpath(play_path, REPO)] + KEYFILES
     for p in paths:
         h.update(p.encode())
         if os.path.exists(os.path.join(REPO, p)):
             h.update(open(os.path.join(REPO, p), 'rb').read())
-    if os.environ.get('BWPORT_VCAPTURE_TAGS', '0') not in ('', '0'):
+    if tags_on():
         h.update(b'tags')  # Smooth motion's tags in the stream (libntr's simulator/sim_g3tag.h): a set of its own
     if src:
         # tracked files' content, working-tree state included (git ls-files + hash-object)
@@ -50,7 +59,7 @@ def key(play_path, src):
 
 def get(play, spec, src=False, quiet=False):
     pp, game = play_file(play)
-    name = f"{game}-{play}-{spec.replace('/', 'x')}-{key(pp, src)}{'s' if src else ''}"
+    name = f"{game}-{play}-{spec.replace('/', 'x')}-{key(pp, src, game)}{'s' if src else ''}"
     d = os.path.join(CACHE, name)
     os.makedirs(CACHE, exist_ok=True)
     with open(d + '.lock', 'w') as lk:
@@ -59,7 +68,7 @@ def get(play, spec, src=False, quiet=False):
             tmp = d + '.tmp'
             shutil.rmtree(tmp, ignore_errors=True)
             os.makedirs(tmp)
-            env = dict(os.environ, BWPORT_VCAPTURE=f'{tmp},{spec}')
+            env = dict(os.environ, BWPORT_VCAPTURE=f'{tmp},{spec}', BWPORT_VCAPTURE_TAGS='1' if tags_on() else '0')
             print(f'caps: recording {name} ...', file=sys.stderr)
             r = subprocess.run([sys.executable, os.path.join(REPO, 'tools/port_run.py'), '--game', game, '--play', play,
                                 '-t', '600'], cwd=REPO, env=env, capture_output=True, text=True)

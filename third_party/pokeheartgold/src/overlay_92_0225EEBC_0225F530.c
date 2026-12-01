@@ -17,142 +17,120 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-BOOL ov92_02260428(UnkStruct_ov116_0226501C *param0, int param1, int param2, int param3, int param4, f32 param5, BOOL param6);
+extern s32 ov92_02263CD0[];
+extern s32 ov92_02263CD4[];
 
-s32 ov92_0225D9B4(Field3DModelAnimation *, s32);
-
-s32 ov92_0225DA2C(Field3DModelAnimation *);
-
-s32 ov92_022630E8(Field3DModelAnimation *);
-
-s32 sub_020180BC(void *, Field3DModelAnimation *, NARC *, s32, s32, void *);
-
-extern s32 ov92_02263CD0;
-
-extern s32 ov92_02263CD4;
+void ov92_022630E8(UnkUnion_ov116_02266FEC *param0);
 
 void ov92_0225F530(SysTask *param0, void *param1);
 
-void ov92_0225F530(SysTask *param0, void *param1) {
-    SysTask *var_r7;
-    Field3DModelAnimation *var_r6;
-    Field3DModelAnimation *var_r5;
-    void *var_r4;
+void ov92_0225F530(SysTask *task, void *param1) {
+    UnkStruct_ov116_02262D08 *work = param1;
+    UnkStruct_ov116_0226501C *model1 = work->unk_34;
+    UnkStruct_ov116_0226501C *model2 = work->unk_38;
+    UnkStruct_ov116_022649E4 *gfx;
     s32 var_r3;
-    void *temp_r2;
-    void *temp_r2_2;
-    void *temp_r2_3;
     s32 temp_r1;
     u32 temp_r0;
 
-    var_r4 = param1;
-    var_r7 = param0;
-    var_r6 = ((Field3DModelAnimation *)((UnkStruct_ov116_02262D08 *)var_r4)->unk_34);
-    var_r5 = ((Field3DModelAnimation *)((UnkStruct_ov116_02262D08 *)var_r4)->unk_38);
-    if ((IsPaletteFadeFinished() == 0) || (temp_r2 = ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C, (*(u8 *)((u8 *)temp_r2 + 0x34) == 1))) {
-        ov92_0225DA2C(var_r6);
-        ov92_0225DA2C(var_r5);
-        sub_020180F8(((void *)var_r6) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        var_r6 = (void *)((u8 *)var_r6 + (0x9C));
-        sub_020180F8(var_r6, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        sub_020180F8(((void *)var_r5) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        var_r5 = (void *)((u8 *)var_r5 + (0x9C));
-        sub_020180F8(var_r5, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        *((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_30) = 0;
-        SysTask_Destroy(var_r7);
+    if ((IsPaletteFadeFinished() == 0) || (gfx = work->unk_3C, (gfx->unk_2C.unk_00 == 1))) {
+        ov92_0225DA2C(model1);
+        ov92_0225DA2C(model2);
+        sub_020180F8(&model1->unk_88[0], &work->unk_3C->unk_24);
+        sub_020180F8(&model1->unk_88[1], &work->unk_3C->unk_24);
+        sub_020180F8(&model2->unk_88[0], &work->unk_3C->unk_24);
+        sub_020180F8(&model2->unk_88[1], &work->unk_3C->unk_24);
+        work->unk_30 = 0;
+        SysTask_Destroy(task);
         return;
     }
-    temp_r1 = *((s32 *)((UnkStruct_ov116_02262D08 *)var_r4)->unk_2C);
+    temp_r1 = *work->unk_2C;
     var_r3 = temp_r1 - 1;
     if ((var_r3 < 0) || (var_r3 > 4)) {
         var_r3 = 0;
     }
-    temp_r0 = *(u32 *)var_r4;
+    temp_r0 = work->unk_00;
     switch (temp_r0) {
     case 0:
-        ov92_0225D9A8((s32)var_r6, *(s32 *)temp_r2, *(s32 *)(&ov92_02263CD0 + var_r3 * 2));
-        ov92_0225D9B4(var_r6, *((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_40));
-        *(u32 *)var_r4 = (u32)(*(u32 *)var_r4 + 1);
+        ov92_0225D9A8(model1, gfx->unk_00, ov92_02263CD0[var_r3 * 2]);
+        ov92_0225D9B4(model1, work->unk_40);
+        work->unk_00++;
         return;
     case 1:
-        sub_020180BC(((void *)var_r6) + 0x88, ((void *)var_r6) + 0x78, *(void **)temp_r2, 0x27, 0x71, temp_r2 + 0x24);
-        temp_r2_2 = ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C;
-        sub_020180BC(((void *)var_r6) + 0x9C, ((void *)var_r6) + 0x78, *(void **)temp_r2_2, 0x28, 0x71, temp_r2_2 + 0x24);
-        sub_020181D4((NNSG3dRenderObj *)var_r6, ((void *)var_r6) + 0x88);
-        sub_020181D4((NNSG3dRenderObj *)var_r6, ((void *)var_r6) + 0x9C);
-        sub_02018198(((void *)var_r6) + 0x88, 0);
-        sub_02018198(((void *)var_r6) + 0x9C, 0);
-        sub_020182A0(var_r6, 0);
-        *(s32 *)((u8 *)var_r6 + 0x1EC) = 0;
-        ov92_022630E8(((void *)var_r6) + 0x190);
-        ov92_022630E8(((void *)var_r6) + 0x1A0);
-        ov92_02260428((UnkStruct_ov116_0226501C *)var_r6, 0, 0, 5, 5, 0.8f, 0);
-        ov92_02260428((UnkStruct_ov116_0226501C *)var_r6, 0, 0, -5, -5, 0.8f, 0);
-        *(u32 *)var_r4 = (u32)(*(u32 *)var_r4 + 1);
+        sub_020180BC(&model1->unk_88[0], &model1->unk_78, gfx->unk_00, 0x27, HEAP_ID_113, &gfx->unk_24);
+        gfx = work->unk_3C;
+        sub_020180BC(&model1->unk_88[1], &model1->unk_78, gfx->unk_00, 0x28, HEAP_ID_113, &gfx->unk_24);
+        sub_020181D4((NNSG3dRenderObj *)model1, &model1->unk_88[0]);
+        sub_020181D4((NNSG3dRenderObj *)model1, &model1->unk_88[1]);
+        sub_02018198(&model1->unk_88[0], 0);
+        sub_02018198(&model1->unk_88[1], 0);
+        sub_020182A0(model1, 0);
+        model1->unk_1EC = 0;
+        ov92_022630E8(&model1->unk_190);
+        ov92_022630E8(&model1->unk_1A0);
+        ov92_02260428(model1, 0, 0, 5, 5, 0.8f, 0);
+        ov92_02260428(model1, 0, 0, -5, -5, 0.8f, 0);
+        work->unk_00++;
         return;
     case 2:
-        ov92_0225D9A8((s32)var_r5, *(s32 *)temp_r2, *(s32 *)(&ov92_02263CD4 + var_r3 * 2));
-        ov92_0225D9B4(var_r5, *((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_40));
-        *(u32 *)var_r4 = (u32)(*(u32 *)var_r4 + 1);
+        ov92_0225D9A8(model2, gfx->unk_00, ov92_02263CD4[var_r3 * 2]);
+        ov92_0225D9B4(model2, work->unk_40);
+        work->unk_00++;
         return;
     case 3:
-        sub_020180BC(((void *)var_r5) + 0x88, ((void *)var_r5) + 0x78, *(void **)temp_r2, 0x29, 0x71, temp_r2 + 0x24);
-        temp_r2_3 = ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C;
-        sub_020180BC(((void *)var_r5) + 0x9C, ((void *)var_r5) + 0x78, *(void **)temp_r2_3, 0x2A, 0x71, temp_r2_3 + 0x24);
-        sub_020181D4((NNSG3dRenderObj *)var_r5, ((void *)var_r5) + 0x88);
-        sub_020181D4((NNSG3dRenderObj *)var_r5, ((void *)var_r5) + 0x9C);
-        sub_02018198(((void *)var_r5) + 0x88, 0);
-        sub_02018198(((void *)var_r5) + 0x9C, 0);
-        sub_020182A0(var_r5, 1);
-        *(s32 *)((u8 *)var_r5 + 0x1EC) = 1;
-        ov92_022630E8(((void *)var_r5) + 0x190);
-        ov92_022630E8(((void *)var_r5) + 0x1A0);
-        ov92_02260428((UnkStruct_ov116_0226501C *)var_r5, 0, 0, 5, 5, 0.8f, 0);
-        ov92_02260428((UnkStruct_ov116_0226501C *)var_r5, 0, 0, -5, -5, 0.8f, 0);
-        if (*((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_40) != 0) {
-            sub_020182A8(var_r6, 0, -0x8000, 0);
-            sub_020182A8(var_r5, 0, -0x8000, 0);
-            *(s32 *)((u8 *)var_r6 + 0x1E4) = 0xFFFF8000;
-            *(s32 *)((u8 *)var_r5 + 0x1E4) = 0xFFFF8000;
+        sub_020180BC(&model2->unk_88[0], &model2->unk_78, gfx->unk_00, 0x29, HEAP_ID_113, &gfx->unk_24);
+        gfx = work->unk_3C;
+        sub_020180BC(&model2->unk_88[1], &model2->unk_78, gfx->unk_00, 0x2A, HEAP_ID_113, &gfx->unk_24);
+        sub_020181D4((NNSG3dRenderObj *)model2, &model2->unk_88[0]);
+        sub_020181D4((NNSG3dRenderObj *)model2, &model2->unk_88[1]);
+        sub_02018198(&model2->unk_88[0], 0);
+        sub_02018198(&model2->unk_88[1], 0);
+        sub_020182A0(model2, 1);
+        model2->unk_1EC = 1;
+        ov92_022630E8(&model2->unk_190);
+        ov92_022630E8(&model2->unk_1A0);
+        ov92_02260428(model2, 0, 0, 5, 5, 0.8f, 0);
+        ov92_02260428(model2, 0, 0, -5, -5, 0.8f, 0);
+        if (work->unk_40 != 0) {
+            sub_020182A8(model1, 0, -0x8000, 0);
+            sub_020182A8(model2, 0, -0x8000, 0);
+            model1->unk_1E0.y = -0x8000;
+            model2->unk_1E0.y = -0x8000;
         }
-        *(u32 *)var_r4 = (u32)(*(u32 *)var_r4 + 1);
+        work->unk_00++;
         return;
     case 4:
-        if (*(s32 *)((u8 *)var_r5 + 0x1EC) == 0) {
-            sub_020182A0(var_r6, 1);
-            sub_020182A0(var_r5, 0);
-            *(s32 *)((u8 *)var_r6 + 0x1EC) = 1;
-            *(u32 *)var_r4 = (u32)(*(u32 *)var_r4 + 1);
+        if (model2->unk_1EC == 0) {
+            sub_020182A0(model1, 1);
+            sub_020182A0(model2, 0);
+            model1->unk_1EC = 1;
+            work->unk_00++;
             return;
         }
         return;
     case 5:
         if (temp_r1 == 0) {
-            *(u32 *)var_r4 = 0xFFU;
-        } else if (*((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_28) != temp_r1) {
-            ov92_0225DA2C(var_r6);
-            ov92_0225DA2C(var_r5);
-            sub_020180F8(((void *)var_r6) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-            var_r6 = (void *)((u8 *)var_r6 + (0x9C));
-            sub_020180F8(var_r6, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-            sub_020180F8(((void *)var_r5) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-            var_r5 = (void *)((u8 *)var_r5 + (0x9C));
-            sub_020180F8(var_r5, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-            *(u32 *)var_r4 = 0U;
+            work->unk_00 = 0xFFU;
+        } else if (work->unk_28 != temp_r1) {
+            ov92_0225DA2C(model1);
+            ov92_0225DA2C(model2);
+            sub_020180F8(&model1->unk_88[0], &work->unk_3C->unk_24);
+            sub_020180F8(&model1->unk_88[1], &work->unk_3C->unk_24);
+            sub_020180F8(&model2->unk_88[0], &work->unk_3C->unk_24);
+            sub_020180F8(&model2->unk_88[1], &work->unk_3C->unk_24);
+            work->unk_00 = 0U;
         }
-        *((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_28) = (s32) * ((s32 *)((UnkStruct_ov116_02262D08 *)var_r4)->unk_2C);
+        work->unk_28 = *work->unk_2C;
         return;
     default:
-        ov92_0225DA2C(var_r6);
-        ov92_0225DA2C(var_r5);
-        sub_020180F8(((void *)var_r6) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        var_r6 = (void *)((u8 *)var_r6 + (0x9C));
-        sub_020180F8(var_r6, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        sub_020180F8(((void *)var_r5) + 0x88, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        var_r5 = (void *)((u8 *)var_r5 + (0x9C));
-        sub_020180F8(var_r5, ((UnkStruct_ov116_02262D08 *)var_r4)->unk_3C + 0x24);
-        *((s32 *)&((UnkStruct_ov116_02262D08 *)var_r4)->unk_30) = 0;
-        SysTask_Destroy(var_r7);
+        ov92_0225DA2C(model1);
+        ov92_0225DA2C(model2);
+        sub_020180F8(&model1->unk_88[0], &work->unk_3C->unk_24);
+        sub_020180F8(&model1->unk_88[1], &work->unk_3C->unk_24);
+        sub_020180F8(&model2->unk_88[0], &work->unk_3C->unk_24);
+        sub_020180F8(&model2->unk_88[1], &work->unk_3C->unk_24);
+        work->unk_30 = 0;
+        SysTask_Destroy(task);
         break;
     }
 }

@@ -238,7 +238,7 @@ typedef struct {
     Window unk_D4;
     ColoredArrow *unk_E4;
     s32 unk_E8;
-    UnkStruct_ov61_0222C3B0 unk_EC;
+    struct { struct SysTask *unk_00; BOOL unk_04; u16 unk_08[4][16]; u16 unk_88[21][16]; s16 unk_328; s8 unk_32A; u8 unk_32B; u32 unk_32C; } unk_EC;
 } UnkStruct_ov98_02247704;
 
 int ov75_02248714(UnkStruct_ov98_02247704 *param0);

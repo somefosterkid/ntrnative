@@ -113,7 +113,14 @@ typedef struct UnkStruct_ov96_0220E3F0_HudGroup {
     ManagedSprite *unk_0[4]; // 0x0 ([j] and [j + 2] pair up)
     ManagedSprite *unk_10; // 0x10
     ManagedSprite *unk_14; // 0x14
-    u32 unk_18; // 0x18 bits
+    union {
+        u32 raw;
+        struct {
+            u32 angle : 16;
+            u32 state : 8;
+            u32 unk_24 : 8;
+        } bits;
+    } unk_18; // 0x18
 } UnkStruct_ov96_0220E3F0_HudGroup; // DS 0x1c
 
 // scale animation task data (ov96_0220D468 / ov96_0220D52C).
@@ -128,8 +135,19 @@ typedef struct UnkStruct_ov96_0220E3F0_ScaleAnim {
 typedef struct UnkStruct_ov96_0220E3F0_HudSlot {
     ManagedSprite *sprite; // 0x0
     UnkStruct_ov96_0220E3F0_ScaleAnim anim; // 0x4
-    s32 unk_14; // 0x14
-    u32 unk_18; // 0x18 bits
+    fx32 scale; // 0x14
+    union {
+        u32 raw;
+        struct {
+            u32 counter : 8;
+            u32 timer : 8;
+            u32 bouncing : 1;
+            u32 ringing : 1;
+            u32 shrinking : 1;
+            u32 shown : 1;
+            u32 unk_20 : 12;
+        } bits;
+    } unk_18; // 0x18
 } UnkStruct_ov96_0220E3F0_HudSlot; // DS 0x1c
 
 // 0x510 sub-object (ov96_0221007C / ov96_0221013C / ov96_0220DC7C / ov96_0220DEAC).
@@ -172,5 +190,44 @@ typedef struct UnkStruct_ov96_0220E3F0 {
     UnkStruct_ov96_0220E3F0_Hud hud; // 0x510
     UnkStruct_ov96_0220E3F0_6A8 unk_6A8; // 0x6a8
 } UnkStruct_ov96_0220E3F0; // DS 0x6bc
+
+// Per-player status halfword at the start of the sync packet (read by ov96_0220DC7C).
+typedef struct Ov96HitPlayerBits {
+    u16 x : 7; // x / 2 (screen units)
+    u16 grade : 4;
+    u16 kind : 3;
+    u16 player : 2;
+} Ov96HitPlayerBits;
+
+// Course sync packet built by ov96_0220FA18 inside the data copy area (area + 0x28; received copy at area + 0xF0).
+typedef struct Ov96HitSyncPacket {
+    Ov96HitPlayerBits players[2]; // 0x0
+    u8 x[12]; // 0x4 clamped unit x
+    u8 y[12]; // 0x10 clamped unit y
+    union {
+        u32 raw;
+        struct {
+            u32 dirs : 24; // 2 bits per unit
+            u32 timer : 6;
+            u32 sel : 2;
+        } bits;
+    } unk_1C; // 0x1c
+    union {
+        u32 raw;
+        struct {
+            u32 unk_0 : 7;
+            u32 hitsB : 12; // state == 3 per unit
+            u32 hitsA : 12; // timer expired per unit
+            u32 unk_31 : 1;
+        } bits;
+    } unk_20; // 0x20
+} Ov96HitSyncPacket; // DS 0x24
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#define OV96_HITSYNC_ARG(work) (work)
+void ov96_0220FA18(UnkStruct_ov96_0220E3F0 *work, PokeathlonCourseData *data);
+#else
+#define OV96_HITSYNC_ARG(work) ((work)->hitFlags)
+#endif
 
 #endif // POKEHEARTGOLD_OVERLAY_96_UNK_STRUCT_OV96_0220E3F0_H

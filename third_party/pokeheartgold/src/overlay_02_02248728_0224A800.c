@@ -11,12 +11,12 @@ struct HMCutIn;
 
 void *ov02_0224A800(PokepicTemplate *spriteTemplate, enum HeapID heapID);
 
-void ov02_0224A810(struct HMCutIn *arg0, NARC *arg1);
+SpriteResource *ov02_0224A810(struct HMCutIn *arg0, NARC *arg1);
 
 void *ov02_0224A800(PokepicTemplate *spriteTemplate, enum HeapID heapID) {
     return sub_02014450((enum NarcId)spriteTemplate->narcID, (s32)spriteTemplate->palDataID, heapID);
 }
 
-void ov02_0224A810(HMCutIn *arg0, NARC *narc) {
-    AddCharResObjFromOpenNarc(arg0->charLocation, narc, 9, 0, 3, 1, HEAP_ID_FIELD1);
+SpriteResource *ov02_0224A810(HMCutIn *arg0, NARC *narc) {
+    return AddCharResObjFromOpenNarc(arg0->charLocation, narc, 9, 0, 3, 1, HEAP_ID_FIELD1);
 }

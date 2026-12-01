@@ -11,9 +11,7 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID);
 SysTask * SysTask_CreateOnVWaitQueue(SysTaskFunc func, void *data, u32 priority);
-void sub_02010F00(SysTask *param0, void *param1);
 void sub_020127B8(UnkStruct_02011AFC *param0);
 void sub_02012884(UnkStruct_02011C7C *param0, int param1, int param2);
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {

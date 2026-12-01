@@ -24,11 +24,11 @@
 #include "overlay_90_unk_struct_ov114_0225d338.h"
 #include "overlay_90_unk_struct_ov114_0225e0f8.h"
 
-void ov90_022590C0(s32);
+void ov90_022590C0(UnkStruct_ov114_0225CEF0 *);
 
-void ov90_0225917C(s32);
+void ov90_0225917C(UnkStruct_ov114_0225CFCC *);
 
-void ov90_0225A198(s32);
+void ov90_0225A198(void *);
 
 struct BufferManager;
 struct MsgData;
@@ -66,10 +66,11 @@ BOOL ov90_02259F7C(UnkStruct_ov114_0225DAC0 *param0);
 void ov90_0225A134(UnkStruct_ov114_0225DFFC *param0, const UnkStruct_ov114_0225DAC0 *param1);
 BOOL ov90_02259B68(UnkStruct_ov114_0225D678 *param0);
 
-void ov90_02259B18(u32 param_1, s32 param_2) {
-    ov90_022590C0(param_2 + 0x30);
-    ov90_0225917C(param_2 + 0x84);
-    ov90_0225A198(param_2 + 0x2e4);
+void ov90_02259B18(SysTask *param_1, void *data) {
+    UnkStruct_ov114_0225D678 *param_2 = data;
+    ov90_022590C0(&param_2->unk_30);
+    ov90_0225917C(&param_2->unk_84);
+    ov90_0225A198((u8 *)param_2 + 0x2e4);
     return;
 }
 

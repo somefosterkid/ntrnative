@@ -163,6 +163,8 @@ def vendored_checkout(work, patches):
     env = dict(os.environ, GIT_AUTHOR_DATE='2000-01-01T00:00:00Z', GIT_COMMITTER_DATE='2000-01-01T00:00:00Z')
     subprocess.check_call(git + ['commit', '-qm', 'vendored third_party/pokeheartgold', '--allow-empty'], env=env)
     for p in patches:
+        if G4.patch_empty(p):
+            continue
         subprocess.check_call(['git', '-C', work, 'apply', '--whitespace=nowarn', p])
     return G4.head(work)
 

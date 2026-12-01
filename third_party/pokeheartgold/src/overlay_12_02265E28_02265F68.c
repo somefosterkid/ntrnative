@@ -35,6 +35,7 @@ typedef struct Terrain {
     u8 terrainType;
     s16 unused_0A;
     s16 unused_0C;
+    u16 unused_0E;
 } Terrain;
 SpriteManager *BattleSystem_GetSpriteManager(BattleSystem *battleSys);
 

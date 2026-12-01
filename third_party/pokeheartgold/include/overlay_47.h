@@ -6,11 +6,11 @@
 #include "bg_window.h"
 #include "constants/heap.h"
 
-SysTask *ov47_02258A14(SysTaskFunc callback, void *param, int priority);
+void ov47_02258A14(void *param0);
 
-SysTask *ov47_02258DC8(SysTaskFunc callback, void *param, void *priority);
+void ov47_02258DC8(void *param0, void *param1, void *param2);
 
-SysTask *ov47_02259480(SysTaskFunc callback, void *param, void *priority);
+void ov47_02259480(void *param0, void *param1, void *param2);
 
 void ov47_02259C3C(Window *param_1, u32 param_2, void **param_3, enum HeapID param_4);
 

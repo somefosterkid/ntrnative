@@ -11,18 +11,18 @@ s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 
 s32 ov14_021F638C(void *);
 s32 ov14_021F3488(void *, s32, s32);
 s32 ov14_021F34C8(UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F67A4(void *, s32);
+void ov14_021F67A4(UnkStruct_ov14_boxapp *, s32);
 s32 ov14_021F6AC0(void *, s32, s32);
 struct UnkStruct_ov14_boxapp;
 
 s32 ov14_021E94A8(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EBDE8(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EBDE8(UnkStruct_ov14_boxapp *arg0) {
     arg0->sys->unk_40C0 = ov14_021E6070(arg0, arg0->unk21, 0xB, 0);
     ov14_021E7DF8(arg0);
     ov14_021F638C(arg0->sys);
     ov14_021E7E40(((u8 *)arg0->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E94A8, 0x15);
+    return ov14_021F0234(arg0, ov14_021E94A8, 0x15);
 }
 
 s32 ov14_021EBE2C(UnkStruct_ov14_boxapp *arg0) {

@@ -4,9 +4,9 @@
 #include "global.h"
 
 struct JournalEntry;
-struct WiFiHistory;
+struct SaveWiFiHistory;
 struct GlobalTrade;
-struct PCBoxes;
+struct PokemonStorageSystem;
 struct SysInfo;
 struct Party;
 struct Pokedex;
@@ -15,26 +15,25 @@ struct PlayerProfile;
 struct SaveData;
 struct Options;
 struct GameStats;
-struct Bag;
 
 typedef struct GTSPlayerData {
     struct GlobalTrade *globalTrade;
     struct SysInfo *systemData;
     struct Party *party;
-    struct PCBoxes *pcBoxes;
+    struct PokemonStorageSystem *pcBoxes;
     struct Pokedex *pokedex;
     struct WiFiList *wiFiList;
-    struct WiFiHistory *wiFiHistory;
+    struct SaveWiFiHistory *wiFiHistory;
     struct PlayerProfile *trainerInfo;
     struct SaveData *saveData;
     struct Options *options;
     struct GameStats *records;
     struct JournalEntry *journalEntry;
-    struct Bag *bag;
-    int dexMode;
+    int natDexEnabled;
     int dwcProfileId;
-    int showContestData;
-    BOOL connectToWiFi;
+    int unk_38; // layout read from the raw offsets: 0x30 is read as the s32 natDexEnabled, 0x34 as the DWC profile id
+    int unk_3C;
+    int unk_40;
 } GTSPlayerData;
 
 #endif // POKEHEARTGOLD_GTS_PLAYER_DATA_H

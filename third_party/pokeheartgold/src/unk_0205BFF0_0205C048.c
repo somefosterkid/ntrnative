@@ -2,7 +2,7 @@
 
 s32 sub_0205C048(u8 param_1, u8 param_2);
 
-s32 sub_0205C074(s32 arg0, u32 arg1, s32 arg2);
+s32 sub_0205C074(s32 arg0, u32 arg1);
 
 enum BattleFrontierStatsIndex {
     STAT_TOWER_RECORD_STREAK_SINGLE = 0,
@@ -182,10 +182,9 @@ s32 sub_0205C048(u8 param_1, u8 param_2) {
     return in_r2 + (u32)param_1 * 4;
 }
 
-s32 sub_0205C074(s32 arg0, u32 arg1, s32 arg2) {
+s32 sub_0205C074(s32 arg0, u32 arg1) {
     s32 v0;
 
-    v0 = arg2;
     switch (arg1) {
     case 0:
         v0 = 0xC;

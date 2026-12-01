@@ -29,8 +29,8 @@ void sub_020181B0(Field3dObject *obj, Field3dModel *model) {
     obj->scale.z = ((fx32)0x0000000000001000L);
 }
 
-void sub_020181D4(NNSG3dRenderObj *pRenderObj, void *arg1) {
-    NNS_G3dRenderObjAddAnmObj(pRenderObj, *(NNSG3dAnmObj **)((u8 *)arg1 + 8));
+void sub_020181D4(NNSG3dRenderObj *pRenderObj, Field3DModelAnimation *anim) {
+    NNS_G3dRenderObjAddAnmObj(pRenderObj, anim->animObj);
 }
 
 void sub_020181E0(NNSG3dRenderObj *pRenderObj, void *arg1) {

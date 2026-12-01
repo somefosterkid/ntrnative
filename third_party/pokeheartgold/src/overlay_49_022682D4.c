@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 
 #include "field/overlay_01_021FB878.h"
+#include "overlay_49_plaza_api.h"
 
 struct UnkStruct_ov70_0225CC54_t;
 
@@ -12,8 +13,6 @@ enum RotationAxis {
     ROTATION_AXIS_Z,
     ROTATION_AXIS_COUNT
 };
-
-typedef struct UnkStruct_ov70_0225CC54_t UnkStruct_ov70_0225CC54;
 
 void ov49_02259154(const UnkStruct_ov70_0225CC54 *param0, VecFx32 *param1);
 

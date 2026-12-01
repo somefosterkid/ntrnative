@@ -48,6 +48,6 @@ void sub_0200E398(BgConfig *bgConfig, u8 a1, u16 a2, u8 a3, enum HeapID heapID);
 u32 sub_0200E3D8(void);
 u32 sub_0200E640(int frame);
 void sub_0200EB68(Window *window, int a1);
-void sub_0200F478(void);
+void sub_0200F478(WaitingIcon *waitingIcon);
 
 #endif // POKEHEARTGOLD_RENDER_WINDOW_H

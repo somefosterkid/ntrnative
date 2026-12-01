@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_96_unk_struct_ov96_022107f0.h"
+
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_0220e3f0.h"
 
@@ -25,28 +27,15 @@ void ov96_0220E818(UnkStruct_ov96_0220E3F0 *, s16 *, s32, s32);
 s32 ov96_0220E818(UnkStruct_ov96_0220E3F0 *, s16 *, u8, u8);
 #endif
 
-typedef struct {
-    PokeathlonCourseData *course;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u32 flag : 1;
-    u32 idx : 2;
-    u32 unkC_3 : 2;
-    u32 unkC_5 : 2;
-    u32 state : 4;
-    u32 unkC_11 : 21;
-} UnkStruct_ov96_022109D8;
-
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov96_02210BD0(UnkStruct_ov96_022109D8 *, u16, int);
+s32 ov96_02210BD0(Ov96JumpCell *, u16, int);
 #else
-s32 ov96_02210BD0(UnkStruct_ov96_022109D8 *, int, int);
+s32 ov96_02210BD0(Ov96JumpCell *, int, int);
 #endif
 
-void ov96_022109D8(UnkStruct_ov96_022109D8 *work);
+void ov96_022109D8(Ov96JumpCell *work);
 
-void ov96_022109D8(UnkStruct_ov96_022109D8 *work) {
+void ov96_022109D8(Ov96JumpCell *work) {
     UnkStruct_ov96_0220E3F0 *data;
     UnkStruct_ov96_0220E3F0_Record *entry;
     int i;
@@ -58,7 +47,7 @@ void ov96_022109D8(UnkStruct_ov96_022109D8 *work) {
         if (work->flag != 0) {
             GF_AssertFail();
         }
-        work->unk4 = work->unk8;
+        work->unk_4 = work->unk_8;
         for (i = 0; i < 2; i++) {
             if ((((u32)ov96_0220E74C(data, i)->unk_4 << 0x1A) >> 0x1F) != 0 && ov96_02210BD0(work, i, 0x38) != 0) {
                 work->idx = i;
@@ -74,7 +63,7 @@ void ov96_022109D8(UnkStruct_ov96_022109D8 *work) {
         if (work->flag) {
             entry = ov96_0220E74C(data, work->idx);
             if ((((u32)entry->unk_4 << 0x1A) >> 0x1F) != 0) {
-                work->unk4 = ov96_0220E6DC((s16)(work->unk6 + 0x120), entry->unk_9);
+                work->unk_4 = ov96_0220E6DC((s16)(work->unk_6 + 0x120), entry->unk_9);
             } else {
                 work->flag = 0;
                 work->state = 0;
@@ -85,5 +74,5 @@ void ov96_022109D8(UnkStruct_ov96_022109D8 *work) {
         GF_AssertFail();
         break;
     }
-    ov96_0220E818(data, &work->unk4, work->unkC_3, work->unkC_5);
+    ov96_0220E818(data, &work->unk_4, work->unkC_3, work->unkC_5);
 }

@@ -54,10 +54,10 @@ s32 ov14_021EC8D0(UnkStruct_ov14_boxapp *arg0) {
     r5 = ov14_021F6A34(arg0);
     if (r5 != -1) {
         if (ov14_021E6070(arg0, r5 + 0x1E, 0xAC, 0) != 0) {
-            void *t;
+            UnkStruct_ov14_boxsys *t;
             PlaySE(0x5EB);
             t = ST(arg0);
-            System_GetTouchNewCoords((s32 *)((u8 *)t + 0x40B8), (s32 *)((u8 *)t + 0x40BC));
+            System_GetTouchNewCoords(&t->unk_40B8, &t->unk_40BC);
             ov14_021E7588(arg0, r5 + 0x1E);
             ov14_021F2A18(ST(arg0), 9, 0);
             return ov14_021F083C(arg0, r5 + 0x1E);
@@ -76,10 +76,10 @@ s32 ov14_021EC8D0(UnkStruct_ov14_boxapp *arg0) {
     r6 = ov14_021F6A14();
     if (r6 != -1) {
         if (ov14_021E6070(arg0, r6, 0xAC, 0) != 0) {
-            void *t;
+            UnkStruct_ov14_boxsys *t;
             PlaySE(0x5EB);
             t = ST(arg0);
-            System_GetTouchNewCoords((s32 *)((u8 *)t + 0x40B8), (s32 *)((u8 *)t + 0x40BC));
+            System_GetTouchNewCoords(&t->unk_40B8, &t->unk_40BC);
             ov14_021E7588(arg0, r6);
             ov14_021F2A18(ST(arg0), 9, 0);
             return ov14_021F083C(arg0, r6);

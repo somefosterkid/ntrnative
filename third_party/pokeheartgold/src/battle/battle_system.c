@@ -103,7 +103,7 @@ PokepicManager *BattleSystem_GetPokepicManager(BattleSystem *battleSystem) {
     return battleSystem->pokepicManager;
 }
 
-u32 *ov12_0223A8DC(BattleSystem *battleSystem) {
+struct BattleAnimSystem *ov12_0223A8DC(BattleSystem *battleSystem) {
     return battleSystem->unk8C;
 }
 
@@ -131,11 +131,11 @@ void ov12_0223A914(BattleSystem *battleSystem, int index, u32 *a2) {
     battleSystem->unk1A0[index] = a2;
 }
 
-BattleNumberPrinter *BattleSystem_GetHpNumPrinter(BattleSystem *battleSystem) {
+MessagePrinter *BattleSystem_GetHpNumPrinter(BattleSystem *battleSystem) {
     return battleSystem->hpNumPrinter;
 }
 
-BattleNumberPrinter *BattleSystem_GetLevelNumPrinter(BattleSystem *battleSystem) {
+MessagePrinter *BattleSystem_GetLevelNumPrinter(BattleSystem *battleSystem) {
     return battleSystem->levelNumPrinter;
 }
 
@@ -143,7 +143,7 @@ MsgData *BattleSystem_GetMessageLoader(BattleSystem *battleSystem) {
     return battleSystem->msgData;
 }
 
-u32 *ov12_0223A934(BattleSystem *battleSystem) {
+MsgData *ov12_0223A934(BattleSystem *battleSystem) {
     return battleSystem->unk10;
 }
 
@@ -282,7 +282,7 @@ PCStorage *BattleSystem_GetPcStorage(BattleSystem *battleSystem) {
     return battleSystem->storage;
 }
 
-Terrain BattleSystem_GetTerrainId(BattleSystem *battleSystem) {
+BattleTerrain BattleSystem_GetTerrainId(BattleSystem *battleSystem) {
     if (battleSystem->terrain > TERRAIN_MAX || battleSystem->terrain < 0) {
         return TERRAIN_MAX;
     }

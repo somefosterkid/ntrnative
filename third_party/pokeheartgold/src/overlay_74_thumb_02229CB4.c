@@ -10,6 +10,7 @@
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_74_mystery_gift_app_data.h"
+#include "overlay_74_mystery_gift_link.h"
 #include "struct_defs/resdat_narc_structs.h"
 
 void ov74_02229CB4(void);
@@ -608,7 +609,6 @@ void sub_02038114(SaveData *saveData, s8 commType);
 void sub_02038114(SaveData *saveData, int commType);
 #endif
 BOOL sub_02037474(void);
-typedef void (*UnkFuncPtr_ov97_0222D0A4)(void);
 void ov74_02229BD0(void);
 void ov74_02229B68(MysteryGiftAppData *param0);
 void ov74_02229BC0(UnkFuncPtr_ov97_0222D0A4 param0, s16 param1);
@@ -619,19 +619,19 @@ void ov74_02229D0C(const void *param0, int param1);
 void ov74_02229CB4(void) {
 }
 
-extern void *ov74_0223D0A4;
+extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
 void ov74_02229CB8(SysTask *task, void *data);
 
 void ov74_02229CB8(SysTask *task, void *data) {
-    s32 (*v0)();
+    UnkFuncPtr_ov97_0222D0A4 v0;
 
     if (ov74_0223D0A4 == NULL) {
         SysTask_Destroy(task);
         return;
     }
-    v0 = *(s32(**)())((u8 *)ov74_0223D0A4 + 0x20);
-    if ((v0 != NULL) && (*(u8 *)((u8 *)ov74_0223D0A4 + 0x26) == 0)) {
+    v0 = ov74_0223D0A4->unk_20;
+    if ((v0 != NULL) && (ov74_0223D0A4->unk_26 == 0)) {
         v0();
     }
 }

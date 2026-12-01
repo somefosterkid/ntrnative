@@ -57,7 +57,18 @@ def checkout(work, sub, commit, patches):
     # the files a patch added last time (they would make it fail), not the build's own (gen/, hbuild/, the stamp)
     subprocess.check_call(['git', '-C', work, 'clean', '-fdq', '-e', '/gen', '-e', '/hbuild', '-e', '/.bwport-stamp'])
     for p in patches:
+        if patch_empty(p):
+            continue
         subprocess.check_call(['git', '-C', work, 'apply', '--whitespace=nowarn', p])
+
+
+def patch_empty(p):
+    """True when patch file p is missing or has no hunk (a hand patch whose last hunk was dropped leaves only its head or a
+    'diff --git' header: git apply fails on it, tl3 11-28 / rp29)."""
+    if not os.path.exists(p):
+        return True
+    t = open(p, errors='replace').read()
+    return not re.search(r'(?m)^(@@ |GIT binary patch|rename from )', t)
 
 
 SNAP_EXT = ('.c', '.h', '.inc', '.s', '.cpp', '.naix')  # what the port's compiles read from a working copy

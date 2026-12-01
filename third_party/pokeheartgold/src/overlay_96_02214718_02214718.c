@@ -7,18 +7,46 @@
 #include "overlay_96_ov96_course_hud.h"
 #include "overlay_96_unk_struct_ov96_021e9a78.h"
 
-Sprite *ov96_021EA2C4(s32, s32, s32, s32);
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void *ov96_021EB3E4(void *, s32, s32, u8, u8);
+Sprite *ov96_021EA2C4(UnkStruct_ov96_021E9A78 *res, SpriteList *list, s32 arg2, enum HeapID heapID);
 
-s32 ov96_021EB52C(void *, s32, s32);
+#if defined(SDK_PORT)
 
-s32 ov96_021EB564(void *, s32);
+extern const VecFx32 ov96_0221D660;
+extern const VecFx32 ov96_0221D66C;
+extern const u8 ov96_0221D648[2];
+extern const u8 ov96_0221D64C[2];
 
-s32 ov96_021EB588(void *, s32 *);
+void ov96_02214718(Ov96SpriteMgr *mgr, Ov96CourseHud *hud, UnkStruct_ov96_021E9A78 *res);
 
-s32 ov96_021EB5E8(void *);
+void ov96_02214718(Ov96SpriteMgr *mgr, Ov96CourseHud *hud, UnkStruct_ov96_021E9A78 *res) {
+    VecFx32 pos1 = ov96_0221D660;
+    VecFx32 pos2 = ov96_0221D66C;
+    VecFx32 pos;
+    struct Ov96Obj *obj;
+    u8 i;
 
+    obj = ov96_021EB3E4(mgr, 0, 2, 0x66, 9);
+    ov96_021EB52C(obj, 1, 1);
+    ov96_021EB588(obj, &pos1);
+    ov96_021EB564(obj, ov96_021E5F24(hud->course) + 1);
+    obj = ov96_021EB3E4(mgr, 0, 2, 0x66, 0xA);
+    ov96_021EB52C(obj, 1, 1);
+    ov96_021EB588(obj, &pos2);
+    ov96_021EB564(obj, 5);
+    hud->unk_4C = obj;
+    for (i = 0; i < 2; i++) {
+        hud->digits[i] = ov96_021EA2C4(res, mgr->spriteList, 0, hud->heapID);
+        Sprite_SetDrawFlag(hud->digits[i], 1);
+        pos.x = ov96_0221D648[i] << 12;
+        pos.y = 0x280000;
+        pos.z = 0;
+        Sprite_SetMatrix(hud->digits[i], &pos);
+        Sprite_SetAnimCtrlSeq(hud->digits[i], ov96_0221D64C[i]);
+    }
+}
+#else
 extern s32 ov96_0221D648;
 
 extern u8 ov96_0221D64C[];
@@ -27,13 +55,13 @@ extern s32 ov96_0221D660;
 
 extern s32 ov96_0221D66C;
 
-void ov96_02214718(void *arg0, Ov96CourseHud *arg1, s32 arg2, s32 arg3) {
+void ov96_02214718(Ov96SpriteMgr *arg0, Ov96CourseHud *arg1, UnkStruct_ov96_021E9A78 *arg2, s32 arg3) {
     s32 sp14[6];
     s32 sp8[3];
-    s32 sp4;
+    UnkStruct_ov96_021E9A78 *sp4;
     Sprite *temp_r0_3;
-    void *temp_r0;
-    void *temp_r0_2;
+    struct Ov96Obj *temp_r0;
+    struct Ov96Obj *temp_r0_2;
     u8 var_r4;
 #if !(defined(SDK_PORT) || defined(NONMATCHING))
     void *temp_r5;
@@ -44,11 +72,11 @@ void ov96_02214718(void *arg0, Ov96CourseHud *arg1, s32 arg2, s32 arg3) {
     *(VecFx32 *)(&sp14[0]) = *(VecFx32 *)(&ov96_0221D66C);
     temp_r0 = ov96_021EB3E4(arg0, 0, 2, 0x66, 9);
     ov96_021EB52C(temp_r0, 1, 1);
-    ov96_021EB588(temp_r0, &sp14[3]);
+    ov96_021EB588(temp_r0, (VecFx32 *)&sp14[3]);
     ov96_021EB564(temp_r0, ov96_021E5F24(arg1->course) + 1);
     temp_r0_2 = ov96_021EB3E4(arg0, 0, 2, 0x66, 0xA);
     ov96_021EB52C(temp_r0_2, 1, 1);
-    ov96_021EB588(temp_r0_2, &sp14[0]);
+    ov96_021EB588(temp_r0_2, (VecFx32 *)&sp14[0]);
     ov96_021EB564(temp_r0_2, 5);
     arg1->unk_4C = temp_r0_2;
     var_r4 = 0;
@@ -76,3 +104,4 @@ void ov96_02214718(void *arg0, Ov96CourseHud *arg1, s32 arg2, s32 arg3) {
         var_r4 += 1;
     } while ((u32)var_r4 < 2U);
 }
+#endif

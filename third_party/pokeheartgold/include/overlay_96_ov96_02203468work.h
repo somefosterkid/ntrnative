@@ -58,7 +58,7 @@ typedef struct Ov96_02203468Work {
     void *unk_58[3];                      // 0x58
     void *unk_64[3];                      // 0x64
     void *unk_70[9];                      // 0x70
-    u8 unk_94[0x24];                      // 0x94
+    struct Ov96SpriteSetElem *unk_94[9];  // 0x94
     Ov96_02203468Work_Ball balls[12];     // 0xB8
     Ov96_02203468Work_Item items[12];     // 0x418
     void *unk_598;                        // 0x598
@@ -68,14 +68,15 @@ typedef struct Ov96_02203468Work {
     u8 unk_5D1[3];                        // 0x5D1
     void *unk_5D4;                        // 0x5D4
     void *unk_5D8;                        // 0x5D8
-    void *unk_5DC;                        // 0x5DC
+    struct UnkStruct_ov96_022044A0 *unk_5DC;                        // 0x5DC
     struct Ov96PicPanel *unk_5E0;         // 0x5E0
     u8 unk_5E4[4];                        // 0x5E4
     u16 unk_5E8;                          // 0x5E8
     u8 unk_5EA;                           // 0x5EA
-    u8 unk_5EB[4];                        // 0x5EB
-    u8 unk_5EF;                           // 0x5EF
-    u8 unk_5F0[4];                        // 0x5F0
+    u8 unk_5EB;                           // 0x5EB
+    u8 unk_5EC[3];                        // 0x5EC
+    u8 unk_5EF[3];                        // 0x5EF
+    u8 unk_5F2[2];                        // 0x5F2
 } Ov96_02203468Work;
 
 // sizeof(Ov96_02203468Work) == 0x5f4 on the DS

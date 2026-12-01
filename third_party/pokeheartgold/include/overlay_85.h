@@ -16,14 +16,14 @@ s32 ov85_021E5D84(struct UnkStruct_ov109_021D0F70_t *arg0);
 
 s32 ov85_021E5F84(s32 *arg0);
 
-u32 ov85_021E6594(u32 *param_1);
+u32 ov85_021E6594(struct UnkStruct_ov109_021D0F70_t *param_1);
 
 s32 ov85_021E6644(s32 *arg0);
 
 void ov85_021E6764(void *param0);
 void ov85_021E678C(void *arg0);
 
-SysTask *ov85_021E7650(SysTaskFunc callback, void *param, int priority);
+void ov85_021E7650(struct UnkStruct_ov109_021D0F70_t *param0);
 
 void ov85_021E7B8C(SysTask *param0, void *param1);
 
@@ -57,7 +57,7 @@ void ov85_021E9160(struct UnkStruct_ov109_021D5140_t *arg0);
 
 s32 ov85_021E92F8(s32 arg0, s32 arg1);
 
-s32 ov85_021E9440(s32 arg0, s32 arg1);
+s32 ov85_021E9440(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
 s32 ov85_021E94BC(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
@@ -71,7 +71,7 @@ s32 ov85_021E9834(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
 s32 ov85_021E9864(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
-s32 ov85_021E98E0(s32 arg0, s32 arg1);
+s32 ov85_021E98E0(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
 s32 ov85_021E993C(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 s32 ov85_021E996C(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);

@@ -16,15 +16,6 @@ extern const OverworldAnimManagerFuncs ov02_022534A4;
 
 OverworldAnimManager *ov02_0224B298(OverworldAnimManagerList *param0, Sprite *sprite);
 
-typedef struct PlayerAnimEnv {
-    int state;
-    BOOL animationPartFinished;
-    BOOL _;
-    int positionDeltaIdx;
-    VecFx32 position;
-    HMCutIn *cutIn;
-    Sprite *playerSprite;
-} PlayerAnimEnv;
 void ov02_0224B2C0(OverworldAnimManager *param0);
 
 OverworldAnimManager *ov02_0224B298(OverworldAnimManagerList *param0, Sprite *sprite) {

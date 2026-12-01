@@ -2,8 +2,8 @@
 
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_ov96_rower_work.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB5BC(void *param_1);
 
 BOOL ov96_021FCD74(PokeathlonCourseData *param_1, int unused);
 

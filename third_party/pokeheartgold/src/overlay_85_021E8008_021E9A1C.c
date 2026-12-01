@@ -47,7 +47,7 @@ PlayerProfile *sub_02034818(int netId);
 
 u16 sub_0203769C(void);
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 
 void ov85_021EA0EC(UnkStruct_ov109_021D5140 *param0, int param1, int param2);
 

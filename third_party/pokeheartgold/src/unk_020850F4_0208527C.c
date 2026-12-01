@@ -18,17 +18,6 @@
 
 s32 sub_020866CC(void *);
 
-typedef struct {
-    int unk_00;
-    int unk_04[5];
-    int unk_18;
-    String *unk_1C;
-    Options *options;
-    int unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-} UnkStruct_02089438;
 extern UnkStruct_02089438 *sub_020853B4(enum HeapID heapID, int param1, int param2[], Options *options, u32 param4, u32 param5);
 
 s32 sub_0208527C(OverlayManager *man) {

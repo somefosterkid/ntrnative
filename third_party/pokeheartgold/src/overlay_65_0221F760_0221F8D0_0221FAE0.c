@@ -19,10 +19,10 @@ void ov65_0221FAE0(Window *window) {
         var_r5_2 += 1;
     } while (var_r5_2 < 8);
     RemoveWindow(window);
-    RemoveWindow(((void *)window) + 0x10);
-    RemoveWindow(((void *)window) + 0x60);
-    RemoveWindow(((void *)window) + 0x150);
-    RemoveWindow(((void *)window) + 0x160);
-    RemoveWindow(((void *)window) + 0x170);
-    RemoveWindow(((void *)window) + 0x190);
+    RemoveWindow(&window[1]);
+    RemoveWindow(&window[6]);
+    RemoveWindow(&window[21]);
+    RemoveWindow(&window[22]);
+    RemoveWindow(&window[23]);
+    RemoveWindow(&window[25]);
 }

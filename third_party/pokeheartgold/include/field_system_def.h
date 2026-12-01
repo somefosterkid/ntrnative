@@ -11,6 +11,7 @@
 struct AreaDataManager;
 struct AreaLightManager;
 struct BagCursor;
+struct TradeRoom;
 struct BgConfig;
 struct BugContest;
 struct Camera;
@@ -140,7 +141,7 @@ struct FieldSystem {
     u16 encounterInhibitSteps; // 0x7E, don't generate an encounter in the first 4 steps on a new map
     struct UnionRoomManager *unk80;
     struct UnkStruct_0205AC88 *unk84;
-    s32 unk88; // ov07_02232A14 sets it to 1, ov07_02232A5C clears it
+    struct TradeRoom *unk88; // TradeRoom work, set by sub_0208F7E0 (ov65); ov07_02232A14 / ov07_02232A5C reuse the slot as a flag
     void *unk8C; // ov01_021EEF9C reads it as a MsgData *
     int unk90;
     struct BagCursor *bagCursor;

@@ -1,10 +1,15 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "pokemon_types_def.h"
 #include "sprite.h"
 #include "sys_task.h"
 #include "overlay_102_easy_chat_app.h"
+#include "mail_misc.h"
+#include "touch_hitbox_controller.h"
+#include "overlay_102_easy_chat_categories_context.h"
 
 struct EasyChatApp;
 
@@ -12,68 +17,26 @@ struct EasyChatArgs;
 
 struct EasyChatWordList;
 
-struct TouchScreenActions;
+struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatMode {
     GROUP_MODE = 0,
     ABC_MODE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
-
-typedef struct EasyChatArgs EasyChatArgs;
 
 typedef struct EasyChatWordList EasyChatWordList;
 
-typedef struct TouchScreenActions TouchScreenActions;
-
 typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);
 
-u8 ov102_021E8F7C(const EasyChatApp *easyChatApp);
 
-typedef struct {
-    BgConfig *unk_00;
-    u32 unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    fx32 unk_10;
-    fx32 unk_14;
-    u16 unk_18;
-    u16 unk_1A;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4E8C;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4FF0;
-
-typedef struct {
-    UnkStruct_ov20_021D2128 *unk_00;
-    const EasyChatApp *easyChatApp;
-    const EasyChatWordList *unk_08;
-    BgConfig *bgConfig;
-    u32 unk_10;
-    u32 unk_14;
-    int dummy;
-    UnkStruct_ov20_021D4FF0 unk_1C;
-    UnkStruct_ov20_021D4E8C unk_3C;
-    Sprite *cursorSprite;
-} EasyChatCategoriesContext;
 
 void ov102_021EC4CC(u32 index, u32 *outX, u32 *outY);
 
 void ov102_021EB9C0(EasyChatCategoriesContext *ctx, u32 selectedIndex);
 
-void ov102_021EC410(UnkStruct_ov20_021D4FF0 *param0, int param1, int param2, int param3, int param4);
+void ov102_021EC410(EasyChatCategoriesFade *param0, int param1, int param2, int param3, int param4);
 void ov102_021EBA44(EasyChatCategoriesContext *ctx);
 
 void ov102_021EB9C0(EasyChatCategoriesContext *ctx, u32 selectedIndex) {

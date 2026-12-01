@@ -6,6 +6,9 @@
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "overlay_55.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_hall.h"
 
 struct BattleHallAppArgs;
 struct BattleHallSave;
@@ -13,52 +16,9 @@ struct FieldBattleDTO;
 struct Party;
 struct Pokemon;
 typedef u16 charcode_t;
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
 Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 u32 GetMonData(Pokemon *mon, int param, void *dest);
-typedef struct BattleHallSave BattleHallSave;
 u8 sub_02030BD0(u8 idx, u8 *typeRanks);
-typedef struct BattleHall {
-    int unused;
-    u8 challengeType;
-    u8 currentBattle;
-    u8 saveStreak;
-    u8 opponentsLevel;
-    u16 currentStreak;
-    u16 currentRound;
-    fx32 playerLevelSqrt;
-    u32 unk_10;
-    int wonBattle;
-    u16 trainerIDs[10 * 2];
-    FrontierOpponent opponents[2];
-    u8 partySlots[2];
-    Party *party;
-    u16 monIndices[10 * 2];
-    FrontierPokemon opponentMons[10 * 2];
-    u16 unk_6F0;
-    u16 selectedTypeIdx2;
-    u8 selectedType;
-    u8 selectedTypeIdx;
-    BattleHallSave *hallSave;
-    SaveData *saveData;
-    FieldBattleDTO *dto;
-    u8 typeRanks[4][9];
-    u16 heldItems[2];
-    u16 commBuffer[44];
-    u8 commHugeBuffer[512];
-    u8 unk_984[2][512];
-    u16 unk_D84[2];
-    u8 unk_D88;
-    Pokemon *partnersMon;
-    u8 msgsReceived;
-    u32 unk_D94;
-} BattleHall;
 extern void ov80_022372D8(u8 selectedTypeIdx, u8 numTrainers, u8 typeRank, u8 currentBattle, u16 trainerIDs[]);
 extern void ov80_02237334(u8 challengeType, u8 numTrainers, int currentRound, u8 rank, u8 currentBattle, u16 trainerIDs[]);
 extern void ov80_02237448(u8 numOpponentsToPick, u8 selectedType, u8 typeRank, u8 currentBattle, u16 playersSpecies, u16 opponentIndices[], u8 battleType);

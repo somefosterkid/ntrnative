@@ -27,6 +27,12 @@ struct UnkStruct_0209C194_t;
 typedef struct UnkStruct_ov109_021D0F70_t UnkStruct_ov109_021D0F70;
 
 typedef struct {
+    UnkStruct_ov109_021D0F70 *unk_00;
+    int unk_04;
+    u32 unk_08;
+} UnkStruct_ov109_021D3948;
+
+typedef struct {
     u16 unk_00;
     u16 unk_02;
     s16 unk_04;

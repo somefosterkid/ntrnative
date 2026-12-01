@@ -53,13 +53,13 @@ int ov85_021E98C4(UnkStruct_ov109_021D5140 *param0, int param1) {
     return param1;
 }
 
-s32 ov85_021E943C(s32);
+void ov85_021E943C(void *);
 
-s32 ov85_021E9458(s32, s32);
+s32 ov85_021E9458(UnkStruct_ov109_021D5140 *, s32);
 
-s32 ov85_021EA0EC(s32, s32, s32);
+s32 ov85_021EA0EC(UnkStruct_ov109_021D5140 *, s32, s32);
 
-s32 ov85_021E98E0(s32 arg0, s32 arg1) {
+s32 ov85_021E98E0(UnkStruct_ov109_021D5140 *arg0, s32 arg1) {
     ov85_021EA0EC(arg0, 5, 0);
     ov85_021E9458(arg0, 0xA);
     ov85_021E943C(arg0);

@@ -8,9 +8,9 @@ extern u8 gSystem;
 
 extern u32 ov102_021EC5E0;
 
-u32 ov102_021E8458(void);
+u32 ov102_021E8458(void *unused0);
 
-u32 ov102_021E8458(void) {
+u32 ov102_021E8458(void *unused0) {
     s32 iVar1;
     u32 uVar2;
 

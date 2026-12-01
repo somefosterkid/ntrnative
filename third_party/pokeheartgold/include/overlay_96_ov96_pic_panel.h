@@ -8,6 +8,7 @@
 
 struct NNSG2dScreenData;
 struct PokeathlonCourseData;
+struct UnkStruct_ov96_021E9A78;
 
 // One Pokemon of the panel (the 0x10 byte entries of the caller, three of them).
 typedef struct Ov96PicPanelMon {
@@ -45,10 +46,14 @@ typedef struct Ov96PicPanel {
 Ov96PicPanel *ov96_02203A00(enum HeapID heapID, BgConfig *bgConfig, struct PokeathlonCourseData *course);
 void ov96_02203A30(Ov96PicPanel *panel);
 void ov96_02203A64(Ov96PicPanel *panel, s32 arg1);
-void ov96_02203B44(u32 param_1, Ov96SpriteMgr *mgr);
+void ov96_02203B44(Ov96PicPanel *panel, Ov96SpriteMgr *mgr);
 void ov96_02203B8C(Ov96PicPanel *panel, Ov96SpriteMgr *mgr, Ov96PicPanelMon *mons);
 void ov96_02203BC0(Ov96PicPanel *panel, s32 index, s32 arg2);
-void ov96_02203D74(Ov96PicPanel *panel, s32 arg1, s32 arg2);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_02203D74(Ov96PicPanel *panel, Ov96SpriteMgr *mgr, struct UnkStruct_ov96_021E9A78 *resSrc);
+#else
+void ov96_02203D74(Ov96PicPanel *panel, Ov96SpriteMgr *arg1, struct UnkStruct_ov96_021E9A78 *arg2);
+#endif
 void ov96_02203DCC(Ov96PicPanel *panel, Ov96PicPanelMon *mons);
 void ov96_02203E30(Ov96SpriteMgr *mgr, Ov96PicPanel *panel, Ov96PicPanelMon *mons);
 void ov96_02203F0C(Ov96PicPanel *panel);

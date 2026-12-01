@@ -12,12 +12,15 @@ struct GameRecords;
 struct JournalEntry;
 struct Options;
 struct PCBoxes;
-struct PalPad;
+struct SavePalPad;
 struct Party;
 struct Pokedex;
 struct Poketch;
 struct SaveData;
-struct TrainerInfo;
+struct PlayerProfile;
+struct SOUND_CHATOT;
+struct PokemonStorageSystem;
+struct GameStats;
 struct WiFiHistory;
 
 typedef struct FieldBattleDTO {
@@ -26,19 +29,19 @@ typedef struct FieldBattleDTO {
     int resultMask;
     int trainerIDs[4];
     struct { struct { u8 monDataType; u8 trainerType; u8 sprite; u8 partySize; u16 items[4]; u32 aiMask; u32 battleType; } header; u16 name[8]; struct { u16 type; u16 id; u16 words[2]; } winMsg; struct { u16 type; u16 id; u16 words[2]; } loseMsg; } trainer[4];
-    struct TrainerInfo *trainerInfo[4];
+    struct PlayerProfile *trainerInfo[4];
     struct Bag *bag;
     struct BagCursor *bagCursor;
     struct Pokedex *pokedex;
-    struct PCBoxes *pcBoxes;
-    struct ChatotCry *chatotCries[4];
+    struct PokemonStorageSystem *pcBoxes;
+    struct SOUND_CHATOT *chatotCries[4];
     struct Poketch *poketch;
     struct WiFiHistory *wiFiHistory;
     struct Options *options;
     struct CaptureAttempt *captureAttempt;
     struct { int totalTurns; int totalFainted; int totalDamage; } battleRecords;
-    struct GameRecords *records;
-    struct PalPad *palPad; // 0x148: HGSS has no journal here (BattleSetup.palPad)
+    struct GameStats *records;
+    struct SavePalPad *palPad; // 0x148: HGSS has no journal here (BattleSetup.palPad)
     u32 battleBg;          // 0x14c: BattleSetup.battleBg, a scalar (Platinum's palPad pointer moved every later PC offset)
     u32 background;
     u32 terrain;
@@ -66,8 +69,11 @@ typedef struct FieldBattleDTO {
     u8 recordedChatter[4];
     struct SaveData *saveData;
     u32 recordingStopped;
+    void *bugContestMon; // 0x1c8: Pokemon * (Pokemon is an anonymous struct, not forward-declarable here)
+    u8 unk1CC[4];
+    BOOL isFishing; // 0x1d0
 } FieldBattleDTO;
 
-// sizeof(FieldBattleDTO) == 0x1c8
+// sizeof(FieldBattleDTO) == 0x1d4
 
 #endif // POKEHEARTGOLD_OVERLAY_12_FIELD_BATTLE_DTO_H

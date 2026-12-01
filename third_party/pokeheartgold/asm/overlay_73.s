@@ -220,6 +220,7 @@ ov73_021EA5CC:
 	.byte 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 
 	.data
+	.balign 4, 0
 
 	.global _021EA7C0
 _021EA7C0:

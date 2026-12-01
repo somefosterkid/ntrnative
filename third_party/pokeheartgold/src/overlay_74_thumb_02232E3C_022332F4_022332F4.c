@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "overlay_manager.h"
 #include "sprite_resources_header.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "g2d_renderer.h"
@@ -13,6 +15,11 @@
 #include "touch_hitbox_controller.h"
 #include "gf_gfx_planes.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "bg_window.h"
+#include "player_data.h"
+#include "message_format.h"
+#include "yes_no_prompt.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct OverlayManager;
 
@@ -66,7 +73,7 @@ struct StringTemplateArgHeader;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct TouchHitboxController;
 
@@ -82,28 +89,8 @@ struct YesNoButtonSprite;
 
 struct YesNoPrompt;
 
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
-
-void *OverlayManager_GetData(OverlayManager *appMan, int *);
 
 typedef u16 charcode_t;
 
@@ -214,44 +201,6 @@ typedef struct {
     GBAPokemonStorage pokemonStorage;
 } GBASaveSlot;
 
-typedef struct Background {
-    void *tilemapBuffer;
-    u32 bufferSize;
-    u32 baseTile;
-    int hOffset;
-    int vOffset;
-    u8 mode;
-    u8 size;
-    u8 colorMode;
-    u8 tileSize;
-    u16 rotation;
-    u16 unk22;
-    fx32 xScale;
-    fx32 yScale;
-    int centerX;
-    int centerY;
-} Background;
-
-typedef struct BgConfig {
-    enum HeapID heapID;
-    u16 scrollScheduled;
-    u16 bufferTransferScheduled;
-    struct Background bgs[8];
-} BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
     SAVE_BLOCK_ID_BOXES,
@@ -295,33 +244,6 @@ void Save_Cancel(SaveData *saveData);
 
 typedef u32 TextColor;
 
-typedef struct SysTaskManager SysTaskManager;
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct PlayerProfile {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} PlayerProfile;
-
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
     u8 unused_01;
@@ -333,13 +255,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct MessageFormat {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} MessageFormat;
 
 int PmAgbCartridgeGetOffsets(GBASaveSlot *saveSlot);
 
@@ -391,22 +306,6 @@ typedef struct YesNoButtonSprite {
     u8 animFrame;
 } YesNoButtonSprite;
 
-typedef struct YesNoPrompt {
-    TouchHitboxController *buttonAction;
-    TouchscreenHitbox hitTable[BUTTON_COUNT];
-    YesNoButtonSprite buttonSprites[BUTTON_COUNT];
-    BgConfig *bgConfig;
-    u32 bgLayer;
-    enum HeapID heapID;
-    fx32 frameThresholds[4];
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 pressedButton;
-    u8 paramsApplied : 4;
-    u8 buttonState : 4;
-} YesNoPrompt;
-
-u32 YesNoPrompt_HandleInput(YesNoPrompt *menu);
 
 void YesNoPrompt_Reset(YesNoPrompt *menu);
 
@@ -499,13 +398,6 @@ typedef struct {
     int unk_04;
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
 
 typedef struct {
     int gbaVersion;
@@ -615,7 +507,7 @@ void ShowGBACartRemovedError(enum HeapID heapID);
 
 void PmAgbCartridgeUnlinkSpec(void);
 
-int ov74_02233CE4(void);
+u16 ov74_02233CE4(void);
 
 void ov74_02231790(GBAMigrator *migrator);
 
@@ -669,7 +561,7 @@ void ov74_02232E3C(GBAMigrator *migrator);
 
 int ov74_022332F4(OverlayManager *appMan, int *state) {
     int boxPos, gbaMonValidity, v2;
-    GBAMigrator *migrator = OverlayManager_GetData(appMan, state);
+    GBAMigrator *migrator = OverlayManager_GetData(appMan);
 
     CTRDG_IsExisting();
 

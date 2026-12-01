@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "overlay_01_021EFB38.h"
+#include "overlay_80_brightness_fade_task.h"
 #include "sys_task_api.h"
 #include "constants/heap.h"
 #include "field/dynamic_terrain_height.h"
@@ -25,9 +26,9 @@
 #include "overlay_01_screen_slice_effect.h"
 #include "linear_interpolation_task.h"
 
-s32 ov01_021EFE34(void *, s32, s32, s32);
+void ov01_021EFE34(LinearInterpolationTaskS32 *, fx32, fx32, int);
 
-void ov01_021EFFB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void ov01_021EFFB0(BrightnessFadeTask *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 struct HBlankSystem;
 struct HBlankTask;
@@ -629,9 +630,9 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-void ov01_021EFFB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    *(s32 *)((u8 *)arg0 + 0x14) = arg3;
-    ov01_021EFE34(arg0, arg1, arg2, arg4);
+void ov01_021EFFB0(BrightnessFadeTask *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    arg0->screen = arg3;
+    ov01_021EFE34(&arg0->interpolationTask, arg1, arg2, arg4);
 }
 
 s32 ov01_021EFE44(LinearInterpolationTaskS32 *task);

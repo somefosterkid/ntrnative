@@ -4,13 +4,13 @@
 #include "list_menu_items.h"
 #include "pokedex.h"
 
-u16 *ov70_0223F658(s32, s32, s32 *, s32);
+u16 *ov70_0223F658(s32, s32, s32 *, u8 *);
 
-s32 ov70_0224342C(s32, Pokedex *, s32, u16 *);
+s32 ov70_0224342C(u8 *, Pokedex *, s32, u16 *);
 
-s32 ov70_02243458(ListMenuItem **arg0, MsgData *arg1, s32 arg2, s32 arg3, s32 arg4, Pokedex *arg5);
+s32 ov70_02243458(ListMenuItem **arg0, MsgData *arg1, s32 arg2, u8 *arg3, s32 arg4, Pokedex *arg5);
 
-s32 ov70_02243458(ListMenuItem **arg0, MsgData *arg1, s32 arg2, s32 arg3, s32 arg4, Pokedex *pokedex) {
+s32 ov70_02243458(ListMenuItem **arg0, MsgData *arg1, s32 arg2, u8 *arg3, s32 arg4, Pokedex *pokedex) {
     s32 v1;
     u32 v0;
     u16 *ptr;

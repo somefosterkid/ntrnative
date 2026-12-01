@@ -2,9 +2,9 @@
 
 #include "unk_0202068C.h"
 
-void sub_0202094C(void *, void *);
+int sub_0202094C(void *, void *);
 
-void sub_020209AC(u8 *param_1, u32 param_2) {
+int sub_020209AC(u8 *param_1, u32 param_2) {
     u32 new_var;
     u8 *iVar1;
     if (param_1 != 0) {
@@ -17,6 +17,5 @@ void sub_020209AC(u8 *param_1, u32 param_2) {
     } else {
         iVar1 = 0;
     }
-    sub_0202094C(param_1, iVar1);
-    return;
+    return sub_0202094C(param_1, iVar1);
 }

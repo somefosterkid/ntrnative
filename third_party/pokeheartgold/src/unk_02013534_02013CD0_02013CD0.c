@@ -4,6 +4,7 @@
 #include "heap.h"
 #include "obj_char_transfer.h"
 #include "unk_02013534.h"
+#include "unk_struct_02013910.h"
 
 struct BgConfig;
 
@@ -31,13 +32,6 @@ typedef struct FontOAMNode {
 } FontOAMNode;
 
 typedef struct FontOAMBuildState FontOAMBuildState;
-
-struct UnkStruct_02013910 {
-    u8 unk_00[12];
-    FontOAMNode *unk_0c;
-    FontOAMNode *unk_10;
-    int unk_14;
-};
 
 int sub_02013B24(FontOAMBuildState *state, UnkStruct_02013910 *list, enum HeapID heapID);
 

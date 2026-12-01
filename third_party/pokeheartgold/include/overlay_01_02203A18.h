@@ -53,7 +53,7 @@ typedef struct UnkOv01_02203A18_Work {
     fx32 unk28;
     u32 unk2C;
     UnkOv01_02203A18_Data unk30;
-    Sprite *unk3C;
+    Billboard *unk3C;
     UnkOv01_02203A18_Anim anim;
 } UnkOv01_02203A18_Work;
 
@@ -66,6 +66,6 @@ void ov01_02203AB4(FieldSystem *fieldSystem, LocalMapObject *partnerPokeObj, s32
 void ov01_02203B28(UnkOv01_02203A18 *ctx);
 void ov01_02203B70(UnkOv01_02203A18 *ctx);
 
-Sprite *ov01_02203B98(void *arg0, void *arg1);
+Billboard *ov01_02203B98(void *arg0, void *arg1);
 
 #endif // POKEHEARTGOLD_OVERLAY_01_02203A18_H

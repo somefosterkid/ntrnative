@@ -9,12 +9,19 @@ struct NNSG3dJntAnmResult_;
 struct NNSG3dMatAnmResult_;
 struct NNSG3dResMdl_;
 
+typedef struct ov104_Slot {
+    NNSG3dRenderObj renderObj;
+    NNSG3dResMdl *model;
+    void *resource;
+    void *animFiles[2];
+    NNSG3dAnmObj *animObjs[2];
+} ov104_Slot;
+
 typedef struct ov104_App {
-    u8 pad_00[4];
-    struct { NNSG3dRenderObj renderObj; struct NNSG3dResMdl_ *model; void *resource; void *animFiles[2]; struct NNSG3dAnmObj_ *animObjs[2]; } slots[3];
-    u8 pad_a[0];
-    u8 allocator[16];
-    u8 pad_b[12];
+    struct Camera *camera;
+    ov104_Slot slots[3];
+    struct NNSFndAllocator allocator;
+    u8 pad_b[0x164 - 0x158];
     u8 flagA;
     u8 flagB;
     u8 flagC;

@@ -2743,15 +2743,10 @@ __attribute__((constructor)) static void hgasset_register_src_party_menu_c_0(voi
     PORT_AssetAdd("IPGE", "src/party_menu.c:_0210140C", (void *)&_0210140C, sizeof(_0210140C), "u8");
     PORT_AssetAdd("IPKE", "src/party_menu.c:_0210144C", (void *)&_0210144C, sizeof(_0210144C), "u8");
     PORT_AssetAdd("IPGE", "src/party_menu.c:_0210144C", (void *)&_0210144C, sizeof(_0210144C), "u8");
+    PORT_AssetAdd("IPKE", "src/party_menu.c:_0210148C", (void *)&_0210148C, sizeof(_0210148C), "u8");
+    PORT_AssetAdd("IPGE", "src/party_menu.c:_0210148C", (void *)&_0210148C, sizeof(_0210148C), "u8");
     PORT_AssetAdd("IPKE", "src/party_menu.c:_021014CC", (void *)&_021014CC, sizeof(_021014CC), "u8");
     PORT_AssetAdd("IPGE", "src/party_menu.c:_021014CC", (void *)&_021014CC, sizeof(_021014CC), "u8");
     PORT_AssetAdd("IPKE", "src/party_menu.c:_0210150C", (void *)&_0210150C, sizeof(_0210150C), "u8");
     PORT_AssetAdd("IPGE", "src/party_menu.c:_0210150C", (void *)&_0210150C, sizeof(_0210150C), "u8");
-}
-
-// tools/hg_assets.py: the tables above are blanks, port/src/asset_load.c fills them from the ROM at start
-void PORT_AssetAdd(const char *game, const char *name, void *p, unsigned long size, const char *layout);
-__attribute__((constructor)) static void hgasset_register_src_party_menu_c_1(void) {
-    PORT_AssetAdd("IPKE", "src/party_menu.c:_0210148C", (void *)&_0210148C, sizeof(_0210148C), "u8");
-    PORT_AssetAdd("IPGE", "src/party_menu.c:_0210148C", (void *)&_0210148C, sizeof(_0210148C), "u8");
 }

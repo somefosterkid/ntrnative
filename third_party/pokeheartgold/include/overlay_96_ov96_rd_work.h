@@ -29,26 +29,37 @@ typedef struct Ov96RdSlot {
         u16 normal[16];
         u16 gray[16];
     } pal[3];
-    u8 pad_DC[6];
+    s32 scale; // 12.4 fixed
+    u8 pad_E0;
+    s8 fall; // frames left of the fall animation
     s8 timer;
     u8 unk_E3;
     u32 unk_E4_0 : 8;
     u32 state : 4;
     u32 mode : 2;
     u32 unk_E4_14 : 2;
-    u32 unk_E4_16 : 16;
+    u32 unk_E4_16 : 2;
+    u32 unk_E4_18 : 1;
+    u32 b19 : 1;
+    u32 b20 : 1;
+    u32 b21 : 1;
+    u32 unk_E4_22 : 1;
+    u32 f23 : 2;
+    u32 unk_E4_25 : 7;
 } Ov96RdSlot;
 
 // the 0x3bc sprite block embedded at 0x43c (ov96_02217544 initialises it)
 typedef struct Ov96RdSprites {
-    void *unk_0;
+    struct Ov96DigitWork *unk_0;
     struct SpriteSystem *spriteSystem;
     struct SpriteManager *spriteManager;
     struct ManagedSprite *sprite;
     Ov96RdSlot slots[4];
     u16 stat[4];
     u8 mode;
-    u8 pad_3B9[3];
+    u8 edge : 1;
+    u8 pad_3B9_1 : 7;
+    u8 pad_3BA[2];
 } Ov96RdSprites;
 
 // the 0x1c scroll task embedded at 0x7f8 (ov96_0221587C / ov96_02215884 / ov96_02215710, shared helper code)
@@ -83,7 +94,7 @@ typedef struct Ov96RdWork {
     Window window;
     Ov96RdStats stats[4 * 3]; // [runner * 3 + event], see ov96_0221935C
     struct Ov96DigitWork *unk_180;
-    void *unk_184;
+    struct Ov96RdRunnerPool *unk_184;
     Ov96RdCourse course;
     s32 unk_438;
     Ov96RdSprites sprites;

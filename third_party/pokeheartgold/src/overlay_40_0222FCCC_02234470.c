@@ -5,9 +5,9 @@
 #include "unk_02026E30.h"
 #include "overlay_40_unk_struct_0208_c06_c.h"
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
-s32 ov40_02230944(void *);
+void ov40_02230944(void *);
 
 s32 ov41_0224B554(void *);
 

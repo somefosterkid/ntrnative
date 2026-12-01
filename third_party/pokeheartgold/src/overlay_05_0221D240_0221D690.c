@@ -7,17 +7,12 @@
 void ov05_0221D690(UnkStruct_ov10_0221FB28 *arg0);
 
 void ov05_0221D690(UnkStruct_ov10_0221FB28 *arg0) {
-    u32 v0;
-    void *v1;
+    u32 i;
 
     if (arg0->trainerIntroData->mode != 0) {
-        v0 = 0;
-        v1 = arg0;
-        do {
-            FontOAM_Delete(*(TextOBJ **)((u8 *)v1 + 0xB48));
-            v0 += 1;
-            v1 += 4;
-        } while (v0 < 4U);
+        for (i = 0; i < 4U; i++) {
+            FontOAM_Delete(arg0->unk_B48[i]);
+        }
         sub_020135AC(arg0->unk_B44);
     }
 }

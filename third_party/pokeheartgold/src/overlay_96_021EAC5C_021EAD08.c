@@ -2,31 +2,31 @@
 
 #include "error_handling.h"
 #include "sprite.h"
+#include "overlay_96_sprite_res_man.h"
 
-Sprite *ov96_021E8BAC(s32 param_1, s32);
 
-void ov96_021EAD08(s32 *param_1, s32 param_2);
+void ov96_021EAD08(Ov96SpriteSetElem *elem, s32 param_2);
 
-void ov96_021EAD08(s32 *param_1, s32 param_2) {
+void ov96_021EAD08(Ov96SpriteSetElem *elem, s32 param_2) {
     Sprite *sprite;
     u32 seq;
 
-    sprite = ov96_021E8BAC(*param_1, param_2);
+    sprite = ov96_021E8BAC(elem->entry);
     switch (param_2) {
     case 0:
-        param_1[0xe] = 0;
+        elem->unk_38 = 0;
         break;
     case 20:
-        param_1[0xe] = 4;
+        elem->unk_38 = 4;
         break;
     case 21:
-        param_1[0xe] = 5;
+        elem->unk_38 = 5;
         break;
     default:
         return;
     }
     if (param_2 != 0x14 && param_2 != 0x15) {
-        switch (param_1[0xd]) {
+        switch (elem->unk_34) {
         case 1:
             seq = 0;
             break;
@@ -44,7 +44,7 @@ void ov96_021EAD08(s32 *param_1, s32 param_2) {
             return;
         }
     } else {
-        seq = param_1[0xe] & 0xff;
+        seq = elem->unk_38 & 0xff;
     }
     Sprite_TryChangeAnimSeq(sprite, seq);
 }

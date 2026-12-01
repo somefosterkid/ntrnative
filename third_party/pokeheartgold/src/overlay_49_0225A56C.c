@@ -18,6 +18,7 @@
 #include "overlay_49_unk_struct_ov70_0225f350.h"
 #include "overlay_45_wifi_plaza_system.h"
 #include "overlay_49_unk_struct_ov70_0226_c6f8.h"
+#include "overlay_49_plaza_api.h"
 
 struct G3DPipelineBuffers;
 struct MsgData;
@@ -38,11 +39,7 @@ struct UnkStruct_ov70_02269204_t;
 struct UnkStruct_ov70_0226C6F8_t;
 struct WiFiPlazaProfile;
 typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
-typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
-typedef struct UnkStruct_ov70_02260AD4_t UnkStruct_ov70_02260AD4;
 typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
-typedef struct UnkStruct_ov70_022630A4_t UnkStruct_ov70_022630A4;
 u32 ov45_0222A53C(const WiFiPlazaSystem *param0);
 u32 ov45_0222AAC8(const WiFiPlazaProfile *profile);
 void ov45_0222AD70(WiFiPlazaSystem *param0, u32 param1);

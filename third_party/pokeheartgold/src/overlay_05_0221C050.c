@@ -23,7 +23,7 @@ s32 ov05_0221D664(void *, s32, s16, s32);
 s32 ov05_0221CCF4(void);
 
 u8 ov05_0221C5C4(void *);
-s32 ov05_0221C6C8();
+s32 ov05_0221C6C8(UnkStruct_ov10_0221FB28 *);
 
 s32 ov05_0221C050(UnkStruct_ov10_0221FB28 *arg0) {
     if (Bg_GetXpos(arg0->unk_0C, GF_BG_LYR_MAIN_3) <= 0x18) {
@@ -172,5 +172,5 @@ void ov05_0221C5A8(UnkStruct_ov10_0221FB28 *arg0) {
         ov05_0221C5C4(arg0);
         return;
     }
-    ov05_0221C6C8();
+    ov05_0221C6C8(arg0);
 }

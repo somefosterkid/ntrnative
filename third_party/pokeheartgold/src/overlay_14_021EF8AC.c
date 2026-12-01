@@ -15,7 +15,7 @@ s32 ov14_021EF920(UnkStruct_ov14_boxapp *arg0);
 
 s32 ov14_021EF8AC(UnkStruct_ov14_boxapp *arg0) {
     u16 itemId;
-    void *v4;
+    UnkStruct_ov14_dragstate *v4;
     u8 v3;
     UnkStruct_ov14_boxsys *v0;
     UnkStruct_ov14_boxsys *v1;
@@ -23,9 +23,9 @@ s32 ov14_021EF8AC(UnkStruct_ov14_boxapp *arg0) {
 
     v0 = arg0->sys;
     v4 = v0->unk_C;
-    ov14_021F34C8(v0, *(u16 *)v4, 0);
+    ov14_021F34C8(v0, v4->slot, 0);
     v3 = arg0->unk21;
-    v2 = *(u16 *)((u8 *)v4 + 2);
+    v2 = v4->unk_2;
     arg0->unk21 = (u8) * (u16 *)v4;
     ov14_021F1F38(arg0);
     v1 = arg0->sys;

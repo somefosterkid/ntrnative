@@ -27,7 +27,7 @@ void ov96_022165FC(Ov96RdWork *work);
 void ov96_022177D8(Ov96RdSprites *sprites);
 void ov96_02217DBC(Ov96RdWork *work);
 void ov96_022195E8(struct Ov96DigitWork *arg0);
-void ov96_02219FDC(void *ptr);
+void ov96_02219FDC(struct Ov96RdRunnerPool *ptr);
 BOOL ov96_02215D4C(PokeathlonCourseData *arg0, int unused);
 u32 ov96_02215DBC(PokeathlonCourseData *param_1, s32 param_2);
 

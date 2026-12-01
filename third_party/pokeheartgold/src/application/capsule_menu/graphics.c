@@ -398,7 +398,12 @@ void CapsuleGraphics_OpenCapsuleSelectionMenu(BgConfig *bgConfig, Window *window
     for (int i = 0; i < ySize; i++) {
         string = NewString_ReadMsgData(msgData, gSealListMenuEntries[stringIDs[i]].index);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        // the list value is an int: it carries the gSealListMenuEntries index, not the 64-bit callback
+        ListMenuItems_AddItem(appMan->graphicsMan.listMenuItems, string, stringIDs[i]);
+#else
         ListMenuItems_AddItem(appMan->graphicsMan.listMenuItems, string, (int)gSealListMenuEntries[stringIDs[i]].func);
+#endif
         String_Delete(string);
     }
 

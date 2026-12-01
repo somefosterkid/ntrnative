@@ -2,6 +2,7 @@
 
 #include "unk_02005D10.h"
 #include "overlay_41_unk_struct_ov22_02258ee4.h"
+#include "overlay_41_unk_struct_ov22_02259560.h"
 
 typedef struct UnkStruct_ov41_02249390 {
     void *unk_0;
@@ -61,23 +62,23 @@ void ov41_02248F80(UnkStruct_ov41_02249390 *arg0) {
     s32 v7;
     u32 sndseq;
     void *v2;
-    void *v3;
+    UnkStruct_ov22_02259560 *v3;
     UnkStruct_ov22_02258EE4 *v5;
-    void *v6;
+    UnkStruct_ov22_02259560 *v6;
 
     v5 = arg0->unk_0;
     if (ov41_022481BC(*((void **)&v5->unk_04)) != 0) {
         v6 = ov41_022481F4(*((void **)&v5->unk_04), &v1, &v0, *(void **)((u8 *)(*(void **)v5) + 0x38));
-        if ((v6 != NULL) && (*(s32 *)((u8 *)v6 + 4) == 3) && (*((s32 *)&v5->unk_2C) == 0)) {
+        if ((v6 != NULL) && (v6->unk_04 == 3) && (*((s32 *)&v5->unk_2C) == 0)) {
             v6 = NULL;
         }
         if (v6 != NULL) {
-            if (*(s32 *)((u8 *)v6 + 4) == 0) {
+            if (v6->unk_04 == 0) {
                 ov41_022480C8(*((void **)&v5->unk_04), v6);
                 v7 = 0;
             } else {
                 ov41_02248030(v6);
-                v7 = ov41_02249710(*(void **)v6);
+                v7 = ov41_02249710(v6->unk_00);
                 ov41_02249B44(v6, &v5->unk_24, &v5->unk_28);
             }
             ov41_02248158(*((void **)&v5->unk_04));
@@ -93,9 +94,9 @@ void ov41_02248F80(UnkStruct_ov41_02249390 *arg0) {
             ov41_0224642C();
         }
     }
-    v3 = ((void *)v5->unk_10);
+    v3 = v5->unk_10;
     if (v3 != NULL) {
-        v4 = *(s32 *)((u8 *)v3 + 4);
+        v4 = v3->unk_04;
         sndseq = 0x5EB;
         switch (v4) {
         case 0:

@@ -5,16 +5,16 @@
 // src/overlay_102_021E87B4_021E8C64_021E8CA4.c) and 59 accesses; fields at every accessed offset, pads elsewhere.
 
 #include "mail_message_types.h"
+#include "constants/heap.h"
 
 struct EasyChatArgs;
 struct EasyChatWordList;
-struct TouchScreenActions;
-struct UnkStruct_ov20_021D2128_t;
+struct TouchHitboxController;
+struct Ov102App_021E937C;
 
-typedef struct { u16 unk_00; u16 unk_02; u16 unk_04; u8 unk_06; u8 unk_07; int unk_08; } UnkStruct_ov20_021D18BC;
-typedef struct { s16 unk_00; s8 unk_02; s8 unk_03; } UnkStruct_ov20_021D0F64;
+typedef struct { s16 unk_00; s8 unk_02; s8 unk_03; s8 unk_04; } UnkStruct_ov20_021D0F64; // ov102_021E7934 writes unk_04
+typedef struct { u16 unk_00; u16 unk_02; u16 unk_04; u8 unk_06; u8 unk_07; int unk_08; struct { u16 unk_00; u16 unk_02; } unk_0C; } UnkStruct_ov20_021D18BC;
 typedef struct { u8 unk_00; u8 unk_01; } UnkStruct_ov20_021D1F34;
-typedef struct { s8 unk_00; s8 unk_01; } UnkStruct_ov20_021D1F34_b;
 
 struct EasyChatApp;
 typedef int (*EasyChatMainFunc)(struct EasyChatApp *easyChatApp, int *state);
@@ -24,20 +24,20 @@ typedef struct EasyChatApp {
     u32 type;
     MailMessage sentence;
     u16 words[2];
-    struct UnkStruct_ov20_021D2128_t *unk_14;
+    struct Ov102App_021E937C *unk_14;
     struct EasyChatWordList *unk_18;
     int state;
     EasyChatMainFunc mainFunc;
     EasyChatMainFunc nextMainFunc;
     int taskFuncState;
-    void *taskFunc;
+    void (*taskFunc)(struct EasyChatApp *easyChatApp, int *state);
     u16 pressedKeys;
     u16 heldKeysUnused;
     u16 pressedKeysRepeatable;
     u8 pad_36[0x2];
     int touchedButtonIndex;
     int unk_3C;
-    struct TouchScreenActions *buttonAction;
+    struct TouchHitboxController *buttonAction;
     BOOL unk_44;
     BOOL unk_48;
     u16 unk_4C;
@@ -45,20 +45,34 @@ typedef struct EasyChatApp {
     u16 categoryCursorPos;
     u16 prevCategoryCursorPos;
     UnkStruct_ov20_021D18BC unk_54;
-    UnkStruct_ov20_021D0F64 unk_60;
     UnkStruct_ov20_021D0F64 unk_64;
-    u8 pad_68[2];
     u8 unk_6A;
     u8 mode;
     UnkStruct_ov20_021D1F34 unk_66;
     s16 unk_6E;
-    UnkStruct_ov20_021D1F34_b unk_70;
+    UnkStruct_ov20_021D1F34 unk_70;
     u8 pad_72[2];
     u32 unk_74;
+    s32 unk_78;
 } EasyChatApp;
 
-// sizeof(EasyChatApp) == 0x78
+// sizeof(EasyChatApp) == 0x7c
 
+u32 ov102_021E7A0C(const UnkStruct_ov20_021D0F64 *param0);
+void ov102_021E7934(UnkStruct_ov20_021D0F64 *arg0, MailMessage *mailMessage);
+void ov102_021E7968(UnkStruct_ov20_021D0F64 *arg0, MailMessage *arg1);
+void ov102_021E79A0(UnkStruct_ov20_021D0F64 *arg0, MailMessage *arg1);
+void ov102_021E79DC(UnkStruct_ov20_021D0F64 *arg0, MailMessage *arg1, s32 arg2);
+void ov102_021E8F5C(UnkStruct_ov20_021D1F34 *arg0, s8 arg1, s8 arg2);
+void ov102_021E8D58(EasyChatApp *easyChatApp);
+u8 ov102_021E8F7C(const EasyChatApp *easyChatApp);
+u16 ov102_021E8F84(const EasyChatApp *easyChatApp);
+u16 ov102_021E8F90(const EasyChatApp *easyChatApp, int slot);
+struct String *ov102_021E8FA8(EasyChatApp *easyChatApp, enum HeapID heapID);
+u32 ov102_021E8FB4(EasyChatApp *easyChatApp);
+u16 ov102_021E8FC0(const EasyChatApp *easyChatApp);
+u16 ov102_021E8FC8(const EasyChatApp *easyChatApp);
+u16 ov102_021E8FD0(const EasyChatApp *easyChatApp);
 void ov102_021E7A4C(EasyChatApp *easyChatApp, EasyChatMainFunc mainFunc);
 int ov102_021E7AA4(EasyChatApp *easyChatApp, int *state);
 int ov102_021E8240(EasyChatApp *easyChatApp, int *state);

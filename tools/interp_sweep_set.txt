@@ -73,3 +73,5 @@ pt-surf 7700-8480/1
 pt-ledge 6990-7260/1
 b-dust 700-1150/1
 route1-wild-faint 700-1700/1
+# Black, Striaton City at Run 4x: a house culled at the right edge as its twin is drawn at the bottom (V_JUMP, 2026-11-27)
+striaton-run4x 360-440/1

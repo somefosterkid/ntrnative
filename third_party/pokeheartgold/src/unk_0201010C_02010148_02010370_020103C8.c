@@ -73,7 +73,6 @@ static inline void inline_0201035C_sub(int param0, int param1, int param2, int p
 
 
 
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 
 static inline void inline_020107D8_sub(int param0, BOOL param1, enum DSScreen screen) {
     if (screen == DS_SCREEN_MAIN) {

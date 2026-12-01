@@ -8,7 +8,7 @@
 #include "overlay_85_ov109_021D5140.h"
 #include "unk_struct_0209_bdf8.h"
 
-s32 ov85_021E943C(void *);
+void ov85_021E943C(void *);
 
 extern WindowTemplate ov85_021EA8D8;
 

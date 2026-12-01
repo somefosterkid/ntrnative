@@ -4,11 +4,11 @@
 #include "sprite_system.h"
 #include "overlay_112_pokewalker_app.h"
 
-void *ov112_021E7668(void);
+s32 ov112_021E7668(void);
 
 void ov112_021EA60C(Ov112PokewalkerApp *param_1) {
     u16 uVar1;
-    void *iVar2;
+    s32 iVar2;
     ManagedSprite *managedSprite;
 
     managedSprite = param_1->sprites[2];

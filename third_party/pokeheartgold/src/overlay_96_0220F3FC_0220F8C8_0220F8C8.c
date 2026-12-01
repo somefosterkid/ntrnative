@@ -99,3 +99,36 @@ block_14:
     }
     ov96_0220F710(arg1);
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021EB06C(void *unit, s32 x, s32 y, s32 *outX, s32 *outY);
+
+void ov96_0220FA18(UnkStruct_ov96_0220E3F0 *work, PokeathlonCourseData *data) {
+    Ov96HitSyncPacket *out = ov96_021E8A20((u8 *)PokeathlonCourse_GetDataCopyArea(data) + 0x28);
+    s32 i;
+
+    out->unk_1C.bits.sel++;
+    out->unk_20.bits.unk_0 = (work->entries[out->unk_1C.bits.sel].unk_E0 >> 2) & 0x7f;
+    out->unk_20.bits.hitsA = 0;
+    out->unk_1C.bits.dirs = 0;
+    out->unk_20.bits.hitsB = 0;
+
+    for (i = 0; i < 12; i++) {
+        UnkStruct_ov96_0220E3F0_Unit *unit = &work->entries[i / 3].units[i % 3];
+        s32 x;
+        s32 y;
+
+        ov96_021EB06C(unit->unk_4, (s32)((u32)unit->unk_1C.x << 4) >> 16, (s32)((u32)unit->unk_1C.y << 4) >> 16, &x, &y);
+        out->x[i] = x > 0xff ? 0xff : (x < 0 ? 0 : x);
+        out->y[i] = y > 0xff ? 0xff : (y < 0 ? 0 : y);
+        if ((unit->unk_40.raw & 0xff00) != 0) {
+            out->unk_20.bits.hitsA |= 1 << i;
+            unit->unk_40.raw = (unit->unk_40.raw & 0xffff00ff) | ((((unit->unk_40.raw >> 8) & 0xff) - 1) & 0xff) << 8;
+        }
+        if (unit->state == 3) {
+            out->unk_20.bits.hitsB |= 1 << i;
+        }
+        out->unk_1C.bits.dirs += (unit->unk_40.bits.unk_20 - 1) << (i * 2);
+    }
+}
+#endif

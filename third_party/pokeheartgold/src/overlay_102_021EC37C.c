@@ -1,26 +1,15 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
 
 #include "sys_task.h"
 #include "sys_task_api.h"
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4FF0;
 
 SysTask *ov102_021E93D4(SysTaskFunc param0, void *param1, int param2);
 
 void ov102_021EC3D4(SysTask *param0, void *param1);
 
-void ov102_021EC37C(UnkStruct_ov20_021D4FF0 *param0, int param1, int param2, int param3, int param4, int param5);
 
-BOOL ov102_021EC3AC(UnkStruct_ov20_021D4FF0 *param0);
 
 void ov102_021EC37C(UnkStruct_ov20_021D4FF0 *param0, int param1, int param2, int param3, int param4, int param5) {
     param0->unk_00 = param1;

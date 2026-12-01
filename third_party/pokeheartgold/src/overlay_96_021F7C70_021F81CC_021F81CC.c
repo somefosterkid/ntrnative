@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_96_name_plate.h"
+
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 #include "unk_02005D10.h"
 
@@ -25,7 +27,7 @@ void ov96_021F83BC(UnkStruct_ov96_021F8094 *, UnkStruct_ov96_021F8128 *);
 
 UnkStruct_ov96_021F8128 *ov96_021F83D0(UnkStruct_ov96_021F8094 *);
 
-u16 ov96_021F8978(void *);
+u16 ov96_021F8978(Ov96NamePlate *);
 
 BOOL ov96_021F81CC(UnkStruct_ov96_021F8094 *data, void *arg1);
 

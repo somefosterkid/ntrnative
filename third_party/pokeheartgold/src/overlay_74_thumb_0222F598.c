@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_07_bg_scroll_context.h"
 
 #include "constants/heap.h"
 
@@ -11,10 +12,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-const void *sub_02014A60(const BufferManager *bufferManager);
 void sub_02014AA0(void);
-void sub_02014AB0(const void *src, void *dst, int size, enum BufferManagerDMAType dmaType);
-
 s32 ov74_022352A0(s32);
 
 void ov74_0222F600(SysTask *task, void *param);

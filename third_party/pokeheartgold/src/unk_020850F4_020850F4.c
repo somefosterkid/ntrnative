@@ -191,8 +191,8 @@ typedef struct OverlayManagerTemplate {
 
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;

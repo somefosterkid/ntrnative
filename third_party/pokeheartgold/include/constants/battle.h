@@ -73,7 +73,7 @@ typedef enum BattleBg {
     BATTLE_BG_BATTLE_HALL,
 } BattleBg;
 
-typedef enum Terrain {
+typedef enum BattleTerrain {
     TERRAIN_PLAIN,
     TERRAIN_SAND,
     TERRAIN_GRASS,
@@ -99,7 +99,7 @@ typedef enum Terrain {
     TERRAIN_BATTLE_HALL,
     TERRAIN_GIRATINA, // unused
     TERRAIN_MAX
-} Terrain;
+} BattleTerrain;
 
 // This is a catch-all terrain that includes Pokemon League, Distortion World
 // and Battle Frontier.

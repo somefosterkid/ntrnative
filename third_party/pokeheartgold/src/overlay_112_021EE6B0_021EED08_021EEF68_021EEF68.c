@@ -16,14 +16,14 @@ void ov112_021EF15C(void);
 void ov112_021EF19C(void);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov112_021EF1CC(void);
+void ov112_021EF1CC(void *);
 
-void ov112_021EF17C(void);
+void ov112_021EF17C(void *);
 #else
 // The DS code loads r0 before these two calls (the link address, the bg config), but their definitions take no parameter.
-void ov112_021EF1CC(Ov112PokewalkerLink *link);
+void ov112_021EF1CC(void *);
 
-void ov112_021EF17C(BgConfig *bgConfig);
+void ov112_021EF17C(void *);
 #endif
 
 void ov112_021EF310(void *param0);
@@ -55,15 +55,9 @@ s32 ov112_021EEF68(Ov112PokewalkerApp *app, s32 arg1) {
         ov112_021EF15C();
         app->link.unk_4 = sub_020932E0(0x9A, 1, 0x12);
         app->link.subScreen = ov112_021F039C(HEAP_ID_154);
-#if defined(SDK_PORT) || defined(NONMATCHING)
-        ov112_021EF17C();
-        ov112_021EF19C();
-        ov112_021EF1CC();
-#else
         ov112_021EF17C(app->bgConfig);
         ov112_021EF19C();
         ov112_021EF1CC(&app->link);
-#endif
         app->link.active = 0;
         pcStorage = SaveArray_PCStorage_Get(app->saveData);
         sub_02093440(app->link.unk_4, app->bgConfig, pcStorage, SaveArray_Party_Get(app->saveData), 0, 0, 1, 0, ov112_021EF298, ov112_021EF300, &app->link.unk_C, ov112_021EF3F8, app);

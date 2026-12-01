@@ -32,7 +32,7 @@ typedef struct FrontierMonNarcData {
     u16 form;
 } FrontierMonNarcData;
 
-static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, FrontierMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
+static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, BattleTowerMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
 static u16 *GetFrontierTrainerData(u32 frontierTrainerIndex, enum HeapID heapID);
 static void GetFrontierMonNarcData(FrontierMonNarcData *mon, u32 frontierMonIndex);
 
@@ -235,9 +235,9 @@ u16 FrontierFieldSystem_GetRandomFrontierTrainerID(FrontierFieldSystem *frontier
     }
 }
 
-static u16 *sub_0204B7D0(FrontierTrainer *frontierTrainer, u32 frontierTrainerIndex, enum HeapID heapID) {
+static u16 *sub_0204B7D0(BattleTowerTrainer *frontierTrainer, u32 frontierTrainerIndex, enum HeapID heapID) {
     MsgData *messageData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0027, heapID);
-    MI_CpuClear8(frontierTrainer, sizeof(FrontierTrainer));
+    MI_CpuClear8(frontierTrainer, sizeof(BattleTowerTrainer));
     u16 *frontierTrainerData = GetFrontierTrainerData(frontierTrainerIndex, heapID);
     frontierTrainer->index = frontierTrainerIndex;
     frontierTrainer->introMessage.msg_bank = 0xffff;
@@ -250,10 +250,10 @@ static u16 *sub_0204B7D0(FrontierTrainer *frontierTrainer, u32 frontierTrainerIn
     return frontierTrainerData;
 }
 
-static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, FrontierMon *frontierMon, u16 frontierMonIndex, u32 otId, u32 pid, u8 iv, u8 replacementItemIndex, BOOL replaceItem, enum HeapID heapID) {
+static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *frontierMon, u16 frontierMonIndex, u32 otId, u32 pid, u8 iv, u8 replacementItemIndex, BOOL replaceItem, enum HeapID heapID) {
     s32 i;
     FrontierMonNarcData frontierMonNarcData;
-    MI_CpuClear8(frontierMon, sizeof(FrontierMon));
+    MI_CpuClear8(frontierMon, sizeof(BattleTowerMon));
     GetFrontierMonNarcData(&frontierMonNarcData, frontierMonIndex);
     frontierMon->species = frontierMonNarcData.species;
     frontierMon->form = frontierMonNarcData.form;
@@ -317,14 +317,14 @@ static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, FrontierMon *frontier
     return pidGen;
 }
 
-u32 FrontierFieldSystem_0204BA04(FrontierFieldSystem *frontierFsys, FrontierTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+u32 FrontierFieldSystem_0204BA04(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
     u16 *frontierTrainerData = sub_0204B7D0(frontierTrainer, frontierTrainerIndex, heapID);
     u32 replaceItem = FrontierFieldSystem_0204BABC(frontierFsys, frontierTrainerData, frontierTrainerIndex, frontierTrainer->frontierMons, numPokemon, partySpecies, partyItems, allyData, heapID);
     Heap_Free(frontierTrainerData);
     return replaceItem;
 }
 
-void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierFsys, FrontierTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
     u8 iv;
     u16 *frontierTrainerData = sub_0204B7D0(frontierTrainer, frontierTrainerIndex, heapID);
     iv = GetFrontierTrainerIVs(frontierTrainerIndex);
@@ -334,7 +334,7 @@ void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierF
     Heap_Free(frontierTrainerData);
 }
 
-static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, FrontierMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, BattleTowerMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
     s32 i;
     u8 iv;
     u32 otId;

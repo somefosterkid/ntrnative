@@ -11,7 +11,7 @@ typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
 typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
 
 struct FrontierScriptContext {
-    FrontierSystem *frontierSystem;
+    struct FrontierScriptManager *frontierSystem;
     u8 padding[4];
     u16 unk_08[8];
     u8 stackPointer;

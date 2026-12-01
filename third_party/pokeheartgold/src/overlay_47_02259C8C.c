@@ -12,11 +12,7 @@ void ov47_02259C8C(void *arg0, s32 arg1, enum HeapID arg2);
 void ov47_02259D24(void *arg0);
 void *ov47_02258D18(void *, s32);
 void *ov47_02259D40(void *arg0, void *arg1);
-#if defined(SDK_PORT) || defined(NONMATCHING)
-String *ov47_02258D44(void *, s32);
-#else
-void *ov47_02258D44(void *, s32);
-#endif
+String *ov47_02258D44(void *, s32, s32);
 void *ov47_02259D58(void *arg0, void *arg1, s32 arg2);
 
 void ov47_02259C8C(void *arg0, s32 arg1, enum HeapID heapID) {
@@ -92,7 +88,7 @@ void *ov47_02259D40(void *arg0, void *arg1) {
 
 void *ov47_02259D58(void *arg0, void *arg1, s32 arg2) {
     if (*(s32 *)((u8 *)arg0 + 0xC) == 0) {
-        return ov47_02258D44(arg1, *(s32 *)arg0);
+        return ov47_02258D44(arg1, *(s32 *)arg0, arg2);
     }
     return *(void **)((u8 *)(arg0 + (arg2 * 4)) + 0x14);
 }

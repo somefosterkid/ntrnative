@@ -2,6 +2,8 @@
 #include "overlay_manager.h"
 #include "overlay_99_obj99.h"
 #include "overlay_99_pokeathlon_course_summary.h"
+#include "overlay_99.h"
+#include "overlay_99_pokeathlon_medals.h"
 
 extern u32 ov99_021E9E04;
 
@@ -15,7 +17,7 @@ u16 ov99_021E70E8(const PokeathlonCourseSummary *, s32);
 struct OverlayManager;
 BOOL ov99_021E714C(OverlayManager *appMan);
 
-s32 ov99_021E7150(OverlayManager *arg0);
+s32 ov99_021E7150(PokeathlonMedals *medals);
 
 u32 ov99_021E7100(s32 param_1) {
     u32 uVar1;
@@ -47,6 +49,6 @@ BOOL ov99_021E714C(OverlayManager *appMan) {
     return 1;
 }
 
-s32 ov99_021E7150(OverlayManager *arg0) {
-    return *(s32 *)((u8 *)(*((void * *)&arg0->exec_state)) + 0xC);
+s32 ov99_021E7150(PokeathlonMedals *medals) {
+    return medals->args->unkC;
 }

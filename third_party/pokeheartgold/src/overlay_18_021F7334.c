@@ -5,7 +5,7 @@
 #include "menu_input_state.h"
 #include "unk_02019BA4.h"
 
-void ov18_021F719C(PokedexAppData *param_1, s32 param_2, u32 param_3, u32 param_4);
+void ov18_021F719C(PokedexAppData *param_1, s32 param_2);
 
 void ov18_021F7334(PokedexAppData *param_1, s32 param_2, u32 param_3, u32 param_4);
 
@@ -15,7 +15,7 @@ extern TouchscreenHitbox ov18_021FB6C8;
 extern DpadMenuBox ov18_021FB780;
 
 void ov18_021F7334(PokedexAppData *param_1, s32 param_2, u32 param_3, u32 param_4) {
-    ov18_021F719C(param_1, param_2, param_3, param_4);
+    ov18_021F719C(param_1, param_2);
     MenuInputStateMgr_SetState(param_1->args->menuInputStatePtr, MENU_INPUT_STATE_TOUCH);
     param_1->unk_189C = param_3;
     return;

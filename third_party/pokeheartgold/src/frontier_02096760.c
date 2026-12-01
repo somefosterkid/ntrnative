@@ -47,6 +47,13 @@
 #include "terrain_attributes.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
+#include "software_sprite.h"
+#include "overlay_01_choose_starter_app.h"
+#include "unk_0205C22C.h"
+#include "field/terrain_collision_manager.h"
+#include "overlay_01_unk_struct_ov5_021ef4f8.h"
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -164,43 +171,6 @@ typedef struct {
 } UnkStruct_ov104_0223D3B0;
 typedef void (*BattleFrontierSubAppCallback)(void *);
 typedef struct Menu Menu;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 struct BattleFrontier {
     FieldFrontierDTO *fieldData;
     OverlayManager *appMan;
@@ -226,7 +196,6 @@ FS_EXTERN_OVERLAY(OVY_81);
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
-typedef struct SoftwareSprite SoftwareSprite;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 enum ChoiceStep {
     CHOICE_STEP_BLEND_BGS = 0,
@@ -321,41 +290,6 @@ typedef struct StarterPreviewGraphics {
     StarterPreviewAnimation previewAnimation;
     SysTask *movementTask;
 } StarterPreviewGraphics;
-typedef struct ChooseStarterApp {
-    enum ChoiceStep choiceStep;
-    enum ChooseStarterStep chooseStarterStep;
-    BOOL disableCursorMovement;
-    int delayFrameCount;
-    ChooseStarterCameraMovement cameraMovement;
-    enum CursorPosition cursorPosition;
-    int selectionMatrix[3][3];
-    int otherSelectionMatrix[3][2];
-    BgConfig *bgConfig;
-    Window *messageWindow;
-    Window *subplaneWindows[3];
-    int subplaneWindowIndex;
-    String *string;
-    WindowTemplate confirmationMenuWindowTemplate;
-    Menu *confirmationMenu;
-    G2dRenderer g2dRenderer;
-    SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
-    PokepicManager *spriteManager;
-    Pokepic *sprites[3];
-    StarterPreviewGraphics previewGraphics;
-    NNSFndAllocator allocator;
-    struct { NNSG3dRenderObj renderObj; void *modelRes; struct NNSG3dResMdlSet_ *modelSet; struct NNSG3dResMdl_ *model; struct NNSG3dResTex_ *texture; void *animationRes; void *animation; struct NNSG3dAnmObj_ *animationObj; fx32 animationFrame; BOOL isVisible; VecFx32 position; VecFx32 scale; u16 xRotation; u16 yRotation; u16 zRotation; u8 unk_96_tail[2]; } starter3DGraphics[6];
-    Camera *camera;
-    VecFx32 cameraTarget;
-    ChooseStarterCursor cursor;
-    GXRgb edgeMarkings[8];
-    SoftwareSpriteManager *spriteDisplay;
-    StarterPreviewWindow previewWindow;
-    int messageFrame;
-    u32 textFrameDelay;
-    u8 messagePrinterID;
-    u8 unk_709[3];
-} ChooseStarterApp;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -986,7 +920,6 @@ enum PoketchAppID {
     POKETCH_APPID_NONE = -1,
 };
 typedef struct Poketch Poketch;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
     location->mapId = mapHeaderID;
     location->warpId = warpId;
@@ -1038,7 +971,6 @@ struct FieldTask {
 typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -1108,7 +1040,6 @@ struct PoketchSystem {
 typedef struct MapNamePopUp MapNamePopUp;
 typedef struct UnkStruct_ov5_021D1A94_t UnkStruct_ov5_021D1A94;
 typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
-typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 typedef struct BerryPatchManager BerryPatchManager;
 
 void Frontier_CreateMap(BattleFrontier *frontier);

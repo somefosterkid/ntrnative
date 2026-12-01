@@ -17,7 +17,6 @@ extern s32 ov96_0221DB5C;
 
 void ov96_021F2E4C(SysTask *arg0, void *arg1);
 
-s32 ov96_021EAED4(s32 *, s32, s32, s32, s32);
 void ov96_021F2E80(PokeathlonCourseData *arg0, Ov96ArenaFx *arg1, void *arg2, s32 arg3, s32 arg4);
 extern WindowTemplate ov96_0221BC5C;
 void ov96_021F2EC8(Ov96ArenaWork *arg0);

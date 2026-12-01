@@ -116,7 +116,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -161,7 +162,7 @@ struct Pokepic {
     SpriteAnimFrame animFrames[10];
 };
 
-void PokepicManager_HandleLoadImgAndOrPltt(struct PokepicManager *monSpriteMan, s32);
+void PokepicManager_HandleLoadImgAndOrPltt(struct PokepicManager *monSpriteMan);
 
 void DoScheduledBgGpuUpdates(BgConfig *bgConfig);
 
@@ -236,16 +237,16 @@ void ReloadNoScreensBackground(BattleFactoryApp *app, enum GFBgLayer bgLayer);
 
 void LoadSelectionConfirmBackground(BattleFactoryApp *app, enum GFBgLayer bgLayer);
 
-void ov81_022401C8(void *data, s32 arg1);
+void ov81_022401C8(void *data);
 
-void ov81_022401C8(void *data, s32 arg1) {
+void ov81_022401C8(void *data) {
     BattleFactoryApp *app = data;
 
     if (app->monSummaryAppMan != NULL) {
         return;
     }
 
-    PokepicManager_HandleLoadImgAndOrPltt(app->monSpriteMan, arg1);
+    PokepicManager_HandleLoadImgAndOrPltt(app->monSpriteMan);
 
     if (app->plttData != NULL) {
         PaletteData_PushTransparentBuffers(app->plttData);

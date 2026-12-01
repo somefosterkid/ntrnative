@@ -10,6 +10,6 @@ s32 ov14_021EBDCC(void *arg0) {
     return 6;
 }
 
-void ov14_021EBDE0(UnkStruct_ov14_boxapp *arg0) {
-    ov14_021EBDE8(arg0);
+int ov14_021EBDE0(UnkStruct_ov14_boxapp *arg0) {
+    return ov14_021EBDE8(arg0);
 }

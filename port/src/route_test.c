@@ -70,13 +70,14 @@
 //                         F:fly:ZONE  Fly to the Town Map place of zone ZONE through the menus (Black, White; port/src/route_fly.h):
 //                                   a party member must know Fly (move 19: X:mon:SPECIES:LEVEL:LEAD:19), the town visited
 //                         F:teach:ITEM:SPECIES[:FORGET]  teach the TM/HM ITEM from the Bag to the first party member of SPECIES
-//                                   through the menus (Black, White; port/src/route_teach.h); FORGET (a move id) when it knows 4 moves
+//                                   through the menus (Black, White: SPECIES; HeartGold, SoulSilver: the party SLOT, port/src/route_teach4.h; port/src/route_teach.h); FORGET (a move id) when it knows 4 moves
 //                         X:money:N X:item:ID:N X:mon:SPECIES:LEVEL[:1[:MOVE]] X:badge:N   test cheats (numbers: item, species): set the money,
 //                                   add N of an item to the bag, add a party member (:1 = as the lead: the battle's first move is
 //                                   its first move), add a badge; X:heal heals the party as a Pokemon Center does (HP, status,
 //                                   PP: a lead whose first move ran dry before the battle cheat kept PP); run on the next field frame by
 //                                   the game's own functions (port_route_story_game.h, port_route_cheat.h), one "cheat:" log line
 //                         X:work:ID:VAL X:flag:ID:0|1   set an event work value / clear or set an event flag (ID as story.py prints it)
+//                         X:lv:SLOT:LEVEL   (Gen 4) a party member's level (experience, stats, full HP): a seam save's party (tools/route_seam.py)
 //                         X:warp:ZONE:X:Z[:DIR]   (a test save only) the game's own map change (EventMapChange_CreateGridDefault, the way a
 //                                   scripted warp does it) to a grid zone's tile, facing DIR (0 up 1 down 2 left 3 right, default down),
 //                                   once no event runs; follow it with `Wf:60`. Rail zones (the city plazas) are not supported
@@ -114,6 +115,9 @@
 //                                   in the way, ledges one way; port/src/route_map.c), across zone edges where the map
 //                                   goes on (the tiles not loaded yet are tried), re-planned at each corner and when a
 //                                   step does not happen; "pilot: no path: ..." and the end when there is none.
+//                                   HeartGold / SoulSilver: a G:X,Z that is the leg's last move (only Wf, S, C or Md after it) and
+//                                   ends on a stand-and-press warp tile (the dump's "mat-key", ladder or stairs) presses the key
+//                                   into it, as G:warp does: "G: at X,Z, on a stand-and-press warp"; a K or G after it is the leg's own.
 //                                   Platinum: a bike slope is climbed by the bicycle (Bk Ky:4 first): the planner has an edge for it, and
 //                                   the walk presses B once for the fast gear; a trainer who turns at random is waited out at the edge
 //                                   of his line of sight (the next tile on his line, a frame count, 600 at most): docs/platinum.md
@@ -131,6 +135,8 @@
 //                                   the scene moved the player off them (a scene that turns the player back)
 //                         G:bg:N    next to BG event N (the dump's bN), on the side its direction reads it from (a hidden
 //                                   item from any), facing it, A, the event's end; G:bg:N:nota
+//                         G:cans    the Vermilion Gym's trash-can puzzle (HeartGold, SoulSilver): the two switch cans are read from the
+//                                   live game (random per game) and pressed as G:bg:A Wf:60 G:bg:B Wf:60; "pilot: cans A,B"
 //                         G:wall:N  through the pass-through actor of uid N (the dump's "N uid N" line; the game's adapter says which
 //                                   actors: Castelia Gym's honey walls): walk to the cell before it, on the player's side, hold the
 //                                   key toward it until the player is on the tile past it (Black, White: 2 past the wall's cell; a
@@ -196,6 +202,7 @@ int gPortRouteNameIn;       // port/extern/src/ov194/namein.c (Black, White), po
                             // naming screen's proc runs, from its init to its exit (Pk)
 int gPortRouteNamePassword; // 1 while Pk:pw runs: port/extern_b2w2/src/ov280/name_input.c types the Plasma Frigate's password
 PortRouteMenu gPortRouteMenu;
+PortRouteGear gPortRouteGear;      // HeartGold / SoulSilver: the Pokegear and its radio (F:radio, port/src/route_radio.h)
 PortRoutePList gPortRoutePList;     // F:fly: the Pokemon list (Black, White: port/extern/src/ov091) ...
 PortRouteTownMap gPortRouteTownMap; // ... and the Town Map (port/extern/src/ov072/townmap.c) tell the pilot their state each frame
 PortRouteBattle gPortRouteBattle;   // the battle's action menu and Bag (port/extern/src/ov093/btlv_core.c): C:ball
@@ -325,6 +332,24 @@ static void DumpMap(const PortRouteState *st, const char *why) {
 
 extern void PORT_OpenFilesLine(void);   // port/src/run_frames.c: `openfiles: now N peak P`, tools/route.py reads it
 
+// The player's tile and its four neighbours in words (the game's tile behaviour: Gen 4 adapters): the stuck / event lines'
+// evidence, read by tools/route_why.py. One line each, "pilot: tile here|up|down|left|right X,Z: ..."
+static void LogTiles(int gx, int gz) {
+    static const char *const kName[5] = {"here", "up", "down", "left", "right"};
+    static const int kDx[5] = {0, 0, 0, -1, 1}, kDz[5] = {0, -1, 1, 0, 0};
+    const PortRouteAdapter *ad = PortRouteMap_Adapter();
+    char buf[160];
+    int i;
+
+    if (ad == NULL || ad->tileInfo == NULL) {
+        return;
+    }
+    for (i = 0; i < 5; i++) {
+        ad->tileInfo(gx + kDx[i], gz + kDz[i], buf, (int)sizeof buf);
+        fprintf(stderr, "pilot: tile %s %d,%d: %s\n", kName[i], gx + kDx[i], gz + kDz[i], buf);
+    }
+}
+
 static void End(const PortRouteState *st, const char *why) {
     if (sInFrame && Env("BWPORT_MAPDUMP")) {
         DumpMap(st, strncmp(why, "stuck", 5) == 0 ? "stuck" : strncmp(why, "timeout", 7) == 0 ? "timeout" : "end");
@@ -353,7 +378,8 @@ static unsigned sPulse = 2, sCnt;
 static void PressEvent(const PortRouteState *st) {
     static int sNo;   // a No question is up (logged once)
 
-    if (st->event == 2 && gPortRouteYesNo == 2) {   // the forget-a-move or switch question (all four games): No, so the
+    if (st->event != 0 && gPortRouteYesNo == 2) {   // the forget-a-move or switch question (all four games; Black 2 / White 2's evolution
+                                                    // demo too, at event 1, port/extern_b2w2/src/ov284): No, so the
         if (!sNo) {                                   // first move (a damaging one) stays first
             sNo = 1;
             fprintf(stderr, "pilot: battle yes/no question: answering No at V-blank %u\n", (unsigned)OS_GetVBlankCount());
@@ -1084,8 +1110,44 @@ static int DoorPadDone(const PortRouteState *st, const PortRouteGoal *g) {
     return st->gx == d->x && st->gz == d->z && (st->gx != w->x || st->gz != w->z);
 }
 
+// the key (0 up .. 3 right) that fires the warp whose tile the player stands on, when the warp needs it pressed there (a Gen 4 mat,
+// ladder or stairs of a game that says so: PortMapWarp.stand), else -1
+static int StandWarpKey(const PortRouteState *st) {
+    const PortMap *pm = PortRouteMap_Get();
+    int i;
+
+    for (i = 0; pm->ok && i < pm->nwarp; i++) {
+        const PortMapWarp *w = &pm->warp[i];
+
+        if (w->stand && !w->rail && w->dir >= 1 && w->dir <= 4 && st->gx >= w->x && st->gx < w->x + (w->w ? w->w : 1) &&
+            st->gz >= w->z && st->gz < w->z + (w->h ? w->h : 1)) {
+            return (w->dir - 1) ^ 1;
+        }
+    }
+    return -1;
+}
+
+// the walk's last move: nothing after it but waits, S, C or a dump. A K or another G after it is the leg's own way on from the tile
+// (the mat a G:X,Z stops on and a KD: after it), which the pilot does not press for it
+static int StandLast(const char *tok) {
+    const char *p = NextTok(tok);
+
+    for (;;) {
+        while (*p == ' ') {
+            p++;
+        }
+        if (*p != 'W') {
+            break;
+        }
+        p = NextTok(p);
+    }
+    return *p == '\0' || *p == 'S' || *p == 'C' || *p == 'M';
+}
+
 static int GoStep(const PortRouteState *st, const char *tok, int age) {
     static int sWx, sWz, sHave, sNoMove, sReplans, sPress, sPressN, sLastGx, sLastGz, sTalk, sEvLog, sEvZone, sTargetEv, sWall, sWallX, sWallZ, sNearTried, sNearEnd;
+    static int sStand, sStandKey;   // G:X,Z ended on a stand-and-press warp tile: frames its key has been held (0 not yet), the key (0 up .. 3 right)
+    static unsigned sStandZone;
     static PortRouteGoal sGoal;
     static const char *sFor;   // the token sGoal is for (its first frames can come before the field: no GoStep then)
     static PortRailPos sRLast;   // on a rail: the place the walk was last at, the direction it holds
@@ -1112,7 +1174,7 @@ static int GoStep(const PortRouteState *st, const char *tok, int age) {
             fprintf(stderr, "pilot: bad token: %s\n", why);
             End(st, "stuck: bad token");
         }
-        sHave = sNoMove = sReplans = sPressN = sTalk = sEvLog = sTargetEv = sRHave = sWall = sNearTried = sNearEnd = 0;
+        sHave = sNoMove = sReplans = sPressN = sTalk = sEvLog = sTargetEv = sRHave = sWall = sNearTried = sNearEnd = sStand = 0;
         sPress = sRDir = sPrevRail = -1;
         sRide = sNoPathWait = sSettle = sGearWait = sGearTry = sDownT = sDownTry = sDownSame = 0;
         sWatchSig = -1;
@@ -1121,6 +1183,22 @@ static int GoStep(const PortRouteState *st, const char *tok, int age) {
         sLastGx = st->gx;
         sLastGz = st->gz;
         PortRoutePlan_Reset();
+    }
+    if (sGoal.kind == GOAL_TILE && sStand > 0) {   // the key into a warp the walk ended on (below): held until the zone changes
+        if (st->zone != sStandZone || ++sStand > 90) {
+            fprintf(stderr, "pilot: %.*s done at %d,%d zone %u (V-blank %u)\n", (int)(NextTok(tok) - tok), tok, st->gx, st->gz,
+                    st->zone, (unsigned)OS_GetVBlankCount());
+            SetKeys(0);
+            return 1;
+        }
+        SetKeys(sStandKey == 0 ? 0x40u : sStandKey == 1 ? 0x80u : sStandKey == 2 ? 0x20u : 0x10u);
+        return 0;
+    }
+    if (sGoal.kind == GOAL_TILE && st->gx == sGoal.x && st->gz == sGoal.z && StandLast(tok) && (sStandKey = StandWarpKey(st)) >= 0) {
+        fprintf(stderr, "pilot: G: at %d,%d, on a stand-and-press warp: the key %d into it\n", st->gx, st->gz, sStandKey);
+        sStand = 1;   // (a door the key does not fire: the key is let go after 90 frames and the token is done where it stands)
+        sStandZone = st->zone;
+        return 0;
     }
     if (sGoal.kind == GOAL_WARP ? (sGoal.door ? st->zone != sDoorZone || DoorPadDone(st, &sGoal) : (int)st->zone == sGoal.n)
                                 : sGoal.kind == GOAL_TILE && st->gx == sGoal.x && st->gz == sGoal.z) {
@@ -1157,6 +1235,7 @@ static int GoStep(const PortRouteState *st, const char *tok, int age) {
             }
             fprintf(stderr, "pilot: event during G at V-blank %u (zone %u, %d,%d)%s\n", (unsigned)OS_GetVBlankCount(),
                     st->zone, st->gx, st->gz, sTargetEv == 1 ? ": the target's own" : sTargetEv ? ": one tile before the trigger" : "");
+            LogTiles(st->gx, st->gz);
         }
         PressEvent(st);
         sHave = 0;
@@ -1259,6 +1338,7 @@ static int GoStep(const PortRouteState *st, const char *tok, int age) {
         sNoMove = 0;
         if (++sReplans > 12) {
             fprintf(stderr, "pilot: stuck at %d,%d (G: %d re-plans without a step)\n", st->gx, st->gz, sReplans - 1);
+            LogTiles(st->gx, st->gz);
             End(st, "stuck");
         }
     }
@@ -1490,6 +1570,48 @@ static int GoStep(const PortRouteState *st, const char *tok, int age) {
 }
 
 static int WalkTo(const PortRouteState *st, int tx, int tz, int reset);
+
+// G:cans (HeartGold, SoulSilver, the Vermilion Gym): the gym's two switch cans are random per game, so they are read from the
+// live game (the adapter's cans) when the token begins: G:bg:A, Wf:60, G:bg:B, Wf:60 as the route would write them. A wrong second
+// can makes the game draw the puzzle again, so the pair is read once and the cans are pressed in the game's order
+static int CansStep(const PortRouteState *st, int age) {
+    static int sPart, sSub, sCan[2];
+    static char sTok[16];
+    const PortRouteAdapter *ad = PortRouteMap_Adapter();
+
+    if (age == 1) {
+        sPart = 0;
+    }
+    if (sPart == 0) {
+        if (st->zone == 0xffff || !sInFrame || ad == NULL || ad->cans == NULL) {   // no field yet, not its frame: wait
+            PressEvent(st);
+            if (st->zone != 0xffff && sInFrame && (ad == NULL || ad->cans == NULL)) {
+                End(st, "stuck: G:cans has no hook in this game");
+            }
+            return 0;
+        }
+        if (!ad->cans(&sCan[0], &sCan[1])) {
+            fprintf(stderr, "pilot: cans: the Vermilion Gym's data is not live (zone %u)\n", st->zone);
+            End(st, "stuck: G:cans outside the Vermilion Gym");
+            return 0;
+        }
+        fprintf(stderr, "pilot: cans %d,%d\n", sCan[0], sCan[1]);
+        sPart = 1;
+        sSub = 0;
+    }
+    sSub++;
+    if (sPart == 1 || sPart == 3) {
+        snprintf(sTok, sizeof sTok, "G:bg:%d", sCan[sPart / 2]);
+        if (GoStep(st, sTok, sSub)) {
+            sPart++;
+            sSub = 0;
+        }
+    } else if (WaitStep(st, "Wf:60", sSub)) {
+        sPart++;
+        sSub = 0;
+    }
+    return sPart == 5;
+}
 
 // the walk's next tile (WalkTo's axis order) is on a line of sight of a trainer who has not been beaten and the player's own tile is on
 // none: stand at its edge until a trainer has turned (a trainer who turns at random is freshly turned, so the crossing has the
@@ -1825,6 +1947,8 @@ static int CheatStep(const char *tok) {
             c->kind = PORT_CHEAT_MON;
         } else if (sscanf(tok, "X:badge:%d", &c->a) == 1) {
             c->kind = PORT_CHEAT_BADGE;
+        } else if (sscanf(tok, "X:lv:%d:%d", &c->a, &c->b) == 2) {   // X:lv:SLOT:LEVEL (Gen 4: a party member's level, full HP)
+            c->kind = PORT_CHEAT_LEVEL;
         } else if (strncmp(tok, "X:heal", 6) == 0 && (tok[6] == '\0' || tok[6] == ' ')) {
             c->kind = PORT_CHEAT_HEAL;
         } else if (strncmp(tok, "X:work:", 7) == 0) {   // X:work:ID:VAL (ID as story.py prints it: 0x4088; VAL decimal or 0x)
@@ -1909,6 +2033,8 @@ static int TouchStep(const char *tok) {
 }
 #include "route_fly.h"         // F:fly:ZONE (FlyStep, called by FieldMoveStep)
 #include "route_teach.h"       // F:teach:ITEM:SPECIES[:FORGET] (TeachStep, called by FieldMoveStep)
+#include "route_teach4.h"      // F:teach:ITEM:SLOT[:FORGET] on HeartGold and SoulSilver (Teach4Step, called by TeachStep)
+#include "route_radio.h"       // F:radio:flute on HeartGold and SoulSilver (RadioStep, called by FieldMoveStep)
 #include "route_fieldmove.h"   // the F: tokens (FieldMoveStep)
 
 static const char *sPilotNew;   // PortRoute_PilotRebase's string, taken at the next pilot step
@@ -2083,7 +2209,11 @@ static void Pilot(const PortRouteState *st) {
         if (st->zone == 0xffff) {   // no field yet: wait for it
             PressEvent(st);
         } else if (CheatStep(sTok)) {
-            sTok = NextTok(sTok);
+            if (gPortRouteCheat.done == 2) {   // refused (a kind this game has no consumer for, a slot out of range): never skipped
+                End(st, "cheat refused");
+            } else {
+                sTok = NextTok(sTok);
+            }
         }
         return;
     }
@@ -2191,6 +2321,12 @@ static void Pilot(const PortRouteState *st) {
         }
         End(st, "end token");
     }
+    if (strncmp(sTok, "G:cans", 6) == 0 && (sTok[6] == '\0' || sTok[6] == ' ')) {
+        if (CansStep(st, sAge)) {
+            sTok = NextTok(sTok);
+        }
+        return;
+    }
     if (*sTok == 'G' && sTok[1] == ':') {
         if (st->zone != 0xffff && GoStep(st, sTok, sAge)) {
             sTok = NextTok(sTok);
@@ -2278,6 +2414,7 @@ static void Pilot(const PortRouteState *st) {
     sStuck++;
     if (++sTotalStuck == 2000) {
         fprintf(stderr, "pilot: stuck at %d,%d going to %d,%d\n", st->gx, st->gz, tx, tz);
+        LogTiles(st->gx, st->gz);
         End(st, "stuck");
     }
     xaxis = zfirst ? st->gz == tz : st->gx != tx;

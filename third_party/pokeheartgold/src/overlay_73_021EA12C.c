@@ -17,7 +17,7 @@ struct WifiBattleTowerAppState;
 
 void sub_0203A880(void);
 
-void ov73_021EA12C(void);
+void ov73_021EA12C(void *unused);
 
 void ov73_021EA134(struct WifiBattleTowerAppState *arg0, u32 arg1, s32 arg2);
 void ov73_021EA15C(WifiBattleTowerAppState *arg0);
@@ -38,7 +38,7 @@ void ov73_021EA2E0(void *arg0);
 s32 ov73_021E7E24(UnkStruct_0202E474 *, s32, s32, const void **, const void **);
 void ov73_021EA2FC(void *arg0);
 
-void ov73_021EA12C(void) {
+void ov73_021EA12C(void *unused) {
     sub_0203A880();
 }
 

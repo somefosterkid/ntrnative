@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_96_sprite_res_man.h"
 
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
@@ -13,7 +14,6 @@ s32 ov96_021E8318(PokeathlonCourseData *, u16);
 
 s32 ov96_021EB144(void *, s32);
 
-s32 ov96_021EB63C(void *, s32);
 
 s32 ov96_021F5B60(PokeathlonCourseData *);
 

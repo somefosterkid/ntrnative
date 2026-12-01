@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "battle/battler_sprite_context.h"
 #include "sprite_resources_header.h"
@@ -7,9 +8,9 @@ struct AIContext;
 
 struct ActionSelectData;
 
-struct ApplicationManager;
+struct OverlayManager;
 
-struct ApplicationManagerTemplate;
+struct OverlayManagerTemplate;
 
 struct Background;
 
@@ -49,7 +50,7 @@ struct BattleRecords;
 
 struct BattleScriptTaskData;
 
-struct BattleSubscreen;
+struct BattleInput;
 
 struct BattleSystem;
 
@@ -69,7 +70,7 @@ struct CameraAngle;
 
 struct CameraLookAt;
 
-struct CameraPerspectiveProjection;
+struct CameraPerspective;
 
 struct CameraPositionHistory;
 
@@ -79,7 +80,7 @@ struct CharTransferAllocation;
 
 struct CharTransferTemplateWithModes;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
 struct CoordinatesS16;
 
@@ -87,7 +88,7 @@ struct BattleCursor;
 
 struct CustomBgScrollContext;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct EncodingSeed;
 
@@ -97,11 +98,11 @@ struct FieldBattleDTO;
 
 struct FieldConditions;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct FontOAMEntry;
 
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 
 struct G2dRenderer;
 
@@ -161,7 +162,7 @@ struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct PaletteAnimator;
 
@@ -169,7 +170,7 @@ struct PaletteBuffer;
 
 struct PaletteData;
 
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 
 struct ParticleSystem;
 
@@ -197,27 +198,27 @@ struct PokemonDataBlockC;
 
 struct PokemonDataBlockD;
 
-struct PokemonSprite;
+struct Pokepic;
 
 struct PokemonSpriteDrawContext;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
-struct PokemonSpriteShadow;
+struct PokepicShadow;
 
-struct PokemonSpriteTemplate;
+struct PokepicTemplate;
 
 struct PokemonSpriteTrackingTask;
 
-struct PokemonSpriteTransforms;
+struct PokepicDrawParam;
 
 struct Poketch;
 
 struct RenderOamTemplate;
 
-struct Resource;
+struct GF_2DGfxRawResObj;
 
-struct ResourceCollection;
+struct GF_2DGfxRawResMan;
 
 struct SPLAlphaAnim;
 
@@ -275,9 +276,9 @@ struct SpriteResource;
 
 struct SpriteResourceCollection;
 
-struct SpriteResourceList;
+struct GF_2DGfxResObjList;
 
-struct SpriteResourceTable;
+struct GF_2DGfxResHeader;
 
 struct SpriteResourcesHeader;
 
@@ -293,7 +294,7 @@ struct SpriteTrackingTask;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct StringTemplateArg;
 
@@ -303,7 +304,7 @@ struct SubscreenTilemapRect;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct TargetMonData;
 
@@ -315,9 +316,9 @@ struct TextWindowLayout;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct TrainerIntroData;
 
@@ -329,15 +330,13 @@ struct UnkStruct_02012744_t;
 
 struct UnkStruct_02012B20_t;
 
-struct WaitDial;
+struct WaitingIcon;
 
 struct WaveAnimContext;
 
 struct WiFiHistory;
 
 struct Window;
-
-typedef struct BattleSystem BattleSystem;
 
 enum BattleBackground {
     BACKGROUND_PLAIN = 0,
@@ -372,69 +371,6 @@ enum BattleAction {
     BATTLE_ACTION_SELECTED_COMMAND = 3,
     MAX_BATTLE_ACTIONS = 4,
 };
-
-enum BattleTerrain {
-    TERRAIN_PLAIN = 0,
-    TERRAIN_SAND = 1,
-    TERRAIN_GRASS = 2,
-    TERRAIN_PUDDLE = 3,
-    TERRAIN_MOUNTAIN = 4,
-    TERRAIN_CAVE = 5,
-    TERRAIN_SNOW = 6,
-    TERRAIN_WATER = 7,
-    TERRAIN_ICE = 8,
-    TERRAIN_BUILDING = 9,
-    TERRAIN_GREAT_MARSH = 10,
-    TERRAIN_BRIDGE = 11,
-    TERRAIN_AARON = 12,
-    TERRAIN_BERTHA = 13,
-    TERRAIN_FLINT = 14,
-    TERRAIN_LUCIAN = 15,
-    TERRAIN_CYNTHIA = 16,
-    TERRAIN_DISTORTION_WORLD = 17,
-    TERRAIN_BATTLE_TOWER = 18,
-    TERRAIN_BATTLE_FACTORY = 19,
-    TERRAIN_BATTLE_ARCADE = 20,
-    TERRAIN_BATTLE_CASTLE = 21,
-    TERRAIN_BATTLE_HALL = 22,
-    TERRAIN_GIRATINA = 23,
-    TERRAIN_MAX = 24,
-};
-
-enum EvolutionMethod {
-    EVO_NONE = 0,
-    EVO_LEVEL_HAPPINESS = 1,
-    EVO_LEVEL_HAPPINESS_DAY = 2,
-    EVO_LEVEL_HAPPINESS_NIGHT = 3,
-    EVO_LEVEL = 4,
-    EVO_TRADE = 5,
-    EVO_TRADE_WITH_HELD_ITEM = 6,
-    EVO_USE_ITEM = 7,
-    EVO_LEVEL_ATK_GT_DEF = 8,
-    EVO_LEVEL_ATK_EQ_DEF = 9,
-    EVO_LEVEL_ATK_LT_DEF = 10,
-    EVO_LEVEL_PID_LOW = 11,
-    EVO_LEVEL_PID_HIGH = 12,
-    EVO_LEVEL_NINJASK = 13,
-    EVO_LEVEL_SHEDINJA = 14,
-    EVO_LEVEL_BEAUTY = 15,
-    EVO_USE_ITEM_MALE = 16,
-    EVO_USE_ITEM_FEMALE = 17,
-    EVO_LEVEL_WITH_HELD_ITEM_DAY = 18,
-    EVO_LEVEL_WITH_HELD_ITEM_NIGHT = 19,
-    EVO_LEVEL_KNOW_MOVE = 20,
-    EVO_LEVEL_SPECIES_IN_PARTY = 21,
-    EVO_LEVEL_MALE = 22,
-    EVO_LEVEL_FEMALE = 23,
-    EVO_LEVEL_MAGNETIC_FIELD = 24,
-    EVO_LEVEL_MOSS_ROCK = 25,
-    EVO_LEVEL_ICE_ROCK = 26,
-};
-
-typedef struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-} ChatotCry;
 
 enum Move {
     MOVE_NONE = 0,
@@ -908,170 +844,8 @@ enum Move {
     MAX_MOVES = 468,
 };
 
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
 typedef u16 charcode_t;
 
-enum HeapID {
-    HEAP_ID_SYSTEM = 0,
-    HEAP_ID_SAVE,
-    HEAP_ID_DEBUG,
-    HEAP_ID_APPLICATION,
-    HEAP_ID_FIELD1,
-    HEAP_ID_BATTLE,
-    HEAP_ID_BAG,
-    HEAP_ID_POKETCH_MAIN,
-    HEAP_ID_POKETCH_APP,
-    HEAP_ID_BOX_DATA,
-    HEAP_ID_BOX_GRAPHICS,
-    HEAP_ID_FIELD2,
-    HEAP_ID_PARTY_MENU,
-    HEAP_ID_13,
-    HEAP_ID_14,
-    HEAP_ID_COMMUNICATION,
-    HEAP_ID_16,
-    HEAP_ID_TOWN_MAP,
-    HEAP_ID_NAMING_SCREEN_APP,
-    HEAP_ID_POKEMON_SUMMARY_SCREEN,
-    HEAP_ID_20,
-    HEAP_ID_21,
-    HEAP_ID_22,
-    HEAP_ID_23,
-    HEAP_ID_24,
-    HEAP_ID_TRAINER_CASE,
-    HEAP_ID_TRADE_ROOM,
-    HEAP_ID_27,
-    HEAP_ID_28,
-    HEAP_ID_MINING,
-    HEAP_ID_DISTORTION_WORLD_WARP,
-    HEAP_ID_31,
-    HEAP_ID_FIELD3,
-    HEAP_ID_UNDERGROUND,
-    HEAP_ID_34,
-    HEAP_ID_35,
-    HEAP_ID_BERRY_TAG,
-    HEAP_ID_POKEDEX,
-    HEAP_ID_OPTIONS_MENU,
-    HEAP_ID_DRAWING,
-    HEAP_ID_MAIL,
-    HEAP_ID_MAIL_VIEWER,
-    HEAP_ID_JOURNAL,
-    HEAP_ID_43,
-    HEAP_ID_POFFIN_CASE,
-    HEAP_ID_POFFIN_MANAGER,
-    HEAP_ID_POFFIN_CUTSCENE,
-    HEAP_ID_CHOOSE_STARTER_APP,
-    HEAP_ID_48,
-    HEAP_ID_NINTENDO_WFC,
-    HEAP_ID_50,
-    HEAP_ID_51,
-    HEAP_ID_52,
-    HEAP_ID_53,
-    HEAP_ID_54,
-    HEAP_ID_POFFIN_BERRY_SELECTION,
-    HEAP_ID_56,
-    HEAP_ID_TRADE_SEQUENCE,
-    HEAP_ID_TRADE_SEQUENCE_PHASE,
-    HEAP_ID_59,
-    HEAP_ID_60,
-    HEAP_ID_PC_HALL_OF_FAME,
-    HEAP_ID_62,
-    HEAP_ID_HALL_OF_FAME,
-    HEAP_ID_64,
-    HEAP_ID_65,
-    HEAP_ID_66,
-    HEAP_ID_MOVE_REMINDER,
-    HEAP_ID_68,
-    HEAP_ID_69,
-    HEAP_ID_70,
-    HEAP_ID_EGG_HATCH,
-    HEAP_ID_BOAT_CUTSCENE,
-    HEAP_ID_EVOLUTION,
-    HEAP_ID_BATTLE_TOWER_RECORDS_APP,
-    HEAP_ID_END_CREDITS,
-    HEAP_ID_76,
-    HEAP_ID_GAME_START,
-    HEAP_ID_MIGRATE_FROM_GBA,
-    HEAP_ID_79,
-    HEAP_ID_RANKINGS_MACHINE,
-    HEAP_ID_MAIN_MENU,
-    HEAP_ID_ROWAN_INTRO,
-    HEAP_ID_ROWAN_INTRO_TV,
-    HEAP_ID_DIPLOMA,
-    HEAP_ID_RANGER_LINK,
-    HEAP_ID_MYSTERY_GIFT_APP,
-    HEAP_ID_WONDER_CARDS_APP,
-    HEAP_ID_88,
-    HEAP_ID_89,
-    HEAP_ID_90,
-    HEAP_ID_NETWORK_ICON,
-    HEAP_ID_92,
-    HEAP_ID_BATTLE_FACTORY_APP,
-    HEAP_ID_94,
-    HEAP_ID_95,
-    HEAP_ID_96,
-    HEAP_ID_97,
-    HEAP_ID_BATTLE_HALL_APP,
-    HEAP_ID_99,
-    HEAP_ID_BATTLE_CASTLE_APP,
-    HEAP_ID_101,
-    HEAP_ID_102,
-    HEAP_ID_BATTLE_ARCADE_APP,
-    HEAP_ID_104,
-    HEAP_ID_105,
-    HEAP_ID_106,
-    HEAP_ID_107,
-    HEAP_ID_108,
-    HEAP_ID_109,
-    HEAP_ID_110,
-    HEAP_ID_SPEAR_PILLAR_CUTSCENE,
-    HEAP_ID_112,
-    HEAP_ID_113,
-    HEAP_ID_FRONTIER_RECORD_APP,
-    HEAP_ID_SCRATCH_OFF_CARD_APP,
-    HEAP_ID_116,
-    HEAP_ID_117,
-    HEAP_ID_118,
-    HEAP_ID_119,
-    HEAP_ID_LIBRARY_TV,
-    HEAP_ID_PARTY_MENU1,
-    HEAP_ID_PARTY_MENU2,
-    HEAP_ID_MAX,
-};
-
-typedef struct String {
-
-    u16 maxSize;
-
-    u16 size;
-
-    u32 integrity;
-
-    charcode_t data[1];
-} String;
-
-String *String_New(u32 size, u32 heapID);
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
-
-typedef struct Trainer {
-    TrainerHeader header;
-    charcode_t name[7 + 1];
-    EasyChatSentence winMsg;
-    EasyChatSentence loseMsg;
-} Trainer;
 
 typedef struct WiFiHistory {
     u32 unused_00;
@@ -1171,39 +945,10 @@ typedef struct SaveDataState {
     volatile BOOL locked;
 } SaveDataState;
 
-typedef struct SaveData {
-    BOOL backupExists;
-    BOOL dataExists;
-    BOOL isNewGameData;
-    BOOL fullSaveRequired;
-    u32 loadCheckStatus;
-    SaveDataBody body;
-    u32 globalCounter;
-    u32 blockCounters[SAVE_BLOCK_ID_MAX];
-    u8 blockOffsets[SAVE_BLOCK_ID_MAX];
-    SavePageInfo pageInfo[SAVE_TABLE_ENTRY_MAX];
-    SaveBlockInfo blockInfo[SAVE_BLOCK_ID_MAX];
-    SaveDataState state;
-    int sectorSwitch;
-    u32 sectorCounter;
-} SaveData;
-
 typedef struct BagItem {
     u16 item;
     u16 quantity;
 } BagItem;
-
-typedef struct Bag {
-    BagItem items[165];
-    BagItem keyItems[50];
-    BagItem TMsHMs[101];
-    BagItem mail[12];
-    BagItem medicine[40];
-    BagItem berries[64];
-    BagItem balls[24];
-    BagItem battleItems[30];
-    u16 registeredItems[2];
-} Bag;
 
 typedef struct FieldBagCursor {
     u8 scroll[8];
@@ -1220,22 +965,6 @@ typedef struct BattleBagCursor {
     u16 currentCategory;
 } BattleBagCursor;
 
-typedef struct BagCursor {
-    FieldBagCursor field;
-    BattleBagCursor battle;
-} BagCursor;
-
-void BagCursor_Battle_Init(BagCursor *cursor);
-
-typedef struct Options {
-    u16 textSpeed : 4;
-    u16 soundMode : 2;
-    u16 battleStyle : 1;
-    u16 battleScene : 1;
-    u16 buttonMode : 2;
-    u16 frame : 5;
-    u16 : 1;
-} Options;
 
 enum Species {
     SPECIES_NONE = 0,
@@ -1736,17 +1465,12 @@ enum Species {
     SPECIES_BAD_EGG = 495,
 };
 
-void *Heap_Alloc(u32 heapID, u32 size);
 
 typedef struct BallSeal {
     u8 type;
     u8 x;
     u8 y;
 } BallSeal;
-
-typedef struct BallCapsule {
-    BallSeal seals[8];
-} BallCapsule;
 
 typedef union MailIconData {
     struct {
@@ -1756,140 +1480,6 @@ typedef union MailIconData {
     u16 asValue;
 } MailIconData;
 
-typedef struct Mail {
-    u32 trainerID;
-    u8 trainerGender;
-    u8 language;
-    u8 gameVersion;
-    u8 mailType;
-    charcode_t trainerName[7 + 1];
-    MailIconData iconData[3];
-    u16 platExclusiveFormIcons;
-    EasyChatSentence sentences[3];
-} Mail;
-
-typedef struct PokemonDataBlockA {
-    u16 species;
-    u16 heldItem;
-
-    u32 otID;
-    u32 exp;
-
-    u8 friendship;
-    u8 ability;
-    u8 markings;
-    u8 originLanguage;
-
-    u8 hpEV;
-    u8 atkEV;
-    u8 defEV;
-    u8 speedEV;
-    u8 spAtkEV;
-    u8 spDefEV;
-
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-
-    u32 ribbonsDS1;
-} PokemonDataBlockA;
-
-typedef struct PokemonDataBlockB {
-    u16 moves[4];
-    u8 moveCurrentPPs[4];
-    u8 movePPUps[4];
-
-    u32 hpIV : 5;
-    u32 atkIV : 5;
-    u32 defIV : 5;
-    u32 speedIV : 5;
-    u32 spAtkIV : 5;
-    u32 spDefIV : 5;
-    u32 isEgg : 1;
-    u32 hasNickname : 1;
-
-    u32 ribbonsGBA;
-    u8 fatefulEncounter : 1;
-    u8 gender : 2;
-    u8 form : 5;
-    u8 sLotoId;
-    u16 unused2;
-
-    u16 EggLocation_PtHGSS;
-    u16 MetLocation_PtHGSS;
-} PokemonDataBlockB;
-
-typedef struct PokemonDataBlockC {
-    charcode_t nickname[10 + 1];
-
-    u8 unused;
-    u8 originGame;
-
-    u64 ribbonsDS2;
-} PokemonDataBlockC;
-
-typedef struct PokemonDataBlockD {
-    u16 otName[7 + 1];
-
-    u8 eggYear;
-    u8 eggMonth;
-    u8 eggDay;
-
-    u8 metYear;
-    u8 metMonth;
-    u8 metDay;
-
-    u16 EggLocation_DP;
-    u16 MetLocation_DP;
-
-    u8 pokerus;
-    u8 pokeball;
-    u8 metLevel : 7;
-    u8 otGender : 1;
-    u8 metTerrain;
-    u16 unused;
-} PokemonDataBlockD;
-
-typedef union {
-    PokemonDataBlockA blockA;
-    PokemonDataBlockB blockB;
-    PokemonDataBlockC blockC;
-    PokemonDataBlockD blockD;
-} PokemonDataBlock;
-
-typedef struct BoxPokemon {
-    u32 personality;
-    u16 partyDecrypted : 1;
-    u16 boxDecrypted : 1;
-    u16 checksumFailed : 1;
-    u16 unused : 13;
-    u16 checksum;
-    PokemonDataBlock dataBlocks[4];
-} BoxPokemon;
-
-typedef struct PartyPokemon {
-    u32 status;
-    u8 level;
-    u8 ballCapsuleID;
-    u16 hp;
-    u16 maxHP;
-    u16 attack;
-    u16 defense;
-    u16 speed;
-    u16 spAtk;
-    u16 spDef;
-    Mail mail;
-    BallCapsule ballCapsule;
-} PartyPokemon;
-
-typedef struct Pokemon {
-    BoxPokemon box;
-    PartyPokemon party;
-} Pokemon;
-
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
     u8 frameDelay;
@@ -1897,504 +1487,24 @@ typedef struct SpriteAnimFrame {
     s8 yOffset;
 } SpriteAnimFrame;
 
-enum NarcID {
-    NARC_INDEX_BATTLE__SKILL__WAZA_SEQ = 0,
-    NARC_INDEX_BATTLE__SKILL__SUB_SEQ,
-    NARC_INDEX_POKETOOL__PERSONAL__PL_PERSONAL,
-    NARC_INDEX_POKETOOL__PERSONAL__PL_GROWTBL,
-    NARC_INDEX_POKETOOL__POKEGRA__PL_POKEGRA,
-    NARC_INDEX_POKETOOL__POKEGRA__HEIGHT,
-    NARC_INDEX_POKETOOL__TRGRA__TRBGRA,
-    NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG,
-    NARC_INDEX_WAZAEFFECT__WE,
-    NARC_INDEX_POKETOOL__WAZA__PL_WAZA_TBL,
-    NARC_INDEX_FIELDDATA__SCRIPT__SCR_SEQ,
-    NARC_INDEX_MSGDATA__SCENARIO__SCR_MSG,
-    NARC_INDEX_GRAPHIC__POKETCH,
-    NARC_INDEX_GRAPHIC__PL_BAG_GRA,
-    NARC_INDEX_GRAPHIC__PL_FONT,
-    NARC_INDEX_ITEMTOOL__ITEMDATA__PL_ITEM_DATA,
-    NARC_INDEX_ITEMTOOL__ITEMDATA__ITEM_ICON,
-    NARC_INDEX_GRAPHIC__TMAP_GRA,
-    NARC_INDEX_GRAPHIC__BOX,
-    NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON,
-    NARC_INDEX_GRAPHIC__PL_PLIST_GRA,
-    NARC_INDEX_WAZAEFFECT__EFFECTCLACT__WECHAR,
-    NARC_INDEX_WAZAEFFECT__EFFECTCLACT__WEPLTT,
-    NARC_INDEX_WAZAEFFECT__EFFECTCLACT__WECELL,
-    NARC_INDEX_WAZAEFFECT__EFFECTCLACT__WECELLANM,
-    NARC_INDEX_GRAPHIC__IMAGECLIP,
-    NARC_INDEX_MSGDATA__PL_MSG,
-    NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ,
-    NARC_INDEX_DATA__UNDERG_RADAR,
-    NARC_INDEX_WAZAEFFECT__EFFECTDATA__WAZA_PARTICLE,
-    NARC_INDEX_BATTLE__SKILL__BE_SEQ,
-    NARC_INDEX_DATA__NAMEIN,
-    NARC_INDEX_FIELDDATA__EVENTDATA__ZONE_EVENT,
-    NARC_INDEX_POKETOOL__PERSONAL__WOTBL,
-    NARC_INDEX_POKETOOL__PERSONAL__EVO,
-    NARC_INDEX_GRAPHIC__FONTOAM,
-    NARC_INDEX_GRAPHIC__FIELD_BOARD,
-    NARC_INDEX_FIELDDATA__ENCOUNTDATA__D_ENC_DATA,
-    NARC_INDEX_GRAPHIC__PL_WINFRAME,
-    NARC_INDEX_GRAPHIC__PL_PST_GRA,
-    NARC_INDEX_FIELDDATA__BUILD_MODEL__BUILD_MODEL,
-    NARC_INDEX_FIELDDATA__MAPMATRIX__MAP_MATRIX,
-    NARC_INDEX_FIELDDATA__AREADATA__AREA_DATA,
-    NARC_INDEX_FIELDDATA__AREADATA__AREA_BUILD_MODEL__AREA_BUILD,
-    NARC_INDEX_FIELDDATA__AREADATA__AREA_MAP_TEX__MAP_TEX_SET,
-    NARC_INDEX_CONTEST__GRAPHIC__CONTEST_BG,
-    NARC_INDEX_CONTEST__GRAPHIC__CONTEST_OBJ,
-    NARC_INDEX_DATA__UGEFFECT_OBJ_GRAPHIC,
-    NARC_INDEX_DEMO__TITLE__TITLEDEMO,
-    NARC_INDEX_FIELDDATA__AREADATA__AREA_MOVE_MODEL__MOVE_MODEL_LIST,
-    NARC_INDEX_DATA__UG_TRAP,
-    NARC_INDEX_GRAPHIC__TRAINER_CASE,
-    NARC_INDEX_DATA__UG_FOSSIL,
-    NARC_INDEX_GRAPHIC__NTAG_GRA,
-    NARC_INDEX_DATA__TRADELIST,
-    NARC_INDEX_DATA__UG_PARTS,
-    NARC_INDEX_GRAPHIC__OPENING,
-    NARC_INDEX_POKETOOL__TRAINER__TRDATA,
-    NARC_INDEX_POKETOOL__TRAINER__TRPOKE,
-    NARC_INDEX_POKETOOL__TRMSG__TRTBL,
-    NARC_INDEX_POKETOOL__TRGRA__TRFGRA,
-    NARC_INDEX_PARTICLEDATA__PARTICLEDATA,
-    NARC_INDEX_GRAPHIC__SHOP_GRA,
-    NARC_INDEX_WAZAEFFECT__WE_SUB,
-    NARC_INDEX_DATA__UG_ANIM,
-    NARC_INDEX_DATA__WEATHER_SYS,
-    NARC_INDEX_GRAPHIC__MENU_GRA,
-    NARC_INDEX_FIELDDATA__LAND_DATA__LAND_DATA,
-    NARC_INDEX_ITEMTOOL__ITEMDATA__NUTS_DATA,
-    NARC_INDEX_RESOURCE__ENG__ZUKAN__ZUKAN,
-    NARC_INDEX_POKETOOL__POKEFOOT__POKEFOOT,
-    NARC_INDEX_FIELDDATA__AREADATA__AREA_BUILD_MODEL__AREABM_TEXSET,
-    NARC_INDEX_BATTLE__GRAPHIC__PL_B_PLIST_GRA,
-    NARC_INDEX_GRAPHIC__CONFIG_GRA,
-    NARC_INDEX_GRAPHIC__UNIONROOM,
-    NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA,
-    NARC_INDEX_GRAPHIC__PMSI,
-    NARC_INDEX_BATTLE__GRAPHIC__B_BAG_GRA,
-    NARC_INDEX_GRAPHIC__OEKAKI,
-    NARC_INDEX_GRAPHIC__MAIL_GRA,
-    NARC_INDEX_GRAPHIC__F_NOTE_GRA,
-    NARC_INDEX_DATA__MMODEL__MMODEL,
-    NARC_INDEX_GRAPHIC__EV_POKESELECT,
-    NARC_INDEX_GRAPHIC__PORU_GRA,
-    NARC_INDEX_GRAPHIC__TOUCH_SUBWINDOW,
-    NARC_INDEX_GRAPHIC__FLD_COMACT,
-    NARC_INDEX_GRAPHIC__RECORD,
-    NARC_INDEX_GRAPHIC__PORUDEMO,
-    NARC_INDEX_GRAPHIC__PORUACT,
-    NARC_INDEX_GRAPHIC__PL_WIFINOTE,
-    NARC_INDEX_CONTEST__DATA__CONTEST_DATA,
-    NARC_INDEX_APPLICATION__CUSTOM_BALL__DATA__CB_DATA,
-    NARC_INDEX_DATA__WIFIP2PMATCH,
-    NARC_INDEX_GRAPHIC__DEMO_TRADE,
-    NARC_INDEX_POKEANIME__PL_POKE_ANM,
-    NARC_INDEX_GRAPHIC__MYSIGN,
-    NARC_INDEX_FIELDDATA__MM_LIST__MOVE_MODEL_LIST,
-    NARC_INDEX_DATA__FIELD_CUTIN,
-    NARC_INDEX_DATA__DEMO_CLIMAX,
-    NARC_INDEX_WAZAEFFECT__EFFECTDATA__BALL_PARTICLE,
-    NARC_INDEX_WAZAEFFECT__PT_DEBUG__DEBUG_PARTICLE,
-    NARC_INDEX_GRAPHIC__DENDOU_PC,
-    NARC_INDEX_APPLICATION__WIFI_EARTH__WIFI_EARTH_PLACE,
-    NARC_INDEX_BATTLE__TR_AI__TR_AI_SEQ,
-    NARC_INDEX_GRAPHIC__WORLDTRADE,
-    NARC_INDEX_GRAPHIC__DENDOU_DEMO,
-    NARC_INDEX_ARC__ENCDATA_EX,
-    NARC_INDEX_DATA__MMODEL__FLDEFF,
-    NARC_INDEX_BATTLE__GRAPHIC__VS_DEMO_GRA,
-    NARC_INDEX_POKETOOL__PL_POKEZUKAN,
-    NARC_INDEX_ARC__BM_ANIME,
-    NARC_INDEX_ARC__BM_ANIME_LIST,
-    NARC_INDEX_GRAPHIC__FIELD_ENCOUNTEFFECT,
-    NARC_INDEX_GRAPHIC__WAZA_OSHIE_GRA,
-    NARC_INDEX_POKETOOL__POKEANM__PL_POKEANM,
-    NARC_INDEX_FIELDDATA__POKEMON_TRADE__FLD_TRADE,
-    NARC_INDEX_GRAPHIC__MYSTERY,
-    NARC_INDEX_POKETOOL__POKEGRA__PL_OTHERPOKE,
-    NARC_INDEX_DEMO__EGG__DATA__EGG_DATA,
-    NARC_INDEX_DEMO__EGG__DATA__PARTICLE__EGG_DEMO_PARTICLE,
-    NARC_INDEX_ARC__SHIP_DEMO,
-    NARC_INDEX_POKETOOL__POKEGRA__HEIGHT_O,
-    NARC_INDEX_GRAPHIC__NUTMIXER,
-    NARC_INDEX_GRAPHIC__BTOWER,
-    NARC_INDEX_DEMO__SHINKA__DATA__PARTICLE__SHINKA_DEMO_PARTICLE,
-    NARC_INDEX_DEMO__INTRO__INTRO,
-    NARC_INDEX_ARC__TV,
-    NARC_INDEX_GRAPHIC__ENDING,
-    NARC_INDEX_DEMO__TITLE__OP_DEMO,
-    NARC_INDEX_APPLICATION__WIFI_EARTH__WIFI_EARTH,
-    NARC_INDEX_GRAPHIC__RANKING,
-    NARC_INDEX_ARC__PPARK,
-    NARC_INDEX_DEMO__SYOUJYOU__SYOUJYOU,
-    NARC_INDEX_DATA__SLOT,
-    NARC_INDEX_BATTLE__B_TOWER__BTDTR,
-    NARC_INDEX_BATTLE__B_TOWER__BTDPM,
-    NARC_INDEX_DEMO__INTRO__INTRO_TV,
-    NARC_INDEX_POKETOOL__TRMSG__TRTBLOFS,
-    NARC_INDEX_POKETOOL__POKEGRA__POKE_YOFS,
-    NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_ENC_DIAMOND,
-    NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_ENC_PEARL,
-    NARC_INDEX_GRAPHIC__HIDEN_EFFECT,
-    NARC_INDEX_POKETOOL__POKEGRA__POKE_SHADOW,
-    NARC_INDEX_FIELDDATA__ENCOUNTDATA__P_ENC_DATA,
-    NARC_INDEX_POKETOOL__POKEGRA__POKE_SHADOW_OFX,
-    NARC_INDEX_POKETOOL__SHINZUKAN,
-    NARC_INDEX_GRAPHIC__WIFI2DCHAR,
-    NARC_INDEX_POKETOOL__POKE_EDIT__PL_POKE_DATA,
-    NARC_INDEX_DEBUG__CB_EDIT__D_TEST,
-    NARC_INDEX_FRONTIER__SCRIPT__FR_SCRIPT,
-    NARC_INDEX_FRONTIER_BACKGROUNDS,
-    NARC_INDEX_RESOURCE__ENG__FRONTIER_GRAPHIC__FRONTIER_OBJ,
-    NARC_INDEX_APPLICATION__CUSTOM_BALL__EDIT__PL_CB_DATA,
-    NARC_INDEX_GRAPHIC__WIFI_UNIONOBJ,
-    NARC_INDEX_DATA__GURU2,
-    NARC_INDEX_DATA__FLDTANIME,
-    NARC_INDEX_ARC__SHIP_DEMO_PL,
-    NARC_INDEX_PARTICLEDATA__PL_FRONTIER__FRONTIER_PARTICLE,
-    NARC_INDEX_GRAPHIC__BUCKET,
-    NARC_INDEX_ARC__CODEIN_GRA,
-    NARC_INDEX_ARC__AREA_WIN_GRA,
-    NARC_INDEX_FIELDDATA__ENCOUNTDATA__PL_ENC_DATA,
-    NARC_INDEX_RESOURCE__ENG__BATT_REC__BATT_REC_GRA,
-    NARC_INDEX_GRAPHIC__WORLDTIMER,
-    NARC_INDEX_ARC__MANENE,
-    NARC_INDEX_POKETOOL__POKEGRA__POKEGRA,
-    NARC_INDEX_POKETOOL__POKEGRA__OTHERPOKE,
-    NARC_INDEX_POKETOOL__POKEGRA__DP_HEIGHT,
-    NARC_INDEX_POKETOOL__POKEGRA__DP_HEIGHT_O,
-    NARC_INDEX_GRAPHIC__LOBBY_NEWS,
-    NARC_INDEX_ARC__EMAIL_GRA,
-    NARC_INDEX_RESOURCE__ENG__WIFI_LOBBY_MINIGAME__WLMNGM_TOOL,
-    NARC_INDEX_ARC__DEMO_TENGAN_GRA,
-    NARC_INDEX_APPLICATION__BALLOON__GRAPHIC__BALLOON_GRA,
-    NARC_INDEX_APPLICATION__WIFI_LOBBY__MAP_CONV__WFLBY_MAP,
-    NARC_INDEX_GRAPHIC__WIFI_LOBBY,
-    NARC_INDEX_DATA__AREALIGHT,
-    NARC_INDEX_DATA__UGROUNDEFFECT,
-    NARC_INDEX_BATTLE__B_PL_TOWER__PL_BTDTR,
-    NARC_INDEX_BATTLE__B_PL_TOWER__PL_BTDPM,
-    NARC_INDEX_BATTLE__B_PL_STAGE__PL_BSDPM,
-    NARC_INDEX_FIELDDATA__TORNWORLD__TW_ARC,
-    NARC_INDEX_FIELDDATA__TORNWORLD__TW_ARC_ATTR,
-    NARC_INDEX_DATA__TW_ARC_ETC,
-    NARC_INDEX_SCRATCH_OFF_CARDS,
-    NARC_INDEX_PARTICLEDATA__PL_POKELIST__POKELIST_PARTICLE,
-    NARC_INDEX_GRAPHIC__WIFI_LOBBY_OTHER,
-    NARC_INDEX_GRAPHIC__FOOTPRINT_BOARD,
-    NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_ENC_PLATINUM,
-    NARC_INDEX_APPLICATION__BUCKET__BALLSLOW_DATA,
-    NARC_INDEX_PARTICLEDATA__PL_ETC__PL_ETC_PARTICLE,
-    NARC_INDEX_RESOURCE__ENG__PMS_AIKOTOBA__PMS_AIKOTOBA,
-    NARC_INDEX_GRAPHIC__UNIONOBJ2D_ONLYFRONT,
-    NARC_INDEX_GRAPHIC__LIBRARY_TV,
-    NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA_GIRA,
-};
 
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
 
-NARC *NARC_New(enum NarcID narcID, enum HeapID heapID);
 
-void NARC_Delete(NARC *narc);
 
-enum PaletteBufferID {
-    PLTTBUF_MAIN_BG = 0,
-    PLTTBUF_SUB_BG,
-    PLTTBUF_MAIN_OBJ,
-    PLTTBUF_SUB_OBJ,
-    PLTTBUF_EX_BEGIN,
 
-    PLTTBUF_MAIN_EX_BG_0 = PLTTBUF_EX_BEGIN,
-    PLTTBUF_MAIN_EX_BG_1,
-    PLTTBUF_MAIN_EX_BG_2,
-    PLTTBUF_MAIN_EX_BG_3,
-    PLTTBUF_SUB_EX_BG_0,
-    PLTTBUF_SUB_EX_BG_1,
-    PLTTBUF_SUB_EX_BG_2,
-    PLTTBUF_SUB_EX_BG_3,
-    PLTTBUF_MAIN_EX_OBJ,
-    PLTTBUF_SUB_EX_OBJ,
 
-    PLTTBUF_MAX,
-};
 
-enum PaletteSelector {
-    PLTTSEL_FADED,
-    PLTTSEL_UNFADED,
-    PLTTSEL_BOTH,
-};
 
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
 
-typedef struct PaletteBuffer {
-    u16 *unfaded;
-    u16 *faded;
-    u32 size;
-    PaletteFadeControl selected;
-} PaletteBuffer;
 
-typedef struct PaletteData {
-    PaletteBuffer buffers[14];
-    u16 selectedFlag : 2;
-    u16 selectedBuffers : 14;
-    u16 fadedBuffers : 14;
-    u16 fadeInProgress : 1;
-    u16 autoTransparent : 1;
-    u8 forceExit;
-} PaletteData;
-
-PaletteData *PaletteData_Init(enum HeapID heapID);
-
-void PaletteData_AllocBuffers(PaletteData *paletteData, enum PaletteBufferID bufferID, u32 size, enum HeapID heapID);
-
-u16 *PaletteData_GetUnfadedBuf(PaletteData *palette, enum PaletteBufferID bufferID);
-
-void PaletteData_SetAutoTransparent(PaletteData *paletteData, BOOL val);
-
-void PaletteData_FillPaletteInBuffer(PaletteData *paletteData, enum PaletteBufferID bufferID, enum PaletteSelector selector, u16 fillVal, u16 start, u16 end);
-
-typedef struct Party {
-    int capacity;
-    int currentCount;
-    Pokemon pokemon[6];
-} Party;
-
-typedef struct PokemonSprite PokemonSprite;
-
-typedef struct PokemonSpriteTransforms PokemonSpriteTransforms;
-
-typedef void(PokemonSpriteCallback)(PokemonSprite *, PokemonSpriteTransforms *);
-
-typedef struct PokemonSpriteTemplate {
-    u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
-    u32 personality;
-} PokemonSpriteTemplate;
-
-struct PokemonSpriteTransforms {
-    s16 xCenter;
-    s16 yCenter;
-    int zCenter;
-    s16 xOffset;
-    s16 yOffset;
-    int zOffset;
-    s16 scaleX;
-    s16 scaleY;
-    u16 rotationX;
-    u16 rotationY;
-    u16 rotationZ;
-    u16 padding_1A;
-    s16 xPivot;
-    s16 yPivot;
-    u8 drawXOffset;
-    u8 drawYOffset;
-    u8 drawWidth;
-    u8 drawHeight;
-    u8 fadeInitAlpha;
-    u8 fadeTargetAlpha;
-    u8 fadeDelayCounter;
-    u8 fadeDelayLength;
-    u32 fadeTargetColor;
-    u32 diffuseR : 5;
-    u32 diffuseG : 5;
-    u32 diffuseB : 5;
-    u32 ambientR : 5;
-    u32 ambientG : 5;
-    u32 ambientB : 5;
-    u32 padding_2C_30 : 2;
-    u32 hide : 1;
-    u32 partialDraw : 1;
-    u32 alpha : 5;
-    u32 padding_30_07 : 2;
-    u32 flipH : 1;
-    u32 flipV : 1;
-    u32 hide2 : 1;
-    u32 fadeActive : 1;
-    u32 mosaicIntensity : 4;
-    u32 padding_30_17 : 15;
-};
-
-typedef struct PokemonSpriteShadow {
-    u16 plttSlot : 2;
-    u16 shouldFollowX : 1;
-    u16 shouldFollowY : 1;
-    u16 isAffine : 1;
-    u16 size : 2;
-    u16 padding_00 : 9;
-    s8 height;
-    u8 padding_03;
-    s16 x;
-    s16 y;
-    s16 xOffset;
-    s16 yOffset;
-} PokemonSpriteShadow;
-
-struct PokemonSprite {
-    u32 active : 1;
-    u32 polygonID : 6;
-    u32 needReloadChar : 1;
-    u32 needReloadPltt : 1;
-    u32 padding_00_9 : 23;
-    PokemonSpriteTemplate template;
-    PokemonSpriteTemplate templateBackup;
-    PokemonSpriteTransforms transforms;
-    u8 animActive;
-    u8 currAnimFrame;
-    u8 animFrameDelay;
-    u8 currSpriteFrame;
-    u8 animLoopTimers[10];
-    u8 padding_66[2];
-    PokemonSpriteCallback *callback;
-    PokemonSpriteShadow shadow;
-    PokemonSpriteShadow shadowBackup;
-    SpriteAnimFrame animFrames[10];
-};
-
-typedef struct PokemonSpriteManager {
-    PokemonSprite sprites[4];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy plttProxy;
-    enum HeapID heapID;
-    u32 charBaseAddr;
-    u32 charSize;
-    u32 plttBaseAddr;
-    u32 plttSize;
-    u8 *charRawData;
-    u16 *plttRawData;
-    u16 *plttRawDataUnfaded;
-    NNSG2dCharacterData charData;
-    NNSG2dPaletteData plttData;
-    u8 dummy330;
-    u8 needLoadChar;
-    u8 needLoadPltt;
-    u8 excludeIdentity;
-    u32 hideShadows;
-} PokemonSpriteManager;
-
-void *PokepicManager_Create(enum HeapID heapID);
-
-void PokepicManager_SetPlttBaseAddrAndSize(PokemonSpriteManager *monSpriteMan, u32 addr, u32 size);
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
 
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
 
-typedef struct TransformData TransformData;
-
-typedef struct PokemonAnim PokemonAnim;
-
-typedef void (*TransformFunc)(TransformData *, PokemonAnim *);
-
-struct TransformData {
-    BOOL active;
-    int vars[8];
-    int *transformMemberPtr;
-    int *animMemberPtr;
-    u8 calcType;
-    u8 startDelay;
-    int originalValue;
-    int dummy_34;
-    int dummy_38;
-    int offsetX;
-    int offsetY;
-    int scaleX;
-    int scaleY;
-    int rotationZ;
-    TransformFunc func;
-};
-
-struct PokemonAnim {
-    PokemonSprite *sprite;
-    SysTask *task;
-    void *scriptData;
-    u32 *scriptPtr;
-    BOOL active;
-    int animNum;
-    int waitFrame;
-    int endAnim;
-    BOOL completed;
-    int vars[8];
-    int commandCount;
-    int loopMax;
-    int loopCounter;
-    u32 *loopStart;
-    int startDelay;
-    int originalX;
-    int originalY;
-    int translateX;
-    int translateY;
-    int offsetX;
-    int offsetY;
-    int scaleX;
-    int scaleY;
-    int rotationZ;
-    TransformData transforms[4];
-    u8 flipSprite;
-    u8 waitForTransform;
-    u8 yNormalization;
-    u8 fadeActive;
-};
-
-typedef struct PokemonAnimManager {
-    PokemonAnim *anims;
-    enum HeapID heapID;
-    u8 flipSprite;
-    u8 animCount;
-} PokemonAnimManager;
-
-PokemonAnimManager *PokemonAnimManager_New(enum HeapID heapID, int animCount, u8 flipSprite);
 
 typedef struct CharTransferTemplateWithModes {
     int maxTasks;
@@ -2422,71 +1532,10 @@ typedef struct RenderOamTemplate {
     int subAffineOamCount;
 } RenderOamTemplate;
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
-typedef struct ManagedSprite {
-    Sprite *sprite;
-    SpriteResourcesHeader *resourceHeader;
-    SpriteResourcesHeaderList *resourceHeaderList;
-    BOOL vramTransfer;
-} ManagedSprite;
-
-typedef struct Resource {
-    int id;
-    void *data;
-} Resource;
-
-typedef struct ResourceCollection {
-    Resource *resources;
-    int capacity;
-    int count;
-} ResourceCollection;
 
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
@@ -2498,62 +1547,10 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MAX,
 };
 
-typedef struct SpriteResource {
-    Resource *rawResource;
-    enum SpriteResourceType type;
-    void *data;
-} SpriteResource;
-
-typedef struct SpriteResourceCollection {
-    ResourceCollection *collection;
-    SpriteResource *resources;
-    int capacity;
-    int count;
-    enum SpriteResourceType type;
-} SpriteResourceCollection;
-
-typedef struct SpriteResourceTable {
-    void *entries;
-    int count;
-    enum SpriteResourceType type;
-    u8 loadFromNARC;
-} SpriteResourceTable;
-
-typedef struct SpriteResourceList {
-    SpriteResource **resources;
-    int capacity;
-    int count;
-} SpriteResourceList;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-void G2dRenderer_SetSubSurfaceCoords(G2dRenderer *g2dRenderer, fx32 x, fx32 y);
 
 void G2dRenderer_SetObjCharTransferReservedRegion(NNS_G2D_VRAM_TYPE vramType, GXOBJVRamModeChar vramMode);
 
 void G2dRenderer_SetPlttTransferReservedRegion(NNS_G2D_VRAM_TYPE vramType);
-
-typedef struct SpriteSystem {
-    enum HeapID heapID;
-    int spriteManagerCount;
-    BOOL inUse;
-    NNSG2dCellTransferState *cellTransferStates;
-    G2dRenderer renderer;
-} SpriteSystem;
-
-typedef struct SpriteManager {
-    SpriteList *sprites;
-    SpriteResourcesHeaderList *resourceHeaders;
-    SpriteResourceTable *resourcePaths;
-    SpriteResourceCollection *ownedResources[SPRITE_RESOURCE_MAX];
-    SpriteResourceList *unownedResources[SPRITE_RESOURCE_MAX];
-    int loadedResourceCount[SPRITE_RESOURCE_MAX];
-    int numResourceTypes;
-} SpriteManager;
 
 typedef union SpriteResourceCapacities {
     int asArray[SPRITE_RESOURCE_MAX];
@@ -2567,53 +1564,11 @@ typedef union SpriteResourceCapacities {
     } asStruct;
 } SpriteResourceCapacities;
 
-SpriteSystem *SpriteSystem_Alloc(enum HeapID heapID);
 
-SpriteManager *SpriteManager_New(SpriteSystem *spriteSys);
 
-G2dRenderer *SpriteSystem_GetRenderer(SpriteSystem *spriteSys);
 
-BOOL SpriteSystem_Init(SpriteSystem *spriteSys, const RenderOamTemplate *oamTemplate, const CharTransferTemplateWithModes *transferTemplate, int plttCapacity);
 
-BOOL SpriteSystem_InitSprites(SpriteSystem *spriteSys, SpriteManager *spriteMan, int maxSprites);
 
-BOOL SpriteSystem_InitManagerWithCapacities(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteResourceCapacities *capacities);
-
-typedef struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} TrainerInfo;
-
-typedef struct Pokedex {
-    u32 magic;
-    u32 caughtPokemon[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 seenPokemon[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 recordedGenders[2][((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 spindaForm;
-    u8 shellosFormsSeen;
-    u8 gastrodonFormsSeen;
-    u8 burmyFormsSeen;
-    u8 wormadamFormsSeen;
-    u8 unownFormsSeen[28];
-    u8 recordedLanguages[SPECIES_BAD_EGG + 1];
-    u8 canDetectForms;
-    u8 canDetectLanguages;
-    u8 pokedexObtained;
-    u8 nationalDexObtained;
-    u32 rotomFormsSeen;
-    u8 shayminFormsSeen;
-    u8 giratinaFormsSeen;
-
-} Pokedex;
 
 typedef struct EncodingSeed {
     u16 byteSum;
@@ -2657,27 +1612,6 @@ typedef struct JournalEntry {
     u8 onlineEvents[2][42];
 } JournalEntry;
 
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
-
-typedef struct PCBoxes {
-    u32 currentBoxID;
-    BoxPokemon boxMons[18][(5 * 6)];
-    u16 names[18][20];
-    u8 wallpapers[18];
-    u8 unlockedWallpapers;
-} PCBoxes;
 
 typedef struct Poketch {
     u8 poketchEnabled : 1;
@@ -2738,269 +1672,17 @@ typedef struct CaptureAttempt {
     u16 pokeballItemID;
 } CaptureAttempt;
 
-typedef struct FieldBattleDTO {
-    u32 battleType;
-    Party *parties[4];
-    int resultMask;
-    int trainerIDs[4];
-    Trainer trainer[4];
-    TrainerInfo *trainerInfo[4];
-    Bag *bag;
-    BagCursor *bagCursor;
-    Pokedex *pokedex;
-    PCBoxes *pcBoxes;
-    ChatotCry *chatotCries[4];
-    Poketch *poketch;
-    WiFiHistory *wiFiHistory;
-    Options *options;
-    CaptureAttempt *captureAttempt;
-    BattleRecords battleRecords;
-    GameRecords *records;
-    JournalEntry *journalEntry;
-    PalPad *palPad;
-    enum BattleBackground background;
-    enum BattleTerrain terrain;
-    int mapLabelTextID;
-    int mapHeaderID;
-    enum TimeOfDay timeOfDay;
-    enum EvolutionMethod mapEvolutionMethod;
-    BOOL visitedContestHall;
-    BOOL metBebe;
-    int caughtBattlerIdx;
-    int fieldWeather;
-    int leveledUpMonsMask;
-    u32 systemVersion[4];
-    u32 battleStatusMask;
-    int countSafariBalls;
-    u32 rulesetMask;
-    void *postBattleData;
-    u32 seed;
-    int linkPlayerPositions[4];
-    u16 networkID;
-    u8 recordingType;
-    u8 dummy18B;
-    int totalTurnsElapsed;
-    u8 *subscreenCursorOn;
-    u8 recordedChatter[4];
-    SaveData *saveData;
-    u32 recordingStopped;
-} FieldBattleDTO;
-
-typedef struct ApplicationManager ApplicationManager;
-
-typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
-
-typedef struct ApplicationManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} ApplicationManagerTemplate;
-
-struct ApplicationManager {
-    ApplicationManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
-
-void *OverlayManager_GetData(ApplicationManager *appMan);
-
-void *OverlayManager_GetArgs(ApplicationManager *appMan);
-
-typedef struct TrainerIntroData {
-    FieldBattleDTO *dto;
-    Party *party[4];
-    String *trainerNames[4];
-    enum HeapID heapID;
-    u8 mode;
-    u8 playerSide;
-    u8 battleResult;
-    u8 isDone;
-    u8 recordingType;
-} TrainerIntroData;
 
 
 
-typedef struct Background {
-    void *tilemapBuffer;
-    u32 bufferSize;
-    u32 baseTile;
-    int hOffset;
-    int vOffset;
-    u8 mode;
-    u8 size;
-    u8 colorMode;
-    u8 tileSize;
-    u16 rotation;
-    u16 unk22;
-    fx32 xScale;
-    fx32 yScale;
-    int centerX;
-    int centerY;
-} Background;
-
-typedef struct BgConfig {
-    enum HeapID heapID;
-    u16 scrollScheduled;
-    u16 bufferTransferScheduled;
-    Background bgs[8];
-} BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
-BgConfig *BgConfig_Alloc(enum HeapID heapID);
-
-Window *AllocWindows(enum HeapID heapID, s32 numWindows);
-
-void AddWindowParameterized(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 palette, u16 baseTile);
-
-void FillWindowPixelBuffer(Window *window, u8 val);
-
-typedef struct HealthBox {
-    u8 state;
-    ManagedSprite *mainSprite;
-    ManagedSprite *arrowSprite;
-    BattleSystem *battleSys;
-    SysTask *task_10;
-    Window unused_14;
-    u8 battler;
-    u8 type;
-    u8 selectedPartySlot;
-    u8 numSafariBalls;
-    s32 curHP;
-    s32 maxHP;
-    s32 damage;
-    s32 hpTemp;
-    s32 curExp;
-    s32 maxExp;
-    s32 expReward;
-    s32 expTemp;
-    u8 level;
-    u8 gender;
-    u8 status;
-    u8 caughtSpecies;
-    u8 command;
-    u8 delay;
-    u8 expSoundTimer;
-    u8 scrollDirection : 1;
-    u8 doneScrolling : 1;
-    u8 unused_4F_2 : 1;
-    u8 numberMode : 1;
-    u8 padding : 4;
-    SysTask *bobbingAnimTask;
-    u16 degrees;
-} HealthBox;
-
-typedef struct BallRotation BallRotation;
-
-typedef struct SpriteSystemContext {
-    SpriteSystem *spriteSys;
-    SpriteManager *spriteMan;
-    PaletteData *plttData;
-} SpriteSystemContext;
-
-typedef struct BattleMonOBJData {
-    enum HeapID heapID;
-    int battlerIdx;
-    SpriteSystemContext spriteContext;
-    int resourceIDs[4];
-    ManagedSprite *managedSprites[4];
-    PokemonSpriteData *pokemonSpriteDataArray[4];
-    u8 battlerTypes[4];
-    PokemonSprite *pokemonSprites[4];
-} BattleMonOBJData;
 
 
 
-typedef struct OpponentData OpponentData;
 
-typedef struct FontOAM FontOAM;
 
-typedef struct ItemPartyParam {
-    u8 healSleep : 1;
-    u8 healPoison : 1;
-    u8 healBurn : 1;
-    u8 healFreeze : 1;
-    u8 healParalysis : 1;
-    u8 healConfusion : 1;
-    u8 healAttract : 1;
-    u8 guardSpec : 1;
-    u8 revive : 1;
-    u8 reviveAll : 1;
-    u8 levelUp : 1;
-    u8 evolve : 1;
-    u8 atkStages : 4;
-    u8 defStages : 4;
-    u8 spatkStages : 4;
-    u8 spdefStages : 4;
-    u8 speedStages : 4;
-    u8 accStages : 4;
-    u8 critStages : 2;
-    u8 ppUp : 1;
-    u8 ppMax : 1;
-    u8 ppRestore : 1;
-    u8 ppRestoreAll : 1;
-    u8 hpRestore : 1;
-    u8 giveHPEVs : 1;
-    u8 giveAtkEVs : 1;
-    u8 giveDefEVs : 1;
-    u8 giveSpeedEVs : 1;
-    u8 giveSpAtkEVs : 1;
-    u8 giveSpDefEVs : 1;
-    u8 giveFriendshipLow : 1;
-    u8 giveFriendshipMed : 1;
-    u8 giveFriendshipHigh : 1;
-    s8 hpEVs;
-    s8 atkEVs;
-    s8 defEVs;
-    s8 speedEVs;
-    s8 spatkEVs;
-    s8 spdefEVs;
-    u8 hpRestored;
-    u8 ppRestored;
-    s8 friendshipLow;
-    s8 friendshipMed;
-    s8 friendshipHigh;
-    u8 padding[2];
-} ItemPartyParam;
 
-typedef struct ItemData {
-    u16 price;
-    u8 holdEffect;
-    u8 effectParam;
-    u8 pluckEffect;
-    u8 flingEffect;
-    u8 flingPower;
-    u8 naturalGiftPower;
-    u16 naturalGiftType : 5;
-    u16 preventToss : 1;
-    u16 canRegister : 1;
-    u16 fieldPocket : 4;
-    u16 battlePocket : 5;
-    u8 fieldUseFunc;
-    u8 battleUseCategory;
-    u8 partyUse;
-    u8 padding_0D;
-    union {
-        u8 dummy;
-        ItemPartyParam partyUseParam;
-    };
-} __attribute__((aligned(4))) ItemData;
+
+
 
 typedef struct MoveContestData {
     u8 effect;
@@ -3022,48 +1704,6 @@ typedef struct MoveTable {
     MoveContestData contest;
 } MoveTable;
 
-typedef struct AIContext {
-    u8 evalStep;
-    u8 moveSlot;
-    u16 move;
-
-    s8 moveScore[4];
-
-    int calcTemp;
-    u32 thinkingMask;
-
-    u8 stateFlags;
-    u8 thinkingBitShift;
-    u8 padding0012;
-    u8 padding0013;
-    int padding0014;
-
-    u8 moveDamageRolls[4];
-
-    u16 battlerMoves[4][4];
-    u8 battlerAbilities[4];
-    u16 battlerHeldItems[4];
-
-    u16 trainerItems[2][4];
-
-    u32 scriptStackPointer[8];
-    u8 scriptStackSize;
-
-    u8 trainerItemCounts[2];
-    u8 attacker;
-    u8 defender;
-    u8 usedItemType[2];
-    u8 usedItemCondition[2];
-    u16 usedItem[2];
-
-    u8 selectedTarget[4];
-
-    MoveTable moveTable[MAX_MOVES];
-    ItemData *itemTable;
-
-    u16 padding1DD0[4];
-    u16 padding1DD8[4];
-} AIContext;
 
 typedef struct MoveEffectsData {
     u32 disabledTurns : 3;
@@ -3113,92 +1753,6 @@ typedef struct MoveEffectsData {
 
     int itemHPRecovery;
 } MoveEffectsData;
-
-typedef struct BattleMon {
-    u16 species;
-    u16 attack;
-    u16 defense;
-    u16 speed;
-    u16 spAttack;
-    u16 spDefense;
-    u16 moves[4];
-
-    u32 hpIV : 5;
-    u32 attackIV : 5;
-    u32 defenseIV : 5;
-    u32 speedIV : 5;
-    u32 spAttackIV : 5;
-    u32 spDefenseIV : 5;
-    u32 isEgg : 1;
-    u32 hasNickname : 1;
-
-    s8 statBoosts[8];
-
-    int weight;
-
-    u8 type1;
-    u8 type2;
-    u8 formNum : 5;
-    u8 isShiny : 1;
-    u8 padding0026_06 : 2;
-    u8 ability;
-
-    u32 weatherAbilityAnnounced : 1;
-    u32 intimidateAnnounced : 1;
-    u32 traceAnnounced : 1;
-    u32 downloadAnnounced : 1;
-    u32 anticipationAnnounced : 1;
-    u32 forewarnAnnounced : 1;
-    u32 slowStartAnnounced : 1;
-    u32 slowStartFinished : 1;
-    u32 friskAnnounced : 1;
-    u32 moldBreakerAnnounced : 1;
-    u32 pressureAnnounced : 1;
-    u32 padding0028_0B : 2;
-
-    u8 ppCur[4];
-    u8 ppUps[4];
-
-    u8 level;
-    u8 friendship;
-
-    u16 nickname[10 + 1];
-
-    s32 curHP;
-    u32 maxHP;
-
-    u16 OTName[7 + 1];
-
-    u32 exp;
-    u32 personality;
-    u32 status;
-    u32 statusVolatile;
-    u32 OTId;
-
-    u16 heldItem;
-    u16 padding007A;
-
-    u8 timesDamaged;
-    u8 trainerMessageFlags;
-    u8 gender : 4;
-    u8 OTGender : 4;
-    u8 capturedBall;
-
-    u32 moveEffectsMask;
-    u32 moveEffectsTemp;
-    MoveEffectsData moveEffectsData;
-} BattleMon;
-
-typedef struct BattleContext BattleContext;
-
-typedef struct BattleMessage {
-    u8 commandCode;
-    u8 tags;
-    u16 id;
-    int params[6];
-    int digits;
-    int battler;
-} BattleMessage;
 
 typedef struct FieldConditions {
     u32 weatherTurns;
@@ -3272,252 +1826,14 @@ typedef struct SelfTurnFlags {
     int shellBellDamageDealt;
 } SelfTurnFlags;
 
-typedef struct MoveFailFlags {
-    u32 paralyzed : 1;
-    u32 noEffect : 1;
-    u32 imprisoned : 1;
-    u32 infatuated : 1;
-    u32 disabled : 1;
-    u32 taunted : 1;
-    u32 flinched : 1;
-    u32 confused : 1;
-    u32 gravity : 1;
-    u32 healBlocked : 1;
-    u32 padding00_0A : 22;
-} MoveFailFlags;
-
-typedef struct BattleScriptTaskData {
-    BattleSystem *battleSys;
-    BattleContext *battleCtx;
-    BallRotation *ballRotation;
-    ManagedSprite *sprites[2];
-    FontOAM *fontOAM;
-    CharTransferAllocation charTransferAllocation;
-    int flag;
-    int seqNum;
-    int ball;
-    int tmpData[8];
-    void *tmpPtr[2];
-} BattleScriptTaskData;
-
-struct BattleContext {
-    u8 curCommandState[4];
-    u8 nextCommandState[4];
-
-    int command;
-    int commandNext;
-
-    int fieldConditionCheckState;
-    int fieldConditionCheckTemp;
-    int monConditionCheckState;
-    int monConditionCheckTemp;
-    int sideConditionCheckState;
-    int sideConditionCheckTemp;
-    int turnStartCheckState;
-    int turnStartCheckTemp;
-    int afterMoveHitCheckState;
-    int afterMoveHitCheckTemp;
-    int afterMoveMessageType;
-    int afterMoveMessageState;
-    int afterMoveEffectState;
-
-    int afterMoveEffectTemp;
-    int beforeMoveCheckState;
-    int tryMoveCheckState;
-    int statusCheckState;
-    int abilityCheckState;
-    int switchInCheckState;
-    int vanishedCheckTemp;
-
-    int padding0060;
-
-    int attacker;
-    int attackerTemp;
-    int defender;
-    int defenderTemp;
-    int faintedMon;
-    int switchedMon;
-    int switchedMonTemp;
-    int abilityMon;
-    int magicCoatMon;
-    int sideEffectType;
-    int sideEffectParam;
-    int sideEffectFlags;
-    int sideEffectMon;
-    int lastBattlerId;
-
-    int gainedExp;
-    int sharedExp;
-    u32 sideGetExpMask[2];
-
-    enum NarcID scriptNarc;
-    int scriptFile;
-    int scriptCursor;
-    int scriptStackPointer;
-    enum NarcID scriptStackNarc[4];
-    int scriptStackFile[4];
-    int scriptStackCursor[4];
-
-    int turnOrderCounter;
-    int waitCounter;
-
-    BattleMessage msgBuffer;
-    int msgBattlerTemp;
-    int msgAttacker;
-    int msgDefender;
-    int msgMoveTemp;
-    int msgItemTemp;
-    int msgAbilityTemp;
-    int msgTemp;
-    int calcTemp;
-    int scriptTemp;
-
-    u32 battlerStatusFlags[4];
-    u32 payDayCount;
-    int totalTurns;
-    int totalFainted[4];
-    int totalDamage[4];
-    int meFirstTurnOrder;
-
-    BattleScriptTaskData *taskData;
-    void *tmpData;
-
-    u32 fieldConditionsMask;
-    FieldConditions fieldConditions;
-
-    u32 sideConditionsMask[2];
-    SideConditions sideConditions[2];
-
-    TurnFlags turnFlags[4];
-    SelfTurnFlags selfTurnFlags[4];
-    MoveFailFlags moveFailFlags[4];
-
-    AIContext aiContext;
-    u32 *aiScriptTemp;
-    u32 aiScriptCursor;
-
-    u32 battleStatusMask;
-    u32 battleStatusMask2;
-
-    int damage;
-    int hitDamage;
-    int criticalBoosts;
-    int criticalMul;
-    int movePower;
-    int powerMul;
-    int hpCalcTemp;
-    int moveType;
-    int moveEffectChance;
-    int prizeMoneyMul;
-    u32 moveStatusFlags;
-    u32 sideEffectDirectFlags;
-    u32 sideEffectIndirectFlags;
-    u32 sideEffectAbilityFlags;
-    u8 multiHitCounter;
-    u8 multiHitNumHits;
-    u8 battlerCounter;
-    u8 beatUpCounter;
-
-    BOOL multiHitLoop;
-    u32 multiHitCheckFlags;
-    u32 multiHitAccuracyCheck;
-
-    u32 clearVolatileStatus[4];
-
-    u8 selectedPartySlot[4];
-    u8 switchedPartySlot[4];
-    u8 aiSwitchedPartySlot[4];
-
-    u32 battlerActions[4][MAX_BATTLE_ACTIONS];
-    u8 battlerActionOrder[4];
-    u8 monSpeedOrder[4];
-    u32 monSpeedValues[4];
-
-    u8 ioQueue[4][4][16];
-    u8 ioBuffer[4][256];
-    int battleScript[400];
-
-    BattleMon battleMons[4];
-
-    u32 moveTemp;
-    u32 moveCur;
-    u32 movePrev;
-    u32 moveLockedInto[4];
-    u16 moveProtect[4];
-    u16 moveHit[4];
-    u16 moveHitBattler[4];
-    u16 moveHitType[4];
-    u16 movePrevByBattler[4];
-    u16 moveCopied[4];
-    u16 moveCopiedHit[4][4];
-    u16 moveSketched[4];
-    u16 moveSelected[4];
-    u16 moveSlot[4];
-    u16 conversion2Move[4];
-    u16 conversion2Battler[4];
-    u16 conversion2Type[4];
-    u16 metronomeMove[4];
-
-    int storedDamage[4];
-    int lastHitByBattler[4];
-    int battlerSpeedTemp;
-    u8 battlersSwitchingMask;
-    u8 levelUpMons;
-    u16 padding310A;
-
-    u16 speedRand[4];
-
-    int flingTemp;
-    int flingScript;
-
-    u8 safariCatchStage;
-    u8 safariEscapeCount;
-    u8 runAttempts;
-    u8 battleEndFlag;
-
-    u8 magnitude;
-    u8 fieldWeatherChecked;
-    s16 hpTemp;
-
-    u16 recycleItem[4];
-
-    u8 partyOrder[4][6];
-
-    BOOL expJinglePlayed;
-
-    int linkBattleTimeout;
-
-    u8 recordedCommandFlags[4];
-
-    int waitingBattlers;
-
-    u32 battleProgressFlag : 1;
-    u32 padding3154_01 : 31;
-};
 
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
-SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
-
-SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
 
-typedef struct Indicator {
-    ManagedSprite *sprite;
-    SysTask *animTask;
-    int x;
-    int y;
-    int bounceAngle;
-    fx32 subscreenOffset;
-    s16 exitTimer;
-    u8 exitPending;
-    u8 hasDropped;
-    u8 isExiting;
-    u8 exitStep;
-    u8 exitFrameCount;
-} Indicator;
+
 
 typedef struct CoordinatesS16 {
     s16 x;
@@ -3542,39 +1858,7 @@ typedef struct {
     u16 unk_08;
 } UnusedStruct_ov16_0226A3F4;
 
-typedef struct {
-    SysTask *unk_00;
-    u8 *unk_04;
-    void *unk_08;
-    u8 *unk_0C;
-    UnusedStruct_ov16_0226A3F4 unk_10;
-    u16 unk_1C;
-} UnusedStruct_ov16_02268A14_sub3_sub1;
 
-typedef struct MenuButtonPressAnimState {
-    s16 phase;
-    s16 waitTimer;
-    union {
-        struct {
-            const s16 *keyframes;
-            const SubscreenTilemapRect *subscreenTilemapRect;
-            int selectedButton;
-            u8 srcBufIndex;
-            u8 fontOAMIdx;
-            u8 spriteIndex;
-            u8 unread;
-            u8 freeSprites;
-            CoordinatesS16 ov12_0226E2D8;
-        } ButtonPressAnimationState;
-        struct {
-            UnusedStruct_ov16_02268A14_sub3_sub1 *unused_00[4];
-            UnusedStruct_ov16_02268A14_sub3_sub1 *unused_10;
-            NNSG2dCharacterData *unused_14;
-            void *unused_18;
-            int selectedTarget;
-        } TargetSelectAnimationState;
-    };
-} MenuButtonPressAnimState;
 
 typedef struct {
     int unk_00;
@@ -3590,11 +1874,6 @@ typedef struct {
     s8 unk_05;
 } UnusedStruct_ov16_02268A14_sub1;
 
-typedef struct FontOAMEntry {
-    FontOAM *fontOAM;
-    CharTransferAllocation allocation;
-    u16 textWidth;
-} FontOAMEntry;
 
 typedef struct PartyBallAnimState {
     s16 xOffset;
@@ -3631,40 +1910,13 @@ typedef struct MoveSelectData {
     u8 battlerType;
 } MoveSelectData;
 
-typedef struct TargetMonData {
-    u8 partySlot;
-    u8 gender : 2;
-    u8 isPresent : 1;
-    u8 : 5;
-    u8 stockStatus;
-    u8 padding_03;
-    s16 curHP;
-    u16 maxHP;
-} TargetMonData;
-
-typedef struct TargetSelectData {
-    TargetMonData targetMonData[4];
-    u8 battlerType;
-    u8 targetingLayout;
-} TargetSelectData;
 
 typedef struct GiveUpMoveData {
     u16 move;
     u16 unused_02;
 } GiveUpMoveData;
 
-typedef union ActiveMenuData {
-    ActionSelectData actionData;
-    MoveSelectData moveData;
-    TargetSelectData targetSelectData;
-    GiveUpMoveData giveUpMoveData;
-} ActiveMenuData;
 
-typedef struct TextWindowLayout {
-    Window window;
-    u16 width;
-    u16 height;
-} TextWindowLayout;
 
 typedef struct MoveDisplayInfo {
     u16 move[4];
@@ -3672,76 +1924,11 @@ typedef struct MoveDisplayInfo {
     u16 maxPP[4];
 } MoveDisplayInfo;
 
-typedef struct MoveDisplayData {
-    MoveDisplayInfo moveDisplayInfo;
-    u16 *moveIcons[4];
-    TextWindowLayout moveNameWindows[4];
-    TextWindowLayout ppCountWindows[4];
-    TextWindowLayout ppLabelWindows[4];
-} MoveDisplayData;
 
-typedef struct BattleSubscreen {
-    BattleSystem *battleSys;
-    u8 *suppressActivationSfxPtr;
-    SysTask *animatePartyBallsTask;
-    SysTask *menuTransitionTask;
-    SysTask *unused_10;
-    UnusedStruct_ov16_02268A14_sub1 unused_14;
-    ActiveMenuData activeMenuData;
-    u16 *tilemapBuffers[7];
-    u16 *subscreenPaletteBuf;
-    u16 *normalMovePalBuf;
-    u16 *speedUpMovePalBuf;
-    SysTask *speedUpPaletteTask;
-    MoveDisplayData moveDisplayData[4];
-    UnkStruct_02012744 *fontOAMManager;
-    FontOAMEntry fontOAMEntry[13];
-    UnkStruct_02012B20 *unused_5B8;
-    ManagedSprite *playerPartyBallSprites[6];
-    ManagedSprite *opponentPartyBallSprites[6];
-    ManagedSprite *moveSelectSprites[4];
-    ManagedSprite *categoryIconSprites[4];
-    ManagedSprite *targetSelectPokeIconSprites[4];
-    SysTask *pokeIconAnimTasks[4];
-    PartyBallAnimState partyBallAnimState[6];
-    SysTask *unused_664;
-    u8 unused_668;
-    u8 unused_669;
-    u8 battlerType;
-    s8 activeMenuConfigIndex;
-    u8 targetingLayout;
-    u8 trainerGender;
-    u8 isPanelSliding;
-    u8 hasCancelButton;
-    u8 unused_670;
-    s16 unused_672;
-    u8 pulseCursorDirection;
-    s16 pulseCursorBlendValue;
-    SysTask *pulseCursorTask;
-    MenuButtonPressAnimState menuButtonPressAnimState;
-    UnusedStruct_ov16_02268A14_sub4 unused_6A0;
-    s32 panelScrollPos;
-    s32 slideSpeed;
-    s32 targetOffset;
-    struct BattleCursor *cursorRenderer;
-    MenuCursor cursor;
-    u8 suppressActivationSfx;
-    u8 isWaitingForPartner;
-    struct {
-        Indicator *indicator;
-        u8 step;
-        u8 phase;
-        u8 delay;
-    } catchTutorialState;
-} BattleSubscreen;
 
-void *BattleSubscreen_New(NARC *sLotoId, NARC *unused2, BattleSystem *battleSys, int trainerGender, u8 *subscreenCursorOn);
 
-void BattleSubscreen_LoadGraphics(BattleSubscreen *btlSubscreen);
 
-void BattleInput_ChangeMenu(NARC *unused, NARC *spriteNarc, BattleSubscreen *btlSubscreen, int menuConfigIndex, int forceRedraw, void *battleDisplayData);
 
-void BattleSubscreen_LoadSprites(NARC *spriteNarc, BattleSubscreen *btlSubscreen);
 
 enum PartyGaugeSide {
     PARTY_GAUGE_OURS,
@@ -3765,51 +1952,6 @@ enum HideArrowType {
     HIDE_ARROW_FADE_IN_PLACE,
 };
 
-typedef struct {
-    ManagedSprite *managedSprite;
-    SysTask *task;
-    enum HideArrowType hideType;
-    enum PartyGaugeSide side;
-    enum PartyGaugePosition position;
-    s32 x;
-    s16 alpha;
-    u8 state;
-    u8 delay;
-} PartyGaugeArrow;
-
-typedef struct {
-    ManagedSprite *managedSprite;
-    SysTask *task;
-    enum PartyGaugeSide side;
-    enum PartyGaugePosition position;
-    enum HidePartyGaugeType hideType;
-    s8 *pokeballCount;
-    s16 *arrowAlpha;
-    s32 xStart;
-    s32 xEnd;
-    s32 xOverflow;
-    s16 delay;
-    u16 sdatID;
-    u8 state;
-    u8 ballSlot;
-    u8 flipAnimation;
-    u8 startDelay;
-} PartyGaugePokeballs;
-
-typedef struct PartyGauge {
-    PartyGaugeArrow arrow;
-    PartyGaugePokeballs pokeballs[6];
-    s8 pokeballCount;
-} PartyGauge;
-
-typedef struct Terrain {
-    ManagedSprite *managedSprite;
-    BattleSystem *battleSys;
-    u8 side;
-    u8 terrainType;
-    s16 unused_0A;
-    s16 unused_0C;
-} Terrain;
 
 typedef struct BattleBackgroundReference {
     int narcID;
@@ -3819,27 +1961,6 @@ typedef struct BattleBackgroundReference {
     int paletteDestStart;
     int paletteSrcSize;
 } BattleBackgroundReference;
-
-typedef struct CameraAngle {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 padding_06;
-} CameraAngle;
-
-typedef struct CameraLookAt {
-    VecFx32 position;
-    VecFx32 target;
-    VecFx32 up;
-} CameraLookAt;
-
-typedef struct CameraPerspectiveProjection {
-    fx32 sinFovY;
-    fx32 cosFovY;
-    fx32 aspectRatio;
-    fx32 nearClip;
-    fx32 farClip;
-} CameraPerspectiveProjection;
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -3852,55 +1973,6 @@ typedef struct CameraPositionHistory {
     BOOL delayZ;
     VecFx32 *positions;
 } CameraPositionHistory;
-
-typedef struct Camera {
-    CameraPerspectiveProjection perspective;
-    CameraLookAt lookAt;
-    fx32 distance;
-    CameraAngle angle;
-    u8 projection;
-    u16 fovY;
-    VecFx32 prevTargetPos;
-    const VecFx32 *targetPos;
-    BOOL trackTargetX;
-    BOOL trackTargetY;
-    BOOL trackTargetZ;
-    CameraPositionHistory *history;
-} Camera;
-
-typedef struct SPLParticle {
-    struct SPLParticle *next;
-    struct SPLParticle *prev;
-    VecFx32 position;
-    VecFx32 velocity;
-    u16 rotation;
-    s16 angularVelocity;
-    u16 lifeTime;
-    u16 age;
-
-    u16 loopTimeFactor;
-    u16 lifeTimeFactor;
-
-    u8 texture;
-
-    u8 lifeRateOffset;
-
-    struct {
-        u16 baseAlpha : 5;
-        u16 animAlpha : 5;
-        u16 currentPolygonID : 6;
-    } visibility;
-    fx32 baseScale;
-    fx16 animScale;
-    GXRgb color;
-    VecFx32 emitterPos;
-} SPLParticle;
-
-typedef struct SPLParticleList {
-    SPLParticle *first;
-    int count;
-    SPLParticle *last;
-} SPLParticleList;
 
 typedef struct SPLBehavior {
     void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
@@ -4101,18 +2173,6 @@ typedef struct SPLChildResource {
     } misc;
 } SPLChildResource;
 
-typedef struct SPLResource {
-    SPLResourceHeader *header;
-    SPLScaleAnim *scaleAnim;
-    SPLColorAnim *colorAnim;
-    SPLAlphaAnim *alphaAnim;
-    SPLTexAnim *texAnim;
-    SPLChildResource *childResource;
-    SPLBehavior *behaviors;
-    u16 behaviorCount;
-    u16 reserved;
-} SPLResource;
-
 enum SPLUpdateCallbackType {
     SPL_CALLBACK_PRE_UPDATE = 0,
     SPL_CALLBACK_POST_UPDATE = 1,
@@ -4135,57 +2195,6 @@ typedef struct SPLEmitterState {
     };
 } SPLEmitterState;
 
-typedef struct SPLEmitter {
-    struct SPLEmitter *next;
-    struct SPLEmitter *prev;
-    SPLParticleList particles;
-    SPLParticleList childParticles;
-    SPLResource *resource;
-    SPLEmitterState state;
-    VecFx32 position;
-    VecFx32 velocity;
-    VecFx32 particleInitVelocity;
-    u16 age;
-    fx16 emissionCountFractional;
-    VecFx16 axis;
-    u16 initAngle;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    fx32 initVelPositionAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    u16 particleLifeTime;
-    GXRgb color;
-    fx32 collisionPlaneHeight;
-    fx16 textureS;
-    fx16 textureT;
-    fx16 childTextureS;
-    fx16 childTextureT;
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 updateCycle : 3;
-        u32 reserved : 13;
-    } misc;
-    VecFx16 crossAxis1;
-    VecFx16 crossAxis2;
-    SPLEmitterUpdateCallback updateCallback;
-
-    void *userDataPtr;
-    union {
-        u32 u32;
-        u16 u16[2];
-        u8 u8[4];
-    } userData;
-} SPLEmitter;
-
-typedef struct SPLEmitterList {
-    SPLEmitter *first;
-    int count;
-    SPLEmitter *last;
-} SPLEmitterList;
-
 typedef union SPLTextureParam {
     u32 all;
     struct {
@@ -4201,77 +2210,11 @@ typedef union SPLTextureParam {
     };
 } SPLTextureParam;
 
-typedef struct SPLTexture {
-    const void *resource;
-    u32 texAddr;
-    u32 palAddr;
-    SPLTextureParam param;
-    u16 width;
-    u16 height;
-} SPLTexture;
-
 typedef void *(*SPLAllocFunc)(u32);
-
-typedef struct SPLManager {
-    SPLAllocFunc alloc;
-    SPLEmitterList activeEmitters;
-    SPLEmitterList inactiveEmitters;
-    SPLParticleList inactiveParticles;
-    SPLResource *resources;
-    SPLTexture *textures;
-    u16 resCount;
-    u16 texCount;
-    u16 maxEmitters;
-    u16 maxParticles;
-    struct {
-        u32 min : 6;
-        u32 max : 6;
-        u32 current : 6;
-        u32 fix : 6;
-        u32 drawOrder : 1;
-        u32 unused : 7;
-    } polygonID;
-    GXPolygonAttrMisc miscPolygonAttr;
-    struct {
-        SPLEmitter *emitter;
-        const MtxFx43 *viewMatrix;
-    } renderState;
-    u16 currentCycle;
-    u16 reserved;
-} SPLManager;
 
 typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
 typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
-
-typedef struct ParticleSystem {
-    SPLManager *manager;
-    void *resource;
-    SPLEmitter *lastAddedEmitter;
-    void *heapStart;
-    void *heap;
-    void *heapEnd;
-    SPLTexVRAMAllocFunc texAllocFunc;
-    SPLPalVRAMAllocFunc palAllocFunc;
-    Camera *camera;
-    VecFx32 sLotoId;
-    u16 cameraFov;
-    VecFx32 cameraPos;
-    VecFx32 cameraUp;
-    VecFx32 cameraTarget;
-    union {
-        NNSGfdFrmTexVramState textureVRAMState;
-        NNSGfdTexKey textureKeys[16];
-    };
-    union {
-        NNSGfdFrmPlttVramState paletteVRAMState;
-        NNSGfdPlttKey paletteKeys[16];
-    };
-    u8 vramAutoRelease;
-    u8 unused2;
-    u8 id;
-    u8 cameraProjection;
-} ParticleSystem;
 
 enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_BATT_BG = 0,
@@ -4284,43 +2227,6 @@ enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_COUNT,
 };
 
-typedef struct BattleAnimContext {
-    u8 command;
-    u8 unk_01;
-
-    u16 move;
-    s32 damage;
-    u16 power;
-    u16 friendship;
-    u32 fieldConditions;
-    u16 effectChance;
-    u16 terrain;
-
-    u16 attacker;
-    u16 defender;
-    int currentParticleSystem;
-    ParticleSystem *particleSystems[16];
-    SPLEmitter *emitters[20];
-    SpriteSystem *spriteSystem;
-
-    PokemonSpriteData *pokemonSpriteData[4];
-    u8 battlerTypes[4];
-    PokemonSprite *battlerSprites[4];
-    u32 battleType;
-    u16 battlerSpecies[4];
-    u8 battlerGenders[4];
-    u8 battlerShinyFlags[4];
-    u8 battlerForms[4];
-    u32 battlerPersonalities[4];
-    u32 battlerMoveEffects[4];
-    ChatotCry *chatotCry;
-    u8 *bgTiles;
-    u16 *bgPaletteBuffer;
-    BOOL isTransformed;
-} BattleAnimContext;
-
-typedef struct CustomBgScrollContext CustomBgScrollContext;
-
 typedef struct BattleAnimScriptLoop {
     u32 *startPos;
     u8 curIteration;
@@ -4328,75 +2234,73 @@ typedef struct BattleAnimScriptLoop {
     BOOL isActive;
 } BattleAnimScriptLoop;
 
-typedef struct PokemonSpriteDrawContext {
-    struct BattleAnimSystem *battleAnimSys;
-    SpriteManager *spriteManager;
-    ManagedSprite *sprite;
-    BOOL active;
-} PokemonSpriteDrawContext;
-
-typedef struct BgWaveStrip {
-    s16 startScanline;
-    s16 endScanline;
-    s16 scrollSpeed;
-    s16 scrollAccum;
-    int baseOffset;
-} BgWaveStrip;
-
-typedef struct WaveAnimContext {
-    BgWaveStrip strips[16];
-    struct CustomBgScrollContext *bgScrollCtx;
-} WaveAnimContext;
-
-typedef struct BattleBgAnim {
-    BgConfig *bgConfig;
-    s16 offsetX;
-    s16 offsetY;
-    s16 stepX;
-    s16 stepY;
-    int bg;
-    int unusedBg;
-    BOOL unused;
-    BOOL cancel;
-    WaveAnimContext *waveAnimCtx;
-} BattleBgAnim;
-
-typedef struct PokemonSpriteTrackingTask {
-    u8 frameCount;
-    u8 interval;
-    PokemonSprite *sprite;
-} PokemonSpriteTrackingData;
-
-typedef struct SpriteTrackingTask {
-    ManagedSprite *sprite;
-    PokemonSpriteTrackingData data;
-    SysTask *task;
-} SpriteTrackingTask;
-
-typedef struct BgTrackingTask {
-    BgConfig *bg;
-    PokemonSpriteTrackingData data;
-    SysTask *task;
-} BgTrackingTask;
 
 #include "overlay_07_battle_anim_system.h"
+#include "constants/battle.h"
+#include "sav_chatot.h"
+#include "trainer_data.h"
+#include "bag_types_def.h"
+#include "options.h"
+#include "palette.h"
+#include "pokepic.h"
+#include "transform_data.h"
+#include "pokemon_anim.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "sprite_system.h"
+#include "player_data.h"
+#include "pokedex.h"
+#include "save_palpad.h"
+#include "overlay_12_field_battle_dto.h"
+#include "overlay_manager.h"
+#include "battle/trainer_intro_data.h"
+#include "bg_window.h"
+#include "overlay_07_ball_rotation.h"
+#include "unk_02013534.h"
+#include "overlay_12_menu_task_data.h"
+#include "battle/party_gauge.h"
+#include "library/spl_particle.h"
+#include "library/spl_resource.h"
+#include "library/spl_emitter.h"
+#include "library/spl_texture.h"
+#include "library/spl_manager.h"
+#include "particle_system.h"
+#include "overlay_07_battle_anim_context.h"
+#include "overlay_07_bg_scroll_context.h"
+#include "overlay_07_battle_bg_anim.h"
+#include "overlay_07_battle_anim_tracking.h"
+#include "render_window.h"
+#include "bag_cursor.h"
+#include "battle/battle.h"
 
-BattleAnimSystem *BattleAnimSystem_New(enum HeapID heapID);
+extern const OamCharTransferParam ov12_0226C018;
+void BagCursor_Battle_Init(BagCursor *cursor);
+void BattleInput_ChangeMenu(NARC *unused, NARC *spriteNarc, BattleInput *btlSubscreen, int menuConfigIndex, int forceRedraw, void *battleDisplayData);
+void BattleInput_LoadBallGaugeResources(NARC *narc, void *);
+void *BattleInput_NewInit(NARC *a0, NARC *a1, BattleSystem *battleSystem, u32 gender, u8 *a4);
+BagCursor *BattleSystem_GetBagCursor(BattleSystem *battleSys);
+u32 BattleSystem_GetTrainerGender(BattleSystem *battleSys, int battler);
+void GF_CreateVramTransferManager(u32 capacity, enum HeapID heapID);
+u16 *GetMainBgPlttAddr(void);
+u16 *GetSubBgPlttAddr(void);
+BOOL InitializeTouchPad(u32 autoSamplingFrequency);
+BattleAnimSystem *ov07_0221BEDC(enum HeapID heapID);
+void ov12_02237F18(OverlayManager *appMan);
+void ov12_022387AC(BattleSystem *battleSys, BgConfig *bgConfig);
+struct GF3DVramMan *ov12_02239644(void);
+void ov12_02239810(SysTask *task, void *inBattleSys);
+void ov12_02239854(SysTask *task, void *inBattleSys);
+void ov12_0223998C(SysTask *task, void *inBattleSys);
+u16 ov12_0223BFC0(BattleSystem *battleSys);
+extern const SpriteResourceCountsListUnion ov12_0226C02C;
+extern const OamManagerParam ov12_0226C060;
+struct PaletteAnimator *sub_020163E0(PaletteData *param0, u16 param1, u16 param2, enum HeapID heapID);
+void sub_0201649C(struct PaletteAnimator *param0, u8 param1);
+NNSG2dCellTransferState *sub_02020654(int capacity, enum HeapID heapID);
+u32 sub_02026E8C(void);
 
-typedef struct FontSpecialCharsContext {
-    void *ncgrBuffer;
-    NNSG2dCharacterData *charData;
-    charcode_t charcodes[16];
-    u32 bgColor;
-} FontSpecialCharsContext;
 
-FontSpecialCharsContext *FontSpecialChars_Init(u32 fgColor, u32 shadowColor, u32 bgColor, enum HeapID heapID);
 
-typedef struct G3DPipelineBuffers {
-    enum HeapID heapID;
-    void *paletteBuffer;
-    void *textureBuffer;
-} G3DPipelineBuffers;
 
 enum TextBank {
     TEXT_BANK_MOVES_USED_IN_BATTLE = 0,
@@ -5125,266 +3029,73 @@ enum TextBank {
     TEXT_BANK_SPECIES_CATEGORY_JP = 723,
 };
 
-typedef struct MessageBankEntry {
-    u32 offset;
-    u32 length;
-} MessageBankEntry;
-
-typedef struct MessageBank {
-    u16 count;
-    u16 seed;
-
-    MessageBankEntry entries[];
-} MessageBank;
 
 
-enum MessageLoaderMode {
-    MSG_LOADER_PRELOAD_ENTIRE_BANK,
-    MSG_LOADER_LOAD_ON_DEMAND,
-};
 
-struct MsgData *NewMsgDataFromNarc(enum MessageLoaderMode mode, enum NarcID narcID, s32 bankID, u32 heapID);
 
-typedef struct WaitDial WaitDial;
 
-void DrawFrameAndWindow2(Window *window, s32 skipTransfer, u16 tile, u8 palette);
 
-typedef struct StringTemplateArgHeader {
-    u8 unused_00;
-    u8 unused_01;
-    u8 unused_02;
-    u8 unused_03;
-} StringTemplateArgHeader;
 
-typedef struct StringTemplateArg {
-    StringTemplateArgHeader header;
-    String *string;
-} StringTemplateArg;
 
-typedef struct StringTemplate {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} StringTemplate;
-
-StringTemplate *MessageFormat_New(u32 heapID);
 
 typedef struct PaletteAnimator PaletteAnimator;
 
 typedef void (*UnkFuncPtr_020157E4)(PaletteAnimator *, u16 *);
 
-struct PaletteAnimator {
-    SysTask *unk_00;
-    UnkFuncPtr_020157E4 unk_04;
-    PaletteData *unk_08;
-    u16 unk_0C[16];
-    u16 unk_2C[16];
-    u8 unk_4C;
-    u8 unk_4D;
-    u8 unk_4E;
-    u8 unk_4F;
-};
 
-PaletteAnimator *sub_020163E0(PaletteData *param0, u16 param1, u16 param2, enum HeapID heapID);
 
-void sub_0201649C(PaletteAnimator *param0, u8 param1);
 
-struct BattleSystem {
-    G3DPipelineBuffers *pipelineBuffers;
-    BgConfig *bgConfig;
-    Window *windows;
-    struct MsgData *msgLoader;
-    struct MsgData *attackMsgLoader;
-    StringTemplate *strFormatter;
-    String *msgBuffer;
-    SysTask *taskDrawSprites;
-    SysTask *taskUpdateRedHPSound;
-    SysTask *taskFlyInMessageBox;
-    PaletteData *paletteData;
-    u32 battleType;
-    BattleContext *battleCtx;
-    OpponentData *battlers[4];
-    int maxBattlers;
-    TrainerInfo *trainerInfo[4];
-    Bag *bag;
-    BagCursor *bagCursor;
-    Pokedex *pokedex;
-    PCBoxes *pcBoxes;
-    Party *parties[4];
-    ChatotCry *chatotCries[4];
-    PokemonSpriteManager *monSpriteMan;
-    BattleAnimSystem *battleAnimSys;
-    SpriteSystem *spriteSys;
-    SpriteManager *spriteMan;
-    Poketch *poketch;
-    CaptureAttempt *captureAttempt;
-    u16 trainerIDs[4];
-    u8 unwritten[4];
-    Trainer trainers[4];
-    Terrain terrains[2];
-    BattleSubscreen *btlSubscreen;
-    PartyGauge *partyGauges[2];
-    FontSpecialCharsContext *specialCharsHP;
-    FontSpecialCharsContext *specialCharsLevel;
-    PaletteAnimator *paletteAnimator;
-    Options *options;
-    PalPad *palPad;
-    WaitDial *waitDial;
-    u8 *subscreenCursorOn;
-    TrainerIntroData *trainerIntroData;
-    PokemonAnimManager *monAnimMan;
-    NNSG2dCellTransferState *cellTransferState;
-    PokemonSpriteData pokemonSpriteDataArray[4];
-    BattleRecords unusedBattleRecords;
-    GameRecords *records;
-    u8 *bgTileSnapshot;
-    u16 *bgPaletteSnapshot;
-    u8 serverMessage[4096];
-    u8 clientMessage[4096];
-    u16 savedBgPalettes[112];
-    u16 savedObjPalettes[112];
-    u16 serverReadIndex;
-    u16 serverWriteIndex;
-    u16 serverEndIndex;
-    u16 clientReadIndex;
-    u16 clientWriteIndex;
-    u16 clientEndIndex;
-    u8 *linkServerSenderState;
-    u8 *linkClientReceiverState;
-    u8 battleInitialized;
-    u8 renderMode;
-    u8 commandIsEndWait;
-    u8 pendingBlendReset : 1;
-    u8 pendingBattleVRAMSetup : 1;
-    u8 pendingSubMenuVRAMSetup : 1;
-    u8 redHPSoundFlag : 2;
-    u8 redHPSoundEffectDelay : 3;
-    enum BattleTerrain terrain;
-    enum BattleBackground background;
-    int mapHeader;
-    u32 battleStatusMask;
-    enum TimeOfDay time;
-    int safariBalls;
-    u8 battleParticipantMask[4];
-    u32 rulesetMask;
-    u8 resultMask;
-    u8 catchingTutorialLowHP;
-    u16 ballsThrown;
-    enum EvolutionMethod mapEvolutionMethod;
-    int visitedContestHall;
-    int fieldWeather;
-    int metBebe;
-    u32 seedLCRNG;
-    int yOffset;
-    int caughtBattlerIdx;
-    int commandSelectionFlags;
-    u8 unread_2440;
-    u8 overlayFlags;
-    u16 networkID;
-    u32 seedRandNext;
-    u32 seedDTO;
-    u16 recordingCollectedPos[4];
-    u16 recordingWritePos[4];
-    u16 recordingAckPos[4];
-    int linkPlayerPositions[4];
-    u32 recordingStopped : 1;
-    u32 padding_2474_1 : 31;
-    u32 unk2478;
-    SysTask *playbackStopButton;
-    u8 recordedChatter[4];
-    Pokemon *bugContestCaughtMon;
-    u8 unk248C[4];
-};
 
-BagCursor *BattleSystem_GetBagCursor(BattleSystem *battleSys);
-
-u32 BattleSystem_GetTrainerGender(BattleSystem *battleSys, int battler);
 
 int ov12_0223B52C(BattleSystem *battleSys);
 
 void BattleSystem_HpBar_Init(BattleSystem *battleSys);
 
-u16 ov12_0223BFC0(BattleSystem *battleSys);
 
-NNSG2dCellTransferState *sub_02020654(int capacity, enum HeapID heapID);
 
-enum Font {
-    FONT_SYSTEM = 0,
-    FONT_MESSAGE,
-    FONT_SUBSCREEN,
-    FONT_UNOWN,
 
-    FONT_MAX,
-};
 
-void Font_InitManager(enum Font font, enum HeapID heapID);
 
-u16 *GetMainBgPlttAddr(void);
 
-u32 sub_02026E8C(void);
-
-u16 *GetSubBgPlttAddr(void);
-
-u32 GetHardwareSubBgPaletteSize(void);
 
 void HBlankInterruptDisable(void);
 
 void EnableTouchPad(void);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
 
-void GF_CreateVramTransferManager(u32 capacity, enum HeapID heapID);
 
-void BattleMain_InitBattleGraphics(BattleSystem *battleSys, BgConfig *bgConfig);
 
 void BattleMain_InitTerrains(BattleSystem *battleSys);
 
 void ov12_022396F0(void);
 
-void ov12_02239810(SysTask *task, void *inBattleSys);
 
-void ov12_02239854(SysTask *task, void *inBattleSys);
 
-G3DPipelineBuffers *ov12_02239644(void);
 
 void ov12_0223A620(BattleSystem *battleSys);
 
-void ov12_0223998C(SysTask *task, void *inBattleSys);
 
-extern const RenderOamTemplate ov12_0226C060;
 
-extern const CharTransferTemplateWithModes ov12_0226C018;
 
-extern const SpriteResourceCapacities ov12_0226C02C;
 
 extern const int ov12_0226C1C8[23][3];
 
-void ov12_02237F18(ApplicationManager *appMan);
 
 int sub_02026E9C(void);
 
-void FontID_Alloc(enum Font fontId, enum HeapID heapID);
 
-void *MessagePrinter_New(u32 foreground, u32 shadow, u32 background, enum HeapID heapID);
 
-void *BattleInput_NewInit(NARC *a0, NARC *a1, BattleSystem *battleSystem, u32 gender, u8 *a4);
 
-void ov12_022387AC(BattleSystem *battleSys, BgConfig *bgConfig);
 
 void BattleInput_LoadDefaultResources(void *);
 
-void BattleInput_LoadBallGaugeResources(NARC *narc, void *);
 
-BattleAnimSystem *ov07_0221BEDC(enum HeapID heapID);
 
 void ov12_022389B8(BattleSystem *battleSys);
 
-SysTask *SysTask_CreateOnVBlankQueue(SysTaskFunc func, void *data, u32 priority);
 
-void *sub_02016EDC(enum HeapID heapId, int a1, int a2);
 
-void ov12_02237F18(ApplicationManager *appMan) {
+void ov12_02237F18(OverlayManager *appMan) {
     BattleSystem *battleSys = OverlayManager_GetData(appMan);
     FieldBattleDTO *dto = OverlayManager_GetArgs(appMan);
     int idx;
@@ -5392,116 +3103,116 @@ void ov12_02237F18(ApplicationManager *appMan) {
     MI_CpuFill16((void *)GetMainBgPlttAddr(), 0, sub_02026E8C());
     MI_CpuFill16((void *)GetSubBgPlttAddr(), 0, sub_02026E9C());
 
-    battleSys->pipelineBuffers = ov12_02239644();
+    battleSys->unk0 = ov12_02239644();
 
     HBlankInterruptDisable();
     FontID_Alloc((enum Font)4, HEAP_ID_BATTLE);
 
-    battleSys->specialCharsHP = MessagePrinter_New(14, 2, 15, HEAP_ID_BATTLE);
+    battleSys->hpNumPrinter = MessagePrinter_New(14, 2, 15, HEAP_ID_BATTLE);
 
-    battleSys->specialCharsLevel = battleSys->specialCharsHP;
-    battleSys->paletteData = PaletteData_Init(HEAP_ID_BATTLE);
+    battleSys->levelNumPrinter = battleSys->hpNumPrinter;
+    battleSys->palette = PaletteData_Init(HEAP_ID_BATTLE);
 
-    PaletteData_SetAutoTransparent(battleSys->paletteData, 1);
-    PaletteData_AllocBuffers(battleSys->paletteData, PLTTBUF_MAIN_BG, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
-    PaletteData_AllocBuffers(battleSys->paletteData, PLTTBUF_SUB_BG, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
-    PaletteData_AllocBuffers(battleSys->paletteData, PLTTBUF_MAIN_OBJ, ((16) * sizeof(u16)) * 14, HEAP_ID_BATTLE);
-    PaletteData_AllocBuffers(battleSys->paletteData, PLTTBUF_SUB_OBJ, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
+    PaletteData_SetAutoTransparent(battleSys->palette, 1);
+    PaletteData_AllocBuffers(battleSys->palette, PLTTBUF_MAIN_BG, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
+    PaletteData_AllocBuffers(battleSys->palette, PLTTBUF_SUB_BG, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
+    PaletteData_AllocBuffers(battleSys->palette, PLTTBUF_MAIN_OBJ, ((16) * sizeof(u16)) * 14, HEAP_ID_BATTLE);
+    PaletteData_AllocBuffers(battleSys->palette, PLTTBUF_SUB_OBJ, ((16) * sizeof(u16)) * 16, HEAP_ID_BATTLE);
 
     battleSys->bgConfig = BgConfig_Alloc(HEAP_ID_BATTLE);
-    battleSys->windows = AllocWindows(HEAP_ID_BATTLE, 3);
+    battleSys->window = AllocWindows(HEAP_ID_BATTLE, 3);
 
     for (idx = 0; idx < 4; idx++) {
-        battleSys->pokemonSpriteDataArray[idx].tiles = Heap_Alloc(HEAP_ID_BATTLE, 32 * 10 * 10);
+        battleSys->unk1D0[idx].tiles = Heap_Alloc(HEAP_ID_BATTLE, 32 * 10 * 10);
     }
 
     GF_CreateVramTransferManager(64, HEAP_ID_BATTLE);
 
-    NARC *bgNarc = NARC_New(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
-    NARC *objNarc = NARC_New((enum NarcID)8, HEAP_ID_BATTLE);
+    NARC *bgNarc = NARC_New((enum NarcId)7, HEAP_ID_BATTLE);
+    NARC *objNarc = NARC_New((enum NarcId)8, HEAP_ID_BATTLE);
 
-    battleSys->btlSubscreen = BattleInput_NewInit(bgNarc, objNarc, battleSys, BattleSystem_GetTrainerGender(battleSys, ov12_0223BFC0(battleSys)), battleSys->subscreenCursorOn);
+    battleSys->battleInput = BattleInput_NewInit(bgNarc, objNarc, battleSys, BattleSystem_GetTrainerGender(battleSys, ov12_0223BFC0(battleSys)), battleSys->unk1C0);
 
     NARC_Delete(bgNarc);
     NARC_Delete(objNarc);
 
     ov12_022387AC(battleSys, battleSys->bgConfig);
 
-    AddWindowParameterized(battleSys->bgConfig, &battleSys->windows[0], 1, 2, 0x13, 27, 4, 11, (18 + 12) + 1);
-    FillWindowPixelBuffer(&battleSys->windows[0], 0xFF);
-    DrawFrameAndWindow2(&battleSys->windows[0], 0, 1, 10);
+    AddWindowParameterized(battleSys->bgConfig, &battleSys->window[0], 1, 2, 0x13, 27, 4, 11, (18 + 12) + 1);
+    FillWindowPixelBuffer(&battleSys->window[0], 0xFF);
+    DrawFrameAndWindow2(&battleSys->window[0], 0, 1, 10);
 
-    battleSys->spriteSys = SpriteSystem_Alloc(HEAP_ID_BATTLE);
+    battleSys->spriteRenderer = SpriteSystem_Alloc(HEAP_ID_BATTLE);
 
-    SpriteSystem_Init(battleSys->spriteSys, &ov12_0226C060, &ov12_0226C018, 16 + 16);
+    SpriteSystem_Init(battleSys->spriteRenderer, &ov12_0226C060, &ov12_0226C018, 16 + 16);
     G2dRenderer_SetObjCharTransferReservedRegion(NNS_G2D_VRAM_TYPE_2DMAIN, GX_OBJVRAMMODE_CHAR_1D_64K);
     G2dRenderer_SetPlttTransferReservedRegion(NNS_G2D_VRAM_TYPE_2DMAIN);
 
-    battleSys->spriteMan = SpriteManager_New(battleSys->spriteSys);
+    battleSys->gfxHandler = SpriteManager_New(battleSys->spriteRenderer);
 
-    SpriteSystem_InitSprites(battleSys->spriteSys, battleSys->spriteMan, 64 + 64);
-    SpriteSystem_InitManagerWithCapacities(battleSys->spriteSys, battleSys->spriteMan, &ov12_0226C02C);
-    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(battleSys->spriteSys), 0, (192 + 80) << 12);
+    SpriteSystem_InitSprites(battleSys->spriteRenderer, battleSys->gfxHandler, 64 + 64);
+    SpriteSystem_InitManagerWithCapacities(battleSys->spriteRenderer, battleSys->gfxHandler, &ov12_0226C02C);
+    G2dRenderer_SetSubSurfaceCoords(SpriteSystem_GetRenderer(battleSys->spriteRenderer), 0, (192 + 80) << 12);
 
-    BattleInput_LoadDefaultResources(battleSys->btlSubscreen);
+    BattleInput_LoadDefaultResources(battleSys->battleInput);
 
-    NARC *bgNarc2 = NARC_New(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
-    NARC *objNarc2 = NARC_New((enum NarcID)8, HEAP_ID_BATTLE);
+    NARC *bgNarc2 = NARC_New((enum NarcId)7, HEAP_ID_BATTLE);
+    NARC *objNarc2 = NARC_New((enum NarcId)8, HEAP_ID_BATTLE);
 
-    BattleInput_ChangeMenu(bgNarc2, objNarc2, battleSys->btlSubscreen, 0, 1, 0L);
-    BattleInput_LoadBallGaugeResources(objNarc2, battleSys->btlSubscreen);
+    BattleInput_ChangeMenu(bgNarc2, objNarc2, battleSys->battleInput, 0, 1, 0L);
+    BattleInput_LoadBallGaugeResources(objNarc2, battleSys->battleInput);
 
     NARC_Delete(bgNarc2);
     NARC_Delete(objNarc2);
 
-    battleSys->monSpriteMan = PokepicManager_Create(HEAP_ID_BATTLE);
-    PokepicManager_SetPlttBaseAddrAndSize(battleSys->monSpriteMan, 0, ((16) * sizeof(u16)) * 6);
+    battleSys->pokepicManager = PokepicManager_Create(HEAP_ID_BATTLE);
+    PokepicManager_SetPlttBaseAddrAndSize(battleSys->pokepicManager, 0, ((16) * sizeof(u16)) * 6);
 
     BattleSystem_HpBar_Init(battleSys);
     ov12_022396F0();
 
-    battleSys->battleAnimSys = ov07_0221BEDC(HEAP_ID_BATTLE);
+    battleSys->unk8C = ov07_0221BEDC(HEAP_ID_BATTLE);
 
     ov12_022389B8(battleSys);
 
     EnableTouchPad();
     InitializeTouchPad(4);
 
-    battleSys->msgLoader = NewMsgDataFromNarc(MSG_LOADER_LOAD_ON_DEMAND, (enum NarcID)27, (enum TextBank)197, HEAP_ID_BATTLE);
-    battleSys->attackMsgLoader = NewMsgDataFromNarc(MSG_LOADER_LOAD_ON_DEMAND, (enum NarcID)27, (enum TextBank)3, HEAP_ID_BATTLE);
-    battleSys->strFormatter = MessageFormat_New(HEAP_ID_BATTLE);
+    battleSys->msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, (enum NarcId)27, (enum TextBank)197, HEAP_ID_BATTLE);
+    battleSys->unk10 = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, (enum NarcId)27, (enum TextBank)3, HEAP_ID_BATTLE);
+    battleSys->msgFormat = MessageFormat_New(HEAP_ID_BATTLE);
     battleSys->msgBuffer = String_New(2 * 160, HEAP_ID_BATTLE);
 
-    MI_CpuCopy16(PaletteData_GetUnfadedBuf(battleSys->paletteData, (enum PaletteBufferID)(0)), &battleSys->savedBgPalettes[0], ((16) * sizeof(u16)) * 7);
-    MI_CpuCopy16(PaletteData_GetUnfadedBuf(battleSys->paletteData, (enum PaletteBufferID)(2)), &battleSys->savedObjPalettes[0], ((16) * sizeof(u16)) * 7);
+    MI_CpuCopy16(PaletteData_GetUnfadedBuf(battleSys->palette, (enum PaletteBufferId)(0)), &battleSys->unk2228[0], ((16) * sizeof(u16)) * 7);
+    MI_CpuCopy16(PaletteData_GetUnfadedBuf(battleSys->palette, (enum PaletteBufferId)(2)), &battleSys->unk2308[0], ((16) * sizeof(u16)) * 7);
 
     int offset = ov12_0223B52C(battleSys);
 
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_MAIN_BG, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->background][offset], 0, 112);
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_MAIN_BG, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->background][offset], 0xC * 16, 0xC * 16 + 4 * 16);
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_MAIN_OBJ, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->background][offset], 0, ((16 - 2) * 16) - 1);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_MAIN_BG, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->backgroundId][offset], 0, 112);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_MAIN_BG, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->backgroundId][offset], 0xC * 16, 0xC * 16 + 4 * 16);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_MAIN_OBJ, PLTTSEL_BOTH, ov12_0226C1C8[battleSys->backgroundId][offset], 0, ((16 - 2) * 16) - 1);
 
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_MAIN_BG, PLTTSEL_FADED, 0, 10 * 16, 10 * 16 + 2 * 16);
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_SUB_BG, PLTTSEL_FADED, 0, 0, 255);
-    PaletteData_FillPaletteInBuffer(battleSys->paletteData, PLTTBUF_SUB_OBJ, PLTTSEL_FADED, 0xFFFF, 0, 255);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_MAIN_BG, PLTTSEL_TRANSPARENT, 0, 10 * 16, 10 * 16 + 2 * 16);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_SUB_BG, PLTTSEL_TRANSPARENT, 0, 0, 255);
+    PaletteData_FillPaletteInBuffer(battleSys->palette, PLTTBUF_SUB_OBJ, PLTTSEL_TRANSPARENT, 0xFFFF, 0, 255);
 
-    battleSys->paletteAnimator = sub_020163E0(battleSys->paletteData, 0, 11, HEAP_ID_BATTLE);
-    sub_0201649C(battleSys->paletteAnimator, 1);
+    battleSys->msgIcon = sub_020163E0(battleSys->palette, 0, 11, HEAP_ID_BATTLE);
+    sub_0201649C(battleSys->msgIcon, 1);
 
-    battleSys->taskDrawSprites = SysTask_CreateOnMainQueue(ov12_02239810, battleSys, 60000);
-    battleSys->taskUpdateRedHPSound = SysTask_CreateOnMainQueue(ov12_02239854, battleSys, 50000);
-    battleSys->taskFlyInMessageBox = SysTask_CreateOnVBlankQueue(ov12_0223998C, battleSys, 1200);
-    battleSys->yOffset = -51;
+    battleSys->unk1C = SysTask_CreateOnMainQueue(ov12_02239810, battleSys, 60000);
+    battleSys->unk20 = SysTask_CreateOnMainQueue(ov12_02239854, battleSys, 50000);
+    battleSys->unk24 = SysTask_CreateOnVBlankQueue(ov12_0223998C, battleSys, 1200);
+    battleSys->unk2438 = -51;
 
     ov12_0223A620(battleSys);
     BagCursor_Battle_Init(BattleSystem_GetBagCursor(battleSys));
 
-    battleSys->monAnimMan = sub_02016EDC(HEAP_ID_BATTLE, 4, 0);
-    battleSys->cellTransferState = sub_02020654(4, HEAP_ID_BATTLE);
+    battleSys->unk1C8 = sub_02016EDC(HEAP_ID_BATTLE, 4, 0);
+    battleSys->unk1CC = sub_02020654(4, HEAP_ID_BATTLE);
 
-    if (battleSys->battleStatusMask & (1 << 4)) {
+    if (battleSys->battleSpecial & (1 << 4)) {
         for (idx = 0; idx < 4; idx++) {
-            battleSys->recordedChatter[idx] = dto->recordedChatter[idx];
+            battleSys->chatotVoiceParam[idx] = dto->recordedChatter[idx];
         }
     }
 }

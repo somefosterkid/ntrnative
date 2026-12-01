@@ -26,7 +26,7 @@ BOOL ov96_021EFD9C(PokeathlonCourseData *data, u8 *arg1) {
     s32 v1;
     s32 flag;
     u8 v0;
-    void *v2;
+    UnkStruct_ov96_021EF610 *v2;
 
     v2 = PokeathlonCourse_GetHeapAllocPtr4(data);
     ov96_021EF924(v2);
@@ -38,7 +38,7 @@ BOOL ov96_021EFD9C(PokeathlonCourseData *data, u8 *arg1) {
         break;
     case 1:
         if (ov96_021EF280(0, 0) != 0) {
-            BeginNormalPaletteFade(FADE_SUB_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 1, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)v2)->unk_C));
+            BeginNormalPaletteFade(FADE_SUB_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 1, 1, v2->unk_C);
             *arg1 += 1;
         }
         break;
@@ -49,24 +49,24 @@ BOOL ov96_021EFD9C(PokeathlonCourseData *data, u8 *arg1) {
         }
         break;
     case 3:
-        if (((UnkStruct_ov96_021EF610 *)v2)->unk_2C != 0) {
+        if (v2->unk_2C != 0) {
             ov96_021EFACC(v2);
         } else if (ov96_021EF280(0, 3) != 0) {
-            BeginNormalPaletteFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 0xC, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)v2)->unk_C));
-            ManagedSprite_SetAnimateFlag(*((ManagedSprite **)&((UnkStruct_ov96_021EF610 *)v2)->unk_40), 1);
-            if (*((s32 *)&((UnkStruct_ov96_021EF610 *)v2)->unk_24) == 0) {
+            BeginNormalPaletteFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 0xC, 1, v2->unk_C);
+            ManagedSprite_SetAnimateFlag(v2->sprites[2], 1);
+            if (v2->unk_24 == 0) {
                 flag = 1;
             } else {
                 flag = 0;
             }
-            ManagedSprite_SetDrawFlag(*((ManagedSprite **)&((UnkStruct_ov96_021EF610 *)v2)->unk_44), flag);
+            ManagedSprite_SetDrawFlag(v2->sprites[3], flag);
             *arg1 += 1;
         }
         break;
     case 4:
         if (IsPaletteFadeFinished() != 0) {
-            if (*((s32 *)&((UnkStruct_ov96_021EF610 *)v2)->unk_24) != 0) {
-                ((UnkStruct_ov96_021EF610 *)v2)->unk_1C = 0;
+            if (v2->unk_24 != 0) {
+                v2->unk_1C = 0;
                 *arg1 += 1;
             } else {
                 PokeathlonCourse_SetStateField07(data, 1U);
@@ -74,8 +74,8 @@ BOOL ov96_021EFD9C(PokeathlonCourseData *data, u8 *arg1) {
         }
         break;
     case 5:
-        v1 = ((UnkStruct_ov96_021EF610 *)v2)->unk_1C + 1;
-        ((UnkStruct_ov96_021EF610 *)v2)->unk_1C = v1;
+        v1 = v2->unk_1C + 1;
+        v2->unk_1C = v1;
         if (v1 >= 0xB4) {
             PokeathlonCourse_SetStateField07(data, 4U);
         }
@@ -147,14 +147,14 @@ BOOL ov96_021EFF3C(PokeathlonCourseData *arg0, u8 *arg1);
 BOOL ov96_021EFF3C(PokeathlonCourseData *data, u8 *arg1) {
     s32 v1;
     u8 v0;
-    void *v2;
+    UnkStruct_ov96_021EF610 *v2;
 
     v2 = PokeathlonCourse_GetHeapAllocPtr4(data);
     ov96_021EF924(v2);
     v0 = *arg1;
     switch (v0) {
     case 0:
-        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)v2)->unk_C));
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, v2->unk_C);
         *arg1 += 1;
     case 1:
         if (IsPaletteFadeFinished() != 0) {
@@ -189,14 +189,14 @@ BOOL ov96_021EFFE4(PokeathlonCourseData *arg0, u8 *arg1);
 BOOL ov96_021EFFE4(PokeathlonCourseData *data, u8 *arg1) {
     s32 v1;
     u8 v0;
-    void *v2;
+    UnkStruct_ov96_021EF610 *v2;
 
     v2 = PokeathlonCourse_GetHeapAllocPtr4(data);
     ov96_021EF924(v2);
     v0 = *arg1;
     switch (v0) {
     case 0:
-        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)v2)->unk_C));
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, v2->unk_C);
         *arg1 += 1;
     case 1:
         if (IsPaletteFadeFinished() != 0) {
@@ -226,7 +226,7 @@ BOOL ov96_021EFFE4(PokeathlonCourseData *data, u8 *arg1) {
 
 BOOL ov96_021F008C(PokeathlonCourseData *data, u8 *arg1) {
     u8 v0;
-    void *v1;
+    UnkStruct_ov96_021EF610 *v1;
 
     v1 = PokeathlonCourse_GetHeapAllocPtr4(data);
     ov96_021EF924(v1);
@@ -239,7 +239,7 @@ BOOL ov96_021F008C(PokeathlonCourseData *data, u8 *arg1) {
             PlaySE(0x8D6U);
         }
         GF_SndStartFadeOutBGM(0U, 0x18U);
-        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, 0x7FFFU, 0x18, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)v1)->unk_C));
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, 0x7FFFU, 0x18, 1, v1->unk_C);
         *arg1 += 1;
     default:
         break;

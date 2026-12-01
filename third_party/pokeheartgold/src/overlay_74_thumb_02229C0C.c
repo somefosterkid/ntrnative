@@ -4,8 +4,9 @@
 #include "unk_02034354.h"
 #include "unk_02035900.h"
 #include "unk_02034B0C.h"
+#include "overlay_74_mystery_gift_link.h"
 
-extern u8 *ov74_0223D0A4;
+extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
 void ov74_02229C0C(void);
 
@@ -17,19 +18,13 @@ void ov74_02229C0C(void) {
     BOOL BVar1;
     PlayerProfile *pPVar2;
     u32 a0;
-    s32 iVar3;
 
-    a0 = 0;
-    iVar3 = 0;
-    do {
-        if ((*(s32 *)(ov74_0223D0A4 + iVar3 + 0x28) == 0) && (BVar1 = sub_020373B4((u16)a0), BVar1 == 1)) {
+    for (a0 = 0; (s32)a0 < 0x10; a0++) {
+        if ((ov74_0223D0A4->unk_28[a0] == NULL) && (BVar1 = sub_020373B4((u16)a0), BVar1 == 1)) {
             pPVar2 = sub_02034818(a0);
-            *(PlayerProfile **)(ov74_0223D0A4 + iVar3 + 0x28) = pPVar2;
+            ov74_0223D0A4->unk_28[a0] = pPVar2;
         }
-        a0 = a0 + 1;
-        iVar3 = iVar3 + 4;
-    } while ((s32)a0 < 0x10);
-    return;
+    }
 }
 
 void ov74_02229C44(void) {

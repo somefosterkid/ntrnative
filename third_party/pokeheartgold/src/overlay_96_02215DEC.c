@@ -9,7 +9,7 @@ void ov96_021EB06C(void *sprite, s32 x, s32 y, s32 *outX, s32 *outY);
 void ov96_02215DEC(PokeathlonCourseData *data, s32 idx, VecFx32 *out);
 
 s32 ov96_02218688(Ov96RdObj *obj);
-void ov96_02215ECC(PokeathlonCourseData *arg0, s32 arg1);
+s32 ov96_02215ECC(PokeathlonCourseData *arg0, s32 arg1);
 
 void ov96_02215DEC(PokeathlonCourseData *data, s32 idx, VecFx32 *out) {
     s32 x;
@@ -62,6 +62,6 @@ u32 ov96_02215EB0(PokeathlonCourseData *data, s32 idx) {
     return ((Ov96RdWork *)PokeathlonCourse_GetHeapAllocPtr4(data))->course.players[idx].obj.f27;
 }
 
-void ov96_02215ECC(PokeathlonCourseData *data, s32 idx) {
-    ov96_02218688(&((Ov96RdWork *)PokeathlonCourse_GetHeapAllocPtr4(data))->course.players[idx].obj);
+s32 ov96_02215ECC(PokeathlonCourseData *data, s32 idx) {
+    return ov96_02218688(&((Ov96RdWork *)PokeathlonCourse_GetHeapAllocPtr4(data))->course.players[idx].obj);
 }

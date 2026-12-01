@@ -64,14 +64,15 @@ struct UnkStruct_ov70_02260AD4_t {
 
 void ov49_0225CC28(struct UnkStruct_ov70_02260AD4_t *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void ov49_0225CDEC(void *arg0, s8 arg1, s8 arg2, enum HeapID arg3, enum HeapID arg4);
+struct UnkStruct_ov70_02260BB8_t;
+void ov49_0225CDEC(struct UnkStruct_ov70_02260BB8_t *arg0, s8 arg1, s8 arg2, enum HeapID arg3, enum HeapID arg4);
 
 void ov49_0225D394(struct UnkStruct_ov70_02260BB8_t *arg0, struct UnkStruct_ov70_022610B8_t *arg1);
 
 void ov49_0225D528(Field3dModel *param0, NARC *param1, u32 param2, u32 heapID);
 
-void ov49_0225E47C(struct UnkStruct_ov70_02261E10_t *arg0, u32 arg1);
-void ov49_0225E4A4(struct UnkStruct_ov70_02261E10_t *arg0, u32 arg1);
+BOOL ov49_0225E47C(struct UnkStruct_ov70_02261E10_t *arg0, u32 arg1);
+BOOL ov49_0225E4A4(struct UnkStruct_ov70_02261E10_t *arg0, u32 arg1);
 
 void ov49_0225EFF0(u8 *arg0, u32 arg1, s32 arg2);
 
@@ -89,7 +90,7 @@ BOOL ov49_022618C0(struct UnkStruct_ov70_02263344_t *param0, struct UnkStruct_ov
 
 BOOL ov49_02262AC4(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov70_0225DEE8_t * arg1, u32 arg2);
 
-void ov49_02264C50(struct UnkStruct_ov70_0225DEE8_t *param0, u32 param1, u32 param2);
+String *ov49_02264C50(struct UnkStruct_ov70_0225DEE8_t *param0, u32 param1, u32 param2);
 BOOL ov49_02264CA8(UnkStruct_ov49_02264CF8 *arg0, struct UnkStruct_ov66_0222DFF8_t *arg1, u8 arg2);
 void ov49_02264CF8(void);
 
@@ -98,10 +99,10 @@ void ov49_02264D30(UnkStruct_ov49_02264CF8 *arg0, void *arg1, void *arg2);
 
 void ov49_02264D9C(void *arg0, s32 arg1, s32 arg2, void *arg3);
 
-void ov49_02264EC8(UnkStruct_ov49_02264CF8 *arg0, s32 arg1);
+void ov49_02264EC8(UnkStruct_ov49_02264CF8 *arg0, struct UnkStruct_ov70_0225DEE8_t *arg1);
 void ov49_02264F10(UnkStruct_ov49_02264CF8 *arg0);
 void ov49_02264F1C(UnkStruct_ov49_02264CF8 *arg0);
-void ov49_02264F24(UnkStruct_ov49_02264CF8 *arg0, s32 arg1);
+void ov49_02264F24(UnkStruct_ov49_02264CF8 *arg0, struct UnkStruct_ov70_0225DEE8_t *arg1);
 void ov49_02264F60(UnkStruct_ov49_02264CF8 *arg0);
 struct WiFiPlazaProfile;
 void ov49_02264F78(UnkStruct_ov49_02264CF8 *arg0, const struct WiFiPlazaProfile *profile);
@@ -137,7 +138,7 @@ s32 ov49_02266AB0(void *arg0, void *arg1);
 
 void ov49_022686C0(s32 arg0, s32 arg1);
 
-void ov49_022686E4(u8 *arg0);
+void ov49_022686E4(u8 *arg0, const GXRgb *arg1);
 
 void ov49_02268B04(void);
 void ov49_02268B08(void);

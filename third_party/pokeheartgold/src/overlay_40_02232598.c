@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "gf_gfx_planes.h"
 #include "overlay_40.h"
@@ -581,7 +582,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 struct UnkStruct_02030A80_t {
@@ -627,7 +628,7 @@ s32 ov40_02232598(void *arg0) {
     return 0;
 }
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222DA00(void *, void *, s32, s32);
 

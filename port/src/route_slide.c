@@ -176,7 +176,13 @@ int PortRouteSlide_End(const PortMap *m, const unsigned char *block, int d, int 
             block[(*z + dz[d]) * PORT_MAP_N + *x + dx[d]] == 2) {
             smash = (*z + dz[d]) * PORT_MAP_N + *x + dx[d];
         }
-        if (c->slide >= PORT_MAP_SLOPE) {
+        if (c->slide == PORT_MAP_ARROW) {   // Gen 4's slide tile: its own direction; a stop tile (ihc 4) ends the slide
+            if (c->ihc == 4) {
+                break;
+            }
+            slope = 1;
+            d = c->ihc & 3;
+        } else if (c->slide >= PORT_MAP_SLOPE) {
             slope = 1;
             d = c->slide - PORT_MAP_SLOPE;
         } else if (c->slide != PORT_MAP_ICE && !slope) {

@@ -4,11 +4,6 @@
 #include "sprite_system.h"
 #include "overlay_112_pokewalker_app.h"
 
-typedef struct UnkStruct_ov112_021EA9BC {
-    u8 unk_0[0x1E564];
-    ManagedSprite *unk_1E564;
-    ManagedSprite *unk_1E568;
-} UnkStruct_ov112_021EA9BC;
 
 void ov112_021EA864(void *arg0);
 
@@ -21,7 +16,7 @@ s32 ov112_021EA6D8(void *, s32, s32, s32, s32);
 void ov112_021EAA34(Ov112PokewalkerApp *arg0, u16 arg1, s32 arg2);
 
 s32 ov112_021EA9A0(u8 *arg0);
-void ov112_021EA9BC(UnkStruct_ov112_021EA9BC *arg0, void *arg1);
+void ov112_021EA9BC(Ov112PokewalkerApp *arg0, void *arg1);
 void ov112_021EAA10(Ov112PokewalkerApp *arg0);
 
 void ov112_021EA864(void *arg0) {
@@ -103,16 +98,16 @@ loop_1:
     goto loop_1;
 }
 
-void ov112_021EA9BC(UnkStruct_ov112_021EA9BC *arg0, void *arg1) {
+void ov112_021EA9BC(Ov112PokewalkerApp *arg0, void *arg1) {
     if ((s32) * (s16 *)((u8 *)arg1 + 6) < 0) {
-        ManagedSprite_SetDrawFlag(arg0->unk_1E568, 1);
+        ManagedSprite_SetDrawFlag(arg0->sprites[14], 1);
     } else {
-        ManagedSprite_SetDrawFlag(arg0->unk_1E564, 1);
+        ManagedSprite_SetDrawFlag(arg0->sprites[13], 1);
     }
-    ManagedSprite_SetAnimateFlag(arg0->unk_1E568, 1);
-    ManagedSprite_SetAnimateFlag(arg0->unk_1E564, 1);
-    ManagedSprite_SetAnim(arg0->unk_1E568, 0xA);
-    ManagedSprite_SetAnim(arg0->unk_1E564, 0x18);
+    ManagedSprite_SetAnimateFlag(arg0->sprites[14], 1);
+    ManagedSprite_SetAnimateFlag(arg0->sprites[13], 1);
+    ManagedSprite_SetAnim(arg0->sprites[14], 0xA);
+    ManagedSprite_SetAnim(arg0->sprites[13], 0x18);
 }
 
 void ov112_021EAA10(Ov112PokewalkerApp *arg0) {

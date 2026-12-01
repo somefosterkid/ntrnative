@@ -2,28 +2,7 @@
 #define POKEHEARTGOLD_FASHION_CASE_H
 
 #include "mail_message.h"
-
-typedef struct SaveFashionDataSub {
-    u8 filler_00[0x40];
-    MailMessage mailMessage;
-    u8 filler_48[0x2C];
-} SaveFashionDataSub; // size=0x74
-
-typedef struct SaveFashionDataSub3FC {
-    u8 filler_00[0x98];
-} SaveFashionDataSub3FC; // size=0x98
-
-typedef struct FashionCase {
-    u32 unk_00[40 / sizeof(u32)];
-    u32 unk_28[18 / sizeof(u32)];
-    u8 padding_3C[4];
-} FashionCase;
-
-typedef struct SaveFashionData {      // todo: rename to SaveFashionData
-    SaveFashionDataSub unk_000[11];   // 000
-    SaveFashionDataSub3FC unk_3FC[5]; // 3FC
-    FashionCase fashionCase;          // 7F4
-} SaveFashionData;                    // size=0x834
+#include "fashion_case_types.h"
 
 SaveFashionData *Save_FashionData_Get(SaveData *saveData);
 FashionCase *Save_FashionData_GetFashionCase(SaveFashionData *unk);

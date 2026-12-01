@@ -59,7 +59,7 @@ BOOL ov96_021F553C(PokeathlonCourseData *param_1, int unused) {
     ObjPlttTransfer_Destroy();
     Main_SetVBlankIntrCB((GFIntrCB)0x0, (void *)0x0);
     Main_SetHBlankIntrCB((GFIntrCB)0x0, (void *)0x0);
-    ((u8 *)&gSystem)[0x69] = 0;
+    gSystem.screensFlipped = 0;
     GfGfx_SwapDisplay();
     sub_0202067C(work->unk_1000);
     GF_DestroyVramTransferManager();

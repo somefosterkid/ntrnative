@@ -22,8 +22,36 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 #include "overlay_80_field_frontier_dto.h"
+#include "overlay_80_frontier_opponent.h"
+#include "frontier/frontier_script_manager.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
+#include "sav_chatot.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "frontier/frontier_menu_manager.h"
+#include "save_palpad.h"
+#include "overlay_12_field_battle_dto.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_hall.h"
+#include "location_def.h"
+#include "pokemon_summary_app.h"
+#include "map_object.h"
+#include "unk_0205C22C.h"
+#include "unk_0202C034.h"
+#include "overlay_65_trade_room.h"
+#include "field/area_data.h"
+#include "field/area_light.h"
+#include "overlay_01_021F1348.h"
+#include "overlay_01_land_data_manager.h"
+#include "field/map_prop.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
+#include "field/terrain_collision_manager.h"
+#include "trainer_case.h"
+#include "union_room_manager.h"
+#include "overlay_80_battle_arcade.h"
 
-struct ApplicationManager;
+struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
 struct BattleArcade;
@@ -31,7 +59,7 @@ struct BattleFrontier;
 struct BattleHallSave;
 struct BattleRegulation;
 struct BattleTower;
-struct ChatotCry;
+struct SOUND_CHATOT;
 struct ColoredArrow;
 struct FieldBattleDTO;
 struct FieldEffectManager;
@@ -51,7 +79,7 @@ struct MapObjectManager;
 struct MapObjectsToPreload;
 struct MapPropManager;
 struct Menu;
-struct MessageLoader;
+struct MsgData;
 struct Party;
 struct PlayerAvatar;
 struct PokedexMemory;
@@ -60,14 +88,14 @@ struct RadarChain;
 struct Signpost;
 struct SpriteList;
 struct SpriteResourceCollection;
-struct StringList;
-struct StringTemplate;
+struct ListMenuItem;
+struct MessageFormat;
 struct TerrainAttributes;
 struct TerrainCollisionManager;
 struct TradeRoom;
 struct TradeRoomArgs;
 struct TrainerCase;
-struct TrainerInfo;
+struct PlayerProfile;
 struct UndergroundTopScreenContext_t;
 struct UnionRoomManager;
 struct UnkStruct_0205C22C_t;
@@ -75,185 +103,11 @@ struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 typedef u16 charcode_t;
 typedef struct ColoredArrow ColoredArrow;
-typedef struct MessageLoader MessageLoader;
-typedef struct StringList StringList;
-typedef struct ListMenu ListMenu;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-typedef struct ListMenuTemplate {
-    const StringList *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
 typedef struct Menu Menu;
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
-typedef struct Pokemon Pokemon;
-enum PokemonStat {
-    STAT_HP = 0,
-    STAT_ATTACK = 1,
-    STAT_DEFENSE = 2,
-    STAT_SPEED = 3,
-    STAT_SPECIAL_ATTACK = 4,
-    STAT_SPECIAL_DEFENSE = 5,
-    STAT_MAX = 6,
-};
-typedef struct ChatotCry ChatotCry;
-typedef struct Party Party;
-typedef struct PokemonSpriteTemplate {
-    u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
-    u32 personality;
-} PokemonSpriteTemplate;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-typedef struct TrainerInfo TrainerInfo;
-typedef struct StringTemplate StringTemplate;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -853,143 +707,16 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 typedef struct JournalEntry JournalEntry;
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
-typedef struct FieldBattleDTO FieldBattleDTO;
-typedef struct FrontierTrainer {
-    u32 trainerID;
-    u16 trainerType;
-    u16 objectID;
-    u16 trainerName[7 + 1];
-    u16 introMsg[4];
-    u16 winMsg[4];
-    u16 loseMsg[4];
-} FrontierTrainer;
-typedef struct FrontierPokemon {
-    struct {
-        u16 species : 11;
-        u16 form : 5;
-    };
-    u16 item;
-    u16 moves[4];
-    u32 otID;
-    u32 personality;
-    union {
-        struct {
-            u32 hpIV : 5;
-            u32 atkIV : 5;
-            u32 defIV : 5;
-            u32 speedIV : 5;
-            u32 spAtkIV : 5;
-            u32 spDefIV : 5;
-            u32 setSpeciesAsNickname : 1;
-            u32 : 1;
-        };
-        u32 combinedIVs;
-    };
-    union {
-        struct {
-            u8 hpEV;
-            u8 atkEV;
-            u8 defEV;
-            u8 speedEV;
-            u8 spAtkEV;
-            u8 spDefEV;
-        };
-        u8 evList[STAT_MAX];
-    };
-    union {
-        struct {
-            u8 move0PPUps : 2;
-            u8 move1PPUps : 2;
-            u8 move2PPUps : 2;
-            u8 move3PPUps : 2;
-        };
-        u8 combinedPPUps;
-    };
-    u8 language;
-    u8 ability;
-    u8 friendship;
-    u16 nickname[10 + 1];
-} FrontierPokemon;
-typedef struct FrontierOpponent {
-    FrontierTrainer trainer;
-    FrontierPokemon pokemon[4];
-} FrontierOpponent;
-typedef struct BattleHallSave BattleHallSave;
-typedef struct BattleHall {
-    int unused;
-    u8 challengeType;
-    u8 currentBattle;
-    u8 saveStreak;
-    u8 opponentsLevel;
-    u16 currentStreak;
-    u16 currentRound;
-    fx32 playerLevelSqrt;
-    u32 unk_10;
-    int wonBattle;
-    u16 trainerIDs[10 * 2];
-    FrontierOpponent opponents[2];
-    u8 partySlots[2];
-    Party *party;
-    u16 monIndices[10 * 2];
-    FrontierPokemon opponentMons[10 * 2];
-    u16 unk_6F0;
-    u16 selectedTypeIdx2;
-    u8 selectedType;
-    u8 selectedTypeIdx;
-    BattleHallSave *hallSave;
-    SaveData *saveData;
-    FieldBattleDTO *dto;
-    u8 typeRanks[4][9];
-    u16 heldItems[2];
-    u16 commBuffer[44];
-    u8 commHugeBuffer[512];
-    u8 unk_984[2][512];
-    u16 unk_D84[2];
-    u8 unk_D88;
-    Pokemon *partnersMon;
-    u8 msgsReceived;
-    u32 unk_D94;
-} BattleHall;
 BattleHall *ov80_022310C4(SaveData *saveData, u16 resumingFromSave, u8 challengeType, u8 partySlot1, u8 partySlot2);
-typedef struct ApplicationManager ApplicationManager;
-struct ApplicationManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 typedef struct BattleRegulation BattleRegulation;
 void Frontier_SetData(BattleFrontier *frontier, void *facilityData);
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
 typedef struct FieldTask FieldTask;
@@ -1004,11 +731,7 @@ struct FieldTask {
     FieldSystem *fieldSys;
     int *dummy1C;
 };
-typedef struct PokemonSummary PokemonSummary;
-typedef struct MapObjectManager MapObjectManager;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct MapLoadMode MapLoadMode;
-typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -1028,136 +751,16 @@ typedef struct TradeRoomMonDisplayData {
     int ballCapsuleId;
 } TradeRoomMonDisplayData;
 typedef struct TradeRoomArgs TradeRoomArgs;
-typedef struct TradeRoom TradeRoom;
-struct TradeRoom {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TradeRoomArgs *args;
-    PokemonSummaryArgs summaryArgs;
-    int summarySide;
-    ApplicationManager *appMan;
-    int subAppActive;
-    int phase;
-    int connectStep;
-    int partySendCount;
-    int commMilestone;
-    int partyReceiveCount;
-    int didConfirmTrade;
-    int partnerSyncStatus[2];
-    int notificationMsgId;
-    BOOL unk_6C;
-    UnkStruct_02095E80_sub1 unk_70;
-    int selectedSlot[2];
-    u16 cursorGlowAngle;
-    u16 unk_92[17][5];
-    u16 unk_13C;
-    u16 unk_13E;
-    int subStepResult;
-    u16 unk_144[3];
-    u8 pad_156[2];
-    u32 pendingDirection[2];
-    u32 unk_154[3][2];
-    int unk_16C;
-    int unk_170;
-    StringTemplate *bgConfig;
-    MessageLoader *strTemplate;
-    String *strTemplate2;
-    String *unread_180;
-    String *msgLoader;
-    SpriteList *unk_188;
-    struct String *playerNameStr;
-    struct String *itemLabelStr;
-    struct SpriteList *spriteList;
-    G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
-    struct SpriteResource *spriteResources[4][2];
-    SpriteResourcesHeader mainSpriteResourcesHeader;
-    SpriteResourcesHeader subSpriteResourcesHeader;
-    struct Sprite *cursorSprites[14];
-    struct Sprite *iconSprites[12];
-    struct Sprite *itemIconSprites[12];
-    struct Sprite *capsuleIconSprites[12];
-    struct Sprite *detailCardSprites[6];
-    struct Sprite *convergeIndicatorSprite;
-    struct SysTask *unk_480[7];
-    Window windows[34];
-    struct Menu *yesNoMenu;
-    struct StringList *actionMenuChoices;
-    struct Menu *actionMenu;
-    int yesNoMenuStep;
-    int unk_6CC;
-    int unk_6D0;
-    int unk_6D4;
-    VecFx32 unk_6D8[2];
-    int unk_6F0;
-    struct { u16 species; u16 heldItemType; u8 pokeBall; u8 isEgg; u8 form; u8 unk_8_pad[1]; u16 gender; u16 iconShouldFlip; int ballCapsuleId; } monDisplayData[13];
-    int unk_7B8;
-    int unk_7BC;
-    int unk_7C0;
-    int unk_7C4[7];
-    void *unk_7E0;
-    struct NNSG2dCharacterData *unk_7E4;
-    void *iconGraphicsBuffers[12];
-    struct NNSG2dCharacterData *iconCharacterData[12];
-    u8 previewSpritePixelBuf[3200][2];
-    struct { u16 narcID; u16 character; u16 palette; u16 spindaSpots; u8 dummy; u8 unk_C_pad[3]; u32 personality; } previewSpriteTemplate[2];
-    int pendingPreviewLoadSide;
-    u8 pad_2120[244];
-    void *unk_2214;
-    Party *unk_2218;
-    Party *unk_221C;
-    ChatotCry *subStepCallback;
-    PalPad *playerParty;
-    struct Party *partnerParty;
-    struct ChatotCry *unk_2278;
-    struct PalPad *palPad;
-    PalPad palPadNetworkObject;
-    int unk_2308;
-    int unk_230C;
-    int bgScrollOffset;
-    int slideAnimFrame;
-    int staggerCountdown;
-    VecFx32 playerSlidePath[2];
-    VecFx32 partnerSlidePath[2];
-    u8 partyTransferBuffer[1424][2];
-    u8 chatotCryBuffer[1004][2];
-    int pendingRegistrationFlags[32];
-    int registrationTargetNetId;
-    int friendToDeleteSlot;
-    ListMenu *palPadStrTemplate;
-    struct MessageLoader *palPadMsgLoader;
-    struct StringList *friendListChoices;
-    struct ListMenu *friendListMenu;
-    Window friendListWindow;
-    struct WiFiList *wifiList;
-    int tradeCompletedCount;
-    int syncSaveState;
-    int lastSyncedValue;
-    int lastSyncedCmd;
-    void *waitDialHandle;
-    int connectionTimeoutArmed;
-    int connectionTimeoutFrames;
-};
-typedef struct AreaDataManager AreaDataManager;
-typedef struct AreaLightManager AreaLightManager;
-typedef struct FieldEffectManager FieldEffectManager;
 typedef struct FogManager FogManager;
-typedef struct LandDataManager LandDataManager;
-typedef struct MapPropManager MapPropManager;
 typedef struct UnkStruct_ov5_021EB0E0 UnkStruct_ov5_021EB0E0;
-typedef struct Signpost Signpost;
 typedef struct UnkStruct_ov56_02256468_t UnkStruct_ov56_02256468;
 typedef struct {
     s64 unk_00;
 } UnkStruct_ov66_0222DCE0_sub1;
 typedef struct UndergroundTopScreenContext_t UndergroundTopScreenContext;
 typedef struct MapHeaderData MapHeaderData;
-typedef struct PlayerAvatar PlayerAvatar;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainAttributes TerrainAttributes;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
-typedef struct TrainerCase TrainerCase;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -1169,54 +772,19 @@ enum UnionRoomPendingConnection {
     UR_PENDING_CONNECTION_UNION,
     UR_PENDING_CONNECTION_DRAW,
 };
-typedef struct UnionRoomManager UnionRoomManager;
 typedef void (*UnionRoomTask)(UnionRoomManager *);
-struct UnionRoomManager {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TrainerInfo *trainerInfo;
-    SysTask *sysTask;
-    UnionRoomTask task;
-    int timer;
-    u32 connectionID;
-    enum UnionRoomConnectState connectState;
-    enum UnionRoomPendingConnection pendingConnection;
-    int unused_24;
-    int unused_28;
-    int unused_2C;
-    u32 peerActivity;
-    u32 proposedActivity;
-    u32 unused_38;
-    BOOL answerDeclined;
-    u32 activityAnswer;
-    BOOL chatEnded;
-    u16 unused_48[10][2];
-    u16 unused_70[40][2];
-    WMbssDesc *bssDesc[16];
-    MATHRandContext32 rand;
-    int unused_168;
-    int unused_16C;
-    int unused_170;
-    u16 unused_174;
-    u8 partySelectionResults[2];
-    EasyChatSentence pendingSentence;
-    BOOL sentencePending;
-    TrainerCase *trainerCase;
-    TrainerCase *receivedTrainerCases[2];
-};
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-typedef struct BattleArcade BattleArcade;
 #if defined(SDK_PORT) || defined(NONMATCHING)
 SysTask *ov80_022313C0(BattleArcade *arcade, u16 resumingFromSave);
 #else
 void ov80_022313C0(BattleArcade *arcade, u16 resumingFromSave);
 #endif
 void *Frontier_GetData(BattleFrontier *frontier);
-void ov80_022314A0(BattleArcade *arcade);
+void ov80_022314A0(BattleHall *battleHall);
 
 BOOL FrtCmd_139(FrontierScriptContext *ctx);
 BOOL FrtCmd_140(FrontierScriptContext *ctx);
@@ -1246,8 +814,8 @@ BOOL FrtCmd_140(FrontierScriptContext *ctx) {
 }
 
 BOOL FrtCmd_141(FrontierScriptContext *ctx) {
-    BattleArcade *arcade = Frontier_GetData(ctx->frontierSystem->frontier);
-    ov80_022314A0(arcade);
+    BattleHall *battleHall = Frontier_GetData(ctx->frontierSystem->frontier);
+    ov80_022314A0(battleHall);
 
     return 0;
 }

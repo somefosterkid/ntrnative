@@ -144,3 +144,269 @@ gym-maze2 | ss-gymmaze1 | Pa To:30000 G:14,29 Wf:300 G:14,30 Wf:10 G:13,30 Wf:10
 gym-morty | ss-gymmaze2 | Pa To:30000 G:npc:5 Wf:60 G:npc:1 Wf:100 S | zone 80 10,9 | ss-gymmorty
 # ecru-out (hgr14): the way back out of the gym is one warp token (the beaten gym's planner walks round the pit rectangles by itself); named ecru-out, gym-out is Goldenrod's.
 ecru-out | ss-gymmorty | Pa To:30000 G:warp:78 Wf:60 S | zone 78 376,184 | ss-ecruout
+# r38-a (bth1): Route 38 from Ecruteak's west gate and its first two trainers (the same legs as hg's; the evolution's move question is answered by the pilot, docs/hgss.md hbp2).
+r38-a | ss-ecruout | Pa G:warp:172 G:warp:42 G:npc:4 G:npc:2 S | zone 42 323,162 | ss-r38west
+# r38-chad (bth1): the next trainer along the route.
+r38-chad | ss-r38west | Pa To:30000 G:npc:3 Wf:60 S | zone 42 311,168 | ss-r38chad
+# r38-horton (bth1): the trainer in the corridor at the west end.
+r38-horton | ss-r38chad | Pa To:30000 G:npc:0 Wf:60 S | zone 42 299,162 | ss-r38horton
+# r39-a (hgwA1): Route 39, the scene on the trigger tile.
+r39-a | ss-r38horton | Pa To:30000 G:warp:43 G:trig:0 Wf:60 S | zone 43 278,171 | ss-r39a
+# r39-olivine (hgwA1): Route 39 south to Olivine City, the rival scene at the town edge.
+r39-olivine | ss-r39a | Pa To:30000 G:warp:77 G:trig:0 Wf:60 S | zone 77 272,240 | ss-olivine1
+# olivine-lh-4f (hgwA1): Olivine City, up the Lighthouse (1F to 4F), the scene on the 4F trigger.
+olivine-lh-4f | ss-olivine1 | Pa To:30000 G:warp:115 G:warp:220 G:warp:222 G:warp:223 G:trig:0 Wf:60 S | zone 221 15,3 | ss-lh4f
+# olivine-lh-top (hgwA1): the Lighthouse out the side door, back in on 3F, up to the light room, the talk with the leader.
+olivine-lh-top | ss-lh4f | Pa To:30000 G:warp:222 G:warp:223 G:warp:224 G:warp:225 G:npc:1 Wf:60 S | zone 225 8,9 | ss-lhtop
+# olivine-lh-elev (hgwA1): the Lighthouse elevator down.
+olivine-lh-elev | ss-lhtop | Pa To:30000 G:warp:446 Wf:100 S | zone 446 3,4 | ss-lhelev
+# olivine-lh-down3 (hgwA1): the elevator ride to the ground floor: step onto the exit mat (3,6) and hold Down.
+olivine-lh-down3 | ss-lhelev | Pa To:30000 3,5 Wf:20 3,6 Wf:20 KD:20 Wf:200 S | zone 115 8,5 | ss-lhdown3
+# olivine-r40 (hgwA1): out of the Lighthouse, west across Olivine to Route 40, the trigger tile on the beach.
+olivine-r40 | ss-lhdown3 | Pa To:30000 G:warp:77 G:zone:94 G:trig:0 Wf:100 S | zone 94 255,265 | ss-r40a
+# r40-surf (hgwA1): Route 40 from the beach trigger: surf (F:surf) south to Route 41.
+r40-surf | ss-r40a | Pa To:30000 F:surf G:zone:95 Wf:60 S | zone 95 247,320 | ss-r41a
+# r41-cianwood (hgwA1): across the water of Route 41 to Cianwood City.
+r41-cianwood | ss-r41a | Pa To:60000 G:zone:75 Wf:60 S | zone 75 191,329 | ss-cianwood1
+# cianwood-suicune (hgwA1): the first trigger in Cianwood: the scene with the legendary beast on the shore.
+cianwood-suicune | ss-cianwood1 | Pa To:30000 G:trig:0 Wf:100 S | zone 75 178,334 | ss-ciansuic
+# cian-gym (chk1): the Cianwood Gym (zone 139), a staircase of one-wide terraces. The trainer on the second terrace (uid 3, 7,5) sees the player at 4,5, walks to 5,5 and stays there (the approach resets his movement), which shuts the only way on: win, leave by the door and come back in: the room loads him at his own tile (7,5), flag set, and 4,5 -> 6,5 -> 6,4 is free (the planner walks it). Then the switch b0 (10,2): Pa's A answers its question with the first choice (yes), the winch turns (flag SYS_CIANWOOD_WATERFALL_DISABLE, VAR_BASE 1); the leader (uid 0, 13,10) then fights, hands out the badge and the machine; out by the door.
+cian-gym | ss-ciansuic | Pa To:30000 G:warp:139 Wf:30 G:4,5 Wf:60 G:warp:75 Wf:30 G:warp:139 Wf:30 G:bg:0 Wf:600 G:npc:0 Wf:300 G:warp:75 Wf:60 S | zone 75 172,358 | ss-cianchuck
+# pharmacy (hgwA2): Cianwood's pharmacy (zone 233): the keeper stands behind the counter at 5,5 (the tile in front of him at 5,6 is a wall to the planner): stand at 5,7, face up and talk across it; the medicine for the sick Mon is the key item (FLAG_GOT_SECRETPOTION). Then out of the door: a save facing the keeper would meet him with the load's A press.
+pharmacy | ss-cianchuck | Pa To:30000 G:warp:233 Wf:30 G:5,7 KU:6 Wf:20 Ka:5 Pa Wf:100 G:warp:75 Wf:60 S | zone 75 179,371 | ss-pharm2
+# cian-olivine (hgwA2): back by water: Surf from the Cianwood shore (the field move, as r40-surf), Route 41 (zone 95), Route 40 (zone 94), Olivine (zone 77).
+cian-olivine | ss-pharm2 | Pa To:60000 F:surf G:zone:94 G:zone:77 Wf:60 S | zone 77 256,275 | ss-olivine2
+# lh-potion (hgwA2): up the Lighthouse again: the 4F trigger (16,9; work 0x40a3 == 0 is live again) throws the player out to the exterior as in olivine-lh-4f, so the warps once more (olivine-lh-top's), then the gym leader in the light room: with the SecretPotion in the bag her talk plays the healing scene.
+lh-potion | ss-olivine2 | Pa To:30000 G:warp:115 G:warp:220 G:warp:222 G:warp:223 G:trig:0 Wf:60 G:warp:222 G:warp:223 G:warp:224 G:warp:225 G:npc:1 Wf:200 S | zone 225 7,10 | ss-lhpotion
+# lh-out (hgwA2): the way down as olivine-lh-elev + olivine-lh-down3 (the lift's exit mat needs KD:20), then out of the Lighthouse into Olivine (zone 77): the town's scene row runs on entering (VAR_SCENE_LIGHTHOUSE_JASMINE = 3) and phones (the call needs the B pulse key, as gym-out).
+lh-out | ss-lhpotion | Pa To:30000 G:warp:446 Wf:100 3,5 Wf:20 3,6 Wf:20 KD:20 Wf:200 G:warp:77 Pb Wf:400 S | zone 77 301,264 | ss-lhout
+# oli-gym (hgwA2): the Olivine Gym (zone 138): the trigger at 5,23 (VAR_UNK_410E) is the guide's scene at the entrance, then G:npc:0 walks to the leader at 6,5 (no trainers; the test cheat wins); her talk runs the battle, the badge and TM.
+oli-gym | ss-lhout | Pa To:30000 G:warp:138 Wf:30 G:trig:1 Wf:100 G:npc:0 Wf:100 S | zone 138 6,6 | ss-olgym
+# oli-gym-out (hgwA2): out of the Olivine Gym's door (the player arrives facing south), the end of segment A.
+oli-gym-out | ss-olgym | Pa To:30000 G:warp:77 Wf:60 S | zone 77 269,239 | ss-olgymout
+# back-ecru (hgwB1): from the end of segment A (Olivine, outside the gym) back east to Ecruteak: four warp hops (Route 39, Route 38, the west gatehouse, the city). Route 39's trainers are unbeaten and did not stop the walk.
+back-ecru | ss-olgymout | Pa To:30000 G:warp:43 G:warp:42 G:warp:172 G:warp:78 Wf:30 S | zone 78 358,166 | ss-ecru-a
+# r42-hiker (hgwB1): Ecruteak east gate (zone 132), onto Route 42; the coordinate trigger 0 (work 0x4091 = 0, 1x5 at x 434) brings the hiker, who talks and hands out the Strength machine (item 423); Pa presses through.
+r42-hiker | ss-ecru-a | Pa To:30000 G:warp:132 G:warp:44 G:trig:0 Wf:300 S | zone 44 432,175 | ss-r42hiker-a
+# r42-suicune (hgwB2): the story's next step (VAR_UNK_4092 == 1 since the Cianwood scene): Surf from 441,176 over the lake, the small tree on the only way south (uid 9 at 460,181, F:cut:9 from 460,180) sits on trigger 1's tile; stepping onto 460,181 plays the Suicune / Eusine scene on the shore.
+r42-suicune | ss-r42hiker-a | Pa To:30000 G:441,176 Wf:20 F:surf Wf:60 G:460,180 Wf:20 F:cut:9 Wf:60 G:trig:1 Wf:100 S | zone 44 461,177 | ss-r42suicune-a
+# r42-east (hgwB2): from the beast scene on the middle land, Surf east from 472,177 over the second water to 482,174; one more step lands on the shore (a trainer cannot be talked to from the water), then the three trainers in turn (the test cheat wins).
+r42-east | ss-r42suicune-a | Pa To:30000 G:472,177 Wf:10 F:surf Wf:40 G:482,174 Wf:20 G:483,174 Wf:20 G:npc:0 Wf:100 G:npc:1 Wf:100 G:npc:2 Wf:100 G:500,173 Wf:20 S | zone 44 500,173 | ss-r42east-c
+# mahogany-candy (hgwB2): the matrix edge from Route 42 into zone 87, then trigger 0 (540,176, work 0x407a == 0) brings the man who hands over a gift (flag GOT_RAGECANDYBAR).
+mahogany-candy | ss-r42east-c | Pa To:30000 G:warp:87 G:trig:0 Wf:100 S | zone 87 539,176 | ss-mahogany-a
+# mahogany-r43 (hgwB2): Mahogany's north gatehouse (zone 142) to Route 43 (zone 45), then Route 43's own gatehouse across the road (zone 245; no fee asked) out onto the north half.
+mahogany-r43 | ss-mahogany-a | Pa To:30000 G:warp:142 G:warp:45 G:warp:245 G:warp:45 Wf:30 S | zone 45 537,144 | ss-r43a
+# r43-lake (hgwB2): the atlas walk on from the gatehouse up Route 43 to the lake south shore (zone 88); no trainer stops it.
+r43-lake | ss-r43a | Pa To:30000 G:zone:88 Wf:60 S | zone 88 530,95 | ss-lor-a
+# lor-gyarados (hgwB2): the static red Gyarados (uid 3, script 2, moves about in the water) is met by Surf from 528,79 (arrive facing west for F:surf); G:npc:3 walks up to it and the wild battle runs (the test cheat wins).
+lor-gyarados | ss-lor-a | Pa To:30000 G:529,79 G:528,79 Wf:10 F:surf Wf:40 G:npc:3 Wf:100 G:530,79 Wf:20 S | zone 88 530,79 | ss-lor-d
+# lor-lance (hgwB2): from the water the walk to the shore lands next to uid 8 (script 4) and his talk runs through; the leg ends a few tiles south, clear of the people.
+lor-lance | ss-lor-d | Pa To:30000 G:npc:8 Wf:150 G:531,90 Wf:20 S | zone 88 531,90 | ss-lor-c
+# mahogany-shop (hgwB2): the lake's gatehouses back to Mahogany (zones 45, 142, 87), then the souvenir shop's door (zone 116): its scene-table row 2 (VAR_UNK_40A8 == 1) plays on entering.
+mahogany-shop | ss-lor-c | Pa To:30000 G:warp:45 G:warp:142 G:warp:87 G:warp:116 Wf:200 S | zone 116 5,5 | ss-mshop-a
+mahogany-shop | ss-lor-c | Pa To:30000 G:warp:45 G:warp:142 G:warp:87 G:warp:116 Wf:200 S | zone 116 5,5 | ss-mshop-c
+# hq-b1-grunts (hgwC1): the shop stairs down to the Rocket hideout (zone 247, B1F); the entrance trigger 0 at 44,4 brings two grunts one after the other (two single fights).
+hq-b1-grunts | ss-mshop-c | Pa To:30000 G:warp:247 G:trig:0 Wf:300 S | zone 247 44,4 | ss-hqb1a
+# hq-b1-statue (hgwC1): the statue at BG event 0 (37,21): its question is answered yes by Pa; the five guards walk out of the corridors.
+hq-b1-statue | ss-hqb1a | Pa To:30000 G:bg:0 Wf:300 S | zone 247 36,21 | ss-hqb1b
+# hq-b2-down (hgwC1): B1F to the stairs at 10,29 (zone 248, B2F) by the east side and the bottom corridor (single hops): the planner prefers the room of trap tiles (a trap scene plays a field effect that crashes the port).
+hq-b2-down | ss-hqb1b | Pa To:30000 G:50,22 G:50,29 G:17,29 G:warp:248 Wf:60 S | zone 248 15,25 | ss-hqb2a
+# hq-b3-arrive (hgwC1): B2F east stairs down to B3F (its entry scene sets VAR_UNK_40AC to 1), up and down again: the area init sets 2 on the next load, which arms the rival scene at trigger 0.
+hq-b3-arrive | ss-hqb2a | Pa To:30000 G:warp:249 Wf:100 G:warp:248 Wf:30 G:warp:249 Wf:100 S | zone 249 51,29 | ss-hqb3a
+# hq-b3-grunts (hgwC1): the two trainers of B3F (uid 4 at 38,15, uid 3 at 15,25): the area init sets VAR_UNK_40AC to 2 once both are beaten (on the next load).
+hq-b3-grunts | ss-hqb3a | Pa To:30000 G:npc:4 Wf:100 G:npc:3 Wf:100 S | zone 249 20,25 | ss-hqb3b
+# hq-b3-west (hgwC1): the B3F east region reaches its west part only round by the B2F top corridor: the stairs at 51,4 (stepped on from 50,4), west along the corridor (a trainer in it), the stairs at 10,4 down (the load re-runs the area init: VAR_UNK_40AC becomes 2).
+hq-b3-west | ss-hqb3b | Pa To:30000 G:50,4 KR:8 Wf:60 G:11,4 KL:8 Wf:100 S | zone 249 10,4 | ss-hqb3c
+# hq-b3-rival (hgwC1): B3F west part: trigger 0 at 20,17 (VAR_UNK_40AC == 2) is the rival scene (a fight).
+hq-b3-rival | ss-hqb3c | Pa To:30000 G:trig:0 Wf:300 S | zone 249 20,17 | ss-hqb3d
+# hq-b3-petrel (hgwC1): the two guards in the passage (uid 10, 11) step aside when talked to once both trainers of the area are beaten (the planner still plans round their old tiles: KU walks the passage); then B3F trigger 1 at 23,12: the executive scene and fight, VAR_UNK_40AC becomes 4.
+hq-b3-petrel | ss-hqb3d | Pa To:30000 G:npc:10 Wf:100 KU:30 Wf:20 G:trig:1 Wf:300 S | zone 249 23,12 | ss-hqb3e
+# hq-b2-top (hgwC1): out of the passage (KD: the planner finds no way through the guards old tiles), the west stairs of B3F at 10,4 up to the B2F top corridor; trigger 5 at 11,4 (VAR_UNK_40AC == 4) sets 5.
+hq-b2-top | ss-hqb3e | Pa To:30000 KD:40 Wf:20 G:11,4 KL:8 Wf:60 G:trig:5 Wf:300 S | zone 248 11,4 | ss-hqb2b
+# hq-b3-east (hgwC1): along the B2F top corridor to the east stairs at 51,4 (the arrival is on the stairs tile), then trigger 2 at 50,4 (VAR_UNK_40AC == 5): a scene that sets 6.
+hq-b3-east | ss-hqb2b | Pa To:30000 G:50,4 KR:8 Wf:200 G:trig:2 Wf:300 S | zone 249 50,4 | ss-hqb3g
+# hq-b2-south (hgwC1): B3F east region to its south stairs at 51,29, then B2F trigger 6 at 50,29 (VAR_UNK_40AC == 6): sets 7.
+hq-b2-south | ss-hqb3g | Pa To:30000 G:50,29 KR:8 Wf:60 G:trig:6 Wf:300 S | zone 248 50,29 | ss-hqb2c
+# hq-b2-door (hgwC1): B2F trigger 3 at 29,27 (VAR_UNK_40AC == 7): the scene at the guarded door, sets 8.
+hq-b2-door | ss-hqb2c | Pa To:30000 G:trig:3 Wf:300 S | zone 248 32,27 | ss-hqb2d
+hq-b2-guards | ss-hqb2d | Pa To:30000 G:31,25 KU:20 Wf:20 S | zone 248 26,18 | ss-hqb2e
+# hq-electrodes (hgwC2): the three static Electrodes of B2F, talked to one after the other; the last sets VAR_UNK_40AC to 10 and the hideout is cleared.
+hq-electrodes | ss-hqb2e | Pa To:30000 G:npc:9 G:npc:10 G:npc:11 Wf:60 S | zone 248 30,18 | ss-hqb2f
+# hq-out (hgwC2): B2F down the guards corridor to the stairs, B1F along the bottom row (clear of the trap tiles) to the east door, through the shop, out into Mahogany Town (KD:100 walks the corridor: the planner keeps the guards old tiles).
+hq-out | ss-hqb2f | Pa To:30000 KD:100 Wf:10 G:warp:247 Wf:60 G:17,29 G:50,29 G:warp:116 Wf:30 G:warp:87 Wf:60 S | zone 87 528,175 | ss-hqout
+# pr-gym1 (hgwC2): Mahogany gym: the first room's ice slides (the planner models them) to the door at 3,2.
+pr-gym1 | ss-hqout | Pa To:30000 G:warp:397 Wf:30 G:warp:396 Wf:60 S | zone 396 6,15 | ss-prgym1
+# pr-gym2 (hgwC2): Mahogany gym room 2: the two blocks on the ice are pushed by walking into them (the planner does not model it): G:2,10 then KR slides along row 10 and pushes the first block against the second, stopping at x=6; KU then slides up column 6 to the corridor.
+pr-gym2 | ss-prgym1 | Pa To:30000 G:2,10 KR:100 Wf:20 KU:100 Wf:20 G:warp:140 Wf:60 S | zone 140 5,9 | ss-prgym2
+# pr-badge (hgwC2): Mahogany gym leader room (ice with pushable blocks, solved with a search over the slides): out by the north corridor, then the leader (talk, battle, the badge). KD:30 is the slide down to the floor at 5,17 (a longer hold walks out of the door); G: on the floor tiles, K holds on the ice.
+pr-badge | ss-prgym2 | Pa To:30000 KD:30 Wf:20 G:6,17 Wf:10 KU:100 Wf:20 KD:12 Wf:20 G:5,17 Wf:10 KU:100 Wf:20 KL:3 Wf:60 KD:100 Wf:20 KR:100 Wf:20 KU:100 Wf:20 G:npc:0 Wf:60 S | zone 140 7,5 | ss-prbadge
+# pr-out (hgwC2): Out of the gym (a phone call plays on entering, so Pb: the pulse key is B after a call) (the planner finds the way back over the ice); entering Mahogany Town runs the scene table row for the fourth badge (the Rocket takeover starts).
+pr-out | ss-prbadge | Pa To:30000 G:warp:396 Wf:30 G:warp:397 Wf:30 G:warp:87 Pb Wf:400 S | zone 87 523,184 | ss-prout
+# r42-west (hgwC3): Route 42 back west over both ponds
+r42-west | ss-prout | Pa To:30000 G:500,173 G:483,174 Wf:10 F:surf Wf:40 G:472,177 G:460,180 Wf:20 F:surf Wf:40 G:441,176 Wf:20 S | zone 44 441,176 | ss-r42west
+# r37-back (hgwC3): from Route 42's west end back through Ecruteak and down Routes 37 / 36 to the west end of 36 (the chain's road reversed)
+r37-back | ss-r42west | Pa To:30000 G:warp:132 Wf:20 G:warp:78 Wf:30 G:392,186 G:392,194 G:392,208 G:394,222 G:407,236 G:414,248 G:399,249 G:374,237 Wf:10 S | zone 104 10,7 | ss-r36back
+# park-back (hgwC3): Route 36 west gate, across the National Park, Route 35 south and the gatehouse into Goldenrod (the chain's road reversed)
+park-back | ss-r36back | Pa To:30000 G:warp:96 Wf:30 G:51,58 G:51,66 G:51,76 G:warp:102 Wf:30 G:warp:39 Wf:30 G:362,271 G:365,284 G:374,290 G:374,303 G:360,304 G:warp:101 Wf:30 G:warp:76 Wf:30 S | zone 76 358,326 | ss-goldback
+# gold-tunnel (hgwC3): Goldenrod: into the Underground and the Tunnel B1F scene of the takeover (trigger 0 at 15,7: VAR_SCENE_ROCKET_TAKEOVER 2 -> 3)
+gold-tunnel | ss-goldback | Pa To:30000 G:warp:118 Wf:30 G:warp:199 Wf:30 G:trig:0 Wf:300 S | zone 199 15,6 | ss-goldtunnel
+# tower-in (hgwC3): Goldenrod: out of the Underground and into the Radio Tower's 1F: a talk to the guard at the stairs moves him aside, then the scene on trigger 0 (23,5)
+tower-in | ss-goldtunnel | Pa To:30000 G:warp:118 Wf:30 G:warp:76 Wf:30 G:warp:112 Wf:30 G:npc:6 Wf:100 G:trig:0 Wf:300 S | zone 112 22,5 | ss-towerin
+# tower-3f (hgwC3): Radio Tower 3F: the talk to the first of the two guards in the east corridor
+tower-3f | ss-towerin | Pa To:30000 G:warp:186 Wf:30 G:warp:187 Wf:30 G:npc:7 Wf:100 S | zone 187 23,12 | ss-tower3f
+# tower-key (hgwC3): Radio Tower 5F west room: the talk that hands over the basement key (VAR_SCENE_ROCKET_TAKEOVER 4)
+tower-key | ss-tower3f | Pa To:30000 G:warp:188 Wf:30 G:warp:189 Wf:30 G:npc:0 Wf:200 S | zone 189 4,13 | ss-towerkey
+# tunnel-door (hgwC3): Down from the tower to the Tunnel B1F: the basement key opens the barrier at 25,30
+tunnel-door | ss-towerkey | Pa To:30000 G:warp:188 Wf:30 G:warp:187 Wf:30 G:warp:186 Wf:30 G:warp:112 Wf:30 G:warp:76 Wf:30 G:warp:118 Wf:30 G:warp:199 Wf:30 G:npc:11 Wf:100 S | zone 199 25,31 | ss-tunneldoor
+# warehouse-key (hgwC3): Tunnel 1F east side, B2F: the three switches (bg 0, 1, 2; each toggles shutters, all three together open a way to the south corridor; the planner calls the corridor unreachable past a trainer, so KR:90 walks it) and the warehouse: the talk that hands over the card key
+warehouse-key | ss-tunneldoor | Pa To:30000 G:warp:118 Wf:30 G:warp:201 Wf:30 G:bg:0 Wf:60 G:bg:1 Wf:60 G:bg:2 Wf:60 G:10,16 KR:90 Wf:100 G:26,15 G:warp:202 Wf:30 G:npc:3 Wf:200 S | zone 202 20,12 | ss-whkey
+# tunnel-up (hgwC3): Warehouse back to B2F: the gate lever (23,14) opens the shutters, KU walks through them (the planner does not see them open), up the stairs to Tunnel 1F
+tunnel-up | ss-whkey | Pa To:30000 G:warp:201 Wf:30 G:bg:3 Wf:100 G:22,15 KU:60 Wf:20 G:warp:118 Wf:30 S | zone 118 25,3 | ss-tunnelup
+# tower-east (hgwC3): Out of the Underground to the street, back up the Radio Tower to 3F: with the card key the corridor guards step aside; the east stairs of 3F and 4F
+tower-east | ss-tunnelup | Pa To:30000 G:warp:199 Wf:30 G:10,31 G:4,34 G:warp:118 Wf:30 G:warp:76 Wf:30 G:warp:112 Wf:30 G:warp:186 Wf:30 G:warp:187 Wf:30 G:npc:7 Wf:100 G:warp:188 Wf:60 G:warp:189 Wf:60 S | zone 189 19,5 | ss-tower5e
+# tower-lift (hgwC3): Radio Tower 5F east: the door to the lift, onto its exit mat (the walk onto the mat alone does not take the dynamic warp: hold Down)
+tower-lift | ss-tower5e | Pa To:30000 G:warp:447 Wf:60 3,5 Wf:20 3,6 Wf:20 KD:20 Wf:200 S | zone 190 8,13 | ss-towerlift
+# tower-exec (hgwC3): Radio Tower observation deck: the executive's battle and the scene after it (VAR_SCENE_ROCKET_TAKEOVER 5, FLAG_BEAT_RADIO_TOWER_ROCKETS)
+tower-exec | ss-towerlift | Pa To:30000 G:npc:0 Wf:300 S | zone 190 9,3 | ss-towerexec
+tower-out | ss-towerexec | Pa To:30000 G:warp:447 Wf:60 3,5 Wf:20 3,6 Wf:20 KD:20 Wf:200 G:warp:188 Wf:30 G:warp:187 Wf:30 G:warp:186 Wf:30 G:warp:112 Wf:30 G:warp:76 Wf:30 S | zone 76 342,350 | ss-towerout
+to-ecruteak | ss-towerout | Pa To:30000 G:warp:101 Wf:30 G:warp:39 Wf:30 G:warp:102 Wf:30 G:warp:96 Wf:30 G:warp:104 Wf:30 G:zone:78 Wf:30 S | zone 78 391,191 | ss-toecru
+r42-fwd | ss-toecru | Pa To:30000 G:warp:132 Wf:30 G:warp:44 Wf:30 G:441,176 Wf:20 F:surf Wf:60 G:460,180 Wf:20 G:472,177 Wf:10 F:surf Wf:40 G:482,174 Wf:20 G:483,174 Wf:20 G:500,173 Wf:20 G:zone:87 Wf:30 G:541,176 Wf:20 S | zone 87 541,176 | ss-r42mah
+# Segment D (hgwD1/D2/D3), appended after the stitch leg r42-fwd: the first leg starts from its end save.
+r44 | ss-r42mah | Pa To:30000 G:warp:120 Wf:30 S | zone 120 11,58 | ss-sd-ip1f
+ip1f | ss-sd-ip1f | Pa To:30000 G:npc:1 Pa Wf:30 G:npc:0 Pa Wf:60 G:warp:237 Wf:30 S | zone 237 6,22 | ss-sd-ipb1
+ipb1 | ss-sd-ipb1 | Pa To:30000 G:6,18 G:5,18 G:5,16 G:4,16 G:4,5 G:8,5 G:8,7 G:9,7 G:9,9 G:10,9 G:10,12 G:11,12 G:11,14 G:10,14 F:strength:0:0:4 Wf:30 G:10,12 G:11,12 G:11,13 G:14,13 G:14,21 G:15,21 G:15,22 G:23,22 G:23,19 G:20,19 G:20,17 G:19,17 G:19,12 G:20,12 G:20,8 G:17,8 G:17,6 G:11,6 G:11,7 G:9,7 G:9,9 F:push:0:3:1 Wf:30 G:9,7 G:11,7 G:11,8 KD:20 K0:300 G:11,6 G:15,6 G:15,8 G:19,8 G:19,7 G:20,7 G:20,6 G:23,6 G:23,8 G:25,8 Wf:60 S | zone 238 26,12 | ss-sd-ipb2
+ipb2 | ss-sd-ipb2 | Pa To:30000 G:warp:239 Wf:30 G:24,12 Wf:30 KU:6 Wf:90 S | zone 238 50,4 | ss-sd-ipb3
+ipexit | ss-sd-ipb3 | Pa To:30000 G:warp:237 G:warp:120 G:npc:2 Pa Wf:60 G:warp:89 Wf:30 S | zone 89 697,145 | ss-sd-blk
+blk-gym1 | ss-sd-blk | Pa To:30000 G:warp:141 Wf:60 G:trig:3 Wf:120 G:12,75 Wf:60 G:8,75 Wf:60 G:9,75 G:8,75 Wf:60 G:9,75 Wf:60 G:14,74 G:12,74 G:12,65 G:7,65 G:7,59 G:8,59 G:8,57 G:9,57 Wf:60 G:9,54 Wf:60 G:10,54 Wf:60 G:13,54 Wf:60 G:14,54 G:13,54 Wf:60 G:14,54 Wf:60 S | zone 141 18,54 | ss-sd-gym1
+blk-gym2 | ss-sd-gym1 | Pa To:30000 G:18,57 G:21,57 G:21,53 G:20,53 G:20,51 G:19,51 G:19,47 G:18,47 G:18,45 G:16,45 G:16,42 G:14,42 G:14,39 G:13,39 G:13,32 Wf:60 G:9,32 Wf:60 G:10,32 G:9,32 Wf:60 G:10,32 Wf:60 G:14,32 Wf:60 G:14,31 Wf:60 G:15,26 G:14,26 Wf:60 G:15,21 G:14,21 Wf:60 G:14,17 Wf:60 G:15,17 Wf:60 G:19,17 Wf:60 G:19,16 Wf:60 G:20,11 G:19,11 Wf:60 G:12,6 G:12,4 Wf:30 S | zone 141 12,4 | ss-sd-gym2
+blk-gym3 | ss-sd-gym2 | Pa To:30000 G:npc:0 Wf:120 Pa Wf:60 S | zone 141 12,4 | ss-sd-gym3
+blk-gym-out | ss-sd-gym3 | Pa To:30000 G:trig:0 Wf:60 G:warp:89 Wf:60 S | zone 89 668,152 | ss-sd-gymout
+blk-den-in | ss-sd-gymout | Pa To:30000 F:surf Wf:30 G:warp:125 Wf:60 G:warp:253 Wf:60 S | zone 253 28,7 | ss-sd-den1
+blk-den-whirl | ss-sd-den1 | Pa To:30000 F:surf Wf:30 F:whirlpool Wf:60 G:28,51 Wf:30 S | zone 253 28,51 | ss-sd-den2
+blk-shrine | ss-sd-den2 | Pa To:30000 G:warp:288 Pl:1 Pl:1 Pl:2 Pl:1 Pl:2 Wf:300 S | zone 288 6,11 | ss-sd-shrine
+blk-den-clair | ss-sd-shrine | Pa To:30000 G:warp:253 Wf:60 F:surf Wf:30 F:whirlpool Wf:60 G:trig:0 Wf:300 S | zone 253 26,14 | ss-sd-den3
+blk-den-out | ss-sd-den3 | Pa To:30000 G:warp:125 Wf:30 G:warp:89 Pb Wf:300 S | zone 89 672,133 | ss-sd-blk2
+blk-r45 | ss-sd-blk2 | Pa To:30000 F:surf Wf:30 G:zone:47 Wf:60 S | zone 47 664,192 | ss-sd-r45a
+d3-r45 | ss-sd-r45a | Pa To:30000 G:zone:48 Wf:60 S | zone 48 639,330 | ss-sd-r46a
+d3-r46 | ss-sd-r46a | Pa To:30000 G:zone:33 Wf:60 S | zone 33 626,390 | ss-sd-r29a
+d3-elm | ss-sd-r29a | Pa To:30000 G:zone:61 Wf:200 Pa Wf:60 S | zone 61 4,7 | ss-sd-elm
+d3-nb | ss-sd-elm | Pa To:30000 G:zone:60 Wf:30 G:trig:3 Wf:100 Pa Wf:100 S | zone 60 698,398 | ss-sd-nb
+d3-r30 | ss-sd-nb | Pa To:30000 G:zone:33 Wf:30 F:cut:9 Wf:30 G:zone:67 Wf:30 G:zone:34 Wf:30 F:cut:11 Wf:60 S | zone 34 553,356 | ss-sd-r30a
+e1-r36 | ss-sd-r30a | Pa To:30000 G:warp:35 Wf:30 G:warp:97 Wf:30 G:warp:73 Wf:30 G:warp:149 Wf:30 G:warp:40 Wf:30 G:445,246 Wf:30 S | zone 40 445,246 | ss-sd-r36a
+e1-ecr | ss-sd-r36a | Pa To:30000 G:warp:41 Wf:30 G:warp:78 Wf:30 G:trig:0 Wf:200 Pa Wf:100 Pa Wf:100 S | zone 78 397,176 | ss-sd-ecr1
+e1-dance | ss-sd-ecr1 | Pa To:30000 G:warp:86 Wf:300 (Pa Wf:60)*25 Wf:200 S | zone 86 7,7 | ss-sd-dance1
+e1-gate2 | ss-sd-dance1 | Pa To:30000 G:warp:78 Wf:30 G:warp:83 Wf:60 G:npc:0 Wf:60 (Pa Wf:60)*12 Wf:100 KU:40 Wf:30 S | zone 83 15,3 | ss-sd-gate2
+e1-bt1 | ss-sd-gate2 | Pa To:30000 G:warp:216 Wf:30 G:warp:6 Wf:30 G:warp:111 Wf:60 S | zone 111 15,26 | ss-sd-bt1
+s1-olv | ss-sd-bt1 | Pa To:30000 G:zone:83 Wf:60 G:npc:0 Wf:60 (Pa Wf:60)*6 Wf:60 KD:30 Wf:30 G:zone:77 Wf:30 S | zone 77 278,224 | ss-sd-olv1
+s1-r40 | ss-sd-olv1 | Pa To:30000 G:warp:94 Wf:60 G:trig:0 Wf:60 (Pa Wf:60)*8 Wf:100 S | zone 94 255,265 | ss-sd-r40a
+s1-r41 | ss-sd-r40a | Pa To:30000 F:surf Wf:60 G:zone:95 G:248,320 Wf:60 S | zone 95 248,320 | ss-sd-r41a
+s1-wi1 | ss-sd-r41a | Pa To:30000 G:217,332 Wf:30 F:whirlpool:217,332:2 Wf:100 G:warp:121 Wf:60 S | zone 121 11,20 | ss-sd-wi1
+# w3-wi1 (wi3): the east island of Whirl Islands lies in a water pocket that only the whirlpool at 247-249,346-348 opens: cross it northward from 248,349, then the island door 237,340
+w3-wi1 | ss-sd-r41a | Pa To:30000 G:248,349 Wf:20 F:whirlpool:248,349:0 Wf:100 G:warp:121 Wf:60 S W30 | zone 121 37,25 | ss-sd-w3a
+# w3-wi2 (wi3): 1F ledges down to the door 56,9 (B1F 73,8), then B1F's door 54,43 to B2F's Lugia half
+w3-wi2 | ss-sd-w3a | Pa To:30000 G:56,9 Wf:60 G:54,43 Wf:60 S W30 | zone 243 32,15 | ss-sd-w3b
+# w3-wi3 (wi3): the B2F actor uid 0 (36,30) blocks the only ramp; with flag 0x94 (the wing) his talk sets flag 0x106 and the zone's init script moves him to 34,29 on the next entry: out to B1F and back
+w3-wi3 | ss-sd-w3b | Pa To:30000 G:npc:0 Wf:30 Pa Wf:60 Pa Wf:60 Pa Wf:60 Pa Wf:60 G:warp:242 Wf:60 G:warp:243 Wf:60 S W30 | zone 243 32,15 | ss-sd-w3c
+# w3-wi4 (wi3): the ramp down from 36,30 zig-zags to the lower floor; G: says unreachable because the planner blocks the moved guard's previous tile 36,30 (MapObject XPrev keeps his spawn tile after MovePersonFacing; the game lets the player pass), so key holds; walls end each hold; the door 31,43 is entered from 31,44 (up)
+w3-wi4 | ss-sd-w3c | Pa To:30000 G:33,30 Wf:10 KR:48 Wf:8 KD:32 Wf:8 KL:80 Wf:8 KD:32 Wf:8 KR:144 Wf:8 KD:32 Wf:8 KL:144 Wf:8 KD:32 Wf:8 KR:96 Wf:8 KD:32 Wf:8 KL:160 Wf:8 KD:32 Wf:8 KR:160 Wf:8 KD:16 Wf:8 G:31,44 Wf:8 KU:16 Wf:60 S W30 | zone 244 16,38 | ss-sd-w3d
+# w3-lugia (wi3): trigger 0 (16,36, work 0x40fa == 1) plays the Kimono Girls' scene and shows Lugia; the dancers' previous tiles block the planner (as in w3-wi4), so KU/KL out of the row, then G to the shore, Surf, KU to Lugia (16,17) and the wild battle (test cheat): flag 0x109, work 0x4081 = 3
+w3-lugia | ss-sd-w3d | Pa To:30000 G:16,36 Wf:600 (Pa Wf:60)*6 KU:8 Wf:8 KL:40 Wf:8 G:16,23 Wf:8 F:surf:16,23:0 Wf:60 KU:30 Wf:8 G:npc:5 Wf:600 (Pa Wf:60)*15 Wf:300 S W30 | zone 244 16,18 | ss-sd-w3e
+# s3-a1 (hgwS3): Lugia's cave back to the shore (the dancers' old tiles block the planner: K holds around them), the B2F ramp up (the guard's old tile 36,30: KU hold), door 32,14 to B1F
+s3-a1 | ss-sd-w3e | Pa To:30000 F:surf Wf:30 G:16,23 Wf:8 KD:60 Wf:10 KD:60 Wf:10 G:14,28 Wf:8 G:14,32 Wf:8 KR:4 Wf:8 KD:30 Wf:8 G:16,34 Wf:8 G:warp:243 Wf:60 G:31,40 Wf:8 G:36,38 Wf:8 G:36,34 Wf:8 G:36,31 Wf:8 KU:12 Wf:8 G:36,22 Wf:8 G:warp:242 Wf:60 S W30 | zone 242 54,42 | ss-sd-s3a
+# s4-a1 (hgwS4): out of Whirl Islands: B1F's SW door (29,54) to 1F and the Route 41 islet, whose north tip touches the bay (Surf from 216,363); the bay is plugged by the whirlpool at 203-205,360-362: Whirlpool from 206,361 facing west, then the sea north to Route 40 (the pond south and the lagoon west of the islet are sealed; the B1F boulder corridor is a dead end)
+s4-a1 | ss-sd-s3a | Pa To:30000 G:warp:121 Wf:60 G:warp:95 Wf:60 G:216,363 Wf:8 KU:8 Wf:8 F:surf Wf:30 G:207,361 Wf:8 KL:8 Wf:8 F:whirlpool:206,361:2 Wf:100 G:zone:94 Wf:60 S W30 | zone 94 228,319 | ss-sd-s4a
+# s4-a2 (hgwS4): Route 40 by water to Olivine City (G:zone:77)
+s4-a2 | ss-sd-s4a | Pa To:30000 G:zone:77 Wf:60 S W30 | zone 77 256,275 | ss-sd-s4b
+s5-a1 | ss-sd-s4b | Pa To:30000 G:warp:43 Wf:30 G:zone:78 Wf:30 G:warp:83 Wf:30 G:npc:0 (Pa Wf:30)*8 Wf:30 G:zone:6 Wf:30 S | zone 6 9,9 | ss-sd-s5a
+s5-a2 | ss-sd-s5a | Pa To:30000 G:warp:216 Wf:30 G:warp:83 Wf:30 G:npc:0 (Pa Wf:30)*8 Wf:30 G:warp:78 Wf:30 G:zone:73 Wf:60 S | zone 73 454,246 | ss-sd-s5b
+s5-a3 | ss-sd-s5b | Pa To:30000 G:warp:97 Wf:60 (Pa Wf:60)*4 G:warp:35 Wf:60 S | zone 35 518,269 | ss-sd-s5c
+s5-a4 | ss-sd-s5c | Pa To:30000 G:552,290 Wf:10 G:568,304 Wf:10 G:569,312 Wf:10 G:566,321 Wf:10 G:566,329 Wf:10 G:559,335 Wf:10 G:warp:67 Wf:30 G:zone:33 Wf:30 G:zone:60 Wf:60 S | zone 60 672,402 | ss-sd-s5d
+s5-a5 | ss-sd-s5d | Pa To:30000 G:699,400 Wf:20 F:surf Wf:60 KR:120 Wf:30 S | zone 31 712,400 | ss-sd-s5e
+s5-a6 | ss-sd-s5e | Pa To:30000 G:trig:0 Wf:60 (Pa Wf:60)*10 Wf:100 S | zone 31 734,402 | ss-sd-s5f
+s5-b1 | ss-sd-s5f | Pa To:30000 G:warp:126 Wf:60 KU:3 F:surf G:28,14 F:waterfall Wf:20 KU:3 F:surf G:38,11 KD:4 KD:2 F:surf Wf:20 G:45,19 Wf:30 G:45,20 Wf:60 S | zone 31 755,395 | ss-sd-s5g
+s5-b2 | ss-sd-s5g | Pa To:30000 G:npc:1 (Pa Wf:30)*8 Wf:60 KR:3 F:surf G:775,399 (Pa Wf:30)*8 G:802,397 (Pa Wf:30)*8 G:894,398 Wf:60 S | zone 31 894,398 | ss-sd-s5h
+s6-a1 | ss-sd-s5h | Pa To:30000 G:897,403 Wf:10 G:npc:0 (Pa Wf:30)*8 Wf:30 G:917,386 Wf:30 G:924,353 Wf:30 S | zone 30 924,353 | ss-sd-s6a
+s6-a2 | ss-sd-s6a | Pa To:30000 G:npc:1 (Pa Wf:30)*8 Wf:30 G:npc:2 (Pa Wf:30)*8 Wf:30 G:npc:3 (Pa Wf:30)*8 Wf:30 G:npc:4 (Pa Wf:30)*8 Wf:30 G:npc:5 (Pa Wf:30)*8 Wf:30 G:item:6 (Pa Wf:30)*3 Wf:30 S | zone 30 910,315 | ss-sd-s6b
+s6-a3 | ss-sd-s6b | Pa To:30000 G:warp:299 Wf:60 G:trig:0 (Pa Wf:30)*10 Wf:30 S | zone 299 11,16 | ss-sd-s6c
+s6-b1 | ss-sd-s6c | Pa To:30000 G:warp:124 Wf:60 F:strength:3:U:1 Wf:60 KU:1 Wf:10 KL:2 Wf:10 G:item:2 (Pa Wf:30)*3 Wf:20 G:39,38 Wf:10 G:36,38 G:33,36 G:33,31 G:28,29 G:21,29 G:20,20 G:20,16 G:20,12 G:warp:178 Wf:60 S | zone 178 7,30 | ss-sd-s6d
+s6-b2 | ss-sd-s6d | Pa To:30000 G:33,31 Wf:10 G:warp:179 Wf:30 G:trig:1 (Pa Wf:30)*3 Wf:60 F:strength:4:L:2 Wf:40 G:56,22 Wf:60 S | zone 179 54,21 | ss-sd-s6e
+s6-b3 | ss-sd-s6e | Pa To:30000 G:trig:2 (Pa Wf:30)*3 Wf:60 G:warp:179 Wf:60 G:trig:0 (Pa Wf:30)*14 Wf:30 S | zone 179 37,22 | ss-sd-s6f
+s6-b4 | ss-sd-s6f | Pa To:30000 G:38,15 Wf:10 KU:20 Wf:60 G:912,216 Wf:30 S | zone 58 912,216 | ss-sd-s6g
+s6-c1 | ss-sd-s6g | Pa To:20000 G:warp:300 Wf:120 G:npc:8 Pa Wf:120 KU:12 Wf:30 G:warp:301 Wf:300 S | zone 301 6,16 | ss-sd-s6h
+s6-c2 | ss-sd-s6h | Pa To:30000 G:npc:0 (Pa Wf:30)*14 Wf:60 G:warp:302 Wf:300 S | zone 302 6,16 | ss-sd-s6i
+s6-c3 | ss-sd-s6i | Pa To:30000 G:npc:0 (Pa Wf:30)*14 Wf:60 G:warp:303 Wf:300 S | zone 303 6,16 | ss-sd-s6j
+s6-c4 | ss-sd-s6j | Pa To:30000 G:npc:0 (Pa Wf:30)*14 Wf:60 G:warp:304 Wf:300 S | zone 304 6,16 | ss-sd-s6k
+s6-c5 | ss-sd-s6k | Pa To:30000 G:npc:0 (Pa Wf:30)*14 Wf:60 G:warp:305 Wf:300 S | zone 305 6,22 | ss-sd-s6l
+s6-c6 | ss-sd-s6l | Pa To:30000 G:trig:0 To:100000 Wr To:30000 Mz:64 Wf:30 S | zone 64 6,6 | ss-sd-s6m
+s6-c7 | ss-sd-s6m | Pa To:30000 G:warp:63 Wf:60 (Pa Wf:30)*8 Wf:60 S | zone 63 3,3 | ss-sd-s6n
+# CHEAT (owner OK 11-30): Fly user (a Pidgey, the real HM02 from the bag)
+s7-fly | ss-sd-s6n | Pa X:mon:16:10 F:teach:421:2 Wf:30 S | zone 63 3,3 | ss-sd-s7a
+s7-ticket | ss-sd-s7a | Pa To:30000 G:warp:60 G:warp:61 G:npc:0 (Pa Wf:30)*14 Wf:60 S | zone 61 5,5 | ss-sd-s7b
+s7-flyoliv | ss-sd-s7b | Pa To:30000 G:warp:60 Wf:60 F:fly:77 Wf:60 S | zone 77 272,258 | ss-sd-s7c
+s7-port | ss-sd-s7c | Pa To:30000 G:warp:240 Wf:60 (Pa Wf:30)*14 Wf:60 S | zone 240 7,6 | ss-sd-s7d
+s7-board | ss-sd-s7d | Pa To:30000 G:npc:0 (Pa Wf:30)*14 Wf:60 S | zone 240 7,10 | ss-sd-s7e
+s7-ship1 | ss-sd-s7e | Pa To:30000 G:warp:330 Wf:60 (Pa Wf:30)*6 Wf:60 S | zone 330 16,16 | ss-sd-s7f
+s7-ship2 | ss-sd-s7f | Pa To:30000 G:npc:0 (Pa Wf:30)*8 Wf:60 G:warp:307 Wf:60 (Pa Wf:30)*6 Wf:60 S | zone 307 24,15 | ss-sd-s7g
+s7-ship3 | ss-sd-s7g | Pa To:30000 G:trig:0 Wf:60 (Pa Wf:30)*10 Wf:60 S | zone 307 24,14 | ss-sd-s7h
+s7-ship4 | ss-sd-s7h | Pa To:30000 G:warp:329 Wf:60 G:trig:0 Wf:60 (Pa Wf:30)*10 Wf:60 KD:6 Wf:20 G:33,18 Wf:10 G:24,3 Wf:60 S | zone 307 24,3 | ss-sd-s7i
+s7-ship5 | ss-sd-s7i | To:30000 G:warp:309 Wf:60 G:npc:0 (Pa Wf:30)*10 Wf:60 S | zone 309 9,10 | ss-sd-s7j
+s7-ship6 | ss-sd-s7j | To:30000 G:warp:307 G:warp:329 Wf:60 G:42,9 KU:20 Wf:60 G:warp:308 Wf:60 G:npc:1 (Pa Wf:30)*14 Wf:60 S | zone 308 11,4 | ss-sd-s7k
+s7-ship7 | ss-sd-s7k | To:30000 G:warp:307 G:warp:329 Wf:60 G:npc:0 (Pa Wf:30)*14 Wf:60 S | zone 328 9,10 | ss-sd-s7l
+s7-ship8 | ss-sd-s7l | To:30000 G:warp:307 Wf:60 G:npc:1 (Pa Wf:30)*14 Wf:60 S | zone 307 24,16 | ss-sd-s7m
+s7-ship9 | ss-sd-s7m | To:30000 G:warp:387 Wf:60 (Pa Wf:30)*8 Wf:60 S | zone 387 23,21 | ss-sd-s7n
+s7-ship10 | ss-sd-s7n | To:30000 G:warp:386 Wf:60 G:npc:0 (Pa Wf:30)*14 Wf:60 S | zone 386 7,6 | ss-sd-s7o
+s7-verm | ss-sd-s7o | To:30000 G:warp:54 Wf:60 (Pa Wf:30)*6 Wf:60 S | zone 54 1309,340 | ss-sd-s7p
+s7-vcut | ss-sd-s7p | To:30000 F:cut:11 Wf:60 S | zone 54 1301,318 | ss-sd-s7q
+s7-vgym | ss-sd-s7q | To:30000 G:warp:365 Wf:60 (Pa Wf:30)*6 Wf:60 S | zone 365 6,22 | ss-sd-s7r
+s8-cans | ss-sd-s7r | To:30000 G:cans G:6,21 Wf:60 S | zone 365 6,21 | ss-sd-s8a
+s8-surge | ss-sd-s8a | To:30000 G:npc:9 (Pa Wf:30)*30 Wf:60 S | zone 365 7,4 | ss-sd-s8b
+s8-saffron | ss-sd-s8b | To:40000 G:warp:54 F:cut:11 Wf:60 G:1306,292 G:1306,262 G:warp:389 G:warp:59 Wf:60 (Pa Wf:30)*4 S | zone 59 1300,253 | ss-sd-s8c
+s8-sgymdoor | ss-sd-s8c | To:30000 G:warp:410 Wf:60 (Pa Wf:30)*3 S | zone 410 15,28 | ss-sd-s8d
+s8-sgympad | ss-sd-s8d | To:30000 G:18,22 Wf:30 G:28,22 Wf:30 G:28,16 Wf:30 G:2,16 Wf:30 G:8,4 Wf:30 S | zone 410 17,4 | ss-sd-s8e
+s8-sgympad2 | ss-sd-s8e | To:30000 G:17,7 Wf:30 G:2,22 Wf:30 G:28,4 Wf:30 G:22,25 Wf:30 G:8,25 Wf:30 G:8,13 Wf:30 G:13,4 Wf:30 G:22,13 Wf:30 G:22,7 Wf:30 G:2,7 Wf:30 S | zone 410 18,17 | ss-sd-s8f
+s8-sabrina | ss-sd-s8f | To:30000 G:npc:5 (Pa Wf:30)*30 Wf:60 S | zone 410 15,14 | ss-sd-s8g
+s8-sgymback | ss-sd-s8g | To:30000 G:18,17 Wf:30 G:2,4 Wf:30 G:22,4 Wf:30 G:22,16 Wf:30 G:13,7 Wf:30 G:8,16 Wf:30 G:8,22 Wf:30 S | zone 410 22,25 | ss-sd-s8h
+s8-sgymout | ss-sd-s8h | To:30000 G:22,22 Wf:30 G:28,7 Wf:30 G:2,25 Wf:30 G:17,4 Wf:30 G:8,7 Wf:30 G:2,13 Wf:30 G:28,13 Wf:30 G:28,25 Wf:30 G:warp:59 Wf:60 S | zone 59 1328,205 | ss-sd-s8i
+s8-cerulean | ss-sd-s8i | To:40000 G:warp:391 G:warp:13 G:1300,158 Wf:60 G:warp:427 Wf:60 (Pa Wf:30)*3 S | zone 427 10,25 | ss-sd-s8j
+s9-celadon | ss-sd-s8i | To:60000 G:warp:59 G:warp:493 G:warp:15 G:1248,240 Wf:30 G:1240,240 Wf:30 G:1227,266 Wf:30 F:cut:11 Wf:60 G:warp:395 Wf:60 S | zone 395 7,46 | ss-sd-s9a
+s9-erika | ss-sd-s9a | To:30000 F:cut:0 Wf:60 G:npc:4 (Pa Wf:30)*3 Wf:30 G:npc:3 (Pa Wf:30)*3 G:npc:5 (Pa Wf:30)*3 G:npc:7 (Pa Wf:30)*3 G:npc:6 (Pa Wf:30)*3 F:cut:1 Wf:60 F:cut:2 Wf:60 G:npc:8 (Pa Wf:30)*30 Wf:60 S | zone 395 7,4 | ss-sd-s9b
+s9-tocerulean | ss-sd-s9b | To:60000 G:warp:55 Wf:60 G:1227,268 Wf:20 F:cut:11 Wf:60 G:1230,262 Wf:20 G:1249,240 Wf:30 G:warp:493 G:warp:59 Wf:30 G:warp:391 G:warp:13 G:1300,158 Wf:60 S | zone 52 1300,158 | ss-sd-s9c
+s9-plant | ss-sd-s9c | To:40000 G:1343,131 Wf:20 G:1346,131 Wf:30 F:cut:12 Wf:60 G:1429,157 Wf:30 F:surf Wf:60 G:1435,150 Wf:20 G:1435,165 Wf:20 G:1435,180 Wf:20 G:1435,187 Wf:20 G:1423,186 Wf:20 G:1423,184 Wf:90 S | zone 489 7,20 | ss-sd-s9d
+s9-manager | ss-sd-s9d | To:30000 G:npc:6 (Pa Wf:30)*12 Wf:30 G:trig:0 Wf:60 S | zone 489 14,15 | ss-sd-s9e
+s9-backgym | ss-sd-s9e | To:50000 G:warp:18 Wf:60 F:surf Wf:60 G:1435,187 Wf:20 G:1435,165 Wf:20 G:1435,150 Wf:20 G:1429,157 Wf:20 G:1428,150 Wf:20 F:cut:12 Wf:60 G:1346,131 Wf:30 G:1343,131 Wf:30 G:warp:427 Wf:60 (Pa Wf:30)*4 S | zone 427 9,25 | ss-sd-s9f
+s9-rocket | ss-sd-s9f | To:40000 G:warp:52 Wf:30 G:warp:28 Wf:30 G:npc:2 (Pa Wf:30)*20 Wf:60 S | zone 28 1327,81 | ss-sd-s9g
+s9-part | ss-sd-s9g | To:40000 G:warp:52 Wf:30 G:warp:427 Wf:60 G:npc:8 (Pa Wf:30)*8 Wf:60 S | zone 427 3,9 | ss-sd-s9h
+s9-restore | ss-sd-s9h | To:50000 G:warp:52 Wf:30 G:1343,131 Wf:20 G:1346,131 Wf:30 F:cut:12 Wf:60 G:1429,157 Wf:30 F:surf Wf:60 G:1435,150 Wf:20 G:1435,165 Wf:20 G:1435,180 Wf:20 G:1435,187 Wf:20 G:1423,186 Wf:20 G:1423,184 Wf:90 G:npc:6 (Pa Wf:30)*20 Wf:60 S | zone 467 13,7 | ss-sd-s9i
+s9-tocer2 | ss-sd-s9i | To:50000 G:warp:18 Wf:60 F:surf Wf:60 G:1435,187 Wf:20 G:1435,165 Wf:20 G:1435,150 Wf:20 G:1429,157 Wf:20 G:1428,150 Wf:20 F:cut:12 Wf:60 G:1346,131 Wf:30 G:1343,131 Wf:30 G:1325,120 Wf:30 S | zone 52 1325,120 | ss-sd-s9j
+s9-route25 | ss-sd-s9j | To:50000 G:warp:28 Wf:30 G:1328,64 Wf:30 G:1328,62 Wf:30 G:trig:0 Wf:60 (Pa Wf:30)*10 Wf:30 S | zone 29 1418,42 | ss-sd-s9k
+s9-misty | ss-sd-s9k | To:50000 G:warp:28 Wf:30 G:warp:52 Wf:30 G:warp:427 Wf:60 G:npc:5 (Pa Wf:30)*3 G:npc:4 (Pa Wf:30)*3 G:10,5 Wf:20 G:10,3 Wf:20 KU:24 Wf:20 (Pa Wf:30)*30 Wf:60 S | zone 427 10,3 | ss-sd-s9l
+s10-misty | ss-sd-s9l | To:30000 G:10,7 Wf:20 (KU:16 Wf:10)*6 G:npc:6 (Pa Wf:30)*40 Wf:60 S | zone 427 10,2 | ss-sd-s10a
+s10-flyverm | ss-sd-s10a | To:20000 G:warp:52 Wf:30 F:fly:54 Wf:90 S | zone 54 1297,295 | ss-sd-s10b
+s10-lavender | ss-sd-s10b | To:50000 G:zone:59 Wf:30 G:zone:53 Wf:30 S | zone 53 1408,241 | ss-sd-s10c
+s10-rocktunnel | ss-sd-s10c | To:50000 G:zone:108 Wf:30 G:warp:452 Wf:30 G:10,19 KU:4 Wf:40 G:8,7 KU:4 Wf:40 G:37,18 KU:4 Wf:40 G:warp:18 Wf:60 S | zone 18 1419,164 | ss-sd-s10d
+s10-expncard | ss-sd-s10d | To:40000 F:fly:53 Wf:90 G:warp:439 Wf:60 G:npc:5 (Pa Wf:30)*14 Wf:60 S | zone 439 9,4 | ss-sd-s10e
+s11-snorlax | ss-sd-s10e | To:30000 G:zone:19 Wf:30 G:1356,304 Wf:20 KL:1 Wf:10 F:radio:flute Wf:10 Ka:5 Wf:300 (Pa Wf:30)*8 Wf:60 S | zone 19 1356,304 | ss-sd-s11a
+s11-diglett | ss-sd-s11a | To:30000 G:warp:106 Wf:60 G:4,5 Wf:10 KU:2 Wf:60 G:10,38 KU:2 Wf:60 G:41,5 Wf:20 G:37,5 Wf:20 G:37,9 Wf:20 KD:2 Wf:60 S | zone 414 1048,138 | ss-sd-s11b
+s11-pewter | ss-sd-s11b | To:50000 G:1034,138 Wf:20 KU:1 Wf:10 F:cut:1 Wf:60 G:zone:51 Wf:30 S | zone 51 1038,127 | ss-sd-s11c
+s11-brock | ss-sd-s11c | To:30000 G:zone:473 Wf:30 G:npc:2 (Pa Wf:30)*14 G:npc:3 (Pa Wf:30)*14 G:npc:1 (Pa Wf:30)*30 Wf:60 S | zone 473 7,5 | ss-sd-s11d
+s11-route12 | ss-sd-s11d | To:30000 G:warp:51 Wf:30 F:fly:53 Wf:90 G:1427,270 Wf:30 G:1433,350 Wf:30 G:1420,375 Wf:30 G:1355,380 Wf:30 S | zone 21 1355,380 | ss-sd-s11e
+s11-fuchsia | ss-sd-s11e | To:30000 G:1358,408 Wf:30 G:1248,420 Wf:30 G:warp:392 Wf:60 G:warp:56 Wf:60 S | zone 56 1241,422 | ss-sd-s11f
+s11-janine | ss-sd-s11f | To:30000 G:zone:480 Wf:30 G:npc:2 (Pa Wf:30)*40 Wf:60 S | zone 480 7,15 | ss-sd-s11g
+s11-forest | ss-sd-s11g | To:30000 G:warp:56 Wf:30 F:fly:51 Wf:90 G:1038,127 Wf:20 G:1034,136 Wf:20 G:warp:420 Wf:60 G:warp:147 Wf:60 G:warp:419 Wf:60 G:warp:10 Wf:60 S | zone 10 1034,193 | ss-sd-s11h
+s12-route1 | ss-sd-s11h | To:30000 G:warp:50 Wf:60 G:1036,270 Wf:20 G:warp:527 Wf:60 G:warp:9 Wf:60 S | zone 9 1036,289 | ss-sd-s12a
+s12-pallet | ss-sd-s12a | To:30000 G:1050,332 Wf:10 KD:3 Wf:20 G:1040,345 Wf:10 G:1040,351 Wf:20 G:1040,364 Wf:10 G:1040,375 Wf:10 G:1032,376 Wf:10 G:1033,376 Wf:10 F:surf Wf:40 G:1035,397 Wf:20 S | zone 93 1035,397 | ss-sd-s12b
+s12-seafoam | ss-sd-s12b | To:30000 G:warp:57 Wf:20 G:warp:92 Wf:20 G:1087,500 Wf:5 G:1088,500 Wf:10 F:surf Wf:40 G:1110,504 Wf:20 G:1122,504 Wf:20 G:1127,502 Wf:20 G:warp:146 Wf:60 S | zone 146 55,28 | ss-sd-s12c
+s12-blaine-way | ss-sd-s12c | To:30000 G:warp:457 Wf:60 G:npc:2 (Pa Wf:30)*10 G:npc:5 (Pa Wf:30)*10 G:npc:7 (Pa Wf:30)*10 G:npc:6 (Pa Wf:30)*10 Wf:30 S | zone 457 12,8 | ss-sd-s12d
+s12-blaine | ss-sd-s12d | To:30000 G:npc:0 (Pa Wf:30)*40 Wf:60 S | zone 457 12,12 | ss-sd-s12e
+s12-cinnabar-man | ss-sd-s12e | To:30000 G:warp:146 Wf:60 G:warp:92 Wf:60 G:1125,504 Wf:5 F:surf Wf:40 G:warp:57 Wf:30 G:npc:0 (Pa Wf:30)*20 Wf:30 S | zone 57 1036,495 | ss-sd-s12f
+s12-viridian-a | ss-sd-s12f | To:30000 F:fly:50 Wf:90 G:warp:496 Wf:60 G:5,39 Wf:20 G:npc:0 (Pa Wf:30)*10 G:npc:2 (Pa Wf:30)*10 Wf:30 S | zone 496 3,37 | ss-sd-s12g
+s12-viridian-b | ss-sd-s12g | To:30000 G:3,23 Wf:300 G:npc:1 (Pa Wf:30)*6 G:npc:3 (Pa Wf:30)*10 Wf:30 S | zone 496 5,12 | ss-sd-s12h
+s12-blue | ss-sd-s12h | To:30000 G:npc:5 (Pa Wf:30)*60 Wf:60 S | zone 496 5,5 | ss-sd-s12i
+s13-oak | ss-sd-s12i | To:30000 G:warp:50 Wf:60 F:fly:49 Wf:90 G:warp:505 Wf:40 G:npc:0 (Pa Wf:30)*20 Wf:30 S | zone 505 8,7 | ss-sd-s13a
+s13-r28 | ss-sd-s13a | To:30000 G:warp:49 Wf:40 F:fly:50 Wf:90 G:warp:27 Wf:30 G:warp:299 Wf:40 G:warp:32 Wf:40 S | zone 32 887,266 | ss-sd-s13b
+s13-silver | ss-sd-s13b | To:30000 G:warp:122 Wf:60 S | zone 122 40,61 | ss-sd-s13c
+s13-hall | ss-sd-s13c | To:30000 F:climb Wf:60 G:warp:460 Wf:50 G:23,37 KL:16 Wf:60 G:warp:463 Wf:60 S | zone 463 20,22 | ss-sd-s13d
+s13-maze | ss-sd-s13d | To:30000 G:warp:459 Wf:60 G:39,31 KL:16 Wf:60 G:38,32 KR:16 Wf:60 G:32,51 KU:16 Wf:60 G:20,38 KD:16 Wf:60 G:20,52 Wf:10 F:climb:20,52:0 Wf:60 G:16,48 Wf:10 F:climb:16,48:0 Wf:60 G:14,44 Wf:10 F:climb:14,44:0 Wf:60 S | zone 459 14,41 | ss-sd-s13e
+s13-up | ss-sd-s13e | To:30000 G:14,39 KU:16 Wf:60 S | zone 464 34,18 | ss-sd-s13f
+s13-up2 | ss-sd-s13f | To:30000 G:13,14 Wf:10 F:climb:13,14:0 Wf:60 G:13,1 KU:16 Wf:80 S | zone 465 30,36 | ss-sd-s13g
+s13-red | ss-sd-s13g | To:30000 G:30,12 Wf:10 Ka:6 Pa To:100000 Wr To:30000 Mz:64 Wf:30 S | zone 64 6,6 | ss-sd-s13h

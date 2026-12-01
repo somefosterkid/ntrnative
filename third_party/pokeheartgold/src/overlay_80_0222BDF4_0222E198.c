@@ -73,11 +73,7 @@ s32 ov80_0222E198(void *arg0) {
 }
 
 s32 FrtCmd_204(FrontierScriptContext *ctx) {
-#if defined(SDK_PORT) || defined(NONMATCHING)
-    *FrontierScript_ReadVarPtr(ctx) = (u16)((FrontierScriptManager *)ctx->frontierSystem)->unk_39;
-#else
-    *FrontierScript_ReadVarPtr(ctx) = (u16)ctx->frontierSystem->unk4[0x35];
-#endif
+    *FrontierScript_ReadVarPtr(ctx) = (u16)ctx->frontierSystem->unk_39;
     return 1;
 }
 

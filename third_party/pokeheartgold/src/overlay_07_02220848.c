@@ -1,11 +1,11 @@
 #include "global.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-void ov07_022207D0(MapObject *mapObj, int param1, u32 param2);
+struct SPLEmitter;
+typedef struct SPLEmitter SPLEmitter;
+void ov07_022207D0(SPLEmitter *emitter, int behaviorMode, int targetMode);
 
-void ov07_02220848(MapObject *mapObj);
+void ov07_02220848(SPLEmitter *emitter);
 
-void ov07_02220848(MapObject *mapObj) {
-    ov07_022207D0(mapObj, 2, 1);
+void ov07_02220848(SPLEmitter *emitter) {
+    ov07_022207D0(emitter, 2, 1);
 }

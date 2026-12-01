@@ -140,6 +140,7 @@ third_party/pokeheartgold/src/overlay_80_02237A70_02237E30.c 66  # HG/SS decomp:
 third_party/pokeheartgold/src/overlay_80_02238034_02238444.c 66  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
 third_party/pokeheartgold/src/overlay_83_02244DF4_02244E24.c 51  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
 third_party/pokeheartgold/src/unk_020632B0_0206402C_020640A4_020641EC.c 63  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
+third_party/pokeheartgold/src/voltorb_flip/voltorb_flip.c 58  # HG/SS decomp: Voltorb Flip OAM / sprite-resource parameter structs now const with their small numeric values (two sprite-limit fields, counts 2/126/32); chance match, rp17 f6812543c re-pin (before it these were zeroed asset rows)
 port/gpu/src/g10_fast.c 106  # our code's constants matching HeartGold ov054 by chance (--where: code lines), not a table
 lib/nnsys/src/g3d/anm/nsbca.c 67  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
 private/saves/b2-champ.bin 56  # private test save (never exported: tools/public_exclude.txt private/): save data the game wrote

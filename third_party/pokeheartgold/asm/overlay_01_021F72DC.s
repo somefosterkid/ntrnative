@@ -44,6 +44,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.global ov01_022089CC
 ov01_022089CC: ; 0x022089CC

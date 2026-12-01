@@ -13,11 +13,11 @@ void ov108_021E7224(SafariAreaCustomizer *arg0);
 void ov108_021E72A4(SafariAreaCustomizer *arg0);
 void ov108_021E838C(SafariAreaCustomizer *arg0);
 void ov108_021E83F0(SafariAreaCustomizer *arg0);
-void *ov108_021E84A4(enum HeapID, s16, s16, s32);
+struct Ov108SpriteManager *ov108_021E84A4(enum HeapID, s16, s16, s32);
 void ov108_021E72CC(SafariAreaCustomizer *arg0);
 void ov108_021E83C8(SafariAreaCustomizer *arg0);
 void ov108_021E844C(SafariAreaCustomizer *arg0);
-s32 ov108_021E84DC(void *);
+void ov108_021E84DC(struct Ov108SpriteManager *);
 void ov108_021E730C(SafariAreaCustomizer *arg0);
 
 void ov108_021E71EC(SafariAreaCustomizer *param_1) {

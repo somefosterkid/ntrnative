@@ -15,29 +15,33 @@ struct PokeathlonMedals;
 
 s32 ov99_021E7150(void *);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_99_021E7150_021E718C.c (tools/pokehg_abi.py)
+u16 ov99_021E718C(void *);
+#else
 s32 ov99_021E718C(void *);
+#endif
 
 s32 ov99_021E724C(void *);
 
 void ov99_021E8224(struct PokeathlonMedals *arg0);
 
 s32 ov98_0221F090(void);
-void ov99_021E856C(void *);
+void ov99_021E856C(PokeathlonEventRecord *);
 s32 ov99_021E8590(void *);
 s32 ov99_021E860C(void *);
 s32 ov99_021E8788(void *);
 s32 ov99_021E8818(void *);
 s32 ov99_021E88D4(void *);
 s32 ov99_021E8C04(void *);
-s32 ov99_021E93DC(void *, void *);
+void ov99_021E93DC(PokeathlonEventRecord *, PokeathlonEventRecordArgs *);
 FS_EXTERN_OVERLAY(OVY_98);
 extern WindowTemplate ov99_021EA45C[];
-s32 PokeathlonEventRecord_Init(OverlayManager *man, s32 *state);
+BOOL PokeathlonEventRecord_Init(OverlayManager *man, int *state);
 s32 ov98_0221E684(void *, void *, s32);
 s32 ov98_0221F0EC(void);
 s32 ov99_021E875C(void *);
-s32 ov99_021E9418(void *);
-s32 PokeathlonEventRecord_Exit(OverlayManager *man, s32 *state);
+void ov99_021E9418(PokeathlonEventRecordData *);
+BOOL PokeathlonEventRecord_Exit(OverlayManager *man, int *state);
 
 void ov99_021E8224(PokeathlonMedals *arg0) {
     MessageFormat *messageFormat;
@@ -63,19 +67,19 @@ void ov99_021E8224(PokeathlonMedals *arg0) {
     }
 }
 
-u16 ov99_021E82E4(s32 *param_1, u32 param_2);
+u16 ov99_021E82E4(PokeathlonEventRecordData *param_1, u32 param_2);
 
-u16 ov99_021E82E4(s32 *param_1, u32 param_2) {
+u16 ov99_021E82E4(PokeathlonEventRecordData *param_1, u32 param_2) {
     if (param_1 == 0L) {
         GF_AssertFail();
     }
     if ((9 + 1) <= param_2) {
         GF_AssertFail();
     }
-    return *((u16 *)((*((u8 **)((*param_1) + 8))) + (param_2 * 2)));
+    return ((u16 *)param_1->args->unk8)[param_2];
 }
 
-s32 PokeathlonEventRecord_Init(OverlayManager *man, s32 *state) {
+BOOL PokeathlonEventRecord_Init(OverlayManager *man, int *state) {
     void *v0;
     void *v1;
 
@@ -99,15 +103,15 @@ s32 PokeathlonEventRecord_Init(OverlayManager *man, s32 *state) {
     ov99_021E8818(v1);
     ResetVisibleHardwareWindows(PM_LCD_TOP);
     ResetVisibleHardwareWindows(PM_LCD_BOTTOM);
-    Main_SetVBlankIntrCB(ov99_021E856C, v1);
+    Main_SetVBlankIntrCB((GFIntrCB)ov99_021E856C, v1);
     return 1;
 }
 
-s32 PokeathlonEventRecord_Exit(OverlayManager *man, s32 *state) {
+BOOL PokeathlonEventRecord_Exit(OverlayManager *man, int *state) {
     void *v0;
 
     v0 = OverlayManager_GetData(man);
-    ov99_021E9418(*(void **)v0);
+    ov99_021E9418(((PokeathlonEventRecord *)v0)->data);
     ov98_0221E684(*((void **)&((PokeathlonEventRecord *)v0)->spriteContext), ((PokeathlonEventRecord *)v0)->sprites, 0x25);
     ov98_0221EB84(((PokeathlonEventRecord *)v0)->textContext, 0x13);
     ov99_021E875C(v0);

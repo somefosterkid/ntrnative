@@ -35,16 +35,16 @@ s32 ov14_021EF6FC(UnkStruct_ov14_boxapp *arg0) {
     u16 temp_r7;
     u8 temp_r2_2;
     UnkStruct_ov14_boxsys *temp_r1;
-    void *temp_r4;
+    UnkStruct_ov14_dragstate *temp_r4;
 
     temp_r1 = arg0->sys;
     temp_r4 = temp_r1->unk_C;
     if (sub_020199E4(temp_r1->unk_2F0, 0x10) != 0) {
         return 0x85;
     }
-    temp_r1_2 = *(u16 *)temp_r4;
+    temp_r1_2 = temp_r4->slot;
     if (temp_r1_2 == arg0->unk21) {
-        temp_r4_2 = *(u16 *)((u8 *)temp_r4 + 2);
+        temp_r4_2 = temp_r4->unk_2;
         ov14_021F1F38(arg0);
         ov14_021F34C8(arg0->sys, arg0->unk21, 0);
         GridInputHandler_SetNextInput(arg0->sys->unk_2C, (s32) arg0->unk21);
@@ -62,7 +62,7 @@ s32 ov14_021EF6FC(UnkStruct_ov14_boxapp *arg0) {
     temp_r7 = ov14_021E6070(arg0, *(u16 *)temp_r4, 6, 0);
     ov14_021E6094(arg0, *(u16 *)temp_r4, 6, &arg0->sys->unk_88C8);
     if (ov14_021E64D0(ov14_021E60C0(arg0, arg0->unk1F, *(u16 *)temp_r4)) == 1) {
-        temp_r2 = *(u16 *)temp_r4;
+        temp_r2 = temp_r4->slot;
         ov14_021F2ED0(arg0, arg0->unk1F, temp_r2, arg0->sys->unk_4094[temp_r2]);
     }
     ov14_021E7588(arg0, *(u16 *)temp_r4);

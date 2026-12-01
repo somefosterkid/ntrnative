@@ -6,20 +6,21 @@
 #include "heap.h"
 #include "palette.h"
 #include "sys_task.h"
+#include "overlay_07_battle_anim_common.h"
 #include "overlay_07_value_lerp_context.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
 s32 ov07_0222207C(void *, void *, s16, s16);
 
-s32 ov07_02222384(void *arg0, void *arg1);
+s32 ov07_02222384(XYTransformContext *arg0, XYTransformContext *arg1);
 
-s32 ov07_022223CC(void *arg0, void *arg1, void *arg2);
+s32 ov07_022223CC(XYTransformContext *arg0, XYTransformContext *arg1, void *arg2);
 
 s32 ov07_02222040(s32, s32, s32);
-void ov07_022223F0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void ov07_02222418(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 ov07_02222440(void *arg0);
-s32 ov07_02222468(void *arg0);
+void ov07_022223F0(ValueLerpContext *arg0, s32 arg1, s32 arg2, s32 arg3);
+void ov07_02222418(ValueLerpContext *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 ov07_02222440(ValueLerpContext *arg0);
+s32 ov07_02222468(ValueLerpContext *arg0);
 
 enum ValueLerpParam {
     VALUE_PARAM_STEPS = 0,
@@ -40,7 +41,7 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 void ov07_02222494(ValueLerpContext *ctx, u16 start, u16 end, fx32 amplitude, u32 steps);
 BOOL ov07_022224AC(ValueLerpContext *ctx);
 
-s32 ov07_022223CC(void *arg0, void *arg1, void *arg2) {
+s32 ov07_022223CC(XYTransformContext *arg0, XYTransformContext *arg1, void *arg2) {
     if (ov07_02222384(arg0, arg1) != 0) {
         ov07_0222207C(arg0, arg2, 0, 0);
         return 1;
@@ -48,51 +49,51 @@ s32 ov07_022223CC(void *arg0, void *arg1, void *arg2) {
     return 0;
 }
 
-void ov07_022223F0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void ov07_022223F0(ValueLerpContext *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == NULL) {
         GF_AssertFail();
     }
-    *(s32 *)arg0 = arg1;
-    *(s32 *)((u8 *)arg0 + 4) = arg3;
-    *((s32 *)&((ValueLerpContext *)arg0)->data[1]) = (s32)(ov07_02222040(arg1 << 0xC, arg2 << 0xC, arg3) >> 0xC);
+    arg0->value = arg1;
+    arg0->data[0] = arg3;
+    arg0->data[1] = (s32)(ov07_02222040(arg1 << 0xC, arg2 << 0xC, arg3) >> 0xC);
 }
 
-void ov07_02222418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void ov07_02222418(ValueLerpContext *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 v0;
 
     if (arg0 == NULL) {
         GF_AssertFail();
     }
-    *(s32 *)arg0 = arg1;
+    arg0->value = arg1;
     v0 = arg1 << 0xC;
-    *(s32 *)((u8 *)arg0 + 4) = arg3;
-    *(s32 *)((u8 *)arg0 + 8) = ov07_02222040(v0, arg2 << 0xC, arg3);
-    *(s32 *)((u8 *)arg0 + 0xC) = v0;
+    arg0->data[0] = arg3;
+    arg0->data[1] = ov07_02222040(v0, arg2 << 0xC, arg3);
+    arg0->data[2] = v0;
 }
 
-s32 ov07_02222440(void *arg0) {
+s32 ov07_02222440(ValueLerpContext *arg0) {
     if (arg0 == NULL) {
         GF_AssertFail();
     }
-    if (*(s32 *)((u8 *)arg0 + 4) != 0) {
-        *(s32 *)arg0 = (s32)(*(s32 *)arg0 + *((s32 *)&((ValueLerpContext *)arg0)->data[1]));
-        *(s32 *)((u8 *)arg0 + 4) = (s32)(*(s32 *)((u8 *)arg0 + 4) - 1);
+    if (arg0->data[0] != 0) {
+        arg0->value = (s32)(arg0->value + arg0->data[1]);
+        arg0->data[0] = (s32)(arg0->data[0] - 1);
         return 1;
     }
     return 0;
 }
 
-s32 ov07_02222468(void *arg0) {
+s32 ov07_02222468(ValueLerpContext *arg0) {
     s32 v0;
 
     if (arg0 == NULL) {
         GF_AssertFail();
     }
-    if (*(s32 *)((u8 *)arg0 + 4) != 0) {
-        v0 = *((s32 *)&((ValueLerpContext *)arg0)->data[2]) + *((s32 *)&((ValueLerpContext *)arg0)->data[1]);
-        *((s32 *)&((ValueLerpContext *)arg0)->data[2]) = v0;
-        *(s32 *)arg0 = (s32)(v0 >> 0xC);
-        *(s32 *)((u8 *)arg0 + 4) = (s32)(*(s32 *)((u8 *)arg0 + 4) - 1);
+    if (arg0->data[0] != 0) {
+        v0 = arg0->data[2] + arg0->data[1];
+        arg0->data[2] = v0;
+        arg0->value = (s32)(v0 >> 0xC);
+        arg0->data[0] = (s32)(arg0->data[0] - 1);
         return 1;
     }
     return 0;

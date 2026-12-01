@@ -33,6 +33,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _020FE3CC
 _020FE3CC:

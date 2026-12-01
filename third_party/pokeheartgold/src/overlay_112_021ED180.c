@@ -63,7 +63,7 @@ s32 ov112_021ED264(Ov112PokewalkerApp *arg0) {
     ov112_021E7CA4(arg0, 2, 0xE);
     ov112_021E9F40(arg0, 1);
     ov112_021E7D7C(arg0);
-    ov112_021E74A8(arg0->unk_10F4, arg0->unk_C910, &arg0->unk_F1D0);
+    ov112_021E74A8(arg0->unk_10F4, arg0->unk_C910.raw, &arg0->unk_F1D0);
     ov112_021E7CC8(arg0);
     ov112_021EA5A4(arg0, 2);
     ManagedSprite_SetAnim(arg0->sprites[8], 0x19);

@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "heap.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -837,6 +839,7 @@ typedef struct PokepicTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokepicTemplate;
@@ -1010,8 +1013,6 @@ typedef struct UnkStruct_ov80_02235FC8_02236040_0223608C_8175 {
 typedef struct PokemonSummary PokemonSummary;
 
 typedef struct MapObjectManager MapObjectManager;
-
-void *Heap_Alloc(u32 heapID, u32 size, FieldSystem *);
 
 typedef struct JournalEntry JournalEntry;
 
@@ -1384,7 +1385,7 @@ Options *Save_PlayerData_GetOptionsAddr(SaveData *saveData);
 void ov80_0223608C(BattleFrontier *frontier, WFCFacilitySelector *selector, FieldSystem *fieldSystem, enum HeapID heapID);
 
 void ov80_0223608C(BattleFrontier *frontier, WFCFacilitySelector *selector, FieldSystem *fieldSystem, enum HeapID heapID) {
-    selector->partyMenu = Heap_Alloc(HEAP_ID_FIELD2, sizeof(UnkStruct_ov80_02235FC8_02236040_0223608C_8175), fieldSystem);
+    selector->partyMenu = Heap_Alloc(HEAP_ID_FIELD2, sizeof(UnkStruct_ov80_02235FC8_02236040_0223608C_8175));
     MI_CpuClearFast(selector->partyMenu, sizeof(UnkStruct_ov80_02235FC8_02236040_0223608C_8175));
 
     selector->partyMenu->party = SaveArray_Party_Get(selector->saveData);

@@ -2,10 +2,9 @@
 #include "overlay_102_easy_chat_app.h"
 struct EasyChatApp;
 
-void ov102_021E8D58(struct EasyChatApp *arg0);
 
 void ov102_021E8D58(EasyChatApp *arg0) {
-    *((s32 *)&arg0->taskFunc) = 0;
+    arg0->taskFunc = NULL;
 }
 
 s32 ov102_021E940C(void *, s32);

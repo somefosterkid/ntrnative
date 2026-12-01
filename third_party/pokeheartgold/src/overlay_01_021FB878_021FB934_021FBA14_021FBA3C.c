@@ -14,12 +14,11 @@
 #include "gf_gfx_loader.h"
 #include "gf_rtc.h"
 #include "heap.h"
+#include "overlay_01_021EA6C4.h"
 #include "overlay_01_021FB878.h"
 #include "sys_task.h"
 #include "sys_task_api.h"
 #include "field/overlay_01_021FB878.h"
-
-typedef struct MapPropMaterialShape MapPropMaterialShape;
 
 struct AreaDataHeader;
 
@@ -30,8 +29,6 @@ struct AreaDataManager;
 struct AreaMapAnimation;
 
 struct BicycleSlopeAnimation;
-
-struct BuildModelShapes;
 
 struct Field3DModelAnimation;
 
@@ -103,10 +100,6 @@ extern const u16 ov01_02208BA0[8];
 void Field3dModel_LoadFromFilesystem(Field3dModel *model, NarcId narcId, s32 fileId, enum HeapID heapID);
 
 void Field3dModelAnimation_LoadFromFilesystem(Field3DModelAnimation *anim, const Field3dModel *model, NarcId narcId, s32 fileId, enum HeapID heapID, NNSFndAllocator *alloc);
-
-MapPropMaterialShape *ov01_021EA724(void);
-
-void ov01_021EA73C(const char *path, MapPropMaterialShape *propMatShp);
 
 void AreaDataManager_Load(AreaDataManager *areaDataManager, void *renderObjManager, MapPropAnimationManager *mapPropAnimationManager, void *areaMapAnimation, void *timeOfDayPropAnims) {
     MapPropAnimListFile animListFile;
@@ -184,13 +177,13 @@ void AreaDataManager_Load(AreaDataManager *areaDataManager, void *renderObjManag
     } else {
         G3X_SetEdgeColorTable(ov01_02208BB0);
     }
-    areaDataManager->buildModelShapes = (struct BuildModelShapes *)(ov01_021EA724());
+    areaDataManager->buildModelShapes = ov01_021EA724();
     if (areaDataManager->header.buildModelKind) {
         sprintf(path, ov01_02209A88);
     } else {
         sprintf(path, ov01_02209AB4);
     }
-    ov01_021EA73C((const char *)((struct MapPropMaterialShape *)(path)), (struct MapPropMaterialShape *)(areaDataManager->buildModelShapes));
+    ov01_021EA73C(path, areaDataManager->buildModelShapes);
     Heap_Free(areaDataManager->loadCtx);
     areaDataManager->loadCtx = ((void *)0);
 }

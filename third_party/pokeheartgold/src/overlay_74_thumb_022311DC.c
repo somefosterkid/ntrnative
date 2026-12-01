@@ -1,21 +1,11 @@
 #include "global.h"
 
-void *ov74_0223105C(void);
+#include "overlay_74_wifi_state.h"
 
-void *ov74_022311DC(void);
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
-typedef struct {
-    union {
-        u8 val1[4];
-        u32 val2;
-    } unk_00;
-} UnkStruct_ov97_022335A8;
-typedef struct {
-    union {
-        u8 val1[2];
-        u16 val2;
-    } unk_00;
-} UnkStruct_ov97_022335C8;
+UnkStruct_ov97_02233268 *ov74_022311DC(void);
+
 typedef struct {
     u32 unk_00_0 : 8;
     u32 unk_00_8 : 4;
@@ -50,14 +40,14 @@ u32 ov74_02231260(void);
 u32 ov74_02231264(void);
 u32 ov74_0223127C(u32 param0, u32 param1, void *param2);
 
-void *ov74_022311DC(void) {
-    return (u8 *)ov74_0223105C() + 0x40;
+UnkStruct_ov97_02233268 *ov74_022311DC(void) {
+    return &ov74_0223105C()->unk_40;
 }
 
-u8 *ov74_022311E8(void);
+UnkStruct_ov97_022339EC *ov74_022311E8(void);
 
-u8 *ov74_022311E8(void) {
-    return (u8 *)ov74_0223105C() + 0x78;
+UnkStruct_ov97_022339EC *ov74_022311E8(void) {
+    return &ov74_0223105C()->unk_78;
 }
 
 UnkStruct_ov97_022335A8 ov74_022311F4(u8 *param0) {

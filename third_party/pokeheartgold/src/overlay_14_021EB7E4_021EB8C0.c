@@ -10,7 +10,7 @@ void ov14_021E86E0(UnkStruct_0201956C *arg0);
 s32 ov14_021E9554(void *arg0);
 void ov14_021F0BF4(void *arg0);
 void ov14_021F4720(void *arg0);
-s32 ov14_021E7588(void *, s32, s32, s32);
+s32 ov14_021E7588(void *, s32);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov14_021EA1F0(void *);
 #else
@@ -32,12 +32,12 @@ extern s32 ov14_021F7D2C;
 
 extern s32 ov14_021F7D3C;
 
-void ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r0;
     s32 var_r4;
     u8 temp_r1;
 
-    ov14_021E7588(arg0, ((UnkStruct_ov14_boxapp *)arg0)->unk21, arg2, arg3);
+    ov14_021E7588(arg0, ((UnkStruct_ov14_boxapp *)arg0)->unk21);
     if (*((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[0]) == 0) {
         temp_r0 = *(s32 *)((u8 *)(*(void **)arg0) + 8);
         if (temp_r0 == 1) {
@@ -119,5 +119,5 @@ void ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         *((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[2]) = 0U;
         *((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[1]) = 0U;
     }
-    ov14_021F01D8(arg0, var_r4);
+    return ov14_021F01D8(arg0, var_r4);
 }

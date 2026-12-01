@@ -3,26 +3,26 @@
 
 #include "overlay_96_app_02210C98.h"
 
-void ov96_02213FB4(void *arg0);
+void ov96_02213FB4(Ov96App_02210C98_Unit *arg0);
 
 void ov96_02213FF4(Ov96App_02210C98 *param_1, s32 param_2, s32 param_3, s32 param_4);
 
-void ov96_02213FB4(void *arg0) {
+void ov96_02213FB4(Ov96App_02210C98_Unit *arg0) {
     u16 v0;
 
-    v0 = *(u16 *)((u8 *)arg0 + 0x5C);
+    v0 = arg0->unk_5C;
     switch (v0) {
     case 1:
-        *(u16 *)((u8 *)arg0 + 0x5C) = 4U;
+        arg0->unk_5C = 4U;
         return;
     case 4:
-        *(u16 *)((u8 *)arg0 + 0x5C) = 2U;
+        arg0->unk_5C = 2U;
         return;
     case 2:
-        *(u16 *)((u8 *)arg0 + 0x5C) = 3U;
+        arg0->unk_5C = 3U;
         return;
     case 3:
-        *(u16 *)((u8 *)arg0 + 0x5C) = 1U;
+        arg0->unk_5C = 1U;
     default:
         return;
     }

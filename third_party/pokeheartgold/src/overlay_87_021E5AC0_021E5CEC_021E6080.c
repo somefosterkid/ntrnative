@@ -153,7 +153,7 @@ s32 ov87_021E803C(ScratchOffCardsAppSprite *, s32);
 
 s32 ov87_021E8084(ScratchOffCardsAppSprite *, s32);
 
-s32 ov87_021E80B4(ScratchOffCardsAppSprite *);
+int ov87_021E80B4(ScratchOffCardsAppSprite *);
 
 u32 sub_02021280(TouchPadDataBuffer *outBuffer, u32 externalBufferWriteMethod, u32 changeThreshold);
 
@@ -326,8 +326,12 @@ block_44:;
             var_r6 = 0;
             var_r5_2 = app;
             do {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+                ov87_021E7FD4(app->winMonSprites[var_r6], 0);
+#else
                 ov87_021E7FD4(var_r5_2->winMonSprites[0], 0);
                 var_r5_2 = (void *)(((u8 *)var_r5_2) + 4);
+#endif
                 var_r6 += 1;
             } while (var_r6 < 3);
             ov87_021E7FD4(app->winPopupSprite, 0);

@@ -19,7 +19,7 @@ BOOL sub_02037854(void);
 void ov37_021E755C(UnkStruct_02095EAC *param0);
 
 u32 ov37_021E75C4(void);
-void ov37_021E75E0(void);
+u32 ov37_021E75E0(void);
 u32 ov37_021E75E8(void *arg0);
 void ov37_021E762C(UnkStruct_02095EAC *arg0, s32 arg1, u32 arg2);
 
@@ -52,8 +52,8 @@ u32 ov37_021E75C4(void) {
     return v0;
 }
 
-void ov37_021E75E0(void) {
-    ov37_021E75C4();
+u32 ov37_021E75E0(void) {
+    return ov37_021E75C4();
 }
 
 u32 ov37_021E75E8(void *arg0) {

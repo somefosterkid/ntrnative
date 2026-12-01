@@ -3,15 +3,14 @@
 #include "billboard.h"
 #include "billboard_gfx_sequence.h"
 
-struct MapObject;
+#include "field_types_def.h"
 
-typedef struct MapObject MapObject;
 
 void sub_02023EA4(Billboard *billboard, u8 draw);
 
-BOOL MapObject_TestFlagsBits(const MapObject *mapObj, u32 flag);
+BOOL MapObject_TestFlagsBits(const LocalMapObject *mapObj, u32 flag);
 
-void ov01_021F8C88(MapObject *param0, Billboard *param1);
+void ov01_021F8C88(LocalMapObject *param0, Billboard *param1);
 
 enum ObjectEventGfx {
     OBJ_EVENT_GFX_PLAYER_M = 0,
@@ -301,7 +300,7 @@ typedef struct ObjectEventGfxFieldAnimsInitialPosEntry {
 extern const ObjectEventGfxFieldAnimsInitialPosEntry ov01_022073D8[];
 void ov01_021F8CC8(u32 param0, VecFx32 *param1);
 
-void ov01_021F8C88(MapObject *param0, Billboard *param1) {
+void ov01_021F8C88(LocalMapObject *param0, Billboard *param1) {
     int v0 = 1;
 
     if (MapObject_TestFlagsBits(param0, (1 << 9)) == 1) {

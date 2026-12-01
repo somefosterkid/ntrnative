@@ -1,19 +1,16 @@
 #include "global.h"
 
-typedef struct UnkStruct_ov99_021E7158 {
-    u32 a : 5;
-    u32 b : 9;
-    u32 c : 5;
-    u32 rest : 13;
-} UnkStruct_ov99_021E7158;
+#include "overlay_99.h"
+#include "overlay_99_pokeathlon_medals.h"
 
-u8 ov99_021E7158(void *arg0);
+u8 ov99_021E7158(PokeathlonMedals *medals);
 
-u8 ov99_021E7158(void *arg0) {
-    UnkStruct_ov99_021E7158 *bits = (UnkStruct_ov99_021E7158 *)((u8 *)arg0 + 0x3F4);
+u8 ov99_021E7158(PokeathlonMedals *medals) {
+    PokeathlonMedalsFlags *bits = &medals->flags;
     u8 rem;
-    if (bits->c == bits->a) {
-        rem = bits->b % 30U;
+
+    if (bits->page == bits->maxPage) {
+        rem = bits->speciesCount % 30U;
         if (rem != 0) {
             return rem;
         }

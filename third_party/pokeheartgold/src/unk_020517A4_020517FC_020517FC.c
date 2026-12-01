@@ -12,7 +12,7 @@ u32 BattleSetup_GetTransitionAndMusicParam(void *arg0);
 
 s32 BattleStartGetMusic(u32, BattleSetup *);
 
-s32 sub_020517F8(u32);
+BOOL sub_020517F8(u32 param);
 
 s32 BattleSetup_GetWildBattleMusic(BattleSetup *setup);
 

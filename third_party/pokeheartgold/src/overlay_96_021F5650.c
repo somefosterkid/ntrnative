@@ -5,6 +5,9 @@
 
 #include "screen_fade.h"
 #include "math_util.h"
+#include "system.h"
+#include "touchscreen.h"
+#include "overlay_96_unk_struct_ov96_021_f7684.h"
 
 s32 ov96_021E637C(PokeathlonCourseData *);
 
@@ -14,7 +17,7 @@ s32 ov96_021F5A88(PokeathlonCourseData *);
 
 s32 ov96_021F5B60(PokeathlonCourseData *);
 
-s32 ov96_021F5BA0(PokeathlonCourseData *);
+void ov96_021F5BA0(PokeathlonCourseData *);
 
 BOOL ov96_021F5650(PokeathlonCourseData *arg0, u8 *arg1);
 
@@ -134,3 +137,70 @@ loop_11:
     }
     return 1;
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+BOOL ov96_021E5F24(PokeathlonCourseData *data);
+void ov96_021E8228(PokeathlonCourseData *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4);
+u8 ov96_021F5F68(UnkStruct_ov96_021F5018 *arg0, s16 arg1, s16 arg2);
+void ov96_021F5F34(s32 param_1, s32 param_2, VecFx32 *param_3, VecFx32 *param_4);
+void ov96_021F6088(UnkStruct_ov96_021F5018 *work, int idx, VecFx32 *touch);
+s32 ov96_021F7740(PokeathlonCourseData *arg0, UnkStruct_ov96_021F7684 *data);
+
+void ov96_021F5BA0(PokeathlonCourseData *data) {
+    u8 *area;
+    UnkStruct_ov96_021F5018 *work;
+    u8 *self;
+    u8 *dst;
+    u8 buf[4];
+    u8 *p;
+    s32 i;
+    u32 idx;
+
+    area = PokeathlonCourse_GetDataCopyArea(data);
+    work = PokeathlonCourse_GetHeapAllocPtr4(data);
+    if (System_GetTouchNew()) {
+        ov96_021E8228(data, (u8)ov96_021E5F24(data), 3, 0, 1);
+        idx = ov96_021F5F68(work, gSystem.touchX, gSystem.touchY);
+        if (idx < 3) {
+            work->unk_140 = idx;
+            work->unk_16C.x = gSystem.touchX << 12;
+            work->unk_16C.y = (gSystem.touchY << 12) + 0xC0000;
+            work->unk_16C.z = 0;
+        }
+    } else if (System_GetTouchHeld()) {
+        if (work->unk_140 < 3) {
+            if (work->unk_141 < 7) {
+                work->unk_141++;
+            } else {
+                VecFx32 vec = { 0, 0, 0 };
+                ov96_021F5F34((u8)gSystem.touchX, (u8)gSystem.touchY, &work->unk_16C, &vec);
+                ov96_021F6088(work, work->unk_140, &vec);
+                work->unk_140 = 3;
+                work->unk_141 = 0;
+            }
+        }
+    } else {
+        if (work->unk_140 < 3 && work->unk_141 < 7) {
+            VecFx32 vec = { 0, 0, 0 };
+            ov96_021F5F34((u8)gSystem.touchX, (u8)gSystem.touchY, &work->unk_16C, &vec);
+            ov96_021F6088(work, work->unk_140, &vec);
+        }
+        work->unk_140 = 3;
+        work->unk_141 = 0;
+    }
+    if (ov96_021E5F24(data) == 0) {
+        self = ov96_021E8A20(area + 0x28);
+        dst = ov96_021E8A20(area + 0x50);
+        MI_CpuCopy8(ov96_021E8A20(area), dst, 0x24);
+        ov96_021F7740(data, work->unk_138);
+        p = area + 0x50;
+        for (i = 0; i < 4; i++) {
+            buf[i] = *(u32 *)ov96_021E8A20(p);
+            p += 0x28;
+        }
+        for (i = 0; i < 4; i++) {
+            self[i] = buf[i];
+        }
+    }
+}
+#endif

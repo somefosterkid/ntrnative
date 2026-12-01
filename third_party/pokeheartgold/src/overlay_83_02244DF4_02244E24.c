@@ -15,7 +15,7 @@ void *ov83_0224753C(struct BattleCastleAppSprite *sprite);
 
 BOOL ov83_02247624(struct BattleCastleAppSprite *sprite);
 
-u8 ov83_02247768(u8, u32, u32);
+u8 ov83_02247768(u8, u32);
 
 u32 ov83_02244E24(BattleCastleOpponentApp *param_1, u32 param_2, u32 param_3);
 
@@ -24,7 +24,7 @@ u32 ov83_02244E24(BattleCastleOpponentApp *param_1, u32 param_2, u32 param_3) {
     s32 iVar2;
     u32 uVar3;
 
-    iVar1 = ov83_02247768(param_1->numSlots, param_2, param_3);
+    iVar1 = ov83_02247768(param_1->numSlots, param_2);
     Party_GetMonByIndex(param_1->opponentsParty, iVar1);
     switch (param_3) {
     case 0:

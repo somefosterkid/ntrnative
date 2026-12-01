@@ -33,7 +33,7 @@
 #include "vram_transfer_manager.h"
 #include "overlay_12_field_battle_dto.h"
 
-s32 ov07_0221BFE0(u32 *);
+s32 ov07_0221BFE0(struct BattleAnimSystem *system);
 
 void ov12_022396E8(GF3DVramMan *vramMan);
 

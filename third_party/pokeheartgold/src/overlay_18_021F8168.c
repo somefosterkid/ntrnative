@@ -73,3 +73,27 @@ void ov18_021F81D8(u16 *param_1, Pokedex *param_2, u16 *param_3, u32 param_4) {
     }
     return;
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "heap.h"
+
+u32 ov18_021F8970(u32 x);
+void ov18_021F8764(void *arg0, s32 *arg1, u16 *arg2, u32 arg3, u16 *arg4, u32 arg5, s32 arg6, Pokedex *pokedex);
+
+void ov18_021F831C(u32 type, u16 *dst, u32 *count, u16 *src, u32 srcCount, Pokedex *pokedex) {
+    u16 *fileList;
+    u32 fileCount;
+    u32 sortType = ov18_021F8970(type);
+
+    if (sortType > 0x11) {
+        GF_AssertFail();
+    } else if (sortType == 0x11) {
+        memcpy(dst, src, srcCount * sizeof(u16));
+        *count = srcCount;
+        return;
+    }
+    fileList = ov18_021F8168(0x33 + sortType, &fileCount);
+    ov18_021F8764(dst, (s32 *)count, fileList, fileCount, src, srcCount, 0, pokedex);
+    Heap_Free(fileList);
+}
+#endif

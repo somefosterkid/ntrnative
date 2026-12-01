@@ -43,7 +43,7 @@ s32 ov10_0221EF7C(BattleSystem *battleSys, BattleContext *battleCtx, s32 attacke
         var_r1 = ov10_0222B098;
         var_r0 = 0;
         temp_r2 = *sp1C;
-        temp_r3 = battleCtx->trainerAIData.moveData[temp_r2].effect;
+        temp_r3 = battleCtx->trainerAIData.moveTable[temp_r2].effect;
 loop_2:
         if (*var_r1 != temp_r3) {
             var_r1 += 1;
@@ -62,9 +62,9 @@ loop_5:
                 goto loop_5;
             }
         }
-        if ((ov10_0222B080[var_r1_2] != 0xFFFF) || ((temp_r2 != 0) && (ov10_0222B098[var_r0] == 0xFFFF) && ((u32)battleCtx->trainerAIData.moveData[temp_r2].power > 1U))) {
+        if ((ov10_0222B080[var_r1_2] != 0xFFFF) || ((temp_r2 != 0) && (ov10_0222B098[var_r0] == 0xFFFF) && ((u32)battleCtx->trainerAIData.moveTable[temp_r2].power > 1U))) {
             if (varyDamage == 1) {
-                var_r0_2 = battleCtx->trainerAIData.unk18[sp28];
+                var_r0_2 = battleCtx->trainerAIData.moveDamageRolls[sp28];
             } else {
                 var_r0_2 = 0x64;
             }

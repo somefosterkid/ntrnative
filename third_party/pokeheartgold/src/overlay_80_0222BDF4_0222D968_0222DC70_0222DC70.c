@@ -187,16 +187,17 @@ typedef struct ListMenu2DTemplate {
 typedef struct ListMenu2D {
     ListMenu2DTemplate template;
     ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
+    int cancelKey;
+    u8 unk14;
+    u8 selectedIndex;
+    u8 maxItemWidth;
+    u8 x;
+    u8 y;
+    u8 maxGlyphWidth;
+    u8 maxGlyphHeight;
+    u8 scheduledScroll;
     u8 heapID;
+    u8 pad_1D[3];
 } ListMenu2D;
 
 enum SaveBlockID {
@@ -352,6 +353,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     struct MsgData *msgLoader;
     u8 *script;
     MessageFormat *strTemplate;

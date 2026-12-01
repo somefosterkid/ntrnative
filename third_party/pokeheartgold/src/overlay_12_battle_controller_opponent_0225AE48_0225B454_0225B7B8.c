@@ -22,7 +22,7 @@ s32 ov07_0221C3B0(void *arg0);
 
 s32 ov07_0221C3C0(void *arg0);
 
-s32 ov12_02261B80(BattleSystem *, OpponentData *, u32 *, MoveAnimation *);
+s32 ov12_02261B80(BattleSystem *, OpponentData *, struct BattleAnimSystem *, MoveAnimation *);
 
 s32 sub_02005B58(u8);
 
@@ -32,8 +32,8 @@ void ov12_0225B7B8(SysTask *task, void *data) {
     MonEncounterData *monEncounterData = data;
     MoveAnimation sp18;
     s16 x, y;
-    u32 *temp_r0;
-    u32 *temp_r5;
+    struct BattleAnimSystem *temp_r0;
+    struct BattleAnimSystem *temp_r5;
     u8 temp_r1_2;
 
     temp_r0 = ov12_0223A8DC(monEncounterData->battleSys);

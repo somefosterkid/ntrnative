@@ -8,7 +8,7 @@ int ov112_021EBA28(unsigned char *work, int r1, int r2, int r3);
 
 int ov112_021EBA28(unsigned char *work, int r1, int r2, int r3) {
     int offset = *(int *)(work + 8) * 4;
-    UnkFunc_ov112_021EBA28 func = *(UnkFunc_ov112_021EBA28 *)((unsigned char *)ov112_021FF730 + offset);
+    UnkFunc_ov112_021EBA28 func = ov112_021FF730[*(int *)(work + 8)];
     *(int *)(work + 8) = func(work, (void *)func, offset, r3);
     if (*(int *)(work + 8) == 4) {
         *(int *)(work + 4) = 0xB;

@@ -120,7 +120,7 @@ enum FadeMode {
 
 void BeginNormalPaletteFade(enum FadeMode mode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 
 int ov85_021E9900(UnkStruct_ov109_021D5140 *param0, int param1);
 

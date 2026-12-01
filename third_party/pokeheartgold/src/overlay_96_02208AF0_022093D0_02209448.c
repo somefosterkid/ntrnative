@@ -28,7 +28,6 @@ void ov96_021E6168(PokeathlonCourseData *data, s32 index, s32 arg2, Ov96SpriteRe
 
 Sprite **ov96_021E61D8(PokeathlonCourseData *param_1, s32 param_2, UnkStruct_ov96_021E9A78 *param_3, SpriteList *param_4);
 
-void ov96_021E6670(void *arg0, s32 arg1);
 
 void ov96_021EB144(Ov96SpriteSet *set, s32 arg1);
 
@@ -58,9 +57,9 @@ void ov96_0220A4DC(PokeathlonCourseData *param_1);
 
 Ov96App_0220A87C *ov96_0220A744(enum HeapID heapId, SpriteSystem *spriteSystem, SpriteManager *spriteManager, PokeathlonCourseData *course);
 
-void *ov96_0220B374(enum HeapID arg0, SpriteSystem *arg1, SpriteManager *arg2, PokeathlonCourseData *arg3);
+struct UnkStruct_ov96_0220B9A8 *ov96_0220B374(enum HeapID arg0, SpriteSystem *arg1, SpriteManager *arg2, PokeathlonCourseData *arg3);
 
-void *ov96_0220B7F4(enum HeapID arg0, void *arg1, void *arg2, PokeathlonCourseData *arg3, Ov96SpriteSet *arg4);
+struct UnkStruct_ov96_0220B7F4 *ov96_0220B7F4(enum HeapID arg0, SpriteSystem *arg1, SpriteManager *arg2, PokeathlonCourseData *arg3, Ov96SpriteSet *arg4);
 
 void *ov96_0220C93C(PokeathlonCourseData *data, enum HeapID heapID);
 
@@ -93,7 +92,7 @@ BOOL ov96_02209448(PokeathlonCourseData *param_1, int unused) {
         reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
         ov96_02209820();
-        ((u8 *)&gSystem)[0x69] = 1;
+        gSystem.screensFlipped = 1;
         GfGfx_SwapDisplay();
         work = PokeathlonCourse_AllocPtr4FromHeap(param_1, sizeof(Ov96_0220Data));
         MI_CpuFill8(work, 0, sizeof(Ov96_0220Data));

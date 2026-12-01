@@ -19,10 +19,10 @@
 #include "yes_no_prompt.h"
 
 struct JournalEntry;
-struct UnkStruct_0205C22C_t;
+struct UnkStruct_0205C22C;
 
 typedef struct UnkStruct_0203DDFC {
-    struct UnkStruct_0205C22C_t *unk_00;
+    struct UnkStruct_0205C22C *unk_00;
     Options *options;
     struct JournalEntry *unk_08;
 } UnkStruct_0203DDFC;

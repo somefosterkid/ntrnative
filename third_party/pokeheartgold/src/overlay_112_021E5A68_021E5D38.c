@@ -33,7 +33,7 @@ void ov112_021E5D5C(s8 arg0) {
 void ov112_021E5D68(u8 *arg0);
 
 void ov112_021E5D68(u8 *arg0) {
-    if (3 & (u32)arg0) {
+    if (3 & (size_t)arg0) {
         OS_Halt();
     }
     ov112_021FFAA4.unk_48 = arg0;

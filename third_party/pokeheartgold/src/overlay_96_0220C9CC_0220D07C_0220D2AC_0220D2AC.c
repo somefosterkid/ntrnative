@@ -1,15 +1,10 @@
 #include "global.h"
 
-typedef struct UnkStruct_ov96_0220D2AC {
-    u32 unk0_0 : 9;
-    u32 max : 9;
-    u32 cur : 8;
-    u32 unk0_26 : 6;
-} UnkStruct_ov96_0220D2AC;
+#include "overlay_96_ov96rival.h"
 
-void ov96_0220D2AC(UnkStruct_ov96_0220D2AC *s, u32 frame, int sel);
+void ov96_0220D2AC(Ov96RivalStat *s, u32 frame, int sel);
 
-void ov96_0220D2AC(UnkStruct_ov96_0220D2AC *s, u32 frame, int sel) {
+void ov96_0220D2AC(Ov96RivalStat *s, u32 frame, int sel) {
     int i = 0;
     u32 m60 = frame % 60;
     u32 m30 = frame % 30;

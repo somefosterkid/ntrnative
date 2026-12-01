@@ -2,7 +2,7 @@
 """vcore_same: byte-equivalence check of two vcore_render binaries (a speed change must not move one output byte).
 
     port/vcore/tools/vcore_same.py [--ref BIN] [--new BIN] [--scenes DIR] [-j N] [--regen] [--quick]
-                                   [--scale N] [--opts "--aa 2 --edge fine ..."]
+                                   [--scale N] [--opts "--aa 2 --edge fine ..."] [--allow FILE]
 
 Scene set (made once into --scenes, default /root/mt/vcore_same_scenes, then reused so that later vcore_gen changes
 do not move the set): for every piece p01-p19 the unit tests' emitted scenes and the 100 fuzz scenes of seed 1 (as
@@ -10,7 +10,14 @@ vcore_check makes them), plus the corpus frames (/root/ref/corpus/*.vcs). Each s
 with --3d, --dump-vram, --geo and the screen PNG; every output byte must be equal. --ref defaults to
 /root/mt/sp56/ref/vcore_render (build it from the commit you start from), --new to build/vcore/vcore_render.
 --scale N renders every scene at N x (the N x picture, p21) with both binaries, --opts adds vcore_render
-options (--aa K, --dot fine, --line thin, --edge fine) to both. Exit 1 on any difference."""
+options (--aa K, --dot fine, --line thin, --edge fine) to both. Exit 1 on any difference. The DIFF lines come first and
+the count last, so a caller that keeps one line (the merge gate's tail -1) keeps the count. It compares two vcore builds,
+not vcore with the GPU (gpu_compare.py, gpu_same.sh).
+A behaviour change differs on the scenes it touches by design. Its commit lists each such output in the allow list
+(--allow, default vcore_same_allow.tsv next to this file; tab-separated: the scene's path in the set, the scene file's
+sha1, the output (.png, .3d.png, .vram, .geo), the new output's sha1, the commit, why). A scene whose differing outputs
+are all listed for its sha1 with the new outputs' sha1s passes (ALLOWED); any other difference fails. A DIFF line
+gives the sha1s an entry needs. --allow /dev/null switches the list off."""
 import argparse, os, subprocess, sys, tempfile, shutil, random, hashlib
 from multiprocessing import Pool
 
@@ -62,7 +69,18 @@ def one(a):
     tag = hashlib.sha1(scene.encode()).hexdigest()[:12]
     ra = render(ref, scene, tmp, tag + "r", extra)
     rb = render(new, scene, tmp, tag + "n", extra)
-    return scene, [x[0] for x, y in zip(ra, rb) if x != y]
+    ssha = hashlib.sha1(open(scene, "rb").read()).hexdigest()
+    return scene, ssha, [x[0] for x, y in zip(ra, rb) if x != y], dict(rb)
+
+
+def read_allow(path):
+    """the allow list: {(scene sha1, output): {new output sha1: commit}}"""
+    al = {}
+    for ln in open(path):
+        if ln.strip() and not ln.startswith("#"):
+            name, ssha, out, nsha, commit, why = ln.rstrip("\n").split("\t")
+            al.setdefault((ssha, out), {})[nsha] = commit
+    return al
 
 
 def main():
@@ -75,7 +93,9 @@ def main():
     ap.add_argument("--scale", type=int, default=1)
     ap.add_argument("--opts", default="")
     ap.add_argument("--quick", action="store_true", help="every 8th scene only (the per-merge gate; the nightly run does all)")
+    ap.add_argument("--allow", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "vcore_same_allow.tsv"))
     a = ap.parse_args()
+    al = read_allow(a.allow)
     extra = (["--scale", str(a.scale)] if a.scale != 1 else []) + a.opts.split()
     if a.regen or not os.path.isdir(a.scenes):
         shutil.rmtree(a.scenes, ignore_errors=True)
@@ -87,10 +107,18 @@ def main():
     with Pool(a.j) as p:
         rs = p.map(one, [(a.ref, a.new, s, tmp, extra) for s in scenes], chunksize=4)
     shutil.rmtree(tmp, ignore_errors=True)
-    bad = [(s, d) for s, d in rs if d]
-    print("vcore_same: %d scenes, %d differ%s" % (len(scenes), len(bad), " (%s)" % " ".join(extra) if extra else ""))
-    for s, d in bad[:20]:
-        print("  DIFF", s, " ".join(d))
+    ok, bad = [], []
+    for s, h, d, nh in rs:
+        if d and "rc" not in d and all(nh[e] in al.get((h, e), {}) for e in d):
+            ok.append((s, d, al[(h, d[0])][nh[d[0]]]))
+        elif d:
+            bad.append((s, h, d, nh))
+    for s, d, c in ok[:20]:
+        print("  ALLOWED", s, " ".join(d), c)
+    for s, h, d, nh in bad[:20]:
+        print("  DIFF", s, "scene", h, " ".join("%s %s" % (e, nh[e]) for e in d))
+    print("vcore_same: %d scenes, %d differ%s%s" % (len(scenes), len(bad), ", %d allowed" % len(ok) if ok else "",
+                                                    " (%s)" % " ".join(extra) if extra else ""))
     return 1 if bad else 0
 
 

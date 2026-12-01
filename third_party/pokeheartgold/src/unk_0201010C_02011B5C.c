@@ -1,4 +1,5 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 #include "sys_task.h"
@@ -32,8 +33,6 @@ static inline void inline_0201035C_sub(int param0, int param1, int param2, int p
         }
     }
 }
-void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
-void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
 void sub_02010710(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 static inline void inline_020107D8_sub(int param0, BOOL param1, enum DSScreen screen) {
     if (screen == DS_SCREEN_MAIN) {
@@ -78,23 +77,15 @@ void sub_02011D34(UnkStruct_02011E04 *param0, UnkStruct_0200FF30 *param1, int pa
 void sub_02011FE8(UnkStruct_020120D4 *param0, UnkStruct_0200FE6C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 void sub_02012384(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 void Heap_Free(void *ptr);
-void sub_02010EC8(UnkStruct_02010588 *param0);
 static BOOL sub_02011CB8(UnkStruct_02011360 *param0);
 void sub_02011298(UnkStruct_02011360 *param0, const UnkStruct_0200FC2C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enum DSScreen screen, enum HeapID heapID);
 SysTask * SysTask_CreateOnVWaitQueue(SysTaskFunc func, void *data, u32 priority);
 int sub_02010A6C(int param0, int param1, int param2);
-void sub_02010C38(void *param0);
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
-void sub_02010F00(SysTask *param0, void *param1);
 void sub_02011D08(UnkStruct_02011360 *param0);
-void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID);
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID);
 
 void sub_02011B5C(ScreenFade *param0, const UnkStruct_0200FC2C *param1);
 BOOL sub_02011B94(ScreenFade *param0);

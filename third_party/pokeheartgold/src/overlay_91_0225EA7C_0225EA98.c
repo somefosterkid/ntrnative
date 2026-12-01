@@ -448,7 +448,7 @@ struct UnkStruct_ov115_02260D78_t {
 
 void ov91_0225E2E4(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262134 *param1, u32 param2);
 
-BOOL ov91_0225EE48(UnkStruct_ov115_02262CA4 *param0, NNSG2dSVec2 *param1, s32);
+BOOL ov91_0225EE48(UnkStruct_ov115_02262CA4 *param0, NNSG2dSVec2 *param1);
 
 BOOL ov91_0225EE64(UnkStruct_ov115_02262CA4 *param0, NNSG2dSVec2 *param1);
 
@@ -462,9 +462,9 @@ void ov91_0226045C(const VecFx32 *param0, VecFx32 *param1, u32 param2, u32 param
 
 void ov91_02260E88(UnkStruct_ov115_02264C90 *param0, s32 param1, s32 param2);
 
-void ov91_0225EA98(UnkStruct_ov115_02260D78 *param0, s32 arg1, s32 arg2);
+void ov91_0225EA98(UnkStruct_ov115_02260D78 *param0);
 
-void ov91_0225EA98(UnkStruct_ov115_02260D78 *param0, s32 arg1, s32 arg2) {
+void ov91_0225EA98(UnkStruct_ov115_02260D78 *param0) {
     UnkStruct_ov115_02262134 v0;
     NNSG2dSVec2 v1;
     BOOL v2;
@@ -478,7 +478,7 @@ void ov91_0225EA98(UnkStruct_ov115_02260D78 *param0, s32 arg1, s32 arg2) {
         return;
     }
 
-    v2 = ov91_0225EE48(&param0->unk_20, &v3, arg2);
+    v2 = ov91_0225EE48(&param0->unk_20, &v3);
     ((v2) ? (void)0 : GF_AssertFail());
     v2 = ov91_0225EE64(&param0->unk_20, &v4);
     ((v2) ? (void)0 : GF_AssertFail());

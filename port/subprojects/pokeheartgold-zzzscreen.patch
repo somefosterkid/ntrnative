@@ -1,0 +1,28 @@
+The port's SCREEN log line (port/src/screen_log.c, docs/screen-log.md): OverlayManager_New and _Delete tell the host which
+application (its main function) is up, so a run's log says where the game is.
+
+--- a/src/overlay_manager.c
++++ b/src/overlay_manager.c
+@@ -2,6 +2,9 @@
+ 
+ #include "poke_overlay.h"
+ 
++void PortScreen_AppNew(const void *man, const void *fn, long ovy); // the port's SCREEN log line (port/src/screen_log.c)
++void PortScreen_AppDelete(const void *man);
++
+ OverlayManager *OverlayManager_New(const OverlayManagerTemplate *template, void *args, enum HeapID heapID) {
+     OverlayManager *ret;
+ 
+@@ -14,10 +17,12 @@ OverlayManager *OverlayManager_New(const OverlayManagerTemplate *template, void
+     ret->parent = NULL;
+     ret->child = NULL;
+ 
++    PortScreen_AppNew(ret, (const void *)template->exec, (long)template->ovy_id);
+     return ret;
+ }
+ 
+ void OverlayManager_Delete(OverlayManager *man) {
++    PortScreen_AppDelete(man);
+     Heap_Free(man);
+ }
+ 

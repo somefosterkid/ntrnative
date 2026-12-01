@@ -34,6 +34,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _020FFE30
 _020FFE30:

@@ -676,6 +676,11 @@ static void SurfCases(void) {
     CheckWalk("surf: onto a shore with no edge tile", bay, 3, "G:1001,2001", 1, 1, -1);
     CheckWalk("surf: onto the strip between two lakes", two, 3, "G:1006,2001", 6, 1, -1);
     CheckNear("surf: no re-entering the water from the land (no path to the far shore)", two, 3, "G:1011,2001", 3, 1);
+    {   // a water target the water does not reach: no landing and walking round through the unloaded tiles (the surf would end)
+        static const char *const pond[] = {"######???##", "#e~@~e.e~~#", "###########"};
+
+        CheckNear("surf: a water target past a strip: stays on the water, no way round over the land", pond, 3, "G:1009,2001", 3, 1);
+    }
     {   // Seaside Cave (Black 2 zone 515): the lake's channel runs north into the unloaded chunk, the goal is up there
         static const char *const chan[] = {"#????#", "#????#", "##~###", "##~###", "#.~@~#", "######"};
         PortRoutePlan p;

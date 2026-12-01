@@ -97,15 +97,15 @@ void PrintStaticMessage(BattleCastleOpponentApp *app, Window *window, int entryI
 
 void BattleArcadeGameBoard_SetState(BattleCastleOpponentApp *app, int *state, enum BattleCastleAppState newState);
 
-u8 ov83_02247768(u8 numSlots, u8 slot, u8, s32);
+u8 ov83_02247768(u8 numSlots, u8 slot);
 
-BOOL ov83_02244F60(BattleCastleOpponentApp *app, u8 selectedSlot, u8 menuOption, s32 arg3);
+BOOL ov83_02244F60(BattleCastleOpponentApp *app, u8 selectedSlot, u8 menuOption);
 
 void ov83_02246114(BattleCastleOpponentApp *arg0, s32 arg1);
 
-BOOL ov83_02244F60(BattleCastleOpponentApp *app, u8 selectedSlot, u8 menuOption, s32 arg3) {
+BOOL ov83_02244F60(BattleCastleOpponentApp *app, u8 selectedSlot, u8 menuOption) {
     u8 exitSlot = app->exitSlot;
-    u8 slot = ov83_02247768(app->numSlots, selectedSlot, menuOption, arg3);
+    u8 slot = ov83_02247768(app->numSlots, selectedSlot);
     Pokemon *mon = Party_GetMonByIndex(app->opponentsParty, slot);
 
     switch (menuOption) {

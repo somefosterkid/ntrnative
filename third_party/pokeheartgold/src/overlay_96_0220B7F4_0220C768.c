@@ -26,28 +26,21 @@ s32 ov96_0220C768(ManagedSprite *managedSprite, s32 numer, s32 denom) {
     return 0;
 }
 
-void ov96_0220C7C4(u8 *param_1);
-
-void ov96_0220C7C4(u8 *param_1) {
-    *(u32 *)(param_1 + 0x44) = *(u32 *)(param_1 + 0x44) | 0x100;
-    *(u32 *)(param_1 + 0x40) = *(u32 *)(param_1 + 0x40) & 0x1fffff;
-    ManagedSprite_SetAnim(*(ManagedSprite **)(param_1 + 0x14), 0x10);
-    ManagedSprite_SetAnimSpeed(*(ManagedSprite **)(param_1 + 0x14), 0x1000);
+void ov96_0220C7C4(UnkStruct_ov96_0220B9A8 *param_1);
+void ov96_0220C7C4(UnkStruct_ov96_0220B9A8 *param_1) {
+    param_1->flag = 1;
+    param_1->timer = 0;
+    ManagedSprite_SetAnim(param_1->sprites[1], 0x10);
+    ManagedSprite_SetAnimSpeed(param_1->sprites[1], 0x1000);
     PlaySE(0x8bf);
     return;
 }
 
-void ov96_0220C7FC(void *arg0);
-
-void ov96_0220C7FC(void *arg0) {
-    s32 v0;
-    void *v1;
-
-    *((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x5)) = (s32)(*((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x5)) & 0xFFFFFEFF);
-    *((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x1)) = (s32)((0xFFFFFEFFU >> 0xB) & *((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x1)));
-    *((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x5)) = (s32)(*((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x5)) & ~0xFF);
-    v1 = &((UnkStruct_ov96_0220B9A8 *)arg0)->unk_34;
-    v0 = ((u32)(*((s32 *)((u8 *)&((UnkStruct_ov96_0220B9A8 *)arg0)->pad_38[7] + 0x1)) << 0x1E) >> 0x1E) * 4;
-    *(s32 *)(v1 + v0) = 0x280000 | (*(s32 *)(v1 + v0) & 0xFC03FFFF);
-    ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220B9A8 *)arg0)->spr14, 0);
+void ov96_0220C7FC(UnkStruct_ov96_0220B9A8 *arg0);
+void ov96_0220C7FC(UnkStruct_ov96_0220B9A8 *arg0) {
+    arg0->flag = 0;
+    arg0->timer = 0;
+    arg0->val = 0;
+    arg0->slots[arg0->sel].f.val = 10;
+    ManagedSprite_SetDrawFlag(arg0->sprites[1], 0);
 }

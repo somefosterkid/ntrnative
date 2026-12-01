@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_112_pokewalker_app.h"
 
-void *ov112_021E7668(void);
+s32 ov112_021E7668(void);
 
 s32 ov112_021ED330(Ov112PokewalkerApp *arg0, s32 arg1) {
     s32 var_r4;

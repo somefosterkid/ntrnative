@@ -64,7 +64,7 @@ void *ov80_0223AF30(enum HeapID heapID) {
     return v0;
 }
 
-SysTask *ov80_0223AE0C(void *);
+void ov80_0223AE0C(void *);
 
 void ov80_0223AF60(void *ptr) {
     s32 v0;

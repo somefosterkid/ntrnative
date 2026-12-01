@@ -3,37 +3,16 @@
 #include "constants/heap.h"
 
 #include "heap.h"
+#include "overlay_01_021EA6C4.h"
 
-struct MapPropMaterialShapeIDs;
-struct MapPropMaterialShapeIDsLocator;
-typedef struct MapPropMaterialShapeIDsLocator MapPropMaterialShapeIDsLocator;
-typedef struct MapPropMaterialShapeIDs MapPropMaterialShapeIDs;
-typedef struct MapPropMaterialShape {
-    MapPropMaterialShapeIDsLocator *idsLocators;
-    MapPropMaterialShapeIDs *ids;
-} MapPropMaterialShape;
-
-MapPropMaterialShape *ov01_021EA724(void);
-
-struct MapPropMaterialShapeIDsLocator {
-    u16 idsCount;
-    u16 idsIndex;
-};
-struct MapPropMaterialShapeIDs {
-    u16 materialID;
-    u16 shapeID;
-};
-void ov01_021EA73C(const char *path, MapPropMaterialShape *propMatShp);
-void ov01_021EA7E0(MapPropMaterialShape *propMatShp);
-
-MapPropMaterialShape *ov01_021EA724(void) {
-    MapPropMaterialShape *propMatShp = Heap_Alloc(HEAP_ID_FIELD1, sizeof(MapPropMaterialShape));
+BuildModelShapes *ov01_021EA724(void) {
+    BuildModelShapes *propMatShp = Heap_Alloc(HEAP_ID_FIELD1, sizeof(BuildModelShapes));
     ((propMatShp != 0L) ? (void)0 : GF_AssertFail());
 
     return propMatShp;
 }
 
-void ov01_021EA73C(const char *path, MapPropMaterialShape *propMatShp) {
+void ov01_021EA73C(const char *path, BuildModelShapes *propMatShp) {
     FSFile file;
     FS_InitFile(&file);
 
@@ -67,7 +46,7 @@ void ov01_021EA73C(const char *path, MapPropMaterialShape *propMatShp) {
     }
 }
 
-void ov01_021EA7E0(MapPropMaterialShape *propMatShp) {
+void ov01_021EA7E0(BuildModelShapes *propMatShp) {
     Heap_Free(propMatShp->ids);
     Heap_Free(propMatShp->idsLocators);
     Heap_Free(propMatShp);

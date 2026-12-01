@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_96_name_plate.h"
+
 #include "constants/heap.h"
 
 #include "pokeathlon/pokeathlon.h"
@@ -7,12 +9,12 @@
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 #include "unk_02005D10.h"
 
-void *ov96_021F86E8(enum HeapID heapID, BgConfig *bgConfig, PokeathlonCourseData *data);
+struct Ov96Scene *ov96_021F86E8(enum HeapID heapID, BgConfig *bgConfig, PokeathlonCourseData *data);
 
 void ov96_021F8094(UnkStruct_ov96_021F8094 *param_1, enum HeapID param_2, BgConfig *param_3, PokeathlonCourseData *param_4);
 
 void ov96_021F8094(UnkStruct_ov96_021F8094 *param_1, enum HeapID param_2, BgConfig *param_3, PokeathlonCourseData *param_4) {
-    void *pHVar1;
+    struct Ov96Scene *pHVar1;
 
     pHVar1 = ov96_021F86E8(param_2, param_3, param_4);
     param_1->scene = pHVar1;
@@ -25,9 +27,9 @@ void ov96_021F8334(UnkStruct_ov96_021F8094 *, void *, s32);
 
 void *ov96_021F8378(UnkStruct_ov96_021F8094 *, PokeathlonCourseData *, s32, s32);
 
-void ov96_021F87E0(void *, s32);
+void ov96_021F87E0(struct Ov96Scene *, s32);
 
-u16 ov96_021F8978(void *);
+u16 ov96_021F8978(Ov96NamePlate *);
 
 void ov96_021F80A8(UnkStruct_ov96_021F8094 *arg0, PokeathlonCourseData *arg1, u8 arg2, s32 arg3);
 
@@ -66,7 +68,7 @@ void ov96_021F80A8(UnkStruct_ov96_021F8094 *arg0, PokeathlonCourseData *arg1, u8
     arg0->state = 1;
 }
 
-void ov96_021F895C(void *, s32, s32);
+void ov96_021F895C(Ov96NamePlate *, s32, s32);
 
 void ov96_021F8128(UnkStruct_ov96_021F8128 *arg0, s32 arg1, s32 arg2);
 

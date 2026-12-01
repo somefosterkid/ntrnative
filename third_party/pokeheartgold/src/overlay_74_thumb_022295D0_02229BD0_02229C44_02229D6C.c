@@ -10,7 +10,10 @@
 #include "mystery_gift.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
+#include "overlay_74_mystery_gift_link.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "overlay_74_mystery_gift_animation.h"
+#include "overlay_74_mystery_gift_app_data.h"
 
 struct BallSeal;
 
@@ -69,45 +72,6 @@ struct Window;
 struct WonderCard;
 
 struct tagDWCWDSData;
-
-typedef enum {
-    DWC_WDS_STATE_IDLE = 0,
-    DWC_WDS_STATE_PROCESS = 1,
-    DWC_WDS_STATE_COMPLETED = 2,
-    DWC_WDS_STATE_FAILED = 3,
-    DWC_WDS_STATE_ERROR = 4
-} DWCWDSState;
-
-typedef struct tagDWCWDSData {
-    u8 ssid[32];
-    u8 wep[32];
-    int wepMode;
-    char apnum[10];
-} DWCWDSData;
-
-typedef struct DWCstInetControl {
-    volatile int ac_state;
-    u16 state;
-    u16 online;
-    u16 dmaNo;
-    u16 powerMode;
-    u8 wontExecuteWDS;
-    DWCWDSState processWDSstate;
-    DWCWDSData nspotInfo;
-
-} DWCInetControl;
-
-typedef enum {
-    DWC_ETYPE_NO_ERROR = 0,
-    DWC_ETYPE_LIGHT,
-    DWC_ETYPE_SHOW_ERROR,
-    DWC_ETYPE_SHUTDOWN_FM,
-    DWC_ETYPE_SHUTDOWN_GHTTP,
-    DWC_ETYPE_SHUTDOWN_ND,
-    DWC_ETYPE_DISCONNECT,
-    DWC_ETYPE_FATAL,
-    DWC_ETYPE_NUM
-} DWCErrorType;
 
 typedef struct ListMenuCursor ListMenuCursor;
 
@@ -741,81 +705,6 @@ enum MysteryGiftAppState {
     MG_APP_KEEP_PREVIOUS_STATE = -1,
 };
 
-enum MysteryGiftAnimationStatus {
-    MG_ANIMATION_STATUS_DONE = 0,
-    MG_ANIMATION_STATUS_BEGIN,
-    MG_ANIMATION_STATUS_PROCEED_IMPLOSION
-};
-
-typedef struct MysteryGiftEventData {
-    UnkWonderCardSubstruct_104 header;
-    WonderCard wonderCard;
-} MysteryGiftEventData;
-
-typedef struct MysteryGiftAppData MysteryGiftAppData;
-
-struct MysteryGiftAppData {
-    BgConfig *bgConfig;
-    SaveData *saveData;
-    Options *options;
-    MessageFormat *strTemplate;
-    MsgData *msgLoader;
-    String *string;
-    Window messageBox;
-    Window menuWindows[3];
-    Window wonderCardTitleWindow;
-    int msgBoxPrinterDelay;
-    int textPrinterId;
-    int unused_70;
-    u32 queuedState;
-    ListMenu *listMenu;
-    ListMenuItem *listMenuOptions;
-    int canReceiveGiftStatus;
-    int foundGiftType;
-    int unused_88;
-    struct { u8 header[80]; struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard; } eventData;
-    int wirelessCommsTimeout;
-    int unk_438;
-    int delay;
-    BOOL exitToWondercardsApp;
-    SpriteList *unusedSpriteList;
-    G2dRenderer unusedG2dRenderer;
-    SpriteResourceCollection *unusedSpriteResourceCollections[GF_GFX_RES_TYPE_MAX];
-    SpriteResource *unusedSpriteResources[GF_GFX_RES_TYPE_MAX];
-    SpriteResourcesHeader unusedSpriteResourcesHeader;
-    Sprite *dowloadArrowSprite;
-    int unk_62C;
-    int unk_630;
-    int unk_634;
-    u8 wirelessDistributionBuffer[4096];
-    int receptionMethod;
-    enum MysteryGiftAppState *statePtr;
-    int giftSearchResultDelay;
-    int nasAuthState;
-    u8 *unused_1648;
-    DWCInetControl unk_164C;
-    BOOL unused_16AC;
-    int unk_16B0;
-    int unk_16B4;
-    s8 wifiDistributionBuffer[4096];
-    int unused_26B8;
-    u32 unk_26BC;
-    u32 unk_26C0;
-    u32 unk_26C4;
-    BOOL wifiCommErrored;
-    int wifiCommErrorStringID;
-    int wifiCommErrorCode;
-    DWCErrorType wifiCommErrorType;
-    BOOL wifiExitRequested;
-    void *dwcCallback;
-    Window wifiCommErrorWindow;
-    struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard;
-    void *mainCallback;
-    BOOL cancelSave;
-    void *waitDial;
-    enum MysteryGiftAnimationStatus animationStatus;
-};
-
 const void *sub_020358D0(int param0);
 
 int ov74_02229D6C(MysteryGiftAppData *param0);
@@ -838,18 +727,18 @@ int ov74_02229D6C(MysteryGiftAppData *param0) {
     return -1;
 }
 
-extern void *ov74_0223D0A4;
+extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
 void ov74_02229DA0(s32 arg0);
 
 void ov74_02229DA0(s32 arg0) {
-    if (*(u8 *)((u8 *)ov74_0223D0A4 + 0x27) == arg0) {
-        *(s8 *)((u8 *)ov74_0223D0A4 + 0x3C0) = 1;
+    if (ov74_0223D0A4->unk_27 == arg0) {
+        ov74_0223D0A4->unk_3C0 = 1;
     }
 }
 
 u8 ov74_02229DBC(void);
 
 u8 ov74_02229DBC(void) {
-    return *(u8 *)((u8 *)ov74_0223D0A4 + 0x3C0);
+    return ov74_0223D0A4->unk_3C0;
 }

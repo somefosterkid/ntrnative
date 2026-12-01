@@ -72,7 +72,6 @@ struct _MAT_ENTRY;
 
 
 
-void ClearWindowPixelBuffer(Window *window, BOOL dont_copy_to_vram);
 enum GeonetGlobeState {
     GEONET_GLOBE_STATE_LOAD,
     GEONET_GLOBE_STATE_WAIT_FADE_IN,

@@ -35,7 +35,7 @@ typedef u32 TextColor;
 u32 ov102_021EB880(EasyChatCategoriesContext *ctx, BgConfig *bgConfig, u32 baseTile);
 
 struct LocalMapObject;
-int ov102_021EB94C(LocalMapObject *mapObj, u8 tileBehavior, int movementAction);
+u32 ov102_021EB94C(EasyChatCategoriesContext *ctx, BgConfig *bgConfig, u32 baseTile);
 
 u32 ov102_021EB880(EasyChatCategoriesContext *ctx, BgConfig *bgConfig, u32 baseTile) {
     ((baseTile < 1024 - 25 * 8) ? (void)0 : GF_AssertFail());
@@ -74,6 +74,6 @@ u32 ov102_021EB880(EasyChatCategoriesContext *ctx, BgConfig *bgConfig, u32 baseT
     return baseTile;
 }
 
-int ov102_021EB94C(LocalMapObject *mapObj, u8 tileBehavior, int movementAction) {
-    return movementAction;
+u32 ov102_021EB94C(EasyChatCategoriesContext *ctx, BgConfig *bgConfig, u32 baseTile) {
+    return baseTile;
 }

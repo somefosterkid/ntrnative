@@ -7,6 +7,7 @@
 #include "msgdata.h"
 #include "obj_char_transfer.h"
 #include "obj_pltt_transfer.h"
+#include "overlay_73.h"
 #include "overlay_manager.h"
 #include "sprite.h"
 #include "sprite_transfer.h"
@@ -30,9 +31,7 @@ s32 ov73_021E6400(struct UnkStruct_020961E8_t *);
 
 s32 sub_0205AD24(void *);
 
-s32 ov73_021E5BAC(OverlayManager *man, s32 *state);
-
-s32 ov73_021E5BAC(OverlayManager *man, s32 *state) {
+BOOL ov73_021E5BAC(OverlayManager *man, int *state) {
     OverlayManager *overlayManager;
     s32 v1;
     UnkStruct_020961E8 *v0;
@@ -56,12 +55,12 @@ s32 ov73_021E5BAC(OverlayManager *man, s32 *state) {
     ov73_021E5F0C(v0->unk_00);
     sub_02038C1C(2);
     sub_02037FF0();
-    sub_0205AD24(*(void **)((u8 *)(v0->unk_08) + 4));
+    sub_0205AD24(v0->unk_08->unk4);
     DisableTouchPad();
     FontID_Release(FONT_UNK_4);
     DestroyMsgData(v0->unk_28);
     MessageFormat_Delete(v0->unk_24);
-    MenuInputStateMgr_SetState(*(MenuInputStateMgr **)((u8 *)(v0->unk_08) + 0x10), v0->unk_314);
+    MenuInputStateMgr_SetState(v0->unk_08->menuInputStatePtr, v0->unk_314);
     ov73_021E5ED4(v0);
     OverlayManager_FreeData(overlayManager);
     reg_GX_POWCNT |= REG_GX_POWCNT_DSEL_MASK;

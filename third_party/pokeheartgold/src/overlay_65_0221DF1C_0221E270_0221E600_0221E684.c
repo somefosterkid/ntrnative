@@ -16,9 +16,9 @@ void ov65_0221E600();
 
 void ov65_0221E740();
 
-u32 ov65_0221E684(TradeRoom *param_1, u32 param_2, u32 param_3, u32 param_4);
+u32 ov65_0221E684(TradeRoom *param_1);
 
-u32 ov65_0221E684(TradeRoom *param_1, u32 param_2, u32 param_3, u32 param_4) {
+u32 ov65_0221E684(TradeRoom *param_1) {
     u32 uVar1;
     s32 iVar2;
     s32 iVar3;

@@ -2,12 +2,11 @@
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
 
 #include "error_handling.h"
+#include "overlay_96_sprite_res_man.h"
 
 s32 ov96_021E6104(void);
 
 s32 ov96_021E872C(s32, s32, s32, s32, s32, s32 *);
-
-s32 ov96_021EB0A4(void *, s32, s32, s32 *, s32 *);
 
 u8 ov96_021F5F68(UnkStruct_ov96_021F5018 *arg0, s16 arg1, s16 arg2);
 

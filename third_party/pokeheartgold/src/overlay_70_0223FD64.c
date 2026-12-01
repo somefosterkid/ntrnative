@@ -5,6 +5,7 @@
 #include "game_stats.h"
 #include "unk_02037C94.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 void ov70_02237F64(void *);
 
@@ -40,7 +41,7 @@ s32 ov70_0223FD98(GTSApplicationState *arg0) {
         switch (v1) {
         case 15:
             ov70_022409C0(arg0, 1);
-            GameStats_Inc(*(GameStats **)((u8 *)(arg0->playerData) + 0x28), 0x2D);
+            GameStats_Inc(arg0->playerData->records, 0x2D);
             arg0->currentScreenInstruction = 0x1E;
             break;
         case 14:

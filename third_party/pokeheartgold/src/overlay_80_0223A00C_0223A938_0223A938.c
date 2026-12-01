@@ -6,6 +6,7 @@
 #include "bg_window.h"
 #include "sprite_system.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct BgConfig;
 
@@ -36,65 +37,6 @@ void GfGfxLoader_LoadScrnDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BgConfi
 void Heap_Free(void *ptr);
 
 SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
-
-typedef struct FrontierBrainBannerAnimation {
-    s32 top;
-    s32 bottom;
-    u8 isFinished;
-    u8 state;
-    u8 left0;
-    u8 top0;
-    u8 right0;
-    u8 bottom0;
-    u8 left1;
-    u8 top1;
-    u8 right1;
-    u8 bottom1;
-} FrontierBrainBannerAnimation;
-
-typedef struct FrontierBrainMugshotSlideInManager {
-    int xOffset;
-    int state;
-} FrontierBrainMugshotSlideInManager;
-
-typedef struct FrontierBrainEncounterEffectAnimations FrontierBrainEncounterEffectAnimations;
-
-typedef struct FrontierBrainEncounterEffect {
-    int state;
-    int unused[2];
-    FrontierBrainEncounterEffectAnimations *anims;
-    BgConfig *bgConfig;
-    SpriteSystem *spriteSys;
-    SpriteManager *spriteMan;
-    PaletteData *currentBannerPalette;
-    u16 *effectIsFinished;
-    NARC *narc;
-    s16 xAnchor;
-    s16 yAnchor;
-    u8 facility;
-    UnkStruct_02012744 *unk_30;
-    SysTask *vBlankCallback;
-    int bannerPaletteTimer;
-    int bannerPaletteIdx;
-    u16 allPalettes[8 * (16)];
-    SysTask *bannerPaletteTask;
-    FrontierBrainBannerAnimation bannerAnim;
-    FrontierBrainMugshotSlideInManager mugshotSlideIn;
-    int mugshotPlttOffset;
-    u32 plttOffsets;
-} FrontierBrainEncounterEffect;
-
-typedef struct FrontierBrainsEncounterParams {
-    u32 name;
-    u8 mugshotPalette;
-    u8 mugshotTiles;
-    u8 mugshotCells;
-    u8 mugshotAnims;
-    u8 bannerPalette;
-    u8 bannerTiles;
-    u8 bannerTilemap;
-    u8 unused;
-} FrontierBrainEncounterParams;
 
 void ov80_0223AA4C(SysTask *task, void *taskData);
 

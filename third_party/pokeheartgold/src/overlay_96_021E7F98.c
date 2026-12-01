@@ -7,7 +7,7 @@
 
 void ov96_021E8028(void *arg0, s32 arg1);
 void ov96_021E7FA8(PokeathlonCourseData *arg0);
-s32 ov96_021E8060(s32 arg0);
+s32 ov96_021E8060(PokeathlonSave *save);
 
 u32 ov96_021E8084(u8 *param_1);
 
@@ -73,12 +73,12 @@ void ov96_021E8028(void *arg0, s32 shift) {
     } while ((u32)v0 < 3U);
 }
 
-s32 ov96_021E8060(s32 arg0) {
+s32 ov96_021E8060(PokeathlonSave *save) {
     u8 v0;
 
     v0 = 0;
 loop_1:
-    if (*(u16 *)((u8 *)(arg0 + (v0 * 0x2C)) + 6) == 0) {
+    if (*(u16 *)((u8 *)save + (v0 * 0x2C) + 6) == 0) {
         return 0;
     }
     v0 += 1;

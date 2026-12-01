@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_07_bg_scroll_context.h"
 #include "overlay_74_wonder_cards_app_data.h"
 #include "constants/heap.h"
 #include "heap.h"
@@ -15,9 +16,7 @@
 
 s32 ov74_022352A0(s32);
 s32 ov74_0222DDFC(OverlayManager *arg0);
-const void *sub_02014A60(const BufferManager *bufferManager);
 void sub_02014AA0(void);
-void sub_02014AB0(const void *src, void *dst, int size, enum BufferManagerDMAType dmaType);
 void ov74_0222DE68(SysTask *task, void *param);
 s32 ov74_0222DDFC(OverlayManager *man) {
     WonderCardsAppData *appData;

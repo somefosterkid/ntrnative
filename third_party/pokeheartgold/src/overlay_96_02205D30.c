@@ -15,7 +15,7 @@ s32 ov96_02206A24(void *, s32, s32);
 
 s32 ov96_02206AC0(void *, s32, s32);
 
-s32 ov96_02206B80(void *, u8 *, s32, s32);
+s32 ov96_02206B80(void *, Ov96HurdleRace *, s32, s32);
 
 s32 ov96_02207BE4(Ov96HurdleWork *);
 
@@ -23,7 +23,6 @@ s32 ov96_02208740(struct Ov96HurdleHud *, s32);
 
 void ov96_02205D30(PokeathlonCourseData *arg0);
 
-void ov96_021EB0A4(void *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 *param_5);
 u32 ov96_021EB0CC(Ov96SpriteSetElem *param_1, fx32 param_2, fx32 param_3, s32 param_4, s32 param_5);
 u32 ov96_02205DD4(Ov96HurdleWork *param_1, s32 param_2, s32 param_3, s32 param_4);
 
@@ -35,7 +34,7 @@ void ov96_02205D30(PokeathlonCourseData *data) {
     s32 v7;
     u32 v4;
     u8 *v2;
-    u8 *v5;
+    Ov96HurdleRace *v5;
     u8 v3;
     Ov96HurdleWork *v6;
 
@@ -46,7 +45,7 @@ void ov96_02205D30(PokeathlonCourseData *data) {
     v5 = ov96_021E8A20(v2 + 0xF0);
     v3 = (u8)ov96_021E5F24(data);
     v0 = (s32)v3;
-    v4 = *(u32 *)(v5 + (v3 * 4));
+    v4 = v5->pos[v3];
     v8 = v4 & 0x1FF;
     v7 = (v4 >> 9) & 0x1FF;
     ScheduleSetBgPosText(v6->bgConfig, 0U, BG_POS_OP_SET_ROT, v8 - 0x80);
@@ -56,8 +55,8 @@ void ov96_02205D30(PokeathlonCourseData *data) {
     ov96_02206AC0(v6, v8, v7);
     ov96_02206B80(v6, v5, v8, v7);
     ov96_02207BE4(v6);
-    ov96_02208740(v6->hud, *(u16 *)((u8 *)v5 + 0x22));
-    ov96_021E6454(data, *(u16 *)((u8 *)v5 + 0x22));
+    ov96_02208740(v6->hud, v5->unk_22);
+    ov96_021E6454(data, v5->unk_22);
 }
 
 u32 ov96_02205DD4(Ov96HurdleWork *param_1, s32 param_2, s32 param_3, s32 param_4) {

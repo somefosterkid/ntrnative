@@ -93,17 +93,17 @@ extern const s8 ov87_021E827C[4][8];
 
 extern const s8 ov87_021E838C[8];
 
-void ov87_021E8014(ScratchOffCardsAppSprite *appSprite, int *x, int *y, s32);
+void ov87_021E8014(ScratchOffCardsAppSprite *appSprite, int *x, int *y);
 
-BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx, s32 arg2, s32 arg3);
+BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx);
 
-BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx, s32 arg2, s32 arg3) {
+BOOL ov87_021E73E0(ScratchOffCardApp *app, u8 selectedIdx) {
     if (app->centeringStep >= 8) {
         return TRUE;
     }
 
     int x, y;
-    ov87_021E8014(app->cardSprites[selectedIdx], &x, &y, arg3);
+    ov87_021E8014(app->cardSprites[selectedIdx], &x, &y);
 
     int newX = x + ov87_021E827C[selectedIdx][app->centeringStep];
     int newY = y + ov87_021E838C[app->centeringStep];

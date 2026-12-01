@@ -42,9 +42,9 @@ s32 ov05_0221CC58(UnkStruct_ov10_0221FB28 *arg0) {
     return 1;
 }
 
-s32 ov05_0221CE0C(void *);
+void ov05_0221CE0C(UnkStruct_ov10_0221FB28 *);
 
-s32 ov05_0221CFF0(void *);
+void ov05_0221CFF0(UnkStruct_ov10_0221FB28 *);
 
 s32 ov05_0221D020(void *);
 

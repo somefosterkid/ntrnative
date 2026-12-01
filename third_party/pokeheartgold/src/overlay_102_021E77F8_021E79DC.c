@@ -14,11 +14,11 @@ void MailMsg_SetMsgBankAndNum(MailMessage *mailMessage, u16 msg_bank, u16 msg_no
 #else
 void MailMsg_SetMsgBankAndNum(MailMessage *mailMessage, s16 msg_bank, u16 msg_no);
 #endif
+#include "overlay_102_easy_chat_app.h"
 
-void ov102_021E79DC(void *arg0, MailMessage *arg1, s32 arg2);
 
-void ov102_021E79DC(void *arg0, MailMessage *arg1, s32 arg2) {
-    *(s8 *)((u8 *)arg0 + 2) = (s8)(arg2 % (s8) * (s8 *)((u8 *)arg0 + 3));
-    *(s16 *)arg0 = (s16)(arg2 / (s8) * (s8 *)((u8 *)arg0 + 3));
-    MailMsg_SetMsgBankAndNum(arg1, *(s16 *)arg0, (u16) * (s8 *)((u8 *)arg0 + 2));
+void ov102_021E79DC(UnkStruct_ov20_021D0F64 *arg0, MailMessage *arg1, s32 arg2) {
+    arg0->unk_02 = (s8)(arg2 % (s8) arg0->unk_03);
+    arg0->unk_00 = (s16)(arg2 / (s8) arg0->unk_03);
+    MailMsg_SetMsgBankAndNum(arg1, arg0->unk_00, (u16) arg0->unk_02);
 }

@@ -1,13 +1,6 @@
 #include "global.h"
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-    int unk_08;
-} UnkStruct_ov20_021D18BC;
+#include "overlay_102_easy_chat_app.h"
 
 u32 ov102_021E8798(const UnkStruct_ov20_021D18BC *param0);
 

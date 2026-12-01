@@ -191,6 +191,31 @@ def test_every_run_has_a_map_dump_and_keeps_it_on_failure():
     assert v == "off-route" and kept and "(want zone 5 1,2)" in where and "map=" in where and where.rstrip().endswith("-map/")
 
 
+def test_parallel_repeat_runs_have_a_work_dir_of_the_same_length():
+    old = R.WORK
+    try:
+        R.WORK = Path("/x/route-work")
+        assert R.work_slot(0) == R.WORK
+        dirs = {R.work_slot(i) for i in range(1, 4)}
+        assert len(dirs) == 3 and R.WORK not in dirs and all(len(str(d)) == len(str(R.WORK)) for d in dirs)
+        R.WORK = Path("/x/work-1")
+        assert R.work_slot(1) == Path("/x/work-0") and R.work_slot(2) == Path("/x/work-2")   # never the leg's own
+    finally:
+        R.WORK = old
+
+
+def test_parallel_repeat_is_for_linux_runs_without_gdb_or_the_serial_flag():
+    class A:
+        repeat, serial_repeat, gdb = 2, False, False
+    assert R.parallel_repeat(A) == R.LINUX
+    A.repeat = 0
+    assert not R.parallel_repeat(A)
+    A.repeat, A.serial_repeat = 2, True
+    assert not R.parallel_repeat(A)
+    A.serial_repeat, A.gdb = False, True
+    assert not R.parallel_repeat(A)
+
+
 def test_repeat_runs_use_the_same_cfgscript_without_a_shot():
     import inspect
     assert "shot" not in inspect.signature(R.run_leg).parameters
@@ -364,7 +389,7 @@ def test_save_waits():
 
 
 def test_zone_leg_reads_the_start_zone_with_one_probe_run():
-    if (R.ORIG / "baserom_b_us.nds").exists():   # the real atlas: Accumula Town (397) -> the gate -> Route 2 -> zone 6
+    if (R.ORIG / "baserom_b_us.nds").exists() and (Path(__file__).resolve().parent.parent / "extract/b_us/arm9_overlays").is_dir():   # the real atlas (needs an extracted ROM): Accumula Town (397) -> the gate -> Route 2 -> zone 6
         calls, real = [], R.run_leg
 
         def probe(game, leg, args, produced, st=None, tag=""):
@@ -632,10 +657,181 @@ def test_save_state_gen4_platinum_fixture():
     assert "money: 100 -> 3000" in d and "place:" in d and "party:" in d, d
 
 
+def hg_save(counter, money, johto, kanto, party, items, var, flags, zone, tile, face=1, slot=0):
+    """a HeartGold-layout fixture (route_state.GEN4['hg']): the 0x10 byte chunk footer (count, size, magic) at the end of the 0xF628 block"""
+    d = bytearray(0x80000)
+    for s in (0, 0x40000):
+        struct.pack_into("<3I", d, s + 0xF618, counter if s == slot else counter - 1, 0xF628, 0x20060623)
+    o = slot
+    struct.pack_into("<5i", d, o + 0x1234, zone, -1, tile[0], tile[1], face)
+    struct.pack_into("<I", d, o + 0x78, money)
+    d[o + 0x7E], d[o + 0x83] = johto, kanto
+    struct.pack_into("<ii", d, o + 0x90, 6, len(party))
+    for i, p in enumerate(party):
+        d[o + 0x98 + 0xEC * i: o + 0x98 + 0xEC * (i + 1)] = p
+    for i, (item, n) in enumerate(items):
+        struct.pack_into("<2H", d, o + 0x644 + 4 * i, item, n)
+    struct.pack_into("<H", d, o + 0xDE4 + 2 * (var[0] - 0x4000), var[1])
+    for f in flags:
+        d[o + 0xDE4 + 0x2E0 + f // 8] |= 1 << (f % 8)
+    return bytes(d)
+
+
+def test_save_state_hg_fixture():
+    """HeartGold/SoulSilver save: the newer slot (count in the 0x10 byte footer), money, Johto + Kanto badge bytes, party, bag, vars, flags, Location+facing"""
+    import route_state as S
+    mon = gen4_pkm(152, 15, ((33, 35), (45, 40), (0, 0), (0, 0)), 39)
+    new = hg_save(7, 8388, 0x05, 0x02, [mon], [(4, 5)], (0x4010, 255), [0x77, 2000], 74, (447, 468), face=2, slot=0x40000)
+    s = S.Save("hg", new)
+    assert (s.zone, s.tile, s.face, s.money, s.badge_bits) == (74, (447, 468), 2, 8388, 0x0205), (s.zone, s.tile, s.badge_bits)
+    assert [p[:2] for p in s.party] == [(152, 15)] and s.bag["items"] == {4: 5} and s.works == {0x4010: 255} and s.flags == {0x77, 2000}
+    assert S.Save("ss", new).money == 8388
+    old = hg_save(6, 1, 0, 0, [mon], [], (0x4010, 0), [], 9, (1, 2))
+    both = bytearray(new)
+    both[0:0xF628] = old[0:0xF628]   # the older slot holds old data with a valid footer; the newer one still wins
+    assert S.Save("hg", bytes(both)).money == 8388
+
+
+def seam_pair():
+    import route_state as S
+    mon = gen4_pkm(393, 5, ((33, 35), (45, 40), (0, 0), (0, 0)), 20)
+    mon2 = gen4_pkm(393, 9, ((33, 35), (45, 40), (0, 0), (0, 0)), 30)
+    a = gen4_save(4, 100, 0b1, [mon], [(4, 1)], [], (0x4040, 1), [0x0A, 0x4005], 9, (1, 2))
+    b = gen4_save(5, 3000, 0b101, [mon2], [(4, 5), (17, 2)], [(420, 1)], (0x4040, 7), [0x0A, 0x123, 0xB00], 71, (200, 313))
+    return S.Save("pt", a), S.Save("pt", b)
+
+
+def test_seam_tokens_from_a_diff():
+    """route_seam: the cheat tokens that turn save A into save B: money, new badge bits, item deltas, party level, works, flags (a zone's own
+    and daily flags left out), the warp last; what cannot be copied is listed"""
+    import route_seam as M
+    a, b = seam_pair()
+    sp, notes = M.spec_from_diff("pt", a, b)
+    t = M.tokens("pt", sp)
+    assert t.startswith("Pa Wf:60 X:money:3000 X:badge:2 X:item:4:4 X:item:17:2 X:item:420:1 X:lv:0:9 X:work:0x4040:7 X:flag:0x123:1"), t
+    assert t.endswith("X:warp:71:200:313:0 Wf:60 S W30"), t   # the facing is read from the save (the fixture's: 0)
+    assert "0xb00" not in t and "0x4005" not in t and "0xa:" not in t   # a daily flag, a temp flag, a map-local flag
+    assert notes == []
+    c, d = seam_pair()[1], seam_pair()[0]
+    sp2, notes2 = M.spec_from_diff("pt", c, d)
+    assert any("badge 2" in n for n in notes2) and any("item 17" in n for n in notes2) and not sp2["badges"], notes2
+
+
+def test_seam_spec_file():
+    import route_seam as M
+    sp = M.parse_spec("# c\nmoney: 60448\nbadges: 3 4\nitems: 382x1 4x5\nflags: 0x9c -0x1fb  # x\nworks: 0x407c=4\nlv: 0=39\nplace: 120 589 829 0\nheal: yes\n")
+    t = M.tokens("pt", sp)
+    assert t == ("Pa Wf:60 X:money:60448 X:badge:3 X:badge:4 X:item:382:1 X:item:4:5 X:lv:0:39 X:heal X:work:0x407c:4 X:flag:0x9c:1 "
+                 "X:flag:0x1fb:0 X:warp:120:589:829:0 Wf:60 S W30"), t
+    assert M.tokens("b", M.parse_spec("place: 5 1 2\n")) == "Pa X:warp:5:1:2 Wf:60 S W30"
+    for bad in ("what: 1", "place: 1 2", "items: x"):
+        try:
+            M.parse_spec(bad)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+
+
+def test_seamcheck_separates_what_matters():
+    """seamcheck: place, badges, party, key items/TMs, flags and works MATTER; money, other items, HP are minor; counters are not compared"""
+    import route_seam as M
+    a, b = seam_pair()
+    matter, minor = M.split_diff("pt", a, b)
+    text = "\n".join(matter)
+    assert "place:" in text and "badges:" in text and "party (species,level)" in text and "bag tmhm" in text and "works (1)" in text and "flags: +1" in text, text
+    assert any(l.startswith("money") for l in minor) and any(l.startswith("bag items") for l in minor)
+    assert "0x4005" not in text and "0xb00" not in text.lower()
+    m2, n2 = M.split_diff("pt", a, a)
+    assert m2 == [] and n2 == []
+
+
+def test_seam_dry_run_prints_the_leg():
+    import io
+    import contextlib
+    import tempfile
+    import route_seam as M
+    with tempfile.TemporaryDirectory() as d:
+        a, b = seam_pair()
+        for n, s in (("a", "A"), ("b", "B")):
+            pass
+        pa, pb = Path(d) / "a.bin", Path(d) / "b.bin"
+        mon = gen4_pkm(393, 5, ((33, 35), (45, 40), (0, 0), (0, 0)), 20)
+        pa.write_bytes(gen4_save(4, 100, 1, [mon], [], [], (0x4001, 1), [], 9, (1, 2)))
+        pb.write_bytes(gen4_save(5, 900, 1, [mon], [], [], (0x4001, 1), [], 9, (1, 2)))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = M.main("pt", ["seam", str(pa), "--like", str(pb), "--name", "t", "--dry"], d, d, d, None)
+        assert rc == 0 and "tokens: Pa Wf:60 X:money:900 S W30" in out.getvalue(), out.getvalue()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = M.main("pt", ["seamcheck", str(pa), str(pb)], d, d, d, None)
+        assert rc == 0 and "stitch: OK" in out.getvalue()
+
+
+def test_save_state_gen4_heartgold_fixture():
+    """a HeartGold-layout fixture (the offsets read from a real save): footer 0x10 bytes (count, size, magic, slot, crc), the newer
+    count wins, party at 0x90, bag at 0x644 (pockets from their first slot), vars at 0xDE4, Location at 0x1234, money 0x78, badges 0x7E"""
+    import route_state as S
+    g = S.GEN4["hg"]
+    assert S.GEN4["ss"] is g and g["block"] == 0xF628
+
+    def save(count, money, zone, starter, slot):
+        d = bytearray(0x80000)
+        for s in (0, 0x40000):
+            c = count if s == slot else count - 1
+            struct.pack_into("<3IHH", d, s + 0xF628 - 0x10, c, 0xF628, 0x20060623, 0, 0)
+        o = slot
+        struct.pack_into("<4i", d, o + 0x1234, zone, -1, 299, 162)
+        struct.pack_into("<I", d, o + 0x78, money)
+        d[o + 0x7E] = 0x0F
+        struct.pack_into("<ii", d, o + 0x90, 6, 1)
+        d[o + 0x98: o + 0x98 + 0xEC] = gen4_pkm(154, 32, ((33, 35), (0, 0), (0, 0), (0, 0)), 98)
+        struct.pack_into("<2H", d, o + 0x644 + 4 * 165, 468, 1)          # the key items pocket's first slot
+        struct.pack_into("<2H", d, o + 0x644 + 1312, 17, 5)              # the medicine pocket's first slot
+        struct.pack_into("<H", d, o + 0xDE4 + 2 * (0x4030 - 0x4000), starter)
+        d[o + 0xDE4 + 736 + 0x2ed // 8] |= 1 << (0x2ed % 8)
+        return bytes(d)
+    s = S.Save("hg", save(70, 33608, 42, 152, 0x40000))
+    assert (s.zone, s.tile, s.money, s.badges) == (42, (299, 162), 33608, 4)
+    assert [p[:3] for p in s.party] == [(154, 32, 98)] and s.bag["key"] == {468: 1} and s.bag["medicine"] == {17: 5}
+    assert s.works == {0x4030: 152} and s.flags == {0x2ed}
+    assert S.Save("ss", save(9, 5, 7, 1, 0)).money == 5   # the newer count is in slot 0 here (SoulSilver reads like HeartGold)
+    try:
+        S.Save("hg", bytes(0x80000))
+        raise AssertionError("an empty save is no save")
+    except ValueError:
+        pass
+
+
+def test_route_tail_tokens_and_tail():
+    """route.py GAME tokens: the cheat sheet from route_test.c's header; GAME tail: the last legs and the end save's state"""
+    import route_tail as T
+    hdr = "//" + " " * 25 + "Wf[:N]    the field is free: no event for N frames.\n//" + " " * 35 + "More text. Next.\n//" + " " * 25 + "S         save\nint x;\n"
+    t = T.header_tokens(hdr)
+    assert t == {"Wf[:N]": "the field is free: no event for N frames. More text. Next.", "S": "save"}, t
+    assert T.first_sentence(t["Wf[:N]"]) == "the field is free: no event for N frames."
+    lines = T.tokens(R.ROOT)
+    assert any(l.strip().startswith("G:zone:N") for l in lines) and any(l.strip().startswith("G:npc:N") for l in lines), lines
+    assert len(lines) <= 20
+    d = Path(tempfile.mkdtemp())
+    legs = [{"name": "l%d" % i, "start": "s%d" % i, "pilot": "Pa", "end": "zone %d 1,2" % i, "save": "-" if i == 7 else "s%d" % (i + 1),
+             "flags": []} for i in range(8)]
+    saved = (R.read_legs, R.SAVES)
+    R.read_legs, R.SAVES = lambda g: legs, d
+    try:
+        out = T.tail("hg", 3)
+        assert out[0].startswith("hg chain: 8 legs") and len(out) > 4 and out[1].split()[0] == "l5", out
+        assert any("no state" in l for l in out), out   # the end save (s7) is not in the library
+    finally:
+        R.read_legs, R.SAVES = saved
+
+
 def test_leg_cache_stands_in_for_a_passed_leg():   # ROUTE_LEGCACHE (tools/legcache.py): a second run plays nothing
     import io
     from contextlib import redirect_stdout
     from pathlib import Path
+    if not (Path(__file__).resolve().parent.parent / ".git").exists():   # legcache keys on git ls-files (the prescreen's scratch tree has no .git)
+        return
     d = Path(tempfile.mkdtemp())
     (d / "saves").mkdir()
     route = [("a", "NEWGAME", "Pa", "s-a"), ("b", "s-a", "Pb", "-")]
@@ -645,7 +841,7 @@ def test_leg_cache_stands_in_for_a_passed_leg():   # ROUTE_LEGCACHE (tools/legca
         return [{"name": n, "start": s, "pilot": p, "end": "zone 1 1,1", "save": sv, "flags": [], "line": f"{n} | {s} | {p} | zone 1 1,1 | {sv} | "}
                 for n, s, p, sv in route]
 
-    def fake_run(g, leg, args, produced, st=None, tag="", under_gdb=False):
+    def fake_run(g, leg, args, produced, st=None, tag="", under_gdb=False, slot=0):
         runs.append(leg["name"])
         st.update(v=100, secs=1.0, pos="zone 1 1,1", save=leg["pilot"], png=None)
         if leg["save"] == "-":

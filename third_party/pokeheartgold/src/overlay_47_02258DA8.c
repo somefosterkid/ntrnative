@@ -92,7 +92,7 @@ void ov47_02258DD0(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB70 *par
 
 void ov47_02258DA8(UnkStruct_ov68_0225D0F8 *param_1, UnkStruct_ov68_0225CB70 *param_2, UnkStruct_ov68_0225C91C *param_3, u32 param_4, u32 param_5);
 
-SysTask *ov47_0225912C(SysTaskFunc callback, void *param, UnkStruct_ov68_0225C91C *priority);
+void ov47_0225912C(void *param0, void *param1, void *param2);
 
 void ov47_02258DA8(UnkStruct_ov68_0225D0F8 *param_1, UnkStruct_ov68_0225CB70 *param_2, UnkStruct_ov68_0225C91C *param_3, u32 param_4, u32 param_5) {
     ov47_02258DD0(param_1, param_2, param_3, param_5);
@@ -116,12 +116,12 @@ typedef struct {
 
 BOOL ov47_02258F48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB70 *param1, UnkStruct_ov68_0225C91C *param2, UnkStruct_ov68_0225D128 *param3, UnkStruct_ov66_02231374 *param4, u32 param5);
 
-void ov47_02258DB4(UnkStruct_ov68_0225D0F8 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, u32 arg5);
+BOOL ov47_02258DB4(UnkStruct_ov68_0225D0F8 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, u32 arg5);
 
-void ov47_02258DB4(UnkStruct_ov68_0225D0F8 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, u32 arg5) {
-    ov47_02258F48(arg0, arg1, arg2, arg3, arg4, arg5);
+BOOL ov47_02258DB4(UnkStruct_ov68_0225D0F8 *arg0, UnkStruct_ov68_0225CB70 *arg1, UnkStruct_ov68_0225C91C *arg2, UnkStruct_ov68_0225D128 *arg3, UnkStruct_ov66_02231374 *arg4, u32 arg5) {
+    return ov47_02258F48(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-SysTask *ov47_02258DC8(SysTaskFunc callback, void *param, void *priority) {
-    return ov47_0225912C(callback, param, priority);
+void ov47_02258DC8(void *param0, void *param1, void *param2) {
+    ov47_0225912C(param0, param1, param2);
 }

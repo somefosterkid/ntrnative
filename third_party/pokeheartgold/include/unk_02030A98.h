@@ -48,6 +48,6 @@ u32 sub_02030E98(BattleCastleSave *a0);
 #else
 u32 sub_02030E98(u32 a0);
 #endif
-void sub_02031188(void);
+void sub_02031188(struct FrontierSave *frontier);
 
 #endif // POKEHEARTGOLD_UNK_02030A98_H

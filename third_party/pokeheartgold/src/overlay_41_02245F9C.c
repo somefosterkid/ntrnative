@@ -6,6 +6,7 @@
 #include "gf_gfx_planes.h"
 #include "overlay_90_unk_struct_ov70_0225_ca20_t.h"
 #include "overlay_41_unk_struct_ov22_0225500c.h"
+#include "overlay_41_unk_struct_ov22_02254de0.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 
 struct SoftwareSprite;
@@ -26,7 +27,7 @@ typedef struct UnkStruct_ov70_0225CC54_t UnkStruct_ov70_0225CC54;
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
-void sub_02015FC4(void *arg0, s16 arg1, s16 arg2);
+void sub_02015FC4(struct SoftwareSprite *sprite, s16 arg1, s16 arg2);
 typedef struct {
     fx32 unk_00;
     fx32 unk_04;
@@ -71,18 +72,10 @@ struct UnkStruct_ov70_0225CC54_t {
 };
 typedef struct SoftwareSprite SoftwareSprite;
 NNSG2dSVec2 sub_02015FCC(SoftwareSprite *sprite);
-typedef struct {
-    int unk_00;
-    SoftwareSprite *unk_04;
-} UnkStruct_ov22_02255040;
 NNSG2dSVec2 sub_02015FE8(SoftwareSprite *sprite);
 void sub_02015FB0(SoftwareSprite *sprite, BOOL visible);
 void sub_02015FF4(SoftwareSprite *sprite, s32 arg1);
 void ov41_02245FD8(UnkStruct_ov22_02255040 *param0, int *param1, int *param2);
-typedef struct {
-    UnkStruct_ov22_02255040 *unk_00;
-    int unk_04;
-} UnkStruct_ov22_02254DE0;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
@@ -99,7 +92,7 @@ typedef struct SoftwareSpriteTemplate {
 } SoftwareSpriteTemplate;
 SoftwareSprite *sub_02015F8C(const SoftwareSpriteTemplate *template);
 
-void ov41_02245F9C(UnkStruct_ov70_0225CA20 *param0, s16 arg1, s16 arg2);
+void ov41_02245F9C(UnkStruct_ov22_02255040 *param0, s16 arg1, s16 arg2);
 void ov41_02245FA8(UnkStruct_ov22_02255040 *param0, int *param1, int *param2);
 void ov41_02245FD8(UnkStruct_ov22_02255040 *param0, int *param1, int *param2);
 void ov41_02246008(UnkStruct_ov22_02255040 *param0, BOOL param1);
@@ -117,7 +110,7 @@ s32 ov41_022467C8(void);
 s32 ov41_022467D4(void);
 void ov41_02246150(void);
 
-void ov41_02245F9C(UnkStruct_ov70_0225CA20 *param0, s16 arg1, s16 arg2) {
+void ov41_02245F9C(UnkStruct_ov22_02255040 *param0, s16 arg1, s16 arg2) {
     sub_02015FC4(param0->unk_04, arg1, arg2);
 }
 

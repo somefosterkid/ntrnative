@@ -124,7 +124,7 @@ s32 ov75_022483EC(UnkStruct_ov98_02247704 *arg0) {
         arg0->unk_94 = arg0->unk_94 + 1;
         break;
     case 2:
-        temp_r0_2 = (YesNoResponse)((struct YesNoPrompt *)(YesNoPrompt_HandleInput(arg0->unk_88)));
+        temp_r0_2 = YesNoPrompt_HandleInput(arg0->unk_88);
         if (temp_r0_2 == YESNORESPONSE_YES) {
             YesNoPrompt_Destroy(arg0->unk_88);
             ov75_022494CC(arg0, arg0->unk_34, 9, 1, 0xF0F);

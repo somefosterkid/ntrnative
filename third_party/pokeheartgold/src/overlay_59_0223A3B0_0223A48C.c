@@ -7,11 +7,11 @@ void ov59_02238834(Ov59ApricornApp *, u32, u32);
 
 void ov59_02238A04(Ov59ApricornApp *, s32);
 
-s32 ov59_0223A564(s32 param_1, s32 param_2, s32 param_3, s32);
+s32 ov59_0223A564(s32 param_1, s32 param_2, s32 param_3);
 
-u32 ov59_0223A48C(Ov59ApricornApp *param_1, s32 param_2, s32 arg2, s32 arg3);
+u32 ov59_0223A48C(Ov59ApricornApp *param_1, s32 param_2);
 
-u32 ov59_0223A48C(Ov59ApricornApp *param_1, s32 param_2, s32 arg2, s32 arg3) {
+u32 ov59_0223A48C(Ov59ApricornApp *param_1, s32 param_2) {
     s32 iVar1;
 
     if (param_2 == 0) {
@@ -26,19 +26,19 @@ u32 ov59_0223A48C(Ov59ApricornApp *param_1, s32 param_2, s32 arg2, s32 arg3) {
     }
     switch (param_2) {
     case 2:
-        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, 1, arg3);
+        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, 1);
         param_1->quantity = (s8)iVar1;
         break;
     case 4:
-        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, 10, arg3);
+        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, 10);
         param_1->quantity = (s8)iVar1;
         break;
     case 3:
-        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, -1, arg3);
+        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, -1);
         param_1->quantity = (s8)iVar1;
         break;
     case 5:
-        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, -10, arg3);
+        iVar1 = ov59_0223A564((u32) param_1->quantity, (u32) param_1->maxQuantity, -10);
         param_1->quantity = (s8)iVar1;
         break;
     default:

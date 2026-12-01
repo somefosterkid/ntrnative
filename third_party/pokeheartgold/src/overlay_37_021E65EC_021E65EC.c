@@ -349,7 +349,7 @@ extern const TouchScreenRect ov37_021E7970[2];
 
 void ov37_021E65EC(UnkStruct_02095EAC *param0, s32 arg1);
 
-int TouchscreenHitbox_FindRectAtTouchNew(void *, s32);
+int TouchscreenHitbox_FindRectAtTouchNew(void *);
 
 int TouchscreenHitbox_FindRectAtTouchHeld(void *);
 
@@ -361,7 +361,7 @@ void ov37_021E65EC(UnkStruct_02095EAC *param0, s32 arg1) {
     int v0 = -1, v1;
     int v2 = 0;
 
-    v0 = TouchscreenHitbox_FindRectAtTouchNew(ov37_021E7A4C, arg1);
+    v0 = TouchscreenHitbox_FindRectAtTouchNew(ov37_021E7A4C);
 
     if (v0 != 0xffffffff) {
         switch (v0) {

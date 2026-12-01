@@ -17,7 +17,7 @@ void ov29_0225D880(struct SpriteResource **resObjs, struct GF_2DGfxResMan **resM
 void ov29_0225DB7C(struct NumberEntryData *arg0);
 
 void ov29_0225DC44(void);
-void ov29_0225DC48(void);
+void ov29_0225DC48(void *arg0, u32 arg1);
 
 s32 ov29_0225DEB8(struct NumberEntryData *arg0, s32 arg1);
 

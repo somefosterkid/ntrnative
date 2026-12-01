@@ -182,8 +182,8 @@ enum SpriteResourceType {
 struct SpriteResourceCollection {
     ResourceCollection *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     enum SpriteResourceType type;
 };
 
@@ -303,6 +303,12 @@ void ov82_0223E9E8(BattleHallApp *arg0) {
     arg0->strTemplate = (struct StringTemplate *)(MessageFormat_New(HEAP_ID_105));
     arg0->displayStr = String_New(0x258U, HEAP_ID_105);
     arg0->fmtStr = String_New(0x258U, HEAP_ID_105);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    for (var_r6 = 0; var_r6 < 2; var_r6++) {
+        arg0->yesNoStrs[var_r6] = String_New(0x20U, HEAP_ID_105);
+    }
+    var_r4 = arg0;
+#else
     var_r6 = 0;
     var_r4 = arg0;
     do {
@@ -310,6 +316,7 @@ void ov82_0223E9E8(BattleHallApp *arg0) {
         var_r4 = (void *)((u8 *)var_r4 + (4));
         var_r6 += 1;
     } while (var_r6 < 2);
+#endif
     LoadFontPal0(GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_13_OFFSET, HEAP_ID_105);
     LoadFontPal1(GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_12_OFFSET, HEAP_ID_105);
     LoadFontPal0(GF_PAL_LOCATION_SUB_BG, GF_PAL_SLOT_2_OFFSET, HEAP_ID_105);

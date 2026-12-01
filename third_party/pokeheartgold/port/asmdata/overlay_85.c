@@ -2,11 +2,18 @@
 #include "global.h"
 #include "bg_window.h"
 
+extern char ov85_021E7BC0[];
+extern char ov85_021E7BEC[];
+extern char ov85_021E7C2C[];
 extern char ov85_021EA548[];
 extern char ov85_021EA5F4[];
 extern char ov85_021EA698[];
 extern char ov85_021EA6D8[];
 extern const WindowTemplate *const ov85_021EA5AC[6];
+extern s32 (*ov85_021EA51C[3])(void *);
+
+/* ov85_021EA51C: asm overlay_85.s rodata+0x2C (12 bytes) */
+s32 (*ov85_021EA51C[3])(void *) = { (long (*)(void *))&ov85_021E7BC0, (long (*)(void *))&ov85_021E7BEC, (long (*)(void *))&ov85_021E7C2C };
 
 /* ov85_021EA5AC: asm overlay_85.s rodata+0xBC (24 bytes) */
 const WindowTemplate *const ov85_021EA5AC[6] = { 0, 0, (const struct WindowTemplate *)&ov85_021EA548, (const struct WindowTemplate *)&ov85_021EA5F4, (const struct WindowTemplate *)&ov85_021EA698, (const struct WindowTemplate *)&ov85_021EA6D8 };

@@ -67,11 +67,11 @@ s32 ov14_021F13B0(UnkStruct_ov14_boxapp *arg0) {
 
 s32 ov14_021E9450(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F1414(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021F1414(UnkStruct_ov14_boxapp *arg0) {
     ov14_021F6654(arg0->sys, 0x27);
     ov14_021F2A18(arg0->sys, 9, 0);
     ov14_021E84A4(arg0->sys->unk_2F0);
-    ov14_021F0234(arg0, ov14_021E9450, 0x5C);
+    return ov14_021F0234(arg0, ov14_021E9450, 0x5C);
 }
 
 s32 ov14_021F1448(UnkStruct_ov14_boxapp *arg0, s32 arg1) {

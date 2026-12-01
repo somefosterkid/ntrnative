@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02069F48.h"
 
 #include "field_types_def.h"
 
@@ -645,15 +646,6 @@ MapObject *sub_020660C0(MapObject *mapObj) {
 
     return 0L;
 }
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02;
-    s16 unk_04;
-    u16 unk_06;
-    MapObject *unk_08;
-} UnkStruct_02069F48;
 
 void sub_020661CC(MapObject *mapObj, UnkStruct_02069F48 *param1, MapObject *param2);
 

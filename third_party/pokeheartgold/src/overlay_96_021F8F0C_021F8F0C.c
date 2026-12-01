@@ -3,26 +3,23 @@
 #include "bg_window.h"
 #include "heap.h"
 #include "unk_02013534.h"
+#include "overlay_96_panel.h"
 
-s32 ov96_021F91CC(void *);
+void ov96_021F91CC(Ov96PlateText *param_1);
+void ov96_021F8F0C(Ov96Panel *panel);
 
-void ov96_021F8F0C(void *arg0);
-
-void ov96_021F8F0C(void *arg0) {
-    Window *temp_r4;
+void ov96_021F8F0C(Ov96Panel *panel) {
     s32 var_r4;
-    u8 *var_r5;
+    Ov96TextWindow *temp_r4;
 
     var_r4 = 0;
-    var_r5 = (u8 *)(arg0 + 0x34);
     do {
-        ov96_021F91CC(var_r5);
+        ov96_021F91CC(&panel->rows[var_r4].name);
         var_r4 += 1;
-        var_r5 += 0x28;
     } while (var_r4 < 4);
-    temp_r4 = arg0 + 0xC;
-    sub_02013938(*(UnkStruct_02013910 **)((u8 *)temp_r4 + 0x10));
-    RemoveWindow(temp_r4);
-    sub_020135AC(*(UnkStruct_02013534 **)((u8 *)arg0 + 8));
-    Heap_Free(arg0);
+    temp_r4 = &panel->window;
+    sub_02013938(temp_r4->textMgr);
+    RemoveWindow(&temp_r4->window);
+    sub_020135AC(panel->fontSystem);
+    Heap_Free(panel);
 }

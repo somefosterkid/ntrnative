@@ -66,6 +66,7 @@ ov31_0225EF08:
 	.byte 0x00, 0x00, 0x00, 0x00
 
 	.data
+	.balign 4, 0
 
 	.global _0225EF40
 _0225EF40:

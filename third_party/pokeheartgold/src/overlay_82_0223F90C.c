@@ -13,8 +13,6 @@
 
 s32 ov82_0223EFCC(void *, Window *, s32, s32, u8, u8, u8, u8);
 
-s32 ov82_0223FCB0(void *, s32);
-
 void ov82_0223F90C(void *arg0);
 
 s32 ov82_0223FC14(void);
@@ -22,7 +20,7 @@ extern u8 ov82_0223FEEC;
 void ov82_0223F95C(BattleHallAppSpriteManager *spriteMan, Pokemon *arg1);
 
 void ov82_0223F90C(void *arg0) {
-    ov82_0223FCB0(*((void **)&((BattleHallApp *)arg0)->monSprite), 1);
+    ov82_0223FCB0(((BattleHallApp *)arg0)->monSprite, TRUE);
     ClearFrameAndWindow2(&((BattleHallApp *)arg0)->windows[0], 0);
     ov82_0223EFCC(arg0, &((BattleHallApp *)arg0)->windows[1], 0, 0, 1, 2, 0, 0);
 }

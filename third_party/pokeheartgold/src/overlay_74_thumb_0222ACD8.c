@@ -18,7 +18,7 @@ s32 ov74_02235568(BgConfig *, s32 *, s32, s32, s32);
 void ov74_0222ACD8(MysteryGiftAppData *arg0);
 
 u32 ov74_0222ADBC(OverlayManager *param_1, Window *param_2, u32 param_3, u32 param_4);
-void ov74_0222AD6C(OverlayManager *param_1);
+s32 ov74_0222AD6C(OverlayManager *param_1);
 
 void ov74_0222ACD8(MysteryGiftAppData *arg0) {
     u32 v0[21];
@@ -41,7 +41,7 @@ void ov74_0222ACD8(MysteryGiftAppData *arg0) {
     MessageFormat_Delete(messageFormat);
 }
 
-void ov74_0222AD6C(OverlayManager *param_1) {
+s32 ov74_0222AD6C(OverlayManager *param_1) {
     MysteryGiftAppData *pvVar1;
     s32 iVar2;
     u32 unaff_r4;
@@ -57,9 +57,7 @@ void ov74_0222AD6C(OverlayManager *param_1) {
     } else if (iVar2 == 1) {
         unaff_r4 = 0x1c;
     } else if (iVar2 == 5) {
-        ov74_0222ADBC(param_1, &pvVar1->messageBox, 9, 0x34);
-        return;
+        return ov74_0222ADBC(param_1, &pvVar1->messageBox, 9, 0x34);
     }
-    ov74_0222ADBC(param_1, &pvVar1->messageBox, unaff_r4, 0x33);
-    return;
+    return ov74_0222ADBC(param_1, &pvVar1->messageBox, unaff_r4, 0x33);
 }

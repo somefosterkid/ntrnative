@@ -145,7 +145,7 @@ void main() {
   } else if (uStage == 3) {
     // the samples' p_edge_mark (bit j k + i: sample (i, j)); where the DS pixel's map (stage 1) is 0 there is nothing to find
     ivec2 q = b * 2;
-    int T = uEdgeFine != 0u ? uSnap : uScale; // Edge=ds: N k samples (one DS pixel); fine: k
+    int T = (uEdgeFine & 1u) != 0u ? uSnap : uScale; // Edge=ds: N k samples (one DS pixel); fine: k
     if (texelFetch(uEdgeMap, q / uScale, 0).x != 0u) {
       uint fine = texelFetch(uEm, b, 0).x & 15u;
       uvec4 s0 = g_samp(q), id, fl;

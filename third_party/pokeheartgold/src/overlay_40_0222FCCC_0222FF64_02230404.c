@@ -30,7 +30,7 @@ typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
 typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
 
-void ov40_022303B8(UnkStruct_ov66_02234548 *param0);
+BOOL ov40_022303B8(UnkStruct_ov66_02234548 *param0);
 
 typedef struct {
     fx32 unk_00;
@@ -78,8 +78,8 @@ struct UnkStruct_ov70_0225CC54_t {
     void (*unk_24)(struct UnkStruct_ov70_0225CC54_t *, UnkStruct_ov70_0225CA20 *);
 };
 
-void ov40_02230404(UnkStruct_ov70_0225CA20 *param0);
+BOOL ov40_02230404(UnkStruct_ov70_0225CA20 *param0);
 
-void ov40_02230404(UnkStruct_ov70_0225CA20 *param0) {
-    ov40_022303B8(param0->unk_04);
+BOOL ov40_02230404(UnkStruct_ov70_0225CA20 *param0) {
+    return ov40_022303B8(param0->unk_04);
 }

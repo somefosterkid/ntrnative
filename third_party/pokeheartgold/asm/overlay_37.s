@@ -111,6 +111,7 @@ ov37_021E7A08:
 	.byte 0x00, 0x00, 0x00, 0x00
 
 	.data
+	.balign 4, 0
 
 	.global ov37_021E7D20
 ov37_021E7D20:

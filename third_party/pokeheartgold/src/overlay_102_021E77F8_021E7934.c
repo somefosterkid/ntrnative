@@ -1,19 +1,19 @@
 #include "global.h"
 
 #include "mail_message.h"
+#include "overlay_102_easy_chat_app.h"
 
-void ov102_021E7934(void *arg0, MailMessage *arg1);
 
-void ov102_021E7934(void *arg0, MailMessage *mailMessage) {
-    u8 *new_var;
+void ov102_021E7934(UnkStruct_ov20_021D0F64 *arg0, MailMessage *mailMessage) {
+    s8 *new_var;
     s32 v0;
-    *((u16 *)arg0) = MailMsg_GetMsgBank(mailMessage);
-    *((s8 *)(((u8 *)arg0) + 3)) = 0x14;
-    *((s8 *)(((u8 *)arg0) + 2)) = (s8)MailMsg_GetMsgNo(mailMessage);
+    arg0->unk_00 = MailMsg_GetMsgBank(mailMessage);
+    arg0->unk_03 = 0x14;
+    arg0->unk_02 = (s8)MailMsg_GetMsgNo(mailMessage);
     v0 = 0;
     do {
-        new_var = ((u8 *)arg0) + 4;
+        new_var = &arg0->unk_04;
         v0 += 1;
-        *((s8 *)new_var) = (s8)((*((s8 *)new_var)) + (*((s8 *)(((u8 *)arg0) + 3))));
+        *new_var = (s8)(*new_var + arg0->unk_03);
     } while (v0 < 5);
 }

@@ -6,19 +6,19 @@
 #include "unk_02005D10.h"
 #include "overlay_96_ov96_0220_data.h"
 
-void ov96_0220B6EC(void *arg0);
+void ov96_0220B6EC(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-u32 ov96_0220B730(void *arg0, s32, s32);
+u32 ov96_0220B730(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-s32 ov96_0220B744(void *arg0);
+s32 ov96_0220B744(struct UnkStruct_ov96_0220B9A8 *arg0);
 
-u32 ov96_0220B788(void *arg0);
+u32 ov96_0220B788(struct UnkStruct_ov96_0220B9A8 *arg0);
 
 extern TouchscreenHitbox ov96_0221CC04;
 
-void ov96_0220A298(Ov96_0220Data *arg0, s32 arg1, s32 arg2);
+void ov96_0220A298(Ov96_0220Data *arg0, s32 arg1);
 
-void ov96_0220A298(Ov96_0220Data *arg0, s32 arg1, s32 arg2) {
+void ov96_0220A298(Ov96_0220Data *arg0, s32 arg1) {
     u32 spC;
     u32 sp8;
     u32 sp4;
@@ -29,7 +29,7 @@ void ov96_0220A298(Ov96_0220Data *arg0, s32 arg1, s32 arg2) {
     s32 var_r4;
     Ov96_0220DataDrag *st;
 
-    ov96_0220B730(arg0->unk_4C, arg1, arg2);
+    ov96_0220B730(arg0->unk_4C);
     st = &arg0->drag;
     if (System_GetTouchNew() != 0) {
         System_GetTouchNewCoords(&spC, &sp8);

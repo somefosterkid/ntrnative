@@ -15,6 +15,7 @@
 	.text
 
 	.rodata
+	.balign 2, 0
 
 	; Movement data
 	.global _020FE7AC

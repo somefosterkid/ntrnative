@@ -3,6 +3,7 @@
 #include "filesystem.h"
 #include "font.h"
 #include "heap.h"
+#include "field_system_def.h"
 #include "overlay_32.h"
 #include "sys_task.h"
 #include "systask_environment.h"
@@ -10,7 +11,7 @@
 #include "overlay_32_name_picker_data.h"
 
 SysTask *ov32_0225D520(void *arg0, s32 arg1, void *arg2, s32 *arg3) {
-    void *v1;
+    FieldSystem *v1;
     s32 v0;
     NARC *narc;
     SysTask *sysTask;
@@ -27,7 +28,7 @@ SysTask *ov32_0225D520(void *arg0, s32 arg1, void *arg2, s32 *arg3) {
     data->fieldSystem = v1;
     data->unkC = arg3;
     data->task = sysTask;
-    data->names = sub_0202C6F4(*(SaveData **)((u8 *)v1 + 0xC));
+    data->names = sub_0202C6F4(v1->saveData);
     data->result = arg3;
     *data->result = -1;
     FontID_Alloc(FONT_UNK_4, HEAP_ID_8);

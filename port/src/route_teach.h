@@ -21,6 +21,8 @@ static int TeachFresh(unsigned v, unsigned now) {
     return v != 0 && v + 3 >= now;
 }
 
+static int Teach4Step(const PortRouteState *st, const char *tok, int age);   // route_teach4.h: HeartGold and SoulSilver
+
 static int TeachStep(const PortRouteState *st, const char *tok, int age) {
     static int sPhase, sWait, sTries, sItem, sSpecies, sForget, sSlot, sMove, sFree, sAsked, sForgetSlot, sTotal;
     static unsigned sDir;
@@ -38,6 +40,9 @@ static int TeachStep(const PortRouteState *st, const char *tok, int age) {
     char name[40];
     int i;
 
+    if (strcmp(st->game, "HG") == 0 || strcmp(st->game, "SS") == 0) {
+        return Teach4Step(st, tok, age);
+    }
     if (tok != sFor || age == 1) {
         const char *p = tok + 8;
 

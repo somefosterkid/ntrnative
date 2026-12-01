@@ -1,8 +1,8 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
 #include "bg_window.h"
 #include "overlay_102_easy_chat_categories_context.h"
 
-s32 ov102_021EC298(void *, BgConfig *, s32, s32, s32, s32);
 
 void ov102_021EBAAC(EasyChatCategoriesContext *arg0);
 

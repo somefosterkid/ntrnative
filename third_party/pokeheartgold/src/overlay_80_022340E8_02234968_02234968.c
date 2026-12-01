@@ -138,7 +138,7 @@ typedef struct NARC {
     u16 numFiles;
 } NARC;
 
-NARC *NARC_New(enum NarcId narcID, enum HeapID heapID, s32);
+NARC *NARC_New(enum NarcId narcID, enum HeapID heapID);
 
 void NARC_Delete(NARC *narc);
 
@@ -216,11 +216,11 @@ extern const struct {
     u16 palette;
 } ov80_0223BF5A[32];
 
-void ov80_02234968(BattleArcade *arcade, FrontierGraphics *graphics, s32 arg2);
+void ov80_02234968(BattleArcade *arcade, FrontierGraphics *graphics);
 
-void ov80_02234968(BattleArcade *arcade, FrontierGraphics *graphics, s32 arg2) {
+void ov80_02234968(BattleArcade *arcade, FrontierGraphics *graphics) {
     if (arcade->activeEffect != 32) {
-        NARC *narc = NARC_New((enum NarcId)183, HEAP_ID_101, arg2);
+        NARC *narc = NARC_New((enum NarcId)183, HEAP_ID_101);
 
         GfGfxLoader_LoadCharDataFromOpenNarc(narc, ov80_0223BF5A[arcade->activeEffect].tiles, graphics->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, 1, HEAP_ID_101);
         GfGfxLoader_LoadScrnDataFromOpenNarc(narc, ov80_0223BF5A[arcade->activeEffect].tilemap, graphics->bgConfig, GF_BG_LYR_MAIN_2, 0, 0, 1, HEAP_ID_101);

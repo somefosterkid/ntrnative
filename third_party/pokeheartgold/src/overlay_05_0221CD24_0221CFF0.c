@@ -14,14 +14,14 @@ struct UnkStruct_ov10_0221FB28_t;
 #include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
 #include "battle/trainer_intro_data.h"
 
-void ov05_0221CFF0(void *arg0);
+void ov05_0221CFF0(UnkStruct_ov10_0221FB28 *arg0);
 
-void ov05_0221CFF0(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0xB94) != 0) {
-        RemoveWindow(arg0 + 0xB88);
+void ov05_0221CFF0(UnkStruct_ov10_0221FB28 *arg0) {
+    if (arg0->unk_B88.pixelBuffer != NULL) {
+        RemoveWindow(&arg0->unk_B88);
     }
-    if (*(s32 *)((u8 *)arg0 + 0xBA4) != 0) {
-        RemoveWindow(arg0 + 0xB98);
+    if (arg0->unk_B98.pixelBuffer != NULL) {
+        RemoveWindow(&arg0->unk_B98);
     }
 }
 

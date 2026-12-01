@@ -3,6 +3,7 @@
 #include "pokeathlon/pokeathlon.h"
 
 #include "overlay_96_ov96_02203468work.h"
+#include "overlay_96_unk_struct_ov96_022044a0.h"
 
 extern VecFx32 ov96_0221C98C[];
 
@@ -11,7 +12,7 @@ u8 ov96_022031A8(void *p, u8 idx, s32 a, s32 b, VecFx32 *out);
 
 void ov96_02202738(Ov96_02203468Work *p, void *q);
 
-void ov96_022043C0(void *a, s32 b);
+u8 ov96_022043C0(UnkStruct_ov96_022044A0 *a, s32 b);
 
 void ov96_022033FC(void *p);
 
@@ -27,7 +28,7 @@ int ov96_022031A8(void *p, u8 idx, u8 a, u8 b, VecFx32 *out);
 
 void ov96_02202738(void *p, void *q);
 
-void ov96_022043C0(void *a, s32 b);
+u8 ov96_022043C0(UnkStruct_ov96_022044A0 *a, s32 b);
 
 void ov96_022033FC(void *p);
 

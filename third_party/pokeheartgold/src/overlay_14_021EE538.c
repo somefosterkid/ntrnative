@@ -15,19 +15,19 @@ s32 ov14_021F4CA0(void *);
 void ov14_021F6654(struct UnkStruct_ov14_boxsys *param_1, s32 param_2);
 s32 ov14_021F685C(void *, s32, s32, s32);
 s32 ov14_021E8048(void *);
-void ov14_021EE5C8(void *arg0);
+int ov14_021EE5C8(void *arg0);
 
 s32 ov14_021E99F0(UnkStruct_ov14_boxapp *app);
 
 s32 ov14_021E98AC(UnkStruct_ov14_boxapp *app);
 s32 ov14_021E952C(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EE538(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EE538(UnkStruct_ov14_boxapp *arg0) {
     ov14_021F29E4(arg0->sys, 9, 8);
     ov14_021F2A18(arg0->sys, 9, 0);
     ov14_021E8588(((u8 *)arg0->sys->unk_2F0));
     ov14_021E8314(((u8 *)arg0->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E99F0, 0x67);
+    return ov14_021F0234(arg0, ov14_021E99F0, 0x67);
 }
 
 s32 ov14_021EE578(UnkStruct_ov14_boxapp *arg0) {
@@ -42,7 +42,7 @@ s32 ov14_021EE578(UnkStruct_ov14_boxapp *arg0) {
     return ov14_021F0234(arg0, ov14_021E98AC, 0x68);
 }
 
-void ov14_021EE5C8(void *arg0) {
+int ov14_021EE5C8(void *arg0) {
     ov14_021E8048(((u8 *)((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E952C, 0x69);
+    return ov14_021F0234(arg0, ov14_021E952C, 0x69);
 }

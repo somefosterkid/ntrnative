@@ -1,44 +1,34 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
+#include "overlay_102_app_021eb1e0.h"
 
 #include "overlay_102_app_021e937c.h"
+#include "overlay_102_easy_chat_categories_context.h"
+#include "overlay_102_easy_chat_sentence_view.h"
 
-void ov102_021E94A4(void *);
 
-void ov102_021EA71C(void *, u8);
 
-s32 ov102_021EA754(void *);
 
-void ov102_021EAA3C(void *);
 
-void ov102_021EADF8(void *, u32);
 
-void ov102_021EAE40(u8 *, u32);
 
-void ov102_021EAF50(void *);
 
-void ov102_021EAF5C(void *, u32);
 
-void ov102_021EAFAC(void *);
 
-void ov102_021EB67C(void *);
 
 void ov102_021EBB1C(void *);
 
-void ov102_021EBB2C(u8 *);
+void ov102_021EBB2C(EasyChatCategoriesContext *);
 
 s32 ov102_021EBB44(void *);
 
-void ov102_021EBB88(u8 *);
+void ov102_021EBB88(EasyChatCategoriesContext *);
 
 s32 ov102_021EBBC4(void *);
 
-void ov102_021EBEA4(void *);
 
-s32 ov102_021EBEC8(u8 *);
 
-void ov102_021EBEF4(u8 *, u32);
 
-void ov102_021EC290(void *, u32);
 
 void ov102_021E9D44(u32 param_1, UnkStruct_ov102_021E978C *param_2);
 

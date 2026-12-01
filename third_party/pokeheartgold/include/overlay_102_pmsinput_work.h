@@ -6,7 +6,6 @@
 
 struct ButtonMan;
 struct PMSIParam;
-struct PMSISearch;
 struct PMSInputData;
 struct PMSInputView;
 struct TCBManager;
@@ -18,7 +17,6 @@ typedef struct PMSInputWork {
     u16 words[2];
     struct PMSInputView *vwk;
     struct PMSInputData *dwk;
-    struct PMSISearch *search;
     int mainSeq;
     void *mainProc;
     void *nextProc;
@@ -27,10 +25,11 @@ typedef struct PMSInputWork {
     u16 keyTrg;
     u16 keyCont;
     u16 keyRepeat;
-    u8 pad_3A[0x2];
-    u32 modeButton;
-    u32 unk40;
+    u8 pad_36[0x2];
+    int touchedButton;
+    u32 unk3C;
     struct ButtonMan *bmn;
+    u32 unk44;
     u16 buttonPos;
     u16 editPos;
     u16 categoryPos;

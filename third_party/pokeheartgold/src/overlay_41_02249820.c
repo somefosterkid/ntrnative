@@ -37,7 +37,7 @@ typedef struct {
     Pokemon *unk_0C;
 } UnkStruct_020298D8;
 
-BOOL ov41_02249774(UnkStruct_020298D8 *param0, int param1, int param2);
+BOOL ov41_02249774(UnkStruct_020298D8 *param0, u32 x, u32 y);
 
 void ov41_02249780(UnkStruct_020298D8 *param0, int *xCenter, int *yCenter);
 

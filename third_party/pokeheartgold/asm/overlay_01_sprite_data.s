@@ -1375,6 +1375,7 @@ ov01_022074A8: ; 0x022074A8
 	.short 0xFFFF, 0x0000, 0x000 | (63 << 10)
 
 	.data
+	.balign 4, 0
 
 	.public ov01_02209A38
 ov01_02209A38:

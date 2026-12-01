@@ -7,11 +7,10 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-SysTask *ov46_022592E0(SysTaskFunc callback, void *param, u32 priority);
+void ov46_022592E0(void *cursor);
 
-SysTask *ov46_02258F70(SysTaskFunc callback, void *param, int priority);
+void ov46_02258F70(void *cursor);
 
-SysTask *ov46_02258F70(SysTaskFunc callback, void *param, int priority)
-{
-    return ov46_022592E0(callback, param, priority);
+void ov46_02258F70(void *cursor) {
+    ov46_022592E0(cursor);
 }

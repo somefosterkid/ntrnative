@@ -46,7 +46,7 @@ loop_9:
         hitbox.rect.left = v6;
         hitbox.rect.right = hitbox.rect.left + 0x48;
         if (TouchscreenHitbox_PointIsIn(&hitbox, (u32)gSystem.touchX, (u32)gSystem.touchY) != 0) {
-            *((u16 *)&arg0->unk_60.unk_02) = v5;
+            arg0->unk_54.unk_0C.unk_02 = v5;
             return 5;
         }
         v5 += 1;

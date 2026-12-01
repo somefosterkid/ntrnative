@@ -17,9 +17,8 @@ finished. "NTR" is the DS's product code. Bring your own ROM: none is included o
 | SoulSilver | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` |
 
 All seven play on Windows, Linux, Android, macOS and iOS, in one app that switches between them. Scripted runs play
-Black, White, Black 2, White 2 and Platinum from a new game to the credits, and HeartGold and SoulSilver to Ecruteak
-City. Known issues in HeartGold and SoulSilver: opening the PC box, the Pokédex or the Trainer Card can crash; fixes are
-in progress. Online play, DS Protect and the DSi-only features are not supported. Black 2 and White 2:
+Black, White, Black 2, White 2 and Platinum from a new game to the credits, and HeartGold and SoulSilver from a new
+game to the credits, then on through Kanto's eight gyms to Red on Mt. Silver. Online play, DS Protect and the DSi-only features are not supported. Black 2 and White 2:
 [docs/black2-white2.md](docs/black2-white2.md).
 
 No game data is in the repository: you supply the ROMs.

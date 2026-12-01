@@ -17,8 +17,6 @@ struct BgConfig;
 struct BufferManager;
 
 
-const void *sub_02014A60(const BufferManager *bufferManager);
-
 void ov90_0225A1B8(void *param0);
 
 void ov90_0225A1B8(void *param0) {

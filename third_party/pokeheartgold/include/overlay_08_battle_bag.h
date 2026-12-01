@@ -15,7 +15,7 @@ struct BattleBagContext;
 struct BattleFinger;
 struct BattleSubMenuCursor;
 struct ManagedSprite;
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 struct MsgData;
 struct PaletteData;
 struct SpriteManager;
@@ -60,7 +60,7 @@ typedef struct BattleBag {
     struct BattleBagContext *context;
     struct BgConfig *background;
     struct PaletteData *palette;
-    struct FontSpecialCharsContext *sLotoId;
+    struct MessagePrinter *sLotoId;
     struct MsgData *messageLoader;
     MessageFormat *stringTemplate;
     String *string;

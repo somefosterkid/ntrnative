@@ -35,7 +35,7 @@ typedef struct JournalEntry JournalEntry;
 
 typedef struct ListMenu2D ListMenu2D;
 
-void ov85_021EA4EC(SaveData *saveData, const UnkStruct_ov109_021D5140_sub2 *param1);
+void ov85_021EA4EC(void *, const void *);
 
 int ov85_021E9814(UnkStruct_ov109_021D5140 *param0, int param1);
 

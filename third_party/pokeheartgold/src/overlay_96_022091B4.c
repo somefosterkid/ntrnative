@@ -18,11 +18,7 @@ s32 ov96_02209BF8(void *);
 
 s32 ov96_02209E70(void *);
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_0220A298(void *, s32);
-#else
-s32 ov96_0220A298(void *, s32);
-#endif
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov96_0220A5DC(PokeathlonCourseData *, u8);
@@ -38,7 +34,8 @@ s32 ov96_0220A87C(void *);
 
 s32 ov96_0220A8CC(void *, u32);
 
-s32 ov96_0220A910(void *);
+struct Ov96App_0220A87C;
+BOOL ov96_0220A910(struct Ov96App_0220A87C *);
 
 u16 ov96_0220AAEC(void *, s32, s16, s32, s32, s32 *);
 
@@ -46,27 +43,27 @@ s32 ov96_0220AD34(void *);
 
 u16 ov96_0220AD4C(void *);
 
-s32 ov96_0220B528(void *, s32);
+s32 ov96_0220B528(struct UnkStruct_ov96_0220B9A8 *, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov96_0220B634(void *, s32, u8);
+s32 ov96_0220B634(struct UnkStruct_ov96_0220B9A8 *, s32, u8);
 #else
-s32 ov96_0220B634(void *, s32, s32);
+s32 ov96_0220B634(struct UnkStruct_ov96_0220B9A8 *, s32, s32);
 #endif
 
-void ov96_0220B708(u8 *, s32);
+void ov96_0220B708(struct UnkStruct_ov96_0220B9A8 *, s32);
 
-u32 *ov96_0220B758(void *);
+u32 *ov96_0220B758(struct UnkStruct_ov96_0220B9A8 *);
 
-s32 ov96_0220B774(void *);
+s32 ov96_0220B774(struct UnkStruct_ov96_0220B9A8 *);
 
-u8 ov96_0220B7B4(void *);
+u8 ov96_0220B7B4(struct UnkStruct_ov96_0220B9A8 *);
 
-s32 ov96_0220B7CC(void *);
+s32 ov96_0220B7CC(struct UnkStruct_ov96_0220B9A8 *);
 
-s32 ov96_0220B8D8(u8 *);
+void ov96_0220B8D8(struct UnkStruct_ov96_0220B7F4 *);
 
-s32 ov96_0220B8F0(void *);
+void ov96_0220B8F0(struct UnkStruct_ov96_0220B7F4 *);
 
 s32 ov96_0220C9A0(void *);
 

@@ -1,9 +1,9 @@
 #include "global.h"
 #include "overlay_96_ov96_rd_obj.h"
+#include "overlay_96_sprite_res_man.h"
 
 void ov96_02218578(struct Ov96RdObj *param_1, s32 param_2);
 
-void ov96_021EAF78(void *sprite, s32 x, s32 y, VecFx32 *out, s32 *outY, s32 *radius);
 s32 ov96_02218598(Ov96RdObj *arg0, Ov96RdObj *arg1);
 
 void ov96_02218578(Ov96RdObj *param_1, s32 param_2) {
@@ -37,8 +37,8 @@ s32 ov96_02218598(Ov96RdObj *arg0, Ov96RdObj *arg1) {
     if (v3 > 0x5000) {
         return 0;
     }
-    ov96_021EAF78(arg0->info->sprite, arg0->pos2C.x, arg0->pos2C.y, &a, &a.y, &v2);
-    ov96_021EAF78(arg1->info->sprite, arg1->pos2C.x, arg1->pos2C.y, &b, &b.y, &v1);
+    ov96_021EAF78(arg0->info->sprite, arg0->pos2C.x, arg0->pos2C.y, &a.x, &a.y, &v2);
+    ov96_021EAF78(arg1->info->sprite, arg1->pos2C.x, arg1->pos2C.y, &b.x, &b.y, &v1);
     if (arg0->state == 6) {
         v2 += 8;
     }

@@ -3,7 +3,7 @@
 #include "overlay_112_pokewalker_app.h"
 #include "unk_02005D10.h"
 
-extern void *ov112_021FF0C4;
+extern s32 ov112_021FF0C4[];
 
 void ov112_021ECDA0(Ov112PokewalkerApp *param_1, s32 param_2) {
     s32 iVar1;
@@ -20,7 +20,7 @@ void ov112_021ECDA0(Ov112PokewalkerApp *param_1, s32 param_2) {
         param_1->unk_1EC50 = 0;
         PlaySE(0x5dc);
     }
-    ov112_021EA51C(param_1, *(u32 *)(&ov112_021FF0C4 + param_1->unk_1EC50));
+    ov112_021EA51C(param_1, ov112_021FF0C4[param_1->unk_1EC50]);
     ov112_021EC7D0(param_1);
     return;
 }

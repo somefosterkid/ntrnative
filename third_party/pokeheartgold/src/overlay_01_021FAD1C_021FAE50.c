@@ -1,35 +1,7 @@
 #include "global.h"
 
 #include "fx_util.h"
-
-typedef struct {
-    u16 v0;
-    u16 v1;
-    u16 normalIdx;
-    u16 constIdx;
-} MeshFace;
-
-typedef struct {
-    fx32 x;
-    fx32 y;
-} MeshPoint;
-
-typedef struct {
-    fx32 key;
-    u16 count;
-    u16 start;
-} MeshBucket;
-
-typedef struct {
-    MeshFace *faces;
-    fx32 *consts;
-    MeshBucket *buckets;
-    u16 *faceIndices;
-    MeshPoint *points;
-    VecFx32 *normals;
-    u32 unk18;
-    int numBuckets;
-} Mesh;
+#include "overlay_01_loaded_map.h"
 
 typedef struct {
     fx32 height;
@@ -37,33 +9,33 @@ typedef struct {
     s32 unk8;
 } MeshHit;
 
-BOOL ov01_021FAD1C(const MeshPoint *a, const MeshPoint *b, const MeshPoint *p);
+BOOL ov01_021FAD1C(const BdhcPoint *a, const BdhcPoint *b, const BdhcPoint *p);
 
-void ov01_021FAD6C(const Mesh *mesh, u16 faceIdx, MeshPoint *out);
+void ov01_021FAD6C(const Bdhc *mesh, u16 faceIdx, BdhcPoint *out);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov01_021FAD9C(const Mesh *mesh, u16 faceIdx, VecFx32 *out);
+void ov01_021FAD9C(const Bdhc *mesh, u16 faceIdx, VecFx32 *out);
 #else
-void ov01_021FAD9C(const Mesh *mesh, int faceIdx, VecFx32 *out);
+void ov01_021FAD9C(const Bdhc *mesh, int faceIdx, VecFx32 *out);
 #endif
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov01_021FADBC(const Mesh *mesh, u16 faceIdx, fx32 *out);
+void ov01_021FADBC(const Bdhc *mesh, u16 faceIdx, fx32 *out);
 #else
-void ov01_021FADBC(const Mesh *mesh, int faceIdx, fx32 *out);
+void ov01_021FADBC(const Bdhc *mesh, int faceIdx, fx32 *out);
 #endif
 
 void ov01_021FADD4(MeshHit *hits);
 
-int ov01_021FADEC(const MeshBucket *table, const u16 count, fx32 key, u16 *out);
+int ov01_021FADEC(const BdhcStrip *table, const u16 count, fx32 key, u16 *out);
 
-int ov01_021FAE50(int mode, fx32 arg1, fx32 x, fx32 z, const Mesh *mesh, fx32 *out);
+int ov01_021FAE50(int mode, fx32 arg1, fx32 x, fx32 z, const Bdhc *mesh, fx32 *out);
 
-int ov01_021FAE50(int mode, fx32 arg1, fx32 x, fx32 z, const Mesh *mesh, fx32 *out) {
+int ov01_021FAE50(int mode, fx32 arg1, fx32 x, fx32 z, const Bdhc *mesh, fx32 *out) {
     MeshHit hits[10];
-    MeshPoint corners[2];
+    BdhcPoint corners[2];
     VecFx32 normal;
-    MeshPoint query;
+    BdhcPoint query;
     fx32 planeConst;
     u16 bucketIdx;
     int validCount;
@@ -71,28 +43,28 @@ int ov01_021FAE50(int mode, fx32 arg1, fx32 x, fx32 z, const Mesh *mesh, fx32 *o
     int bestIdx;
     u16 i;
 
-    if (mesh->unk18 == 0) {
+    if (mesh->loaded == 0) {
         return FALSE;
     }
     query.x = x;
-    query.y = z;
+    query.z = z;
     validCount = 0;
     ov01_021FADD4(hits);
     {
-        MeshBucket *buckets = mesh->buckets;
-        if (!ov01_021FADEC(buckets, (u16)mesh->numBuckets, query.y, &bucketIdx)) {
+        BdhcStrip *buckets = mesh->strips;
+        if (!ov01_021FADEC(buckets, (u16)mesh->stripsCount, query.z, &bucketIdx)) {
             return validCount;
         }
         {
             u16 count = buckets[bucketIdx].count;
-            u16 start = buckets[bucketIdx].start;
+            u16 start = buckets[bucketIdx].offset;
             for (j = 0; j < count; j++) {
-                int faceIdx = mesh->faceIndices[start + j];
+                int faceIdx = mesh->accessList[start + j];
                 ov01_021FAD6C(mesh, faceIdx, corners);
                 if (ov01_021FAD1C(&corners[0], &corners[1], &query) == 1) {
                     ov01_021FAD9C(mesh, faceIdx, &normal);
                     ov01_021FADBC(mesh, faceIdx, &planeConst);
-                    hits[validCount].height = FX_Div(-(planeConst + (FX_Mul(normal.x, query.x) + FX_Mul(normal.z, query.y))), normal.y);
+                    hits[validCount].height = FX_Div(-(planeConst + (FX_Mul(normal.x, query.x) + FX_Mul(normal.z, query.z))), normal.y);
                     validCount++;
                     if (validCount >= 10) {
                         break;

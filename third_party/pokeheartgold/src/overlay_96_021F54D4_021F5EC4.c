@@ -2,10 +2,9 @@
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
 
 #include "pokeathlon/pokeathlon.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-s32 ov96_021EB564(void *, s32);
 
-s32 ov96_021EB57C(void *);
 
 void ov96_021F5EC4(PokeathlonCourseData *arg0);
 

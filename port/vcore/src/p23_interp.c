@@ -384,6 +384,15 @@ static double list_extent(const VC_IpRec *r, const VC_IpList *l) {
 
 const int vc_ip_nostep[1] = {0};
 
+int vc_ip_restarton = -1;
+int vc_ip_restart_on(void) { /* BWPORT_INTERP_RESTART (1 default; 0 = a big list's restarted scroll blended, as before) */
+  if (vc_ip_restarton < 0) {
+    const char *e = getenv("BWPORT_INTERP_RESTART");
+    vc_ip_restarton = e == NULL || e[0] != '0';
+  }
+  return vc_ip_restarton;
+}
+
 void vc_ip_texhold(const VC_IpRec *a, const VC_IpRec *b, const int *map, u8 *texhold, int thr, double maxpx, const int *pstep,
                    int *nstep) {
   for (u32 i = 0; i < a->nl; i++) {
@@ -398,10 +407,20 @@ void vc_ip_texhold(const VC_IpRec *a, const VC_IpRec *b, const int *map, u8 *tex
       for (int c = 0; c < 2; c++) {
         int d0 = a->v[p->first].tex[c] - b->v[q->first].tex[c], one = 1;
         for (u32 j = 1; j < p->n && one; j++) one = a->v[p->first + j].tex[c] - b->v[q->first + j].tex[c] == d0;
-        if (one && d0 != 0 && (d0 >= thr || d0 <= -thr) && d0 % 128 == 0) {
+        if (!one) continue;
+        if (nstep) nstep[2 * i + c] = d0; /* every uniform step, for the pair after (0: none, or still) */
+        if (d0 != 0 && (d0 >= thr || d0 <= -thr) && d0 % 128 == 0) {
           /* the same step as this list's in the pair before = a steady scroll (HeartGold's water: 8 texels every keyframe): blended */
-          if (nstep) nstep[2 * i + c] = d0;
           if (pstep != vc_ip_nostep && (!pstep || pstep[2 * map[i] + c] != d0)) texhold[i] |= (u8)(1 << c);
+        } else if (pstep && pstep != vc_ip_nostep && pstep[2 * map[i] + c] != 0 && vc_ip_restart_on()) {
+          /* a step of thr or more that is no cell and differs by thr or more from the list's step in the pair before (both the short way
+           * across a repeating texture's wrap, vc_ip_tex_step: the sea's wraps stay its steady step) restarts the texture's animation: held
+           * like a cell, the jump the game shows. HG/SS's overlay over Route 29 and New Bark (11 lists, 64x64 A5I3) scrolls t -1 texel a
+           * keyframe and every 240 frames jumps by +128 texels in 3 lists (a cell: held), +85 (+21 the short way) or +31 in the rest,
+           * which slid across their seams for one interval. (A list still in the pair before, step 0, is left to the blend.) */
+          const int s = vc_ip_tex_step(p->texparam, q->texparam, c, d0);
+          const int ps = vc_ip_tex_step(q->texparam, q->texparam, c, pstep[2 * map[i] + c]);
+          if ((s >= thr || s <= -thr) && (s - ps >= thr || s - ps <= -thr)) texhold[i] |= (u8)(1 << c);
         }
       }
       continue;
@@ -747,8 +766,9 @@ static int id_fits(const IdAff *x, const IdAff *y) {
   double dt, da = id_dist(x, y, &dt);
   return da <= IP_ID_QA && dt <= IP_ID_QT;
 }
-typedef struct IdBin { u32 h; int votes, last, uniq, pairs; IdAff d; u8 pm; } IdBin; /* uniq: votes of signatures unique in both frames;
-                                                                                 * pm: the projections of its pairs (bit VC_IpList.proj) */
+typedef struct IdBin { u32 h; int votes, last, uniq, pairs; IdAff d; u8 pm, cam; } IdBin; /* uniq: votes of signatures unique in both
+  * frames; pm: the projections of its pairs (bit VC_IpList.proj); cam: rule 2's test (id_cam_explains), 0 not made yet, 1 the camera's
+  * motion explains its pairs, 2 not */
 /* rule 2's order: votes, then votes of signatures unique in both frames, then the candidate pairs it explains (a view of copies only:
  * the true D maps every copy, a step over one row fewer, and both have a vote from each signature; the M1 review), then the smaller
  * translation, then the hash: no tie is left to the bin table's order */
@@ -761,7 +781,9 @@ static int bin_better(const IdBin *p, const IdBin *q) {
   if (tp != tq) return tp < tq;
   return p->h < q->h;
 }
-typedef struct IdCand { int i, j, g, d, p; } IdCand; /* a candidate pair, its signature (group), the chosen D it fits, the plausible one */
+typedef struct IdCand { int i, j, g, d, p; u32 h; u8 u; } IdCand; /* a candidate pair, its signature (group), the chosen D it fits, the
+                                                                  * plausible one, its D's bin (id_bin) and whether its signature is
+                                                                  * drawn once in each frame */
 typedef struct IdSig { u32 sig; int idx; } IdSig;
 enum { IP_ID_MAXD = 64 };
 /* what identity measured that the rest's pairs are tested against (pair_rest): the chosen Ds, and the camera's D inverted (a point of
@@ -825,6 +847,22 @@ static double id_far(const IdCtx *x, const s32 *mva, const s32 *mvb, int *pq) { 
 }
 static int id_near(const IdCtx *x, const s32 *mva, const s32 *mvb) { return id_far(x, mva, mvb, NULL) <= IP_ID_FAR; }
 
+/* rule 2's test of a D other than the camera's (cam: the camera's D, a's camera space to b's): 1 when its candidate pairs of signatures
+ * drawn once in each frame are each one list leaving and another entering as the camera moves: the camera's motion takes b's list off
+ * a's view and brings a's from off b's (vc_ip_moved_off). 0 when one of them is not, or when not every one of its uniq such pairs is
+ * tested (a pair the tags decide is one thing that moved by D: cand leaves it out) */
+static int id_cam_explains(const VC_IpRec *a, const VC_IpRec *b, const IdAff *cam, const IdCand *cand, int ncand, u32 h, int uniq) {
+  IdAff icam;
+  if (!id_inv(cam, &icam)) return 0;
+  int n = 0;
+  for (int c = 0; c < ncand; c++) {
+    if (!cand[c].u || cand[c].h != h) continue;
+    if (!vc_ip_moved_off(a, &a->l[cand[c].i], b, cam->a, cam->t) || !vc_ip_moved_off(b, &b->l[cand[c].j], a, icam.a, icam.t)) return 0;
+    n++;
+  }
+  return n > 0 && n == uniq;
+}
+
 /* The pairs identity proves between a (the newer keyframe) and b (the older): la[i] = b's list or -1, lb[j] = a's list or -1, and
  * wa[i] = the b list a's list i has its signature in common with but is not (rule 5) or -1; x: what the rest is tested against.
  * Returns the number of pairs. The rules (the sweep's oracle, vcore_ipsweep orc_pair, docs/interp-sweep.md 2026-11-25 / -26):
@@ -833,7 +871,12 @@ static int id_near(const IdCtx *x, const s32 *mva, const s32 *mvb) { return id_f
  *    the world between the frames, the camera's included. One vote per signature and D (quantised); the D with the most votes over
  *    all projections is the camera's (billboards use their own projection with the same camera); another D is a rigid group (the
  *    player with what moves with it) only when two signatures drawn once in both frames vote for it (copies alone, a shadow and its
- *    twin, vote as much for swapping places as for standing still);
+ *    twin, vote as much for swapping places as for standing still), and the camera's motion does not explain them: when it takes each
+ *    of their b lists off a's view and brings each a list from off b's (id_cam_explains), they are things leaving and entering, not
+ *    one thing moved (a house of two materials culled at the right edge and its twin 14 tiles away drawn at the bottom in the same
+ *    keyframe, Black's Striaton City at Run 4x: both materials voted for the swap, so rule 5 found it plausible and the in-between drew
+ *    the house halfway, in the middle of the screen; a model's materials move as one, so their votes are no second witness;
+ *    vc_ip_groupcam_on);
  * 3. copies pair through the chosen Ds, the camera's first, in draw order, unless a copy has candidates through two plausible motions
  *    (id_plausible: the chosen Ds and no motion): when the camera moves by the copies' spacing (Run 4x: a tile a keyframe) the
  *    follower's shadow stands where the player's stood in the world and the player's where it stood on the screen, and a row of tiles
@@ -925,13 +968,13 @@ static int ident_pair(const VC_IpRec *a, const VC_IpRec *b, int *la, int *lb, in
           }
           u32 s = h & (u32)(capb - 1);
           while (bin[s].votes && bin[s].h != h) s = (s + 1) & (u32)(capb - 1);
-          if (!bin[s].votes) bin[s] = (IdBin){h, 0, 0, 0, 0, cd[ncand], 0}, nbin++;
+          if (!bin[s].votes) bin[s] = (IdBin){h, 0, 0, 0, 0, cd[ncand], 0, 0}, nbin++;
           bin[s].pairs++;
           bin[s].pm |= (u8)(1u << a->l[i].proj);
           if (bin[s].last != gid) bin[s].votes++, bin[s].last = gid;
           if (uniq) bin[s].uniq++;
           x->ncand++;
-          if (!da[i] && !db[j]) cand[ncand++] = (IdCand){i, j, gid, -1, -1};
+          if (!da[i] && !db[j]) cand[ncand++] = (IdCand){i, j, gid, -1, -1, h, (u8)uniq};
         }
     g = ge;
     y = ye;
@@ -943,6 +986,14 @@ static int ident_pair(const VC_IpRec *a, const VC_IpRec *b, int *la, int *lb, in
     for (int k = 0; k < capb; k++) {
       if (bin[k].votes < 2 || bin[k].last < 0) continue;
       if (x->nch && bin[k].uniq < 2) continue;
+      if (x->nch && vc_ip_groupcam_on() && bin[k].cam != 2) {
+        int fit = 0; /* (a D a chosen one fits only adds its projections to that one's: no test) */
+        for (int c = 0; c < x->nch && !fit; c++) fit = id_fits(&x->ch[c], &bin[k].d);
+        if (!fit) {
+          if (!bin[k].cam) bin[k].cam = (u8)(id_cam_explains(a, b, &x->ch[0], cand, ncand, bin[k].h, bin[k].uniq) ? 1 : 2);
+          if (bin[k].cam == 1) continue;
+        }
+      }
       if (best < 0 || bin_better(&bin[k], &bin[best])) best = k;
     }
     if (best < 0 || x->nch == IP_ID_MAXD) break;
@@ -996,7 +1047,7 @@ static int ident_pair(const VC_IpRec *a, const VC_IpRec *b, int *la, int *lb, in
               cd = (IdAff *)realloc(cd, sizeof(IdAff) * (size_t)capc);
             }
             cd[ncand] = dc;
-            cand[ncand++] = (IdCand){i, j, bg->gid, -1, -1};
+            cand[ncand++] = (IdCand){i, j, bg->gid, -1, -1, 0, 0};
           }
         }
       }
@@ -1073,8 +1124,19 @@ int vc_ip_restpx_on(void) {
   return vc_ip_restpxon;
 }
 
+/* BWPORT_INTERP_GROUPCAM: 1 (default) a rigid group's D is not one the camera's motion explains as lists leaving and entering the view
+ * (ident_pair's rule 2, id_cam_explains); 0 = any D two signatures unique in both frames voted for (before 2026-11-27) */
+int vc_ip_groupcamon = -1;
+int vc_ip_groupcam_on(void) {
+  if (vc_ip_groupcamon < 0) {
+    const char *e = getenv("BWPORT_INTERP_GROUPCAM");
+    vc_ip_groupcamon = e == NULL || e[0] != '0';
+  }
+  return vc_ip_groupcamon;
+}
+
 static void m4_aff(const IdAff *d, double *r);
-static int clip_motion(const VC_IpRec *from, int k, const VC_IpRec *to, const double *d, double *m);
+static int clip_motion(const VC_IpRec *from, int k, const VC_IpRec *to, const double *d, double *m, int strict);
 
 /* the mean distance on the screen (px, 256 x 192) of a's list p, its vertices moved by m (a's clip space to b's; NULL: as they are), from
  * b's list q: the vertices in front in both, clamped half a screen beyond each edge as the cut measures; -1 when there is none */
@@ -1117,7 +1179,7 @@ static const double *rest_dm(RestM *rm, const IdCtx *x, const VC_IpRec *a, const
   if (!rm->dmok[c]) {
     double w4[16];
     m4_aff(q < x->nch ? &x->ch[q] : &id_one, w4);
-    rm->dmok[c] = clip_motion(a, k, b, w4, rm->dm[c]) ? 1 : -1;
+    rm->dmok[c] = clip_motion(a, k, b, w4, rm->dm[c], 0) ? 1 : -1;
   }
   return rm->dmok[c] > 0 ? rm->dm[c] : NULL;
 }
@@ -1315,7 +1377,7 @@ static void pair_rest(const VC_IpRec *a, const VC_IpRec *b, int *map, int *mb, V
     double w4[16];
     memcpy(d.a, st->camp[k], sizeof d.a), memcpy(d.t, st->camp[k] + 9, sizeof d.t);
     m4_aff(&d, w4);
-    cmok[k] = clip_motion(a, k, b, w4, cm[k]);
+    cmok[k] = clip_motion(a, k, b, w4, cm[k], 0);
   }
   double sh[VC_IP_NPROJ][2], *sxy = vc_ip_restpx_on() ? (double *)malloc(sizeof(double) * (size_t)(2 * na + 2)) : NULL;
   int shok[VC_IP_NPROJ];
@@ -1480,9 +1542,9 @@ static void m4_aff(const IdAff *d, double *r) { /* a motion of camera space (4x3
   r[15] = 1;
 }
 /* the clip-space motion of a vertex drawn with from's projection k that moves by d (camera space) into the frame to: inverse(P) x d x
- * P', P' to's projection that P is (the same matrix, else the one first used in the same place, else P). 0: P unknown (the bucket of
- * the rest) or singular */
-static int clip_motion(const VC_IpRec *from, int k, const VC_IpRec *to, const double *d, double *m) {
+ * P', P' to's projection that P is (the same matrix, else the one first used in the same place, else P; strict: the same matrix only).
+ * 0: P unknown (the bucket of the rest), singular, or (strict) not in to */
+static int clip_motion(const VC_IpRec *from, int k, const VC_IpRec *to, const double *d, double *m, int strict) {
   double p[16], q[16], ip[16];
   if (k >= (int)from->nproj) return 0;
   for (int i = 0; i < 16; i++) p[i] = from->projm[k][i] / 4096.0;
@@ -1490,6 +1552,7 @@ static int clip_motion(const VC_IpRec *from, int k, const VC_IpRec *to, const do
   int k2 = -1;
   for (u32 t = 0; t < to->nproj && k2 < 0; t++)
     if (to->projh[t] == from->projh[k]) k2 = (int)t;
+  if (k2 < 0 && strict) return 0;
   if (k2 < 0 && k < (int)to->nproj) k2 = k;
   if (k2 >= 0)
     for (int i = 0; i < 16; i++) q[i] = to->projm[k2][i] / 4096.0;
@@ -1509,6 +1572,60 @@ static int seen_moved(const VC_IpRec *r, const VC_IpList *l, const double *m) {
            (unsigned)(z > w) << 5;
   }
   return l->n > 0 && all == 0;
+}
+static int pt_cmp(const void *x, const void *y) {
+  const double *p = (const double *)x, *q = (const double *)y;
+  return p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : p[1] < q[1] ? -1 : p[1] > q[1];
+}
+static double cross2(const double *o, const double *p, const double *q) {
+  return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+}
+/* n screen points (x, y pairs, NDC): 1 when their convex hull misses the screen [-1, 1]^2 by one of its own edges (the screen's sides
+ * are the outcodes' test): the hull (Andrew's monotone chain, counter-clockwise; h: room for 2n points) has an edge with every screen
+ * corner outside it */
+static int hull_misses_screen(double *pt, int n, double *h) {
+  if (n < 3) return 0;
+  qsort(pt, (size_t)n, 2 * sizeof(double), pt_cmp);
+  int m = 0;
+  for (int i = 0; i < n; i++) { /* the lower hull, then the upper */
+    while (m >= 2 && cross2(&h[(m - 2) * 2], &h[(m - 1) * 2], &pt[i * 2]) <= 0) m--;
+    h[m * 2] = pt[i * 2], h[m * 2 + 1] = pt[i * 2 + 1], m++;
+  }
+  for (int i = n - 2, lo = m + 1; i >= 0; i--) {
+    while (m >= lo && cross2(&h[(m - 2) * 2], &h[(m - 1) * 2], &pt[i * 2]) <= 0) m--;
+    h[m * 2] = pt[i * 2], h[m * 2 + 1] = pt[i * 2 + 1], m++;
+  }
+  static const double corner[4][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+  int miss = 0;
+  for (int e = 0; e + 1 < m && !miss && m >= 4; e++) { /* (m - 1 edges: the last point is the first again) */
+    int out = 0;
+    for (int c = 0; c < 4; c++) out += cross2(&h[e * 2], &h[(e + 1) * 2], corner[c]) < 0;
+    miss = out == 4;
+  }
+  return miss;
+}
+/* vc_ip_moved_off (p23_interp.h): the windows' test (clip_motion with o's projection of the same hash only, seen_moved), and past a
+ * corner the hull of the moved vertices when every one is in front */
+int vc_ip_moved_off(const VC_IpRec *r, const VC_IpList *l, const VC_IpRec *o, const double *da, const double *dt) {
+  IdAff d;
+  double d4[16], m[16];
+  memcpy(d.a, da, sizeof d.a);
+  memcpy(d.t, dt, sizeof d.t);
+  m4_aff(&d, d4);
+  if (l->n == 0 || !clip_motion(r, l->proj, o, d4, m, 1)) return 0;
+  if (!seen_moved(r, l, m)) return 1; /* every vertex beyond one clip plane */
+  /* in front and off the screen past a corner (a house at the bottom-left: below for some vertices, left of it for the rest) */
+  double buf[6 * 64], *pt = l->n <= 64 ? buf : (double *)malloc(sizeof(double) * 6 * (size_t)l->n);
+  int front = 1;
+  for (u32 j = 0; j < l->n && front; j++) {
+    double c[4];
+    m4_vtx(r->v[l->first + j].clip, m, c);
+    if (c[3] <= 0) front = 0;
+    else pt[j * 2] = c[0] / c[3], pt[j * 2 + 1] = c[1] / c[3];
+  }
+  const int off = front && hull_misses_screen(pt, (int)l->n, pt + 2 * l->n);
+  if (pt != buf) free(pt);
+  return off;
 }
 /* the mean screen motion (px, 256 x 192, y up) of r's list l moved by m, over its vertices in front before and after */
 static void moved_by(const VC_IpRec *r, const VC_IpList *l, const double *m, float *dx, float *dy) {
@@ -1641,7 +1758,7 @@ int vc_ip_windows(const VC_IpRec *a, const VC_IpRec *b, int *map, const VC_IpRec
       m4_aff(&d, w4[k]);
     }
     if (!m4_inv(w4[k], wi4[k])) memcpy(w4[k], kOne4, sizeof w4[k]), memcpy(wi4[k], kOne4, sizeof wi4[k]);
-    if (!(eok[k] = clip_motion(a, k, b, w4[k], enter[k]))) memcpy(enter[k], kOne4, sizeof kOne4);
+    if (!(eok[k] = clip_motion(a, k, b, w4[k], enter[k], 0))) memcpy(enter[k], kOne4, sizeof kOne4);
   }
   int *mb = (int *)malloc(sizeof(int) * (size_t)(nb + 1));
   for (int j = 0; j < nb; j++) mb[j] = -1;
@@ -1669,7 +1786,7 @@ int vc_ip_windows(const VC_IpRec *a, const VC_IpRec *b, int *map, const VC_IpRec
     if (swa != NULL && swa[i]) { /* moved back as its owner group (an overlay: in place; none known: the world's) */
       int k = l->proj < VC_IP_NPROJ ? l->proj : 0;
       if (kind == VC_IP_TAG_OVERLAY) memcpy(m, kOne4, sizeof m), k = -1;
-      else if (tag_group_d(a, b, map, l, tmemo, &ntmemo, &g) && (m4_aff(&g, g4), clip_motion(a, l->proj, b, g4, m))) k = -1;
+      else if (tag_group_d(a, b, map, l, tmemo, &ntmemo, &g) && (m4_aff(&g, g4), clip_motion(a, l->proj, b, g4, m, 0))) k = -1;
       if (k < 0) {
         k = VC_IP_NPROJ;
         while (k < nslot && memcmp(enter[k], m, sizeof m)) k++;
@@ -1680,7 +1797,7 @@ int vc_ip_windows(const VC_IpRec *a, const VC_IpRec *b, int *map, const VC_IpRec
       continue;
     }
     const int still = m4 && l->owner && (kind == VC_IP_TAG_PARTICLE || kind == VC_IP_TAG_OVERLAY);
-    if (tags && l->owner && tag_group_d(a, b, map, l, tmemo, &ntmemo, &g) && (m4_aff(&g, g4), clip_motion(a, l->proj, b, g4, m))) {
+    if (tags && l->owner && tag_group_d(a, b, map, l, tmemo, &ntmemo, &g) && (m4_aff(&g, g4), clip_motion(a, l->proj, b, g4, m, 0))) {
       int k = VC_IP_NPROJ;
       while (k < nslot && memcmp(enter[k], m, sizeof m)) k++;
       if (still || seen_moved(a, l, m) || k == VC_IP_NENTER) map[i] = VC_IP_NEW, st->fresh++;
@@ -1701,8 +1818,8 @@ int vc_ip_windows(const VC_IpRec *a, const VC_IpRec *b, int *map, const VC_IpRec
     double m[16], g4[16], gi4[16];
     IdAff g;
     const int tagged = tags && l->owner && tag_group_d(a, b, map, l, tmemo, &ntmemo, &g) && (m4_aff(&g, g4), m4_inv(g4, gi4)) &&
-                       clip_motion(b, l->proj, a, gi4, m); /* (its owner group: tag_group_d) */
-    const int known = tagged || clip_motion(b, l->proj, a, wi4[l->proj], m);
+                       clip_motion(b, l->proj, a, gi4, m, 0); /* (its owner group: tag_group_d) */
+    const int known = tagged || clip_motion(b, l->proj, a, wi4[l->proj], m, 0);
     if (!known) memcpy(m, kOne4, sizeof m);
     const u32 kind = VC_IP_TAG_KIND(l->owner);
     const int half = swb != NULL && swb[j], still = m4 && l->owner && (kind == VC_IP_TAG_PARTICLE || kind == VC_IP_TAG_OVERLAY);
@@ -1725,7 +1842,7 @@ int vc_ip_windows(const VC_IpRec *a, const VC_IpRec *b, int *map, const VC_IpRec
         while (q < nmemo && !id_fits(&mdp[q], &dp[j])) q++;
         if (q == nmemo && nmemo < 16) mdp[nmemo] = dp[j], mok[nmemo] = group_d(dp, dn, hok, nb, j, &mg[nmemo]), nmemo++;
         double g4[16], gi4[16];
-        if (q < nmemo && mok[q] && (m4_aff(&mg[q], g4), m4_inv(g4, gi4))) clip_motion(b, l->proj, a, gi4, m);
+        if (q < nmemo && mok[q] && (m4_aff(&mg[q], g4), m4_inv(g4, gi4))) clip_motion(b, l->proj, a, gi4, m, 0);
       }
     }
     VC_IpKeep *k = &keep[nk++];

@@ -93,7 +93,7 @@ typedef struct {
     u8 unk_03;
 } UnkStruct_ov63_0222D894;
 BOOL ov42_02228C80(const UnkStruct_ov63_0222BCE8 *param0, const UnkStruct_ov63_0222BE18 *param1, const UnkStruct_ov63_0222D894 *param2, UnkStruct_ov63_0222CCB8 *param3);
-BOOL ov42_02229A08(UnkStruct_ov63_0222D77C *param0, UnkStruct_ov63_0222CCB8 *param1);
+BOOL ov42_02229A08(struct UnkStruct_ov42_022299C0 *param0, UnkStruct_ov63_0222CCB8 *param1);
 BOOL ov42_02229AC8(UnkStruct_ov63_0222D848 *param0, UnkStruct_ov63_0222D894 *param1);
 
 void ov80_02238C78(FrontierGraphics *param0);

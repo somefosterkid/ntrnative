@@ -14,6 +14,7 @@
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />    <!-- the launcher's cover art (GameTDB, libretro-thumbnails) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />    <!-- LogExport: Download/bwport/log.txt on Android 9 and older (10+: MediaStore, no permission) -->
 
     <application
         android:label="bwport"
@@ -50,7 +51,7 @@
             android:exported="true"
             android:process=":game"
             android:alwaysRetainTaskState="true"
-            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|fontScale|density|mcc|mnc|colorMode|touchscreen|fontWeightAdjustment"
             android:preferMinimalPostProcessing="true"
             android:screenOrientation="fullUser">
             <!-- Firebase Test Lab's game loop (tools/android_testlab.sh): BwportActivity.testLoop -->

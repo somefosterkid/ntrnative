@@ -121,7 +121,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -215,8 +216,8 @@ void ov41_0224B450(UnkStruct_ov22_0225AE9C *param0);
 void ov41_0224B4E8(UnkStruct_ov22_0225AF68 *param0, const UnkStruct_ov22_02257964 *param1, int param2);
 void ov41_0224B50C(UnkStruct_ov22_0225AF68 *param0);
 
-void ov41_02249D60(s8 *arg0, s32);
-void ov41_0224B518(s8 *arg0, s32 arg1);
+void ov41_02249D60(s8 *arg0);
+void ov41_0224B518(s8 *arg0);
 
 void ov41_0224B374(UnkStruct_ov22_0225AB54 *param0, UnkStruct_ov22_0225AE9C *param1) {
     int v0;
@@ -311,12 +312,12 @@ void ov41_0224B50C(UnkStruct_ov22_0225AF68 *param0) {
     ov41_02249CF8(&param0->unk_04, 1);
 }
 
-void ov41_0224B518(s8 *arg0, s32 arg1) {
+void ov41_0224B518(s8 *arg0) {
     u32 v0;
     s8 *v1;
 
     v1 = arg0;
-    ov41_02249D60(v1 + 4, arg1);
+    ov41_02249D60(v1 + 4);
     v0 = 0x1C;
     do {
         *v1 = 0;

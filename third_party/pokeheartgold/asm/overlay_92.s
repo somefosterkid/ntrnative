@@ -22,6 +22,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.global _0226383C
 _0226383C:

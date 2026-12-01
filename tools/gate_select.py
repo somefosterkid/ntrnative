@@ -26,7 +26,7 @@ SHARED = re.compile(r'^port/(src|subprojects|extern|extern_b2w2|include|include_
 ANDROID = re.compile(r'android|^port/src/.*(jni|sdl)', re.I)
 TOOL_CHECK = [  # tools whose change needs the live check they belong to
     (re.compile(r'^tools/(touch_.*|port_run)\.py$'), 'touch'),
-    (re.compile(r'^tools/(port_run|play_script)\.py$'), 'switch'),   # (a play file under tools/plays/ is data the switch test never reads)
+    (re.compile(r'^tools/(port_run|play_script|play_pin)\.py$'), 'switch'),   # (a play file under tools/plays/ is data the switch test never reads)
     (re.compile(r'^tools/lockstep/|^tools/port_run\.py$'), 'sweep'),
     (re.compile(r'^tools/android'), 'apk'),
 ]

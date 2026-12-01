@@ -49,11 +49,11 @@ u16 GF_GetCurrentPlayingBGM(); // Cannot put `void` in it since it's sometimes c
 void sub_020053A8(u8 a0, BOOL a1);
 void GF_SND_BGM_DisableSet(u8 a0);
 BOOL sub_02005518(void);
-void Sound_SetSceneAndPlayBGM(u8 scene, u16 seqNo, int unused);
+BOOL Sound_SetSceneAndPlayBGM(u8 scene, u16 seqNo, int unused);
 void GF_SetVolumeBySeqNo(u16 seqNo, int volume);
 void GF_SndHandleSetPlayerVolume(u32 a0, u32 a1);
 void GF_SndHandleSetInitialVolume(s32 a0, s32 a1);
-u16 GF_GetVolumeBySeqNo();
+u16 GF_GetVolumeBySeqNo(s32 seqNo);
 
 void sub_02005448(int seqID);
 void Sound_SetScene(int a0);

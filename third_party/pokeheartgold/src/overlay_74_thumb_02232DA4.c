@@ -9,12 +9,19 @@
 #include "save.h"
 #include "touchscreen.h"
 #include "unk_0200A090.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "player_data.h"
+#include "message_format.h"
+#include "yes_no_prompt.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
+#include "overlay_74_gbamigrator.h"
 
 struct SpriteList;
 struct SpriteResourceCollection;
-struct StringTemplate;
-struct TrainerInfo;
-struct YesNoTouchMenu;
+struct MessageFormat;
+struct PlayerProfile;
+struct YesNoPrompt;
 typedef u16 charcode_t;
 typedef struct GBAPokemonSubstruct0 {
     u16 species;
@@ -116,57 +123,7 @@ typedef struct {
     GBAPokemonStorage pokemonStorage;
 } GBASaveSlot;
 typedef u32 TextColor;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
 void Sprite_Delete(Sprite *gfxElem);
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-typedef struct TrainerInfo TrainerInfo;
-typedef struct StringTemplate StringTemplate;
-typedef struct YesNoTouchMenu YesNoTouchMenu;
 typedef struct {
     Window *unk_00;
     int unk_04;
@@ -184,7 +141,7 @@ typedef struct {
     int messageEntryID;
     charcode_t *unk_38;
     String *unk_3C;
-    StringTemplate *unk_40;
+    MessageFormat *unk_40;
     int unk_44;
     int unk_48;
 } UnkStruct_ov97_02233DAC;
@@ -203,53 +160,6 @@ typedef struct {
     int unk_04;
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
-typedef struct {
-    int gbaVersion;
-    int canMigrateStatus;
-    int messageEntryID;
-    int unk_0C;
-    SaveData *saveData;
-    TrainerInfo *trainerInfo;
-    Options *options;
-    int messageBoxFrame;
-    BgConfig *bgConfig;
-    int unk_24;
-    SpriteList *unk_28;
-    G2dRenderer unk_2C;
-    SpriteResourceCollection *unk_1B8[6];
-    SpriteResource *unk_1D0[6];
-    SpriteResourcesHeader unk_1E8;
-    UnkStruct_ov97_02234A2C_sub1 unk_20C[(5 * 6)];
-    TouchscreenHitbox pad_310[(5 * 6) + 4];
-    Sprite *unk_3FC[4];
-    Sprite *unk_40C[4];
-    Sprite *unk_41C[4];
-    SelectedMonData selectedMonData[6];
-    int selectedCount;
-    Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
-    GBASaveSlot saveSlot;
-    GBAPokemonStorage *pokemonStorage;
-    int currentBox;
-    int fullSelectionTimer;
-    YesNoTouchMenu *yesNoTouchMenu;
-    UnkStruct_ov97_02233B8C unk_E8F0;
-    UnkStruct_ov97_0223F434 unk_E8FC[(5 * 6)];
-    void *unk_12664;
-    String *unk_12668;
-    String *unk_1266C;
-} GBAMigrator;
 void ov74_02232DA4(Window *window);
 
 void ov74_02232DA4(Window *window);
@@ -271,7 +181,7 @@ void ov74_02232DC4(GBAMigrator *migrator) {
     }
 
     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG1, 1);
-    ov74_02232DA4(&migrator->unk_4FC);
+    ov74_02232DA4(&migrator->unk_498);
 
     Sprite_SetDrawFlag(migrator->unk_3FC[0], 1);
     Sprite_SetDrawFlag(migrator->unk_41C[0], 1);

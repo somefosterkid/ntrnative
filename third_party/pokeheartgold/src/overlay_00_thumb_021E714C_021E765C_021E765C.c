@@ -1,4 +1,5 @@
 #include "global.h"
+#include "voice_chat.h"
 
 extern void VCT_Main(void);
 
@@ -10,13 +11,7 @@ extern BOOL ov00_021E74FC(int arg);
 
 extern u32 _u32_div_f(u32 a, u32 b);
 
-typedef struct {
-    s32 timeToProcess;
-    u8 *manager;
-    u64 previousTick;
-} UnkStruct_ov00_021E765C;
 
-extern UnkStruct_ov00_021E765C _0221A684;
 
 void ov00_021E765C(void);
 
@@ -36,8 +31,8 @@ void ov00_021E765C(void) {
         _0221A684.timeToProcess -= 0x411A;
     }
 
-    if ((*(u32 *)((_0221A684.manager) + (0x1A80))) != 0) {
-        switch (*(u32 *)((_0221A684.manager) + (0x1A7C))) {
+    if (_0221A684.manager->shouldUpdateGain != 0) {
+        switch (_0221A684.manager->gain) {
         case 0:
             PM_SetAmpGain(PM_AMPGAIN_160);
             break;
@@ -51,27 +46,27 @@ void ov00_021E765C(void) {
             PM_SetAmpGain(PM_AMPGAIN_20);
             break;
         }
-        (*(u32 *)((_0221A684.manager) + (0x1A80))) = 0;
+        _0221A684.manager->shouldUpdateGain = 0;
     }
 
-    if ((*(u32 *)((_0221A684.manager) + (0x19E8))) != 3) {
-        switch (*(u32 *)((_0221A684.manager) + (0x19EC))) {
+    if (_0221A684.manager->mode != 3) {
+        switch (_0221A684.manager->state) {
         case 0:
             if (ov00_021E6964() == 0) {
                 if (ov00_021E74A8(1)) {
-                    (*(u32 *)((_0221A684.manager) + (0x19EC))) = 1;
-                    (*(u16 *)((_0221A684.manager) + (0x1A5A))) = 60;
+                    _0221A684.manager->state = VOICE_CHAT_STATE_CONNECTING;
+                    _0221A684.manager->timeout = 60;
                 }
             } else if (ov00_021E6964() == 1) {
                 if (ov00_021E74FC(0)) {
-                    (*(u32 *)((_0221A684.manager) + (0x19EC))) = 2;
+                    _0221A684.manager->state = VOICE_CHAT_STATE_CONNECTED;
                 }
             }
             break;
         case 1:
-            (*(u16 *)((_0221A684.manager) + (0x1A5A))) = (*(u16 *)((_0221A684.manager) + (0x1A5A))) - 1;
-            if ((*(u16 *)((_0221A684.manager) + (0x1A5A))) == 0) {
-                (*(u32 *)((_0221A684.manager) + (0x19EC))) = 0;
+            _0221A684.manager->timeout = _0221A684.manager->timeout - 1;
+            if (_0221A684.manager->timeout == 0) {
+                _0221A684.manager->state = VOICE_CHAT_STATE_INIT;
             }
             break;
         case 2:

@@ -31,6 +31,9 @@ with contextlib.redirect_stdout(out):
     gpu_fd.compare(a, b, 5)
 o = out.getvalue()
 check('compare lists the changed capture only', 'changed: 1 of 2' in o and 'x/1: gaps -1 extras +0 specks +1 dark -1' in o and 'x/2:' not in o)
+_e = {}
+check('caps tags default on, caller wins', caps.tags_on(_e) and caps.tags_on({'BWPORT_VCAPTURE_TAGS': '1'})
+      and not caps.tags_on({'BWPORT_VCAPTURE_TAGS': '0'}))
 check('caps key is stable and 12 hex', caps.key(os.path.join(caps.REPO, 'tools/plays/platinum/town-walk.txt'), False)
       == caps.key(os.path.join(caps.REPO, 'tools/plays/platinum/town-walk.txt'), False))
 sys.exit(1 if bad else 0)

@@ -70,7 +70,7 @@ typedef struct {
     u32 unk_00[4];
 } UnkStruct_ov115_02265AD4;
 void ov91_0225D368(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD4 *param1);
-void ov91_0225D380(UnkStruct_ov115_02260D78 *param0);
+void ov91_0225D380(UnkStruct_ov115_02260D78 *param0, u32 param1);
 void ov91_0225D3B4(UnkStruct_ov115_02260D78 *param0, u32 param1, u32 param2);
 void ov91_0225D2D0(UnkStruct_ov115_02260D78 *param0);
 BOOL ov91_0225D32C(UnkStruct_ov115_02260D78 *param0, UnkStruct_ov115_02265AD0 *param1);
@@ -119,10 +119,10 @@ void ov91_0225CABC(UnkStruct_ov115_0226095C *param0, const UnkStruct_ov115_02265
     }
 }
 
-void ov91_0225CAE0(void *param0) {
+void ov91_0225CAE0(void *param0, u32 param1) {
     UnkStruct_ov115_0226095C *v0 = param0;
 
-    ov91_0225D380(v0->unk_34);
+    ov91_0225D380(v0->unk_34, param1);
 }
 
 void ov91_0225CAEC(UnkStruct_ov115_0226095C *param0, u32 param1, u32 param2) {

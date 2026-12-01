@@ -8,7 +8,7 @@
 // src/overlay_46_02258CB4_02258DA8.c) and 12 accesses; fields at every accessed offset, pads elsewhere.
 
 struct BgConfig;
-struct Menu;
+struct YesNoPrompt;
 struct MsgData;
 struct SaveData;
 struct String;
@@ -24,7 +24,7 @@ typedef struct UnkStruct_ov67_0225D154 {
     UnkStruct_ov67_0225D210 unk_40;
     UnkStruct_ov67_0225D210 unk_70;
     UnkStruct_ov67_0225D210 unk_A0;
-    struct Menu *unk_D0;
+    struct YesNoPrompt *unk_D0;
     UnkStruct_ov61_0222C3B0 unk_D4;
     int unk_400;
 } UnkStruct_ov67_0225D154;

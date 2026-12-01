@@ -57,6 +57,7 @@ ov111_021E6BB8:
 	.byte 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00
 
 	.data
+	.balign 4, 0
 
 	.global _021E6D40
 _021E6D40:

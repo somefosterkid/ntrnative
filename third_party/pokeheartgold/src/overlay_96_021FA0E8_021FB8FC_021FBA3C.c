@@ -6,10 +6,11 @@
 #include "unk_02005D10.h"
 
 #include "overlay_96_unk_struct_ov96_021_f94a8.h"
+#include "overlay_96_lane_fx.h"
 
 void ov96_021E8228(PokeathlonCourseData *data, u32 participant, u32 slot, s32 kind, u32 value);
 
-s32 ov96_021FC164(void *param0, s32 slot, s32 pos);
+s32 ov96_021FC164(Ov96LaneFx *param0, s32 slot, s32 pos);
 
 extern const f32 ov96_0221C444[];
 

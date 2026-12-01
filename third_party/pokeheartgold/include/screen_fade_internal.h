@@ -42,7 +42,7 @@ struct HardwareWindowVisibility {
 struct HardwareWindowInsidePlane {
     int wnd;
     BOOL applyColorEffect;
-    enum HardwareWindow windowID;
+    int windowID;
     enum DSScreen screen;
 };
 
@@ -57,7 +57,7 @@ struct HardwareWindowDimensions {
     s16 top;
     s16 right;
     s16 bottom;
-    enum HardwareWindow windowID;
+    int windowID;
     enum DSScreen screen;
 };
 
@@ -111,5 +111,18 @@ struct ScreenFade {
     enum FadeDirection direction;
     enum FadeMethod method;
 };
+
+void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enum DSScreen screen, enum HeapID heapID);
+void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID);
+void sub_02010C38(void *data);
+void sub_02011130(void *data);
+void sub_02011068(HardwareWindowSettings *settings, GXWndMask windowMask, enum DSScreen screen, int deferred);
+void sub_02010FEC(HardwareWindowSettings *settings, int windowID, enum DSScreen screen, BOOL deferred);
+void sub_02013424(HardwareWindowSettings *settings, GXWndMask windowMask, enum DSScreen screen);
+void sub_02013440(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, int windowID, enum DSScreen screen);
+void sub_02013468(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, enum DSScreen screen);
+void sub_02013488(HardwareWindowSettings *settings, int left, int top, int right, int bottom, int windowID, enum DSScreen screen);
+void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
+void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
 
 #endif // POKEHEARTGOLD_SCREEN_FADE_INTERNAL_H

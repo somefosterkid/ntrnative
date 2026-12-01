@@ -65,7 +65,7 @@ typedef struct ArcadeContext {
     u8 unkA7C;
 } ArcadeContext;
 
-u32 BattleArcadeData_Alloc(SaveData *saveData, u32 a1, u8 a2, u32 a3, u32 a4, u32 a5, u16 *a6);
+struct BattleArcade *BattleArcadeData_Alloc(SaveData *saveData, u32 a1, u8 a2, u32 a3, u32 a4, u32 a5, u16 *a6);
 void BattleArcadeData_Init(void *a0, u32 a1);
 void BattleArcadeData_Free(void *a0);
 int BattleArcade_GetWonBattlePoints(ArcadeContext *ctx, Party *playerParty, Party *opponentParty, int a3);

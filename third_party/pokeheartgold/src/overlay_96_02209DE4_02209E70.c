@@ -7,7 +7,7 @@
 
 void ov96_02209F40(Window *, MessageFormat *, MsgData *, u32, enum HeapID);
 
-u8 ov96_0220B7B4(void *);
+u8 ov96_0220B7B4(struct UnkStruct_ov96_0220B9A8 *);
 
 void ov96_02209E70(Ov96_0220Data *arg0);
 

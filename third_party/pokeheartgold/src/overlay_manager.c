@@ -11,8 +11,8 @@ OverlayManager *OverlayManager_New(const OverlayManagerTemplate *template, void 
     ret->proc_state = 0;
     ret->args = args;
     ret->data = NULL;
-    ret->unk_20 = 0;
-    ret->unk_24 = 0;
+    ret->parent = NULL;
+    ret->child = NULL;
 
     return ret;
 }

@@ -9,10 +9,10 @@ Pokedex *ov99_021E71DC(void *);
 
 s32 ov99_021E7208(void *arg0, u8 arg1);
 
-void ov99_021E723C(void *arg0);
+u32 ov99_021E723C(void *arg0);
 s32 ov98_0221EF80(s32 param_1);
-s32 ov99_021E718C();
-void ov99_021E724C(void);
+u16 ov99_021E718C(PokeathlonMedals *arg0);
+u32 ov99_021E724C(PokeathlonMedals *arg0);
 
 u8 ov99_021E7180(PokeathlonMedals *arg0, s32 arg1);
 void ov99_021E7258(void *arg0, s32 arg1);
@@ -30,12 +30,12 @@ s32 ov99_021E7208(void *arg0, u8 species) {
     return v0;
 }
 
-void ov99_021E723C(void *arg0) {
-    Pokedex_GetSeenSpindaPersonality(ov99_021E71DC(arg0), 0U);
+u32 ov99_021E723C(void *arg0) {
+    return Pokedex_GetSeenSpindaPersonality(ov99_021E71DC(arg0), 0U);
 }
 
-void ov99_021E724C(void) {
-    ov98_0221EF80(ov99_021E718C());
+u32 ov99_021E724C(PokeathlonMedals *arg0) {
+    return ov98_0221EF80(ov99_021E718C(arg0));
 }
 
 void ov99_021E7258(void *arg0, s32 arg1) {

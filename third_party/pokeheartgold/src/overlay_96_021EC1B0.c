@@ -10,7 +10,7 @@
 #include "unk_02005D10.h"
 #include "overlay_96_app_021ed1d0.h"
 
-s32 ov96_021ED0C8(u32 *);
+void ov96_021ED0C8(struct Ov96FallSprites *);
 
 BOOL ov96_021EC1B0(PokeathlonCourseData *arg0, u8 *arg1);
 

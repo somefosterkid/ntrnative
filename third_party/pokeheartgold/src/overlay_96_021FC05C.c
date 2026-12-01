@@ -2,75 +2,76 @@
 
 #include "heap.h"
 #include "error_handling.h"
+#include "overlay_96_ov96_sprite_mgr.h"
+#include "overlay_96_lane_fx.h"
 
-void *ov96_021FBE3C(s32);
+void ov96_021FBE3C(void *);
 
-void ov96_021FC05C(s32 *arg0);
+void ov96_021FC05C(Ov96LaneFx *arg0);
 
-void *ov96_021EB4F4(void *, u32, u32);
-u32 ov96_021FBE44(u32, s32);
-void ov96_021FBE4C(u32, void *, void *);
-void ov96_021FC07C(u32 *param_1, void *param_2);
+Ov96Digit *ov96_021FBE44(Ov96Digit *, s32);
+void ov96_021FBE4C(Ov96Digit *, struct Ov96Obj *, struct Ov96Obj *);
+void ov96_021FC07C(Ov96LaneFx *param_1, Ov96SpriteMgr *param_2);
 
-s32 ov96_021FC0D0(void *arg0, u32 arg1);
-u8 *ov96_021FC0E4(u8 *param_1);
-u8 *ov96_021FC0E8(u8 *param_1);
-u32 ov96_021FC0F4(void *);
+Ov96Digit *ov96_021FC0D0(Ov96LaneFx *arg0, u32 arg1);
+u8 *ov96_021FC0E4(Ov96LaneFx *param_1);
+u8 *ov96_021FC0E8(Ov96LaneFx *param_1);
+u32 ov96_021FC0F4(Ov96LaneFx *);
 
-void ov96_021FC05C(s32 *ptr) {
+void ov96_021FC05C(Ov96LaneFx *ptr) {
     s32 v0;
-    s32 *v1;
+    Ov96DigitSet *v1;
 
     v0 = 0;
-    v1 = ptr;
+    v1 = ptr->sets;
     do {
-        ov96_021FBE3C(*v1);
+        ov96_021FBE3C(v1->digits);
         v0 += 1;
-        v1 += 2;
+        v1++;
     } while (v0 < 3);
     Heap_Free(ptr);
 }
 
-void ov96_021FC07C(u32 *param_1, void *param_2) {
-    u32 uVar1;
-    void *uVar2;
-    void *uVar3;
+void ov96_021FC07C(Ov96LaneFx *param_1, Ov96SpriteMgr *param_2) {
+    Ov96Digit *digit;
+    struct Ov96Obj *obj0;
+    struct Ov96Obj *obj1;
     s32 iVar4;
-    u32 *puStack_20;
-    s32 iStack_1c;
+    Ov96DigitSet *set;
+    s32 lane;
 
-    iStack_1c = 0;
-    puStack_20 = param_1;
+    lane = 0;
+    set = param_1->sets;
     do {
         iVar4 = 0;
         do {
-            uVar1 = ov96_021FBE44(*puStack_20, iVar4);
-            uVar2 = ov96_021EB4F4(param_2, 0x65, 2);
-            uVar3 = ov96_021EB4F4(param_2, 0x67, 6);
-            ov96_021FBE4C(uVar1, uVar2, uVar3);
+            digit = ov96_021FBE44(set->digits, iVar4);
+            obj0 = ov96_021EB4F4(param_2, 0x65, 2);
+            obj1 = ov96_021EB4F4(param_2, 0x67, 6);
+            ov96_021FBE4C(digit, obj0, obj1);
             iVar4 = iVar4 + 1;
         } while (iVar4 < 4);
-        puStack_20 = puStack_20 + 2;
-        iStack_1c = iStack_1c + 1;
-    } while (iStack_1c < 3);
+        set = set + 1;
+        lane = lane + 1;
+    } while (lane < 3);
     return;
 }
 
-s32 ov96_021FC0D0(void *arg0, u32 arg1) {
+Ov96Digit *ov96_021FC0D0(Ov96LaneFx *arg0, u32 arg1) {
     if (arg1 >= 3U) {
         GF_AssertFail();
     }
-    return *(s32 *)(arg0 + (arg1 * 8));
+    return arg0->sets[arg1].digits;
 }
 
-u8 *ov96_021FC0E4(u8 *param_1) {
-    return param_1 + 0x18;
+u8 *ov96_021FC0E4(Ov96LaneFx *param_1) {
+    return param_1->data;
 }
 
-u8 *ov96_021FC0E8(u8 *param_1) {
-    return param_1 + 0x618;
+u8 *ov96_021FC0E8(Ov96LaneFx *param_1) {
+    return param_1->flags[0];
 }
 
-u32 ov96_021FC0F4(void *param_1) {
-    return 0x600;
+u32 ov96_021FC0F4(Ov96LaneFx *param_1) {
+    return sizeof(param_1->flags);
 }

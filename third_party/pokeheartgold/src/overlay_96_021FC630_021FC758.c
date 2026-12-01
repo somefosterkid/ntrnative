@@ -1,11 +1,9 @@
 #include "global.h"
 
-void ov96_021EB52C(s16 *param_1, s32 param_2, s32 param_3);
+#include "overlay_96_ov96_effect_work.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021FC758(void **param_1);
-
-void ov96_021FC758(void **param_1) {
-    *param_1 = 0;
-    ov96_021EB52C((s16 *)param_1[1], 1, 0);
-    return;
+void ov96_021FC758(Ov96EffectEntry *entry) {
+    entry->active = 0;
+    ov96_021EB52C(entry->obj, 1, 0);
 }

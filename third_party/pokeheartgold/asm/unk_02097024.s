@@ -16,6 +16,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _02108EA0
 _02108EA0:

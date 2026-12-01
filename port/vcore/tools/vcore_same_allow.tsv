@@ -1,0 +1,13 @@
+# vcore_same's allow list (port/vcore/tools/vcore_same.py): outputs that a behaviour change moves on purpose.
+# A row: the scene's path in the set, the scene file's sha1, the output, the new output's sha1, the commit, why.
+# A difference passes only when the new output hashes to a listed sha1 for that scene and output; any other fails.
+# The rows are for 1x with no --opts (the merge gate's run).
+em19/p19_aa_flat_mesh.vcs	ad6ea1580702404b28cad879ef0b3862920cfd5c	.3d.png	33484bb4cbf75fd7c652818f52ca7df81eec7c75	78c0c2475	AA inner edge: 212 edge px of a mesh at one depth (4-neighbours equal) stay as drawn (alpha 31), not alpha = coverage
+fz19_0006.vcs	bfdaf21de4a7d0d9da3e396357bceaca887fb7b2	.3d.png	596a96ce3f7c5b23c1d526cdd45c94a20b43b314	78c0c2475	AA inner edge: 1 edge px, no deeper 4-neighbour: keeps its fogged alpha 5, not coverage 31
+fz19_0018.vcs	0717cebed4fdad8f99937db04846f5caf5d590d1	.3d.png	d25ad8accbb4001f011fc1900933aa6c43cd564d	78c0c2475	AA inner edge: 17 edge px, no deeper 4-neighbour: keep their drawn alpha (fog 25-31), not coverage
+fz19_0040.vcs	be6db72883799a1dc3580895462bcc8bd62ae2bb	.3d.png	fbb4071af1891b7038a1aa427d8cbe65bc7c7485	78c0c2475	AA inner edge: 12 edge px, no deeper 4-neighbour: stay opaque as drawn, not coverage 4-13
+fz19_0050.vcs	5f4ff6db2a62b7c73c718ced6d1068d5d54b8842	.3d.png	d1b4fb71b8621fbc586c6d5746a157eb8b62a32c	78c0c2475	AA inner edge: 20 edge px, no deeper 4-neighbour: keep their fogged alpha 23, not coverage 31
+fz19_0062.vcs	12f6cebc770aac790fc8161014d282eb311c1f9d	.3d.png	6cf53e925c4cfed07d6ca8116e372a824aa9182c	78c0c2475	AA inner edge: 1 edge px, no deeper 4-neighbour: keeps its fogged alpha 24, not coverage 12
+fz19_0079.vcs	382dd2b3b2b69162a0805bf66f7a49131e6e7243	.3d.png	818dd8a79411e3c6bd3a314eb4ca175b81628338	78c0c2475	AA inner edge: 2 edge px, no deeper 4-neighbour: stay opaque as drawn, not coverage 6 and 16
+fz19_0086.vcs	6234e5c15bc18aef491a5d6a02c5a617810db78d	.3d.png	d36cc9197184014129da8d4b808a24da8a21f6ca	78c0c2475	AA inner edge: 7 edge px, no deeper 4-neighbour: keep their fogged alpha 23, not coverage 31
+fz19_0090.vcs	6dd930c00862dd6f0e6ded77b71c7d61c03ceebb	.3d.png	2cb6f12628516bb7954ac02a9243d3afe1340b6a	78c0c2475	AA inner edge: 19 edge px, no deeper 4-neighbour: stay opaque as drawn, not coverage 1-10

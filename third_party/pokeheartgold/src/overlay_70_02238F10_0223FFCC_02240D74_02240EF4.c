@@ -146,7 +146,7 @@ typedef struct Menu Menu;
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
 
 
-void ov70_02240D74(GTSApplicationState *appState, int gender, s32, s32);
+void ov70_02240D74(GTSApplicationState *appState, int gender);
 
 BOOL PlaySE(u16 seqID);
 
@@ -170,10 +170,10 @@ void ov70_02240F58(SysTask *task, void *param);
 
 void ov70_02240F3C(AvatarAnimationData *animData, int animIndex);
 
-void ov70_02240EF4(GTSApplicationState *appState, int gender, s32 arg2, s32 arg3);
+void ov70_02240EF4(GTSApplicationState *appState, int gender);
 
-void ov70_02240EF4(GTSApplicationState *appState, int gender, s32 arg2, s32 arg3) {
-    ov70_02240D74(appState, gender, arg2, arg3);
+void ov70_02240EF4(GTSApplicationState *appState, int gender) {
+    ov70_02240D74(appState, gender);
     AvatarAnimationData *animData;
     appState->playerAvatarAnimationTask = CreateSysTaskAndEnvironment(ov70_02240F58, sizeof(AvatarAnimationData), 5, (enum HeapID)61);
 

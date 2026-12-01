@@ -23,7 +23,7 @@ void ov92_0225F338(SysTask *param0, void *param1) {
     s32 temp_r5_3;
     u32 temp_r0;
 
-    if ((IsPaletteFadeFinished() == 0) || (*(u8 *)((u8 *)(work->unk_3C) + 0x34) == 1)) {
+    if ((IsPaletteFadeFinished() == 0) || (work->unk_3C->unk_2C.unk_00 == 1)) {
         work->unk_30 = 0;
         SysTask_Destroy(param0);
         return;

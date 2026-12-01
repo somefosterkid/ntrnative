@@ -15,7 +15,7 @@ void ov89_0225901C(void *param0);
 
 void ov89_022598D0(struct UnkStruct_ov113_0225DBCC_t *arg0);
 
-void ov89_02259D70(enum HeapID arg0);
+struct GF3DVramMan *ov89_02259D70(enum HeapID arg0);
 
 void ov89_0225A468(void);
 

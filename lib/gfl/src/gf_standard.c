@@ -102,6 +102,14 @@ u32 GFL_RandomMT(void) {
     y ^= (y << 7) & 0x9d2c5680;
     y ^= (y << 15) & 0xefc60000;
     y ^= y >> 18;
+#ifdef SDK_PORT
+    {
+        // bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
+        void PortRngLog(unsigned value);
+
+        PortRngLog(y);
+    }
+#endif
     return y;
 }
 

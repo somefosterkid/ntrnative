@@ -1,17 +1,9 @@
 #include "global.h"
-
-extern BOOL VCT_SendAudio(void *data, u32 size);
-
-extern BOOL VCT_ReceiveAudio(void *data, u32 size, void *info);
+#include "voice_chat.h"
 
 extern void ov00_021E73E4(void);
 
-typedef struct {
-    s32 timeToProcess;
-    u8 *manager;
-} UnkStruct_ov00_021E73E8;
 
-extern UnkStruct_ov00_021E73E8 _0221A684;
 
 void ov00_021E73E8(int status, u32 numOtherClients, void **receiveBuffers, u32 bufferSize, int unused, void *_sendBuffer);
 
@@ -26,9 +18,9 @@ void ov00_021E73E8(int status, u32 numOtherClients, void **receiveBuffers, u32 b
         return;
     }
 
-    if (*(u8 *)(_0221A684.manager + 0x1A59)) {
-        MIC_StartAutoSamplingAsync((const struct MICAutoParam *)(_0221A684.manager + 0x1A5C), (void *)ov00_021E73E4, 0L);
-        *(u8 *)(_0221A684.manager + 0x1A59) = 0;
+    if (_0221A684.manager->shouldStartSampling) {
+        MIC_StartAutoSamplingAsync(&_0221A684.manager->microphone, (void *)ov00_021E73E4, 0L);
+        _0221A684.manager->shouldStartSampling = 0;
     }
 
     if ((u32)((u8 *)MIC_GetLastSamplingAddress() - sendBuffer) < bufferSize) {
@@ -36,10 +28,10 @@ void ov00_021E73E8(int status, u32 numOtherClients, void **receiveBuffers, u32 b
     }
 
     if ((*(vu16 *)HW_BUTTON_XY_BUF & 0x8000) >> 15) {
-        sendBuffer = _0221A684.manager + 0x110C;
+        sendBuffer = _0221A684.manager->emptyVoiceBuffer;
     }
 
-    if (*(u32 *)(_0221A684.manager + 0x19F0) == 0) {
+    if (_0221A684.manager->disabled == 0) {
         VCT_SendAudio(sendBuffer, bufferSize);
     }
 
@@ -47,5 +39,5 @@ void ov00_021E73E8(int status, u32 numOtherClients, void **receiveBuffers, u32 b
         VCT_ReceiveAudio(receiveBuffers[i], bufferSize, 0L);
     }
 
-    *(u8 *)(_0221A684.manager + 0x1A58) = 2;
+    _0221A684.manager->unused_1A58 = 2;
 }

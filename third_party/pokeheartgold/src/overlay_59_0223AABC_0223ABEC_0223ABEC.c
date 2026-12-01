@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_59_juice_feed_app.h"
 
-s32 ov59_0223B11C();
+s32 ov59_0223B11C(Ov59JuiceFeedApp *arg0);
 
 s32 ov59_0223ABEC(Ov59JuiceFeedApp *arg0);
 
@@ -23,7 +23,7 @@ s32 ov59_0223ABEC(Ov59JuiceFeedApp *arg0) {
     default:
         break;
     case 1:
-        if (ov59_0223B11C() != 0) {
+        if (ov59_0223B11C(arg0) != 0) {
             arg0->state = 0U;
             return 1;
         }

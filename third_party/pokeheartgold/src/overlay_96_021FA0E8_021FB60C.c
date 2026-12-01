@@ -10,7 +10,7 @@ s32 ov96_021FB60C(UnkStruct_ov96_021F94A8 *arg0) {
     s32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (arg0->rows[v1].unk_28 != 4) {
+        if (arg0->rows[v1].anim.mode != 4) {
             break;
         }
     }

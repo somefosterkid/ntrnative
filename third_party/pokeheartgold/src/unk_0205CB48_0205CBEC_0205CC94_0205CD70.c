@@ -14,7 +14,12 @@ u32 sub_02060FE0(LocalMapObject *, s32);
 
 s32 sub_02062390(u32 movementAction);
 
-extern u8 _020FCB98;
+typedef struct {
+    u16 seq;
+    u16 type;
+} UnkStruct_020FCB98;
+
+extern UnkStruct_020FCB98 _020FCB98[];
 
 void sub_0205CD70(LocalMapObject *param_1, PlayerAvatar *param_2);
 
@@ -37,7 +42,7 @@ void sub_0205CD70(LocalMapObject *param_1, PlayerAvatar *param_2) {
         if (iVar2 != -1) {
             uVar6 = (u8)sub_02060FE0(param_1, iVar2);
         }
-        if (*(u16 *)(&_020FCB98 + uVar6 * 4) == 0x876) {
+        if (_020FCB98[uVar6].seq == 0x876) {
             PlayerAvatar_ResetUnkC(param_2);
         } else {
             uVar4 = PlayerAvatar_GetPlayerMoveState(param_2);
@@ -53,12 +58,11 @@ void sub_0205CD70(LocalMapObject *param_1, PlayerAvatar *param_2) {
                 if ((uVar6 == 0) && (BVar3 = sub_0205DE98(param_2), BVar3 == 1)) {
                     uVar6 = 1;
                 }
-                iVar2 = uVar6 * 4;
-                if (*(u16 *)(iVar2 + (&_020FCB98 + 0x2)) == 1) {
-                    uVar1 = *(u16 *)(&_020FCB98 + iVar2);
+                if (_020FCB98[uVar6].type == 1) {
+                    uVar1 = _020FCB98[uVar6].seq;
                     sub_02006088(uVar1);
                 } else {
-                    uVar1 = *(u16 *)(&_020FCB98 + iVar2);
+                    uVar1 = _020FCB98[uVar6].seq;
                     PlaySE(uVar1);
                 }
                 sub_02005BA8(uVar1);

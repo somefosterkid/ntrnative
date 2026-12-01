@@ -22,7 +22,7 @@ s32 ov14_021E82A8(void *);
 s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 nextState);
 s32 ov14_021F1F38(void *);
 s32 ov14_021F29E4(UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F2A04(struct UnkStruct_ov14_boxsys *, s32, s32);
+s32 ov14_021F2A04(struct UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
 s32 ov14_021F391C(UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F39D0(struct UnkStruct_ov14_boxsys *);
@@ -38,7 +38,7 @@ s32 ov14_021EF024(UnkStruct_ov14_boxapp *arg0, s32 arg1, s32 arg2) {
     u8 temp_r2_2;
     UnkStruct_ov14_boxsys *temp_r0;
 
-    if (ov14_021F2A04(arg0->sys, 0xB, arg2) == 1) {
+    if (ov14_021F2A04(arg0->sys, 0xB) == 1) {
         return 0x7F;
     }
     ov14_021F391C(arg0->sys, 0);

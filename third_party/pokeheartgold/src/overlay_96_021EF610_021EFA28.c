@@ -19,7 +19,7 @@ void ov96_021EFA3C(UnkStruct_ov96_021EF610 *param_1) {
     MtxFx22 MStack_1c;
 
     value = 0;
-    if (*((s32 *)&param_1->unk_28) == 0) {
+    if (param_1->unk_28 == 0) {
         value = 0x20;
     }
     MStack_1c._00 = 0x125;
@@ -27,13 +27,13 @@ void ov96_021EFA3C(UnkStruct_ov96_021EF610 *param_1) {
     MStack_1c._10 = 0;
     MStack_1c._11 = 0x125;
     OS_WaitVBlankIntr();
-    SetBgAffine(*((BgConfig * *)&param_1->unk_4), 7, &MStack_1c, 0x80, 0x60);
-    SetBgAffine(*((BgConfig * *)&param_1->unk_4), 6, &MStack_1c, 0x80, 0x60);
-    Bg_SetTextDimAndAffineParams(*((BgConfig * *)&param_1->unk_4), 7, BG_POS_OP_SUB_XSCALE, value, &MStack_1c, 0x80, 0x60);
-    Bg_SetTextDimAndAffineParams(*((BgConfig * *)&param_1->unk_4), 6, BG_POS_OP_SUB_XSCALE, value, &MStack_1c, 0x80, 0x60);
+    SetBgAffine(param_1->unk_4, 7, &MStack_1c, 0x80, 0x60);
+    SetBgAffine(param_1->unk_4, 6, &MStack_1c, 0x80, 0x60);
+    Bg_SetTextDimAndAffineParams(param_1->unk_4, 7, BG_POS_OP_SUB_XSCALE, value, &MStack_1c, 0x80, 0x60);
+    Bg_SetTextDimAndAffineParams(param_1->unk_4, 6, BG_POS_OP_SUB_XSCALE, value, &MStack_1c, 0x80, 0x60);
     GfGfx_EngineBTogglePlanes(4, 1);
     GfGfx_EngineBTogglePlanes(8, 1);
-    *((u32 *)&param_1->unk_1C) = 0;
-    *((u32 *)&param_1->unk_2C) = 1;
+    param_1->unk_1C = 0;
+    param_1->unk_2C = 1;
     return;
 }

@@ -29,9 +29,9 @@ typedef struct Ov96HurdleHudPicRes {
 } Ov96HurdleHudPicRes; // 0x8
 
 typedef struct Ov96HurdleHudBadge {
-    void *unk_0;
-    void *unk_4;
-    void *unk_8;
+    struct Ov96Obj *unk_0;
+    struct Ov96Obj *unk_4;
+    struct Ov96Obj *unk_8;
     u8 unk_C[4];
 } Ov96HurdleHudBadge; // 0x10
 
@@ -56,7 +56,7 @@ typedef struct Ov96HurdleHud {
     Ov96HurdleHudPicRes picRes[3];          // 0x108
     u32 charLoc[2];                         // 0x120
     u32 palLoc[2];                          // 0x128
-    void *unk_130[2];
+    struct Ov96Obj *unk_130[2];
     void *unk_138;
     Ov96HurdleHudBadge badges[4];           // 0x13C
     void *unk_17C[4][2];

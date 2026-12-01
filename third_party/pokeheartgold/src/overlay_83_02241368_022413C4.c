@@ -18,7 +18,11 @@ void ov83_022413C4(BattleCastleSelfApp *arg0, u16 arg1) {
     v0 = 0;
     v1 = &arg0->frontier;
     do {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        arg0->commPayload[2 + v0] = ov83_0224777C(arg0->saveData, arg0->challengeType, v0);
+#else
         *(s16 *)((u8 *)v1 + 0x7AC) = ov83_0224777C(arg0->saveData, arg0->challengeType, v0);
+#endif
         v0 += 1;
         v1 += 2;
     } while ((s32)v0 < 3);

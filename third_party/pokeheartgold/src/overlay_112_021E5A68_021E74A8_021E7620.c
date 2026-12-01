@@ -6,9 +6,9 @@ void ov112_021E5EC4(u8 *, u8 *, u16);
 
 
 
-void ov112_021E7620(u8 *arg0, u8 *arg1);
+void ov112_021E7620(void *arg0, void *arg1);
 
-void ov112_021E7620(u8 *arg0, u8 *arg1) {
+void ov112_021E7620(void *arg0, void *arg1) {
     s32 temp_r2;
 
     ov112_021FFAA4.unk_38 = arg0;

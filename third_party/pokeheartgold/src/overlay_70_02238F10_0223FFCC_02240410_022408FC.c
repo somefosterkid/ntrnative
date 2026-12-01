@@ -11,6 +11,7 @@ struct GTSApplicationState;
 #include "text.h"
 #include "unk_0203A3B0.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 s32 ov70_02238D84(void *, s32, s32);
 
@@ -23,7 +24,7 @@ s32 ov70_02244FA4(void *, void *, s32, s32, s32);
 s32 ov70_022408FC(GTSApplicationState *arg0);
 
 s32 ov70_022408FC(GTSApplicationState *arg0) {
-    if (Save_WriteFileAsync(*(SaveData **)((u8 *)(arg0->playerData) + 0x20)) == 2) {
+    if (Save_WriteFileAsync(arg0->playerData->saveData) == 2) {
         ov70_02238E50(arg0, 1, 0);
         ov70_02238F80(arg0);
         ov70_02244FA4(arg0, arg0->gtsMessageLoader, arg0->depositReturnError, 1, 0xF0F);
@@ -67,17 +68,17 @@ void ov70_022409C0(GTSApplicationState *arg0, s32 arg1) {
 
     if (arg0->selectedBoxId != 0x12) {
         pokemon = AllocMonZeroed(HEAP_ID_61);
-        CopyBoxPokemonToPokemon(PCStorage_GetMonByIndexPair(*(PCStorage **)((u8 *)(arg0->playerData) + 0xC), (u32) arg0->selectedBoxId, (u32) arg0->partySlotIndex), pokemon);
+        CopyBoxPokemonToPokemon(PCStorage_GetMonByIndexPair(arg0->playerData->pcBoxes, (u32) arg0->selectedBoxId, (u32) arg0->partySlotIndex), pokemon);
         sub_0202DB70(*(void **)(arg0->playerData), pokemon, arg0->selectedBoxId);
-        PCStorage_DeleteBoxMonByIndexPair(*(PCStorage **)((u8 *)(arg0->playerData) + 0xC), (u32) arg0->selectedBoxId, (u32) arg0->partySlotIndex);
+        PCStorage_DeleteBoxMonByIndexPair(arg0->playerData->pcBoxes, (u32) arg0->selectedBoxId, (u32) arg0->partySlotIndex);
         Heap_Free(pokemon);
     } else {
-        mon = Party_GetMonByIndex(*(Party **)((u8 *)(arg0->playerData) + 8), (s32) arg0->partySlotIndex);
+        mon = Party_GetMonByIndex(arg0->playerData->party, (s32) arg0->partySlotIndex);
         Pokemon_RemoveCapsule(mon);
         sub_0202DB70(*(void **)(arg0->playerData), mon, arg0->selectedBoxId);
-        Party_RemoveMon(*(Party **)((u8 *)(arg0->playerData) + 8), (s32) arg0->partySlotIndex);
-        if (Party_HasMon(*(Party **)((u8 *)(arg0->playerData) + 8), 0x1B9U) == 0) {
-            Chatot_Invalidate(Save_Chatot_Get(*(SaveData **)((u8 *)(arg0->playerData) + 0x20)));
+        Party_RemoveMon(arg0->playerData->party, (s32) arg0->partySlotIndex);
+        if (Party_HasMon(arg0->playerData->party, 0x1B9U) == 0) {
+            Chatot_Invalidate(Save_Chatot_Get(arg0->playerData->saveData));
         }
     }
     if (arg1 != 0) {

@@ -51,6 +51,7 @@ void gpu_g06_uni_post(GpuU *u, const VCoreState *s, int edge_fine, int edge_aa) 
   u->uFogOffset = vc_io16(s, VC_REG_FOG_OFFSET) & 0x7FFF;
   u->uClearColor = vc_io32(s, VC_REG_CLEAR_COLOR);
   /* bit 0: Edge=fine, the outline one N x pixel wide (Edge=ds, the default: one DS pixel); bit 1: Smooth edges, the outline drawn
-   * with its coverage at N > 1 and one sample (g06_post.frag p_edge_mark_w; docs/gpu-cost.md "Antialiasing for less") */
-  u->uEdgeFine = (edge_fine != 0 ? 1u : 0u) | (edge_aa != 0 ? 2u : 0u);
+   * with its coverage at N > 1 and one sample (g06_post.frag p_edge_mark_w; docs/gpu-cost.md "Antialiasing for less"); bit 2:
+   * BWPORT_AA_INNER=0, the old antialiasing of an edge pixel with no 4-neighbour behind it (vcore p19's vc_aa_inner) */
+  u->uEdgeFine = (edge_fine != 0 ? 1u : 0u) | (edge_aa != 0 ? 2u : 0u) | (vc_aa_inner_on() ? 0u : 4u);
 }

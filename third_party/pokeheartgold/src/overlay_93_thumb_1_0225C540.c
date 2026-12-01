@@ -6,7 +6,7 @@
 
 s32 ov93_0225C6D8(void *, void *);
 
-s32 ov93_0225C540(OverlayManager *man) {
+s32 ov93_0225C540(OverlayManager *man, int * unused1) {
     void *dest;
     void *v0;
 

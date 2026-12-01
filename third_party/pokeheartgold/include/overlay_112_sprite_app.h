@@ -8,6 +8,12 @@
 #include "bg_window.h"
 #include "gf_rtc.h"
 
+// The overlay args (OverlayManager_GetArgs): the save and the 0x18 record blocks of the Pokewalker.
+typedef struct Ov112SpriteAppArgs {
+    struct SaveData *saveData;
+    struct Ov112Record *records;
+} Ov112SpriteAppArgs;
+
 typedef struct Ov112SpriteRec {
     u32 unk_0;
     u32 unk_4;
@@ -70,7 +76,7 @@ typedef struct Ov112Bits14C {
 } Ov112Bits14C;
 
 typedef struct Ov112SpriteApp {
-    void *args;                       // 0x00: OverlayManager_GetArgs
+    Ov112SpriteAppArgs *args;         // 0x00: OverlayManager_GetArgs
     enum HeapID heapID;               // 0x04
     const u16 *playerName;            // 0x08
     u32 playerGender;                 // 0x0C

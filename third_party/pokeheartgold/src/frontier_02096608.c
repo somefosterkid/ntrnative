@@ -5,16 +5,16 @@
 #include "frontier/frontier_system.h"
 
 #include "assert.h"
-#include "frontier_system.h"
 #include "heap.h"
 #include "overlay_manager.h"
 #include "poke_overlay.h"
 
 struct FieldFrontierDTO;
 
-struct FrontierMap;
+struct FrontierScriptManager;
+typedef struct FrontierScriptManager FrontierScriptManager;
 
-struct FrontierSystem;
+struct FrontierMap;
 
 struct FrontierWork;
 
@@ -29,7 +29,7 @@ typedef struct FrontierWork {
     UnkFuncPtr_020965A4 *childCallback;
     u8 freeChildArg;
     u8 padding_011[3];
-    FrontierSystem *system;
+    FrontierScriptManager *system;
     FrontierMap *map;
     u8 padding_01C;
     u8 mapCreated;
@@ -49,23 +49,22 @@ typedef struct FrontierWork {
     u8 unkA14[0x40];
 } FrontierWork;
 
-extern FrontierSystem *FrontierSystem_Create(FrontierWork *data, enum HeapID heapId, int mode);
+extern FrontierScriptManager *FrontierSystem_Create(FrontierWork *data, enum HeapID heapId, int mode);
 
-extern void FrontierSystem_Main(FrontierSystem *system);
+extern void FrontierSystem_Main(FrontierScriptManager *system);
 
-extern void FrontierSystem_AddTask(FrontierSystem *system, int a1, int a2);
+extern void FrontierSystem_AddTask(FrontierScriptManager *system, int a1, int a2);
 
 extern void ov80_022389C4(FrontierMap *map);
 
 extern void ov80_02238A18(FrontierMap *map);
 
-extern void ov80_0222A920(FrontierSystem *system);
+extern void ov80_0222A920(FrontierScriptManager *system);
 
-extern void ov80_0222AA7C(FrontierSystem *system, u16 a1, enum HeapID heapId);
 
-extern void *ov80_0222AAD8(FrontierSystem *system, enum HeapID heapId);
+extern void *ov80_0222AAD8(FrontierScriptManager *system, enum HeapID heapId);
 
-extern void ov80_0222AAF8(FrontierSystem *system, void *a1);
+extern void ov80_0222AAF8(FrontierScriptManager *system, void *a1);
 
 void Frontier_CreateMap(FrontierWork *data);
 

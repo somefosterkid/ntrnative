@@ -572,7 +572,7 @@ void PokeathlonCourse_ResetDataCopyArea(PokeathlonCourseData *data) {
     MI_CpuFill8(data->dataCopySource, 0, offsetof(PokeathlonCourseData, courseState) - offsetof(PokeathlonCourseData, dataCopySource));
 }
 
-void PokeathlonCourse_SetField3A4(PokeathlonCourseData *data, u8 *a0, u8 *a1, s32 a2) {
+void PokeathlonCourse_SetField3A4(PokeathlonCourseData *data, void *a0, void *a1, s32 a2) {
     data->field_3A4.sendData = a0;
     data->field_3A4.recvData = a1;
     data->field_3A4.size = a2;

@@ -29,6 +29,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _021054B4
 _021054B4:

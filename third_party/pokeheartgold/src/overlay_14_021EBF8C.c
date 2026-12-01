@@ -20,8 +20,8 @@ struct UnkStruct_ov14_boxsys;
 
 s32 ov14_021E94BC(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EBF8C(void *arg0) {
-    ov14_021F0234(arg0, ov14_021E94BC, 0xE);
+int ov14_021EBF8C(void *arg0) {
+    return ov14_021F0234(arg0, ov14_021E94BC, 0xE);
 }
 
 s32 ov14_021EBF9C(UnkStruct_ov14_boxapp *arg0) {

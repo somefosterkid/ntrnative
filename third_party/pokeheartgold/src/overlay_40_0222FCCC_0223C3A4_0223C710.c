@@ -9,11 +9,7 @@
 #include "text.h"
 #include "overlay_40_unk_struct_0208_c06_c.h"
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void ov40_0222C6C8(void *, s32);
-#else
-s32 ov40_0222C6C8(void *, s32);
-#endif
+void ov40_0222C6C8(UnkStruct_0208C06C *param0, int param1, BOOL param2);
 
 MessageFormat *ov40_0222DAB0(s32);
 
@@ -21,21 +17,21 @@ s32 ov40_02230DCC(void *, String *);
 
 String *sub_020315B8(u16 *, s32);
 
-void ov40_0223C710(void *arg0, s32 strno) {
+void ov40_0223C710(void *arg0, s32 strno, BOOL param2) {
     String *string;
     void *v0;
-    void *new_var;
+    Window *new_var;
     MessageFormat *messageFormat;
     String *v2;
     String *v3;
     String *v5;
     void *v1;
     void *v4;
-    new_var = arg0 + 0x8A4;
+    new_var = &((UnkStruct_0208C06C *)arg0)->unk_8A4;
     v4 = ((UnkStruct_0208C06C *)arg0)->unk_860;
-    ov40_0222C6C8(arg0, 2);
+    ov40_0222C6C8(arg0, 2, param2);
     GfGfx_EngineATogglePlanes(4U, 1U);
-    InitWindow(arg0 + 0x8A4);
+    InitWindow(&((UnkStruct_0208C06C *)arg0)->unk_8A4);
     AddWindowParameterized(((UnkStruct_0208C06C *)arg0)->unk_14.unk_10, new_var, 2U, 1U, 0x13U, 0x1EU, 4U, 0xEU, 0x12CU);
     if (strno == 0x64) {
         v1 = *((void **)(((u8 *)v4) + 0x194));

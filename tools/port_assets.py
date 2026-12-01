@@ -606,6 +606,11 @@ def write_fnv(rom_dir):
     for version, code in list(VERSIONS.items()) + list(HG_ROWS.items()):
         rs = rows(version)
         if not rs:
+            if version in old:   # (a line is never dropped silently: the config is generated and ignored, so a fresh checkout lacks it)
+                fix = (f"git submodule update --init third_party/pokeheartgold" if version in HG_ROWS
+                       else f"python3 tools/version_config.py {version}")
+                sys.exit(f"{version}: {FNV_FILE.name} has a line for it but its rows file is missing; "
+                         f"run {fix} first (the line would be lost)")
             continue
         rom = Path(rom_dir) / ROM_NAME.get(version, f"baserom_{version}.nds")
         if rom.exists():

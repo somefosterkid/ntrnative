@@ -4,13 +4,13 @@
 #include "unk_02005D10.h"
 #include "overlay_113.h"
 
-void ov113_021E5EC4(UnownReportData *arg0);
+int ov113_021E5EC4(UnownReportData *arg0);
 
 s32 ov113_021E5E64(UnownReportData *, s32);
 s32 ov113_021E5ED0(UnownReportData *arg0, s32 arg1);
 
-void ov113_021E5EC4(UnownReportData *arg0) {
-    Sprite_IsAnimated(arg0->sprites[0]);
+int ov113_021E5EC4(UnownReportData *arg0) {
+    return Sprite_IsAnimated(arg0->sprites[0]);
 }
 
 s32 ov113_021E5ED0(UnownReportData *arg0, s32 arg1) {

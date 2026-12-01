@@ -6,6 +6,9 @@
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_49_unk_struct_ov70_0226da18.h"
 
+struct UnkStruct_ov70_0225CA20_t;
+struct UnkStruct_ov70_0225CC54_t;
+
 s32 ov45_0222A4B8(s32);
 
 s32 ov45_0222A520(s32, s32);
@@ -16,19 +19,19 @@ s32 ov45_0222EB94(void);
 
 s32 ov45_0222EBC4(void);
 
-s32 ov49_02258DAC();
+struct UnkStruct_ov70_0225CC54_t *ov49_02258DAC(struct UnkStruct_ov70_0225CA20_t *);
 
-s32 ov49_02258E60(s32, s32);
+u32 ov49_02258E60(const struct UnkStruct_ov70_0225CC54_t *, int);
 
-s32 ov49_02258EAC(s32, s32, s32, int);
+void ov49_02258EAC(struct UnkStruct_ov70_0225CA20_t *, const struct UnkStruct_ov70_0225CC54_t *, int, int);
 
-s32 ov49_02258EEC(s32, s32, s32);
+void ov49_02258EEC(struct UnkStruct_ov70_0225CA20_t *, struct UnkStruct_ov70_0225CC54_t *, int);
 
 s32 ov49_02259FE8(const struct UnkStruct_ov70_0225DEE8_t *);
 
 void *ov49_02259FEC(const struct UnkStruct_ov70_0225DEE8_t *);
 
-s32 ov49_02259FF0(void *);
+struct UnkStruct_ov70_0225CA20_t *ov49_02259FF0(const struct UnkStruct_ov70_0225DEE8_t *);
 
 s32 ov49_0225A010(void *);
 
@@ -61,11 +64,11 @@ s32 ov49_0225F334(void *, s32, s32, s32, s32);
 extern const UnkStruct_ov70_0226DA18 ov49_02269B38;
 
 BOOL ov49_0225FA14(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov70_0225DEE8_t * arg1, u32 arg2) {
-    s32 v2;
+    struct UnkStruct_ov70_0225CA20_t *v2;
     s32 v1;
     s32 v0;
     s32 v4;
-    s32 v7;
+    struct UnkStruct_ov70_0225CC54_t *v7;
     u32 v3;
     void *v5;
     void *v6;
@@ -74,7 +77,7 @@ BOOL ov49_0225FA14(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov7
     v1 = ov49_02259FE8(arg1);
     v5 = ov49_02259FEC(arg1);
     v2 = ov49_02259FF0(arg1);
-    v7 = ov49_02258DAC();
+    v7 = ov49_02258DAC(v2);
     v3 = ov49_0225EF88(arg0);
     switch (v3) {
     case 0:
@@ -154,11 +157,11 @@ const UnkStruct_ov70_0226DA18 ov49_02269BE0[4] = {
 
 BOOL ov49_0225FB5C(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov70_0225DEE8_t * arg1, u32 arg2) {
     s32 v0;
-    s32 v3;
+    struct UnkStruct_ov70_0225CA20_t *v3;
     s32 v2;
     s32 v1;
     s32 v5;
-    s32 v8;
+    struct UnkStruct_ov70_0225CC54_t *v8;
     u32 v4;
     void *v6;
     void *v7;
@@ -166,7 +169,7 @@ BOOL ov49_0225FB5C(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov7
     v1 = arg2;
     v2 = ov49_0225A010(arg1);
     v3 = ov49_02259FF0(arg1);
-    v8 = ov49_02258DAC();
+    v8 = ov49_02258DAC(v3);
     v0 = ov49_02259FE8(arg1);
     v6 = ov49_02259FEC(arg1);
     v4 = ov49_0225EF88(arg0);
@@ -216,11 +219,11 @@ BOOL ov49_0225FB5C(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov7
 }
 
 BOOL ov49_0225FCA8(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov70_0225DEE8_t * arg1, u32 arg2) {
-    s32 v2;
+    struct UnkStruct_ov70_0225CA20_t *v2;
     void *v1;
     s32 v0;
     s32 v4;
-    s32 v5;
+    struct UnkStruct_ov70_0225CC54_t *v5;
     s32 v6;
     u32 v3;
     void *v7;
@@ -229,7 +232,7 @@ BOOL ov49_0225FCA8(struct UnkStruct_ov70_02263344_t * arg0, struct UnkStruct_ov7
     v6 = ov49_02259FE8(arg1);
     v1 = ov49_02259FEC(arg1);
     v2 = ov49_02259FF0(arg1);
-    v5 = ov49_02258DAC();
+    v5 = ov49_02258DAC(v2);
     v3 = ov49_0225EF88(arg0);
     switch (v3) {
     case 0:

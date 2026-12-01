@@ -62,6 +62,11 @@ HeartGold / SoulSilver (`route.py hg`, `route.py ss`: one exe, tools/routes/hg.t
 SAVE_START (docs/hgss.md "Route tool"); zones are pret's MAP_* numbers (build/pokeheartgold/include/constants/maps.h); a new
 game's intro passes with `Pa Mz:64` (frame-timed A's fall behind the text); the X menu has no SAVE before the mother's scene
 downstairs; no battle pilot, test cheats or no-encounter hook yet.
+Both games in one command: `route.py hg add "name | hg-start | tokens | end-or-? | hg-save" --both` runs the hg leg x3, then its ss twin (same name,
+tokens, flags and end; ss-* start and save; the ss.txt line goes after the leg that precedes the new one in hg.txt), stores both saves + README lines and
+prints one line a game (verdict, end tile, v=, SAME, stored). An ss end or verdict unlike hg's: the hg result stays, the difference is printed, exit 1.
+`--segment hg_segD.txt` writes into that file (and ss_segD.txt for the twin) instead of hg.txt / ss.txt; --both and --segment refuse a leg name already
+in the target file (plain add replaces it); `--parallel` runs both games at once (builds first; the ss end is then learned and compared).
 Gen 4 field notes (ptleg14): a deep-mud tile is left by the pilot by itself (PortRouteState.mud: it turns until the task ends, ~42 frames); a `G:` to a target outside the loaded
 chunks wanders (hop inside the grid; `look --full-map SAVE TOKENS` shows `?` where nothing is loaded, the option goes before the save); route trainers' battles run ~4000 frames, so give
 the walk `To:12000`; a scene that starts one tile before its trigger is walked on to the tile (docs/platinum.md, the Celestic Town scenes).
@@ -85,6 +90,9 @@ Waypoint note (pil3): a `G:X,Z` waypoint is never a tile a trainer can step onto
 Exit-column note (bk1): a multi-tile exit (a gate's door row, three tiles wide) lands the player on the column it was entered, and which tile of the warp the planner walked into follows the actors in the way, i.e. the chain's RNG: Black's town16-route4 ended one tile off in the chain (430,598) and on the target from its library save (431,598). A leg that ends right after such a warp finishes with a plain `G:X,Z` to the end tile (after the settle), so the end and the next save are the same either way.
 
 ## Looking first, and the touch screen
+Where the game is (screen, app, map, battle): the run's log has a `SCREEN f=... game=... ovl=... app=... map=... battle=... menu=...` line at each
+change; `python3 tools/screen_at.py LOG [FRAME]` prints the timeline or the screen at a frame (docs/screen-log.md). Read that first and read a
+screenshot only to see a layout or a coordinate: finding a screen by shots costs several image reads each.
 `python3 tools/route.py GAME look SAVE [TOKENS]` (or `route.py GAME add --look SAVE [TOKENS]`; tools/route_add.py): a look leg that is
 never written to the routes file. It starts from SAVE (a library name or a .bin path), plays TOKENS (none: just the start), writes the
 map dump where it stops and prints it (the window around the player, warps, triggers, BG events, actors, the matrix's zones, the story
@@ -96,6 +104,21 @@ stylus presses (a scene's OK button on the touch screen): `route.py GAME LEG --s
 build/route-cache/route-work/GAME-LEG.png) shows the screen to read the button's pixel from (the touch screen is the lower 256x192
 half; picture y minus 192). The tap sets libntr's `bwport_touch_force` (libntr-touchforce.patch) which replaces the mouse in the input
 tick; checked with BWPORT_TOUCHLOG (tp lines: touch 1 X Y for N V-blanks, then 0).
+
+## Several hops, the target table, and why a walk stopped
+
+`route.py GAME explore SAVE [--to-warp ZONE | --to-npc UID | --to-trig N | --to-bg N | --to-item UID | --to X,Z | --tok TOKENS] ... [--wf N]`
+(tools/route_explore.py; `--full` adds the WHOLE map of the last zone read from the ROM, Gen 4 only: tools/route_zonemap.py (HGSS land data
+has an extra header section, size u16 at 0x12, before the attributes: read through atlas_gen4.chunk_attrs4, equal to the live dump), every chunk with the Strength boulder / Rock Smash / Cut / door marks and the walkable regions with their doors; the dump itself shows only the chunks near the player): ONE run, one map dump after each hop. Per hop it says where the player stood (zone x,z) or where the hop stopped
+and why (route_triage's lines); then the table of targets of the map the run ended on: warps (the zone each leads to: `G:warp:ZONE`),
+actors (uid, the script a talk runs, move type, a trainer's sight), triggers, BG events, each with the planner's view of the way
+(free / via an actor / via a wall / no way / here). No hops = the table of the start map. The hops keep the order typed.
+`route.py GAME why-stuck SAVE "TOKENS"` (tools/route_why.py; or `--log RUN.log`): plays the tokens, then prints the pilot's last refusal,
+the function and line in port/ that printed it, the tile the player stood on and its four neighbours as the game sees them (Gen 4: behaviour
+byte and name, collision, the directions the tile does not let the player leave by / enter from: the pilot's `pilot: tile ...` lines at a
+stuck or event line), the rule that follows and what to try. Deep mud, ice, a waterfall, water, bike slopes and tables have a rule line.
+`hqjob.sh --await [SECS] hq-N`: one blocking call (at most 100 s), one line `hq-N done|failed|infra|running|queued rc=R Ns on M log: PATH`,
+exit 0 ok / 1 failed / 2 infrastructure / 4 still running (call again); instead of an `until grep` poll.
 
 ## Leg tokens (full list: the header of port/src/route_test.c)
 Start every leg with `Pa` (pulse key A through text; the default B cancels script menus) and end with `S W30` (save, wait).
@@ -110,6 +133,8 @@ Start every leg with `Pa` (pulse key A through text; the default B cancels scrip
   (G:npc/item/bg/trig/X,Z; proven 11-13: `G:npc:7 Wf:600` from the gym's entrance). A failed one says "unreachable" when
   the planner saw the target and no way leads there, "no tile nearer reachable" when a hop ends in a dead end.
   `G:wall:UID` through a pass-through actor (gym walls: the cell before it, key held past it). `G:rail:L,F,S` rail place.
+  `G:cans` (HG/SS Vermilion Gym, zone 365): the two switch cans are random per game, so the pilot reads them from the live save
+  and does `G:bg:A Wf:60 G:bg:B Wf:60` (log `pilot: cans A,B`); never hard-code a pair read from another save.
   `G:ride:N` ride N of the game's ride table (Black 2/White 2 Castelia Gym cocoons: N = sRides' index in pokebw2's
   ov091/gym_insect.c): its start tile on its floor, the key held into it, the ride; logs `landed at X,Z y Y` (the next G plans there).
   Humilau Gym (Black 2/White 2, zone 473; N = pokebw2's gym_humilau.c sRides index, the spot is the start tile, the game wants a
@@ -248,7 +273,17 @@ Start every leg with `Pa` (pulse key A through text; the default B cancels scrip
   side: hooks in port/extern/src/ov070/itemmenu.c (the Bag's proc table), ov131/p_sta_skill.c (the move page), ov091 (the list's
   question). Proven 11-13 on a copy of b-post1: `Pa F:teach:421:643:163 F:fly:136 F:fly:389 S W30` (Reshiram forgets Slash for
   Fly, flies away and back) ends zone 389 782,750, repeat x3 SAME.
+  HeartGold / SoulSilver (fly2, port/src/route_teach4.h): `F:teach:ITEM:SLOT` with SLOT the party slot 0-5 (a slot, not a species): X, the BAG icon
+  (bagKey: the game's own move table), the Bag's TMs and HMs pocket (R), the cursor (the page arrows) to ITEM, A, Use, A through the Bag's
+  two messages and its yes/no (Yes), the party list's cursor to SLOT, A, A through the messages; B out. Hooks: bag_app_main.c PortRoute4_Bag,
+  party_menu.c's PartyMenu_Subtask_UseTMHM (pokeheartgold-route.patch). Not done: FORGET (a Pokemon with 4 moves ends the leg `stuck`: the
+  summary screen has no hook). A leg that needs the HM has `X:item:421:1` and a Pokemon that can learn it (`X:mon:16:10`: Pidgey takes slot 2).
   Not yet: Flash, Whirlpool (port/src/route_fieldmove.h header: what is left).
+- `F:radio:flute` (HeartGold / SoulSilver, rd2; port/src/route_radio.h): the Pokegear's Poke Flute radio channel, the real way: X, the POKEGEAR icon, the radio
+  button, the D-pad to the channel's spot on the Kanto dial, then B out; the radio keeps playing, so tune it on the map where it is needed and talk to Route 11's
+  Snorlax (zone 19 uid 4, `G:npc:4:nota Wf:20 F:radio:flute Wf:10 Ka:5`) next. The channel exists only in Kanto with FLAG_RESTORED_POWER and the Expansion Card
+  (FLAG_GOT_EXPN_CARD 0x11f, the Lavender Radio Tower director); without it the leg ends `stuck: F:radio: this dial has no Poke Flute channel`. A tool proof may
+  give the card with `X:flag:0x11f:1` (never in a chain leg).
 - `Md` map dump now, `C` end the run here: a look leg is `look | SAVE | Md C | zone 0 0,0 | -` (verdict `look`, the dump is
   the product). Remove look legs from the route file before committing (`sed -i '/^look | /d' tools/routes/GAME.txt`).
 - Flags (6th field): `encounters`, `noskip`, `realtime`, `quick`, `defaultopts`. Prefer targets (npc/warp/trig/Ws) over coordinates
@@ -257,10 +292,31 @@ Start every leg with `Pa` (pulse key A through text; the default B cancels scrip
 ## What a save holds (blockers that are game state)
 - `python3 tools/route.py GAME state SAVE`: zone + tile, badges, money, party (`#species Llevel hp/max`), bag per pocket (`item x count`), key
   items, HMs held, story counts. Numbers only. `python3 tools/route.py GAME diff SAVE_A SAVE_B`: what changed between two saves (place,
-  money, badges, party, bag, works, flags). Offsets: tools/story.py SAVE_BLOCK / SAVE_BAG; decoder: tools/route_state.py.
+  money, badges, party, bag, works, flags). Offsets: tools/story.py SAVE_BLOCK / SAVE_BAG; decoder: tools/route_state.py (Gen 4: its GEN4
+  table: Platinum, HeartGold and SoulSilver).
+- `python3 tools/route.py GAME tail [N]`: the chain's last N legs (5: name, start, end zone + tile, save) and the end save's state and named
+  story values; `python3 tools/route.py GAME tokens`: the pilot token cheat sheet, read from port/src/route_test.c's header (tools/route_tail.py).
+- HeartGold / SoulSilver (the route legs): `python3 tools/story.py hg next SAVE`: the NEXT block (the nearest three story steps as pilot tokens: the G:zone hops, then
+  the runner's G:npc / G:trig / G:bg token) and the list under it (atlas path length, what each sets, pret's FLAG_/VAR_ names);
+  `story.py hg zone Z`: the zone's warps, actors (script ids, trainers, items), triggers and BG events (atlas listing), then each script's
+  checks and sets. The NEXT block is the nearest runnable thing that changes a story value (daily-flag talks left out), not a story
+  order: check it against the scene works it prints. One query takes 30-60 s.
 - Cheat tokens (test cheats under the pilot, like the battle cheat; they run on the next field frame with the game's own functions, one
-  `cheat:` line in the game log each; all four games): `X:money:N` sets the money, `X:item:ID:N` adds N of an item (a number) to the
-  bag, `X:mon:SPECIES:LEVEL` adds a party member (no wild catch needed: the Twins want 2 party Pokemon), `X:badge:N` adds badge N (0..7).
+  `cheat:` line in the game log each): `X:money:N` sets the money, `X:item:ID:N` adds N of an item (a number) to the
+  bag, `X:mon:SPECIES:LEVEL` adds a party member (no wild catch needed: the Twins want 2 party Pokemon), `X:badge:N` adds badge N (0..7;
+  HG/SS 8..15 = Kanto). Which game has which token (11-28):
+
+  | token | Black/White, B2/W2 | Platinum | HeartGold/SoulSilver |
+  |---|---|---|---|
+  | `X:money` `X:item` `X:badge` `X:work` `X:flag` | yes | yes | yes |
+  | `X:mon` | yes (`:LEAD:MOVE`) | yes (`:LEAD`, no MOVE) | yes (`:LEAD:MOVE`) |
+  | `X:heal` | yes | yes | yes |
+  | `X:lv:SLOT:LEVEL` (a party member's level, stats and full HP) | no | yes | yes |
+  | `X:warp:ZONE:X:Z[:DIR]` | yes (grid zones) | yes (global tile) | yes (global tile) |
+  | `R:script:ZONE:ID` | yes | no (refused) | no (refused) |
+
+  A token a game does not have is refused (`cheat: ... refused`, the leg ends `script zone`/times out), never skipped. Gen 4 zones are
+  map header ids and X,Z the global tile that `route.py GAME state SAVE` prints.
   Example (White): `twins-cheat | w-r3a | Pa X:mon:504:4 X:money:5000 G:trig:8 Wf S W30`; then `route.py w state w-tw5-cheat`.
 - State shortcuts (tw10): `X:work:ID:VAL` sets an event work value (ID as story.py prints it, `0x40ad`; VAL decimal or 0x), `X:flag:ID:0|1`
   clears or sets an event flag (the game's EventWork functions; the `cheat:` line logs the old and the new value). `R:script:ZONE:ID` runs
@@ -269,6 +325,26 @@ Start every leg with `Pa` (pulse key A through text; the default B cancels scrip
   Use them as a repeatable fallback for a puzzle a token cannot drive yet, and SAY SO in the leg's comment (a leg that skips the real
   step is not a playthrough). Checked on b-cas3: `X:flag:0x281:1 X:work:0x40ad:7 R:script:38:8` ran the scene script, which put both back
   (the dump's `changed since the snapshot (0)`); without the R token both stayed changed.
+
+## Parallel segments: a seam save (sl1, 11-28)
+Two writers can write two stretches of one route at once when the second starts from a cheat-made SEAM save: the state the first
+writer will have reached (story flags, works, badges, items, party level, place) made by X: tokens from an earlier real save. Proven on
+Platinum (13 legs pbomb..r210a pass unchanged from a seam; the seam differed from the real save only in step counters) and HeartGold.
+1. `route.py GAME seam FROM_SAVE --like TARGET_SAVE --name NEW` (TARGET = a real save that already exists, e.g. an earlier run of the
+   chain), or `--spec FILE` when the target does not exist yet: `money: / badges: / items: IDxN / flags: 0x.. -0x.. / works: ID=V /
+   lv: SLOT=LEVEL / mon: SPECIESxLEVEL / heal: yes / place: ZONE X Z [DIR]`; take the flags and works from the decomp's event scripts
+   (`story.py GAME who-sets flag 0x.. | work 0x.. =N`, `story.py GAME zone Z`). It prints the tokens (with story names in the leg's comment),
+   runs the leg x3 (the repeat must be SAME), stores NEW (never over an existing save: use a new name each try) and prints the remaining
+   difference to TARGET. `--dry` prints the tokens only. The leg is a test leg (BWPORT_ROUTES_DIR): never commit it.
+2. The second writer's first leg starts from NEW (`start = NEW`); name its saves normally. Mark the first leg's comment "starts from the
+   seam NEW (cheat tokens, tools/route_seam.py): re-base on <real save> when segment A is merged".
+3. When segment A reaches the seam: `route.py GAME seamcheck A_END_SAVE NEW`. `MATTERS` lines (place, badges, party species/levels, key
+   items and TMs, story flags and works) must be empty or accepted (A did more or less than the seam assumed); `minor` lines (money, other
+   bag items, HP) are listed. Counters, RNG and play time are never compared. Then change the first leg's start to A's real end save and
+   re-run segment B once (the leg cache makes unchanged legs free); the legs' ends must still hold.
+4. What a seam cannot make: items, badges or party members the target has fewer of; evolutions (species); moves; NPC positions and any
+   state outside the story flags/works (these show in `seamcheck`'s remaining difference). A leg that depends on such state needs a real
+   save: the writers agree on one real hand-over save per seam.
 
 ## Finding the next step
 1. The `end dump:` path the last leg printed (or a look leg). `grep -n "^warps\|^triggers\|^bg events\|^actors\|^story\|^changed"`
@@ -292,6 +368,7 @@ the trigger whose work does not match (and the `story.py who-sets` query), or a 
   (`build/route-cache/route-work/GAME-LEG.game.log`), continue on another branch if there is one.
 - `stuck` / `pilot: no path`: a target cannot be reached: read the dump (grid, walls `#`, the actor/warp numbers), fix the
   token (right zone number? a wall actor to pass with G:wall? a trigger or switch first?).
+- `unreachable` right after a script moved an actor (HeartGold / SoulSilver): the dump's "(from X,Z)" is the actor's previous tile, which the game's collision holds with the current one; a stale one is a port bug (fixed in the adapter: MovePersonFacing resets it), not a wall.
 - `hang` / `timeout`: a prompt the pilot does not answer, a scene waiting for a trigger, a Ws that never comes true: the
   dump's story section says what the scene waits for; `--shot N` on a manual run shows the screen.
 - `off-route` / `look`+wrong end: it ended elsewhere; the dump shows where. `DIFFERENT` repeat: not stored; report it.
@@ -303,6 +380,10 @@ the trigger whose work does not match (and the `story.py who-sets` query), or a 
 - `$BWPORT_ROUTES_DIR` (a directory holding GAME.txt files) makes `route.py` and `route_add.py` read and write legs there instead
   of `tools/routes/`: use it (with `$BWPORT_SAVES` on a scratch library) for throwaway test legs and test saves.
 - Never print `build/story/cmds_*.json` or whole dumps (query with story.py / atlas.py / `sed -n`).
+- A leg's `add` takes ~6 s on HG (the three runs go at once, one run's wall time; `route.py ... --serial-repeat` for the old way).
+  `bash tools/route_commit.sh "message"` is the commit step in one command: text check on the changed route files (the
+  ROM index is cached in ~/.cache/bwport/rom_text_idx, 0.3 s warm), `git add`, `git commit` with the worker trailer taken
+  from the branch name's last part (WORKER=id overrides).
 - Before a commit: the repo scrub gate your brief names must find nothing (no machine paths, worker ids, private names);
   the route file has no look legs; commit `tools/routes/GAME.txt` every 2-3 legs: `git add tools/routes/GAME.txt`,
   `git commit -F msgfile` with the trailer your brief gives. Saves and README stay in the library (not in git).
@@ -327,6 +408,7 @@ the three levers to Brycen and wins the badge (Black, ~60 s). A lever tile is ne
 ends there).
 
 ## Details
+HG/SS piers (sf1 11-30): behavior 0x73 is flagged surfable but is a bridge over water (Route 26 south x898-910,z403 and x914-916,z384-392): the dump shows it '.', walk it with G (no F:surf, no K tokens). A "water (N tiles) on the shortest way, but the player already surfs" no-path means the water region is cut off (walls, whirlpools), not a missing Surf.
 `python3 tools/route.py -h` (every option), docs/port-worker.md "Routes" (how a run is pinned, battles, rails, Mac), the
 header of port/src/route_test.c (every token), port/src/route_map.c (the dump's legend), tools/story.py -h, tools/atlas.py -h,
 docs/port-runtime.md "Test cheat".

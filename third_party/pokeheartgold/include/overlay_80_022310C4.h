@@ -5,7 +5,7 @@
 #include "sys_task.h"
 #include "save.h"
 
-SysTask *ov80_022313C0(SysTaskFunc callback, void *param, int priority);
+SysTask *ov80_022313C0(SysTaskFunc callback, void *param);
 
 u8 ov80_022317C0(void *arg0);
 

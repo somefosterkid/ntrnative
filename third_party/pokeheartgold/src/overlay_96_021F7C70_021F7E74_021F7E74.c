@@ -54,7 +54,7 @@ BOOL IsBrightnessTransitionActive(u32 param0);
 
 s32 ov96_021E95D8(void *param0, u32 param1, u32 param2);
 
-void ov96_021F910C(u8 *param0, s32 param1, u32 param2);
+void ov96_021F910C(struct Ov96Panel *param0, s32 param1, u32 param2);
 
 int ov96_021F83FC(void *param0);
 

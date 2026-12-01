@@ -27,7 +27,7 @@ s32 ov80_0222B6C8(void *arg0) {
         }
     }
     *((s16 *)&((BattleCastle *)arg0)->commBuffer[1]) = (s16) ((BattleCastle *)arg0)->unk_A1B;
-    if (sub_02037030(0x2C, arg0 + 0x3C0, 0x28) == 1) {
+    if (sub_02037030(0x2C, ((BattleCastle *)arg0)->commBuffer, 0x28) == 1) {
         return 1;
     }
     return 0;

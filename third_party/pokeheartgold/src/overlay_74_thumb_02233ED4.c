@@ -10,8 +10,8 @@ s32 ov74_02233DBC(s32);
 
 s32 ov74_02233ED4(void);
 
-extern void ov74_02233B04(OSArenaId id);
-void ov74_02233F5C(void);
+extern void *ov74_02233B04(OSArenaId id);
+void *ov74_02233F5C(void);
 
 s32 ov74_02233ED4(void) {
     switch (ov74_0223D33C.writeStatus) {
@@ -52,6 +52,6 @@ void *ov74_02233F4C(void) {
     return ov74_0223D33C.buffer + 0x6000;
 }
 
-void ov74_02233F5C(void) {
-    ov74_02233B04(OS_ARENA_MAIN);
+void *ov74_02233F5C(void) {
+    return ov74_02233B04(OS_ARENA_MAIN);
 }

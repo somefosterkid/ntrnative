@@ -7,13 +7,7 @@
 #include "heap.h"
 #include "sys_task.h"
 
-typedef struct Location {
-    int mapId;
-    int warpId;
-    int x;
-    int y;
-    int direction;
-} Location;
+#include "location_def.h"
 
 #ifndef POKEHEARTGOLD_FIELD_SYSTEM_TYPEDEF // also in field_system_def.h, which lighter files include instead of this header
 #define POKEHEARTGOLD_FIELD_SYSTEM_TYPEDEF

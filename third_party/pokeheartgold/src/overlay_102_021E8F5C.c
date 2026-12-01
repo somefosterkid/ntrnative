@@ -10,24 +10,10 @@
 #include "sprite.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "mail_misc.h"
+#include "overlay_102_easy_chat_app.h"
 
-void ov102_021E8F5C(void *arg0, s8 arg1, s8 arg2);
 
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} UnkStruct_ov20_021D1F34;
-typedef struct MapProp {
-    int modelID;
-    BOOL loaded;
-    BOOL hidden;
-    BOOL applyRotation;
-    NNSG3dRenderObj renderObj;
-    NNSG3dResMdl *model;
-    VecFx32 position;
-    VecFx32 rotation;
-    VecFx32 scale;
-} MapProp;
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
     SAVE_BLOCK_ID_BOXES,
@@ -104,22 +90,6 @@ typedef struct SaveDataState {
     u32 blockCounterBackup[SAVE_BLOCK_ID_MAX];
     volatile BOOL locked;
 } SaveDataState;
-typedef struct UnkStruct_ov102_021E8F5C_A7E {
-    BOOL backupExists;
-    BOOL dataExists;
-    BOOL isNewGameData;
-    BOOL fullSaveRequired;
-    u32 loadCheckStatus;
-    SaveDataBody body;
-    u32 globalCounter;
-    u32 blockCounters[SAVE_BLOCK_ID_MAX];
-    u8 blockOffsets[SAVE_BLOCK_ID_MAX];
-    SavePageInfo pageInfo[SAVE_TABLE_ENTRY_MAX];
-    SaveBlockInfo blockInfo[SAVE_BLOCK_ID_MAX];
-    SaveDataState state;
-    int sectorSwitch;
-    u32 sectorCounter;
-} UnkStruct_ov102_021E8F5C_A7E;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -730,28 +700,20 @@ typedef struct {
 } UnkStruct_ov61_0222C3B0;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
-void sub_02090D74(Sprite *gfxElem);
 typedef struct ChooseStarterRotation {
     fx32 verticalOffset;
     fx32 verticalOffsetMultiplier;
     int frameCountMax;
     int frameCount;
 } ChooseStarterRotation;
-typedef struct ChooseStarterCursor {
-    Sprite *sprite;
-    SpriteResource *resources[6];
-    VecFx32 position;
-    SysTask *movementTask;
-    ChooseStarterRotation starterRotation;
-} ChooseStarterCursor;
 u32 ov102_021E8F64(const UnkStruct_ov20_021D1F34 *param0);
-VecFx32 *ov102_021E8F68(MapProp *mapProp);
-BOOL ov102_021E8F6C(const UnkStruct_ov102_021E8F5C_A7E *saveData);
-void ov102_021E8F70(ChooseStarterCursor *cursor);
+u32 *ov102_021E8F68(EasyChatApp *app);
+s32 ov102_021E8F6C(EasyChatApp *app);
+u8 ov102_021E8F70(EasyChatApp *app);
 
-void ov102_021E8F5C(void *arg0, s8 arg1, s8 arg2) {
-    *(s8 *)arg0 = arg2;
-    *(s8 *)((u8 *)arg0 + 1) = arg1;
+void ov102_021E8F5C(UnkStruct_ov20_021D1F34 *arg0, s8 arg1, s8 arg2) {
+    arg0->unk_00 = arg2;
+    arg0->unk_01 = arg1;
 }
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
@@ -841,14 +803,14 @@ u32 ov102_021E8F64(const UnkStruct_ov20_021D1F34 *param0) {
     return param0->unk_00;
 }
 
-VecFx32 *ov102_021E8F68(MapProp *mapProp) {
-    return &mapProp->rotation;
+u32 *ov102_021E8F68(EasyChatApp *app) {
+    return &app->unk_74;
 }
 
-BOOL ov102_021E8F6C(const UnkStruct_ov102_021E8F5C_A7E *saveData) {
-    return saveData->dataExists;
+s32 ov102_021E8F6C(EasyChatApp *app) {
+    return app->type;
 }
 
-void ov102_021E8F70(ChooseStarterCursor *cursor) {
-    sub_02090D74(cursor->sprite);
+u8 ov102_021E8F70(EasyChatApp *app) {
+    return sub_02090D74(app->args);
 }

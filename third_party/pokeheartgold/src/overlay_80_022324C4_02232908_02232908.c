@@ -25,7 +25,7 @@ u32 ov80_02237D88(BattleCastle *battleCastle);
 
 void ov80_02237E18(struct BattleCastle *battleCastle, Party *party, Pokemon *mon);
 
-void ov80_022329B4(struct BattleCastle *castle, s32);
+void ov80_022329B4(struct BattleCastle *castle);
 
 void ov80_02232908(struct BattleCastle *castle, s32 arg1);
 
@@ -35,7 +35,7 @@ void ov80_02232908(struct BattleCastle *castle, s32 arg1) {
     u16 setIDs[6];
     u32 personalities[6];
 
-    ov80_022329B4(castle, arg1);
+    ov80_022329B4(castle);
 
     for (int i = 0; i < 7 * 2; i++) {
         castle->trainerIDs[i] = sub_02030D84(castle->castleSave, 6, i, 0, 0L);

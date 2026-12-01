@@ -5,10 +5,10 @@ struct HMCutIn;
 #include "unk_0200A090.h"
 #include "overlay_02_hmcut_in.h"
 
-void ov02_0224A868(struct HMCutIn *arg0, NARC *arg1);
+SpriteResource *ov02_0224A868(struct HMCutIn *arg0, NARC *arg1);
 
-void ov02_0224A868(HMCutIn *arg0, NARC *narc) {
-    AddPlttResObjFromOpenNarc(arg0->paletteLocation, narc, 6, 0, 3, 1, 1, HEAP_ID_FIELD1);
+SpriteResource *ov02_0224A868(HMCutIn *arg0, NARC *narc) {
+    return AddPlttResObjFromOpenNarc(arg0->paletteLocation, narc, 6, 0, 3, 1, 1, HEAP_ID_FIELD1);
 }
 
 void ov02_0224A88C(struct HMCutIn *arg0, void *arg1);

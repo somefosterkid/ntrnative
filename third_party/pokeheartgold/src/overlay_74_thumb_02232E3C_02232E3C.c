@@ -363,7 +363,7 @@ typedef struct System {
 
 extern System gSystem;
 
-void Main_SetVBlankIntrCB(Callback cb, void *data, s32);
+void Main_SetVBlankIntrCB(Callback cb, void *data);
 
 void SpriteTransfer_DeleteCharTransferTask(SpriteResource *resource);
 
@@ -480,12 +480,12 @@ typedef struct {
 
 void ov74_02232DA4(Window *window);
 
-void ov74_02232E3C(GBAMigrator *migrator, s32 arg1, s32 arg2);
+void ov74_02232E3C(GBAMigrator *migrator);
 
-void ov74_02232E3C(GBAMigrator *migrator, s32 arg1, s32 arg2) {
+void ov74_02232E3C(GBAMigrator *migrator) {
     int i;
 
-    Main_SetVBlankIntrCB(0L, 0L, arg2);
+    Main_SetVBlankIntrCB(0L, 0L);
 
     for (i = 0; i < (5 * 6); i++) {
         if (migrator->unk_20C[i].monIconSprite != 0L) {

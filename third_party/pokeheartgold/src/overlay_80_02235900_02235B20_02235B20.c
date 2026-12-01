@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "frontier/frontier_script_manager.h"
+
 #include "frontier/frontier.h"
 #include "frontier/frontier_script_context.h"
 #include "frontier/frontier_system.h"
@@ -29,7 +31,6 @@ struct FrontierSave;
 
 struct FrontierScriptContext;
 
-struct FrontierSystem;
 
 struct MsgData;
 
@@ -42,8 +43,8 @@ BOOL FrtCmd_178(FrontierScriptContext *ctx) {
     u8 arg = *ctx->scriptPtr++;
     ctx->scriptPtr++;
     u16 *out = FrontierScript_ReadVarPtr(ctx);
-    u8 *data = Frontier_GetData(ctx->frontierSystem->unk0);
-    FieldFrontierDTO *launchArgs = Frontier_GetLaunchArgs(ctx->frontierSystem->unk0);
+    u8 *data = Frontier_GetData(ctx->frontierSystem->frontier);
+    FieldFrontierDTO *launchArgs = Frontier_GetLaunchArgs(ctx->frontierSystem->frontier);
     switch (sel) {
     case 0:
         sub_02096910(data);

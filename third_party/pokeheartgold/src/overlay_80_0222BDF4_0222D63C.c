@@ -1,4 +1,11 @@
 #include "global.h"
+
+// the destination register's address is passed as a number: it must not be cut to 32 bits on the host
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#define OV80_REGADDR(p) ((uintptr_t)(p))
+#else
+#define OV80_REGADDR(p) ((u32)(p))
+#endif
 #include "constants/heap.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "library/spl_emitter.h"
@@ -178,7 +185,7 @@ void ov80_0222D644(SysTask *param0, void *param1) {
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_(OV80_REGADDR(&v2[v1].unk_00), &v5, 0, 0, v12, v13);
 
                 v12 = v8 + v4->unk_00[v0].unk_08;
                 v13 = v9 + v4->unk_00[v0].unk_0A;
@@ -198,7 +205,7 @@ void ov80_0222D644(SysTask *param0, void *param1) {
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_(OV80_REGADDR(&v2[v1].unk_10), &v5, 0, 0, v12, v13);
             }
         }
 
@@ -243,7 +250,7 @@ void ov80_0222D644(SysTask *param0, void *param1) {
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_(OV80_REGADDR(&v2[v1].unk_00), &v5, 0, 0, v16, v17);
 
             v16 = v8 + v4->unk_00[v0].unk_08;
             v17 = v9 + v4->unk_00[v0].unk_0A;
@@ -263,7 +270,7 @@ void ov80_0222D644(SysTask *param0, void *param1) {
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_(OV80_REGADDR(&v2[v1].unk_10), &v5, 0, 0, v16, v17);
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_96_sprite_res_man.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 
@@ -1036,10 +1037,10 @@ typedef struct FieldWildBattleMetadata {
 
 
 
-int ov96_021E92AC(const LocalMapObject *mapObj);
+int ov96_021E92AC(const Ov96SpriteResEntry *entry);
 
-int ov96_021E92AC(const LocalMapObject *mapObj) {
-    return mapObj->currentFacing;
+int ov96_021E92AC(const Ov96SpriteResEntry *entry) {
+    return entry->unk_28;
 }
 
 void ov96_021E92B0(ObjCharTransferTemplate *param_1, s32 param_2, enum HeapID param_3, GXOBJVRamModeChar param_4, GXOBJVRamModeChar param_5);

@@ -16,7 +16,7 @@ s32 ov14_021E895C(void *, s32);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
 void ov14_021E765C(void *arg0);
 s32 ov14_021F5718(void *, void *, s32, s32, s32);
-void ov14_021F40E8(void *param_1, s32 param_2);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 void ov14_021E765C(void *arg0) {
     void *v0;
 

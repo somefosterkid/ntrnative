@@ -11,62 +11,63 @@
 #include "player_data.h"
 #include "pm_string.h"
 #include "string_util.h"
+#include "overlay_96_text_list.h"
 
-s32 ov96_021E95D8(s32 arg0, s32 arg1, s32 arg2);
+s32 ov96_021E95D8(Ov96TextList *arg0, s32 arg1, s32 arg2);
 
-s32 ov96_021E95D8(s32 arg0, s32 arg1, s32 arg2) {
+s32 ov96_021E95D8(Ov96TextList *arg0, s32 arg1, s32 arg2) {
     if (arg1 >= 0xA) {
         GF_AssertFail();
     }
-    return *(s32 *)((u8 *)(arg0 + (arg1 * 0x10) + (arg2 * 4)) + 0x174);
+    return arg0->rows[arg1][arg2];
 }
 
-s32 *ov96_021E9344(s32 *param_1);
+Ov96TextEntry *ov96_021E9344(Ov96TextList *param_1);
 
-void ov96_021E95F8(PokeathlonCourseData *param_1, s32 *param_2, s32 param_3, s32 param_4, u8 param_5, u8 param_6, u32 param_7);
+void ov96_021E95F8(PokeathlonCourseData *param_1, Ov96TextList *param_2, s32 param_3, s32 param_4, u8 param_5, u8 param_6, u32 param_7);
 
-void ov96_021E95F8(PokeathlonCourseData *param_1, s32 *param_2, s32 param_3, s32 param_4, u8 param_5, u8 param_6, u32 param_7) {
+void ov96_021E95F8(PokeathlonCourseData *param_1, Ov96TextList *param_2, s32 param_3, s32 param_4, u8 param_5, u8 param_6, u32 param_7) {
     enum HeapID heapID;
     MsgData *msgData;
-    s32 *piVar1;
+    Ov96TextEntry *piVar1;
     MessageFormat *messageFormat;
     String *src;
 
     heapID = PokeathlonCourse_GetHeapID(param_1);
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0x135, heapID);
     piVar1 = ov96_021E9344(param_2);
-    *piVar1 = param_3;
-    piVar1[3] = param_4;
+    piVar1->unk_00 = param_3;
+    piVar1->value = param_4;
     messageFormat = MessageFormat_New(heapID);
     BufferIntegerAsString(messageFormat, (u32)param_5, param_4, (u32)param_6, PRINTING_MODE_RIGHT_ALIGN, 1);
     src = ReadMsgData_ExpandPlaceholders(messageFormat, msgData, param_7, heapID);
     MessageFormat_Delete(messageFormat);
-    String_Copy((String *)piVar1[4], src);
+    String_Copy(piVar1->text, src);
     String_Delete(src);
     DestroyMsgData(msgData);
     return;
 }
 
-void ov96_021E966C(PokeathlonCourseData *param_1, s32 *param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u32 param_11);
+void ov96_021E966C(PokeathlonCourseData *param_1, Ov96TextList *param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u32 param_11);
 
-void ov96_021E966C(PokeathlonCourseData *param_1, s32 *param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u32 param_11) {
+void ov96_021E966C(PokeathlonCourseData *param_1, Ov96TextList *param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u32 param_11) {
     enum HeapID heapID;
     MsgData *msgData;
-    s32 *piVar1;
+    Ov96TextEntry *piVar1;
     MessageFormat *messageFormat;
     String *src;
 
     heapID = PokeathlonCourse_GetHeapID(param_1);
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0x135, heapID);
     piVar1 = ov96_021E9344(param_2);
-    *piVar1 = param_3;
-    piVar1[3] = param_4;
+    piVar1->unk_00 = param_3;
+    piVar1->value = param_4;
     messageFormat = MessageFormat_New(heapID);
     BufferIntegerAsString(messageFormat, (u32)param_7, param_5, (u32)param_9, PRINTING_MODE_RIGHT_ALIGN, 1);
     BufferIntegerAsString(messageFormat, (u32)param_8, param_6, (u32)param_10, PRINTING_MODE_RIGHT_ALIGN, 1);
     src = ReadMsgData_ExpandPlaceholders(messageFormat, msgData, param_11, heapID);
     MessageFormat_Delete(messageFormat);
-    String_Copy((String *)piVar1[4], src);
+    String_Copy(piVar1->text, src);
     String_Delete(src);
     DestroyMsgData(msgData);
     return;

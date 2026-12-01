@@ -16,6 +16,7 @@ story queries over it, joined with tools/atlas.py (which actor, trigger, BG even
     python3 tools/story.py GAME state SAVE                  # a save's story values: zone, the nonzero works, the flags set
                                                          # (named ones; Gen 4: pret's names)
     python3 tools/story.py GAME next SAVE [--zone Z] [--n 15]
+        # (Gen 4: first a NEXT block, the nearest three as pilot tokens: G:zone hops, then the runner's token)
         # from a save's story values (SAVE.bin in route.py's saves dir, or a path): what can run now and change a value
         # other scripts check (or warp), nearest first by atlas path length from the save's zone (or Z); then a few
         # one condition away
@@ -701,9 +702,12 @@ def script_entries(text):
 
 
 def load_names4(game):
-    """NAMES4 for the Gen 4 game: Platinum's from generated/vars_flags.txt (tools/route_story_names.py reads it); HeartGold
-    and SoulSilver have none yet (the tree is not a registered submodule)."""
+    """NAMES4 for the Gen 4 game: Platinum's from generated/vars_flags.txt, HeartGold's and SoulSilver's from the tree's
+    include/constants/flags.h and vars.h (tools/route_story_names.py reads them)."""
     NAMES4.clear()
+    if game in ("hg", "ss") and (ROOT / GEN4_SRC["hg"][0] / "include/constants/flags.h").exists():
+        import route_story_names
+        NAMES4.update(route_story_names.read_hg())
     if game == "pt" and (ROOT / GEN4_SRC["pt"][0] / "generated/vars_flags.txt").exists():
         import route_story_names
         NAMES4.update(route_story_names.read_pt())
@@ -1205,7 +1209,7 @@ def next_steps(g, st, zone=None, n=15, blocked=5):
                                                     " " + g.label(z, sid) if g.label(z, sid) else "")
             if sets:   # the ones that change what an actor's spawn, a trigger or a scene row waits on first: '*'
                 text = ", ".join(sets[:4]) + (" ..." if len(sets) > 4 else "")
-                ready.append((dist[z], not waited, z, "%s%s: %s" % ("*" if waited else " ", label, text)))
+                ready.append((dist[z], not waited, z, "%s%s: %s" % ("*" if waited else " ", label, text), tok.split()[0]))
             elif needs:
                 need, whats = min(needs.items(), key=lambda kv: -len(kv[1]))
                 near.append((dist[z], 0, z, " %s: needs %s -> %s" % (label, need, ", ".join(sorted(set(whats))[:3]))))
@@ -1214,10 +1218,26 @@ def next_steps(g, st, zone=None, n=15, blocked=5):
         sum(bin(b).count("1") for b in st.flags), "" if zone == st.zone else "; ranked from zone %d" % zone)
     scenes = works_text(st, [k for k in st.works if None in gates.get(("work", k), ())]) if g.game in atlas_gen4.GEN4 else ""
     out = [head] + (["scene works (nonzero, a trigger or scene row waits on them): " + scenes] if scenes else [])
+    if g.game in atlas_gen4.GEN4 and ready:   # Gen 4: the first three as pilot tokens: the way there (atlas path), then the runner
+        out += ["NEXT (the nearest story steps, as pilot tokens from zone %d):" % zone]
+        for d, _, z, text, tok in [r for r in sorted(ready) if "_DAILY_" not in r[3]][:3]:   # (a daily flag's talk is no story step)
+            out += ["  %s" % go_tokens(g, zone, z, tok), "      %s" % text.strip(" *")[:200]]
     out += ["can run now (atlas path length; *: changes what an actor spawn flag, trigger or scene row waits on):"]
-    out += ["  %2d%s" % (d, t) for d, _, _, t in sorted(ready)[:n]] or ["  nothing"]
+    out += ["  %2d%s" % (d, t) for d, _, _, t, _ in sorted(ready)[:n]] or ["  nothing"]
     out += ["one condition away:"] + (["  %2d%s" % (d, t) for d, _, _, t in sorted(near)[:blocked]] or ["  nothing"])
     return out
+
+
+def go_tokens(g, a, z, tok):
+    """The pilot tokens that run a script from zone a: the hops of route.py's G:zone:A-Z (the atlas path, as the pilot walks it),
+    then the runner's token (a trigger gets Wf; a scene row runs when the zone is entered)."""
+    import route
+    try:
+        hops = route.expand_zones(g.game, "G:zone:%d-%d" % (a, z), None, data=g.atlas)[0] if a != z else ""
+    except ValueError as e:
+        hops = "(%s)" % e
+    run = tok + (" Wf" if tok.startswith("G:trig:") else "") if tok.startswith("G:") else "(scene row: runs on entering the zone)"
+    return ("%s %s" % (hops, run)).strip()
 
 
 def works_text(st, only, n=12):
@@ -1344,6 +1364,10 @@ def main(argv):
         out = show_script(g, nums[0], nums[1], full)
     elif cmd == "zone" and nums:
         out = show_zone_scripts(g, nums[0], full)
+        if game in atlas_gen4.GEN4:   # Gen 4: the zone's warps, actors, triggers and BG events first, destinations by name
+            names = zone_names(game)
+            out = [re.sub(r"-> zone (\d+)", lambda m: "-> zone %s%s" % (m[1], " (%s)" % names[int(m[1])] if int(m[1]) in names else ""),
+                          l) for l in atlas.show_zone(g.atlas, nums[0], full).split("\n")] + [""] + out
     elif cmd == "check":
         out = check(g)
     else:

@@ -12,7 +12,7 @@ void *ov18_021F148C(PokedexAppData *arg0, u32 species, u32 form, NNSG2dCharacter
     return GfGfxLoader_GetCharDataFromOpenNarc(arg0->unk_0858, (s32)GetBattleMonIconNaixEx(species, 0, form), 0, ppCharData, HEAP_ID_POKEDEX_APP);
 }
 
-s32 ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
+void ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
 
 void ov18_021F14B4(PokedexAppData *arg0, void *arg1, s32 arg2, s32 arg3);
 

@@ -104,16 +104,16 @@ void ov90_02258B44(UnkStruct_ov114_0225E854 *param0, BOOL param1);
 BOOL ov90_02258B54(UnkStruct_ov114_0225C76C *param0);
 BOOL ov90_02258B98(const UnkStruct_ov114_0225C76C *param0);
 
-void ov90_022589E0(void *arg0, void *arg1, s32 arg2) {
-    ov90_0225A6B4(arg0, arg1, 0, arg2);
+UnkStruct_ov114_0225E854 *ov90_022589E0(void *arg0, void *arg1, s32 arg2) {
+    return ov90_0225A6B4(arg0, arg1, 0, arg2);
 }
 
-void ov90_022589EC(void *arg0, void *arg1, s32 arg2) {
-    ov90_0225A6B4(arg0, arg1, 1, arg2);
+UnkStruct_ov114_0225E854 *ov90_022589EC(void *arg0, void *arg1, s32 arg2) {
+    return ov90_0225A6B4(arg0, arg1, 1, arg2);
 }
 
-void ov90_022589F8(void *arg0, void *arg1, s32 arg2) {
-    ov90_0225A6B4(arg0, arg1, 2, arg2);
+UnkStruct_ov114_0225E854 *ov90_022589F8(void *arg0, void *arg1, s32 arg2) {
+    return ov90_0225A6B4(arg0, arg1, 2, arg2);
 }
 
 void ov90_02258A04(UnkStruct_ov114_0225E854 *param0) {

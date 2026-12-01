@@ -27,13 +27,13 @@ s32 ov14_021E9234(UnkStruct_ov14_boxapp *app);
 s32 ov14_021E954C(UnkStruct_ov14_boxapp *app);
 s32 ov14_021E95B4(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EE664(void *arg0) {
+int ov14_021EE664(void *arg0) {
     ((UnkStruct_ov14_boxapp *)arg0)->unk22 = 2;
     ov14_021F08BC(arg0);
-    ov14_021F0234(arg0, ov14_021E9234, 0x6B);
+    return ov14_021F0234(arg0, ov14_021E9234, 0x6B);
 }
 
-void ov14_021EE684(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EE684(UnkStruct_ov14_boxapp *arg0) {
     MoveSet *v0;
 
     v0 = arg0->sys->unk_C;
@@ -42,13 +42,13 @@ void ov14_021EE684(UnkStruct_ov14_boxapp *arg0) {
     ov14_021E6548(arg0, v0->from, v0->to);
     ov14_021F08F0(arg0);
     ov14_021E8094(((u8 *)arg0->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E954C, 0x6C);
+    return ov14_021F0234(arg0, ov14_021E954C, 0x6C);
 }
 
-void ov14_021EE6D0(void *arg0) {
+int ov14_021EE6D0(void *arg0) {
     ov14_021F5EB4(arg0, 0);
     ov14_021E8328(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0);
-    ov14_021F0234(arg0, ov14_021E95B4, 0x6D);
+    return ov14_021F0234(arg0, ov14_021E95B4, 0x6D);
 }
 
 s32 ov14_021EE6F8(UnkStruct_ov14_boxapp *arg0) {

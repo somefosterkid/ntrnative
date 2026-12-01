@@ -1,8 +1,8 @@
 #include "global.h"
 
 #include "overlay_96_unk_struct_ov96_021_f74a4.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB588(void *param_1, VecFx32 *param_2);
 
 extern u8 ov96_0221C21C[];
 

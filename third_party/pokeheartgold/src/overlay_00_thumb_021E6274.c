@@ -7,9 +7,9 @@
 
 extern NintendoWFCManager *_0221A680;
 
-void ov00_021E6274(s32 arg0);
+void ov00_021E6274(s32 arg0, s32 unused1, void *unused2);
 
-void ov00_021E6274(s32 arg0) {
+void ov00_021E6274(s32 arg0, s32 unused1, void *unused2) {
     if (arg0 == 0) {
         *((s32 *)&_0221A680->state) = 4;
         return;

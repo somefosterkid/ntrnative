@@ -3,13 +3,13 @@
 #include "field_types_def.h"
 #include "map_object.h"
 #include "overlay_01_021F944C.h"
-#include "sprite.h"
+#include "billboard.h"
 
 void *sub_02064084(LocalMapObject *);
 
-Sprite *ov01_021F72DC(LocalMapObject *obj);
+Billboard *ov01_021F72DC(LocalMapObject *obj);
 
-Sprite *ov01_021F72DC(LocalMapObject *obj) {
+Billboard *ov01_021F72DC(LocalMapObject *obj) {
     s32 id;
     u8 *p;
 
@@ -41,15 +41,15 @@ Sprite *ov01_021F72DC(LocalMapObject *obj) {
     case 0x104:
     case 0x105:
         p = sub_0205F40C(obj);
-        return (Sprite *)((MapObjectBillboardWorkA *)p)->billboard;
+        return ((MapObjectBillboardWorkA *)p)->billboard;
     }
     if (id >= 0x1AC && id <= 0x3E1) {
         p = sub_0205F40C(obj);
-        return (Sprite *)((MapObjectBillboardWorkB *)p)->billboard;
+        return ((MapObjectBillboardWorkB *)p)->billboard;
     }
     if (id >= 0x106 && id <= 0x10D) {
-        return (Sprite *)sub_02064084(obj);
+        return sub_02064084(obj);
     }
     p = sub_0205F40C(obj);
-    return (Sprite *)((MapObjectBillboardWorkA *)p)->billboard;
+    return ((MapObjectBillboardWorkA *)p)->billboard;
 }

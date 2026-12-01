@@ -33,6 +33,7 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "overlay_01_save_info.h"
+#include "field/terrain_collision_manager.h"
 
 struct BattleRegulation;
 
@@ -736,8 +737,6 @@ typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 

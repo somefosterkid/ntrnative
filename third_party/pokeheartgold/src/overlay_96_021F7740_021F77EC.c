@@ -6,12 +6,12 @@
 #include "math_util.h"
 #include "overlay_96_unk_struct_ov96_021_f7684.h"
 
-void ov96_021E8228(s32, s32, u32, s32, s32);
+void ov96_021E8228(PokeathlonCourseData *, s32, u32, s32, s32);
 
-void ov96_021F77EC(s32 arg0, UnkStruct_ov96_021F7684 *arg1, s32 arg2);
+void ov96_021F77EC(PokeathlonCourseData *arg0, UnkStruct_ov96_021F7684 *arg1, s32 arg2);
 
-void ov96_021F77EC(s32 arg0, UnkStruct_ov96_021F7684 *arg1, s32 arg2) {
-    s32 sp4;
+void ov96_021F77EC(PokeathlonCourseData *arg0, UnkStruct_ov96_021F7684 *arg1, s32 arg2) {
+    PokeathlonCourseData *sp4;
     s32 var_r0;
     s32 *temp_r7;
     long long temp_r0;

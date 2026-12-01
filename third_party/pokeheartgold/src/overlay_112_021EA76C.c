@@ -3,15 +3,15 @@
 #include "math_util.h"
 #include "overlay_112_pokewalker_app.h"
 
-s32 ov112_021EA9A0(void *, s32);
+s32 ov112_021EA9A0(void *);
 
-void ov112_021EA76C(Ov112PokewalkerApp *arg0, s32 arg1);
+void ov112_021EA76C(Ov112PokewalkerApp *arg0);
 
-void ov112_021EA76C(Ov112PokewalkerApp *arg0, s32 arg1) {
+void ov112_021EA76C(Ov112PokewalkerApp *arg0) {
     s32 v0;
     Ov112PokewalkerRec *v3;
 
-    v0 = ov112_021EA9A0(arg0->unk_1EC80, arg1);
+    v0 = ov112_021EA9A0(arg0->unk_1EC80);
     if (v0 >= 0) {
         v3 = &arg0->unk_1EC80[v0];
         v3->unk_0[0] = 1;
@@ -24,13 +24,13 @@ void ov112_021EA76C(Ov112PokewalkerApp *arg0, s32 arg1) {
     }
 }
 
-void ov112_021EA7D0(Ov112PokewalkerApp *arg0, s32 arg1);
+void ov112_021EA7D0(Ov112PokewalkerApp *arg0);
 
-void ov112_021EA7D0(Ov112PokewalkerApp *arg0, s32 arg1) {
+void ov112_021EA7D0(Ov112PokewalkerApp *arg0) {
     s32 v0;
     Ov112PokewalkerRec *v3;
 
-    v0 = ov112_021EA9A0(arg0->unk_1EC80, arg1);
+    v0 = ov112_021EA9A0(arg0->unk_1EC80);
     if (v0 >= 0) {
         v3 = &arg0->unk_1EC80[v0];
         v3->unk_0[0] = 1;

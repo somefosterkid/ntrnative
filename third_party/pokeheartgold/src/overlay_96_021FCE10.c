@@ -19,7 +19,7 @@ s32 ov96_021E9C0C(void *);
 
 s32 ov96_021EA894(void *);
 
-SysTask *ov96_02200EEC(void *);
+void ov96_02200EEC(void *);
 
 BOOL ov96_021FCE10(PokeathlonCourseData *arg0, int unused);
 

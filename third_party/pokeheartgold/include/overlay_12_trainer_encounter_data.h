@@ -6,12 +6,12 @@
 
 struct BattleSystem;
 struct ManagedSprite;
-struct Terrain;
+struct UnkBattleSystemSub17C;
 
 typedef struct TrainerEncounterData {
     struct BattleSystem *battleSys;
     void *pokepic;
-    struct Terrain *terrain;
+    struct UnkBattleSystemSub17C *terrain;
     struct ManagedSprite *managedSprite;
     u8 command;
     u8 battler;

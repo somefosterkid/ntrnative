@@ -59,9 +59,9 @@ void ov52_021E9124(SignatureTouchDataBuffer *touchData, PreviousTouchDataBuffer 
 extern const u8 ov52_021E95A0[2][8][16];
 extern void ov52_021E9158(Window *window, SignatureTouchDataBuffer touchData[], PreviousTouchDataBuffer *prevTouchData, BOOL allowWindowUpdate);
 
-void ov52_021E9218(void);
+void ov52_021E9218(SignatureApp *);
 void ov52_021E921C(u16 *arg0);
-void ov52_021E925C(void);
+void ov52_021E925C(struct Window *unused0, int unused1, u32 unused2, SignatureApp *unused3);
 
 int ov52_021E8EFC(SignatureApp *signatureApp, int state) {
     if (ov52_021E92E8(signatureApp->printerID)) {
@@ -223,7 +223,7 @@ void ov52_021E9158(Window *window, SignatureTouchDataBuffer touchData[], Previou
     }
 }
 
-void ov52_021E9218(void) {
+void ov52_021E9218(SignatureApp * unused0) {
 }
 
 void ov52_021E921C(u16 *arg0) {
@@ -239,5 +239,5 @@ void ov52_021E921C(u16 *arg0) {
     GX_LoadOBJPltt(&pSrc, 0x18U, 2U);
 }
 
-void ov52_021E925C(void) {
+void ov52_021E925C(struct Window *unused0, int unused1, u32 unused2, SignatureApp *unused3) {
 }

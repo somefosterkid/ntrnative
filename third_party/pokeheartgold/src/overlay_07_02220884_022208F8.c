@@ -5,7 +5,7 @@ s32 ov07_0221BFC0(BattleAnimSystem *system);
 
 s32 ov07_0223192C(BattleAnimSystem *system, s32 battler);
 
-s32 ov07_02231AD0(s32, u32 *, s32, s32);
+void ov07_02231AD0(s32, VecFx32 *, s32, s32);
 
 u8 sub_02015530(void *);
 

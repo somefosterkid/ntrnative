@@ -1,4 +1,5 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 
@@ -10,7 +11,6 @@ struct HardwareWindowSettings;
 
 struct ScreenFadeHBlanks;
 
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enum DSScreen screen, enum HeapID heapID);
 
 
 
@@ -21,11 +21,8 @@ void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enu
 
 void sub_02010AB0(UnkStruct_020101B0 *param0, UnkStruct_020101B0 *param1, UnkStruct_020101B0 *param2, const UnkStruct_0200FD8C *param3, const UnkStruct_0200FD8C *param4, int param5);
 
-void sub_02010C38(void *param0);
 
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
 
-void sub_02010F00(SysTask *param0, void *param1);
 
 void sub_02012204(UnkStruct_0201184C *param0);
 
@@ -53,11 +50,7 @@ static inline void inline_0201035C_sub(int param0, int param1, int param2, int p
     }
 }
 
-void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID);
 
-void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
-
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 
 static inline void inline_020107D8_sub(int param0, BOOL param1, enum DSScreen screen) {
     if (screen == DS_SCREEN_MAIN) {
@@ -134,7 +127,6 @@ void sub_02012090(UnkStruct_0201184C *param0, const UnkStruct_02011738 *param1, 
     sub_0200FF88(param0->unk_28, &param0->unk_00, sub_02010C38, screen, heapID);
 }
 
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID);
 
 void sub_02012290(UnkStruct_0201184C *param0);
 

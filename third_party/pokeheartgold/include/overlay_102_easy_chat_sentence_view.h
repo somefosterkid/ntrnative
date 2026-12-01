@@ -11,7 +11,7 @@ struct ListMenuCursor;
 struct MsgData;
 struct Sprite;
 struct String;
-struct UnkStruct_ov20_021D2128_t;
+struct Ov102App_021E937C;
 struct YesNoPrompt;
 
 // Reads a message template (text runs, word boxes, line breaks) from a String.
@@ -28,7 +28,7 @@ typedef struct EasyChatSentenceViewPos {
 
 // The sentence / word box screen of the Easy Chat input (parent slot +0x1E0).
 typedef struct EasyChatSentenceView {
-    /* 0x000 */ struct UnkStruct_ov20_021D2128_t *parent;
+    /* 0x000 */ struct Ov102App_021E937C *parent;
     /* 0x004 */ struct EasyChatApp *app;
     /* 0x008 */ struct EasyChatWordList *wordList;
     /* 0x00C */ Window windows[5];
@@ -52,7 +52,7 @@ typedef struct EasyChatSentenceView {
     /* 0x1F0 */ u32 *ignoreTouchFlag;
 } EasyChatSentenceView; // size 0x1F4 on DS
 
-EasyChatSentenceView *ov102_021EA314(struct UnkStruct_ov20_021D2128_t *parent, struct EasyChatApp *app, struct EasyChatWordList *wordList);
+EasyChatSentenceView *ov102_021EA314(struct Ov102App_021E937C *parent, struct EasyChatApp *app, struct EasyChatWordList *wordList);
 void ov102_021EA380(EasyChatSentenceView *view);
 void ov102_021EA41C(EasyChatSentenceView *view, NARC *narc);
 void ov102_021EA644(void *view);

@@ -5,6 +5,7 @@
 #include "error_handling.h"
 #include "filesystem.h"
 #include "heap.h"
+#include "overlay_96_sub_bg.h"
 
 u32 ov96_021EE54C(PokeathlonCourseData *arg0);
 
@@ -46,15 +47,13 @@ u32 ov96_021EE580(PokeathlonCourseData *data) {
     return (u32)(v1->pairs[1].word0 * 4) >> 0x1F;
 }
 
-void *ov96_021EE5B4(s32 arg0, enum HeapID arg1);
+Ov96SubBg *ov96_021EE5B4(s32 arg0, enum HeapID heapID) {
+    Ov96SubBg *dest;
 
-void *ov96_021EE5B4(s32 arg0, enum HeapID heapID) {
-    void *dest;
-
-    dest = Heap_Alloc(heapID, 0x30U);
-    MI_CpuFill8(dest, 0U, 0x30U);
-    *(enum HeapID *)dest = heapID;
-    *(s32 *)((u8 *)dest + 8) = arg0;
-    *(NARC **)((u8 *)dest + 0xC) = NARC_New(NARC_a_2_1_9, heapID);
+    dest = Heap_Alloc(heapID, sizeof(Ov96SubBg));
+    MI_CpuFill8(dest, 0U, sizeof(Ov96SubBg));
+    dest->heapId = heapID;
+    dest->unk_8 = arg0;
+    dest->narc = NARC_New(NARC_a_2_1_9, heapID);
     return dest;
 }

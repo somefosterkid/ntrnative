@@ -1,0 +1,38 @@
+# Segment D (hgwD1): from the seam save ss-segD-seam (Mahogany east exit, Radio Tower cleared, 7 badges; spec in docs/hgss.md) on to Blackthorn City.
+# The first leg starts from the seam (cheat tokens, tools/route_seam.py): re-base on the real end of segment C when it is merged (route.py ss seamcheck C_END_SAVE ss-segD-seam).
+# r44 (hgwD1): from Mahogany's east exit along Route 44 (trainers on the way do not stop the walk) to the Ice Path door (zone 120).
+r44 | ss-segD-seam | Pa To:30000 G:warp:120 Wf:30 S | zone 120 11,58 | ss-sd-ip1f
+# ip1f (hgwD1): Ice Path 1F: the hiker uid 1 blocks the lane (talk, he steps aside), the Waterfall machine's item ball uid 0 is taken, then the stair down (B1F); the trigger at 47,6 turns the player back until the ball is taken.
+ip1f | ss-sd-ip1f | Pa To:30000 G:npc:1 Pa Wf:30 G:npc:0 Pa Wf:60 G:warp:237 Wf:30 S | zone 237 6,22 | ss-sd-ipb1
+# ipb1 (hgwD1): Ice Path B1F. The planner would walk over the four holes (live triggers that drop the player to B2F) as it does over any scene, so the walk goes by waypoints round them. The way on needs the boulder in the hole at 11,10 to land on B2F (a stopper on the ice): Strength on the boulder uid 0 (4 north, then 1 east, then 1 south into the hole). The last push is by keys (KD:20 K0:300): F:push waits for the field to be free and never sees the fall script end (ticket in NOTES), the keys let it end by itself. Then the stair (25,8).
+ipb1 | ss-sd-ipb1 | Pa To:30000 G:6,18 G:5,18 G:5,16 G:4,16 G:4,5 G:8,5 G:8,7 G:9,7 G:9,9 G:10,9 G:10,12 G:11,12 G:11,14 G:10,14 F:strength:0:0:4 Wf:30 G:10,12 G:11,12 G:11,13 G:14,13 G:14,21 G:15,21 G:15,22 G:23,22 G:23,19 G:20,19 G:20,17 G:19,17 G:19,12 G:20,12 G:20,8 G:17,8 G:17,6 G:11,6 G:11,7 G:9,7 G:9,9 F:push:0:3:1 Wf:30 G:9,7 G:11,7 G:11,8 KD:20 K0:300 G:11,6 G:15,6 G:15,8 G:19,8 G:19,7 G:20,7 G:20,6 G:23,6 G:23,8 G:25,8 Wf:60 S | zone 238 26,12 | ss-sd-ipb2
+# ipb2 (hgwD1): Ice Path B2F: with the boulder the first hole dropped (a stopper on the ice) the planner finds the way to the stair down at 16,17 (B3F). On B3F the door at 24,12 is a stand-and-press door: the planner's walk to it stops on the tile without the warp; a key press up (KU:6) on that tile takes the player up to B1F's south half (zone 237, 27,40).
+ipb2 | ss-sd-ipb2 | Pa To:30000 G:warp:239 Wf:30 G:24,12 Wf:30 KU:6 Wf:90 S | zone 238 50,4 | ss-sd-ipb3
+# ipexit (hgwD1): out of the Ice Path: B2F east side down to B1F's south part, up to 1F's east half; the man in the lane (uid 2, 55,29) is talked to (he leaves the lane), then the exit door (55,40) to Blackthorn City.
+ipexit | ss-sd-ipb3 | Pa To:30000 G:warp:237 G:warp:120 G:npc:2 Pa Wf:60 G:warp:89 Wf:30 S | zone 89 697,145 | ss-sd-blk
+# blk-gym1 (hgwD2): Blackthorn Gym (zone 141, three lava platforms moved with floor buttons; the waypoints are tools/blackthorn_solve.py's output, docs/hgss.md): the entrance scene (trigger 3), the first platform, a trainer on the way, the second platform to its east end (18,54).
+blk-gym1 | ss-sd-blk | Pa To:30000 G:warp:141 Wf:60 G:trig:3 Wf:120 G:12,75 Wf:60 G:8,75 Wf:60 G:9,75 G:8,75 Wf:60 G:9,75 Wf:60 G:14,74 G:12,74 G:12,65 G:7,65 G:7,59 G:8,59 G:8,57 G:9,57 Wf:60 G:9,54 Wf:60 G:10,54 Wf:60 G:13,54 Wf:60 G:14,54 G:13,54 Wf:60 G:14,54 Wf:60 S | zone 141 18,54 | ss-sd-gym1
+# blk-gym2: the rest of the platforms and trainers to the tile below the leader (12,4); under 30000 frames (the phone-call crash).
+blk-gym2 | ss-sd-gym1 | Pa To:30000 G:18,57 G:21,57 G:21,53 G:20,53 G:20,51 G:19,51 G:19,47 G:18,47 G:18,45 G:16,45 G:16,42 G:14,42 G:14,39 G:13,39 G:13,32 Wf:60 G:9,32 Wf:60 G:10,32 G:9,32 Wf:60 G:10,32 Wf:60 G:14,32 Wf:60 G:14,31 Wf:60 G:15,26 G:14,26 Wf:60 G:15,21 G:14,21 Wf:60 G:14,17 Wf:60 G:15,17 Wf:60 G:19,17 Wf:60 G:19,16 Wf:60 G:20,11 G:19,11 Wf:60 G:12,6 G:12,4 Wf:30 S | zone 141 12,4 | ss-sd-gym2
+# blk-gym3: the leader's battle and her talk afterwards (the Rising Badge comes later from the Dragon's Den shrine).
+blk-gym3 | ss-sd-gym2 | Pa To:30000 G:npc:0 Wf:120 Pa Wf:60 S | zone 141 12,4 | ss-sd-gym3
+# blk-gym-out: the fall trigger 0 (5,9) throws the player back to the entrance, then the door to the town.
+blk-gym-out | ss-sd-gym3 | Pa To:30000 G:trig:0 Wf:60 G:warp:89 Wf:60 S | zone 89 668,152 | ss-sd-gymout
+# blk-den-in: Surf from the town's pond north to the Dragon's Den door (zone 125), through its entrance room into the cave (zone 253).
+blk-den-in | ss-sd-gymout | Pa To:30000 F:surf Wf:30 G:warp:125 Wf:60 G:warp:253 Wf:60 S | zone 253 28,7 | ss-sd-den1
+# blk-den-whirl: Surf over the lake and Whirlpool (the badge the script checks is the Glacier one) to the land below the shrine door at 28,50.
+blk-den-whirl | ss-sd-den1 | Pa To:30000 F:surf Wf:30 F:whirlpool Wf:60 G:28,51 Wf:30 S | zone 253 28,51 | ss-sd-den2
+# blk-shrine: the elder's five questions are a touch-screen menu of three items (overlay 27, hooked by PortRoute4_TouchMenu): Pl:N answers by row, one wrong row loops that question: 1 1 2 1 2; the Rising Badge and the scene after it.
+blk-shrine | ss-sd-den2 | Pa To:30000 G:warp:288 Pl:1 Pl:1 Pl:2 Pl:1 Pl:2 Wf:300 S | zone 288 6,11 | ss-sd-shrine
+# blk-den-clair: back out over the whirlpool (Surf again: the door drops it) to the north shore, trigger 0 (27,14): the gym leader's talk and her TM. (The elder's gift of a Dratini, shrine uid 0, is optional and skipped.)
+blk-den-clair | ss-sd-shrine | Pa To:30000 G:warp:253 Wf:60 F:surf Wf:30 F:whirlpool Wf:60 G:trig:0 Wf:300 S | zone 253 26,14 | ss-sd-den3
+# blk-den-out: the cave door and the town's door; Blackthorn's arrival scene is a phone call (global script 2039): Pb ends it, as after the other calls.
+blk-den-out | ss-sd-den3 | Pa To:30000 G:warp:125 Wf:30 G:warp:89 Pb Wf:300 S | zone 89 672,133 | ss-sd-blk2
+# blk-r45: Surf from the den door's shore south over the pond to Route 45's north end (G:zone:47).
+blk-r45 | ss-sd-blk2 | Pa To:30000 F:surf Wf:30 G:zone:47 Wf:60 S | zone 47 664,192 | ss-sd-r45a
+# d3: segment D part 3 (see hg_segD.txt).
+d3-r45 | ss-sd-r45a | Pa To:30000 G:zone:48 Wf:60 S | zone 48 639,330 | ss-sd-r46a
+d3-r46 | ss-sd-r46a | Pa To:30000 G:zone:33 Wf:60 S | zone 33 626,390 | ss-sd-r29a
+d3-elm | ss-sd-r29a | Pa To:30000 G:zone:61 Wf:200 Pa Wf:60 S | zone 61 4,7 | ss-sd-elm
+d3-nb | ss-sd-elm | Pa To:30000 G:zone:60 Wf:30 G:trig:3 Wf:100 Pa Wf:100 S | zone 60 698,398 | ss-sd-nb
+d3-r30 | ss-sd-nb | Pa To:30000 G:zone:33 Wf:30 F:cut:9 Wf:30 G:zone:67 Wf:30 G:zone:34 Wf:30 F:cut:11 Wf:60 S | zone 34 553,356 | ss-sd-r30a

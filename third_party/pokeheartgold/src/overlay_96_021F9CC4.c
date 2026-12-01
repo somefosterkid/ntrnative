@@ -8,6 +8,7 @@
 #include "system.h"
 #include "unk_0203A3B0.h"
 
+#include "overlay_96_ov96_effect_work.h"
 #include "overlay_96_ov96_icon_work.h"
 #include "overlay_96_unk_struct_ov96_021_f94a8.h"
 #include "overlay_96_ov96_sprite_mgr.h"
@@ -26,11 +27,10 @@ s32 ov96_0221A56C(void *, s32);
 
 BOOL ov96_021F9CC4(PokeathlonCourseData *arg0, int unused);
 
-s32 ov96_021E92D0();
+void ov96_021E92D0(void);
 s32 ov96_021E9C0C(void *);
 s32 ov96_021EA894(void *);
-s32 ov96_021FC05C(s32 *);
-SysTask *ov96_021FC690(void *);
+void ov96_021FC05C(struct Ov96LaneFx *);
 BOOL ov96_021F9D58(PokeathlonCourseData *arg0, int unused);
 
 BOOL ov96_021F9CC4(PokeathlonCourseData *data, int unused) {

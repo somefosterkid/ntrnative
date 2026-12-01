@@ -6,7 +6,7 @@
 
 s32 ov02_0224B364(void *, s32 *);
 
-s32 ov02_0224B3B0();
+s32 ov02_0224B3B0(void *arg0, void *arg1);
 
 void ov02_0224B3FC(void *arg0, s32 *arg1);
 
@@ -25,7 +25,7 @@ void ov02_0224B3FC(void *arg0, s32 *arg1) {
         ov02_0224B364(arg0, arg1);
         return;
     case 2:
-        ov02_0224B3B0();
+        ov02_0224B3B0(arg0, arg1);
         return;
     }
 }

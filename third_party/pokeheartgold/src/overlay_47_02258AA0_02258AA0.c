@@ -11,7 +11,7 @@ extern GraphicsModes ov47_02259E48;
 
 extern s32 ov47_02259E68;
 
-extern BgTemplate ov47_02259F18;
+extern BgTemplate ov47_02259F18[4];
 
 void ov47_02258AA0(BgConfig **arg0, Options *arg1, enum HeapID arg2);
 
@@ -26,14 +26,14 @@ void ov47_02258AA0(BgConfig **arg0, Options *arg1, enum HeapID arg2) {
     *arg0 = BgConfig_Alloc(arg2);
     gSystem.screensFlipped = 0;
     GfGfx_SwapDisplay();
-    var_r6 = &ov47_02259F18;
+    var_r6 = ov47_02259F18;
     var_r4 = &ov47_02259E68;
     sp14 = 0;
     do {
         InitBgFromTemplate(*arg0, (u8)(*var_r4), var_r6, 0U);
         BG_ClearCharDataRange((u8)(*var_r4), 0x20U, 0U, arg2);
         BgClearTilemapBufferAndCommit(*arg0, (u8)(*var_r4));
-        var_r6 = (void *)((u8 *)var_r6 + (0x1C));
+        var_r6++;
         var_r4 = (void *)((u8 *)var_r4 + 4);
         temp_r0 = sp14 + 1;
         sp14 = temp_r0;

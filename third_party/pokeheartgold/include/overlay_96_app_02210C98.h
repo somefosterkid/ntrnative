@@ -9,6 +9,8 @@
 #include "bg_window.h"
 
 struct Ov96CourseHud;
+struct Ov96Obj;
+struct Ov96SpriteMgr;
 struct Ov96SpriteSet;
 struct Ov96SpriteSetElem;
 struct SysTask;
@@ -18,14 +20,26 @@ struct UnkStruct_ov96_021E9A78;
 // One unit of a player: owns a slot of the sprite set.
 typedef struct Ov96App_02210C98_Unit {
     struct Ov96SpriteSetElem *unk_0;
-    u8 unk_4[0x20];
+    struct Ov96Obj *unk_4[4]; // 0x04 sprite objects ov96_02210C98 creates (asm: work-relative +0x60)
+    VecFx32 unk_14; // 0x14 (x/y set by ov96_02210C98)
+    s32 unk_20;
     VecFx32 unk_24; // 0x24 target (the CPU brain writes x/y; ov96_02214DBC copies a mover's position)
     VecFx32 unk_30; // 0x30 position
-    u8 unk_3C[0xC];
-    s32 unk_48;
-    u8 unk_4C[0x12];
+    VecFx32 unk_3C; // 0x3C heading
+    s32 unk_48;     // 0x48 hit state
+    VecFx32 unk_4C; // 0x4C knockback direction
+    s16 unk_58;
+    s16 unk_5A;
+    u16 unk_5C;
     u16 unk_5E;
-    u8 unk_60[0x10];
+    u8 unk_60; // 0x60 hit timer
+    u8 unk_61;
+    u8 unk_62; // 0x62 next trail sprite
+    u8 unk_63; // 0x63 trail cooldown
+    fx32 unk_64; // 0x64 speed
+    fx32 unk_68; // 0x68 speed (dash)
+    s16 unk_6C;
+    s16 unk_6E;
     u8 unk_70; // 0x70 stats ov96_02214ABC ranks the units by
     u8 unk_71;
     u8 unk_72;
@@ -38,7 +52,7 @@ typedef struct Ov96App_02210C98_Unit {
 
 // A moving object.
 typedef struct Ov96App_02210C98_Mover {
-    u8 unk_0[0x8];
+    struct Ov96Obj *unk_0[2];
     VecFx32 unk_8;
     VecFx32 unk_14;
     VecFx32 unk_20;
@@ -108,15 +122,15 @@ typedef struct Ov96App_02210C98_Task {
 } Ov96App_02210C98_Task;
 
 typedef struct Ov96App_02210C98 {
-    void *unk_0;
+    struct Ov96SpriteMgr *unk_0;
     struct BgConfig *unk_4;
     Window unk_8[5];
     enum HeapID unk_58;
     Ov96App_02210C98_Unit unk_5C[4][3];
     Ov96App_02210C98_Mover unk_62C[2];
-    void *unk_6C4[4];
-    void *unk_6D4[4];
-    void *unk_6E4[4];
+    struct Ov96Obj *unk_6C4[4];
+    struct Ov96Obj *unk_6D4[4];
+    struct Ov96Obj *unk_6E4[4];
     s32 unk_6F4[4];
     Ov96App_02210C98_Touch unk_704[4];
     u8 unk_734[4];
@@ -132,7 +146,7 @@ typedef struct Ov96App_02210C98 {
     struct Ov96SpriteSet *unk_748;
     Ov96App_02210C98_Cpu *unk_74C;
     struct Ov96CourseHud *unk_750;
-    u8 unk_754[0x60];
+    VecFx32 unk_754[8];
     u8 unk_7B4[4];
     struct String *unk_7B8[3];
     struct String *unk_7C4[4];
@@ -143,5 +157,15 @@ typedef struct Ov96App_02210C98 {
 } Ov96App_02210C98;
 
 // sizeof(Ov96App_02210C98) == 0x820
+
+// Sync packet built by ov96_02211DE4 inside the data copy area (area + 0x28).
+typedef struct Ov96App_02210C98_Packet {
+    u8 unitX[12]; // 0x0
+    u8 unitY[12]; // 0xc
+    u8 moverX[2]; // 0x18
+    u8 moverState[2]; // 0x1a
+    u32 unk_1C;
+    u32 unk_20;
+} Ov96App_02210C98_Packet; // DS 0x24
 
 #endif // POKEHEARTGOLD_OVERLAY_96_APP_02210C98_H

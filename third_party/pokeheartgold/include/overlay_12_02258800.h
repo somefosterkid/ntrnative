@@ -3,6 +3,8 @@
 
 #include "global.h"
 
-void * ov12_02258D74(u32 param_1, u8 *param_2);
+#include "battle/battle.h"
+
+OpponentData *ov12_02258D74(BattleSystem *battleSys, u8 *param_2);
 
 #endif // POKEHEARTGOLD_OVERLAY_12_02258800_H

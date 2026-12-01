@@ -1,0 +1,5 @@
+# game: black
+# from: route1
+# reaches: a wild battle in Route 1's grass, fought out with A (music speed measurement)
+walk 300 40 up6 down6 up6 down6 up6 down6 up1
+keys a@f1900 a@f1940 a@f1980 a@f2020 a@f2060 a@f2100 a@f2140 a@f2180 a@f2220 a@f2260 a@f2300 a@f2340 a@f2380 a@f2420 a@f2460 a@f2500 a@f2540 a@f2580 a@f2620 a@f2660 a@f2700 a@f2740 a@f2780 a@f2820 a@f2860 a@f2900 a@f2940 a@f2980 a@f3020 a@f3060 a@f3100 a@f3140 a@f3180 a@f3220 a@f3260 a@f3300 a@f3340 a@f3380 a@f3420 a@f3460 a@f3500 a@f3540 a@f3580 a@f3620 a@f3660 a@f3700 a@f3740 a@f3780 a@f3820 a@f3860 a@f3900 a@f3940 a@f3980 a@f4020 a@f4060 a@f4100 a@f4140 a@f4180 a@f4220 a@f4260 a@f4300 a@f4340 a@f4380 a@f4420 a@f4460 a@f4500 a@f4540 a@f4580 a@f4620 a@f4660 a@f4700 a@f4740 a@f4780 a@f4820 a@f4860 a@f4900 a@f4940 a@f4980 a@f5020 a@f5060 a@f5100 a@f5140 a@f5180

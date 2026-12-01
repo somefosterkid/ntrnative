@@ -72,7 +72,7 @@ void ov85_021EA39C(UnkStruct_ov109_021D5140 *param0, int param1);
 
 void ov85_021E9324(UnkStruct_ov109_021D5140 *param0);
 
-void ov85_021E943C(void);
+void ov85_021E943C(void *unused0);
 
 void ov85_021E9324(UnkStruct_ov109_021D5140 *param0) {
     if (gSystem.newKeys & 0x0001) {
@@ -119,5 +119,5 @@ void ov85_021E9324(UnkStruct_ov109_021D5140 *param0) {
     }
 }
 
-void ov85_021E943C(void) {
+void ov85_021E943C(void *unused0) {
 }

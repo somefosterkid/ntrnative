@@ -27,7 +27,7 @@ extern ObjCharTransferTemplate ov49_02269744;
 
 extern GraphicsBanks ov49_022697CC;
 
-extern BgTemplate ov49_0226981C;
+extern BgTemplate ov49_0226981C[4];
 
 void ov49_0225A5EC(void *arg0, SaveData *arg1, enum HeapID arg2);
 
@@ -51,14 +51,14 @@ void ov49_0225A5EC(void *arg0, SaveData *arg1, enum HeapID arg2) {
     BG_SetMaskColor(0U, 0U);
     SetBothScreensModesAndDisable(&ov49_02269724);
     *(BgConfig **)arg0 = BgConfig_Alloc(arg2);
-    var_r7 = &ov49_0226981C;
+    var_r7 = ov49_0226981C;
     var_r4 = &ov49_02269734;
     sp18 = 0;
     do {
         InitBgFromTemplate(*(BgConfig **)arg0, (u8)*var_r4, var_r7, 0U);
         BG_ClearCharDataRange((u8)*var_r4, 0x20U, 0U, arg2);
         BgClearTilemapBufferAndCommit(*(BgConfig **)arg0, (u8)*var_r4);
-        var_r7 = (void *)((u8 *)var_r7 + (0x1C));
+        var_r7++;
         var_r4 = (s32 *)((u8 *)var_r4 + 4);
         temp_r0 = sp18 + 1;
         sp18 = temp_r0;

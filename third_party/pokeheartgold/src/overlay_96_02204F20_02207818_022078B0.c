@@ -1,59 +1,60 @@
 #include "global.h"
 
 #include "error_handling.h"
-#include "overlay_96_app_022078b0.h"
+#include "overlay_96_ov96hurdle_work.h"
+#include "overlay_96_sprite_res_man.h"
 
-s32 ov96_021EAF8C(void *);
 
-s32 ov96_02207990(void *, s32 *, s32, s32);
+u32 ov96_02207990(VecFx32 *pos, VecFx32 *target, s32 radius, s32 range);
 
-s32 ov96_022078B0(void *arg0, void *arg1, s8 *arg2);
+s32 ov96_022078B0(Ov96HurdleRing *ring, Ov96HurdleRunner *runner, u8 *out);
 
-s32 ov96_022078B0(void *arg0, void *arg1, s8 *arg2) {
-    s32 v2[3];
-    void *v1;
-    s8 *v0;
-    s32 v5;
-    void *v3;
-    void *v4;
+// A runner (radius of its current sprite) picks up a ring slot it touches: the slot goes inactive, unk_AA + 1, ring count - 1;
+// with unk_AA at 9 the slot stays and *out is set once per touch (slotHit = the runner is on slot i).
+s32 ov96_022078B0(Ov96HurdleRing *ring, Ov96HurdleRunner *runner, u8 *out) {
+    VecFx32 target;
+    VecFx32 *pos;
+    u8 *v0;
+    s32 i;
+    u8 *hit;
+    Ov96HurdleSlot *slot;
 
-    v5 = 0;
-    *arg2 = 0;
-    v1 = arg1;
-    v0 = arg2;
-    v4 = arg0;
-    v1 = arg1 + 0x58;
+    i = 0;
+    *out = 0;
+    v0 = out;
+    slot = ring->slots;
+    pos = &runner->pos;
 loop_1:
-    if (*(s32 *)v4 != 0) {
-        v2[0] = *(u16 *)((u8 *)(arg0 + (*(s32 *)((u8 *)v4 + 0xC) * 4)) + 0x64) << 0xC;
-        v2[1] = *(u16 *)((u8 *)(arg0 + (*(s32 *)((u8 *)v4 + 0xC) * 4)) + 0x66) << 0xC;
-        v2[2] = 0;
-        if (ov96_02207990(v1, &v2[0], ov96_021EAF8C(*(void **)(arg1 + (*((u8 *)&((Ov96App_022078B0 *)arg1)->unk_0[177]) * 4))) << 0xC, 0x8000) != 0) {
-            if ((u32) *((u8 *)&((Ov96App_022078B0 *)arg1)->unk_0[170]) >= 9U) {
-                v3 = arg1 + 0xB3;
-                if (*(u8 *)(v3 + v5) == 0) {
+    if (slot->unk_0 != 0) {
+        target.x = ring->points[slot->value].x << 0xC;
+        target.y = ring->points[slot->value].y << 0xC;
+        target.z = 0;
+        if (ov96_02207990(pos, &target, ov96_021EAF8C(runner->unk_00[runner->unk_B1]) << 0xC, 0x8000) != 0) {
+            if (runner->unk_AA >= 9) {
+                hit = runner->slotHit;
+                if (hit[i] == 0) {
                     *v0 = 1;
-                    *(u8 *)(v3 + v5) = 1;
+                    hit[i] = 1;
                 }
                 return 0;
             }
-            *(s8 *)((u8 *)(arg1 + v5) + 0xB3) = 1;
-            *(s32 *)(arg0 + (0x14 * v5)) = 0;
-            *((u8 *)&((Ov96App_022078B0 *)arg1)->unk_0[170]) = (u8)(*((u8 *)&((Ov96App_022078B0 *)arg1)->unk_0[170]) + 1);
-            if (*(u16 *)((u8 *)arg0 + 0xB6) == 0) {
+            runner->slotHit[i] = 1;
+            ring->slots[i].unk_0 = 0;
+            runner->unk_AA++;
+            if (ring->count == 0) {
                 GF_AssertFail();
             }
-            *(u16 *)((u8 *)arg0 + 0xB6) = (u16)(*(u16 *)((u8 *)arg0 + 0xB6) - 1);
+            ring->count--;
             return 1;
         }
-        *(s8 *)((u8 *)(arg1 + v5) + 0xB3) = 0;
+        runner->slotHit[i] = 0;
         goto block_12;
     }
-    *(s8 *)((u8 *)(arg1 + v5) + 0xB3) = 0;
+    runner->slotHit[i] = 0;
 block_12:
-    v5 += 1;
-    v4 += 0x14;
-    if (v5 >= 5) {
+    i += 1;
+    slot++;
+    if (i >= 5) {
         return 0;
     }
     goto loop_1;

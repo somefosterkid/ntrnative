@@ -13,15 +13,15 @@
 #include "overlay_98_ov98text_sys.h"
 #include "overlay_98_sprite_ctx.h"
 
-void ov98_0221E784(SpriteSystem *arg0, SpriteManager *arg1, void *arg2, s32 arg3);
+void ov98_0221E784(SpriteSystem *arg0, SpriteManager *arg1, const s32 *resIds, s32 arg3);
 
-void ov98_0221E8A8(PokeathlonSpriteContext *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+void ov98_0221E8A8(PokeathlonSpriteContext *arg0, const s32 *resIds, s32 arg2, s32 arg3, s32 arg4);
 
 void ov98_0221E9FC(Sprite **arg0, void *arg1, u32 arg2);
 
 void ov98_0221EA4C(Sprite **arg0, enum NarcId arg1, s32 arg2, s32 arg3, s32 arg4, enum HeapID arg5);
 
-void ov98_0221EAA8(void *arg0, s32 arg1, NNSG2dCharacterData **arg2);
+void *ov98_0221EAA8(PokeathlonSpriteContext *ctx, s32 memberNo, NNSG2dCharacterData **ppCharData);
 
 s32 ov98_0221EF64(u32 arg0);
 

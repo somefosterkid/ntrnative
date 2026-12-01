@@ -17,7 +17,7 @@ s32 ov40_0222C018(void *arg0) {
 
 s32 ov40_0222BF64(void *, s32, s32, s32 *);
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 sub_02087A84(u32 *, s32, s32);
 

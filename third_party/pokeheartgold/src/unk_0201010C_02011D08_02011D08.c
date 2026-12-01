@@ -6,7 +6,6 @@ s32 sub_02010A00(s32, s32 *, s32, s32);
 
 s32 sub_02010A7C(s32, s32);
 
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *, s32);
 
 void sub_02011D08(UnkStruct_02011360 *arg0);
 

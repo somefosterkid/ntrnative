@@ -8,6 +8,7 @@
 #include "pm_string.h"
 #include "touch_hitbox_controller.h"
 #include "sys_task.h"
+#include "system.h"
 #include "screen_fade_internal.h"
 
 struct BgConfig;
@@ -42,44 +43,6 @@ struct UnkStruct_02012744_t;
 
 struct Window;
 
-typedef struct {
-    int unk_00;
-    int unk_04[5];
-    int unk_18;
-    String *unk_1C;
-    Options *options;
-    int unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-} UnkStruct_02089438;
-
-typedef struct FontOAM FontOAM;
-
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
-
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
-typedef struct CharTransferAllocation {
-    u32 size;
-    u32 offset;
-    u16 vramType;
-    u16 atEnd;
-} CharTransferAllocation;
-
 typedef union {
     struct {
         u8 top;
@@ -96,115 +59,10 @@ typedef union {
     } circle;
 } TouchScreenRect, TouchScreenHitTable;
 
-typedef struct TouchScreenActions TouchScreenActions;
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    BgConfig *unk_0C;
-    PaletteData *unk_10;
-    TouchScreenActions *unk_14;
-    TouchScreenRect unk_18[28];
-    BOOL unk_88;
-    UnkStruct_02012744 *unk_8C;
-    FontOAM *unk_90[2];
-    CharTransferAllocation unk_98[2];
-    Window unk_B0;
-} UnkStruct_02089688_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-} UnkStruct_02089688_sub2;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-} UnkStruct_0208AF44_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    BOOL unk_08;
-    ManagedSprite *unk_0C;
-    TouchScreenRect *unk_10;
-    UnkStruct_0208AF44_sub1 unk_14;
-} UnkStruct_0208AF44;
-
 void sub_02085F80(UnkStruct_02089688 *param0);
 
 void sub_02085FFC(UnkStruct_02089688 *param0);
 
-typedef struct SysTaskManager SysTaskManager;
-
-enum TaskState {
-    TASK_STATE_ACTIVE = 0,
-    TASK_STATE_INACTIVE,
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef void (*UnkCallback)(void);
-
-enum ButtonMode {
-    BUTTON_MODE_NORMAL = 0,
-    BUTTON_MODE_START_IS_X = 1,
-    BUTTON_MODE_SWAP_XY = 2,
-    BUTTON_MODE_L_IS_A = 3,
-};
-
-typedef struct System {
-    Callback vBlankIntr;
-    void *vBlankIntrArg;
-    Callback hBlankIntr;
-    void *hBlankIntrArg;
-    UnkCallback unk10;
-    UnkCallback unk14;
-    SysTaskManager *mainTaskQueue;
-    SysTaskManager *vblankTaskQueue;
-    SysTaskManager *vwaitTaskQueue;
-    SysTaskManager *printTaskQueue;
-    u32 *unk28;
-    u32 vblankCounter;
-    u32 frameCounter;
-    int buttonMode;
-    int heldKeysRaw;
-    int newKeysRaw;
-    int newAndRepeatedKeysRaw;
-    int heldKeys;
-    int newKeys;
-    int newAndRepeatedKeys;
-    int keyRepeatCounter;
-    int keyRepeatContinueDelay;
-    int keyRepeatStartDelay;
-    int simulatedInputs;
-    u16 touchX;
-    u16 touchY;
-    u16 touchNew;
-    u16 touchHeld;
-    u8 touchpadReadAuto;
-    u8 screensFlipped;
-    u8 unk6A;
-    u8 lidClosedPauseDisabled;
-    u8 softResetDisabled;
-    BOOL unk70;
-    u32 *unk74;
-} System;
-
-extern System gSystem;
 
 void sub_02086AB4(UnkStruct_02089688 *param0, int param1, BOOL param2);
 

@@ -8,9 +8,10 @@ s32 Frontier_Init(OverlayManager *arg0);
 
 s32 Frontier_Exit(OverlayManager *arg0);
 
-void Frontier_LaunchApplication(void *a0, OverlayManagerTemplate *ovyTemp, void *args, u32 a3, s32 func);
+struct BattleFrontier;
+void Frontier_LaunchApplication(struct BattleFrontier *frontier, OverlayManagerTemplate *ovyTemp, void *args, u32 a3, void (*func)(void *));
 
-void sub_02096854(void *arg0, s8 arg1, s16 arg2);
+void sub_02096854(struct BattleFrontier *frontier, s8 sceneID, s16 offsetID);
 
 
 #endif // POKEHEARTGOLD_FRONTIER_H

@@ -13,17 +13,10 @@
 #include "overlay_07_ball_rotation.h"
 #include "particle_system.h"
 #include "overlay_07_battle_anim_common.h"
+#include "overlay_108_ov108sprite_manager.h"
 #include "overlay_108_safari_area_customizer.h"
 #include "overlay_07_value_lerp_context.h"
 #include "overlay_07_palette_fade.h"
-
-typedef struct UnkStruct_ov108_021E84F8 {
-    enum HeapID unk_0;
-    u8 unk_4[0x140];
-    GF_2DGfxResMan *unk_144;
-    u8 unk_148[0xC];
-    u8 **unk_154;
-} UnkStruct_ov108_021E84F8;
 
 void ov108_021E8490(SafariAreaCustomizer *arg0);
 
@@ -33,75 +26,52 @@ void ov108_021E8490(SafariAreaCustomizer *arg0) {
     }
 }
 
-s32 ov108_021E867C(void *);
+void ov108_021E867C(Ov108SpriteManager *spriteMan);
 
-void *ov108_021E84A4(enum HeapID arg0, s16 arg1, s16 arg2, s32 arg3);
+Ov108SpriteManager *ov108_021E84A4(enum HeapID arg0, s16 arg1, s16 arg2, s32 arg3);
 
-void *ov108_021E84A4(enum HeapID arg0, s16 arg1, s16 arg2, s32 arg3) {
+Ov108SpriteManager *ov108_021E84A4(enum HeapID arg0, s16 arg1, s16 arg2, s32 arg3) {
     s32 v0;
-    void *dest;
+    Ov108SpriteManager *dest;
 
     v0 = arg3;
-    dest = Heap_Alloc(arg0, 0x164U);
-    MI_CpuFill8(dest, 0U, 0x164U);
-    *(enum HeapID *)dest = arg0;
-    *(s16 *)((u8 *)dest + 0xA) = 4;
-    *(s16 *)((u8 *)dest + 0xC) = arg1;
-    *(s16 *)((u8 *)dest + 0xE) = arg2;
-    *(s32 *)((u8 *)dest + 4) = v0;
+    dest = Heap_Alloc(arg0, sizeof(Ov108SpriteManager));
+    MI_CpuFill8(dest, 0U, sizeof(Ov108SpriteManager));
+    dest->heapID = arg0;
+    dest->numPalettes = 4;
+    dest->maxSprites = arg1;
+    dest->vramType = arg2;
+    dest->transferType = v0;
     ov108_021E867C(dest);
     return dest;
 }
 
-struct PoffinSpriteItem;
+void ov108_021E8718(Ov108SpriteManager *spriteMan);
 
-struct SpriteResourceCollection;
+void ov108_021E84DC(Ov108SpriteManager *spriteMan);
 
-struct GF_2DGfxResObjList;
-
-typedef struct PoffinSpriteItem PoffinSpriteItem;
-
-typedef struct PoffinSpriteManager {
-    enum HeapID heapID;
-    int transferType;
-    u16 unused;
-    u16 numPalettes;
-    u16 maxSprites;
-    u16 vramType;
-    SpriteList *spriteList;
-    G2dRenderer renderer;
-    u32 unused2;
-    SpriteResourceCollection *ownedResources[4];
-    GF_2DGfxResObjList *unownedResources[4];
-    PoffinSpriteItem *poffinList;
-} PoffinSpriteManager;
-
-void ov108_021E8718(PoffinSpriteManager *spriteMan);
-
-void ov108_021E84DC(PoffinSpriteManager *spriteMan);
-
-void ov108_021E84DC(PoffinSpriteManager *spriteMan) {
+void ov108_021E84DC(Ov108SpriteManager *spriteMan) {
     ov108_021E8718(spriteMan);
-    MI_CpuClear8(spriteMan, sizeof(PoffinSpriteManager));
+    MI_CpuClear8(spriteMan, sizeof(Ov108SpriteManager));
     Heap_Free(spriteMan);
 }
 
-void ov108_021E84F8(UnkStruct_ov108_021E84F8 *arg0, s32 arg1, s32 arg2);
+void ov108_021E84F8(Ov108SpriteManager *arg0, s32 arg1, s32 arg2);
 
-void ov108_021E84F8(UnkStruct_ov108_021E84F8 *arg0, s32 arg1, s32 arg2) {
+void ov108_021E84F8(Ov108SpriteManager *arg0, s32 arg1, s32 arg2) {
     SpriteResource *spriteResource;
 
-    spriteResource = *(SpriteResource **)(*arg0->unk_154 + (arg1 * 4));
-    ReplaceCharResObjFromNarc(arg0->unk_144, spriteResource, NARC_a_1_6_6, arg2 + 0x12, 0, arg0->unk_0);
+    spriteResource = arg0->resList[0]->obj[arg1];
+    ReplaceCharResObjFromNarc(arg0->resMan[0], spriteResource, NARC_a_1_6_6, arg2 + 0x12, 0, arg0->heapID);
     SpriteTransfer_ReplaceCharData(spriteResource);
 }
 
-void ov108_021E852C(void *arg0);
+void ov108_021E852C(Ov108SpriteManager *arg0);
 
-void ov108_021E852C(void *arg0) {
+void ov108_021E852C(Ov108SpriteManager *arg0) {
     SpriteList *v0;
 
-    v0 = *(SpriteList **)((u8 *)arg0 + 0x10);
+    v0 = arg0->spriteList;
     if (v0 != NULL) {
         SpriteList_RenderAndAnimateSprites(v0);
     }
@@ -148,8 +118,8 @@ typedef struct {
     int unk_10;
 } UnkStruct_ov12_02237C54_sub1;
 
-void ov108_021E853C(BallRotation *param0, int param1);
+void ov108_021E853C(Ov108SpriteManager *param0, SpriteList *param1);
 
-void ov108_021E853C(BallRotation *param0, int param1) {
-    param0->unk_14 = param1;
+void ov108_021E853C(Ov108SpriteManager *param0, SpriteList *param1) {
+    param0->altSpriteList = param1;
 }

@@ -20,8 +20,8 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
 s32 ov07_02222180(void *);
-s32 ov07_022222B4(void *);
-s32 ov07_02222384(void *arg0, void *arg1);
+s32 ov07_022222B4(XYTransformContext *);
+s32 ov07_02222384(XYTransformContext *arg0, XYTransformContext *arg1);
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0) {
     int v0, v1, v2, v3, v4, v5;
@@ -90,7 +90,7 @@ void ov07_02222338(XYTransformContext *linear, XYTransformContext *revs, s16 sx,
     ov07_022220FC(revs, 0, 0, (((90) * 0xFFFF) / 360), (((270) * 0xFFFF) / 360), 0, arcRadius, frames);
 }
 
-s32 ov07_02222384(void *arg0, void *arg1) {
+s32 ov07_02222384(XYTransformContext *arg0, XYTransformContext *arg1) {
     s32 v0;
     s32 v1;
 
@@ -102,8 +102,8 @@ s32 ov07_02222384(void *arg0, void *arg1) {
     }
     v1 = ov07_022222B4(arg0);
     v0 = ov07_02222180(arg1);
-    *(s16 *)arg0 = (s16)(*(s16 *)arg0 + *(s16 *)arg1);
-    *(s16 *)((u8 *)arg0 + 2) = (s16)(*(s16 *)((u8 *)arg0 + 2) + *(s16 *)((u8 *)arg1 + 2));
+    arg0->x = (s16)(arg0->x + arg1->x);
+    arg0->y = (s16)(arg0->y + arg1->y);
     if ((v1 == v0) && (v1 == 0)) {
         return 0;
     }

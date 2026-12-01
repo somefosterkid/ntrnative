@@ -1,4 +1,5 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
 #include "constants/heap.h"
 #include "pm_string.h"
 #include "save.h"
@@ -1309,19 +1310,6 @@ void DrawFrameAndWindow2(Window *window, s32 skipTransfer, u16 tile, u8 palette)
 void sub_0200EB80(BgConfig *bgConfig, u8 bgLayer, u16 bgBaseTile, u8 withTile, u8 messageBoxFrame, u32 heapID);
 
 void *WaitingIcon_New(Window *window, u32 baseTile);
-
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    PalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 

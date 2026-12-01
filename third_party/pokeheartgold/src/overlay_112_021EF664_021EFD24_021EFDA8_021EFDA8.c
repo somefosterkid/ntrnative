@@ -8,7 +8,7 @@
 
 s32 ov112_021E7CA4(void *, s32, s32);
 
-s32 ov112_021E9C10(Ov112PokewalkerApp *, s32, s32, s32);
+void ov112_021E9C10(void *, s32);
 
 u8 ov112_021E9FA4(void *, s32, String *, s32, s32);
 
@@ -27,7 +27,7 @@ s32 ov112_021EFDA8(Ov112PokewalkerApp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *var_r4_3;
     s32 var_r5_3;
     u16 temp_r1;
-    ov112_021E9C10(arg0, 5, arg2, arg3);
+    ov112_021E9C10(arg0, 5);
     ov112_021E9A78(arg0, 6);
     if (ov112_021EFD4C(arg0) == 0) {
         return 0x24;

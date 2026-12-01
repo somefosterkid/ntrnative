@@ -1,9 +1,11 @@
 #include "global.h"
 
-void *ov74_0223105C(void);
+#include "overlay_74_wifi_state.h"
+
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
 void *ov74_02231148(void);
 
 void *ov74_02231148(void) {
-    return (u8 *)ov74_0223105C() + 0x90;
+    return &ov74_0223105C()->unk_90;
 }

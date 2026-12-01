@@ -19,14 +19,12 @@ void sub_020321A0(SaveApricornBox *box, void *slotData, int count, int startIdx)
     u8 foundMatch;
     s32 validSlotCount = 0;
     u32 outerCount = 0;
-    ApricornJuice *unkPtr = &box->juiceRecords[0].data;
-    while ((s32)outerCount < 3) {
-        if (!sub_02031D6C(unkPtr)) {
+        while ((s32)outerCount < 3) {
+        if (!sub_02031D6C(&box->juiceRecords[outerCount].data)) {
             break;
         }
         outerCount++;
         validSlotCount++;
-        unkPtr = (ApricornJuice *)((u8 *)unkPtr + 0x20);
     }
 
     int loopI = 0;

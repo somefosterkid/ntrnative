@@ -1,12 +1,11 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
 
 #include "pm_string.h"
 #include "sprite_system.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-s32 ov102_021E8FB4(struct EasyChatApp *app);
 
-String *ov102_021E8FA8(struct EasyChatApp *app, s32 id);
 
 void ov102_021EAC20(EasyChatSentenceView *view) {
     Sprite *sprite;
@@ -23,7 +22,7 @@ void ov102_021EAC44(EasyChatTemplateReader *reader, EasyChatSentenceView *view) 
     String *str;
     u16 *v0;
 
-    str = ov102_021E8FA8(view->app, 0x23);
+    str = ov102_021E8FA8(view->app, HEAP_ID_35);
     reader->string = str;
     v0 = String_cstr(str);
     reader->cur = v0;

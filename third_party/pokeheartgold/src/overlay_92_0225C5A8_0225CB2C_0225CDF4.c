@@ -206,7 +206,7 @@ typedef struct Easy3DObject {
 } Easy3DObject;
 
 typedef struct {
-    Easy3DObject unk_00;
+    Field3dObject unk_00;
     Field3dModel unk_78;
     Field3DModelAnimation unk_88[10];
     UnkUnion_ov116_022671EC unk_150;

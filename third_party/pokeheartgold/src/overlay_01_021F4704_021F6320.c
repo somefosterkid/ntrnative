@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "field/map_load_manager.h"
+#include "overlay_01_map_load_manager.h"
 
 #include "field_types_def.h"
 
@@ -15,7 +16,7 @@ enum Quadrant {
 u8 ov01_021F6328(const u32 tileIndex, const int mapMatrixWidthTiles);
 
 u8 ov01_021F6320(MapLoadManager *mapLoadManager) {
-    return *(u8 *)((u8 *)mapLoadManager + 0xAC);
+    return mapLoadManager->currentMapSlot;
 }
 
 u8 ov01_021F6328(const u32 tileIndex, const int mapMatrixWidthTiles) {

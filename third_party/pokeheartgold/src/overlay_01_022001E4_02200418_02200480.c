@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "billboard.h"
 #include "unk_02023694.h"
 #include "unk_020689C8.h"
 
@@ -15,7 +16,7 @@ typedef struct Ov01Work_ov01_02200480_arg1 {
     u8 unk_20[0x8];
     s32 unk_28;
     u8 unk_2C[0x14];
-    Sprite *unk_40;
+    Billboard *unk_40;
 } Ov01Work_ov01_02200480_arg1; // size 0x44
 
 void ov01_02200480(void *arg0, void *arg1_) {

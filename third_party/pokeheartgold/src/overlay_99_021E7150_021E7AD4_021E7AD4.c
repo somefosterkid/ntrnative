@@ -5,49 +5,37 @@
 #include "unk_02005D10.h"
 #include "unk_02019BA4.h"
 
-typedef struct {
-    u8 unk0[0x3F4];
-    u32 max : 5;
-    u32 unk3F4_5 : 9;
-    u32 cur : 5;
-    u32 unk3F4_19 : 8;
-    u32 flag27 : 1;
-    u32 flag28 : 1;
-    u32 unk3F4_29 : 3;
-    u8 unk3F8[4];
-    GridInputHandler *gridInput;
-    u8 unk400[8];
-    ManagedSprite *sprite;
-} UnkStruct_ov99_021E7AD4;
+#include "overlay_99.h"
+#include "overlay_99_pokeathlon_medals.h"
 
-s32 ov99_021E7C58(UnkStruct_ov99_021E7AD4 *, s32);
+s32 ov99_021E7C58(PokeathlonMedals *, s32);
 
-void ov99_021E7AD4(UnkStruct_ov99_021E7AD4 *data, BOOL decrement, BOOL arg2);
+void ov99_021E7AD4(PokeathlonMedals *data, BOOL decrement, BOOL arg2);
 
-void ov99_021E7AD4(UnkStruct_ov99_021E7AD4 *data, BOOL decrement, BOOL arg2) {
+void ov99_021E7AD4(PokeathlonMedals *data, BOOL decrement, BOOL arg2) {
     u32 prev;
     u8 input;
     u32 cur;
     u32 max;
 
-    prev = data->cur;
+    prev = data->flags.page;
     if (decrement) {
-        data->cur = prev + 1;
+        data->flags.page = prev + 1;
     } else if (prev != 0) {
-        data->cur = prev - 1;
+        data->flags.page = prev - 1;
     }
-    max = data->max;
-    cur = data->cur;
+    max = data->flags.maxPage;
+    cur = data->flags.page;
     if (cur <= max) {
         max = cur;
     }
-    data->cur = max;
-    if (data->cur != prev) {
+    data->flags.page = max;
+    if (data->flags.page != prev) {
         PlaySE(1500);
-        data->flag27 = decrement == FALSE ? 1 : 0;
-        data->flag28 = 1;
+        data->flags.scrollBackward = decrement == FALSE ? 1 : 0;
+        data->flags.scrolling = 1;
         input = 0;
-        cur = GridInputHandler_GetNextInput(data->gridInput);
+        cur = GridInputHandler_GetNextInput(data->grid);
         if (arg2) {
             if (cur == 30) {
                 input = cur;
@@ -60,8 +48,8 @@ void ov99_021E7AD4(UnkStruct_ov99_021E7AD4 *data, BOOL decrement, BOOL arg2) {
                 input = in + 5;
             }
         }
-        GridInputHandler_SetNextInput(data->gridInput, input);
+        GridInputHandler_SetNextInput(data->grid, input);
         ov99_021E7C58(data, input);
-        ManagedSprite_SetDrawFlag(data->sprite, FALSE);
+        ManagedSprite_SetDrawFlag(data->sprites[0], FALSE);
     }
 }

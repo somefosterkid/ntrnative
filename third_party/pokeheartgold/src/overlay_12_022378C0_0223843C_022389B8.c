@@ -10,14 +10,14 @@ s32 ov12_02258DB0(BattleSystem *, OpponentData *, int, s32);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov12_02265FD4(UnkBattleSystemSub17C *, BattleSystem *, s8, s8);
 #else
-void ov12_02265FD4(UnkBattleSystemSub17C *, BattleSystem *, s32, enum Terrain);
+void ov12_02265FD4(UnkBattleSystemSub17C *, BattleSystem *, s32, BattleTerrain);
 #endif
 
 void ov12_022389B8(BattleSystem *arg0);
 
 void ov12_022389B8(BattleSystem *arg0) {
     BattleContext *sp0;
-    enum Terrain temp_r0;
+    BattleTerrain temp_r0;
     s32 temp_r0_2;
     s32 var_r4;
 

@@ -3,6 +3,14 @@
 #include "frontier_launch.h"
 #include "overlay_80_field_frontier_dto.h"
 #include "constants/heap.h"
+#include "overlay_80_frontier_opponent.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
+#include "bag_cursor.h"
+#include "game_stats.h"
+#include "overlay_12_field_battle_dto.h"
+#include "save_frontier.h"
+#include "location_def.h"
 
 struct BagCursor;
 
@@ -64,106 +72,10 @@ struct Window;
 
 typedef struct BattleFrontier BattleFrontier;
 
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
 typedef u16 charcode_t;
-
-typedef struct String String;
-
-typedef struct MsgData MsgData;
 
 typedef struct ListMenu2D ListMenu2D;
 
-typedef struct SaveData SaveData;
-
-enum PokemonStat {
-    STAT_HP = 0,
-    STAT_ATTACK = 1,
-    STAT_DEFENSE = 2,
-    STAT_SPEED = 3,
-    STAT_SPECIAL_ATTACK = 4,
-    STAT_SPECIAL_DEFENSE = 5,
-    STAT_MAX = 6,
-};
-
-typedef struct MessageFormat MessageFormat;
-
-typedef struct FrontierScriptManager FrontierScriptManager;
-
-typedef struct FrontierScriptContext FrontierScriptContext;
-
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-
-typedef struct FrontierMenuManager FrontierMenuManager;
-
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    ListMenu2D *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 
 enum BattleTowerFunction {
     BT_FUNC_CHECK_ENOUGH_VALID_POKEMON = 1,
@@ -966,100 +878,11 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-typedef struct BagCursor BagCursor;
-
-typedef struct Options Options;
-
-typedef struct GameStats GameStats;
-
 GameStats *Save_GameStats_Get(SaveData *saveData);
 
 u32 GameStats_Add(GameStats *records, int id, u32 toAdd);
 
 typedef struct JournalEntry JournalEntry;
-
-typedef struct FieldBattleDTO FieldBattleDTO;
-
-typedef struct FrontierTrainer {
-    u32 trainerID;
-    u16 trainerType;
-    u16 objectID;
-    u16 trainerName[7 + 1];
-    u16 introMsg[4];
-    u16 winMsg[4];
-    u16 loseMsg[4];
-} FrontierTrainer;
-
-typedef struct FrontierPokemon {
-    struct {
-        u16 species : 11;
-        u16 form : 5;
-    };
-    u16 item;
-    u16 moves[4];
-    u32 otID;
-    u32 personality;
-    union {
-        struct {
-            u32 hpIV : 5;
-            u32 atkIV : 5;
-            u32 defIV : 5;
-            u32 speedIV : 5;
-            u32 spAtkIV : 5;
-            u32 spDefIV : 5;
-            u32 setSpeciesAsNickname : 1;
-            u32 : 1;
-        };
-        u32 combinedIVs;
-    };
-    union {
-        struct {
-            u8 hpEV;
-            u8 atkEV;
-            u8 defEV;
-            u8 speedEV;
-            u8 spAtkEV;
-            u8 spDefEV;
-        };
-        u8 evList[STAT_MAX];
-    };
-    union {
-        struct {
-            u8 move0PPUps : 2;
-            u8 move1PPUps : 2;
-            u8 move2PPUps : 2;
-            u8 move3PPUps : 2;
-        };
-        u8 combinedPPUps;
-    };
-    u8 language;
-    u8 ability;
-    u8 friendship;
-    u16 nickname[10 + 1];
-} FrontierPokemon;
-
-typedef struct FrontierOpponent {
-    FrontierTrainer trainer;
-    FrontierPokemon pokemon[4];
-} FrontierOpponent;
-
-typedef struct WifiBattleTowerRecord WifiBattleTowerRecord;
-
-typedef struct BattleTowerPartnerData {
-    u32 otID;
-    u16 monSetIDs[2];
-    u32 personalities[2];
-} BattleTowerPartnerData;
-
-typedef struct BattleTowerSave BattleTowerSave;
-
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 
 typedef struct BattleTower {
     int sentinel;

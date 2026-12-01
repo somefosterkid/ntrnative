@@ -5,7 +5,7 @@
 #include "unk_02037C94.h"
 #include "overlay_72_wfc_connect.h"
 
-SysTask *ov72_0223A414(void *);
+void ov72_0223A414(void *);
 
 void ov72_022391E8(NintendoWfcConnect *arg0);
 

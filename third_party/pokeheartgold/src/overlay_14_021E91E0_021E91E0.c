@@ -8,8 +8,7 @@ struct UnkStruct_ov14_boxapp;
 
 s32 ov14_021E65C4(void *);
 s32 ov14_021E6CF8(void *, unsigned int, s32);
-s32 ov14_021E7148(void *, void *);
-s32 ov14_021F40E8(void *, s32);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 s32 ov14_021E91E0(UnkStruct_ov14_boxapp *app);
 s32 ov14_021E91E0(UnkStruct_ov14_boxapp *arg0) {
     u16 temp_r1;

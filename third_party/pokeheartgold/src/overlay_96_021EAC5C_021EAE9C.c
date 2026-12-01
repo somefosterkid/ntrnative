@@ -1,21 +1,15 @@
 #include "global.h"
 
 #include "sprite.h"
+#include "overlay_96_sprite_res_man.h"
 
-typedef struct UnkStruct_ov96_021EAEC8 {
-    u8 unk_0[0x20];
-    s32 unk_20;
-    s32 unk_24;
-} UnkStruct_ov96_021EAEC8;
 
-Sprite *ov96_021E8BAC(s32 param_1);
 
-u32 ov96_021EAA20(u32 *param_1);
 
-void ov96_021EAE9C(u32 *param_1, s32 *param_2, s32 *param_3);
+void ov96_021EAE9C(Ov96SpriteSetElem *param_1, s32 *param_2, s32 *param_3);
 
-void ov96_021EAE9C(u32 *param_1, s32 *param_2, s32 *param_3) {
-    s32 iVar1;
+void ov96_021EAE9C(Ov96SpriteSetElem *param_1, s32 *param_2, s32 *param_3) {
+    Ov96SpriteResEntry *iVar1;
     Sprite *sprite;
     VecFx32 *pVVar2;
 
@@ -27,9 +21,9 @@ void ov96_021EAE9C(u32 *param_1, s32 *param_2, s32 *param_3) {
     return;
 }
 
-void ov96_021EAEC8(UnkStruct_ov96_021EAEC8 *arg0, s32 *arg1, s32 *arg2);
+void ov96_021EAEC8(Ov96SpriteSetElem *arg0, s32 *arg1, s32 *arg2);
 
-void ov96_021EAEC8(UnkStruct_ov96_021EAEC8 *arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = arg0->unk_20;
-    *arg2 = arg0->unk_24;
+void ov96_021EAEC8(Ov96SpriteSetElem *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = arg0->unk_1C[1];
+    *arg2 = arg0->unk_1C[2];
 }

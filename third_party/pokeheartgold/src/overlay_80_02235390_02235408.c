@@ -1,11 +1,11 @@
 #include "global.h"
 
-#include "field/overlay_01_02204004.h"
+#include "frontier/frontier_script_context.h"
 
-int IsFanfarePlaying(const MapPropAnimation *animation);
+#include "unk_02005D10.h"
 
-BOOL ov80_02235408(const MapPropAnimation *animation);
+BOOL ov80_02235408(FrontierScriptContext *ctx);
 
-BOOL ov80_02235408(const MapPropAnimation *animation) {
-    return IsFanfarePlaying(animation) == 0;
+BOOL ov80_02235408(FrontierScriptContext *ctx) {
+    return IsFanfarePlaying() == 0;
 }

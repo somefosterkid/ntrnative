@@ -6,34 +6,33 @@
 #include "pm_string.h"
 #include "sprite.h"
 #include "unk_02013534.h"
+#include "overlay_96_ov96_sprite_mgr.h"
+#include "overlay_96_panel.h"
 
-Sprite *ov96_021EB408(enum HeapID *, s32, s32, u8, u8);
+void ov96_021F9134(Ov96Panel *, Ov96TextWindow *, String *, u32, s32, s32, Sprite *, Ov96PlateText *);
+void ov96_021F8F94(Ov96Panel *panel, PokeathlonCourseData *arg1, s32 arg2);
 
-enum HeapID ov96_021EB4F4(void *, s32, s32);
-
-s32 ov96_021EB52C(enum HeapID, s32, s32);
-
-s32 ov96_021EB5B8(const SaveData *);
-
-s32 ov96_021F9134(enum HeapID *, enum HeapID *, String *, s32, s32, s32, s32, enum HeapID *);
-
-void ov96_021F8F94(enum HeapID *arg0, PokeathlonCourseData *arg1, s32 arg2);
-
-void ov96_021F8F94(enum HeapID *arg0, PokeathlonCourseData *arg1, s32 arg2) {
+void ov96_021F8F94(Ov96Panel *panel, PokeathlonCourseData *arg1, s32 arg2) {
     VecFx32 pos;
     s32 i;
-    enum HeapID *sp30;
-    enum HeapID *sp2C;
+#if defined(SDK_PORT) || defined(NONMATCHING)
     Sprite *sprite;
     String *name;
-    enum HeapID *p;
+    struct Ov96Obj *obj;
+#else
+    struct Ov96Obj **sp30;
+    Ov96PlateText *sp2C;
+    Sprite *sprite;
+    String *name;
+    struct Ov96Obj **p;
     u8 *row;
-    enum HeapID obj;
+    struct Ov96Obj *obj;
+#endif
     s32 j;
 
     i = 0;
     do {
-        sprite = ov96_021EB408(*(void **)((u8 *)arg0 + 4), 0, 2, 0x68, 3);
+        sprite = ov96_021EB408(panel->spriteMgr, 0, 2, 0x68, 3);
         pos.z = 0;
         pos.x = (i * 64) << 12;
         pos.y = (arg2 + 0x10) << 12;
@@ -43,7 +42,7 @@ void ov96_021F8F94(enum HeapID *arg0, PokeathlonCourseData *arg1, s32 arg2) {
         Sprite_SetPalIndexRespectVramOffset(sprite, i);
         Sprite_SetDrawPriority(sprite, 2);
         for (j = 0; j < 3; j++) {
-            sprite = ov96_021EB408(*(void **)((u8 *)arg0 + 4), 0, 2, 0x68, 4);
+            sprite = ov96_021EB408(panel->spriteMgr, 0, 2, 0x68, 4);
             pos.z = 0;
             pos.x = (i * 64 + 8 + j * 16) << 12;
             pos.y = (arg2 + 0x18) << 12;
@@ -54,29 +53,49 @@ void ov96_021F8F94(enum HeapID *arg0, PokeathlonCourseData *arg1, s32 arg2) {
         }
         i++;
     } while (i < 4);
+#if defined(SDK_PORT) || defined(NONMATCHING)
     i = 0;
-    sp30 = (enum HeapID *)((u8 *)arg0 + 0x24);
-    row = (u8 *)arg0;
-    sp2C = (enum HeapID *)((u8 *)arg0 + 0x34);
     do {
-        obj = ov96_021EB4F4(*(void **)((u8 *)arg0 + 4), 0x68, 3);
+        obj = ov96_021EB4F4(panel->spriteMgr, 0x68, 3);
+        panel->rows[i].objs[0] = obj;
+        ov96_021EB52C(obj, 1, 1);
+        for (j = 0; j < 3; j++) {
+            obj = ov96_021EB4F4(panel->spriteMgr, 0x68, 4);
+            panel->rows[i].objs[j + 1] = obj;
+            ov96_021EB52C(obj, 1, 1);
+        }
+        name = PlayerProfile_GetPlayerName_NewString(PokeathlonCourse_GetPlayerProfileFromData(arg1, i), panel->heapID);
+        ov96_021F9134(panel, &panel->window, name, 2, 0, -0x10, ov96_021EB5B8(panel->rows[i].objs[0]), &panel->rows[i].name);
+        String_Delete(name);
+        TextOBJ_SetSpritesDrawFlag(panel->rows[i].name.textObj, 1);
+        panel->rows[i].y = arg2 + 0x10;
+        i++;
+    } while (i < 4);
+#else
+    i = 0;
+    sp30 = (struct Ov96Obj **)((u8 *)panel + 0x24);
+    row = (u8 *)panel;
+    sp2C = (Ov96PlateText *)((u8 *)panel + 0x34);
+    do {
+        obj = ov96_021EB4F4(panel->spriteMgr, 0x68, 3);
         *sp30 = obj;
         ov96_021EB52C(obj, 1, 1);
         p = sp30;
         for (j = 0; j < 3; j++) {
-            obj = ov96_021EB4F4(*(void **)((u8 *)arg0 + 4), 0x68, 4);
+            obj = ov96_021EB4F4(panel->spriteMgr, 0x68, 4);
             p[1] = obj;
             ov96_021EB52C(obj, 1, 1);
             p++;
         }
-        name = PlayerProfile_GetPlayerName_NewString(PokeathlonCourse_GetPlayerProfileFromData(arg1, i), *arg0);
-        ov96_021F9134(arg0, (enum HeapID *)((u8 *)arg0 + 0xC), name, 2, 0, -0x10, ov96_021EB5B8(*(void **)(row + 0x24)), sp2C);
+        name = PlayerProfile_GetPlayerName_NewString(PokeathlonCourse_GetPlayerProfileFromData(arg1, i), panel->heapID);
+        ov96_021F9134(panel, &panel->window, name, 2, 0, -0x10, ov96_021EB5B8(*(struct Ov96Obj **)(row + 0x24)), sp2C);
         String_Delete(name);
         TextOBJ_SetSpritesDrawFlag(*(TextOBJ **)(row + 0x34), 1);
         *(s32 *)(row + 0x48) = arg2 + 0x10;
         row += 0x28;
-        sp30 = (enum HeapID *)((u8 *)sp30 + 0x28);
-        sp2C = (enum HeapID *)((u8 *)sp2C + 0x28);
+        sp30 = (struct Ov96Obj **)((u8 *)sp30 + 0x28);
+        sp2C = (Ov96PlateText *)((u8 *)sp2C + 0x28);
         i++;
     } while (i < 4);
+#endif
 }

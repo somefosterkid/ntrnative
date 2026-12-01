@@ -6,7 +6,7 @@
 #include "overlay_103_mail_box_work.h"
 #include "overlay_103_mail_box_view.h"
 
-s32 ov103_021EE784(void *, s32);
+void ov103_021EE784(void *, s32);
 
 s32 ov103_021EE7DC(void *);
 

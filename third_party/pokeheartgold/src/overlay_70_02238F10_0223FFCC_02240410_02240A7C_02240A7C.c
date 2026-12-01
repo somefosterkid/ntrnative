@@ -4,6 +4,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "gts_player_data.h"
 
+struct PokemonStorageSystem;
 struct OverlayManager;
 
 struct OverlayManagerTemplate;
@@ -912,7 +913,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -938,29 +940,29 @@ typedef struct PokemonSpriteShadow {
 
 struct Pokepic {
     u32 active : 1;
-    u32 polygonID : 6;
+    u32 polygonId : 6;
     u32 needReloadChar : 1;
     u32 needReloadPltt : 1;
-    u32 padding_00_9 : 23;
+    u32 filler_00_09 : 23;
     PokepicTemplate template;
-    PokepicTemplate templateBackup;
-    PokemonSpriteTransforms transforms;
+    PokepicTemplate templateBak;
+    struct { s16 xCenter; s16 yCenter; int zCenter; s16 xOffset; s16 yOffset; int zOffset; s16 affineWidth; s16 affineHeight; u16 rotX; u16 rotY; u16 rotZ; u16 unk_1A; s16 xPivot; s16 yPivot; u8 xOffset2; u8 yOffset2; u8 width; u8 height; u8 fadeCur; u8 fadeEnd; u8 fadeDelayCounter; u8 fadeDelayLength; u32 fadeTargetColor; u32 diffuseR : 5; u32 diffuseG : 5; u32 diffuseB : 5; u32 ambientR : 5; u32 ambientG : 5; u32 ambientB : 5; u32 filler_2C_30 : 2; u32 hasVanished : 1; u32 visible : 1; u32 alpha : 5; u32 unk_30_07 : 1; u32 unk_30_08 : 1; u32 hflip : 1; u32 vflip : 1; u32 dontDraw : 1; u32 fadeActive : 1; u32 mosaic : 4; u32 filler_30_11 : 15; } drawParam;
     u8 animActive;
-    u8 currAnimFrame;
-    u8 animFrameDelay;
-    u8 currSpriteFrame;
+    u8 whichAnim;
+    u8 animStepDelay;
+    u8 whichAnimStep;
     u8 animLoopTimers[10];
-    u8 padding_66[2];
+    u8 filler_66[2];
     PokemonSpriteCallback *callback;
     PokemonSpriteShadow shadow;
-    PokemonSpriteShadow shadowBackup;
-    SpriteAnimFrame animFrames[10];
+    PokemonSpriteShadow shadowBak;
+    SpriteAnimFrame animScript[10];
 };
 
 typedef struct PokepicManager {
-    Pokepic sprites[4];
+    struct Pokepic pics[4];
     NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy plttProxy;
+    NNSG2dImagePaletteProxy paletteProxy;
     enum HeapID heapID;
     u32 charBaseAddr;
     u32 charSize;
@@ -971,11 +973,11 @@ typedef struct PokepicManager {
     u16 *plttRawDataUnfaded;
     NNSG2dCharacterData charData;
     NNSG2dPaletteData plttData;
-    u8 dummy330;
-    u8 needLoadChar;
+    u8 unread_330;
+    u8 needLoadImage;
     u8 needLoadPltt;
-    u8 excludeIdentity;
-    u32 hideShadows;
+    u8 needG3Identity;
+    u32 flags;
 } PokepicManager;
 
 typedef struct SysTaskManager SysTaskManager;
@@ -1097,8 +1099,8 @@ struct SpriteList {
 typedef struct SpriteResourceCollection {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     GfGfxResType type;
 } SpriteResourceCollection;
 
@@ -1108,12 +1110,13 @@ typedef struct PlayerProfile {
     u32 money;
     u8 gender;
     u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
+    u8 johtoBadges;
+    u8 avatar;
+    u8 version;
+    u8 gameClear : 1;
+    u8 natDex : 1;
+    u8 dummy;
+    u8 kantoBadges;
 } PlayerProfile;
 
 u32 GetMonData(Pokemon *mon, int attr, void *dest);
@@ -1206,31 +1209,9 @@ typedef struct PCBoxes {
     u8 unlockedWallpapers;
 } PCBoxes;
 
-BOOL PCStorage_PlaceMonInBoxFirstEmptySlot(PCBoxes *pcBoxes, u32 boxID, BoxPokemon *boxMon);
+BOOL PCStorage_PlaceMonInBoxFirstEmptySlot(struct PokemonStorageSystem *pcBoxes, u32 boxID, BoxPokemon *boxMon);
 
-BOOL PCStorage_FindFirstEmptySlot(const PCBoxes *pcBoxes, int *boxIndexDest, int *monPosInBoxDest);
-
-typedef struct GameTime {
-    BOOL canary;
-    RTCDate date;
-    RTCTime time;
-    u32 day;
-    s64 startTimestamp;
-    s64 firstCompletionTimestamp;
-    u32 penaltyInMinutes;
-} GameTime;
-
-typedef struct SysInfo {
-    s64 rtcOffset;
-    u8 macAddress[6];
-    u8 ownerBirthMonth;
-    u8 ownerBirthDayOfMonth;
-    GameTime gameTime;
-    u8 isMysteryGiftUnlocked;
-    u8 padding_49[3];
-    s32 dwcProfileId;
-    u32 unused_50[3];
-} SysInfo;
+BOOL PCStorage_FindFirstEmptySlot(const struct PokemonStorageSystem *pcBoxes, int *boxIndexDest, int *monPosInBoxDest);
 
 typedef struct CameraAngle {
     u16 x;
@@ -1748,8 +1729,8 @@ typedef struct OverlayManagerTemplate {
 
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;
@@ -1811,11 +1792,8 @@ typedef struct ListMenuCursor {
 } ListMenuCursor;
 
 typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
+    void *text;
+    s32 value;
 } ListMenuItem;
 
 typedef struct ListMenu ListMenu;
@@ -1880,16 +1858,17 @@ typedef struct ListMenu2DTemplate {
 typedef struct ListMenu2D {
     ListMenu2DTemplate template;
     ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
+    int cancelKey;
+    u8 unk14;
+    u8 selectedIndex;
+    u8 maxItemWidth;
+    u8 x;
+    u8 y;
+    u8 maxGlyphWidth;
+    u8 maxGlyphHeight;
+    u8 scheduledScroll;
     u8 heapID;
+    u8 pad_1D[3];
 } ListMenu2D;
 
 typedef struct GTSBoxPokemonCriteria {
@@ -7018,8 +6997,8 @@ enum VarFlag {
 };
 
 typedef struct SaveVarsFlags {
-    u16 vars[(VARS_END - VARS_START)];
-    u8 flags[2912 / 8];
+    u16 vars[368];
+    u8 flags[364];
 } SaveVarsFlags;
 
 SaveVarsFlags *Save_VarsFlags_Get(SaveData *saveData);

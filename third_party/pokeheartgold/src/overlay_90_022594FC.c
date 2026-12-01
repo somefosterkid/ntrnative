@@ -24,8 +24,8 @@ void ov90_022594FC(UnkStruct_ov114_0225D338 *param0, u32 param1) {
     ClearWindowTilemapAndScheduleTransfer(&param0->unk_00[param1]);
 }
 
-s32 ov90_02259538(s32 arg0, s32 arg1) {
-    if (TextPrinterCheckActive((u8) * (u16 *)((u8 *)(arg0 + (arg1 * 2)) + 0x20)) == 0) {
+s32 ov90_02259538(const UnkStruct_ov114_0225D338 *arg0, u32 arg1) {
+    if (TextPrinterCheckActive((u8)arg0->unk_20[arg1]) == 0) {
         return 1;
     }
     return 0;

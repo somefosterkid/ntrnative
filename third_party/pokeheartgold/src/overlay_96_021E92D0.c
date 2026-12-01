@@ -5,74 +5,62 @@
 #include "error_handling.h"
 #include "fashion_case.h"
 #include "heap.h"
+#include "obj_char_transfer.h"
+#include "obj_pltt_transfer.h"
+#include "unk_0200B150.h"
 #include "pm_string.h"
 #include "save.h"
+#include "overlay_96_text_list.h"
 
-struct ImageClips;
+void ov96_021E92D0(void);
 
-typedef struct ImageClips ImageClips;
-
-FashionCase *ObjCharTransfer_Destroy(ImageClips *imageClips);
-
-u32 ObjPlttTransfer_Destroy(const FashionCase *fashionCase);
-
-ImageClips *OamManager_Free(SaveData *saveData);
-
-u32 ov96_021E92D0(SaveData *saveData);
-
-u32 ov96_021E92D0(SaveData *saveData) {
-    ImageClips *imageClips = OamManager_Free(saveData);
-    FashionCase *fashionCase = ObjCharTransfer_Destroy(imageClips);
-    return ObjPlttTransfer_Destroy(fashionCase);
+void ov96_021E92D0(void) {
+    OamManager_Free();
+    ObjCharTransfer_Destroy();
+    ObjPlttTransfer_Destroy();
 }
 
-void *ov96_021E92E0(enum HeapID heapId) {
-    void *v0;
+Ov96TextList *ov96_021E92E0(enum HeapID heapId) {
+    Ov96TextList *v0;
     s32 v2;
-    void *dest;
-    void *v1;
+    Ov96TextList *dest;
 
-    dest = Heap_Alloc(heapId, 0x214U);
+    dest = Heap_Alloc(heapId, sizeof(Ov96TextList));
     v0 = dest;
-    MI_CpuFill8(dest, 0U, 0x214U);
-    v1 = v0;
+    MI_CpuFill8(dest, 0U, sizeof(Ov96TextList));
     v2 = 0;
     do {
-        *(String **)((u8 *)v1 + 0x34) = String_New(0x25U, heapId);
-        *(String **)((u8 *)v1 + 0x38) = String_New(0xBU, heapId);
+        v0->entries[v2].text = String_New(0x25U, heapId);
+        v0->entries[v2].text2 = String_New(0xBU, heapId);
         v2 += 1;
-        v1 += 0x18;
     } while (v2 < 0xC);
     return v0;
 }
 
-void ov96_021E9320(void *ptr) {
+void ov96_021E9320(Ov96TextList *ptr) {
     s32 v0;
-    void *v1;
 
     v0 = 0;
-    v1 = ptr;
     do {
-        String_Delete(*(String **)((u8 *)v1 + 0x34));
-        String_Delete(*(String **)((u8 *)v1 + 0x38));
+        String_Delete(ptr->entries[v0].text);
+        String_Delete(ptr->entries[v0].text2);
         v0 += 1;
-        v1 += 0x18;
     } while (v0 < 0xC);
     Heap_Free(ptr);
 }
 
-void *ov96_021E9344(void *arg0);
+Ov96TextEntry *ov96_021E9344(Ov96TextList *arg0);
 
-void *ov96_021E9344(void *arg0) {
+Ov96TextEntry *ov96_021E9344(Ov96TextList *arg0) {
     s32 v0;
 
-    if ((s32) * (s32 *)((u8 *)arg0 + 8) >= 4) {
+    if (arg0->count >= 4) {
         GF_AssertFail();
     }
-    if ((s32) * (s32 *)((u8 *)arg0 + 8) >= (s32) * (s32 *)arg0) {
+    if (arg0->count >= arg0->capacity) {
         GF_AssertFail();
     }
-    v0 = *(s32 *)((u8 *)arg0 + 8);
-    *(s32 *)((u8 *)arg0 + 8) = (s32)(v0 + 1);
-    return arg0 + 0x24 + (0x18 * v0);
+    v0 = arg0->count;
+    arg0->count = v0 + 1;
+    return &arg0->entries[v0];
 }

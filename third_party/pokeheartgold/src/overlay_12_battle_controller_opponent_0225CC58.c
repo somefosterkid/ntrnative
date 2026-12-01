@@ -329,8 +329,8 @@ void ov12_0225CC58(SysTask *arg0, void *ptr) {
     BattlerSpriteContext v3;
     MoveAnimation v2;
     MoveAnimation v0;
-    u32 *v4;
-    u32 *v9;
+    struct BattleAnimSystem *v4;
+    struct BattleAnimSystem *v9;
     u8 v5;
     u8 v6;
     u8 v7;

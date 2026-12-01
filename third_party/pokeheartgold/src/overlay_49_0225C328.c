@@ -3,6 +3,7 @@
 #include "bg_window.h"
 #include "filesystem.h"
 #include "font.h"
+#include "message_format.h"
 #include "obj_char_transfer.h"
 #include "text.h"
 #include "touch_hitbox_controller.h"
@@ -111,7 +112,7 @@ typedef struct {
 
 void ov49_0225C328(UnkStruct_ov70_0225FA84 *param0, UnkStruct_ov70_0225E4EC *param1);
 
-void ov49_0225B42C(void *, s32, u16);
+void ov49_0225B42C(MessageFormat **, u32, u16);
 void ov49_0225C4B0(UnkStruct_ov70_0225FA84 *param_1, void *param_2, u16 *param_3);
 
 void ov49_0225C328(UnkStruct_ov70_0225FA84 *param0, UnkStruct_ov70_0225E4EC *param1) {

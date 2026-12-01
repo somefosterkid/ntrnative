@@ -9,7 +9,7 @@ void ov67_021E5BC0(void);
 
 void ov67_021E5BE0(void *data);
 
-void ov67_021E681C(Ov67App *app);
+void ov67_021E681C(void *);
 
 u32 ov67_021E5A6C(Ov67App *app) {
     switch (app->state) {

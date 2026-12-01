@@ -2,6 +2,7 @@
 #include "math_util.h"
 #include "save.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 s32 ov70_02238D84(GTSApplicationState *, s32, s32);
 
 s32 ov70_02238E50(GTSApplicationState *, s32, s32);
@@ -46,7 +47,7 @@ s32 ov70_02240838(void *arg0) {
 
 s32 ov70_02240854(GTSApplicationState *arg0) {
     SetAllPCBoxesModified();
-    Save_PrepareForAsyncWrite(*(SaveData **)((u8 *)(arg0->playerData) + 0x20), 2);
+    Save_PrepareForAsyncWrite(arg0->playerData->saveData, 2);
     arg0->currentScreenInstruction = 0x1F;
     arg0->unk_11C0 = (s32)((u16)((s32)LCRandom() % 60) + 2);
     return 3;

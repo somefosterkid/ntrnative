@@ -9,7 +9,7 @@
 
 s32 ov45_0222ECDC(s32);
 
-void ov45_0222A2CC(void *arg0);
+u32 ov45_0222A2CC(void *arg0);
 
 struct PasswordWordBank;
 struct PlayerProfile;
@@ -28,11 +28,11 @@ BOOL ov45_0222A33C(const WiFiPlazaSystem *param0);
 int ov45_0222A35C(const WiFiPlazaSystem *param0);
 BOOL ov45_0222A3A0(const WiFiPlazaSystem *param0);
 
-void ov45_0222A2CC(void *arg0) {
+u32 ov45_0222A2CC(void *arg0) {
     if (arg0 == 0) {
         GF_AssertFail();
     }
-    ov45_0222ECDC(4);
+    return ov45_0222ECDC(4);
 }
 
 BOOL ov45_0222A2E0(const WiFiPlazaSystem *param0) {

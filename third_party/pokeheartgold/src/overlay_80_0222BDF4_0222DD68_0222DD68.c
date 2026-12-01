@@ -1,5 +1,8 @@
 #include "global.h"
 
+#include "frontier/frontier_script_manager.h"
+
+#include "frontier_graphics.h"
 #include "frontier_launch.h"
 
 #include "frontier/frontier_script_context.h"
@@ -32,11 +35,11 @@ s32 FrtCmd_065(FrontierScriptContext *ctx);
 s32 FrtCmd_065(FrontierScriptContext *ctx) {
     u32 v1;
     u32 v2;
-    void *v0;
+    FrontierGraphics *v0;
 
-    v0 = sub_0209680C(ctx->frontierSystem->unk0);
+    v0 = sub_0209680C(ctx->frontierSystem->frontier);
     v1 = FrontierScript_ReadVar(ctx);
     v2 = FrontierScript_ReadVar(ctx);
-    ov80_022399A4(*(FrontierParticleSystem **)((u8 *)v0 + 0x10), (s32)v1, (s32)v2, (enum CameraProjection)FrontierScript_ReadVar(ctx));
+    ov80_022399A4(v0->particleSys, (s32)v1, (s32)v2, (enum CameraProjection)FrontierScript_ReadVar(ctx));
     return 0;
 }

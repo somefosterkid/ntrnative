@@ -9,7 +9,11 @@ void ov98_0221E970(void *, void *, u32 *, u32, u32);
 
 void ov99_021E9464(void *, u32 *, u16, u32, s32, u32);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_99_021E7150_021E9464_021E94CC.c (tools/pokehg_abi.py)
+u16 ov99_021E94CC(void *, u16, u32, u32);
+#else
 s32 ov99_021E94CC(void *, u16, u32, u32);
+#endif
 
 void ov99_021E8F50(u32 *param_1);
 

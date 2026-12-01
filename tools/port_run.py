@@ -73,6 +73,7 @@ import zlib
 import hashlib
 import port_wraps
 import play_script
+import play_pin
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # BWPORT_BUILD_GAMES=black (or a comma list: black,white,b2w2,platinum,hgss): a build dir that holds only those games, build/port/linux-black
@@ -301,9 +302,24 @@ class Exe:
     def __init__(self, root_pid, fork_pidfile=None):
         self.root_pid, self.pid, self.count_addr = root_pid, None, None
         self.fork_pidfile = fork_pidfile       # BWPORT_FORK_PIDFILE: the game forked (title_fork.c); its child plays on
-        out = sh(['nm', '--defined-only', EXE]).stdout
-        m = re.search(r'^([0-9a-f]+) \w bwport_vblank_count$', out, re.M)
-        self.sym = int(m.group(1), 16) if m else None
+        # the symbol's address: nm of the 300 MB exe is 0.2 CPU-s a run, so it is kept beside the exe, keyed by the exe's stamp
+        st = os.stat(EXE)
+        stamp, cache = f'{st.st_mtime_ns} {st.st_size}', EXE + '.vblank-sym'
+        try:
+            got = open(cache).read().split()
+            self.sym = int(got[2], 16) if got[:2] == stamp.split() else None
+        except (OSError, ValueError, IndexError):
+            self.sym = None
+        if self.sym is None:
+            out = sh(['nm', '--defined-only', EXE]).stdout
+            m = re.search(r'^([0-9a-f]+) \w bwport_vblank_count$', out, re.M)
+            self.sym = int(m.group(1), 16) if m else None
+            if m:
+                try:
+                    open(cache + f'.{os.getpid()}', 'w').write(f'{stamp} {m.group(1)}\n')
+                    os.replace(cache + f'.{os.getpid()}', cache)
+                except OSError:
+                    pass
         self.exe = os.path.realpath(EXE)
 
     def find(self):
@@ -644,8 +660,9 @@ def main():
                          "with --fast; screen checks need N=1")
     ap.add_argument('--realtime', action='store_true', help='the 60 fps cap (default: uncapped; timing runs, battle speed)')
     ap.add_argument('--no-pin', action='store_true',
-                    help="Gen 4 (Platinum, HeartGold, SoulSilver): don't pin the clock and the seed (by default its runs are pinned as route.py's legs are: "
-                         "BWPORT_BENCH_CLOCK, BWPORT_BENCH_SEED and BWPORT_MUSICNORMAL=off, so the same keys play the same frames)")
+                    help="don't pin the clock and the seed (by default Gen 4 runs (Platinum, HeartGold, SoulSilver) and every --play run are pinned as "
+                         "route.py's legs are, tools/play_pin.py: BWPORT_BENCH_CLOCK, BWPORT_BENCH_SEED and BWPORT_MUSICNORMAL=off, "
+                         "so the same keys play the same frames on every machine)")
     ap.add_argument('--play', metavar='NAME',
                     help='run the play script tools/plays/<game>/NAME.txt at maximum speed (tools/play_script.py); '
                          '--store NAME keeps the save at its end')
@@ -788,16 +805,17 @@ def main():
     trace('Xvfb up')
     # the game only ever sees the Xvfb display: SDL's default Wayland socket (wayland-0) and DISPLAY :0 are WSLg's,
     # on the desktop of whoever uses this PC
-    env = dict(os.environ, DISPLAY=display, SDL_VIDEODRIVER='x11', WAYLAND_DISPLAY='', DBUS_SESSION_BUS_ADDRESS='disabled:', SDL_AUDIODRIVER='dummy',
+    # BWPORT_RUN_AUDIODRIVER (e.g. pulseaudio, with PULSE_SERVER): a real clocked device for audio timing runs (mute it: BWPORT_AUDIO_MUTE=1)
+    env = dict(os.environ, DISPLAY=display, SDL_VIDEODRIVER='x11', WAYLAND_DISPLAY='', DBUS_SESSION_BUS_ADDRESS='disabled:',
+               SDL_AUDIODRIVER=os.environ.get('BWPORT_RUN_AUDIODRIVER') or 'dummy',
                BWPORT_ROM=find_rom())
     if game != 'black':
         env.setdefault('BWPORT_GAME', CODES[game])
-    if game in ('platinum', 'heartgold', 'soulsilver') and not args.no_pin:
-        # the RTC and the boot seed pinned, the music on the frame clock (route.py's legs, Gen 5): frame-exact play scripts
-        # (docs/platinum.md "Driving the new game")
-        env.setdefault('BWPORT_BENCH_CLOCK', '2026-10-29T12:00:00')
-        env.setdefault('BWPORT_BENCH_SEED', '100')
-        env.setdefault('BWPORT_MUSICNORMAL', 'off')
+    if (game in ('platinum', 'heartgold', 'soulsilver') or play) and not args.no_pin:
+        # the RTC and the boot seed pinned, the music on the frame clock (route.py's legs): frame-exact play scripts
+        # (docs/platinum.md "Driving the new game"). Gen 4: every run; any game: a --play run (tools/play_pin.py: the one rule;
+        # a play's own `env` line was set into os.environ above and wins)
+        play_pin.pinned(env)
     if args.skip > 1:
         env['BWPORT_FRAMESKIP'] = str(args.skip)
     if args.frames:

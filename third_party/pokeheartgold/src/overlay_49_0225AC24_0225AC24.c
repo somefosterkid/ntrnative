@@ -22,9 +22,12 @@ void ov49_0225AC24(void *arg0) {
 void ov49_0225AC38(void *arg0);
 
 void ov49_0225AC38(void *arg0) {
-    if (*((s32 *)&((UnkStruct_ov70_0225E9C8 *)arg0)->unk_1C) != 0) {
-        sub_0200F478();
-        *((s32 *)&((UnkStruct_ov70_0225E9C8 *)arg0)->unk_1C) = 0;
+    WaitingIcon *waitingIcon;
+
+    waitingIcon = *(WaitingIcon **)((u8 *)arg0 + 0x1C);
+    if (waitingIcon != NULL) {
+        sub_0200F478(waitingIcon);
+        *(WaitingIcon **)((u8 *)arg0 + 0x1C) = NULL;
     }
 }
 
@@ -46,23 +49,23 @@ s32 ov49_0225AC5C(void *arg0) {
     return 0;
 }
 
-void ov49_0225AC74(Window *arg0);
+void ov49_0225AC74(UnkStruct_ov70_0225E9C8 *param0);
 
-void ov49_0225AC74(Window *window) {
-    if (TextPrinterCheckActive((u8) * (s32 *)((u8 *)window + 0x10)) != 0) {
-        RemoveTextPrinter((u8) * (s32 *)((u8 *)window + 0x10));
+void ov49_0225AC74(UnkStruct_ov70_0225E9C8 *param0) {
+    if (TextPrinterCheckActive((u8)param0->unk_10) != 0) {
+        RemoveTextPrinter((u8)param0->unk_10);
     }
-    ov49_0225AC38(window);
-    ClearFrameAndWindow2(window, 1);
-    ClearWindowTilemapAndScheduleTransfer(window);
+    ov49_0225AC38(&param0->unk_00);
+    ClearFrameAndWindow2(&param0->unk_00, 1);
+    ClearWindowTilemapAndScheduleTransfer(&param0->unk_00);
 }
 
-s32 ov49_0225AAC8();
+s32 ov49_0225AAC8(void *arg0, void *arg1, void *arg2, enum HeapID arg3);
 
-void ov49_0225ACA8(Window *arg0);
+void ov49_0225ACA8(Window *window, void *arg1, void *arg2, enum HeapID arg3);
 
-void ov49_0225ACA8(Window *window) {
-    ov49_0225AAC8();
+void ov49_0225ACA8(Window *window, void *arg1, void *arg2, enum HeapID arg3) {
+    ov49_0225AAC8(window, arg1, arg2, arg3);
     SetWindowPaletteNum(window, 2U);
 }
 

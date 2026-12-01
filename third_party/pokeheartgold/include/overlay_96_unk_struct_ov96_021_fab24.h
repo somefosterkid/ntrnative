@@ -4,6 +4,10 @@
 // UnkStruct_ov96_021FAB24: one 0x6C-byte lane row of the ov96 0x3C8 work object (UnkStruct_ov96_021F94A8.rows[3] at +0xE0).
 // Split (hk191) from the old promote.py merge of the work object and this row.
 
+#include "overlay_96_lane_fx.h"
+
+struct Ov96Digit;
+
 typedef struct UnkStruct_ov96_021FAB24 {
     u16 timer;   // 0x00 lane progress, the lane finishes at 0x1000
     u16 unk_2;   // 0x02
@@ -21,25 +25,8 @@ typedef struct UnkStruct_ov96_021FAB24 {
     u8 unk_1A;
     u8 unk_1B;
     s32 state;   // 0x1C tilemap state
-    u8 pad_20[0x4];
-    void *unk_24;
-    s32 unk_28;  // 0x28 lane state (4 = done)
-    s32 unk_2C;
-    u8 unk_30;
-    u8 unk_31;
-    u8 unk_32;
-    u8 pad_33[0x9];
-    s32 unk_3C;
-    u8 pad_40[0x4];
-    void *unk_44;
-    void *unk_48;
-    void *unk_4C;
-    f32 unk_50;  // 0x50 top speed
-    f32 unk_54;  // 0x54 acceleration
-    u8 unk_58;
-    u8 pad_59[0x7];
-    u16 unk_60;
-    u16 unk_62;
+    struct Ov96Digit *digits; // 0x20
+    Ov96LaneAnim anim; // 0x24
     f32 unk_64;  // 0x64 sprite scale
     s16 unk_68;
     u16 unk_6A;

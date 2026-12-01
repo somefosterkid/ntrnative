@@ -22,6 +22,7 @@
 #include "overlay_49_unk_struct_ov70_0225f350.h"
 #include "overlay_49_unk_struct_ov70_0225_dee8_t.h"
 #include "overlay_49_unk_struct_ov70_0226_c6f8.h"
+#include "overlay_49_plaza_api.h"
 
 struct G3DPipelineBuffers;
 struct MsgData;
@@ -41,21 +42,17 @@ struct UnkStruct_ov70_022630A4_t;
 struct UnkStruct_ov70_02269204_t;
 struct UnkStruct_ov70_0226C6F8_t;
 typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
-typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
-typedef struct UnkStruct_ov70_02260AD4_t UnkStruct_ov70_02260AD4;
 typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
-typedef struct UnkStruct_ov70_022630A4_t UnkStruct_ov70_022630A4;
 typedef struct UnkStruct_ov70_02269204_t UnkStruct_ov70_02269204;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 void ov49_0225AEE0(UnkStruct_ov70_0225EC20 *param0);
 void ov49_0225AEF8(UnkStruct_ov70_0225EC20 *param0, const String *param1, u32 param2);
-void ov49_0225AF04(UnkStruct_ov70_0225EC20 *param0);
+ListMenuItem *ov49_0225AF04(UnkStruct_ov70_0225EC20 *param0);
 BOOL ov49_0225AF08(const UnkStruct_ov70_0225EC20 *param0, u32 param1);
 
 void ov49_0225A134(UnkStruct_ov70_0225DEE8 *param0);
 void ov49_0225A144(UnkStruct_ov70_0225DEE8 *param0, const String *param1, u32 param2);
-void ov49_0225A154(UnkStruct_ov70_0225DEE8 *param0);
+ListMenuItem *ov49_0225A154(UnkStruct_ov70_0225DEE8 *param0);
 BOOL ov49_0225A164(const UnkStruct_ov70_0225DEE8 *param0, u32 param1);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -73,8 +70,8 @@ void ov49_0225A144(UnkStruct_ov70_0225DEE8 *param0, const String *param1, u32 pa
     ov49_0225AEF8(&param0->unk_39C, param1, param2);
 }
 
-void ov49_0225A154(UnkStruct_ov70_0225DEE8 *param0) {
-    ov49_0225AF04(&param0->unk_39C);
+ListMenuItem *ov49_0225A154(UnkStruct_ov70_0225DEE8 *param0) {
+    return ov49_0225AF04(&param0->unk_39C);
 }
 
 BOOL ov49_0225A164(const UnkStruct_ov70_0225DEE8 *param0, u32 param1) {

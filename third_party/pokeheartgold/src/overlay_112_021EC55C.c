@@ -26,7 +26,7 @@ s32 ov112_021EC55C(Ov112PokewalkerApp *arg0) {
     } else if (v0 == 4) {
         return 0x2B;
     } else {
-        if (arg0->unk_1D77C != 0) {
+        if (arg0->link.unk_18 != 0) {
             return 5;
         }
         FillBgTilemapRect(arg0->bgConfig, 1U, 0U, 0U, 0U, 0x20U, 0x18U, 0x10U);

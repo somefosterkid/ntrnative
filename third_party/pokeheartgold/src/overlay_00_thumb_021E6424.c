@@ -1,11 +1,7 @@
 #include "global.h"
 
-#include "overlay_manager.h"
+int ov00_021E6424(int index, void *userParam);
 
-struct OverlayManager;
-
-BOOL ov00_021E6424(OverlayManager *appMan, int *state);
-
-BOOL ov00_021E6424(OverlayManager *appMan, int *state) {
+int ov00_021E6424(int index, void *userParam) {
     return 1;
 }

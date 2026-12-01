@@ -16,16 +16,16 @@ s32 ov14_021E88F8(void *);
 s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 nextState);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov14_021F40DC(void *);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #else
-s32 ov14_021F40DC(void *);
+s32 ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #endif
 
 s32 ov14_021EA674(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F2930(UnkStruct_ov14_boxapp *arg0);
+int ov14_021F2930(UnkStruct_ov14_boxapp *arg0);
 
-void ov14_021F2930(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021F2930(UnkStruct_ov14_boxapp *arg0) {
     UnkStruct_ov14_boxsys *v0;
 
     ov14_021E84A4(((u8 *)arg0->sys->unk_2F0));
@@ -35,7 +35,7 @@ void ov14_021F2930(UnkStruct_ov14_boxapp *arg0) {
     if (v0->unk_88C8 != 0) {
         ov14_021E88F8(v0->unk_2F0);
     }
-    ov14_021F0234(arg0, ov14_021EA674, 0x8C);
+    return ov14_021F0234(arg0, ov14_021EA674, 0x8C);
 }
 
 s32 ov14_021F2AC8(UnkStruct_ov14_boxsys *);
@@ -57,7 +57,7 @@ void ov14_021F297C(UnkStruct_ov14_boxapp *arg0) {
     ov14_021F4D10(arg0->sys);
 }
 
-s32 ov14_021F2B68(void *);
+void ov14_021F2B68(UnkStruct_ov14_boxsys *);
 
 s32 ov14_021F2C04(void *);
 

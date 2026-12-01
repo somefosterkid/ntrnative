@@ -21,7 +21,6 @@ void ov96_0221654C(Ov96RdWork *work);
 void ov96_02217AE4(Ov96RdWork *work, PokeathlonCourseData *data);
 void *ov96_022194C4(SpriteSystem *spriteSystem, SpriteManager *spriteManager, struct UnkStruct_ov96_021E9A78 *resSrc, BgConfig *bgConfig, struct MsgData *msgData, struct MessageFormat *msgFormat, u8 playerNo, enum HeapID heapId, PokeathlonCourseData *data);
 Sprite **ov96_021E61D8(PokeathlonCourseData *, s32, struct UnkStruct_ov96_021E9A78 *, SpriteList *);
-s32 ov96_021E6670(PokeathlonCourseData *, s32);
 BOOL ov96_021EAA00(struct Ov96SpriteSet *set);
 void ov96_0221587C(Ov96RdScroll *scroll, BgConfig *bgConfig, SpriteSystem *spriteSystem);
 void ov96_022162F4(Ov96RdWork *work);
@@ -31,7 +30,7 @@ void ov96_02217B84(Ov96RdWork *work, PokeathlonCourseData *data);
 void ov96_02218330(Ov96RdCourse *course, PokeathlonCourseData *data);
 void ov96_022193E4(Ov96RdWork *work);
 void ov96_022195C8(void *arg0);
-void *ov96_02219F7C(PokeathlonCourseData *, enum HeapID);
+struct Ov96RdRunnerPool *ov96_02219F7C(PokeathlonCourseData *, enum HeapID);
 
 BOOL ov96_02215AC4(PokeathlonCourseData *arg0, int unused);
 

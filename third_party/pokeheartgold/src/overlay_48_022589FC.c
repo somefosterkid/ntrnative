@@ -13,7 +13,7 @@ s32 ov48_02259984(void *);
 
 s32 ov48_02259C38(void *);
 
-s32 ov48_02259D94(void *);
+void ov48_02259D94(void *);
 
 s32 ov48_02259F14(void *);
 

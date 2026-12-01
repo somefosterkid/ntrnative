@@ -141,7 +141,7 @@ void ov109_021E6FD4(PhotoAlbumApp *app, u16 bgId, s32 side, s32 page);
 void ov109_021E7030(PhotoAlbumApp *app, u32 bgId, u32 page, u8 col);
 void ov109_021E70C4(PhotoAlbumApp *app, u8 bgId, u32 sides, u8 page);
 void ov109_021E7114(PhotoAlbumApp *app, u8 icon, u8 bgId, u8 x, u8 y);
-void ov109_021E7178(PhotoAlbumApp *app, Photo *photo, u16 bgId, s32 x, u32 y);
+void ov109_021E7178(PhotoAlbumApp *app, Photo *photo, u16 bgId, s32 x, u8 y);
 void ov109_021E71BC(PhotoAlbumApp *app, s32 a, s32 b);
 void ov109_021E7248(PhotoAlbumApp *app, Photo *photo);
 void ov109_021E7388(PhotoAlbumApp *app, s32 anim);

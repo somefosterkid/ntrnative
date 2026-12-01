@@ -1,4 +1,6 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d3980.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "sprite.h"
 #include "overlay_102_easy_chat_app.h"
@@ -17,24 +19,15 @@ struct Sprite;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 struct UnkStruct_ov20_021D3980_t;
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 
 typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);
 
-typedef struct UnkStruct_ov20_021D3980_t UnkStruct_ov20_021D3980;
 
-struct UnkStruct_ov20_021D3980_t {
-    UnkStruct_ov20_021D2128 *unk_00;
-    const EasyChatApp *unk_04;
-    const EasyChatWordList *unk_08;
-    Sprite *unk_0C;
-};
 
 void ov102_021EB530(UnkStruct_ov20_021D3980 *param0, int param1);
 

@@ -12,9 +12,17 @@
 
 s32 ov02_0224E31C(s32, s32);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_02_02248728_0224DF1C_0224E698_0224EE4C.c (tools/pokehg_abi.py)
+BOOL ov02_0224E828(FieldSystem *, s32, s32, int, fx32, s16 *, s16 *, s32);
+#else
 BOOL ov02_0224E828(FieldSystem *, s32, s32, int, fx32, s16 *, s16 *, u8);
+#endif
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_02_02248728_0224DF1C_0224E698_0224EE4C.c (tools/pokehg_abi.py)
+BOOL ov02_0224EB48(FieldSystem *, s32, s16, u32, fx32, s16 *, s16 *, int);
+#else
 BOOL ov02_0224EB48(FieldSystem *, s16, s16, u32, fx32, s16 *, s16 *, int);
+#endif
 
 BOOL ov02_0224EE4C(FieldSystem *, s16, s16, u8, fx32, s16 *, s16 *, u8);
 

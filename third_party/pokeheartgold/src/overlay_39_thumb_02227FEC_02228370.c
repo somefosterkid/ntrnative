@@ -121,32 +121,6 @@ struct ApplicationManager {
     ApplicationManager *child;
 };
 
-typedef enum {
-    DWC_WDS_STATE_IDLE = 0,
-    DWC_WDS_STATE_PROCESS = 1,
-    DWC_WDS_STATE_COMPLETED = 2,
-    DWC_WDS_STATE_FAILED = 3,
-    DWC_WDS_STATE_ERROR = 4
-} DWCWDSState;
-
-typedef struct tagDWCWDSData {
-    u8 ssid[32];
-    u8 wep[32];
-    int wepMode;
-    char apnum[10];
-} DWCWDSData;
-
-typedef struct DWCstInetControl {
-    volatile int ac_state;
-    u16 state;
-    u16 online;
-    u16 dmaNo;
-    u16 powerMode;
-    u8 wontExecuteWDS;
-    DWCWDSState processWDSstate;
-    DWCWDSData nspotInfo;
-
-} DWCInetControl;
 
 typedef struct WorldExchangeTrainer {
     u8 gameCode;

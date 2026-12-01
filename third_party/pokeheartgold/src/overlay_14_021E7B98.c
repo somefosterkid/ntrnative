@@ -10,9 +10,9 @@ struct ObjectEventGfxRenderDetailsEntry;
 
 typedef struct MapObject MapObject;
 
-void ov14_021E7B04(MapObject *mapObj, int param1);
+BOOL ov14_021E7B04(UnkStruct_ov14_boxapp *app, BOOL hand);
 
-void ov14_021E7B98(MapObject *mapObj);
+BOOL ov14_021E7B98(UnkStruct_ov14_boxapp *app);
 
 s32 ov14_021E7D8C(UnkStruct_0201956C *, s32, s32);
 s32 ov14_021E81A8(UnkStruct_0201956C *, s32);
@@ -28,8 +28,8 @@ s32 ov14_021F63C8(UnkStruct_ov14_boxsys *);
 s32 ov14_021F63F0(UnkStruct_ov14_boxsys *);
 void ov14_021E7BA4(void *arg0);
 
-void ov14_021E7B98(MapObject *mapObj) {
-    ov14_021E7B04(mapObj, 0);
+BOOL ov14_021E7B98(UnkStruct_ov14_boxapp *app) {
+    return ov14_021E7B04(app, 0);
 }
 
 void ov14_021E7BA4(void *arg0) {

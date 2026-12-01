@@ -5,6 +5,8 @@
 #include "gf_gfx_planes.h"
 #include "heap.h"
 #include "overlay_40.h"
+#include "overlay_40_unk_struct_0208_b878.h"
+#include "overlay_40_unk_struct_0208_c06_c.h"
 #include "overlay_manager.h"
 #include "poke_overlay.h"
 #include "system.h"
@@ -20,22 +22,22 @@ struct SysTaskQueue;
 
 struct System;
 
-void *sub_02087A78(OverlayManager *man);
+UnkStruct_0208C06C *sub_02087A78(OverlayManager *man);
 
-int sub_02087988(void *mgr);
+int sub_02087988(UnkStruct_0208B878 *mgr);
 
-void ov40_0222B934(void *a0);
+void ov40_0222B934(UnkStruct_0208C06C *a0);
 
-void ov40_0222CF94(void *a0);
+void ov40_0222CF94(UnkStruct_0208C06C *a0);
 
-void ov40_0222D55C(void *a0);
+void ov40_0222D55C(UnkStruct_0208C06C *a0);
 
 FS_EXTERN_OVERLAY(OVY_40);
 
 BOOL sub_02087F2C(OverlayManager *man, int *state);
 
 BOOL sub_02087F2C(OverlayManager *man, int *state) {
-    void *ctx = sub_02087A78(man);
+    UnkStruct_0208C06C *ctx = sub_02087A78(man);
     switch (*state) {
     case 0:
         ov40_0222CABC(ctx);
@@ -48,12 +50,12 @@ BOOL sub_02087F2C(OverlayManager *man, int *state) {
         (*state)++;
         break;
     case 2:
-        if (sub_02087988(*(void **)((u8 *)(ctx) + 0x6F0)) == 0) {
+        if (sub_02087988(ctx->unk_6F0) == 0) {
             (*state)++;
         }
         break;
     case 3:
-        if (sub_02087988(*(void **)((u8 *)(ctx) + 0x6F4)) == 0) {
+        if (sub_02087988(ctx->unk_6F4) == 0) {
             (*state)++;
         }
         break;

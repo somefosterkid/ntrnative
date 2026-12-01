@@ -6,8 +6,8 @@
 #include "unk_struct_ov96_0220b148.h"
 #include "overlay_96_app_0220a87c.h"
 
-s32 ov96_0220AF30(UnkStruct_ov96_0220B148 *);
-s32 ov96_0220B1B8(void *);
+void ov96_0220AF30(UnkStruct_ov96_0220B148 *);
+void ov96_0220B1B8(Ov96App_0220A87C_Slot *);
 
 void ov96_0220A7F8(Ov96App_0220A87C *ptr);
 
@@ -33,7 +33,7 @@ void ov96_0220A7F8(Ov96App_0220A87C *ptr) {
 
 s32 ov96_0220AD64(Ov96App_0220A87C *);
 s32 ov96_0220AE28(Ov96App_0220A87C *);
-s32 ov96_0220B324(void *);
+void ov96_0220B324(Ov96App_0220A87C_Slot *);
 
 void ov96_0220A840(Ov96App_0220A87C *arg0);
 

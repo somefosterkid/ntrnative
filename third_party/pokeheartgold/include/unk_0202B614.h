@@ -3,6 +3,8 @@
 
 #include "global.h"
 #include "sys_task.h"
+#include "pokemon_types_def.h"
+struct PhotoPokemon;
 
 void sub_0202B784(u32 *flags, u8 count, u8 accessoryID);
 u8 sub_0202B7C8(const u32 *flags, u8 accessoryID);
@@ -23,7 +25,7 @@ s8 sub_0202BEDC(void *arg0);
 u8 sub_0202BEE4(void *arg0);
 u8 sub_0202BEEC(void *arg0);
 
-SysTask *sub_0202BEF4(SysTaskFunc callback, void *param, int priority);
+void sub_0202BEF4(const struct PhotoPokemon *photoMon, Pokemon *mon);
 
 s8 sub_0202BF08(void *arg0);
 

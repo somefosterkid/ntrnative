@@ -3,12 +3,11 @@
 #include "constants/heap.h"
 
 #include "bg_window.h"
+#include "message_format.h"
 #include "pm_string.h"
 #include "sprite.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
-
-void BufferECWord(Sprite *gfxElem);
 
 typedef struct ChooseStarterRotation {
     fx32 verticalOffset;
@@ -25,16 +24,14 @@ typedef struct ChooseStarterCursor {
     ChooseStarterRotation starterRotation;
 } ChooseStarterCursor;
 
-void ov49_0225B42C(ChooseStarterCursor *cursor);
+void ov49_0225B42C(MessageFormat **msgFmt, u32 idx, u16 wordno);
 
-void ov49_0225B42C(ChooseStarterCursor *cursor) {
-    BufferECWord(cursor->sprite);
+void ov49_0225B42C(MessageFormat **msgFmt, u32 idx, u16 wordno) {
+    BufferECWord(*msgFmt, idx, wordno);
 }
 
-void MessageFormat_ResetBuffers(Sprite *gfxElem);
+void ov49_0225B438(MessageFormat **msgFmt);
 
-void ov49_0225B438(ChooseStarterCursor *cursor);
-
-void ov49_0225B438(ChooseStarterCursor *cursor) {
-    MessageFormat_ResetBuffers(cursor->sprite);
+void ov49_0225B438(MessageFormat **msgFmt) {
+    MessageFormat_ResetBuffers(*msgFmt);
 }

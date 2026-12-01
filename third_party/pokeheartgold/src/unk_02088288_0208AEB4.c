@@ -7,22 +7,22 @@ struct PokemonSummary;
 
 extern TouchscreenHitbox _021038B8;
 
-void sub_0208AEB4(void);
+s32 sub_0208AEB4(void *unused);
 
 s32 sub_0208AF08(void *, s32);
 s32 sub_0208BCB4(PokemonSummary *);
 s32 sub_0208AED4(struct PokemonSummary *arg0);
 
-void sub_0208AEB4(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&_021038B8);
+s32 sub_0208AEB4(void *unused) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&_021038B8);
 }
 
 extern TouchscreenHitbox _021039E8;
 
-void sub_0208AEC4(void);
+s32 sub_0208AEC4(void *unused);
 
-void sub_0208AEC4(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&_021039E8);
+s32 sub_0208AEC4(void *unused) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&_021039E8);
 }
 
 s32 sub_0208AED4(PokemonSummary *arg0) {

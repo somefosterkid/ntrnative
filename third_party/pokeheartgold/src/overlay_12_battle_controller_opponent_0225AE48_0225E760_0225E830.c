@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "battle/battler_sprite_context.h"
 #include "sprite_resources_header.h"
@@ -408,8 +409,8 @@ typedef struct SpriteResource {
 typedef struct SpriteResourceCollection {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     GfGfxResType type;
 } SpriteResourceCollection;
 
@@ -508,11 +509,10 @@ typedef struct BattleHpBar {
     u8 command;
     u8 delay;
     u8 expSoundTimer;
-    u8 scrollDirection : 1;
-    u8 doneScrolling : 1;
-    u8 unused_4F_2 : 1;
-    u8 numberMode : 1;
-    u8 padding : 4;
+    u8 unk_4F_0 : 1;
+    u8 unk_4F_1 : 1;
+    u8 unk_4F_2 : 1;
+    u8 unk_4F_3 : 1;
     SysTask *bobbingAnimTask;
     u16 degrees;
 } BattleHpBar;
@@ -526,6 +526,7 @@ s32 ov12_02264E00(BattleHpBar *healthbox);
 u8 BattleHpBar_Util_GetBarTypeFromBattlerSide(u8 battlerType, u32 battleType);
 
 typedef struct BallRotation BallRotation;
+typedef struct UnkBallData UnkBallData;
 
 typedef struct SpriteSystemContext {
     SpriteSystem *spriteSys;
@@ -548,12 +549,11 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokemonSpriteTransforms *);
 
 typedef struct PokepicTemplate {
     u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
+    u16 charDataID;
+    u16 palDataID;
+    u16 species;
+    u8 isAnimated;
+    u8 filler_9[3];
     u32 personality;
 } PokepicTemplate;
 
@@ -591,7 +591,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -617,23 +618,23 @@ typedef struct PokemonSpriteShadow {
 
 struct Pokepic {
     u32 active : 1;
-    u32 polygonID : 6;
+    u32 polygonId : 6;
     u32 needReloadChar : 1;
     u32 needReloadPltt : 1;
-    u32 padding_00_9 : 23;
+    u32 filler_00_09 : 23;
     PokepicTemplate template;
-    PokepicTemplate templateBackup;
-    PokemonSpriteTransforms transforms;
+    PokepicTemplate templateBak;
+    struct { s16 xCenter; s16 yCenter; int zCenter; s16 xOffset; s16 yOffset; int zOffset; s16 affineWidth; s16 affineHeight; u16 rotX; u16 rotY; u16 rotZ; u16 unk_1A; s16 xPivot; s16 yPivot; u8 xOffset2; u8 yOffset2; u8 width; u8 height; u8 fadeCur; u8 fadeEnd; u8 fadeDelayCounter; u8 fadeDelayLength; u32 fadeTargetColor; u32 diffuseR : 5; u32 diffuseG : 5; u32 diffuseB : 5; u32 ambientR : 5; u32 ambientG : 5; u32 ambientB : 5; u32 filler_2C_30 : 2; u32 hasVanished : 1; u32 visible : 1; u32 alpha : 5; u32 unk_30_07 : 1; u32 unk_30_08 : 1; u32 hflip : 1; u32 vflip : 1; u32 dontDraw : 1; u32 fadeActive : 1; u32 mosaic : 4; u32 filler_30_11 : 15; } drawParam;
     u8 animActive;
-    u8 currAnimFrame;
-    u8 animFrameDelay;
-    u8 currSpriteFrame;
+    u8 whichAnim;
+    u8 animStepDelay;
+    u8 whichAnimStep;
     u8 animLoopTimers[10];
-    u8 padding_66[2];
+    u8 filler_66[2];
     PokemonSpriteCallback *callback;
     PokemonSpriteShadow shadow;
-    PokemonSpriteShadow shadowBackup;
-    SpriteAnimFrame animFrames[10];
+    PokemonSpriteShadow shadowBak;
+    SpriteAnimFrame animScript[10];
 };
 
 typedef struct BattleMonOBJData {
@@ -647,7 +648,7 @@ typedef struct BattleMonOBJData {
     Pokepic *pokemonSprites[4];
 } BattleMonOBJData;
 
-typedef struct SavedCursorPosition {
+typedef struct OpponentDataCursorPos {
     s8 actionMenuX;
     s8 actionMenuY;
     s8 moveMenuX;
@@ -656,28 +657,28 @@ typedef struct SavedCursorPosition {
     s8 targetSelectY;
     s8 targetingLayout;
     u8 padding;
-} SavedCursorPosition;
+} OpponentDataCursorPos;
 
-typedef struct BattlerDataSysTaskFuncs {
+typedef struct OpponentDataSysTaskFuncs {
     SysTaskFunc setCommandSelection;
     SysTaskFunc showMoveSelectMenu;
     SysTaskFunc showTargetSelectMenu;
     SysTaskFunc showBagMenu;
     SysTaskFunc showPartyMenu;
     SysTaskFunc showYesNoMenu;
-} BattlerDataSysTaskFuncs;
+} OpponentDataSysTaskFuncs;
 
 typedef struct OpponentData {
-    BattlerDataSysTaskFuncs taskFuncs;
+    OpponentDataSysTaskFuncs taskFuncs;
     ManagedSprite *managedSprite;
     Pokepic *monSpriteBackup;
     Pokepic *monSprite;
     Window *unused_24;
     BattleHpBar healthbox;
-    SavedCursorPosition savedCursorPos;
-    BallRotation *ballRotation;
+    OpponentDataCursorPos savedCursorPos;
+    UnkBallData *ballRotation;
     BattleMonOBJData *btlMonObjData;
-    void *unused_8C;
+    void *unused_90;
     u8 data[256];
     u8 battler;
     u8 battlerType;
@@ -688,7 +689,7 @@ typedef struct OpponentData {
     int isAlternateSprite;
     NARC *narc;
     u8 msgPending;
-    u8 unused_1A5[3];
+    u8 unused_1A9[3];
 } OpponentData;
 
 enum BattleAction {
@@ -2403,7 +2404,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -2472,12 +2473,13 @@ typedef struct PlayerProfile {
     u32 money;
     u8 gender;
     u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
+    u8 johtoBadges;
+    u8 avatar;
+    u8 version;
+    u8 gameClear : 1;
+    u8 natDex : 1;
+    u8 dummy;
+    u8 kantoBadges;
 } PlayerProfile;
 
 u32 GetMonData(Pokemon *mon, enum PokemonDataParam param, void *dest);
@@ -3524,7 +3526,9 @@ typedef struct BattleBgAnim {
     int unusedBg;
     BOOL unused;
     BOOL cancel;
+    int kind;
     WaveAnimContext *waveAnimCtx;
+    struct BattleBgPaletteAnim *paletteAnim;
 } BattleBgAnim;
 
 typedef struct PokemonSpriteTrackingTask {

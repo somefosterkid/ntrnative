@@ -1,18 +1,6 @@
 #include "global.h"
 
-typedef struct {
-    void *unk_00;
-    void *unk_04;
-    void *unk_08;
-    void *unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-    vu8 unk_18;
-    vu8 unk_19;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-} UnkStruct_ov97_02232AC8;
+#include "overlay_74_wifi_state.h"
 
 u8 ov74_02231064(void);
 
@@ -78,39 +66,6 @@ BOOL ov74_02230F98(void) {
     return 0;
 }
 
-typedef struct {
-    union {
-        u8 val1[4];
-        u32 val2;
-    } unk_00;
-} UnkStruct_ov97_022335A8;
-
-typedef struct {
-    union {
-        u8 val1[2];
-        u16 val2;
-    } unk_00;
-} UnkStruct_ov97_022335C8;
-
-typedef struct {
-    UnkStruct_ov97_022335A8 unk_00;
-    UnkStruct_ov97_022335C8 unk_04;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov97_02232254_sub1;
-
-typedef struct {
-    UnkStruct_ov97_02232254_sub1 unk_00[8];
-    u8 unk_60;
-    u8 unk_61;
-    u16 unk_62;
-    u8 unk_64;
-    u8 unk_65[3];
-} UnkStruct_ov97_02232254;
-
 BOOL ov74_02231118(void);
 
 UnkStruct_ov97_02232254 *ov74_0223115C(void);
@@ -140,11 +95,11 @@ BOOL ov74_02230FD4(void) {
     }
 }
 
-s32 *ov74_0223105C(void);
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
-s32 ov74_02231088(s8);
+void ov74_02231088(s8);
 
-s32 ov74_0223113C(s32);
+void ov74_0223113C(BOOL);
 
 s32 ov74_02231724(void);
 
@@ -152,7 +107,7 @@ void ov74_02231008(void);
 
 void ov74_02231008(void) {
     s32 v2;
-    void *v3;
+    UnkStruct_ov97_0223222C *v3;
 
     ov74_02231088(0xC);
     v2 = ov74_02231064();
@@ -166,7 +121,7 @@ void ov74_02231008(void) {
         if (ov74_02231118() == 0) {
             v3 = ov74_0223105C();
             ov74_02231724();
-            *(s32 *)((u8 *)v3 + 0x1C) = 1;
+            v3->unk_1C = 1;
         }
         return;
     }
@@ -175,7 +130,7 @@ void ov74_02231008(void) {
 s32 ov74_02231048(void);
 
 s32 ov74_02231048(void) {
-    return *(s32 *)((u8 *)(ov74_0223105C()) + 0x20);
+    return ov74_0223105C()->unk_20;
 }
 
 extern s32 ov74_0223C920;
@@ -186,8 +141,6 @@ s32 *ov74_02231054(void) {
     return &ov74_0223C920;
 }
 
-extern s32 ov74_0223D0C4;
-
-s32 *ov74_0223105C(void) {
+UnkStruct_ov97_0223222C *ov74_0223105C(void) {
     return &ov74_0223D0C4;
 }

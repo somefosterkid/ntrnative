@@ -13,6 +13,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 #include "overlay_96_app_021e9394.h"
+#include "overlay_96_text_list.h"
 #include "overlay_74_main_menu_util.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "pokepic.h"
@@ -137,42 +138,6 @@ typedef struct StarterPreviewGraphics {
     StarterPreviewAnimation previewAnimation;
     SysTask *movementTask;
 } StarterPreviewGraphics;
-typedef struct ChooseStarterApp {
-    enum ChoiceStep choiceStep;
-    enum ChooseStarterStep chooseStarterStep;
-    BOOL disableCursorMovement;
-    int delayFrameCount;
-    ChooseStarterCameraMovement cameraMovement;
-    enum CursorPosition cursorPosition;
-    int selectionMatrix[3][3];
-    int otherSelectionMatrix[3][2];
-    BgConfig *bgConfig;
-    Window *messageWindow;
-    Window *subplaneWindows[3];
-    int subplaneWindowIndex;
-    String *string;
-    WindowTemplate confirmationMenuWindowTemplate;
-    Menu *confirmationMenu;
-    G2dRenderer g2dRenderer;
-    SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
-    PokepicManager *spriteManager;
-    Pokepic *sprites[3];
-    StarterPreviewGraphics previewGraphics;
-    NNSFndAllocator allocator;
-    struct { NNSG3dRenderObj renderObj; void *modelRes; struct NNSG3dResMdlSet_ *modelSet; struct NNSG3dResMdl_ *model; struct NNSG3dResTex_ *texture; void *animationRes; void *animation; struct NNSG3dAnmObj_ *animationObj; fx32 animationFrame; BOOL isVisible; VecFx32 position; VecFx32 scale; u16 xRotation; u16 yRotation; u16 zRotation; u8 unk_96_tail[2]; } starter3DGraphics[6];
-    Camera *camera;
-    VecFx32 cameraTarget;
-    ChooseStarterCursor cursor;
-    GXRgb edgeMarkings[8];
-    SoftwareSpriteManager *spriteDisplay;
-    StarterPreviewWindow previewWindow;
-    int messageFrame;
-    u32 textFrameDelay;
-    u8 messagePrinterID;
-    u8 unk_709[3];
-} ChooseStarterApp;
-enum ChoiceStep ov96_021E9524(ChooseStarterApp *app);
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
     SAVE_BLOCK_ID_BOXES,
@@ -249,22 +214,6 @@ typedef struct SaveDataState {
     u32 blockCounterBackup[SAVE_BLOCK_ID_MAX];
     volatile BOOL locked;
 } SaveDataState;
-typedef struct UnkStruct_ov96_021E94EC_2F52 {
-    BOOL backupExists;
-    BOOL dataExists;
-    BOOL isNewGameData;
-    BOOL fullSaveRequired;
-    u32 loadCheckStatus;
-    SaveDataBody body;
-    u32 globalCounter;
-    u32 blockCounters[SAVE_BLOCK_ID_MAX];
-    u8 blockOffsets[SAVE_BLOCK_ID_MAX];
-    SavePageInfo pageInfo[SAVE_TABLE_ENTRY_MAX];
-    SaveBlockInfo blockInfo[SAVE_BLOCK_ID_MAX];
-    SaveDataState state;
-    int sectorSwitch;
-    u32 sectorCounter;
-} UnkStruct_ov96_021E94EC_2F52;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -874,7 +823,8 @@ typedef struct {
 } UnkStruct_ov61_0222C3B0;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1);
-BOOL ov96_021E9528(const UnkStruct_ov96_021E94EC_2F52 *saveData);
+s32 ov96_021E9524(const Ov96TextList *list);
+s32 ov96_021E9528(const Ov96TextList *list);
 void ov96_021E952C(void *arg0);
 
 void *ov96_021E94EC(s32 *arg0, u32 arg1) {
@@ -884,7 +834,11 @@ void *ov96_021E94EC(s32 *arg0, u32 arg1) {
     if ((s32)arg1 >= (s32)*arg0) {
         GF_AssertFail();
     }
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    return ((Ov96TextList *)arg0)->sorted[arg1];
+#else
     return *(void **)((u8 *)(arg0 + arg1) + 0x144);
+#endif
 }
 
 void ov96_021E9510(void *arg0) {
@@ -893,8 +847,8 @@ void ov96_021E9510(void *arg0) {
     *(s32 *)((u8 *)arg0 + 4) = 0;
 }
 
-enum ChoiceStep ov96_021E9524(ChooseStarterApp *app) {
-    return app->choiceStep;
+s32 ov96_021E9524(const Ov96TextList *list) {
+    return list->capacity;
 }
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
@@ -963,8 +917,8 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL ov96_021E9528(const UnkStruct_ov96_021E94EC_2F52 *saveData) {
-    return saveData->dataExists;
+s32 ov96_021E9528(const Ov96TextList *list) {
+    return list->unk_04;
 }
 
 void ov96_021E952C(void *arg0) {
@@ -983,7 +937,11 @@ void ov96_021E952C(void *arg0) {
         if ((s32) * (s32 *)arg0 > 0) {
             v11 = (s32 *)arg0;
             do {
-                v7 = *(void **)((u8 *)v11 + offsetof(Ov96App_021E9394, unk_144));
+#if defined(SDK_PORT) || defined(NONMATCHING)
+                v7 = ((Ov96TextList *)arg0)->sorted[v10];
+#else
+                v7 = *(void **)((u8 *)v11 + offsetof(Ov96App_021E9394, sorted));
+#endif
                 v10 += 1;
                 v8 = *(u16 *)((u8 *)v7 + 0xA);
                 v6 = arg0 + (*(s32 *)v7 * 4);

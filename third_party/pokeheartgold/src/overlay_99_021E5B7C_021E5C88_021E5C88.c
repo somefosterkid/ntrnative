@@ -2,6 +2,8 @@
 #include "constants/heap.h"
 #include "gf_gfx_planes.h"
 #include "bg_window.h"
+#include "filesystem.h"
+#include "overlay_99_pokeathlon_course_record.h"
 
 struct BgConfig;
 
@@ -38,16 +40,9 @@ void GfGfx_EngineATogglePlanes(u8 layerMask, u8 enable);
 
 BgConfig *BgConfig_Alloc(enum HeapID heapId);
 
-void *NARC_New(u32 narcId, enum HeapID heapId);
 
 extern const u8 _021E954C[];
 
-typedef struct UnkStruct_ov99_021E5C88 {
-    u32 unk00;
-    BgConfig *bgConfig;
-    void *narc;
-    enum HeapID heapId;
-} UnkStruct_ov99_021E5C88;
 
 typedef struct BgTemplateSet {
     BgTemplate t[8];
@@ -57,9 +52,9 @@ extern const GraphicsModes ov99_021E9564;
 
 extern const BgTemplateSet ov99_021E9760;
 
-void ov99_021E5C88(UnkStruct_ov99_021E5C88 *param0);
+void ov99_021E5C88(PokeathlonCourseRecord *param0);
 
-void ov99_021E5C88(UnkStruct_ov99_021E5C88 *param0) {
+void ov99_021E5C88(PokeathlonCourseRecord *param0) {
     param0->bgConfig = BgConfig_Alloc(param0->heapId);
 
     {
@@ -82,5 +77,5 @@ void ov99_021E5C88(UnkStruct_ov99_021E5C88 *param0) {
         G2S_SetBlendAlpha(8, 2, 15, 0);
     }
 
-    param0->narc = NARC_New(0xb1, param0->heapId);
+    param0->narc = NARC_New(NARC_a_1_7_7, param0->heapId);
 }

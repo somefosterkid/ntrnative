@@ -77,12 +77,11 @@ extern TouchscreenHitbox ov72_0223B774;
 
 extern TouchscreenHitbox ov72_0223B7B8;
 
-void ov72_0223A738(NintendoWfcConnect *arg0);
+int ov72_0223A738(NintendoWfcConnect *arg0);
 
-void ov72_0223A738(NintendoWfcConnect *arg0) {
+int ov72_0223A738(NintendoWfcConnect *arg0) {
     if (arg0->numberInput.maxValue == 0x64) {
-        TouchscreenHitbox_FindRectAtTouchNew(&ov72_0223B774);
-        return;
+        return TouchscreenHitbox_FindRectAtTouchNew(&ov72_0223B774);
     }
-    TouchscreenHitbox_FindRectAtTouchNew(&ov72_0223B7B8);
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov72_0223B7B8);
 }

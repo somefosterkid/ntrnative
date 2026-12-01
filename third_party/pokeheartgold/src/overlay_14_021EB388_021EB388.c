@@ -38,7 +38,7 @@ s32 ov14_021F0530(void *, s32);
 #endif
 s32 ov14_021F1128(void *);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F40E8(void *, s32);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 s32 ov14_021F6F94(void *);
 s32 ov14_021F7AC4(UnkStruct_ov14_boxsys *, s32, s32);
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "easy_chat.h"
@@ -6,7 +7,6 @@
 #include "text.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-BgConfig *ov102_021EA268(struct UnkStruct_ov20_021D2128_t *parent);
 
 s32 sub_0200E948(Window *, u32, s32);
 

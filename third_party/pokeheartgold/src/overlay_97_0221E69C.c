@@ -13,26 +13,27 @@
 #include "unk_0203A3B0.h"
 #include "overlay_97_course_sub_screen.h"
 #include "overlay_97_reception.h"
+#include "pokeathlon/pokeathlon.h"
 
 
 s32 ov97_0221F020(void *);
 
 s32 sub_02093354(void *);
 
-s32 ov97_0221E69C(OverlayManager *arg0);
+s32 ov97_0221E69C(OverlayManager *arg0, int *unused1);
 
-s32 ov97_0221E69C(OverlayManager *arg0) {
-    void *temp_r4;
+s32 ov97_0221E69C(OverlayManager *arg0, int *unused1) {
+    Ov97Reception *temp_r4;
 
     temp_r4 = OverlayManager_GetData(arg0);
     Main_SetVBlankIntrCB(NULL, NULL);
-    ov97_0221F020(*(void **)((u8 *)temp_r4 + 0xC));
-    sub_02093354(*(void **)((u8 *)temp_r4 + 8));
+    ov97_0221F020(temp_r4->unk_C);
+    sub_02093354(temp_r4->unk_8);
     FontID_Release(FONT_SUBSCREEN);
     OamManager_Free();
     ObjCharTransfer_Destroy();
     ObjPlttTransfer_Destroy();
-    Heap_Free(*(void **)temp_r4);
+    Heap_Free(temp_r4->unk_0);
     Heap_Free(temp_r4);
     return 1;
 }
@@ -57,11 +58,11 @@ loop_1:
 
 s32 ov97_0221E7F4(void);
 
-s32 ov97_0221E814(BgConfig *);
+void ov97_0221E814(void *);
 
 s32 ov97_0221E834(void);
 
-s32 ov97_0221E864(void *);
+void ov97_0221E864(void *);
 
 void ov97_0221E88C(void *);
 
@@ -82,17 +83,17 @@ extern s32 ov97_0221EC14;
 s32 ov97_0221E700(OverlayManager *arg0) {
     PCStorage *temp_r7_2;
     s32 var_r6;
-    void **temp_r7;
+    PokeathlonReceptionLink *temp_r7;
     Ov97Reception *temp_r0;
-    void *temp_r5;
+    PokeathlonCourseArgs *temp_r5;
 
     temp_r7 = OverlayManager_GetArgs(arg0);
-    temp_r5 = *(void **)temp_r7;
+    temp_r5 = temp_r7->args;
     temp_r0 = OverlayManager_CreateAndGetData(arg0, sizeof(Ov97Reception), HEAP_ID_POKEATHLON);
     memset(temp_r0, 0, sizeof(Ov97Reception));
     temp_r0->unk_0 = BgConfig_Alloc(HEAP_ID_POKEATHLON);
-    temp_r0->unk_2C = (SaveData *) *(SaveData **)temp_r5;
-    temp_r0->unk_30 = (s32) *(s32 *)((u8 *)temp_r7 + 0x84);
+    temp_r0->unk_2C = temp_r5->saveData;
+    temp_r0->unk_30 = (s32) temp_r7->unk_80;
     ov97_0221E7F4();
     temp_r0->unk_8 = sub_020932E0(0x5C, 3, 0x13);
     temp_r0->unk_C = ov97_0221EE84(HEAP_ID_POKEATHLON);
@@ -100,13 +101,13 @@ s32 ov97_0221E700(OverlayManager *arg0) {
     ov97_0221E834();
     ov97_0221E864(temp_r0);
     var_r6 = 0;
-    if (*(s32 *)((u8 *)(*(void **)temp_r7) + 4) == 0) {
+    if (temp_r7->args->mode == 0) {
         var_r6 = 1;
     }
-    temp_r7_2 = SaveArray_PCStorage_Get(*(SaveData **)temp_r5);
-    sub_02093440(temp_r0->unk_8, temp_r0->unk_0, temp_r7_2, SaveArray_Party_Get(*(SaveData **)temp_r5), 0, 0, var_r6, 0x12, &ov97_0221E91C, &ov97_0221E97C, (void *)&temp_r0->unk_10, &ov97_0221EC14, temp_r0);
+    temp_r7_2 = SaveArray_PCStorage_Get(temp_r5->saveData);
+    sub_02093440(temp_r0->unk_8, temp_r0->unk_0, temp_r7_2, SaveArray_Party_Get(temp_r5->saveData), 0, 0, var_r6, 0x12, &ov97_0221E91C, &ov97_0221E97C, (void *)&temp_r0->unk_10, &ov97_0221EC14, temp_r0);
     sub_0203A994(2);
-    ov97_0221EEA4(temp_r0->unk_C, temp_r0->unk_0, (u8) temp_r0->unk_30, *(u8 *)((u8 *)temp_r5 + 0xF));
+    ov97_0221EEA4(temp_r0->unk_C, temp_r0->unk_0, (u8) temp_r0->unk_30, temp_r5->field_F);
     Main_SetVBlankIntrCB(ov97_0221E88C, temp_r0);
     temp_r0->unk_4 = 0;
     ResetAllTextPrinters();

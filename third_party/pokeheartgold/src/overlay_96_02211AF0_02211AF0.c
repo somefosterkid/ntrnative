@@ -10,7 +10,6 @@
 
 void ov96_021E8228(PokeathlonCourseData *, u32, s32, s32, s32);
 
-s32 ov96_021E8324(PokeathlonCourseData *, s32 *);
 
 s32 ov96_021EB144(void *, s32);
 
@@ -18,7 +17,7 @@ s32 ov96_021EB63C(void *arg0, s32 arg1);
 
 s32 ov96_02211F38(PokeathlonCourseData *);
 
-extern s32 ov96_02214618;
+void ov96_02214618(PokeathlonCourseData *);
 
 s32 ov96_02211AF0(PokeathlonCourseData *arg0);
 
@@ -48,7 +47,7 @@ s32 ov96_02211AF0(PokeathlonCourseData *arg0) {
         ov96_021EB63C(var_r6->unk_0, 1);
         ov96_021EB144(var_r6->unk_748, 1);
         ov96_021E65A4(var_r5);
-        ov96_021E8324(var_r5, &ov96_02214618);
+        ov96_021E8324(var_r5, ov96_02214618);
         return 1;
     }
     if (System_GetTouchNew() != 0) {
@@ -63,7 +62,9 @@ s32 ov96_02211AF0(PokeathlonCourseData *arg0) {
     return 0;
 }
 
-s32 ov96_02211DE4(void *, u8 *);
+void ov96_02211DE4(Ov96App_02210C98 *, Ov96App_02210C98_Packet *);
+
+u32 ov96_02213EC4(Ov96App_02210C98_Mover *);
 
 s32 ov96_022124F8(PokeathlonCourseData *);
 
@@ -92,7 +93,7 @@ typedef struct Words9 {
 void ov96_02211B94(PokeathlonCourseData *arg0);
 
 void ov96_02211B94(PokeathlonCourseData *arg0) {
-    u8 *sp10;
+    Ov96App_02210C98_Packet *sp10;
     u8 *spC;
     Ov96App_02210C98_Unit *sp8;
     PokeathlonCourseData *sp4;
@@ -203,3 +204,40 @@ loop_9:
     }
     ov96_02211DE4(temp_r0, sp10);
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_02211DE4(Ov96App_02210C98 *work, Ov96App_02210C98_Packet *packet) {
+    u32 flagsA = 0;
+    u32 flagsB = 0;
+    u32 moverFlags = 0;
+    s32 i;
+    u8 t;
+
+    for (i = 0; i < 12; i++) {
+        Ov96App_02210C98_Unit *unit = &work->unk_5C[i / 3][i % 3];
+
+        packet->unitX[i] = unit->unk_30.x / FX32_ONE;
+        packet->unitY[i] = unit->unk_30.y / FX32_ONE;
+        flagsA += (u8)(unit->unk_5C - 1) << (i * 2);
+        flagsB += (u8)unit->unk_78 << (i * 2);
+    }
+    for (i = 0; i < 2; i++) {
+        Ov96App_02210C98_Mover *mover = &work->unk_62C[i];
+
+        packet->moverX[i] = mover->unk_8.x / FX32_ONE;
+        packet->moverState[i] = ov96_02213EC4(mover);
+        moverFlags += mover->unk_39 << (i * 2);
+    }
+    t = work->unk_73C;
+    packet->unk_1C = flagsA + (moverFlags << 24) + (t << 28);
+    work->unk_73C = (t + 1) % 4;
+    if (work->unk_62C[0].unk_38 == 2) {
+        packet->unk_1C += 0x40000000;
+    }
+    if (work->unk_62C[1].unk_38 != 0) {
+        packet->unk_1C -= 0x80000000;
+    }
+    packet->unk_20 = flagsB;
+    packet->unk_20 = packet->unk_20 + (work->unk_73E << 24) + ((u8)work->unk_6F4[t] << 25);
+}
+#endif

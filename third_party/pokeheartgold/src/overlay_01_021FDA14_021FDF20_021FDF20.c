@@ -622,7 +622,7 @@ enum MapHeaderID {
 };
 
 s32 sub_02023E50(Billboard *, VecFx32 *);
-s32 sub_02023E78(Billboard *, void *);
+void sub_02023E78(Billboard *billboard, const VecFx32 *scale);
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {

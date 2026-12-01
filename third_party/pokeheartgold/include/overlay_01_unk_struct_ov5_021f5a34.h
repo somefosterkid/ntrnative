@@ -14,10 +14,8 @@ typedef struct UnkStruct_ov5_021F5A34 {
     u8 unk_06;
     u8 unk_07;
     struct FieldEffectManager *unk_08;
-    u8 pad_C[0x4];
-    u32 unk_10;
 } UnkStruct_ov5_021F5A34;
 
-// sizeof(UnkStruct_ov5_021F5A34) == 0x14
+// sizeof(UnkStruct_ov5_021F5A34) == 0xc (ov01_021FE590 allocates 12 bytes)
 
 #endif // POKEHEARTGOLD_OVERLAY_01_UNK_STRUCT_OV5_021F5A34_H

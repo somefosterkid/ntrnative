@@ -456,6 +456,8 @@ typedef struct WifiBattleTowerAppState {
     s16 subTimer;
     int timeoutCounter;
     UnkStruct_ov61_0222C3B0 unk_FF8;
+    u32 unk_12C4;
+    struct YesNoPrompt *yesNoPrompt;
 } WifiBattleTowerAppState;
 
 enum WifiBattleTowerLoopState {

@@ -18,14 +18,14 @@
 #include "unk_struct_0209_c194.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov85_021E943C(void);
+void ov85_021E943C(void *);
 #else
 s32 ov85_021E943C();
 #endif
 
 s32 ov85_021E9614(UnkStruct_ov109_021D5140 *arg0, s32 arg1) {
     arg0->unk_4AC0 = 0;
-    ov85_021E943C();
+    ov85_021E943C(arg0);
     return arg1;
 }
 
@@ -76,11 +76,7 @@ int ov85_021E962C(UnkStruct_ov109_021D5140 *param0, int param1) {
     if ((param0->unk_10->unk_38 != sub_02037454()) || (param0->unk_10->unk_38 != ov85_021E9FD0())) {
         param0->unk_4AC0 = 0;
         param0->unk_3B8 = 8;
-#if defined(SDK_PORT) || defined(NONMATCHING)
-        ov85_021E943C();
-#else
         ov85_021E943C(param0);
-#endif
         return param1;
     }
 
@@ -99,10 +95,6 @@ int ov85_021E962C(UnkStruct_ov109_021D5140 *param0, int param1) {
         param0->unk_3B8 = 9;
     }
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-    ov85_021E943C();
-#else
     ov85_021E943C(param0);
-#endif
     return param1;
 }

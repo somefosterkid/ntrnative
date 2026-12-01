@@ -25,9 +25,9 @@ void ov59_0223C138(Ov59JuiceFeedApp *arg0) {
     arg0->taskCount = (u8) (arg0->taskCount + 1);
 }
 
-s32 ov59_0223C3C0(void *, s32);
+s32 ov59_0223C3C0(UnkStruct_ov59_0223C5B0 *, s32);
 
-s32 ov59_0223C3DC(void *);
+s32 ov59_0223C3DC(UnkStruct_ov59_0223C5B0 *);
 
 void ov59_0223C16C(SysTask *arg0, void *arg1) {
     Ov59FadeTask *task = arg1;

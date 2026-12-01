@@ -18,6 +18,7 @@
 #include "constants/heap.h"
 #include "overlay_41_unk_struct_ov22_02258A48.h"
 #include "overlay_41_unk_struct_ov22_0225A428.h"
+#include "overlay_41_unk_struct_ov22_02256BAC.h"
 #include "touch_hitbox_controller.h"
 #include "yes_no_prompt.h"
 #include "overlay_41_unk_struct_ov22_02257964.h"
@@ -306,18 +307,6 @@ typedef struct {
     TouchscreenHitbox unk_6C[5];
 } UnkStruct_ov22_02259D2C;
 
-typedef struct {
-    BgConfig *unk_00;
-    SpriteList *unk_04;
-    SpriteResourceCollection **unk_08;
-    const Options *options;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    UnkStruct_02095C60 *unk_20;
-    NARC *unk_24;
-} UnkStruct_ov22_02256BAC;
 
 void ov41_0224AA08(UnkStruct_ov22_0225A428 *param0, UnkStruct_ov22_02256BAC *param1, int param2);
 

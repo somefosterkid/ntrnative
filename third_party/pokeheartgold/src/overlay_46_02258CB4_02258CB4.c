@@ -16,7 +16,7 @@ void ov46_022592EC(u32 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 
 void ov46_022594E0(u32 *, u32);
 
-void ov46_02258F70();
+void ov46_02258F70(void *);
 
 u32 ov46_02258CB4(OverlayManager *param_1);
 

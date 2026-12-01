@@ -504,7 +504,7 @@ typedef struct FontSpecialCharsContext FontSpecialCharsContext;
 
 typedef struct MsgData MsgData;
 
-String *NewString_ReadMsgData(const MsgData *loader, u32 entryID, u32);
+String *NewString_ReadMsgData(const MsgData *loader, u32 entryID);
 
 typedef u32 TextColor;
 
@@ -520,7 +520,7 @@ void ov08_0221E3A4(BattleParty *battleParty, u32 windowIndex, u32 textID);
 
 void ov08_0221E3A4(BattleParty *battleParty, u32 windowIndex, u32 textID) {
     Window *window = &battleParty->windows[windowIndex];
-    String *string = NewString_ReadMsgData(battleParty->messageLoader, textID, textID);
+    String *string = NewString_ReadMsgData(battleParty->messageLoader, textID);
     u32 stringWidth = FontID_String_GetWidth((enum Font)4, string, 0);
 
     AddTextPrinterParameterizedWithColor(window, (enum Font)4, string, (GetWindowWidth(window) * 8 - stringWidth) / 2, 5, 0xFF, ((TextColor)(((7 & 0xFF) << 16) | ((8 & 0xFF) << 8) | ((9 & 0xFF) << 0))), 0L);

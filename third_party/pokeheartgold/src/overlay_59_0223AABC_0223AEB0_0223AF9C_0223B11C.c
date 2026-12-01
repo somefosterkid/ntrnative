@@ -5,9 +5,9 @@
 
 void ov59_0223BBB0(Ov59JuiceFeedApp *param_1);
 
-s32 ov59_0223B11C(Ov59JuiceFeedApp *arg0, s32 arg1, s32 arg2);
+s32 ov59_0223B11C(Ov59JuiceFeedApp *arg0);
 
-s32 ov59_0223B11C(Ov59JuiceFeedApp *arg0, s32 arg1, s32 arg2) {
+s32 ov59_0223B11C(Ov59JuiceFeedApp *arg0) {
     u16 temp_r1;
     temp_r1 = arg0->subState;
     switch (temp_r1) {

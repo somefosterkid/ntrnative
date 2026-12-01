@@ -14,7 +14,7 @@ void ov96_021E786C(PokeathlonCourseData *param_1, u8 *param_2) {
     u32 uVar8;
 
     puVar6 = (u16 *)(param_2 + (u32)param_1->args->filler_A[2] * 0x2c);
-    uVar2 = *(u16 *)(param_1->fieldData[4].data + 0x52);
+    uVar2 = param_1->laneRecord.unk_52;
     if (uVar2 > puVar6[3]) {
         u16 *puVar3;
         puVar6[3] = uVar2;
@@ -25,7 +25,7 @@ void ov96_021E786C(PokeathlonCourseData *param_1, u8 *param_2) {
         puVar3 = puVar6;
         pPVar7 = param_1;
         do {
-            uVar2 = *(u16 *)(pPVar7->fieldData[4].data + 8);
+            uVar2 = *(u16 *)((u8 *)&pPVar7->laneRecord + 8);
             *(u16 *)puVar3 = uVar2;
             if (999 < uVar2) {
                 *(u16 *)puVar3 = 999;
@@ -99,7 +99,7 @@ void ov96_021E7938(PokeathlonCourseData *param_1, Pokeathlon_RecordsSolo *param_
             j++;
         } while (j < 5);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-        sub[0] = ((u16 *)(param_1->fieldData[4].data + 0x28 + (ov96_021E5F24(param_1) & 0xff) * 8))[i];
+        sub[0] = param_1->laneRecord.unk_28[ov96_021E5F24(param_1) & 0xff][i];
 #else
         sub[0] = *(u16 *)((u8 *)param_1 + (ov96_021E5F24(param_1) & 0xff) * 8 + i * 2 + 0x8d4);
 #endif

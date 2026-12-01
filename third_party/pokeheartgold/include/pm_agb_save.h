@@ -31,6 +31,21 @@ typedef struct PmAgbSave {
     PmAgbRomHeader header;
 } PmAgbSave;
 
+// One 0x1000-byte flash sector as read from the GBA cartridge: payload + footer.
+typedef struct PmAgbSector {
+    u8 data[0xFF4];
+    u16 sectorID;
+    u16 checksum;
+    u32 signature;
+    u32 counter;
+} PmAgbSector;
+
 extern PmAgbSave ov74_0223D33C;
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+// DS: the s32 stored right after the sPmAgbCartridgeSpec pointer word (-1 = none chosen).
+// On LP64 that pointer is 8 bytes, so the bank is a variable of its own.
+extern s32 sPmAgbCartridgeBank;
+#endif
 
 #endif // POKEHEARTGOLD_PM_AGB_SAVE_H

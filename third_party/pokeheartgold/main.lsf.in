@@ -201,6 +201,7 @@ Static main
     Object src/unk_0201010C_0201010C.c
     Object src/unk_0201010C_02010128.c
     Object asm/unk_0201010C_02010148.s
+    Object src/unk_0201010C_02010148.c
     Object src/unk_0201010C_02010184.c
     Object src/unk_0201010C_02010148_02010230_02010230.c
     Object asm/unk_0201010C_02010148_02010230_020F5E44.s
@@ -524,6 +525,7 @@ Static main
     Object src/unk_02023694_020237B0.c
     Object src/unk_02023694_020237EC.c
     Object asm/unk_02023694_0202391C.s
+    Object src/unk_02023694_0202391C.c
     Object src/unk_02023694_02023950.c
     Object asm/unk_02023694_020239D0.s
     Object src/unk_02023694_020239D0_020239D0.c
@@ -804,6 +806,7 @@ Static main
     Object src/unk_02031B0C_02031BD4_020321A0_020322AC.c
     Object src/unk_02031B0C_02031BD4_02032308.c
     Object asm/unk_02031B0C_02031BD4_02032354.s
+    Object src/unk_02031B0C_02031BD4_02032354_02032354.c
     Object src/unk_02031B0C_02031BD4_02032354_020324F4.c
     Object asm/unk_02031B0C_02031BD4_02032354_02032504.s
     Object src/unk_02031B0C_02031BD4_02032354_02032504_02032504.c
@@ -822,6 +825,7 @@ Static main
     Object src/unk_02032844_02032B50.c
     Object src/unk_02032844_02032C84_02032C84.c
     Object asm/unk_02032844_02032C84.s
+    Object src/unk_02032844_02032C84_02032D4C.c
     Object src/unk_02032844_02032E24.c
     Object asm/unk_02032844_02032E9C.s
     Object src/unk_02032844_02032E9C_02032E9C.c
@@ -954,6 +958,7 @@ Static main
     Object src/unk_02035900_02035DA4.c
     Object src/unk_02035900_02035DD8.c
     Object asm/unk_02035900_02035DE0.s
+    Object src/unk_02035900_02035DE0_02035DE0.c
     Object src/unk_02035900_02035DE0_02035E9C.c
     Object src/unk_02035900_02035ED0.c
     Object src/unk_02035900_02035ED8.c
@@ -989,6 +994,7 @@ Static main
     Object src/unk_02035900_0203690C_02036ABC.c
     Object src/unk_02035900_0203690C_02036AD8_02036AD8.c
     Object asm/unk_02035900_0203690C_02036AD8.s
+    Object src/unk_02035900_0203690C_02036AD8_02036BE4.c
     Object src/unk_02035900_0203690C_02036AD8_02036D14.c
     Object src/unk_02035900_0203690C_02036DA0.c
     Object asm/unk_02035900_0203690C_02036E60.s
@@ -1854,6 +1860,7 @@ Static main
     Object src/unk_020755E8_02075D4C_02075E14.c
     Object src/unk_020755E8_02075D4C_02076C90.c
     Object asm/unk_020755E8_02075D4C_02076E64.s
+    Object src/unk_020755E8_02075D4C_02076E64.c
     Object src/unk_020755E8_020771A0.c
     Object asm/unk_020755E8_02077270.s
     Object src/unk_020755E8_02077270_02077270.c
@@ -2209,7 +2216,7 @@ Static main
     Object asm/unk_020932E0_02093594.s
     Object src/unk_020932E0_02093594_02093594.c
     Object src/unk_020932E0_020935E0.c
-    Object asm/unk_020932E0_02093630.s
+    Object src/unk_020932E0_02093630.c
     Object src/unk_020932E0_02093630_0209389C.c
     Object src/unk_020932E0_02093908.c
     Object asm/unk_020932E0_0209396C.s
@@ -2218,6 +2225,7 @@ Static main
     Object src/unk_020932E0_02093A50.c
     Object src/unk_020932E0_02093B84_02093B84.c
     Object asm/unk_020932E0_02093B84.s
+    Object src/unk_020932E0_02093B84_02093E7C.c
     Object src/unk_020932E0_02093B84_02093F84.c
     Object src/unk_020932E0_02093B84_02094004.c
     Object src/unk_020932E0_02094150.c
@@ -2286,6 +2294,7 @@ Static main
     Object src/unk_020957B0_02095A7C_02095B04_02095B04.c
     Object src/unk_020957B0_02095A7C_02095B04_02095B88.c
     Object asm/unk_020957B0_02095A7C_02095B04_02095BF0.s
+    Object src/unk_020957B0_02095A7C_02095B04_02095BF0.c
     Object src/unk_020957B0_02095A7C_02095B04_02095C90.c
     Object asm/unk_020957B0_02095A7C_02095B04_02095CB8.s
     Object src/unk_020957B0_02095A7C_02095B04_02095CB8_02095CB8.c
@@ -3643,6 +3652,7 @@ Overlay field
     Object src/overlay_01_022053EC_022057DC_02205A60_02205A60.c
     Object src/overlay_01_022053EC_022057DC_02205A60_02205AEC.c
     Object asm/overlay_01_022053EC_022057DC_02205A60_02205B14.s
+    Object src/overlay_01_022053EC_022057DC_02205A60_02205B14_port.c
     Object src/overlay_01_022053EC_022057DC_02205A60_02205CF0.c
     Object src/overlay_01_022053EC_022057DC_02205A60_02205D68_02205D68.c
     Object asm/overlay_01_022053EC_022057DC_02205A60_02205D68.s
@@ -5092,6 +5102,7 @@ Overlay OVY_12
     Object src/overlay_12_battle_controller_opponent_02259F30.c
     Object src/overlay_12_battle_controller_opponent_0225A018.c
     Object asm/overlay_12_battle_controller_opponent_0225A07C.s
+    Object src/overlay_12_battle_controller_opponent_0225A07C.c
     Object src/overlay_12_battle_controller_opponent_0225A2A0.c
     Object src/overlay_12_battle_controller_opponent_0225A334.c
     Object asm/overlay_12_battle_controller_opponent_0225A37C.s
@@ -5249,7 +5260,7 @@ Overlay OVY_14
     Object asm/overlay_14_021E6AA0.s
     Object src/overlay_14_021E6AA0_021E6B48.c
     Object src/overlay_14_021E6C0C.c
-    Object asm/overlay_14_021E6CF8.s
+    Object src/overlay_14_021E6CF8.c
     Object src/overlay_14_021E6CF8_021E6F3C.c
     Object asm/overlay_14_021E6CF8_021E7034.s
     Object src/overlay_14_021E6CF8_021E7034_021E7034.c
@@ -9887,6 +9898,7 @@ Overlay OVY_74
     Object asm/overlay_74_thumb.s
     Object src/overlay_74_thumb_02228C84.c
     Object asm/overlay_74_thumb_02228D20.s
+    Object src/overlay_74_asmonly_port.c
     Object src/overlay_74_thumb_02228D20_02228D64.c
     Object src/overlay_74_thumb_02228D20_02228E98.c
     Object asm/overlay_74_thumb_02228D20_02228F14.s
@@ -12602,6 +12614,7 @@ Overlay OVY_96
     Object src/overlay_96_021EB6A8_021EB730_021EB730.c
     Object src/overlay_96_021EBA98.c
     Object asm/overlay_96_021EB6A8_021EBB64.s
+    Object src/overlay_96_021EB6A8_021EBB64_021EBB64.c
     Object src/overlay_96_021EC1B0.c
     Object asm/overlay_96_021EB6A8_021EC2E8.s
     Object src/overlay_96_021EB6A8_021EC2E8_021EC2E8.c
@@ -12705,6 +12718,7 @@ Overlay OVY_96
     Object src/overlay_96_021EEECC_021EEF0C_021EEF0C.c
     Object src/overlay_96_021EEF98.c
     Object asm/overlay_96_021EEFAC.s
+    Object src/overlay_96_021EEFAC.c
     Object src/overlay_96_021EEFAC_021EF05C.c
     Object asm/overlay_96_021EEFAC_021EF094.s
     Object src/overlay_96_021EF094.c
@@ -12715,6 +12729,7 @@ Overlay OVY_96
     Object src/overlay_96_021EF280.c
     Object src/overlay_96_021EF2AC.c
     Object asm/overlay_96_021EF2C0.s
+    Object src/overlay_96_021EF2C0.c
     Object src/overlay_96_021EF2C0_021EF3A8.c
     Object src/overlay_96_021EF2C0_021EF430_021EF430.c
     Object asm/overlay_96_021EF2C0_021EF430.s
@@ -12741,6 +12756,7 @@ Overlay OVY_96
     Object src/overlay_96_021EF610_021EFD08_021EFD08.c
     Object src/overlay_96_021EFD9C.c
     Object asm/overlay_96_021EF610_021F008C.s
+    Object src/overlay_96_021F010C.c
     Object src/overlay_96_021F08E4.c
     Object asm/overlay_96_021F08F4.s
     Object src/overlay_96_021F08F4.c
@@ -12755,6 +12771,7 @@ Overlay OVY_96
     Object src/overlay_96_021F0F04_021F0F04.c
     Object src/overlay_96_021F0F04_021F107C.c
     Object asm/overlay_96_021F0F04_021F1170.s
+    Object src/overlay_96_021F0F04_021F1170_port.c
     Object src/overlay_96_021F0F04_021F208C.c
     Object asm/overlay_96_021F0F04_021F20C4.s
     Object src/overlay_96_021F0F04_021F20C4_021F20C4.c
@@ -12763,6 +12780,7 @@ Overlay OVY_96
     Object src/overlay_96_021F0F04_021F21EC_021F21EC.c
     Object src/overlay_96_021F0F04_021F21EC_021F22FC.c
     Object asm/overlay_96_021F0F04_021F21EC_021F234C.s
+    Object src/overlay_96_021F0F04_021F21EC_021F234C_port.c
     Object src/overlay_96_021F0F04_021F2780.c
     Object asm/overlay_96_021F0F04_021F27B8.s
     Object src/overlay_96_021F0F04_021F27B8_021F27B8.c
@@ -12798,6 +12816,7 @@ Overlay OVY_96
     Object src/overlay_96_021F30F8_021F32FC_021F33E0.c
     Object src/overlay_96_021F30F8_021F3424.c
     Object asm/overlay_96_021F30F8_021F350C.s
+    Object src/overlay_96_021F30F8_021F350C_port.c
     Object src/overlay_96_021F30F8_021F350C_021F380C.c
     Object src/overlay_96_021F30F8_021F350C_021F3888.c
     Object src/overlay_96_021F30F8_021F350C_021F38FC_021F38FC.c
@@ -12850,6 +12869,7 @@ Overlay OVY_96
     Object src/overlay_96_021F3E60_021F4E9C_021F4EF8.c
     Object src/overlay_96_021F3E60_021F4E9C_021F4FD8.c
     Object asm/overlay_96_021F3E60_021F4E9C_021F5018.s
+    Object src/overlay_96_021F5018.c
     Object src/overlay_96_021F54C0.c
     Object asm/overlay_96_021F54D4.s
     Object src/overlay_96_021F54D4_021F553C.c
@@ -13052,6 +13072,7 @@ Overlay OVY_96
     Object src/overlay_96_021FC630_021FC698_021FC6EC.c
     Object src/overlay_96_021FC630_021FC758.c
     Object asm/overlay_96_021FC630_021FC768.s
+    Object src/overlay_96_021FC768.c
     Object src/overlay_96_021FCD74.c
     Object asm/overlay_96_021FCD84.s
     Object src/overlay_96_021FCD84_021FCD84.c
@@ -13065,6 +13086,7 @@ Overlay OVY_96
     Object src/overlay_96_021FD2E0.c
     Object src/overlay_96_021FD128_021FD46C_021FD46C.c
     Object asm/overlay_96_021FD128_021FD46C.s
+    Object src/overlay_96_021FD128_021FD46C.c
     Object src/overlay_96_021FD128_021FD46C_021FDA30.c
     Object src/overlay_96_021FD128_021FD46C_021FDB64.c
     Object asm/overlay_96_021FD128_021FD46C_021FDC7C.s
@@ -13072,14 +13094,17 @@ Overlay OVY_96
     Object src/overlay_96_021FD128_021FD46C_021FDC7C_021FDE08.c
     Object src/overlay_96_021FD128_021FDE6C.c
     Object asm/overlay_96_021FD128_021FDE7C.s
+    Object src/overlay_96_021FD128_021FDE7C.c
     Object src/overlay_96_021FD128_021FDE7C_021FE538.c
     Object asm/overlay_96_021FD128_021FDE7C_021FE550.s
+    Object src/overlay_96_021FD128_021FDE7C_021FE550_021FE550.c
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEAEC.c
     Object asm/overlay_96_021FD128_021FDE7C_021FE550_021FEBF0.s
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEBF0_021FEBF0.c
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FED3C.c
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEE60.c
     Object asm/overlay_96_021FD128_021FDE7C_021FE550_021FEECC.s
+    Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEECC.c
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEECC_021FEFE8.c
     Object src/overlay_96_021FD128_021FDE7C_021FE550_021FEECC_021FF0BC.c
     Object asm/overlay_96_021FD128_021FDE7C_021FE550_021FEECC_021FF1E0.s
@@ -13116,6 +13141,7 @@ Overlay OVY_96
     Object src/overlay_96_02200E80_02200E80.c
     Object src/overlay_96_02200E80_02200EEC.c
     Object asm/overlay_96_02200E80_02200F84.s
+    Object src/overlay_96_02200E80_02200F84.c
     Object src/overlay_96_0220144C.c
     Object src/overlay_96_02200E80_0220146C_022014A4.c
     Object asm/overlay_96_02200E80_0220146C.s
@@ -13136,6 +13162,7 @@ Overlay OVY_96
     Object src/overlay_96_02201EF0_022021D4_02202738.c
     Object src/overlay_96_02201EF0_022021D4_022028BC.c
     Object asm/overlay_96_02201EF0_022021D4_02202958.s
+    Object src/overlay_96_02201EF0_022021D4_02202958_02202958.c
     Object src/overlay_96_02201EF0_022021D4_022031A8.c
     Object src/overlay_96_0220329C.c
     Object asm/overlay_96_02203310.s
@@ -13179,6 +13206,7 @@ Overlay OVY_96
     Object src/overlay_96_022044A0_022044A0.c
     Object src/overlay_96_022044A0_0220472C.c
     Object asm/overlay_96_022044A0_022047EC.s
+    Object src/overlay_96_022044A0_022047EC.c
     Object src/overlay_96_02204DE8.c
     Object asm/overlay_96_02204DF8.s
     Object src/overlay_96_02204DF8.c
@@ -13192,6 +13220,7 @@ Overlay OVY_96
     Object src/overlay_96_02204F20_0220549C.c
     Object src/overlay_96_02204F20_02205520_02205520.c
     Object asm/overlay_96_02204F20_02205520.s
+    Object src/overlay_96_02204F20_02205520_022055AC.c
     Object src/overlay_96_02204F20_02205520_02205AFC.c
     Object src/overlay_96_02204F20_02205520_02205C94.c
     Object src/overlay_96_02205D30.c
@@ -13199,6 +13228,7 @@ Overlay OVY_96
     Object src/overlay_96_02204F20_02205DD4_02205E30.c
     Object src/overlay_96_02204F20_02205DD4_02206368.c
     Object asm/overlay_96_02204F20_02205DD4_02206380.s
+    Object src/overlay_96_02204F20_02205DD4_02206380_02206380.c
     Object src/overlay_96_02204F20_02205DD4_02206380_02206A24.c
     Object asm/overlay_96_02204F20_02205DD4_02206380_02206B80.s
     Object src/overlay_96_02204F20_02205DD4_02206380_02206B80_02206B80.c
@@ -13253,6 +13283,7 @@ Overlay OVY_96
     Object src/overlay_96_02208A4C.c
     Object src/overlay_96_02208AF0_02208AF0.c
     Object asm/overlay_96_02208AF0.s
+    Object src/overlay_96_02208AF0_02208BB8.c
     Object src/overlay_96_02208AF0_02208FB8.c
     Object asm/overlay_96_02208AF0_02208FF0.s
     Object src/overlay_96_02208AF0_02208FF0_02208FF0.c
@@ -13305,6 +13336,7 @@ Overlay OVY_96
     Object src/overlay_96_02209F8C_0220A87C_0220A87C.c
     Object src/overlay_96_02209F8C_0220A8CC.c
     Object asm/overlay_96_02209F8C_0220A910.s
+    Object src/overlay_96_02209F8C_0220A910_0220AAEC.c
     Object src/overlay_96_02209F8C_0220AD34.c
     Object asm/overlay_96_02209F8C_0220AD64.s
     Object src/overlay_96_02209F8C_0220AD64_0220AD64.c
@@ -13449,6 +13481,7 @@ Overlay OVY_96
     Object src/overlay_96_0220F378.c
     Object src/overlay_96_0220F3FC_0220F3FC.c
     Object asm/overlay_96_0220F3FC.s
+    Object src/overlay_96_0220F3FC_0220F4A0.c
     Object src/overlay_96_0220F3FC_0220F710.c
     Object src/overlay_96_0220F3FC_0220F8C8_0220F8C8.c
     Object asm/overlay_96_0220F3FC_0220F8C8.s
@@ -13497,6 +13530,7 @@ Overlay OVY_96
     Object src/overlay_96_02210858_0221090C_02210BD0.c
     Object src/overlay_96_02210858_0221090C_02210C48.c
     Object asm/overlay_96_02210858_0221090C_02210C98.s
+    Object src/overlay_96_02210C98.c
     Object src/overlay_96_02211650.c
     Object asm/overlay_96_02211660.s
     Object src/overlay_96_02211660_022116C8.c
@@ -13508,9 +13542,12 @@ Overlay OVY_96
     Object src/overlay_96_02211A24.c
     Object src/overlay_96_02211AF0_02211AF0.c
     Object asm/overlay_96_02211AF0.s
+    Object src/overlay_96_02211AF0_02211F38.c
     Object src/overlay_96_02211AF0_0221236C.c
     Object src/overlay_96_02211AF0_022123B0_022123B0.c
     Object asm/overlay_96_02211AF0_022123B0.s
+    Object src/overlay_96_02211AF0_022123B0_022124F8.c
+    Object src/overlay_96_02211AF0_022123B0_022127F4.c
     Object src/overlay_96_02211AF0_022123B0_02212B94.c
     Object asm/overlay_96_02211AF0_022123B0_02212F0C.s
     Object src/overlay_96_02211AF0_022123B0_02212F0C_02212F0C.c
@@ -13532,6 +13569,7 @@ Overlay OVY_96
     Object src/overlay_96_0221362C_0221362C.c
     Object src/overlay_96_022136A4.c
     Object asm/overlay_96_02213728.s
+    Object src/overlay_96_02213728.c
     Object src/overlay_96_02213728_02213D00.c
     Object asm/overlay_96_02213728_02213D2C.s
     Object src/overlay_96_02213728_02213D2C_02213D2C.c
@@ -13627,6 +13665,7 @@ Overlay OVY_96
     Object src/overlay_96_02216AA4_02216AA4.c
     Object src/overlay_96_02216C00.c
     Object asm/overlay_96_02216C38.s
+    Object src/overlay_96_02216C38_pc.c
     Object src/overlay_96_02216C38_02217544.c
     Object asm/overlay_96_02216C38_0221768C.s
     Object src/overlay_96_02216C38_0221768C_0221768C.c
@@ -13709,6 +13748,7 @@ Overlay OVY_96
     Object src/overlay_96_02219F20.c
     Object src/overlay_96_02219FDC.c
     Object asm/overlay_96_0221A08C.s
+    Object src/overlay_96_0221A08C_0221A08C.c
     Object src/overlay_96_0221A08C_0221A314.c
     Object src/overlay_96_0221A3AC.c
     Object asm/overlay_96_0221A56C.s
@@ -13954,6 +13994,7 @@ Overlay OVY_99
     Object src/overlay_99_021E7150_021E9038_021E9038.c
     Object src/overlay_99_021E7150_021E9038_021E90F4.c
     Object asm/overlay_99_021E7150_021E9038.s
+    Object src/overlay_99_021E7150_021E9038_021E92EC_port.c
     Object src/overlay_99_021E7150_021E93DC.c
     Object asm/overlay_99_021E7150_021E9430.s
     Object src/overlay_99_021E7150_021E9430_021E9430.c
@@ -14766,6 +14807,7 @@ Overlay OVY_112
     Object src/overlay_112_021E5A68_021E5A84_021E5AD0_O2.c
     Object src/overlay_112_021E5A68_021E5A84_021E5B28_O2.c
     Object asm/overlay_112_021E5A68_021E5A84_021E5B98.s
+    Object src/overlay_112_021E5A68_021E5A84_021E5B98_port.c
     Object src/overlay_112_021E5A68_021E5D38.c
     Object asm/overlay_112_021E5A68_021E5D8C.s
     Object src/overlay_112_021E5D8C.c
@@ -14778,6 +14820,7 @@ Overlay OVY_112
     Object src/overlay_112_021E5A68_021E5EEC_021E6004.c
     Object src/overlay_112_021E5A68_021E6134.c
     Object asm/overlay_112_021E5A68_021E6164.s
+    Object src/overlay_112_021E5A68_021E6164_port.c
     Object src/overlay_112_021E5A68_021E6164_021E6A6C.c
     Object src/overlay_112_021E5A68_021E6BDC.c
     Object asm/overlay_112_021E5A68_021E6BF8.s
@@ -14814,6 +14857,7 @@ Overlay OVY_112
     Object src/overlay_112_021E7670_021E8B74_021E8B74.c
     Object src/overlay_112_021E7670_021E8B74_021E8C5C.c
     Object asm/overlay_112_021E7670_021E8B74_021E8CB8.s
+    Object src/overlay_112_021E7670_021E8B74_021E8CB8_port.c
     Object src/overlay_112_021E7670_021E90FC.c
     Object asm/overlay_112_021E7670_021E9148.s
     Object src/overlay_112_021E7670_021E9148_021E9148.c
@@ -14975,6 +15019,7 @@ Overlay OVY_112
     Object src/overlay_112_021EE628_021EE688.c
     Object src/overlay_112_021EE6AC.c
     Object asm/overlay_112_021EE6B0.s
+    Object src/overlay_112_021EE6B0_port.c
     Object src/overlay_112_021EE6B0_021EE8BC.c
     Object asm/overlay_112_021EE6B0_021EE920.s
     Object src/overlay_112_021EE6B0_021EE920_021EE920.c
@@ -15056,11 +15101,13 @@ Overlay OVY_112
     Object src/overlay_112_021F0DF4_021F0E14.c
     Object src/overlay_112_021F0DF4_021F0E60_021F0E60.c
     Object asm/overlay_112_021F0DF4_021F0E60.s
+    Object src/overlay_112_021F0DF4_021F0E60_port.c
     Object src/overlay_112_021F0DF4_021F0E60_021F0EFC.c
     Object src/overlay_112_021F0DF4_021F0F48.c
     Object asm/overlay_112_021F0DF4_021F0F60.s
     Object src/overlay_112_021F0F60.c
     Object asm/overlay_112_021F0DF4_021F0F90.s
+    Object src/overlay_112_021F0DF4_021F0F90_port.c
     Object src/overlay_112_021F0DF4_021F0F90_021F1288.c
     Object src/overlay_112_021F0DF4_021F0F90_021F1324.c
     Object asm/overlay_112_021F0DF4_021F0F90_021F135C.s
@@ -15092,6 +15139,7 @@ Overlay OVY_112
     Object src/overlay_112_021F1DC0.c
     Object src/overlay_112_021F0DF4_021F2000_021F2000.c
     Object asm/overlay_112_021F0DF4_021F2000.s
+    Object src/overlay_112_021F0DF4_021F2000_port.c
     Object src/overlay_112_021F0DF4_021F2000_021F2204.c
     Object src/overlay_112_021F0DF4_021F22B0.c
     Object asm/overlay_112_021F0DF4_021F22D0.s
@@ -15226,6 +15274,7 @@ Overlay OVY_117
     Object src/overlay_117_0225F420.c
     Object src/overlay_117_0225F470.c
     Object asm/overlay_117_0225F524.s
+    Object src/overlay_117_0225F524.c
 }
 
 Overlay OVY_118

@@ -7,6 +7,7 @@
 #include "overlay_40_unk_struct_ov62_0223118c.h"
 #include "overlay_40_unk_struct_0208_c06_c.h"
 #include "overlay_40_unk_struct_ov62_022312b0.h"
+#include "overlay_39_thumb.h"
 
 struct BgConfig;
 
@@ -784,12 +785,6 @@ UnkStruct_ov22_0225B1BC *ov41_0224B530(const UnkStruct_ov22_0225AF8C *param0, co
 void ov41_0224B554(UnkStruct_ov22_0225B1BC *param0);
 
 void ov41_0224B5D0(UnkStruct_ov22_0225B1BC *param0, BOOL param1);
-
-#if defined(SDK_PORT) || defined(NONMATCHING)
-SysTask *ov39_02227080(const UnkStruct_ov61_0222AE80 *param0, DressUpPhoto *photo);
-#else
-void ov39_02227080(const UnkStruct_ov61_0222AE80 *param0, DressUpPhoto *photo);
-#endif
 
 typedef struct {
     UnkStruct_ov61_0222AFC0 unk_00;

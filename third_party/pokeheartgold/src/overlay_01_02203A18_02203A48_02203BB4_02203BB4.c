@@ -16,7 +16,7 @@ extern void *sub_02020888(void *model, u8 index);
 
 extern u32 sub_02020910(void *model, u32 index);
 
-extern u32 sub_020209AC(void *model, u32 index);
+extern int sub_020209AC(void *model, u32 index);
 
 extern const u32 ov01_02209544[14][2];
 

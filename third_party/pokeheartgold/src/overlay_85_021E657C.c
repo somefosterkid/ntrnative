@@ -54,14 +54,14 @@ int ov85_021E657C(UnkStruct_ov109_021D0F70 *param0) {
     return 0;
 }
 
-void ov85_021E7194(u32 *, u32);
+void ov85_021E7194(UnkStruct_ov109_021D0F70 *, u32);
 
-u32 ov85_021E6594(u32 *param_1) {
-    GameStats_Inc(*(GameStats **)(param_1[0x33] + 0x28), 0x78);
-    GameStats_AddScore(*(GameStats **)(param_1[0x33] + 0x28), 0x22);
+u32 ov85_021E6594(UnkStruct_ov109_021D0F70 *param_1) {
+    GameStats_Inc(param_1->unk_CC->unk_14.records, 0x78);
+    GameStats_AddScore(param_1->unk_CC->unk_14.records, 0x22);
     ov85_021E7194(param_1, 0xb);
     sub_02037AC0(0xca);
-    ((u8 *)&gSystem)[0x6c] = 1;
-    *param_1 = 0x2c;
+    gSystem.softResetDisabled = 1;
+    param_1->unk_00 = 0x2c;
     return 0;
 }

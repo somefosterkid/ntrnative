@@ -2,27 +2,13 @@
 
 #include "bg_window.h"
 #include "overlay_80_0223AC24.h"
+#include "linear_interpolation_task.h"
+#include "overlay_01_unk_struct_ov5_021de6bc.h"
 
 static void ov80_0223AED4(Window *param0, s32 param1, s32 param2, s32 param3, s32 param4, u8 param5);
 
 static void ov80_0223AED4(Window *param0, s32 param1, s32 param2, s32 param3, s32 param4, u8 param5);
 
-typedef struct LinearInterpolationTaskS32 {
-    int currentValue;
-    int startValue;
-    int delta;
-    int currentStep;
-    int numSteps;
-} LinearInterpolationTaskS32;
-typedef struct UnkStruct_ov5_021DE6BC {
-    LinearInterpolationTaskS32 unk_00;
-    LinearInterpolationTaskS32 unk_14;
-    Window *unk_28;
-    u8 unk_2C;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 unk_2F;
-} UnkStruct_ov5_021DE6BC;
 void ov80_0223ADB8(LinearInterpolationTaskS32 *task, int start, int end, int numSteps);
 BOOL ov80_0223ADC8(LinearInterpolationTaskS32 *task);
 

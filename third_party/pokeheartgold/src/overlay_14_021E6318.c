@@ -9,7 +9,7 @@ struct UnkStruct_ov14_boxapp;
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
 
-s32 ov14_021E62C8(void *, void *);
+void ov14_021E62C8(UnkStruct_ov14_boxapp *, MoveEntry *);
 
 s32 ov14_021E6100(void *, u32, s32);
 s32 ov14_021E6464(struct UnkStruct_ov14_boxapp *arg0, s32 arg1);
@@ -18,8 +18,8 @@ s32 ov14_021F4A20(void *, u32);
 s32 ov14_021F4958(void *, u32);
 s32 ov14_021E6070(void *, u32, s32, void *);
 void ov14_021E611C(struct UnkStruct_ov14_boxapp *, MoveEntry *, MoveEntry *);
-s32 ov14_021E61BC(void *, void *);
-s32 ov14_021E6210(void *, void *);
+s32 ov14_021E61BC(UnkStruct_ov14_boxapp *, MoveEntry *);
+s32 ov14_021E6210(UnkStruct_ov14_boxapp *, MoveEntry *);
 void ov14_021E637C(struct UnkStruct_ov14_boxapp *arg0);
 
 static void ov14_021E6318(struct UnkStruct_ov14_boxapp *arg0, MoveEntry *arg1);
@@ -53,7 +53,7 @@ void ov14_021E637C(UnkStruct_ov14_boxapp *arg0) {
             ov14_021E6464(arg0, to);
             v1 = v2->from;
             if (v1 < 0x1EU) {
-                ov14_021E62C8(arg0, v2);
+                ov14_021E62C8(arg0, &v2->e[0]);
                 return;
             }
             ov14_021E6318(arg0, &v2->e[v1 - 0x1E]);
@@ -83,7 +83,7 @@ void ov14_021E637C(UnkStruct_ov14_boxapp *arg0) {
             return;
         }
         if ((u32)(to - 0x1E) < (u32)v0) {
-            ov14_021E6210(arg0, v2);
+            ov14_021E6210(arg0, &v2->e[0]);
             return;
         }
         ov14_021E627C(arg0, &v2->e[from - 0x1E]);

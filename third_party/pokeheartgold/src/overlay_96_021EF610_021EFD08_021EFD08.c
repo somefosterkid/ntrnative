@@ -21,21 +21,21 @@ void ov96_021EFD08(PokeathlonCourseData *arg0);
 
 void ov96_021EFD08(PokeathlonCourseData *arg0) {
     s32 temp_r0_2;
-    void *temp_r0;
+    UnkStruct_ov96_021EF610 *temp_r0;
 
     temp_r0 = PokeathlonCourse_GetHeapAllocPtr4(arg0);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 0U);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 2U);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 4U);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 5U);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 6U);
-    BgClearTilemapBufferAndCommit(*((BgConfig **)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_4), 7U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 0U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 2U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 4U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 5U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 6U);
+    BgClearTilemapBufferAndCommit(temp_r0->unk_4, 7U);
     ov96_021EF98C(temp_r0);
-    temp_r0_2 = *((s32 *)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_18);
+    temp_r0_2 = temp_r0->unk_18;
     switch (temp_r0_2) {
     case 1:
         ov96_021EFB58(temp_r0);
-        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, *((enum HeapID *)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_C));
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, 0x7FFFU, 4, 1, temp_r0->unk_C);
         break;
     case 2:
         ov96_021EFC10(temp_r0);
@@ -47,5 +47,5 @@ void ov96_021EFD08(PokeathlonCourseData *arg0) {
         GF_AssertFail();
         break;
     }
-    PokeathlonCourse_SetStateField07(arg0, *((s32 *)&((UnkStruct_ov96_021EF610 *)temp_r0)->unk_18));
+    PokeathlonCourse_SetStateField07(arg0, temp_r0->unk_18);
 }

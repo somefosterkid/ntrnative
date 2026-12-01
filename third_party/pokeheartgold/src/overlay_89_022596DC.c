@@ -248,7 +248,7 @@ struct UnkStruct_ov113_0225DBCC_t {
     int unk_190;
     UnkStruct_ov113_0225EB20 unk_194;
     UnkStruct_ov113_02260818 unk_8D8[6];
-    u8 unk_920;
+    s8 unk_920;
     u8 unk_921;
     u8 pad_922[2];
     ManagedSprite *unk_924[6];

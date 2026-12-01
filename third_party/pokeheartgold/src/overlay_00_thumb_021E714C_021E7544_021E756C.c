@@ -3,10 +3,9 @@
 #include <vct.h>
 
 #include "overlay_00_thumb.h"
+#include "voice_chat.h"
 
 void ov00_021E7638(VCTSession *);
-
-extern u8 _0221A684;
 
 void ov00_021E756C(u32 param_1, u32 param_2, VCTSession *param_3);
 
@@ -15,12 +14,12 @@ void ov00_021E756C(u32 param_1, u32 param_2, VCTSession *param_3) {
 
     switch (param_2) {
     case 1:
-        if (*(s32 *)(((u8 **)&_0221A684)[1] + 0x1a54) != 0) {
+        if (_0221A684.manager->session != NULL) {
             VCT_Response(param_3, VCT_RESPONSE_BUSY_HERE);
             VCT_DeleteSession(param_3);
             return;
         }
-        *(VCTSession **)(((u8 **)&_0221A684)[1] + 0x1a54) = param_3;
+        _0221A684.manager->session = param_3;
         return;
     case 8:
         VCT_Response(param_3, VCT_RESPONSE_OK);
@@ -36,13 +35,13 @@ void ov00_021E756C(u32 param_1, u32 param_2, VCTSession *param_3) {
         ov00_021E7638(param_3);
         return;
     case 7:
-        if (param_3->mode != *(s32 *)(((u8 **)&_0221A684)[1] + 0x19e8)) {
+        if (param_3->mode != _0221A684.manager->mode) {
             ov00_021E7638(param_3);
             return;
         }
         iVar1 = VCT_StartStreaming(param_3);
         if (iVar1 != 0) {
-            *(u32 *)(((u8 **)&_0221A684)[1] + 0x19ec) = 2;
+            _0221A684.manager->state = VOICE_CHAT_STATE_CONNECTED;
             return;
         }
         break;

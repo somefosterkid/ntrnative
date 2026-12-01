@@ -89,7 +89,7 @@ void ov49_02258EEC(UnkStruct_ov70_0225CA20 *param0, UnkStruct_ov70_0225CC54 *par
 UnkStruct_ov70_0225CC54 *ov49_02258D70(UnkStruct_ov70_0225CA20 *param0, u32 param1);
 s32 ov42_02228188(const UnkStruct_ov63_0222BEC0 *param0, int param1);
 const UnkStruct_ov63_0222BEC0 *ov42_022283BC(const UnkStruct_ov63_0222BEC0 *param0, const UnkStruct_ov63_0222BE18 *param1, int param2);
-void ov45_022308B8(UnkStruct_ov66_02234548 *param0);
+u32 ov45_022308B8(UnkStruct_ov66_02234548 *param0);
 typedef struct {
     s16 unk_00;
     s16 unk_02;
@@ -100,7 +100,7 @@ UnkStruct_ov63_0222CC3C ov42_022282E8(const UnkStruct_ov63_0222BEC0 *param0);
 BOOL ov49_02258F38(const UnkStruct_ov70_0225CC54 *param0);
 int ov49_02258F3C(const UnkStruct_ov70_0225CC54 *param0);
 UnkStruct_ov70_0225CC54 *ov49_02258F40(UnkStruct_ov70_0225CA20 *param0, const UnkStruct_ov70_0225CC54 *param1);
-void ov49_02258F70(UnkStruct_ov70_0225CA20 *param0);
+u32 ov49_02258F70(UnkStruct_ov70_0225CA20 *param0);
 const UnkStruct_ov70_0225CC54 *ov49_02258F7C(const UnkStruct_ov70_0225CA20 *param0, u16 param1, u16 param2);
 BOOL ov49_02258FDC(const UnkStruct_ov70_0225CC54 *param0, u16 param1, u16 param2);
 
@@ -144,8 +144,8 @@ UnkStruct_ov70_0225CC54 *ov49_02258F40(UnkStruct_ov70_0225CA20 *param0, const Un
     return ov49_02258D70(param0, v2);
 }
 
-void ov49_02258F70(UnkStruct_ov70_0225CA20 *param0) {
-    ov45_022308B8(param0->unk_04);
+u32 ov49_02258F70(UnkStruct_ov70_0225CA20 *param0) {
+    return ov45_022308B8(param0->unk_04);
 }
 
 const UnkStruct_ov70_0225CC54 *ov49_02258F7C(const UnkStruct_ov70_0225CA20 *param0, u16 param1, u16 param2) {

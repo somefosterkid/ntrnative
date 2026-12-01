@@ -15,9 +15,9 @@ void ov102_021EB29C(Ov102App_021EB1E0 *param_1) {
     Window *window;
     s32 iVar2;
 
-    bgConfig = ov102_021EA268(param_1->unk_0);
-    if (param_1->unk_C != NULL) {
-        Sprite_Delete(param_1->unk_C);
+    bgConfig = ov102_021EA268(param_1->unk_0.unk_00);
+    if (param_1->unk_0.unk_0C != NULL) {
+        Sprite_Delete(param_1->unk_0.unk_0C);
     }
     iVar2 = 0;
     window = param_1->unk_24;

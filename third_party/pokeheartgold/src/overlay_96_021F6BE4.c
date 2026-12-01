@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #include "constants/heap.h"
 
@@ -12,15 +13,10 @@ void ov96_021F6B50(s32 param_1, s32 param_2, s32 *param_3);
 void ov96_021F6BE4(UnkStruct_ov96_021F5018 *param_1, s32 param_2, u8 param_3, s32 param_4);
 
 Sprite *ov96_021EA634(void *, SpriteList *, s32, enum HeapID);
-void *ov96_021EB3E4(enum HeapID *, s32, s32, u8, u8);
-void ov96_021EB52C(void *, s32, s32);
-void ov96_021EB564(void *, s32);
-SpriteList *ov96_021EB5E8(enum HeapID *);
-void ov96_021EB630(void *, s32);
-void ov96_021F74D0(UnkStruct_ov96_021F74A4 *, enum HeapID *, s32);
+void ov96_021F74D0(UnkStruct_ov96_021F74A4 *, Ov96SpriteMgr *, s32);
 extern u8 ov96_0221C0B0[2];
 extern u8 ov96_0221C0B4[2];
-void ov96_021F6C5C(UnkStruct_ov96_021F5018 *arg0, enum HeapID *arg1);
+void ov96_021F6C5C(UnkStruct_ov96_021F5018 *arg0, Ov96SpriteMgr *arg1);
 
 void ov96_021F6BE4(UnkStruct_ov96_021F5018 *param_1, s32 param_2, u8 param_3, s32 param_4) {
     s32 i;
@@ -34,17 +30,13 @@ void ov96_021F6BE4(UnkStruct_ov96_021F5018 *param_1, s32 param_2, u8 param_3, s3
     ov96_021F6B50(param_3, row[param_3], row);
 }
 
-void ov96_021EB2BC(enum HeapID *param_1, NarcId param_2, s32 param_3, s32 param_4, s32 param_5);
 
-void ov96_021EB2F4(enum HeapID *param_1, NarcId param_2, s32 param_3, s32 param_4, s32 param_5, u8 param_6);
 
-void ov96_021EB334(enum HeapID *param_1, NarcId param_2, s32 param_3, s32 param_4);
 
-void ov96_021EB36C(enum HeapID *param_1, NarcId param_2, s32 param_3, s32 param_4);
 
-void ov96_021F6C18(enum HeapID *param_1);
+void ov96_021F6C18(Ov96SpriteMgr *param_1);
 
-void ov96_021F6C18(enum HeapID *param_1) {
+void ov96_021F6C18(Ov96SpriteMgr *param_1) {
     ov96_021EB2BC(param_1, NARC_a_1_6_8, 3, 0x65, 3);
     ov96_021EB2F4(param_1, NARC_a_1_6_8, 0, 0x65, 3, 4);
     ov96_021EB334(param_1, NARC_a_1_6_8, 2, 0x65);
@@ -52,10 +44,10 @@ void ov96_021F6C18(enum HeapID *param_1) {
     return;
 }
 
-void ov96_021F6C5C(UnkStruct_ov96_021F5018 *arg0, enum HeapID *arg1) {
+void ov96_021F6C5C(UnkStruct_ov96_021F5018 *arg0, Ov96SpriteMgr *arg1) {
     VecFx32 vec;
     s32 i;
-    void *set;
+    struct Ov96Obj *set;
 
     ov96_021F74D0(arg0->unk_8C, arg1, 2);
     set = ov96_021EB3E4(arg1, 1, 3, 0x65, 3);

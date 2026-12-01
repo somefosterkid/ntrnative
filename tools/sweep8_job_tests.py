@@ -29,6 +29,13 @@ class Maps(unittest.TestCase):
         self.assertIn('--maps 271-700 ', lines[1])
         self.assertIn('--game soulsilver', lines[1])
 
+    def test_shard_goes_to_the_app_steps(self):
+        lines = dry('--shard', '2/3', 'hgS2', 'apps_hg', 'apps_ss', 'apps2_hg')
+        for l in lines:
+            self.assertIn('--shard 2/3 ', l)
+        self.assertNotIn('--shard', dry('n', 'apps_hg')[0])
+        self.assertIn('--maps 0-9 ', dry('--shard', '1/2', '--maps', '0-9', 'n', 'maps_hg')[0])
+
     def test_other_steps_unchanged(self):
         self.assertIn('hg_battle_sweep.py --pass B', dry('--maps', '0-9', 'n', 'battleB_hg')[0])
 

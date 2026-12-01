@@ -67,8 +67,51 @@ own pair, identity's too: identity's pairs, the live pairing's rules, could not 
 | V_NONE / V_TWICE | (--oracle) a thing in both keyframes drawn 0 / 2 times in the in-betweens (the oracle's identity, else the form-change proxy: one palette, 2026-11-26) | the maintainer's "never both, never neither" |
 | V_STALE | (--oracle) a kept list whose texture or palette bytes differ between OLD's and KEY's VRAM; M4: also a pair drawn with OLD's texture state ("state") | drawn with the wrong image |
 | P_NONE / P_TWICE / P_CROSS | (--oracle) per palette, sprite-like quads on KEY's screen (OLD's moved there by ref, 2026-11-26) that no tag decides (g5): drawn fewer / more times than each keyframe has; paired across palettes | vanish / double / a sprite blended from an effect's place |
+| V_JUMP | (--oracle) a live pair of a KEY list the oracle calls new and an OLD list it calls gone, in view in one of them, more than LIMIT (48 px) off the camera's motion there (2026-11-27) | one thing gliding into another across the screen (Striaton's house culled at the right edge and its twin drawn at the bottom: the house drawn mid-screen, Run 4x) |
 
 ## Findings
+
+2026-11-28 (townfix, scratch/townfix/NOTES.md; branch townfix): the townload review's follow-ups.
+- Pictures (scratch/townfix/pics: vcore_interp --f .5, GROUPCAM 0 vs 1): the old rule's V_JUMP sites are swaps. ss-cherry-run4 11015
+  (strides 2 and 4): the house entering at the right edge was paired with the one leaving at the left and drawn a second time over the
+  middle house; pt-r202 7589 (stride 4): a building piece crossed the top of the screen. The new rule draws them entering and leaving
+  with the world's motion at the edges (the new C_EDGE: the left edge's house kept leaving). Every C_EDGE / C_NEW / AL_ event that moves
+  between the rules in the three plays (all events printed, also those under 1 px) falls on a V_JUMP keyframe.
+- The camera test now counts a unique pair the tags decide as not explained (one thing moved by D: n == the bin's uniq), skips a bin a
+  chosen D already fits (it only adds its projections to that one), and is the windows' clip_motion (strict: the same projection
+  only) and seen_moved plus the hull. The sweep (71 plays, strides 1 / 2 / 4) is byte-identical to 60e85ea8f's; GROUPCAM 0 -> 1 moves
+  the same events as there. t22 pins both directions, the hull and the tagged witness (each fails when its rule is broken).
+- The ORACLE line counts camskip (bins step 2's camera test left; with --pairs the ORC line of the keyframe too). Over the set it fires
+  at the three V_JUMP keyframes and on nearly every keyframe of town-lab (197), cherry-door-east / -west (118 / 99), hg-r30, ss-r30,
+  ss-run-toggle (about 41), b2-docks / w2-docks (9 at stride 2): there on groups whose lists are off the screen in both frames (two or
+  three lists of one matrix whose place moves with the camera but whose D is not the camera's: a turn), where the test is always
+  true; no class moves with GROUPCAM there.
+- Cost: vcore_ipsweep --time (the live pairing of a keyframe pair), GROUPCAM 0 vs 1: the same within noise (striaton-run4x about 90 us,
+  ss-cherry-run4 74, pt-r202 132).
+- Two ways a real group can still be dropped, not closed (no play has either): (a) a thing entering at an edge faster than 12 units a
+  keyframe pair, off the screen in OLD by more than its own motion and the camera's but less than both together: it is drawn entering
+  with the world's motion (off by about half its own motion at f .5 at the edge; no pop). Telling it from a swap needs its motion in
+  the pair before (history: not in). (b) a group whose unique lists are off the screen in both frames while copies of it are visible (a
+  train leaving with its engine past the edge): the copies lose the D (rule 3) and go to rule 4 or the rest. camskip shows such groups
+  are common (above), with no copies seen so far. Neither guard is cheap: "no skip when a copy candidate of the bin has both lists
+  seen" turns the fix off at Striaton (the ground's one-tile grid of copies votes for every whole-tile D, the swap's included), and "a
+  pair off the screen in both frames is no evidence" lets a swap of twins drawn just past opposite edges cross the screen at f .5
+  (the game draws models a little past the edges: Striaton's twin was off the screen in KEY).
+
+2026-11-27 (townload, scratch/townload/NOTES.md; branch townload): a house drawn mid-screen for one frame at Run 4x (the test phone,
+Black, Striaton City, running left or right past the Pokemon Center).
+- The house east of the south path is culled at the right edge in the keyframe its twin 15 tiles west starts to be drawn at the bottom
+  edge. Its two materials (two lists, one matrix) are each a signature drawn once in each frame, both voted for the swap's D, rule 2
+  made that a rigid group and rule 5 then found the 14-tile jump plausible: the in-between drew the house halfway, mid-screen. The DS
+  shows only keyframes, so it never shows this. The oracle had the same rule and called the pair right.
+- Rule 2 now skips a D (other than the camera's) when the camera's motion explains each of its unique pairs as one list leaving and
+  another entering: the OLD list moved by the camera's motion is off KEY's view and the KEY list moved back is off OLD's
+  (vc_ip_moved_off: beyond one clip plane, or the projected hull misses the screen past a corner). BWPORT_INTERP_GROUPCAM=0 = the old
+  rule; the oracle's step 2 the same. A first try (a group needs two matrices) cut the wild encounter's effect (11 lists, one matrix,
+  flying at the camera: a new E_CUT in white-route1 and b2-r19) and was dropped.
+- New class V_JUMP (a live pair of lists the oracle calls new and gone, > 48 px off the camera's motion) and play striaton-run4x.
+  All 71 plays, strides 1 / 2 / 4, old rule vs new: V_JUMP striaton-run4x 6 / 7 / 7, ss-cherry-run4 0 / 9 / 11, pt-r202 0 / 0 / 10
+  -> 0; no other class changed in any other play (C_NEW / C_EDGE up where the swap was: kept leaving, drawn new).
 
 2026-11-26 (m5fix, scratch/m5fix/NOTES.md; branch m5): the M5 review's findings.
 - The rest's pairs are measured on the screen (finding 1, 8d32fd503; BWPORT_INTERP_RESTPX=0 = M5's rest): no rest pair that moved

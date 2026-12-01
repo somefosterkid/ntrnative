@@ -1,57 +1,49 @@
 #include "global.h"
 
 #include "sprite_system.h"
+#include "overlay_96_sprite_res_man.h"
 #include "overlay_96_unk_struct_ov96_0220_be28.h"
 
-s32 ov96_021EAC5C(u32 *, s32);
+void ov96_021EAC5C(Ov96SpriteSetElem *elem, int animId);
 
-s32 ov96_0220BFB4(void *, s32);
+void ov96_0220BFB4(UnkStruct_ov96_0220BE28 *p, s32 anim);
 
 s32 ov96_0220C768(ManagedSprite *, s32, s32);
 
-void ov96_0220C8B8(ManagedSprite *, s32, s32, s32);
+void ov96_0220C8B8(ManagedSprite *, s32, s32);
 
-typedef struct {
-    u32 unk0_0 : 8;
-    u32 unk0_8 : 8;
-    u32 unk0_16 : 8;
-    u32 unk0_24 : 2;
-    u32 unk0_26 : 1;
-    u32 unk0_27 : 5;
-} UnkStruct_ov96_0220C004;
+void ov96_0220C004(UnkStruct_ov96_0220BE28 *arg0, Ov96PowerRaceEntry *arg1);
 
-void ov96_0220C004(void *arg0, UnkStruct_ov96_0220C004 *arg1, s32 arg2, s32 arg3);
-
-void ov96_0220C004(void *arg0, UnkStruct_ov96_0220C004 *arg1, s32 arg2, s32 arg3) {
+void ov96_0220C004(UnkStruct_ov96_0220BE28 *arg0, Ov96PowerRaceEntry *arg1) {
     u32 temp_r1;
     u32 temp_r1_2;
-    if (arg1->unk0_26) {
-        ManagedSprite_SetAnimNoRestart(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, 0x10);
-        ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, 1);
+    if (arg1->hit) {
+        ManagedSprite_SetAnimNoRestart(arg0->sprites[3], 0x10);
+        ManagedSprite_SetDrawFlag(arg0->sprites[3], 1);
     } else {
-        temp_r1 = arg1->unk0_16;
+        temp_r1 = arg1->power;
         if (temp_r1 >= 0x32U) {
-            ov96_0220C8B8(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, (u16)temp_r1, 0, arg3);
+            ov96_0220C8B8(arg0->sprites[3], (u16)temp_r1, 0);
         } else {
-            ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, 0);
+            ManagedSprite_SetDrawFlag(arg0->sprites[3], 0);
         }
     }
-    temp_r1_2 = arg1->unk0_8;
+    temp_r1_2 = arg1->count;
     if (temp_r1_2 == 0) {
         ov96_0220BFB4(arg0, 0x1A);
-        ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr28, 0);
-        ov96_021EAC5C(*((void **)&((UnkStruct_ov96_0220BE28 *)arg0)->w4[(((u32)((*((s32 *)((u8 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w34 + 0x4))) << 7)) >> 0x1E)]), 0xC);
+        ManagedSprite_SetDrawFlag(arg0->sprites[3], 0);
+        ov96_021EAC5C(arg0->elems[arg0->cur], 0xC);
         return;
     }
-    if (ov96_0220C768(((UnkStruct_ov96_0220BE28 *)arg0)->spr24, temp_r1_2 << 0xC, (*((s32 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w10[(((u32)((*((s32 *)((u8 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w34 + 0x4))) << 7)) >> 0x1E)])) << 0xC) != 0) {
+    if (ov96_0220C768(arg0->sprites[2], temp_r1_2 << 0xC, arg0->w10[arg0->cur] << 0xC) != 0) {
         ov96_0220BFB4(arg0, 0x18);
-        ov96_021EAC5C(*((void **)&((UnkStruct_ov96_0220BE28 *)arg0)->w4[(((u32)((*((s32 *)((u8 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w34 + 0x4))) << 7)) >> 0x1E)]), 0);
+        ov96_021EAC5C(arg0->elems[arg0->cur], 0);
         return;
     }
-    if (arg1->unk0_26) {
-        ov96_021EAC5C(*((void **)&((UnkStruct_ov96_0220BE28 *)arg0)->w4[(((u32)((*((s32 *)((u8 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w34 + 0x4))) << 7)) >> 0x1E)]), 8);
+    if (arg1->hit) {
+        ov96_021EAC5C(arg0->elems[arg0->cur], 8);
         return;
     }
-    ManagedSprite_SetDrawFlag(((UnkStruct_ov96_0220BE28 *)arg0)->spr24, 0);
-    ov96_021EAC5C(*((void **)&((UnkStruct_ov96_0220BE28 *)arg0)->w4[(((u32)((*((s32 *)((u8 *)&((UnkStruct_ov96_0220BE28 *)arg0)->w34 + 0x4))) << 7)) >> 0x1E)]), 4);
+    ManagedSprite_SetDrawFlag(arg0->sprites[2], 0);
+    ov96_021EAC5C(arg0->elems[arg0->cur], 4);
 }

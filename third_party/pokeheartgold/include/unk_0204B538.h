@@ -14,7 +14,7 @@ void FrontierFieldSystem_0204B6AC(FrontierFieldSystem *frontierFsys, SaveData *s
 void FrontierFieldSystem_0204B708(FrontierFieldSystem *frontierFsys);
 void FrontierFieldSystem_0204B720(FrontierFieldSystem *frontierFsys, u32 a1);
 u16 FrontierFieldSystem_GetRandomFrontierTrainerID(FrontierFieldSystem *frontierFsys, u8 difficultyBracket, u8 winsThisRound, u32 towerMode);
-u32 FrontierFieldSystem_0204BA04(FrontierFieldSystem *frontierFsys, FrontierTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
-void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierFsys, FrontierTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
+u32 FrontierFieldSystem_0204BA04(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
+void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
 
 #endif // POKEHEARTGOLD_UNK_0204B538_H

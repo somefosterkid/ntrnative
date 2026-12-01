@@ -29,9 +29,9 @@ void ov82_0223F224(void *arg0) {
     sub_0208AD34(((PokemonSummaryArgs *)((BattleHallApp *)arg0)->monSummary), Save_PlayerData_GetProfile(((BattleHallApp *)arg0)->saveData));
 }
 
-void ov82_0223F2F8(void *arg0, s32 *arg1, s32 arg2);
+void ov82_0223F2F8(BattleHallApp *arg0, s32 *arg1, s32 arg2);
 
-void ov82_0223F2F8(void *arg0, s32 *arg1, s32 arg2) {
-    *(s8 *)((u8 *)arg0 + 8) = 0;
+void ov82_0223F2F8(BattleHallApp *arg0, s32 *arg1, s32 arg2) {
+    arg0->subState = 0;
     *arg1 = arg2;
 }

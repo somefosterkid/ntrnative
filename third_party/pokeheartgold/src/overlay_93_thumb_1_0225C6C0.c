@@ -50,7 +50,7 @@ void ov93_0225C6D8(UnkStruct_ov117_022605C0 *param0, UnkStruct_ov117_02260440 *p
 BOOL ov90_02258B54(UnkStruct_ov114_0225C76C *param0);
 BOOL ov93_0225C730(UnkStruct_ov117_022605C0 *param0);
 
-s32 ov93_0225C6C0(OverlayManager *man) {
+s32 ov93_0225C6C0(OverlayManager *man, int * unused1) {
     OverlayManager_GetData(man);
     OverlayManager_FreeData(man);
     Heap_Destroy(HEAP_ID_117);

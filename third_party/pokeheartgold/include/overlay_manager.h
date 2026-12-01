@@ -22,8 +22,8 @@ struct OverlayManager {
     int proc_state;
     void *args;
     void *data;
-    u32 unk_20;
-    u32 unk_24;
+    OverlayManager *parent;
+    OverlayManager *child;
 };
 
 OverlayManager *OverlayManager_New(const OverlayManagerTemplate *template, void *parentWork, enum HeapID heapID);

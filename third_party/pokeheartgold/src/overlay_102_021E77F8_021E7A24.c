@@ -22,5 +22,5 @@ void ov102_021E7A24(void *arg0, OverlayManager *man) {
 void ov102_021E7A4C(EasyChatApp *easyChatApp, EasyChatMainFunc mainFunc) {
     easyChatApp->mainFunc = mainFunc;
     easyChatApp->state = 0;
-    *(s32 *)((u8 *)easyChatApp + 0x78) = 0;
+    easyChatApp->unk_78 = 0;
 }

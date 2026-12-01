@@ -9,7 +9,7 @@
 // src/overlay_87_021E7490_021E7590_021E7590.c) and 120 accesses; fields at every accessed offset, pads elsewhere.
 
 struct BgConfig;
-struct FontSpecialCharsContext;
+struct MessagePrinter;
 struct GF_2DGfxResMan;
 struct MessageFormat;
 struct MessagePrinter;

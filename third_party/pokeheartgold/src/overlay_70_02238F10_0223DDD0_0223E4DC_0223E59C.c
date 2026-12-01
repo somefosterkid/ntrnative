@@ -1,7 +1,8 @@
 #include "global.h"
-
 #include "pokemon.h"
 #include "overlay_70_gtsapplication_state.h"
+
+struct PokemonStorageSystem;
 
 enum Item {
     ITEM_NONE = 0,
@@ -495,7 +496,7 @@ struct PCBoxes;
 
 typedef struct PCBoxes PCBoxes;
 
-BoxPokemon *ov70_0223E49C(Party *party, PCBoxes *pcBoxes, int boxID, int pos);
+BoxPokemon *ov70_0223E49C(Party *party, struct PokemonStorageSystem *pcBoxes, int boxID, int pos);
 
 enum GTSSlotStatus {
     GTS_SLOTSTATUS_NO_SPECIES,
@@ -503,9 +504,9 @@ enum GTSSlotStatus {
     GTS_SLOTSTATUS_EGG
 };
 
-int ov70_0223E5C8(Party *party, PCBoxes *pcBoxes, int boxID, int slot);
+int ov70_0223E5C8(Party *party, struct PokemonStorageSystem *pcBoxes, int boxID, int slot);
 
-int ov70_0223E5C8(Party *party, PCBoxes *pcBoxes, int boxID, int slot) {
+int ov70_0223E5C8(Party *party, struct PokemonStorageSystem *pcBoxes, int boxID, int slot) {
     BoxPokemon *boxMon = ov70_0223E49C(party, pcBoxes, boxID, slot);
 
     if (boxMon == NULL) {

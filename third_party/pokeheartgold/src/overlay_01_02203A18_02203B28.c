@@ -35,8 +35,8 @@ void ov01_02203B70(UnkOv01_02203A18 *arg0) {
     ov01_021F18C8(arg0->fieldEffMan, 0xE);
 }
 
-Sprite *ov01_02203B98(void *arg0, void *arg1) {
-    Sprite *sprite;
+Billboard *ov01_02203B98(void *arg0, void *arg1) {
+    Billboard *sprite;
 
     sprite = ov01_021F1740(arg0, 0xE, arg1);
     NNS_G3dMdlSetMdlFogEnableFlagAll(sub_02023F90(sprite), 0);

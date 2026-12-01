@@ -9,8 +9,9 @@ struct GTSApplicationState;
 #include "unk_0203A3B0.h"
 #include "yes_no_prompt.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
-void ov70_022444E4(s32 arg0, void *arg1);
+void ov70_022444E4(SysTask *arg0, void *arg1);
 
 void ov70_02245050(Window *, String *, u32, u32, u32, u32);
 void ov70_0224458C(GTSApplicationState *param_1);
@@ -33,7 +34,7 @@ s32 ov70_02244854(struct GTSApplicationState *arg0);
 SysTask *ov70_02245124(void *);
 void ov70_02244888(GTSApplicationState *arg0);
 
-void ov70_022444E4(s32 arg0, void *arg1) {
+void ov70_022444E4(SysTask *arg0, void *arg1) {
     u32 v0;
 
     if ((*(s32 *)((u8 *)arg1 + 4) != 0) && (*(u8 *)((u8 *)arg1 + 0x32B) = (u8)(*(u8 *)((u8 *)arg1 + 0x32B) ^ 1), ((1 & *(u8 *)((u8 *)arg1 + 0x32B)) == 0))) {
@@ -168,7 +169,7 @@ s32 ov70_02244854(GTSApplicationState *arg0) {
 }
 
 void ov70_02244888(GTSApplicationState *arg0) {
-    sub_02039418(*(SaveData **)((u8 *)(arg0->playerData) + 0x20));
+    sub_02039418(arg0->playerData->saveData);
     Sys_SetSleepDisableFlag(4);
     ov70_02245124(arg0);
     DWC_InitInetEx(&arg0->dwcInetControlObject, 2U, 1U, 0x14U);

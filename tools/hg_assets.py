@@ -482,6 +482,17 @@ def path_module(path):
     return int(m[1] or m[2]) if m else None
 
 
+WEAK = 'only %d of %d bytes known (symbolic constants, pointers): not found by a byte search'
+
+
+def weak(data, mask):
+    """A byte search of an object with mostly unknown bytes (a table of named constants with a numeric terminator: the
+    2 known bytes of sECMenu_Misc matched at the main module's start, and the fill overwrote the compiled table) finds
+    any place that holds those few bytes. Only the label's own address, or a search with half of the bytes known, may
+    place such an object."""
+    return sum(mask) * 2 < len(data)
+
+
 def locate(roms, name, path, data, mask):
     """{game: (module, start)} of an object's bytes, or a reason string."""
     hint = path_module(path)
@@ -495,6 +506,8 @@ def locate(roms, name, path, data, mask):
                 loc = (mod, naddr)
                 break
     if loc is None:
+        if weak(data, mask):
+            return WEAK % (sum(mask), len(data))
         hits = hg.find(data, mask, hint)
         if not hits:
             return 'not in the HeartGold ROM'
@@ -504,6 +517,8 @@ def locate(roms, name, path, data, mask):
     if ss.match(*loc, data, mask):
         out['ss'] = loc
     else:
+        if weak(data, mask):
+            return WEAK % (sum(mask), len(data))
         hits = ss.find(data, mask, loc[0])
         if not hits:
             return 'HeartGold %s, not in the SoulSilver ROM' % fmt_loc(loc)

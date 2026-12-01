@@ -7,7 +7,7 @@
 
 s32 ov83_0224773C(void *, s32, s32);
 
-SysTask *ov83_02247CE8(void *);
+void ov83_02247CE8(void *);
 
 void ov83_02242D5C(BattleCastleSelfApp *arg0);
 

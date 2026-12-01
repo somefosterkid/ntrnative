@@ -10,7 +10,7 @@ void ov08_0222417C(BattleBag *battleBag);
 
 u8 ov08_02224B88(BattleSubMenuCursor *cursor);
 
-s32 ov08_02223368(BattleBag *, u8 *, u32, u32);
+s32 ov08_02223368(BattleBag *, u8 *);
 
 u16 ov08_02223CD4(BattleBag *, s32);
 
@@ -22,15 +22,15 @@ s32 ov08_02224C94(BattleSubMenuCursor *);
 
 extern u32 ov08_02225B68;
 
-u32 ov08_02222918(BattleBag *battleBag, u32 param_2, u32 param_3, u32 param_4);
+u32 ov08_02222918(BattleBag *battleBag);
 
-u32 ov08_02222918(BattleBag *battleBag, u32 param_2, u32 param_3, u32 param_4) {
+u32 ov08_02222918(BattleBag *battleBag) {
     u8 uVar1;
     u8 uVar2;
     s32 iVar3;
     s32 iVar4;
 
-    iVar3 = ov08_02223368(battleBag, (u8 *)(&ov08_02225B68), param_3, param_4);
+    iVar3 = ov08_02223368(battleBag, (u8 *)(&ov08_02225B68));
     if (iVar3 == -1) {
         iVar4 = ov08_02224B8C(battleBag->cursor);
         uVar1 = ov08_02224B88(battleBag->cursor);

@@ -12,7 +12,6 @@
 
 
 void sub_020182F8(Field3DModelAnimation *anim, const Field3dModel *model, void *data, NNSFndAllocator *allocator);
-void sub_020180BC(Field3DModelAnimation *arg0, const Field3dModel *arg1, NARC *arg2, s32 arg3, enum HeapID arg4, NNSFndAllocator *arg5);
 
 struct UnkStruct_ov70_0225DEE8_t;
 struct UnkStruct_ov70_02263344_t;

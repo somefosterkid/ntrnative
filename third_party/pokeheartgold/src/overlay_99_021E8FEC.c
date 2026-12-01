@@ -6,9 +6,23 @@ struct PokeathlonEventRecord;
 #include "overlay_99_pokeathlon_event_record.h"
 #include "overlay_98_ov98text_sys.h"
 
-void ov99_021E8FEC(void *param_1, s32 param_2);
-
 void ov99_021E9020(struct PokeathlonEventRecord *arg0);
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov99_021E8FEC(PokeathlonEventRecord *param_1, s32 param_2);
+
+void ov99_021E8FEC(PokeathlonEventRecord *param_1, s32 param_2) {
+    s32 row;
+    s32 col;
+
+    for (row = 0; row < 5; row++) {
+        for (col = 0; col < 3; col++) {
+            ManagedSprite_SetDrawFlag(param_1->sprites[22 + row * 3 + col], param_2);
+        }
+    }
+}
+#else
+void ov99_021E8FEC(void *param_1, s32 param_2);
 
 void ov99_021E8FEC(void *param_1, s32 param_2) {
     s32 iVar1;
@@ -34,6 +48,7 @@ void ov99_021E8FEC(void *param_1, s32 param_2) {
     } while (uStack_1c < 5);
     return;
 }
+#endif
 
 void ov99_021E9020(PokeathlonEventRecord *arg0) {
     s32 v0;

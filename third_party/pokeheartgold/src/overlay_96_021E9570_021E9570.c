@@ -1,9 +1,28 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_96_text_list.h"
 
 void ov96_021E9570(s32 *arg0, u8 arg1);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021E9570(s32 *arg0, u8 arg1) {
+    Ov96TextList *list = (Ov96TextList *)arg0;
+    s32 sums[4] = { 0, 0, 0, 0 };
+    s32 i;
+
+    if (arg1 >= 0xA) {
+        GF_AssertFail();
+    }
+    for (i = 0; i < list->capacity; i++) {
+        Ov96TextEntry *entry = list->sorted[i];
+        sums[entry->unk_00] += *(u16 *)((u8 *)entry + 0xA);
+    }
+    for (i = 0; i < 4; i++) {
+        list->rows[arg1][i] = sums[i];
+    }
+}
+#else
 void ov96_021E9570(s32 *arg0, u8 arg1) {
     s32 sp4[4];
     s32 sp0;
@@ -53,3 +72,4 @@ void ov96_021E9570(s32 *arg0, u8 arg1) {
         var_r4 = (void *)(((u8 *)var_r4) + 4);
     } while (var_r0_2 < 4);
 }
+#endif

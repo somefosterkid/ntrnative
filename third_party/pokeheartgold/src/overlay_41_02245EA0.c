@@ -12,7 +12,7 @@ void *ov41_0224607C(void *);
 void *ov41_022460A8(void *);
 void *ov41_02245EE0(void *arg0);
 s32 ov41_022460DC(void *, TouchscreenHitbox *);
-void ov41_02245F04(void *arg0);
+BOOL ov41_02245F04(void *arg0);
 
 UnkStruct_ov22_02254DE0 *ov41_02245EA0(s32 count, enum HeapID heapID) {
     UnkStruct_ov22_02254DE0 *list;
@@ -43,9 +43,9 @@ void *ov41_02245EE0(void *arg0) {
     return v0;
 }
 
-void ov41_02245F04(void *arg0) {
+BOOL ov41_02245F04(void *arg0) {
     TouchscreenHitbox hitbox;
 
     ov41_022460DC(arg0, &hitbox);
-    TouchscreenHitbox_TouchHeldIsIn(&hitbox);
+    return TouchscreenHitbox_TouchHeldIsIn(&hitbox);
 }

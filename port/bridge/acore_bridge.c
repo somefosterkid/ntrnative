@@ -28,6 +28,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 static AcoreState *sCore;
 static pthread_mutex_t sLock = PTHREAD_MUTEX_INITIALIZER;
@@ -79,12 +80,19 @@ static void WavClose(void) {
 
 void ab_wav_close(void) { WavClose(); }
 
+/* BWPORT_ACORE_SKIP (not empty, not 0): nobody listens (tools/route.py's runs); the core keeps its state without making samples */
+static int SkipEnv(void) {
+  const char *e = getenv("BWPORT_ACORE_SKIP");
+  return e && *e && strcmp(e, "0") != 0;
+}
+
 /* creates the core; the output rate is the device's (SDL converts from it). 1 on success */
 int ab_init(unsigned out_rate) {
   if (sCore) return 1;
   sCore = acore_create();
   if (!sCore) return 0;
   acore_set_live(sCore);
+  sCore->skip_out = SkipEnv();
   sStep = (33513982.0 / 1024.0) / (double)out_rate;
   sFrac = 1.0; /* the first output frame fetches its samples */
   const char *solo = getenv("BWPORT_ACORE_SOLO"); /* measuring: music = only the music players' channels are heard, rest = only the others */
@@ -103,6 +111,7 @@ void ab_reset(void) {
   sCore = acore_create();
   if (!sCore) return;
   acore_set_live(sCore);
+  sCore->skip_out = SkipEnv();
   const char *solo = getenv("BWPORT_ACORE_SOLO");
   if (solo && !strcmp(solo, "music")) acore_bus_solo(sCore, 1);
   else if (solo && !strcmp(solo, "rest")) acore_bus_solo(sCore, 2);
@@ -119,7 +128,35 @@ void ab_split(int on) {
   if (sCore) acore_bus_split(sCore, on);
 }
 
+/* BWPORT_TICKLOG=1: once a wall second, the sequencer ticks each driver slot ran (per bus domain) and the music-slot mask */
+extern unsigned gAcoreTickCount[16][3];
+static void TickLog(void) {
+  static int on = -1;
+  static struct timespec t0;
+  static unsigned last[16][3];
+  if (on < 0) {
+    const char *e = getenv("BWPORT_TICKLOG");
+    on = e && *e == '1';
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+  }
+  if (!on) return;
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  double dt = (double)(t.tv_sec - t0.tv_sec) + (double)(t.tv_nsec - t0.tv_nsec) * 1e-9;
+  if (dt < 1.0) return;
+  t0 = t;
+  char buf[400];
+  int n = snprintf(buf, sizeof buf, "ticklog: dt %.2f split %d mask %04x", dt, (int)sCore->bus.split, (unsigned)sCore->bus.music_players);
+  for (int p = 0; p < 16; p++) {
+    unsigned d[3];
+    for (int k = 0; k < 3; k++) d[k] = gAcoreTickCount[p][k] - last[p][k], last[p][k] = gAcoreTickCount[p][k];
+    if (d[0] + d[1] + d[2]) n += snprintf(buf + n, sizeof buf - (size_t)n, " | s%d j%u m%u f%u", p, d[0], d[1], d[2]);
+  }
+  fprintf(stderr, "%s\n", buf);
+}
+
 int ab_run_music(int16_t *out, int frames) {
+  TickLog();
   return sCore && frames > 0 ? (int)acore_bus_run(sCore, (unsigned)frames, out) : 0;
 }
 
@@ -169,6 +206,7 @@ static int16_t Cubic(int a, int b, int c, int d, double t) {
 /* the frame clock: run acore to the cycle `to` and hand over the DS-rate frames that made (interleaved s16 L R, at
  * most `max`); the rest of them are dropped (libntr asks for a frame at a time: ~548) */
 int ab_run(uint64_t to, int16_t *out, int max) {
+  TickLog();
   if (to > sCore->now) acore_run(sCore, to);
   size_t n;
   const int16_t *pcm = acore_pcm(sCore, &n);

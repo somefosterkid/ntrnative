@@ -821,26 +821,7 @@ typedef struct FieldWildBattleMetadata {
 
 
 
-typedef struct {
-    FieldEffectManager *unk_00;
-} UnkStruct_ov5_021F17E4;
-
-typedef struct {
-    FieldSystem *fieldSystem;
-    FieldEffectManager *unk_04;
-    UnkStruct_ov5_021F17E4 *unk_08;
-    BillboardResources unk_0C;
-    const Billboard *unk_34;
-} UnkStruct_ov5_021F1BEC;
-
-typedef struct {
-    int unk_00;
-    UnkStruct_ov5_021F1BEC unk_04;
-    Billboard *unk_3C;
-    VecFx32 unk_40;
-    fx32 unk_4C;
-    VecFx32 unk_50;
-} UnkStruct_ov5_021F1AD8;
+#include "overlay_01_021FDE64.h"
 
 void ov01_021FDD94(OverworldAnimManager *param0, UnkStruct_ov5_021F1AD8 *param1);
 

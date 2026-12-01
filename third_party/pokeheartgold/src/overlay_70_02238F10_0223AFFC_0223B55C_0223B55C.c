@@ -5,6 +5,7 @@
 #include "constants/heap.h"
 
 #include "screen_fade.h"
+#include "gts_player_data.h"
 
 void ov70_0223B7CC(BgConfig *);
 
@@ -55,7 +56,7 @@ u32 ov70_0223B55C(GTSApplicationState *param_1) {
     iStack_3c.gtsMessageLoader = param_1->gtsMessageLoader;
     iStack_3c.speciesMessageLoader = param_1->speciesMessageLoader;
     iStack_3c.countryMessageLoader = param_1->countryMessageLoader;
-    iStack_3c.pokedex = *(struct Pokedex **)((u8 *)param_1->playerData + 0x10);
+    iStack_3c.pokedex = param_1->playerData->pokedex;
     iStack_3c.dexSeenFlags = param_1->speciesMenuState->dexSeenFlags;
     param_1->unk_11A8 = ov70_02242014(&iStack_3c, 2, 1);
     ov70_0223CB1C(&param_1->infoWindows[13], &param_1->locationCriteriaWindows[0], param_1->gtsMessageLoader);

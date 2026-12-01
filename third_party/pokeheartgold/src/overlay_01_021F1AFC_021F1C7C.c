@@ -2,7 +2,7 @@
 
 #include "player_avatar.h"
 
-s32 ov01_021F3084(PlayerAvatar *, u32);
+void ov01_021F3084(PlayerAvatar *, u32);
 
 void ov01_021F1C7C(PlayerAvatar *arg0);
 

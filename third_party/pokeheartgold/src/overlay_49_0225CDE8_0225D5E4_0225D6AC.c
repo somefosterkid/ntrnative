@@ -2,13 +2,9 @@
 
 #include "field/overlay_01_021FB878.h"
 
-void sub_020180F8(Field3DModelAnimation *anim, NNSFndAllocator *allocator);
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 
-typedef struct {
-    Field3dModel unk_00[2];
-    Field3DModelAnimation unk_20[5];
-    BOOL unk_84[5];
-} UnkStruct_ov70_022615A4;
+void sub_020180F8(Field3DModelAnimation *anim, NNSFndAllocator *allocator);
 
 void ov49_0225D574(Field3dModel *param0);
 
@@ -29,38 +25,11 @@ void ov49_0225D6AC(UnkStruct_ov70_022615A4 *param0, NNSFndAllocator *param1) {
     }
 }
 
-enum RotationAxis {
-    ROTATION_AXIS_X = 0,
-    ROTATION_AXIS_Y,
-    ROTATION_AXIS_Z,
-    ROTATION_AXIS_COUNT
-};
+void sub_020181B0(Field3dObject *obj, Field3dModel *model);
 
-typedef struct Easy3DObject {
-    NNSG3dRenderObj renderObj;
-    VecFx32 position;
-    VecFx32 scale;
-    BOOL visible;
-    u16 rotation[ROTATION_AXIS_COUNT];
-    u8 padding_76[2];
-} Easy3DObject;
+void sub_020181D4(Field3dObject *obj, Field3DModelAnimation *anim);
 
-void sub_020181B0(Easy3DObject *obj, Field3dModel *model);
-
-void sub_020181D4(Easy3DObject *obj, Field3DModelAnimation *anim);
-
-void sub_020182A0(Easy3DObject *obj, BOOL visible);
-
-typedef struct {
-    BOOL unk_00;
-    Easy3DObject unk_04[2];
-    u32 unk_F4[5];
-    fx32 unk_108[5];
-    u8 pad_11C[10];
-    u8 unk_126;
-    u8 unk_127;
-    u32 unk_128;
-} UnkStruct_ov70_022615E8;
+void sub_020182A0(Field3dObject *obj, BOOL visible);
 
 void ov49_0225D6F0(UnkStruct_ov70_022615E8 *param0, UnkStruct_ov70_022615A4 *param1);
 
@@ -87,7 +56,7 @@ void ov49_0225D6F0(UnkStruct_ov70_022615E8 *param0, UnkStruct_ov70_022615A4 *par
     }
 }
 
-void sub_020181E0(Easy3DObject *obj, Field3DModelAnimation *anim);
+void sub_020181E0(Field3dObject *obj, Field3DModelAnimation *anim);
 
 void ov49_0225D76C(UnkStruct_ov70_022615E8 *param0, UnkStruct_ov70_022615A4 *param1);
 

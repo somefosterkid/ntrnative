@@ -7,6 +7,7 @@
 #include "heap.h"
 #include "overlay_96_hurdle_cpu.h"
 #include "overlay_96_ov96hurdle_hud.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 extern WindowTemplate ov96_0221CBEC;
 
@@ -18,14 +19,12 @@ void ov96_02208A4C(Ov96HurdleHud *hud) {
     LoadFontPal0(GF_PAL_LOCATION_SUB_BG, GF_PAL_SLOT_15_OFFSET, hud->heapId);
 }
 
-void ov96_021EB52C(s16 *param_1, s32 param_2, s32 param_3);
-
 void ov96_02208A80(Ov96HurdleHudBadge *badge, s32 param_2);
 
 void ov96_02208A80(Ov96HurdleHudBadge *badge, s32 param_2) {
-    ov96_021EB52C((s16 *)badge->unk_0, 1, param_2);
-    ov96_021EB52C((s16 *)badge->unk_8, 1, param_2);
-    ov96_021EB52C((s16 *)badge->unk_4, 1, param_2);
+    ov96_021EB52C(badge->unk_0, 1, param_2);
+    ov96_021EB52C(badge->unk_8, 1, param_2);
+    ov96_021EB52C(badge->unk_4, 1, param_2);
     return;
 }
 

@@ -27,5 +27,9 @@ void ov74_02233DBC(s16 arg0) {
     *(s16 *)((u8 *)temp_r5 + 0xFF4) = arg0;
     *(s32 *)((u8 *)temp_r5 + 0xFF8) = 0x08012025;
     *(s16 *)((u8 *)temp_r5 + 0xFF6) = ov74_02233A88(temp_r5, ov74_02233ACC(arg0));
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    CTRDG_WriteAndVerifyAgbFlashAsync((u16) (u8) (((s32) (arg0 + ov74_0223D33C.firstSector + 1) % 14) + (0xE * sPmAgbCartridgeBank)), temp_r5, 4U, ov74_02233E50);
+#else
     CTRDG_WriteAndVerifyAgbFlashAsync((u16) (u8) (((s32) (arg0 + ov74_0223D33C.firstSector + 1) % 14) + (0xE * *(s32 *)((u8 *)(&sPmAgbCartridgeSpec) + 4))), temp_r5, 4U, ov74_02233E50);
+#endif
 }

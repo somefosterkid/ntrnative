@@ -3,8 +3,8 @@
 #include "sys_task.h"
 #include "unk_0202068C.h"
 
-SysTask *sub_02020770(SysTaskFunc callback, void *param, u32 priority);
+void sub_02020770(BillboardVRAMTransfer *transfer);
 
-SysTask *sub_02020738(SysTaskFunc callback, void *param, int priority) {
-    return sub_02020770(callback, param, priority);
+void sub_02020738(BillboardVRAMTransfer *transfer) {
+    sub_02020770(transfer);
 }

@@ -1,20 +1,19 @@
 #include "global.h"
 
-struct MapObject;
+#include "field_types_def.h"
 
-typedef struct MapObject MapObject;
 
-void MapObject_CopyPositionVector(const MapObject *mapObj, VecFx32 *pos);
+void MapObject_CopyPositionVector(const LocalMapObject *mapObj, VecFx32 *pos);
 
-void MapObject_CopyFacingVector(const MapObject *mapObj, VecFx32 *vec);
+void MapObject_CopyFacingVector(const LocalMapObject *mapObj, VecFx32 *vec);
 
-void sub_0205F990(const MapObject *mapObj, VecFx32 *vec);
+void sub_0205F990(const LocalMapObject *mapObj, VecFx32 *vec);
 
-void sub_0205F9B0(const MapObject *mapObj, VecFx32 *vec);
+void sub_0205F9B0(const LocalMapObject *mapObj, VecFx32 *vec);
 
-void ov01_021F93AC(const MapObject *param0, VecFx32 *adjustedObjectPos);
+void ov01_021F93AC(const LocalMapObject *param0, VecFx32 *adjustedObjectPos);
 
-void ov01_021F93AC(const MapObject *param0, VecFx32 *adjustedObjectPos) {
+void ov01_021F93AC(const LocalMapObject *param0, VecFx32 *adjustedObjectPos) {
     VecFx32 objectPosition, jumpOffset, posOffset, terrainSpriteOffset;
 
     MapObject_CopyPositionVector(param0, &objectPosition);

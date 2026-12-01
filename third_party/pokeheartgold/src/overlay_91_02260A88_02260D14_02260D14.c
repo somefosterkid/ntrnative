@@ -85,18 +85,6 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-    VecFx32 unk_08;
-    s32 unk_14;
-    BOOL unk_18;
-} UnkStruct_ov115_02264D80;
-
-typedef struct {
-    UnkStruct_ov115_02264D80 unk_00[8];
-} UnkStruct_ov115_02264C90;
-
 void ov91_02260D14(UnkStruct_ov115_02261ADC *param0, UnkStruct_ov115_02264C90 *param1, u32 param2, u32 param3);
 
 void ov91_02260D14(UnkStruct_ov115_02261ADC *param0, UnkStruct_ov115_02264C90 *param1, u32 param2, u32 param3) {

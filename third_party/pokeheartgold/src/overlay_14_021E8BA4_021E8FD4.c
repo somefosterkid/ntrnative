@@ -19,8 +19,7 @@ void ov14_021E884C(UnkStruct_ov14_boxsys *arg0);
 s32 ov14_021E65C4(void *);
 s32 ov14_021E6CF8(void *, u32, s32);
 s32 ov14_021E70B0(void *, s32);
-s32 ov14_021E7148(void *, void *);
-s32 ov14_021F40E8(void *, s32);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 s32 ov14_021E8FD4(struct UnkStruct_ov14_boxapp *arg0);
 
 s32 sub_02019978(UnkStruct_0201956C *, s32);
@@ -82,7 +81,7 @@ s32 ov14_021E8FD4(UnkStruct_ov14_boxapp *arg0) {
             temp_r6_2 = temp_r4->unk_C;
             temp_r1_4 = temp_r6_2->to;
             if ((temp_r1_4 != 0xFF) && (0x80 & temp_r1_4)) {
-                if (((u32) * (u32 *)((u8 *)temp_r6_2 + 0xE4) >= 0x1EU) && ((u32)(temp_r6_2->from - 0x1E) < (u32)(Party_GetCount(arg0->party) - 1))) {
+                if (((u32)temp_r6_2->from >= 0x1EU) && ((u32)(temp_r6_2->from - 0x1E) < (u32)(Party_GetCount(arg0->party) - 1))) {
                     ov14_021E8620(((UnkStruct_ov14_boxsys *)arg0->sys)->unk_2F0);
                 }
             } else {

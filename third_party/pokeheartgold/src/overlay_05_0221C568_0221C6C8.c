@@ -2,13 +2,7 @@
 
 #include "bg_window.h"
 #include "unk_02005D10.h"
-
-typedef struct UnkStruct_ov05_0221C6C8 {
-    u8 unk_0[0xC];
-    BgConfig *unk_C;
-    u8 unk_10[0xB72];
-    u8 unk_B82;
-} UnkStruct_ov05_0221C6C8;
+#include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
 
 s32 ov05_0221D3AC(void *, u8, s16, s16);
 
@@ -18,13 +12,13 @@ extern void *ov05_0221EA6C;
 
 extern s32 ov05_0221EA6D;
 
-s32 ov05_0221C6C8(UnkStruct_ov05_0221C6C8 *arg0);
+s32 ov05_0221C6C8(UnkStruct_ov10_0221FB28 *arg0);
 
-s32 ov05_0221C6C8(UnkStruct_ov05_0221C6C8 *arg0) {
+s32 ov05_0221C6C8(UnkStruct_ov10_0221FB28 *arg0) {
     u8 temp_r1;
 
-    ScheduleSetBgPosText(arg0->unk_C, 2U, BG_POS_OP_ADD_ROT, (s32) * (u8 *)(((u8 *)&ov05_0221EA6C) + (arg0->unk_B82 * 2)));
-    ScheduleSetBgPosText(arg0->unk_C, 3U, BG_POS_OP_ADD_ROT, (s32) * (u8 *)(((u8 *)&ov05_0221EA6C) + (arg0->unk_B82 * 2)));
+    ScheduleSetBgPosText(arg0->unk_0C, 2U, BG_POS_OP_ADD_ROT, (s32) * (u8 *)(((u8 *)&ov05_0221EA6C) + (arg0->unk_B82 * 2)));
+    ScheduleSetBgPosText(arg0->unk_0C, 3U, BG_POS_OP_ADD_ROT, (s32) * (u8 *)(((u8 *)&ov05_0221EA6C) + (arg0->unk_B82 * 2)));
     ov05_0221D3AC(arg0, 0, (s16)(0 - *(u8 *)(((u8 *)&ov05_0221EA6D) + (arg0->unk_B82 * 2))), 0);
     ov05_0221D3AC(arg0, 1, (s16)(0 - *(u8 *)(((u8 *)&ov05_0221EA6D) + (arg0->unk_B82 * 2))), 0);
     ov05_0221D3AC(arg0, 2, (s16)(0 - *(u8 *)(((u8 *)&ov05_0221EA6D) + (arg0->unk_B82 * 2))), 0);

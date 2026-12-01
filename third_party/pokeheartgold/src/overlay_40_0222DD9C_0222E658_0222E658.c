@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "error_handling.h"
 #include "sys_task.h"
@@ -82,7 +83,7 @@ typedef struct SpriteSystem SpriteSystem;
 
 typedef struct SpriteManager SpriteManager;
 
-typedef struct SpriteTemplate {
+typedef struct ManagedSpriteTemplate {
     s16 x;
     s16 y;
     s16 z;
@@ -93,7 +94,7 @@ typedef struct SpriteTemplate {
     int resources[GF_GFX_RES_TYPE_MAX];
     int bgPriority;
     BOOL vramTransfer;
-} SpriteTemplate;
+} ManagedSpriteTemplate;
 
 u8 SpriteSystem_LoadPaletteBuffer(PaletteData *paletteData, enum PaletteBufferId bufferID, SpriteSystem *spriteSys, SpriteManager *spriteMan, enum NarcId narcID, int memberIdx, BOOL compressed, int paletteIdx, enum NNS_G2D_VRAM_TYPE vramType, int resourceID);
 
@@ -101,7 +102,7 @@ BOOL SpriteSystem_LoadCellResObj(SpriteSystem *spriteSys, SpriteManager *spriteM
 
 BOOL SpriteSystem_LoadAnimResObj(SpriteSystem *spriteSys, SpriteManager *spriteMan, enum NarcId narcID, int memberIdx, BOOL compressed, int resourceID);
 
-ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteTemplate *template);
+ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const ManagedSpriteTemplate *template);
 
 void ManagedSprite_TickFrame(ManagedSprite *managedSprite);
 
@@ -180,7 +181,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 
@@ -195,7 +196,7 @@ void ov40_0222E690(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1) 
     SpriteSystem *v1;
     SpriteManager *v2;
     PaletteData *v3;
-    SpriteTemplate v4;
+    ManagedSpriteTemplate v4;
     int v5 = 13;
     int v6 = 14;
     int v7 = 9;

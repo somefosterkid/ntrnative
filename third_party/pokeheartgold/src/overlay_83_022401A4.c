@@ -17,9 +17,9 @@ s32 ov83_02240D64(void *, Window *, s32, u32, s32, s32);
 void ov83_022401A4(struct BattleCastleSelfApp *arg0, Window *arg1, s32 arg2, u8 arg3);
 
 void ov83_02240238(struct BattleCastleSelfApp *param_1, Window *param_2, s32 param_3, u32 param_4);
-u8 ov83_0223FC48(void *, void *, u32, u32, u32, u32, u8, u8, u8, u8);
+u8 ov83_0223FC48(BattleCastleSelfApp *, Window *, u32, u32, u32, u32, u8, u8, u8, u8);
 void ov83_02247944(Window *window, u32);
-void ov83_02240290(void *param_1);
+void ov83_02240290(BattleCastleSelfApp *param_1);
 
 void ov83_022401A4(BattleCastleSelfApp *arg0, Window *arg1, s32 slot, u8 arg3) {
     Pokemon *mon;
@@ -73,15 +73,15 @@ void ov83_02240238(BattleCastleSelfApp *param_1, Window *param_2, s32 param_3, u
     return;
 }
 
-void ov83_02240290(void *param_1) {
+void ov83_02240290(BattleCastleSelfApp *param_1) {
     u8 uVar1;
     u32 uVar2;
 
-    uVar1 = ov83_0223FC48(param_1, param_1 + 0x60, 6, 0, 5, 0xff, 1, 2, 0, 0);
-    *(u8 *)(param_1 + 10) = uVar1;
-    uVar2 = Options_GetFrame(*(Options **)(param_1 + 0x508));
-    ov83_02247944(param_1 + 0xc0, uVar2);
-    uVar1 = ov83_0223FC48(param_1, param_1 + 0xc0, 5, 1, 1, 0xff, 1, 2, 0xf, 1);
-    *(u8 *)(param_1 + 10) = uVar1;
+    uVar1 = ov83_0223FC48(param_1, &param_1->windows[1], 6, 0, 5, 0xff, 1, 2, 0, 0);
+    param_1->printerID = uVar1;
+    uVar2 = Options_GetFrame(param_1->options);
+    ov83_02247944(&param_1->windows[7], uVar2);
+    uVar1 = ov83_0223FC48(param_1, &param_1->windows[7], 5, 1, 1, 0xff, 1, 2, 0xf, 1);
+    param_1->printerID = uVar1;
     return;
 }

@@ -13,7 +13,7 @@
 
 void ov08_02223D80(void *arg0);
 
-void ov08_02223E74(BattleBag *battleBag, u16 itemId, s16 palIndex);
+void ov08_02223E74(BattleBag *battleBag, u16 itemId, s16 palIndex, s32);
 
 void ov08_02223D80(void *arg0) {
     SpriteSystem *spriteSystem;
@@ -44,7 +44,7 @@ void ov08_02223E3C(BattleBag *battleBag, u16 itemId, s32 resId) {
     SpriteSystem_ReplaceCharResObj(spriteSystem, battleBag->spriteManager, NARC_itemtool_itemdata_item_icon, GetItemIndexMapping(itemId, 1), 0, resId);
 }
 
-void ov08_02223E74(BattleBag *battleBag, u16 itemId, s16 palIndex) {
+void ov08_02223E74(BattleBag *battleBag, u16 itemId, s16 palIndex, s32 unused3) {
     s32 memberNo;
 
     memberNo = GetItemIndexMapping(itemId, 2);

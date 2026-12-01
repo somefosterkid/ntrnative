@@ -1,4 +1,5 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
 #include "constants/heap.h"
 #include "battle/battle.h"
 #include "battle/battle_system.h"
@@ -11,18 +12,6 @@ s32 sub_02074F74(u32 param_1, s32 *param_2);
 
 struct FieldBattleDTO;
 struct SavePalPad;
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    SavePalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 u8 *sub_02074F94(int param0, void *commState, int param2);
 void sub_02074F9C(BattleSystem *battleSys, int param1, int param2, void *param3, u8 param4);
 void sub_02075028(int param0, int param1, void *param2, void *param3);

@@ -15,37 +15,10 @@
 #include "sprite.h"
 #include "system.h"
 #include "gf_gfx_planes.h"
-
-typedef struct MainMenuWindow MainMenuWindow;
-
-typedef struct RangerLinkManager RangerLinkManager;
+#include "overlay_74_main_menu_window.h"
+#include "overlay_74_ranger_link_manager.h"
 
 typedef u32 TextColor;
-
-struct MainMenuWindow {
-    BOOL scrollable;
-    BOOL drawFrame;
-    BOOL clearBeforePrinting;
-    BOOL textRightAligned;
-    Window *window;
-    MessageFormat *strTemplate;
-    int width;
-    int height;
-    int textXOffset;
-    int textYOffset;
-    int baseTile;
-    enum GFBgLayer bgLayer;
-    int textPltt;
-    int textBank;
-    int frameBaseTile;
-    int framePltt;
-    enum Font font;
-    TextColor textColor;
-    u8 backgroundColorIdx;
-    u8 pad_49[3];
-    int textEntryID;
-    int renderDelay;
-};
 
 enum RangerLinkRangerCommState {
     RANGER_COMM_STATE_INIT = 0,
@@ -79,39 +52,6 @@ enum RangerLinkRangerCommState {
     RANGER_COMM_STATE_SHUTDOWN_WIRELESS_AND_REBOOT,
     RANGER_COMM_STATE_29,
     RANGER_COMM_STATE_30
-};
-
-struct RangerLinkManager {
-    enum HeapID heapID;
-    BgConfig *bgConfig;
-    SaveData *saveData;
-    Pokedex *pokedex;
-    PlayerProfile *trainerInfo;
-    Options *options;
-    Window stdWindow;
-    Window messageBoxWindow;
-    Window appNumberStdWindow;
-    struct { BOOL scrollable; BOOL drawFrame; BOOL clearBeforePrinting; BOOL textRightAligned; struct Window *window; struct MessageFormat *strTemplate; int width; int height; int textXOffset; int textYOffset; int baseTile; u32 bgLayer; int textPltt; int textBank; int frameBaseTile; int framePltt; u32 font; u32 textColor; u8 backgroundColorIdx; u8 unk_4C_pad[3]; int textEntryID; int renderDelay; } messageBox;
-    struct { BOOL scrollable; BOOL drawFrame; BOOL clearBeforePrinting; BOOL textRightAligned; struct Window *window; struct MessageFormat *strTemplate; int width; int height; int textXOffset; int textYOffset; int baseTile; u32 bgLayer; int textPltt; int textBank; int frameBaseTile; int framePltt; u32 font; u32 textColor; u8 backgroundColorIdx; u8 unk_4C_pad[3]; int textEntryID; int renderDelay; } manaphyEggTransferWindow;
-    struct { BOOL scrollable; BOOL drawFrame; BOOL clearBeforePrinting; BOOL textRightAligned; struct Window *window; struct MessageFormat *strTemplate; int width; int height; int textXOffset; int textYOffset; int baseTile; u32 bgLayer; int textPltt; int textBank; int frameBaseTile; int framePltt; u32 font; u32 textColor; u8 backgroundColorIdx; u8 unk_4C_pad[3]; int textEntryID; int renderDelay; } playerCommsDetails;
-    int nextWindowBasetile;
-    BOOL wirelessStarted;
-    int unused_14C;
-    int wirelessStatus;
-    int unused_154;
-    int wirelessActive;
-    enum RangerLinkRangerCommState wirelessState;
-    int timeout;
-    int unk_164;
-    int unk_168;
-    u8 wirelessCommBuffer[12288];
-    OverlayManager *appMan;
-    Sprite *downloadArrow;
-    MysteryGift *mysteryGift;
-    int unused_3178;
-    int deliveryManOverloadedPrinterID;
-    WonderCard manaphyEggWonderCard;
-    WaitingIcon *waitDial;
 };
 
 int ov74_02235568(BgConfig *param0, MainMenuWindow *window, int xPos, int yPos, int textEntryID);

@@ -1,7 +1,8 @@
 # tools/release_allow.tsv: runs of ROM bytes a release package may hold because they are not the game's: public standard
 # tables that the ROM's code has too, and chance matches of third-party data (fonts, lookup tables) with ROM file bytes.
 # tools/rom_leak_check.py --package matches a run by the sha1 of its bytes (the --detail tsv's sixth column), so a
-# changed library shows up again and is looked at. sha1, length, what it is and why it is not the game's. Never the
+# changed library shows up again and is looked at. A run that holds a row's exact bytes plus at most 8 more (the same host
+# data cut wider after a layout change) counts as that row (rom_leak_check.py allowed_inside); a narrower cut needs its own row. sha1, length, what it is and why it is not the game's. Never the
 # game's own data: that comes from the player's ROM at start (tools/port_romfill.py).
 # Linux exe (strip --strip-debug), 2026-11-07:
 e326b08e12b2f33fb4282f1603f46bd9fd3709d8	66	stb_image (port/src/launcher_cover.c, the launcher's cover art): stbi__depth_scale_table and the zlib tables after it; the ROM's JPEG/zlib code (ov172) has the same standard tables
@@ -25,6 +26,15 @@ dabbd3fbddb30436bff31c1106ecac70f0878fc6	58	Dear ImGui: proggy_clean_ttf_compres
 c4f5a76b621f387250556f1b97c9c3dbeb6a068f	53	libntr std_unicode.c sjis2unicode_array (Shift-JIS to Unicode): equal by chance to bytes of the ROM file a/1/6/0
 # win64 exe (x86_64-w64-mingw32-strip --strip-debug), 2026-11-07: the runs above, and
 4e86f00a9c914e8ce5554b4994ef9d026bdf2ea8	64	mingw-w64 libmingwex mingw_sformat.o (printf): a switch jump table of 32-bit offsets, equal by chance to ARM9 bytes
+# win64 exe, 2026-11-30: sparse compiled game-C tables in .bwrom_pl / .bwrom_hg (the decomp's own C initialisers, filled constants
+# are zeros there): 3-4 distinct byte values over 48-83 bytes (mostly zeros, or one repeating pattern), equal by chance to
+# an equally sparse stretch of a ROM file; no text, no graphics, no script
+bf9deb50dfa5f54223fd059b3add6baf2e46e3e8	83	win64 exe .bwrom_pl: a sparse struct-array element (17 near-identical runs), 71 zeros and 2 other values per run, equal by chance to a sparse stretch of the Platinum ROM
+e862823ce7d274f673e411b6665e6813b1c2b906	60	win64 exe .bwrom_pl: 44 zeros and 2 other values, equal by chance to a sparse stretch of Black's ROM
+78243beec58a1873274d3f94c45070a780fa8601	50	win64 exe .bwrom_pl: 4 distinct byte values, no zeros, equal by chance to a stretch of Black 2's ROM
+d5324aad40976f073d9869fc7f74795d4e891ea4	51	win64 exe .bwrom_pl: 39 zeros and 2 other values, equal by chance to a sparse stretch of Black's ROM
+562ed8732dd4f3eb8a1769d1b082e5fcc5cf4312	48	win64 exe .bwrom_pl: 24 zeros and 2 other values, equal by chance to a sparse stretch of Black's ROM
+1183a00ecacd2931934713f58ef972be161cd0e7	56	win64 exe .bwrom_pl and .bwrom_hg: 48 zeros and 3 other values, equal by chance to a sparse stretch of Black 2's ROM
 # Third-party files as built from their own public sources (file, sha256 of the whole file, name, what): every run in
 # such a file is that library's data (byte ramps 0..255, 16-bit code point ramps, 256-entry lookup and CRC tables, mostly
 # zero tables, text), equal to ROM bytes because the ROM has the same generic tables or by chance. A new build of the
@@ -83,3 +93,7 @@ d79f80d8d9361f0ebe5e3428b772ce5a41299725	201	the same kind as the 167-byte row a
 f01ef1027615fd52e356e3ee7a0142f18eb27c7b	52	arm64 Mach-O __bwcstring: the same asset row name run, 52 bytes (30 zeros), equal to Black's overlay 118 at another offset
 401195aba88a0c367f3463c181d3349c397f7d96	74	arm64 Mach-O __bwconst: 59 zeros (filled game constants) then a host ramp of 16-bit codes (step 1, 7 values), equal to zeros and the same ramp in the Black ROM file
 76ecae5035aaf32b10c10e5ca5c9810a7562bd39	56	arm64 Mach-O __data: 25 zeros then a byte ramp 1, 2, 3 ... 31 (the identity ramp of a host table), equal to the same stretch of the Black ROM file
+# Linux exe and arm64 libmain.so of the v0.2.6 candidate (2026-11-30): host data that is not the game's, equal by chance to ROM file bytes
+3351b7864cd4fb60d07000a8f80339dd5c51b923	48	Linux exe and arm64 libmain.so, .data: port/vcore/src/p20_frame.c vc_threads (1) and the host int statics after it (4 and -1 fills): 40 0xFF bytes, equal by chance to the 0xFF tail of HeartGold's ROM file a/0/6/1
+6b27a73cbad4fef57527118ef024a3a8a48277da	50	arm64 libmain.so, .bwrom_b2 and .bwrom_w2 .rodata.cst8 (clang's merged 8-byte vector constants of the game C, not in Black 2's or White 2's ROM): 42 zeros and a few small numbers, equal by chance to a zero-heavy stretch of Black's and White's ROM file a/0/7/1
+a2ab852d1881eb1c33a20ce06e58d7aeee2249ac	74	arm64 libmain.so, .bwrom_pl .rodata.cst16 (clang's merged 16-byte vector constants of Platinum's C, not in Platinum's ROM): 64 zeros and a 16-bit ramp, equal by chance to a stretch of Black's and White's ROM file a/0/3/4

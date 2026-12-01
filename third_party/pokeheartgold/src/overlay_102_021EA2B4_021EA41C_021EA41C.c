@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "constants/heap.h"
 
@@ -15,7 +16,6 @@ s32 ov102_021E8F6C(struct EasyChatApp *app);
 
 u8 ov102_021E9084(struct EasyChatApp *app);
 
-BgConfig *ov102_021EA268(struct UnkStruct_ov20_021D2128_t *parent, NARC *narc);
 
 s32 sub_0200E948(void *, s32, s32);
 
@@ -25,7 +25,7 @@ void ov102_021EA41C(EasyChatSentenceView *view, NARC *narc) {
     u32 temp_r7;
     void *temp_r0;
 
-    temp_r6 = ov102_021EA268(view->parent, narc);
+    temp_r6 = ov102_021EA268(view->parent);
     ov102_021EA80C(view, narc);
     GfGfxLoader_LoadScrnDataFromOpenNarc(narc, 0, temp_r6, GF_BG_LYR_MAIN_FIRST, 0U, 0U, 1, HEAP_ID_35);
     GfGfxLoader_LoadScrnDataFromOpenNarc(narc, 0, temp_r6, GF_BG_LYR_SUB_2_F, 0U, 0U, 1, HEAP_ID_35);

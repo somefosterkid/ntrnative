@@ -19,7 +19,8 @@ struct BgTrackingTask;
 struct SpriteTrackingTask;
 struct SysTask;
 struct SysTaskQueue;
-SysTask *ov07_0221C5C8(SysTaskFunc callback, void *param, u32 priority);
+struct BattleAnimSoundContext;
+BOOL ov07_0221C5C8(struct BattleAnimSoundContext *ctx);
 void sub_020061B4(u16 seqID, u16 tracks, int pan);
 typedef struct BattleAnimSoundContext {
     u8 type;
@@ -185,8 +186,8 @@ static inline int BattleAnimScript_ReadWord(u32 *scriptPtr) {
     return *scriptPtr;
 }
 
-SysTask *ov07_0221C624(SysTaskFunc callback, void *param, int priority);
-SysTask *ov07_0221C62C(SysTaskFunc callback, void *param, int priority);
+BOOL ov07_0221C624(BattleAnimSoundContext *ctx);
+BOOL ov07_0221C62C(BattleAnimSoundContext *ctx);
 BOOL ov07_0221C634(BattleAnimSoundContext *ctx);
 BOOL ov07_0221C674(BattleAnimSoundContext *ctx);
 void ov07_0221C69C(void);
@@ -195,12 +196,12 @@ void ov07_0221C6EC(BattleAnimSystem *system);
 void ov07_0221C70C(BattleAnimSystem *system);
 void ov07_0221C72C(BattleAnimSystem *system);
 
-SysTask *ov07_0221C624(SysTaskFunc callback, void *param, int priority) {
-    return ov07_0221C5C8(callback, param, priority);
+BOOL ov07_0221C624(BattleAnimSoundContext *ctx) {
+    return ov07_0221C5C8(ctx);
 }
 
-SysTask *ov07_0221C62C(SysTaskFunc callback, void *param, int priority) {
-    return ov07_0221C5C8(callback, param, priority);
+BOOL ov07_0221C62C(BattleAnimSoundContext *ctx) {
+    return ov07_0221C5C8(ctx);
 }
 
 BOOL ov07_0221C634(BattleAnimSoundContext *ctx) {

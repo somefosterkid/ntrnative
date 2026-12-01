@@ -543,9 +543,15 @@ void ov90_0225BAA0(UnkStruct_ov114_0225E854 *param0);
 
 void ov90_0225B954(UnkStruct_ov114_0225E854 *param0);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov90_0225AE4C(SysTask *param0, void *param1);
+
+void ov90_0225AE4C(SysTask *param0, void *param1) {
+#else
 void ov90_0225AE4C(SysTask *param0, void *param1, s32 arg2);
 
 void ov90_0225AE4C(SysTask *param0, void *param1, s32 arg2) {
+#endif
     UnkStruct_ov114_0225E854 *v0 = param1;
     BOOL v1;
 
@@ -636,7 +642,11 @@ void ov90_0225AE4C(SysTask *param0, void *param1, s32 arg2) {
         }
         break;
     case 7:
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        v1 = ov90_0225B6C4(&v0->unk_26C, &v0->unk_4C, v0->heapID);
+#else
         v1 = ov90_0225B6C4(&v0->unk_26C, &v0->unk_4C, arg2);
+#endif
 
         if (v1 == 1) {
             if (v0->unk_09 == 1) {

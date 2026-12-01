@@ -13,6 +13,7 @@
 #include "sprite.h"
 #include "text.h"
 #include "overlay_96_ov96_course_hud.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 void ov96_022147FC(Ov96CourseHud *hud) {
     u8 playerIdx;
@@ -58,8 +59,6 @@ void ov96_022148E8(Ov96CourseHud *hud, s32 arg1, s32 arg2) {
 u32 ov96_02214904(Ov96CourseHud *hud) {
     return (u32)hud->unk_44 & 0xff;
 }
-
-s32 ov96_021EB52C(void *, s32, s32);
 
 void ov96_0221490C(Ov96CourseHud *hud, s32 arg1) {
     u8 v0;

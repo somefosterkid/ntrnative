@@ -40,23 +40,23 @@ struct PaletteAnimator {
 };
 void ov87_021E7460(ScratchOffCardApp *app, u32 bgLayer, u8 palette, u8 width, u8 height);
 
-u8 ov87_021E7490(u8 *arg0);
-void ov87_021E74B8(u8 *arg0);
-void ov87_021E74D4(u8 *arg0);
+u8 ov87_021E7490(ScratchOffCardApp *arg0);
+void ov87_021E74B8(ScratchOffCardApp *arg0);
+void ov87_021E74D4(ScratchOffCardApp *arg0);
 
 void ov87_021E7460(ScratchOffCardApp *app, u32 bgLayer, u8 palette, u8 width, u8 height) {
     BgTilemapRectChangePalette(app->bgConfig, bgLayer, 0, 0, width, height, palette);
     ScheduleBgTilemapBufferTransfer(app->bgConfig, bgLayer);
 }
 
-u8 ov87_021E7490(u8 *arg0) {
+u8 ov87_021E7490(ScratchOffCardApp *arg0) {
     u8 v0;
     u8 v1;
 
     v1 = 0;
     v0 = 0;
     do {
-        if (*(u8 *)((u8 *)(arg0 + v0) + 0x394) == 1) {
+        if (arg0->cellIsScratched[v0] == 1) {
             v1 += 1;
         }
         v0 += 1;
@@ -64,22 +64,22 @@ u8 ov87_021E7490(u8 *arg0) {
     return v1;
 }
 
-void ov87_021E74B8(u8 *arg0) {
+void ov87_021E74B8(ScratchOffCardApp *arg0) {
     u8 v0;
 
     v0 = 0;
     do {
-        *(s8 *)((u8 *)(arg0 + v0) + 0x394) = 0;
+        arg0->cellIsScratched[v0] = 0;
         v0 += 1;
     } while ((u32)v0 < 9U);
 }
 
-void ov87_021E74D4(u8 *arg0) {
+void ov87_021E74D4(ScratchOffCardApp *arg0) {
     u8 v0;
 
     v0 = 0;
     do {
-        *(s8 *)((u8 *)(arg0 + v0) + 0x3A5) = 0;
+        arg0->cellIsRevealed[v0] = 0;
         v0 += 1;
     } while ((u32)v0 < 9U);
 }

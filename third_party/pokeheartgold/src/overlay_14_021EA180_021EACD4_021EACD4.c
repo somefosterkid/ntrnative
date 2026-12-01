@@ -11,7 +11,7 @@ u32 ov14_021E6AA0(UnkStruct_ov14_boxapp *param_1, u32 param_2, u32 param_3);
 s32 ov14_021E7960(s16 param_1, s16 param_2);
 s32 ov14_021E79AC(s32 param_1, s32 param_2, u8 *param_3);
 void ov14_021E7AD4(UnkStruct_ov14_boxapp *param_1, u16 param_2, u32 param_3, u32 param_4);
-u32 ov14_021E7B8C(UnkStruct_ov14_boxapp *param_1);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *param_1);
 void ov14_021E7FB8(UnkStruct_0201956C *param_1);
 void ov14_021E7FEC(UnkStruct_0201956C *param_1);
 u32 ov14_021E80A8(UnkStruct_ov14_boxapp *param_1);
@@ -26,7 +26,7 @@ void ov14_021F391C(UnkStruct_ov14_boxsys *param_1, s32 param_2);
 void ov14_021F395C(UnkStruct_ov14_boxsys *param_1, s16 param_2, s16 param_3);
 void ov14_021F3B3C(UnkStruct_ov14_boxsys *param_1);
 void ov14_021F3B5C(UnkStruct_ov14_boxsys *param_1);
-void ov14_021F69F0(UnkStruct_ov14_boxapp *param_1, s32 param_2, u32 param_3);
+void ov14_021F69F0(UnkStruct_ov14_boxapp *param_1, s32 param_2);
 void sub_02019978(UnkStruct_0201956C *, u32);
 extern u8 ov14_021F7BF0[];
 
@@ -68,7 +68,7 @@ s32 ov14_021EACD4(UnkStruct_ov14_boxapp *param_1) {
     case 2:
         if (param_1->sys->unk_448[2] == 1 && iVar2 == 0) {
             param_1->sys->unk_448[2] = 2;
-            ov14_021F69F0(param_1, 0x28, 2);
+            ov14_021F69F0(param_1, 0x28);
             ov14_021F3488(param_1, 0x81, 0);
         }
         BVar4 = System_GetTouchHeldCoords(&auStack_1c, &uStack_20);
@@ -137,7 +137,7 @@ s32 ov14_021E79AC(s32 param_1, s32 param_2, u8 *param_3);
 
 void ov14_021E7AD4(UnkStruct_ov14_boxapp *param_1, u16 param_2, u32 param_3, u32 param_4);
 
-u32 ov14_021E7B8C(UnkStruct_ov14_boxapp *param_1);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *param_1);
 
 void ov14_021E7FB8(UnkStruct_0201956C *param_1);
 
@@ -165,9 +165,9 @@ void ov14_021F395C(struct UnkStruct_ov14_boxsys *param_1, s16 param_2, s16 param
 
 void ov14_021F3B3C(void *param_1);
 
-void ov14_021F3B5C(void *param_1);
+void ov14_021F3B5C(struct UnkStruct_ov14_boxsys *param_1);
 
-void ov14_021F69F0(UnkStruct_ov14_boxapp *param_1, s32 param_2, u32 param_3);
+void ov14_021F69F0(UnkStruct_ov14_boxapp *param_1, s32 param_2);
 
 void sub_02019978(UnkStruct_0201956C *, u32);
 
@@ -215,7 +215,7 @@ s32 ov14_021EACD4(UnkStruct_ov14_boxapp *param_1) {
     case 2:
         if ((*(u8 *)(*((s32 *)&((UnkStruct_ov14_boxapp *)param_1)->sys) + 0x44a) == 1) && (iVar2 == 0)) {
             *(u8 *)(*((s32 *)&((UnkStruct_ov14_boxapp *)param_1)->sys) + 0x44a) = 2;
-            ov14_021F69F0(param_1, 0x28, 2);
+            ov14_021F69F0(param_1, 0x28);
             ov14_021F3488(param_1, 0x81, 0);
         }
         BVar4 = System_GetTouchHeldCoords(&auStack_1c, &uStack_20);

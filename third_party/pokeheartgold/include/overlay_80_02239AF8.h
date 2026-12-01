@@ -3,7 +3,8 @@
 
 #include "global.h"
 #include "sys_task.h"
+struct ManagedSprite;
 
-SysTask *ov80_02239BE8(SysTaskFunc callback, void *param, int priority);
+void ov80_02239BE8(struct ManagedSprite *managedSprite);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_02239AF8_H

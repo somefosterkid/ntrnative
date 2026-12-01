@@ -12,13 +12,10 @@
 #include "string_util.h"
 #include "text.h"
 #include "overlay_96_ov96_mon_icon_work.h"
-
-void *ov96_021EB594(void *);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov96_021EB630(struct Ov96Obj *, s32);
 #else
-s32 ov96_021EB630(s32, s32);
 #endif
 
 s32 ov96_02207BD8(s32);
@@ -67,16 +64,16 @@ void ov96_0220764C(void *arg0) {
     v5 = 0;
     v2 = v4;
     do {
-        ov96_021EB630(*(s32 *)((u8 *)v2 + 0x474), 3);
-        v0 = *(s32 *)((u8 *)(ov96_021EB594(*(void **)((u8 *)v2 + 0x470))) + 4);
-        ov96_021EB630(*(s32 *)((u8 *)v2 + 0x470), ov96_02207BD8((s32)(v0 + ((u32)(v0 >> 0xB) >> 0x14)) >> 0xC) + 7);
+        ov96_021EB630(*(struct Ov96Obj **)((u8 *)v2 + 0x474), 3);
+        v0 = *(s32 *)((u8 *)(ov96_021EB594(*(struct Ov96Obj **)((u8 *)v2 + 0x470))) + 4);
+        ov96_021EB630(*(struct Ov96Obj **)((u8 *)v2 + 0x470), ov96_02207BD8((s32)(v0 + ((u32)(v0 >> 0xB) >> 0x14)) >> 0xC) + 7);
         v5 += 1;
         v2 += 0x10;
     } while (v5 < 0xA);
     v3 = 0;
     do {
-        v1 = *(s32 *)((u8 *)(ov96_021EB594(*(void **)((u8 *)v4 + 0x380))) + 4);
-        ov96_021EB630(*(s32 *)((u8 *)v4 + 0x380), ov96_02207BD8((s32)(v1 + ((u32)(v1 >> 0xB) >> 0x14)) >> 0xC) + 1);
+        v1 = *(s32 *)((u8 *)(ov96_021EB594(*(struct Ov96Obj **)((u8 *)v4 + 0x380))) + 4);
+        ov96_021EB630(*(struct Ov96Obj **)((u8 *)v4 + 0x380), ov96_02207BD8((s32)(v1 + ((u32)(v1 >> 0xB) >> 0x14)) >> 0xC) + 1);
         v3 += 1;
         v4 += 0xC;
     } while (v3 < 0x14);
@@ -101,8 +98,8 @@ void ov96_022076C0(u8 *param_1, s32 param_2) {
     s32 iVar1;
 
     iVar1 = ov96_02207BD8(param_2);
-    ov96_021EB630(*(s32 *)(param_1 + 4), iVar1 + 9);
-    ov96_021EB630(*(s32 *)(param_1 + 8), iVar1 + 8);
+    ov96_021EB630(*(struct Ov96Obj **)(param_1 + 4), iVar1 + 9);
+    ov96_021EB630(*(struct Ov96Obj **)(param_1 + 8), iVar1 + 8);
     return;
 }
 #endif
@@ -113,7 +110,7 @@ void ov96_022076E4(Ov96HurdleWork *arg0);
 void ov96_022076E4(Ov96HurdleWork *arg0) {
     s32 v0;
     s32 v1;
-    void **v2;
+    struct Ov96Obj **v2;
 
     v2 = &arg0->unk_35C[0];
     v1 = 0;
@@ -135,8 +132,8 @@ void ov96_022076E4(void *arg0) {
     v2 = arg0;
     v1 = 0;
     do {
-        v0 = *(s32 *)((u8 *)(ov96_021EB594(*(void **)((u8 *)v2 + 0x35C))) + 4);
-        ov96_021EB630(*(s32 *)((u8 *)v2 + 0x35C), ov96_02207BD8((s32)(v0 + ((u32)(v0 >> 0xB) >> 0x14)) >> 0xC) + 2);
+        v0 = *(s32 *)((u8 *)(ov96_021EB594(*(struct Ov96Obj **)((u8 *)v2 + 0x35C))) + 4);
+        ov96_021EB630(*(struct Ov96Obj **)((u8 *)v2 + 0x35C), ov96_02207BD8((s32)(v0 + ((u32)(v0 >> 0xB) >> 0x14)) >> 0xC) + 2);
         v1 += 1;
         v2 += 4;
     } while (v1 < 4);
@@ -172,7 +169,7 @@ void ov96_02207718(u32 *param_1, s32 param_2) {
     s32 iVar2;
 
     iVar1 = ov96_02207BD8(param_2);
-    ov96_021EB630(param_1[0x12], iVar1 + 3);
+    ov96_021EB630(*(struct Ov96Obj **)(param_1 + 0x12), iVar1 + 3);
     iVar2 = 0;
     do {
         ov96_021EABA8((s32 *)*param_1, iVar1 + 4);
@@ -216,16 +213,16 @@ void ov96_02207774(Ov96HurdleWork *param_1, s32 param_2) {
 void ov96_022077F4(Ov96HurdleWork *param_1);
 
 void ov96_022077F4(Ov96HurdleWork *param_1) {
-    param_1->unk_618 = 0;
+    param_1->ring.cur = 0;
     return;
 }
 
-void ov96_02207800(u8 *param_1);
+void ov96_02207800(Ov96HurdleRing *param_1);
 
-void ov96_02207800(u8 *param_1) {
+void ov96_02207800(Ov96HurdleRing *param_1) {
     u16 remainder;
 
-    remainder = (s32)(*(u16 *)(param_1 + 0xb4) + 1) % (s32)(0x14);
-    *(u16 *)(param_1 + 0xb4) = remainder;
+    remainder = (s32)(param_1->cur + 1) % (s32)(0x14);
+    param_1->cur = remainder;
     return;
 }

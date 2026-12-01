@@ -10,19 +10,18 @@ struct BattleCastleOpponentApp;
 #include "unk_0205BFF0.h"
 #include "overlay_83_battle_castle_opponent_app.h"
 
-u8 ov83_0224484C(void *, Window *, s32, u32, s32, s32, u8, u8, u8, u8);
+u8 ov83_0224484C(BattleCastleOpponentApp *, Window *, s32, u32, s32, s32, u8, u8, u8, u8);
 
 s32 ov83_02244A98(BattleCastleOpponentApp *app, s32, s32, s32, s32);
 
-s32 ov83_02244DF4(void *, void *, s32 *, void *, s32 *);
+void ov83_02244DF4(BattleCastleOpponentApp *, u16 *, u16 *, u16 *, u16 *);
 
-s32 ov83_02245D08(void *, Window *, MsgData *, s32, s32, s32, s32, s32, s32);
+s32 ov83_02245D08(BattleCastleOpponentApp *, Window *, MsgData *, s32, s32, s32, s32, s32, s32);
 
 void ov83_022453DC(BattleCastleOpponentApp *arg0, Window *arg1);
 
 void ov83_022453DC(BattleCastleOpponentApp *arg0, Window *arg1) {
-    u8 sp20[4];
-    u8 sp1C[4];
+    u16 sp1C[4];
     u32 sp18;
     u16 var_r7;
     u16 temp_r7;
@@ -31,10 +30,10 @@ void ov83_022453DC(BattleCastleOpponentApp *arg0, Window *arg1) {
     u16 temp_r6;
     u32 temp_r6_2;
 
-    ov83_02244DF4(arg0, &sp20[2], (s32 *)sp20, &sp1C[2], (s32 *)sp1C);
+    ov83_02244DF4(arg0, &sp1C[3], &sp1C[2], &sp1C[1], &sp1C[0]);
     if (ov80_02237D8C(arg0->challengeType) == 0) {
-        temp_r7 = *(u16 *)((u8 *)((s32 *)sp1C) + 6) + 0x48;
-        temp_r6 = *(u16 *)((u8 *)((s32 *)sp1C) + 4) + 1;
+        temp_r7 = sp1C[3] + 0x48;
+        temp_r6 = sp1C[2] + 1;
         FillWindowPixelRect(arg1, 0U, temp_r7, temp_r6, 0x30U, 0x10U);
         sp18 = sub_0205C1F0(arg0->challengeType);
         ov83_02244A98(arg0, 0, FrontierSave_GetStat(arg0->frontier, (s32)sp18, (s32)sub_0205C268(sub_0205C1F0(arg0->challengeType))), 4, 0);

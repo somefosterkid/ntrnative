@@ -27,8 +27,6 @@ struct SEAL;
 
 struct SaveData;
 
-struct UnkStruct_ov112_021EF3F8;
-
 struct UnkStruct_ov112_021EF3F8_Box;
 
 typedef struct CAPSULE {
@@ -49,26 +47,13 @@ typedef struct UnkStruct_ov112_021EF3F8_Box {
     u16 nickname[12];
 } UnkStruct_ov112_021EF3F8_Box;
 
-typedef struct UnkStruct_ov112_021EF3F8 {
-    u32 personality;
-    u16 species;
-    u8 shiny;
-    u8 level;
-    u8 unk8;
-    u8 unk9;
-    u16 nickname[11];
-    u8 flags[6];
-    u16 item;
-    u8 unk28;
-    u8 pad[3];
-} UnkStruct_ov112_021EF3F8;
 
-void ov112_021F04DC(void *arg0, void *arg1);
+
 
 s32 ov112_021EF1F0(PCStorage *storage, u32 boxno, u32 slotno, void *arg3);
 
 void ov112_021EF3F8(int box, int slot, Ov112PokewalkerApp *work) {
-    UnkStruct_ov112_021EF3F8 data;
+    Ov112SubScreenCard data;
     UnkStruct_ov112_021EF3F8_Box res;
     Ov112PokewalkerLink *sub = &work->link;
     u8 i;

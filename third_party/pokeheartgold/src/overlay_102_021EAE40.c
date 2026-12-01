@@ -10,7 +10,7 @@
 #include "text.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-s32 ov102_021E8F70(struct EasyChatApp *app);
+u8 ov102_021E8F70(struct EasyChatApp *app);
 
 void ov102_021EAE40(EasyChatSentenceView *view, u32 mode) {
     MessageFormat *messageFormat;

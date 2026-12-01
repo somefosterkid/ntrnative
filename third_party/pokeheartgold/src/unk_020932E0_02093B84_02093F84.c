@@ -4,7 +4,7 @@
 #include "unk_02005D10.h"
 #include "unk_020932E0.h"
 
-void sub_02093F84(UnkStruct_020932E0 *param_1, u8 param_2, u8 param_3, u32 param_4) {
+void sub_02093F84(UnkStruct_020932E0 *param_1, u8 param_2, u8 param_3) {
     PlaySE(0x5ea);
     param_1->unk_884[param_2].unk_C = 0;
     Sprite_SetDrawFlag(param_1->unk_7E8[param_2].unk_0, 0);

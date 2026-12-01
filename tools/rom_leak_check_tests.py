@@ -71,6 +71,22 @@ def test_all():
     print("ok scan")
 
 
+def test_allow_shifted_cut():
+    import hashlib
+    random.seed(5)
+    core = bytes(random.randrange(256) for _ in range(56))   # stand-in for a listed run (not ROM data)
+    other = bytes(random.randrange(256) for _ in range(60))
+    h = hashlib.sha1(core).hexdigest()
+    rows = [f"{h}\t56\tfake row\n"]
+    lens, pub = R.public_lens(rows), {h: "fake row"}
+    assert R.allowed_inside(other[:4] + core, lens, pub) == "fake row"      # 4 bytes wider in front
+    assert R.allowed_inside(core + other[:8], lens, pub) == "fake row"      # 8 wider behind
+    assert R.allowed_inside(core + other[:9], lens, pub) == ""              # past the slack
+    assert R.allowed_inside(other, lens, pub) == ""                         # different run nearby
+    assert R.allowed_inside(core[:-1] + b"x" + other[:4], lens, pub) == ""  # one byte differs
+    assert R.allowed_inside(core[:50], lens, pub) == ""                     # narrower cut: not covered
+
+
 def test_trivial_filters():
     """The noise filters drop counters and short flag runs, not a long table that takes the same few steps."""
     def u32(vals):
@@ -271,6 +287,7 @@ def test_file_args():
 
 if __name__ == "__main__":
     test_file_args()
+    test_allow_shifted_cut()
     test_all()
     test_trivial_filters()
     test_static()

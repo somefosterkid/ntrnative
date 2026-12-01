@@ -1,0 +1,545 @@
+pokebw2-mapload.patch (docs/speed-options.md): a map block's file whole in the loader call that asks for it.
+The DS streams a block's file 0x800 bytes a loader call, two calls a frame (field_g3d_map.c, FieldChunk_CallLoaderUpdate);
+at the port's faster speeds the block comes into view before its last read (the clear colour at the screen's edge). With
+BWPORT_MAPLOAD_SYNC on (the default; port/src/map_load.c) the call that starts a block runs the game's own load-at-once
+path (FieldChunk_LoadFullSync, the map-entry path), and what the game logic reads of the block is held back for the loader
+calls the DS's read would still take: the terrain (terrainLoadDone; terrainHold) and the props' holders, the only way the
+logic sees props (propHold: the props are drawn at once, but field_buildmodel.c's LinkPropToChunk only fills their
+instances, and FieldPropSystem_PortLinkHeldProps gives them holders on the DS's call, in the DS's slot order). Both holds
+are cleared by FieldChunk_ResetStreamer and a new block (ChangeDatID), so moves, encounters, prop searches and the RNG keep
+the DS's frames. =0: the DS's streamed load. =2: the control, loaded at once with nothing held (the logic sees the block
+early; A/B runs must find a difference). BWPORT_MAPLOAD_CHECK=1 logs each block in view whose model is not drawn
+(field_g3d_mapper.c, PortG3DMapper_CheckView), each read of a block the DS has not finished ("mapload read"), and the prop
+holders each frame they change ("mapload props"). BWPORT_RNGLOG=1 (port/src/rng_log.c) logs GFL_RandomLC's,
+GFL_RandomLCAlt's and GFL_RandomMT's draws per V-blank, for A/B runs of the switch.
+Black's include/field/field_map_chunk.h, src/ov010/field_g3d_map.c, src/ov021/field_g3d_mapper.c,
+src/ov021/field_buildmodel.c, src/system/gfl_use.c and lib/gfl/src/gf_standard.c have the same changes.
+
+diff --git a/include/field/field_map_chunk.h b/include/field/field_map_chunk.h
+index 79c6247f4..b51848cca 100644
+--- a/include/field/field_map_chunk.h
++++ b/include/field/field_map_chunk.h
+@@ -100,6 +100,15 @@ struct FieldChunk {
+     FieldChunkLoader loader;
+     void *container;
+     FieldChunkContext *context;
++#ifdef SDK_PORT
++    // port/src/map_load.c: a block loaded at once holds its terrain back for the loader calls the DS's streamed read
++    // would still take (terrainHold), then sets terrainLoadDone to what the loader set (terrainDone). Its props are drawn
++    // from the load on, but linked into the prop system's holders (what the game's prop searches walk) only in the call
++    // the DS's setup would link them (propHold: the calls left until then)
++    u16 terrainHold;
++    u8 terrainDone;
++    u8 propHold;
++#endif
+ };
+ 
+ FieldChunk *FieldChunk_Create(const FieldChunkConfig *config, HeapID heapId);
+diff --git a/src/gfl/gf_standard.c b/src/gfl/gf_standard.c
+index cd4deac02..50d47d97c 100644
+--- a/src/gfl/gf_standard.c
++++ b/src/gfl/gf_standard.c
+@@ -95,6 +95,14 @@ u32 GFL_RandomMT(void) {
+     y ^= (y << 7) & 0x9d2c5680;
+     y ^= (y << 15) & 0xefc60000;
+     y ^= y >> 18;
++#ifdef SDK_PORT
++    {
++        // bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
++        void PortRngLog(unsigned value);
++
++        PortRngLog(y);
++    }
++#endif
+     return y;
+ }
+ 
+diff --git a/src/ov012/field_g3d_map.c b/src/ov012/field_g3d_map.c
+index 739ee80aa..fa8d62d9b 100644
+--- a/src/ov012/field_g3d_map.c
++++ b/src/ov012/field_g3d_map.c
+@@ -7,6 +7,9 @@
+ #include "gfl/heap.h"
+ #include "nitro/fx.h"
+ #include "nitro/gx.h"
++#ifdef SDK_PORT
++#include "nitro/os.h"
++#endif
+ 
+ const VecFx32 FIELD_CHUNK_TRANSLATION_IDENTITY = { 0, 0, 0 };
+ const VecFx32 FIELD_CHUNK_SCALE_IDENTITY = { FX32_ONE, FX32_ONE, FX32_ONE };
+@@ -74,9 +77,99 @@ void FieldChunk_Free(FieldChunk *chunk) {
+     GFL_HeapFree(chunk);
+ }
+ 
++#ifdef SDK_PORT
++int PortMapLoad_Sync(void);
++int PortMapLoad_DsCalls(unsigned total, unsigned step);
++unsigned long long PortMapLoad_Clock(void);
++void PortMapLoad_LogLoad(const char *game, unsigned frame, unsigned id, unsigned size, int calls, unsigned long long t0);
++void PortMapLoad_LogBuffer(const char *game, unsigned size);
++void PortMapLoad_LogLoad5(unsigned frame, unsigned id, unsigned size, int calls, unsigned kind, int propCalls,
++                          unsigned long long t0);
++void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, unsigned id, int x, int z, int kind);
++void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk);
++
++// The block a request is loading at once (FieldChunk_LoadFullSync below), the loader calls that load has made, the one
++// that set terrainLoadDone and the one that linked props: the DS's read makes the same calls, so a prop linked n calls
++// after the terrain was ready is linked n calls after the DS's terrain call there (the resort's accessor: one later)
++static FieldChunk *sPortSyncChunk;
++static u16 sPortSyncCall, sPortTerrainCall, sPortPropCall;
++
++// field_buildmodel.c's FieldPropSystem_LinkPropToChunk: TRUE when a prop of the block is to be drawn now and linked in
++// the DS's call (BWPORT_MAPLOAD_SYNC=1); it notes the call either way (SYNC=2, the A/B's control, links it now)
++BOOL FieldChunk_PortHoldsProps(FieldChunk *chunk) {
++    if (chunk != sPortSyncChunk) {
++        return FALSE;
++    }
++    sPortPropCall = sPortSyncCall;
++    return PortMapLoad_Sync() == 1;
++}
++#endif
+ void FieldChunk_CallLoaderUpdate(FieldChunk *chunk) {
++#ifdef SDK_PORT
++    // bw-port (port/src/map_load.c, BWPORT_MAPLOAD_SYNC): a block asked for is loaded in this call, by the game's own
++    // map-start path (the whole file in one read, then the same setup: model, props, texture animation), so it is drawn
++    // from this frame on. The DS reads it 0x800 bytes a call, two calls a frame (about 22 V-blanks for 45 KB: at
++    // Run 4x the clear colour showed where its ground belonged). What the logic reads of it, the terrain (tile
++    // attributes, heights: map_attr.c, the shaking grass), stays unready for the calls the DS's read would still take:
++    // each call here, where the DS's loader would have run, counts one down. Its props are drawn from the load on but
++    // take their holders (what FieldPropSystem_FindPropsInArea and every prop search over it walk: doors, scripts, the
++    // PC, the Pokemon Center) in the call the DS's setup links them, so a search finds what it found on the DS, in the
++    // DS's slot order. BWPORT_MAPLOAD_SYNC=2 (the A/B's control): loaded at once, nothing held; the counts still run,
++    // for BWPORT_MAPLOAD_CHECK's "early" lines
++    int sync = PortMapLoad_Sync();
++
++    if (chunk->terrainHold != 0) {
++        if (chunk->disableStreamer || --chunk->terrainHold == 0) {
++            chunk->terrainHold = 0;
++            chunk->loader.terrainLoadDone = chunk->terrainDone;
++        }
++    }
++    if (chunk->propHold != 0) {
++        if (chunk->disableStreamer || --chunk->propHold == 0) {
++            chunk->propHold = 0;
++            if (sync == 1) {
++                FieldPropSystem_PortLinkHeldProps(chunk);
++            }
++        }
++    }
++    if (chunk->loader.state == FIELD_CHUNK_LOAD_START && !chunk->disableStreamer && sync
++        && chunk->vtable[chunk->vtableIndex].loaderUpdate != NULL) {
++        unsigned long long t0 = PortMapLoad_Clock();
++        int hold;
++
++        sPortSyncChunk = chunk;
++        sPortSyncCall = sPortTerrainCall = sPortPropCall = 0;
++        FieldChunk_LoadFullSync(chunk);
++        sPortSyncChunk = NULL;
++        hold = PortMapLoad_DsCalls(chunk->loader.totalRawLength, chunk->streamerBufSize) - 1;
++        chunk->terrainDone = chunk->loader.terrainLoadDone;
++        chunk->terrainHold = hold;
++        chunk->propHold = 0;
++        if (sPortPropCall != 0) {
++            chunk->propHold = hold + (sPortTerrainCall != 0 && sPortPropCall > sPortTerrainCall
++                                          ? sPortPropCall - sPortTerrainCall : 0);
++        }
++        if (sync == 1) {
++            chunk->loader.terrainLoadDone = FALSE;
++        }
++        PortMapLoad_LogLoad5(OS_GetVBlankCount(), chunk->reqLoadDatID, chunk->loader.totalRawLength, hold + 1,
++                             chunk->vtable[chunk->vtableIndex].magic, chunk->propHold != 0 ? chunk->propHold + 1 : 0, t0);
++        PortMapLoad_LogBuffer("gen5", chunk->bufferSize);
++        return;
++    }
++#endif
+     if (chunk->loader.state != 0 && chunk->vtable[chunk->vtableIndex].loaderUpdate != NULL) {
++#ifdef SDK_PORT
++        if (chunk == sPortSyncChunk) {
++            sPortSyncCall++;
++        }
++#endif
+         chunk->vtable[chunk->vtableIndex].loaderUpdate(chunk, chunk->context);
++#ifdef SDK_PORT
++        if (chunk == sPortSyncChunk && sPortTerrainCall == 0 && chunk->loader.terrainLoadDone) {
++            sPortTerrainCall = sPortSyncCall;
++        }
++#endif
+     }
+ }
+ 
+@@ -178,6 +271,10 @@ void FieldChunk_ChangeDatID(FieldChunk *chunk, u32 datID) {
+         i++;
+     }
+     chunk->vtableIndex = i;
++#ifdef SDK_PORT
++    chunk->terrainHold = 0;   // the DS drops a read still running here: a hold ends, held props are never linked
++    chunk->propHold = 0;
++#endif
+     chunk->loader.state = 1;
+ }
+ 
+@@ -256,6 +353,10 @@ void FieldChunk_ResetStreamer(FieldChunk *chunk) {
+     chunk->loader.unk18 = 0;
+     chunk->loader.unk1c = 0;
+     chunk->loader.terrainLoadDone = 0;
++#ifdef SDK_PORT
++    chunk->terrainHold = 0;
++    chunk->propHold = 0;
++#endif
+ }
+ 
+ void FieldChunk_BeginLoad(FieldChunk *chunk, u32 datID) {
+@@ -350,6 +451,14 @@ void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
+ }
+ 
+ BOOL FieldChunk_IsTerrainReady(FieldChunk *chunk) {
++#ifdef SDK_PORT
++    // BWPORT_MAPLOAD_CHECK: a read of a block the DS is still reading ("held": unready, as there; SYNC=2 "early": ready,
++    // which the DS was not; SYNC=0 "loading": the DS's own stream)
++    if (chunk->terrainHold != 0 || (!chunk->loader.terrainLoadDone && chunk->loader.state != 0)) {
++        PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "ready", chunk->reqLoadDatID, -1, -1,
++                            chunk->terrainHold == 0 ? 2 : chunk->loader.terrainLoadDone ? 1 : 0);
++    }
++#endif
+     if (chunk->loader.terrainLoadDone == FALSE || chunk->vtable[chunk->vtableIndex].getTerrain == NULL) {
+         return FALSE;
+     }
+@@ -362,6 +471,12 @@ void FieldChunk_GetTerrain(MapTerrainSamplerOutput *out, FieldChunk *chunk, cons
+     void (*getTerrain)(MapTerrainSamplerOutput *, const void *, const VecFx32 *, fx32, fx32);
+ 
+     out->layerCount = 0;
++#ifdef SDK_PORT
++    if (chunk->terrainHold != 0 || (!chunk->loader.terrainLoadDone && chunk->loader.state != 0)) {
++        PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "terrain", chunk->reqLoadDatID, pos->x >> 16, pos->z >> 16,
++                            chunk->terrainHold == 0 ? 2 : chunk->loader.terrainLoadDone ? 1 : 0);
++    }
++#endif
+     if (chunk->loader.terrainLoadDone) {
+         y = chunk->worldPos.y;
+         VEC_Subtract(pos, &chunk->worldPos, &local);
+diff --git a/src/ov036/field_buildmodel.c b/src/ov036/field_buildmodel.c
+index 331047017..17dc19b9b 100644
+--- a/src/ov036/field_buildmodel.c
++++ b/src/ov036/field_buildmodel.c
+@@ -16,6 +16,18 @@
+ #include "system/area_data.h"
+ #include "system/rtc.h"
+ 
++#ifdef SDK_PORT
++#include "nitro/os.h"
++
++int PortMapLoad_Sync(void);
++int PortMapLoad_CheckOn(void);
++void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, unsigned id, int x, int z, int kind);
++BOOL FieldChunk_PortHoldsProps(FieldChunk *chunk);
++void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk);
++void PortMapLoad_LogProps(const char *game, unsigned frame, unsigned n, unsigned hash);
++static void PortProps_LogState(FieldPropSystem *system);
++#endif
++
+ // The sounds of a prop type's animations
+ typedef struct {
+     u16 propType;
+@@ -87,6 +99,9 @@ void FieldPropSystem_Update(FieldPropSystem *system) {
+     s32 i;
+     u32 j;
+ 
++#ifdef SDK_PORT
++    PortProps_LogState(system);
++#endif
+     FieldPropRTCState_Update(&system->rtcState);
+     for (i = 0; i < 7; i++) {
+         if (system->handles[i] != NULL) {
+@@ -806,6 +821,14 @@ FieldChunkPropHolder *FieldPropSystem_LinkPropToChunk(FieldPropSystem *system, F
+     FieldChunkPropHolder *holder;
+     u32 i;
+ 
++#ifdef SDK_PORT
++    // a block loaded at once (field_g3d_map.c, BWPORT_MAPLOAD_SYNC): the prop is drawn from now on and takes its holder
++    // in the call the DS would link it (FieldPropSystem_PortLinkHeldProps)
++    if (FieldChunk_PortHoldsProps(chunk)) {
++        FieldPropSystem_InstantiateProp(chunk, instance, propIndex);
++        return NULL;
++    }
++#endif
+     for (i = 0; i < 0x120; i++) {
+         holder = &system->chunkPropHolders[i];
+         if (holder->chunk != NULL) {
+@@ -822,6 +845,130 @@ FieldChunkPropHolder *FieldPropSystem_LinkPropToChunk(FieldPropSystem *system, F
+     return NULL;
+ }
+ 
++#ifdef SDK_PORT
++// field_g3d_map.c's FieldChunk_CallLoaderUpdate, in the call the DS's setup links a block loaded at once (propHold): its
++// props, in the block's instances since the load (LinkPropToChunk above), take holders now as LinkPropToChunk gives them,
++// the first free one, in the order the setup linked them: rising prop index (InstantiateProps' n and its doors' n + 1,
++// the resort's count + i after them), every slot the load filled (ChangeDatID emptied them all before it). With no
++// holder free the DS never instantiated the prop: it goes
++void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk) {
++    FieldPropSystem *system = FieldChunkContext_GetPropSystem(chunk->context);
++    FieldChunkPropHolder *holder;
++    FieldPropInstance *instance;
++    u32 i;
++    u32 j;
++
++    for (j = 0; j < chunk->propCapacity1; j++) {
++        instance = FieldChunk_GetPropInstance(chunk, j);
++        if (instance == NULL) {
++            continue;
++        }
++        holder = NULL;
++        for (i = 0; i < 0x120; i++) {
++            if (system->chunkPropHolders[i].chunk == NULL) {
++                holder = &system->chunkPropHolders[i];
++                break;
++            }
++        }
++        if (holder == NULL) {
++            FieldChunk_ReleasePropInstance(chunk, j);
++            continue;
++        }
++        holder->chunk = chunk;
++        holder->savedResIndex = -1;
++        holder->propIndex = j;
++        holder->visible = TRUE;
++        holder->instance = instance;
++    }
++}
++
++// BWPORT_MAPLOAD_CHECK: a prop a search meets on a block whose props the DS has not linked yet (propHold). SYNC=1: the
++// block's props have no holders yet, so the search cannot return it; the "held" line says it would have. SYNC=2 (no
++// hold): "early", the search returned a prop the DS's would not have
++static void PortProps_LogHeld(FieldPropSystem *system, const FieldPropAreaBounds *bounds, u32 filter) {
++    FieldG3DMapper *mapper = system->mapper;
++    FieldPropInstance *instance;
++    FieldChunk *chunk;
++    VecFx32 base;
++    fx32 x;
++    fx32 z;
++    u32 index;
++    u32 i;
++    u32 j;
++
++    if (!PortMapLoad_CheckOn() || mapper == NULL) {
++        return;
++    }
++    for (i = 0; i < mapper->chunkCapacity; i++) {
++        chunk = mapper->chunkHandles[i].chunk;
++        if (chunk == NULL || chunk->propHold == 0) {
++            continue;
++        }
++        FieldChunk_GetWorldPos(chunk, &base);
++        for (j = 0; j < chunk->propCapacity1; j++) {
++            instance = FieldChunk_GetPropInstance(chunk, j);
++            if (instance == NULL) {
++                continue;
++            }
++            index = instance->resIndex;
++            if (index >= 0x80 || index >= system->resInfoCount) {
++                index = 0;
++            }
++            if (filter != 0 && filter != FieldPropResInfo_GetTypeConv(FieldPropSystem_GetResInfo(system, index))) {
++                continue;
++            }
++            x = base.x + instance->pos.position.x;
++            z = base.z + instance->pos.position.z;
++            if (bounds->minX <= x && bounds->maxX >= x && bounds->minZ <= z && bounds->maxZ >= z) {
++                PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "prop", chunk->reqLoadDatID, x >> 16, z >> 16,
++                                    PortMapLoad_Sync() == 1 ? 0 : 1);
++            }
++        }
++    }
++}
++
++// BWPORT_MAPLOAD_CHECK: a line each frame the prop holders change (PortMapLoad_LogProps: their count and a hash of every
++// linked slot's number, block (its handle in the mapper), prop index, kind, place and visibility): what every prop search
++// walks, in its order. BWPORT_MAPLOAD_SYNC=0 and 1 must print the same lines (the DS's slots, on the DS's frames)
++static void PortProps_LogState(FieldPropSystem *system) {
++    static u32 sLast;
++    FieldG3DMapper *mapper = system->mapper;
++    FieldChunkPropHolder *holder;
++    u32 v[7];
++    u32 h = 2166136261u;
++    u32 n = 0;
++    u32 i;
++    u32 k;
++
++    if (!PortMapLoad_CheckOn() || mapper == NULL) {
++        return;
++    }
++    for (i = 0; i < 0x120; i++) {
++        holder = &system->chunkPropHolders[i];
++        if (holder->chunk == NULL) {
++            continue;
++        }
++        for (k = 0; k < mapper->chunkCapacity && mapper->chunkHandles[k].chunk != holder->chunk; k++) {
++        }
++        v[0] = i;
++        v[1] = k;
++        v[2] = holder->propIndex;
++        v[3] = holder->instance != NULL ? holder->instance->resIndex : 0xfffffffe;
++        v[4] = holder->instance != NULL ? (u32)holder->instance->pos.position.x : 0;
++        v[5] = holder->instance != NULL ? (u32)holder->instance->pos.position.z : 0;
++        v[6] = holder->visible;
++        for (k = 0; k < sizeof(v); k++) {
++            h = (h ^ ((const u8 *)v)[k]) * 16777619u;
++        }
++        n++;
++    }
++    if (h != sLast) {
++        sLast = h;
++        PortMapLoad_LogProps("gen5", OS_GetVBlankCount(), n, h);
++    }
++}
++#endif
++
+ void FieldPropSystem_ReleaseChunkPropHolders(FieldPropSystem *system, FieldChunk *chunk) {
+     FieldChunkPropHolder *holders;
+     s32 i;
+@@ -893,6 +1040,9 @@ FieldChunkPropHolder **FieldPropSystem_FindPropsInArea(FieldPropSystem *system,
+             found++;
+         }
+     }
++#ifdef SDK_PORT
++    PortProps_LogHeld(system, bounds, filter);
++#endif
+     *count = found;
+     return props;
+ }
+diff --git a/src/ov036/field_g3d_mapper.c b/src/ov036/field_g3d_mapper.c
+index ac984f8fe..c4e2ded61 100644
+--- a/src/ov036/field_g3d_mapper.c
++++ b/src/ov036/field_g3d_mapper.c
+@@ -161,6 +161,79 @@ void FieldG3DMapper_CallAllLoaderUpdate(FieldG3DMapper *mapper) {
+     }
+ }
+ 
++#ifdef SDK_PORT
++int PortMapLoad_CheckOn(void);
++void PortMapLoad_CheckBegin(const char *game, unsigned frame, const int *cam43, const int *proj44, int px, int py, int pz);
++int PortMapLoad_CheckBlock(int bx, int bz, int x0, int z0, int x1, int z1, int state);
++void PortMapLoad_CheckView(int wx0, int wz0, int wx1, int wz1, int tile);
++
++// bw-port (BWPORT_MAPLOAD_CHECK, port/src/map_load.c): each real block of the map within two blocks of the player's whose
++// ground square is in this frame's view, drawn (its model bound), loading (in the window) or outside the window
++static void PortG3DMapper_CheckView(FieldG3DMapper *mapper, const char *game) {
++    fx32 span = mapper->chunkSpan;
++    fx32 half = span / 2;
++    s32 pbx;
++    s32 pbz;
++    s32 bx;
++    s32 bz;
++    s32 i;
++    s32 wx0 = 0x7fffffff;
++    s32 wz0 = 0x7fffffff;
++    s32 wx1 = -0x7fffffff;
++    s32 wz1 = -0x7fffffff;
++
++    if (mapper->chunkDatIds == NULL || mapper->locatorGenType != 1 || span <= 0) {
++        return;
++    }
++    PortMapLoad_CheckBegin(game, OS_GetVBlankCount(), (const int *)NNS_G3dGlbGetCameraMtx(),
++                           (const int *)NNS_G3dGlbGetProjectionMtx(), mapper->playerPos.x, mapper->playerPos.y,
++                           mapper->playerPos.z);
++    pbx = mapper->playerPos.x / span;
++    pbz = mapper->playerPos.z / span;
++    for (bz = pbz - 2; bz <= pbz + 2; bz++) {
++        for (bx = pbx - 2; bx <= pbx + 2; bx++) {
++            u32 id;
++            s32 state = 2;
++            s32 x0 = bx * span + mapper->chunkBasePos.x;
++            s32 z0 = bz * span + mapper->chunkBasePos.z;
++
++            if (bx < 0 || bz < 0 || bx >= mapper->matrixWidth || bz >= mapper->matrixHeight) {
++                continue;
++            }
++            id = bx + bz * mapper->matrixWidth;
++            if (id >= mapper->chunkIdCount || mapper->chunkDatIds[id] == 0xffffffff) {
++                continue;
++            }
++            for (i = 0; i < mapper->chunkCapacity; i++) {
++                FieldChunk *chunk = mapper->chunkHandles[i].chunk;
++
++                if (FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator)
++                    && FieldChunkLocator_GetChunkID(&mapper->chunkHandles[i].locator) == id) {
++                    state = FieldChunk_IsActive(chunk) && chunk->model->resMdl != NULL ? 0 : 1;
++                    break;
++                }
++            }
++            PortMapLoad_CheckBlock(bx, bz, x0, z0, x0 + span, z0 + span, state);
++        }
++    }
++    for (i = 0; i < mapper->chunkCapacity; i++) {
++        VecFx32 pos;
++
++        if (!FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator)) {
++            continue;
++        }
++        FieldChunk_GetWorldPos(mapper->chunkHandles[i].chunk, &pos);
++        pos.x += mapper->chunkBasePos.x;
++        pos.z += mapper->chunkBasePos.z;
++        wx0 = pos.x - half < wx0 ? pos.x - half : wx0;
++        wz0 = pos.z - half < wz0 ? pos.z - half : wz0;
++        wx1 = pos.x + half > wx1 ? pos.x + half : wx1;
++        wz1 = pos.z + half > wz1 ? pos.z + half : wz1;
++    }
++    PortMapLoad_CheckView(wx0, wz0, wx1, wz1, FX32_CONST(16));
++}
++
++#endif
+ void FieldG3D_RenderFieldmap(FieldG3DMapper *mapper, G3DCamera *camera, u32 pass) {
+     VecFx32 savedPos;
+     VecFx32 pos;
+@@ -187,6 +260,11 @@ void FieldG3D_RenderFieldmap(FieldG3DMapper *mapper, G3DCamera *camera, u32 pass
+     }
+     if (pass == FIELD_G3D_RENDER_PHASE_2) {
+         FieldPropSystem_DrawAllHandles(mapper->propSystem);
++#ifdef SDK_PORT
++        if (PortMapLoad_CheckOn()) {
++            PortG3DMapper_CheckView(mapper, "b2w2");
++        }
++#endif
+     }
+ }
+ 
+diff --git a/src/system/gfl_use.c b/src/system/gfl_use.c
+index 583bbaac2..a40ee57c4 100644
+--- a/src/system/gfl_use.c
++++ b/src/system/gfl_use.c
+@@ -220,6 +220,27 @@ void GFL_RandomInit(void) {
+     GFL_RandomUpdateMT(GFL_RandomLC(0));
+ }
+ 
++#ifdef SDK_PORT
++// bw-port: BWPORT_RNGLOG (port/src/rng_log.c), the draws of each V-blank for A/B runs
++void PortRngLog(unsigned value);
++
++u32 GFL_RandomLC(u32 max) {
++    u32 value = MATH_Rand32(&sWork->rand, max);
++
++    PortRngLog(value);
++    return value;
++}
++
++u32 GFL_RandomLCAlt(u32 max) {
++    MATHRandContext32 *context = &sWork->rand;
++    u32 value;
++
++    context->x = context->mul * context->x + context->add;
++    value = (u32)(((context->x >> 32) * max) >> 32);
++    PortRngLog(value);
++    return value;
++}
++#else
+ u32 GFL_RandomLC(u32 max) {
+     return MATH_Rand32(&sWork->rand, max);
+ }
+@@ -230,6 +251,7 @@ u32 GFL_RandomLCAlt(u32 max) {
+     context->x = context->mul * context->x + context->add;
+     return (u32)(((context->x >> 32) * max) >> 32);
+ }
++#endif
+ 
+ const char *GFL_ArcSysGetResourcePath(u32 arcId) {
+     return NARC_PATH_LIST[arcId];

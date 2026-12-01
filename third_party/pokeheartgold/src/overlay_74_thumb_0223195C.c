@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "sprite_resources_header.h"
 
 struct BgConfig;
@@ -808,7 +809,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 typedef struct PokemonDataBlockD {
     u16 otName[7 + 1];
@@ -996,12 +997,12 @@ typedef struct {
     SelectedMonData selectedMonData[6];
     int selectedCount;
     Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
+    UnkStruct_ov97_02233DAC unk_42C;
+    Window unk_478;
+    Window unk_488;
+    Window unk_498;
+    int unk_4A8;
+    int unk_4AC;
     GBASaveSlot saveSlot;
     GBAPokemonStorage *pokemonStorage;
     int currentBox;

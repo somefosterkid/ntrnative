@@ -115,6 +115,8 @@ def test_gen4_matrix_and_walk():
     w = A.atlas_gen4.chunk_walk4(land, 0x14)
     assert w[0] and not w[1] and len(w) == 1024
     assert A.atlas_gen4.chunk_walk4(land[:0x100], 0x14) is None
+    extra = bytes(0x12) + struct.pack("<H", 4) + bytes(4) + land[0x14:]   # HGSS: a 4-byte section before the attributes
+    assert A.atlas_gen4.chunk_walk4(extra, 0x14) == w
 
 
 def test_gen4_header_table():

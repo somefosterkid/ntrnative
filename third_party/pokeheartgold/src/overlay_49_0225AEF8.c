@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "list_menu_items.h"
 #include "save.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "player_data.h"
@@ -15,8 +16,6 @@ struct UnkStruct_ov114_0225E854_t;
 struct UnkStruct_ov115_0226095C_t;
 
 struct UnkStruct_ov115_02260BE4_t;
-
-struct UnkStruct_ov115_02260D78_t;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
@@ -44,17 +43,13 @@ typedef struct {
     u32 unk_18[4];
 } UnkStruct_ov115_02262F50;
 
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
-
-void ListMenuItems_AddItem(UnkStruct_ov115_02260D78 *param0);
-
 struct UnkStruct_ov115_0226095C_t {
     UnkStruct_ov114_0225D678 *unk_00;
     UnkStruct_ov114_0225E854 *unk_04;
     UnkStruct_ov114_0225C76C unk_08;
     UnkStruct_ov114_0225C9A8 unk_18;
     UnkStruct_ov115_02260BE4 *unk_30;
-    UnkStruct_ov115_02260D78 *unk_34;
+    ListMenuItem *unk_34;
     BOOL unk_38;
     BOOL unk_3C;
     BOOL unk_40;
@@ -69,16 +64,16 @@ struct UnkStruct_ov115_0226095C_t {
     u8 unk_84[4];
 };
 
-void ov49_0225AEF8(void *param0);
+void ov49_0225AEF8(void *param0, String *string, int value);
 
-s32 ov49_0225AF04(void *arg0);
+struct ListMenuItem *ov49_0225AF04(void *arg0);
 
-void ov49_0225AEF8(void *param0) {
+void ov49_0225AEF8(void *param0, String *string, int value) {
     UnkStruct_ov115_0226095C *v0 = param0;
 
-    ListMenuItems_AddItem(v0->unk_34);
+    ListMenuItems_AddItem(v0->unk_34, string, value);
 }
 
-s32 ov49_0225AF04(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x34);
+struct ListMenuItem *ov49_0225AF04(void *arg0) {
+    return *(struct ListMenuItem **)((u8 *)arg0 + 0x34);
 }

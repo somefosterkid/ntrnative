@@ -9,7 +9,7 @@ struct BattleArcade;
 
 void ov80_022344D4(struct BattleArcade *arg0);
 
-SysTask *BattleArcade_SetPartyBeforeBattle(SysTaskFunc callback, void *param, int priority);
+SysTask *BattleArcade_SetPartyBeforeBattle(SysTaskFunc callback);
 
 void ov80_022352C8(void *arg0);
 void ov80_022352D0(void *arg0);

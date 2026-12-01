@@ -19,7 +19,7 @@
 void ov70_022396A8(GTSApplicationState *arg0);
 
 extern TouchscreenHitbox ov70_0224524C;
-void ov70_02239730(void);
+int ov70_02239730(void);
 
 s32 ov70_02238E50(void *, s32, s32);
 int ov70_02238E64(GTSApplicationState *appState);
@@ -221,8 +221,8 @@ s32 ov70_022396F4(GTSApplicationState *arg0) {
     return 3;
 }
 
-void ov70_02239730(void) {
-    TouchscreenHitbox_FindRectAtTouchNew(&ov70_0224524C);
+int ov70_02239730(void) {
+    return TouchscreenHitbox_FindRectAtTouchNew(&ov70_0224524C);
 }
 
 void ov70_02239740(GTSApplicationState *arg0, s32 arg1) {

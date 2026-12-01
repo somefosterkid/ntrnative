@@ -6,10 +6,10 @@
 #include "unk_02005D10.h"
 #include "overlay_96_ov96_mon_icon_work.h"
 #include "overlay_96_ov96_rower_work.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 s32 ov96_021E6454(PokeathlonCourseData *, s32);
 
-s32 ov96_021EB570(void *, s32);
 
 s32 ov96_021FE550(PokeathlonCourseData *, s32, void *, u8 *);
 

@@ -81,26 +81,26 @@ void sub_0208FD1C(int param0, int param1, void *param2, void *param3) {
 
 void sub_02036FD8(u32, void *, u32);
 
-void sub_0208FD3C(void *param_1);
+void sub_0208FD3C(UnkStruct_020961E8 *param_1, u16);
 
-void sub_0208FD3C(void *param_1) {
+void sub_0208FD3C(UnkStruct_020961E8 *param_1, u16 unused1) {
     u16 uVar1;
     s32 iVar2;
     u32 uVar3;
     u32 *puVar4;
 
     uVar3 = 0;
-    puVar4 = (u32 *)(param_1 + 0x388);
+    puVar4 = (u32 *)param_1->unk_418.unk_00;
     iVar2 = 0;
     do {
         iVar2 = iVar2 + 1;
         uVar3 = uVar3 ^ *puVar4;
         puVar4 = puVar4 + 1;
     } while (iVar2 < 0x2ee);
-    *(u32 *)(param_1 + 0xf40) = uVar3;
+    param_1->unk_418.unk_BB8 = uVar3;
     uVar1 = LCRandom();
-    *(u32 *)(param_1 + 0xf44) = (u32)uVar1;
-    sub_02036FD8(0x74, param_1 + 0x388, 0xbc0);
+    param_1->unk_418.unk_BBC = (u32)uVar1;
+    sub_02036FD8(0x74, &param_1->unk_418, sizeof(param_1->unk_418));
     return;
 }
 

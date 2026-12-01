@@ -11,6 +11,7 @@
 	.text
 
 	.rodata
+	.balign 2, 0
 
 	.global _020FC3B4
 _020FC3B4:

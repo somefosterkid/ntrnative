@@ -10,7 +10,7 @@ s32 sub_02006BB0(s32);
 
 s32 IsFanfarePlaying(void);
 
-void sub_02006C04(void);
+void sub_02006C04(u16);
 
 s32 IsFanfarePlaying(void) {
     u8 a0;
@@ -28,7 +28,7 @@ s32 IsFanfarePlaying(void) {
     return 0;
 }
 
-void sub_02006C04(void) {
+void sub_02006C04(u16 unused0) {
     u16 *puVar1;
 
     puVar1 = GF_SdatGetAttrPtr(0xe);

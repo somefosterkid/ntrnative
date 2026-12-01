@@ -1,10 +1,9 @@
 #include "global.h"
 
 #include "overlay_96_ov96_02203468work.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void *ov96_021EB594(void *);
 
-s32 ov96_021EB630(void *, s32);
 
 s32 ov96_02203924(void *elem1, void *elem2);
 

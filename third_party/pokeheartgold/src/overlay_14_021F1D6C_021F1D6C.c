@@ -24,13 +24,13 @@ s32 ov14_021F2F88(u32, void *, s32 *, s32);
 s32 ov14_021F34C8(UnkStruct_ov14_boxsys *, s32, s32);
 s32 ov14_021F39D0(struct UnkStruct_ov14_boxsys *);
 s32 ov14_021F5FBC(void *, s32);
-s32 ov14_021F6928(void *, s32, s32);
+void ov14_021F6928(UnkStruct_ov14_boxapp *, s32, s32);
 void ov14_021F1D6C(struct UnkStruct_ov14_boxapp *arg0, u16 arg1);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov14_021F40DC(void *);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #else
-s32 ov14_021F40DC(void *);
+s32 ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #endif
 
 s32 ov14_021EACD4(UnkStruct_ov14_boxapp *app);

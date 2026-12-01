@@ -73,7 +73,10 @@ A shader that compiles can still behave differently on a phone. That is runtime 
 ## Real phones: Firebase Test Lab
 
 `tools/android_testlab.sh` runs the APK on Test Lab's physical phones as a game loop. BwportActivity takes the TEST_LOOP intent,
-reads testlab.env (Renderer, Resolution, keys) and ends itself. Test Lab returns logcat, a video and files/testlab/log.txt. The
+reads testlab.env (Renderer, Resolution, keys) and ends itself. Test Lab returns logcat, a video and the log: files/testlab/log.txt
+(Android 10 and older) and /sdcard/Download/bwport/log.txt (any version; Android 11+ scoped storage hides the app's own
+Android/data/.../files from Test Lab and adb, round px5a: no log came back from the Pixel 5; LogExport.java copies log.txt into
+Downloads through MediaStore every 5 s, at pause/stop and at the end of the loop). The
 default devices are Pixel 6 (Mali-G78), Pixel 8 and Pixel 9 (Mali-G715), Galaxy S23 (Adreno 740) and Pixel 5 (Adreno 620). Check
 them with `tools/android_testlab.sh models`, since Test Lab's list changes. `--resolution "1 3"` runs both scales, and
 `--boygirl` takes the keys to the intro's boy/girl question.

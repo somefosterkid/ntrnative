@@ -22,7 +22,7 @@ void ov71_02249C90(TradeBallFlybyPhase *arg0);
 
 struct BgConfig *ov71_02247384(void *);
 void *ov71_02249CF0(void *arg0);
-s32 ov71_0224A080();
+s32 ov71_0224A080(void *arg0);
 void ov71_02249D14(void *arg0);
 
 void ov71_02249C90(TradeBallFlybyPhase *arg0) {
@@ -79,7 +79,7 @@ void *ov71_02249CF0(void *arg0) {
 
 void ov71_02249D14(void *ptr) {
     if (ptr != NULL) {
-        ov71_0224A080();
+        ov71_0224A080(ptr);
         Heap_Free(ptr);
     }
 }

@@ -142,7 +142,6 @@ void sub_02011FE8(UnkStruct_020120D4 *param0, UnkStruct_0200FE6C *param1, int pa
 
 void sub_02012384(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 
-void sub_02011130(void *param0);
 
 void sub_02011130(void *param0) {
     UnkStruct_0201076C *v0 = (UnkStruct_0201076C *)param0;

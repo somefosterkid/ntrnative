@@ -60,3 +60,86 @@ void DowsingMchn_FreeHiddenItemLocs(DowsingMchnApp *app) {
         app->hiddenItems = NULL;
     }
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "math_util.h"
+
+extern void (*const ov28_0225EAAC[])(DowsingMchnNeedle *needle);
+
+void ov28_0225E1A4(DowsingMchnApp *app) {
+    int i;
+    s16 absX;
+    s16 absY;
+
+    ov28_0225DD58(app);
+    if (!app->hasNearestItem) {
+        ov28_0225DEB0(app);
+        app->proximity = 0;
+    } else {
+        absX = abs(app->nearestX);
+        absY = abs(app->nearestY);
+        if (absX <= 8 && absY <= 8) {
+            ov28_0225E0F4(app);
+            app->proximity = 4;
+        } else if (absX <= 12 && absY <= 12) {
+            ov28_0225E060(app);
+            app->proximity = 3;
+        } else if (absX <= 17 && absY <= 17) {
+            ov28_0225DFBC(app);
+            app->proximity = 2;
+        } else {
+            ov28_0225DF14(app);
+            app->proximity = 1;
+        }
+    }
+    if (!app->needleTimerActive) {
+        for (i = 0; i < 4; i++) {
+            app->needles[i].angle = app->needles[i].targetAngle;
+            app->needles[i].nextAngle = app->needles[i].targetAngle;
+        }
+        app->needleTimerActive = TRUE;
+        app->needleTimer = 1;
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        DowsingMchnNeedle *needle = &app->needles[i];
+        needle->targetAngle %= 360;
+        needle->angle %= 360;
+        if (abs((int)(needle->targetAngle - needle->angle)) >= 180) {
+            if (needle->targetAngle > needle->angle) {
+                needle->angle += 360;
+            } else if (needle->targetAngle < needle->angle) {
+                needle->targetAngle += 360;
+            }
+        }
+        ov28_0225EAAC[app->proximity](needle);
+    }
+}
+
+void ov28_0225E730(DowsingMchnApp *app) {
+    u16 palIdx;
+    u16 animSeq;
+    s16 pitch;
+    int dx;
+    int dy;
+
+    ov28_0225E374(app, &animSeq, &palIdx);
+    pitch = ((animSeq + palIdx * 2) << 6) - 0x3C0;
+    if (app->proximity == 4) {
+        dy = (app->touchY >> 3) - 5;
+        dx = abs((app->nearestX + 7) - ((app->touchX >> 3) - 3));
+        pitch += (0x10 - (dx + abs((app->nearestY + 7) - dy))) << 6;
+    }
+    if (app->unk_338 == 0) {
+        PlaySE_SetPitch(0x93D, pitch);
+    }
+    if (app->unk_338 == 10) {
+        app->unk_338 = 0;
+    } else {
+        app->unk_338++;
+    }
+    if (app->unk_33A != pitch) {
+        app->unk_33A = pitch;
+    }
+}
+#endif

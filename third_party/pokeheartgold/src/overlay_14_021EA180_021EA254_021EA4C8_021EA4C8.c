@@ -8,7 +8,7 @@
 s32 ov14_021E7960(s16, s16);
 s32 ov14_021F395C(struct UnkStruct_ov14_boxsys *, s16, s16);
 s32 ov14_021F3B3C(void *);
-s32 ov14_021F3B5C(void *);
+s32 ov14_021F3B5C(struct UnkStruct_ov14_boxsys *);
 
 s32 ov14_021E6AA0(void *, s32, s32);
 s32 ov14_021E7AD4(void *, u16, u32, s32);
@@ -23,7 +23,7 @@ s32 ov14_021EA4C8(UnkStruct_ov14_boxapp *app);
 
 s32 sub_02019978(void *, s32);
 
-s32 ov14_021E7B8C(void *);
+BOOL ov14_021E7B8C(UnkStruct_ov14_boxapp *);
 s32 ov14_021EA4C8(UnkStruct_ov14_boxapp *arg0) {
     u32 sp4;
     u32 sp0;
@@ -83,7 +83,7 @@ s32 ov14_021EA4C8(UnkStruct_ov14_boxapp *arg0) {
                 var_r5->unk_10 = 3U;
             } else {
                 ov14_021F395C(((void *)var_r4->sys), (s16)sp4, (s16)sp0);
-                ov14_021F3B5C(((void *)var_r4->sys));
+                ov14_021F3B5C(var_r4->sys);
                 *((u32 *)&var_r4->sys->unk_40B8) = sp4;
                 *((u32 *)&var_r4->sys->unk_40BC) = sp0;
             }

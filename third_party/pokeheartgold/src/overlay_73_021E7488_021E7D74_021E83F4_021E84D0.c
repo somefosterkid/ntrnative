@@ -18,7 +18,7 @@ s32 ov73_021E8B64(WifiBattleTowerAppState *arg0);
 
 s32 ov73_021E9FF8(void *, MsgData *, s32, s32, s32);
 
-SysTask *ov73_021EA12C(void *);
+void ov73_021EA12C(void *);
 
 s32 ov73_021EA15C(void *);
 

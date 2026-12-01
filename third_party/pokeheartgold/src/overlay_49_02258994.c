@@ -39,30 +39,13 @@ typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
 struct UnkStruct_ov70_0225C894_t {
     UnkStruct_ov63_0222BCE8 *unk_00;
 };
-#if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov42_02227FA4(Sprite *gfxElem);
-#else
-void ov42_02227FA4(Sprite *gfxElem);
-#endif
-typedef struct ChooseStarterRotation {
-    fx32 verticalOffset;
-    fx32 verticalOffsetMultiplier;
-    int frameCountMax;
-    int frameCount;
-} ChooseStarterRotation;
-typedef struct ChooseStarterCursor {
-    Sprite *sprite;
-    SpriteResource *resources[6];
-    VecFx32 position;
-    SysTask *movementTask;
-    ChooseStarterRotation starterRotation;
-} ChooseStarterCursor;
+s32 ov42_02227FA4(UnkStruct_ov63_0222BCE8 *arg0, u16 param1, u16 param2);
 u32 ov42_02227FDC(const UnkStruct_ov63_0222BCE8 *param0, u16 param1, u16 param2);
 u32 ov49_022589B8(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2);
 
 void ov49_02258994(UnkStruct_ov17_0224D69C *param0);
 u16 ov49_022589A8(const UnkStruct_ov70_0225C894 *param0);
-void ov49_022589AC(ChooseStarterCursor *cursor);
+BOOL ov49_022589AC(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2);
 u32 ov49_022589B8(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2);
 u32 ov49_022589C4(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2);
 BOOL ov49_022589D8(const UnkStruct_ov70_0225C894 *param0, u32 param1, u16 *param2, u16 *param3, u32 param4);
@@ -76,8 +59,8 @@ u16 ov49_022589A8(const UnkStruct_ov70_0225C894 *param0) {
     return 35;
 }
 
-void ov49_022589AC(ChooseStarterCursor *cursor) {
-    ov42_02227FA4(cursor->sprite);
+BOOL ov49_022589AC(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2) {
+    return ov42_02227FA4(param0->unk_00, param1, param2);
 }
 
 u32 ov49_022589B8(const UnkStruct_ov70_0225C894 *param0, u16 param1, u16 param2) {

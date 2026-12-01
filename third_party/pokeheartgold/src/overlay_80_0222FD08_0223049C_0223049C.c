@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "overlay_80_battle_factory.h"
 #include "seal_case.h"
 #include "bag_types_def.h"
@@ -500,7 +501,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {

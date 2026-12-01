@@ -20,6 +20,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.global ov01_02208FE0
 ov01_02208FE0: ; 0x02208FE0

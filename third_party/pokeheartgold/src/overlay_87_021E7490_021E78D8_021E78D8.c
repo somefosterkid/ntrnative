@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "unk_02005D10.h"
 #include "save.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
@@ -73,8 +75,6 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-BOOL PlaySE(u16 seqID, u8);
-
 typedef struct PaletteAnimator PaletteAnimator;
 
 typedef void (*UnkFuncPtr_020157E4)(PaletteAnimator *, u16 *);
@@ -108,7 +108,7 @@ BOOL ov87_021E78D8(ScratchOffCardApp *app, u8 decreaseMosaic) {
 
     if (!decreaseMosaic) {
         if (app->mosaicSize == 0) {
-            PlaySE(1379, decreaseMosaic);
+            PlaySE(1379);
         }
 
         if (app->mosaicSize < 4) {

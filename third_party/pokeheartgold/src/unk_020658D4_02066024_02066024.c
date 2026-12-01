@@ -1,19 +1,11 @@
 #include "global.h"
+#include "unk_02069F48.h"
 
 struct MapObject;
 
 typedef struct MapObject MapObject;
 
 void *sub_0205F394(MapObject *mapObj);
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02;
-    s16 unk_04;
-    u16 unk_06;
-    MapObject *unk_08;
-} UnkStruct_02069F48;
 
 int sub_02066150(MapObject *mapObj, UnkStruct_02069F48 *param1);
 

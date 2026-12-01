@@ -31,11 +31,7 @@ s32 ov49_0225D494(void *, s32);
 
 s32 ov49_0225EB00(void *, void *);
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void ov49_0225EE4C(void *);
-#else
-s32 ov49_0225EE4C(void *);
-#endif
+void ov49_0225EE4C(void *, u32);
 
 extern s32 ov49_02269A88;
 
@@ -107,7 +103,7 @@ loop_4:
             if ((u32)(u16)(*(u16 *)var_r5 + 0xFFA4) > 1U) {
 
             } else {
-                ov49_0225EE4C(temp_r0->unk_08[temp_r0->unk_612]);
+                ov49_0225EE4C(temp_r0->unk_08[temp_r0->unk_612], *(u16 *)var_r5);
             }
             break;
         case 14:
@@ -118,7 +114,7 @@ loop_4:
             }
             ov49_0225D494(temp_r0->unk_08[temp_r0->unk_612], 0);
             if ((u32)(u16)(*(u16 *)var_r5 + 0xFFA4) <= 1U) {
-                ov49_0225EE4C(temp_r0->unk_08[temp_r0->unk_612]);
+                ov49_0225EE4C(temp_r0->unk_08[temp_r0->unk_612], *(u16 *)var_r5);
             }
             break;
         case 15:

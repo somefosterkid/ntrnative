@@ -1,16 +1,13 @@
 #include "global.h"
-#include "map_object.h"
 
-struct MapObject;
+#include "overlay_14_unk_struct_ov14_boxsys.h"
+#include "overlay_14_unk_struct_ov14_boxapp.h"
+#include "overlay_14_box_funcs.h"
 
-struct ObjectEventGfxRenderDetailsEntry;
+void ov14_021F40E8(UnkStruct_ov14_boxapp *app, s32 flag);
 
-typedef struct MapObject MapObject;
+void ov14_021F40DC(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F40E8(MapObject *mapObj, int param1);
-
-void ov14_021F40DC(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
-
-void ov14_021F40DC(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
-    ov14_021F40E8(mapObj, 0);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *app) {
+    ov14_021F40E8(app, 0);
 }

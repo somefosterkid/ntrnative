@@ -22,7 +22,7 @@ typedef struct {
 
 typedef struct NARC NARC;
 
-NARC *NARC_New(enum NarcId narcID, enum HeapID heapID, int);
+NARC *NARC_New(enum NarcId narcID, enum HeapID heapID);
 
 void NARC_Delete(NARC *narc);
 
@@ -53,7 +53,7 @@ extern const UnkStruct_ov117_02266BEC ov93_02262CEC[3];
 void ov93_0225FBF0(BgConfig *param0, int param1, int param2, UnkStruct_ov117_02263DAC *param3);
 
 void ov93_0225FBF0(BgConfig *param0, int param1, int param2, UnkStruct_ov117_02263DAC *param3) {
-    NARC *v0 = NARC_New((enum NarcId)201, HEAP_ID_117, param2);
+    NARC *v0 = NARC_New((enum NarcId)201, HEAP_ID_117);
 
     GfGfxLoader_LoadCharDataFromOpenNarc(v0, ov93_02262CEC[param2].unk_00, param0, 7, 0, 0, 0, HEAP_ID_117);
     GfGfxLoader_LoadScrnDataFromOpenNarc(v0, ov93_02262CEC[param2].unk_02, param0, 7, 0, 0, 0, HEAP_ID_117);

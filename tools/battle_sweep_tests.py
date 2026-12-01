@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import battle_sweep as bs  # noqa: E402
@@ -37,6 +38,16 @@ class Cases(unittest.TestCase):
     def test_partner_covers_every_move_once_per_side(self):
         ps = [bs.foe_partner(m, 467) for m in range(1, 468)]
         self.assertEqual(sorted(ps), list(range(1, 468)))
+
+    def test_worker_count_follows_slot_share(self):
+        """tl4: env NTR_SLOT_JOBS -> worker count; submit leaves -j to each shard's own slot (a literal 4 baked in before)"""
+        a = argparse.Namespace(j=None)
+        self.assertEqual(bs.jobs(a, {'NTR_SLOT_JOBS': '3'}), 3)
+        self.assertEqual(bs.jobs(a, {}), 4)
+        self.assertEqual(bs.jobs(a, {'NTR_SLOT_JOBS': 'x'}), 4)
+        self.assertEqual(bs.jobs(argparse.Namespace(j=2), {'NTR_SLOT_JOBS': '9'}), 2)
+        self.assertEqual(bs.submit_j(a), '"${NTR_SLOT_JOBS:-4}"')
+        self.assertEqual(bs.submit_j(argparse.Namespace(j=2)), 2)
 
     def test_pairs(self):
         c = bs.make_pairs('464:150@161/5,86:150')
@@ -77,6 +88,46 @@ class Cases(unittest.TestCase):
         self.assertEqual(bs.drop_off(sh, 'bd'), [['laptop', '1']])
         self.assertEqual(bs.drop_off(sh, 'bd,laptop'), [])
 
+    def test_submit_short_shard_retried_and_counted(self):
+        """tl2 11-27: a shard of an unreachable machine (rc 3, no rows) is run again elsewhere; expected vs got is printed"""
+        import contextlib
+        import io
+        import shlex
+        stub = r"""
+import sys, base64, gzip, re
+sys.path.insert(0, TOOLS)
+import battle_sweep as bs, battle_sweep_hg as hg
+ar = sys.argv[1:]; on = ar[ar.index("--on") + 1]; inner = ar[ar.index("--cmd") + 1]
+if on in BAD: sys.exit(3)
+g = lambda k: re.search(k + r" (\S+)", inner).group(1)
+cs = bs.shard_slice(bs.make_cases(hg, "moves", bs.parse_ids(g("--ids"), hg.MAX_MOVE)), g("--shard"), g("--weights"))
+tsv = "".join(chr(9).join([c[0], "moves", "ok", "9", "", "", "", "", "", "1"]) + chr(10) for c in cs)
+print("BSROWS " + base64.b64encode(gzip.compress(tsv.encode())).decode())
+"""
+        with tempfile.TemporaryDirectory() as t:
+            def submit(bad, retries):
+                path = os.path.join(t, 'stub.py')
+                open(path, 'w').write(f'BAD = {bad!r}' + chr(10) + f'TOOLS = {os.path.dirname(os.path.abspath(__file__))!r}' + chr(10) + stub)
+                out = os.path.join(t, 'out%d' % len(bad) + str(retries))
+                a = argparse.Namespace(out=out, shards='bd:3,laptop:1', adapter='hg', game='heartgold', what='moves', ids='1-40', j=1,
+                                       batch=12, case_frames=8000, watchdog=90, isolate=False, pairs=None, limit=0, keep_work=False,
+                                       commit='HEAD', wait=1, cwd=None, progress=0, remote_out=None, retries=retries)
+                env = dict(os.environ, BATTLE_SWEEP_RUNNER=f'{shlex.quote(sys.executable)} {shlex.quote(path)}', BATTLE_SWEEP_OFF='')
+                buf = io.StringIO()
+                with unittest.mock.patch.dict(os.environ, env), contextlib.redirect_stdout(buf):
+                    rc = bs.cmd_submit(a, hg)
+                return rc, buf.getvalue(), len(bs.load_rows(out))
+            rc, txt, n = submit(['bd'], 0)   # no retry: loud, rc 1
+            self.assertEqual((rc, n), (1, 10), txt)
+            self.assertIn('rows: expected 40, got 10', txt)
+            self.assertIn('SHORT BY 30', txt)
+            rc, txt, n = submit(['bd'], 2)   # retried on laptop: complete
+            self.assertEqual((rc, n), (0, 40), txt)
+            self.assertIn('RETRY 1/2', txt)
+            self.assertIn('rows: expected 40, got 40', txt)
+            rc, txt, n = submit(['bd', 'laptop', 'local'], 2)   # every machine lost: still loud
+            self.assertEqual((rc, n), (1, 0), txt)
+
     def test_take_batch(self):
         cs = [('m1', 'moves', 1, 2), ('m2', 'moves', 2, 3), ('m3', 'moves', 3, 4)]
         self.assertEqual(len(bs.take_batch(cs, 2)), 2)
@@ -90,6 +141,31 @@ class Cases(unittest.TestCase):
 
 
 class Queue(unittest.TestCase):
+    def test_merge_of_shards_equals_unsharded(self):
+        rows = [dict(case=f'm{i}-{i}', kind='moves', outcome='crash' if i % 7 == 0 else 'ok', frames='10', top='f' if i % 7 == 0 else '',
+                     bt_id='b' if i % 7 == 0 else '', backtrace='x', culprit='', prev='', wall_s='1') for i in range(1, 41)]
+        cs = [(r['case'], 'moves', i + 1, i + 1) for i, r in enumerate(rows)]
+
+        def write(d, rs):
+            os.makedirs(os.path.join(d, 'runs'), exist_ok=True)
+            with open(os.path.join(d, 'results.tsv'), 'w') as f:
+                f.write('\t'.join(bs.HEAD) + '\n')
+                for r in rs:
+                    f.write('\t'.join(str(r[h]) for h in bs.HEAD) + '\n')
+        with tempfile.TemporaryDirectory() as t:
+            one, m = os.path.join(t, 'one'), os.path.join(t, 'merged')
+            write(one, rows)
+            dirs = []
+            for i in (1, 2, 3):
+                keys = {c[0] for c in bs.shard_slice(cs, f'{i}/3', '3,3,1')}
+                dirs.append(os.path.join(t, f's{i}'))
+                write(dirs[-1], [r for r in rows if r['case'] in keys])
+            a = argparse.Namespace(out=m, merge=dirs, case_frames=8000)
+            bs.cmd_merge(a, hg)
+            self.assertEqual(open(os.path.join(m, 'results.tsv')).read(), open(os.path.join(one, 'results.tsv')).read())
+            a1 = argparse.Namespace(out=one, case_frames=8000)
+            self.assertEqual(open(os.path.join(m, 'summary.txt')).read(), bs.summarize(a1, hg))
+
     def test_claim_once_across_threads(self):
         with tempfile.TemporaryDirectory() as d:
             won = []

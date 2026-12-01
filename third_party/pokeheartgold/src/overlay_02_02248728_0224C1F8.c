@@ -21,7 +21,11 @@ extern u32 ov02_02253884;
 u32 ov02_0224C2EC(void *param_1, void *param_2, FieldMoveTaskEnvironment *param_3);
 u32 ov02_0224C338(void *param_1, void *param_2, FieldMoveTaskEnvironment *param_3);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_01_022053EC_02205F00_022062CC.c (tools/pokehg_abi.py)
+u8 ov01_022062CC(FieldSystem *);
+#else
 s32 ov01_022062CC(FieldSystem *);
+#endif
 
 BOOL ov02_0224C1F8(TaskManager *taskManager) {
     FieldSystem *pFVar1;

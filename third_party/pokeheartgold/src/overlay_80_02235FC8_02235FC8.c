@@ -21,7 +21,7 @@
 #include "unk_0200A090.h"
 #include "overlay_80_wfcfacility_selector.h"
 
-extern s32 *ov80_0223DD50;
+extern WFCFacilitySelector *ov80_0223DD50;
 
 struct DotArtistGraphics;
 struct WFCFacilitySelector;
@@ -632,13 +632,15 @@ BOOL sub_02096C40(WFCFacilitySelector *selector, u16 notPlayingAgain);
 void ov80_02235FEC(DotArtistGraphics *graphics);
 BOOL ov80_02235FF8(WFCFacilitySelector *selector, u16 command, u16 arg1, u16 arg2);
 
-void ov80_02235FC8(s32 arg0) {
-    s32 *dest;
+WFCFacilitySelector *ov80_02235FC8(SaveData *saveData) {
+    WFCFacilitySelector *dest;
 
-    dest = Heap_Alloc(HEAP_ID_FIELD2, 0xB4U);
+    dest = Heap_Alloc(HEAP_ID_FIELD2, sizeof(WFCFacilitySelector));
     ov80_0223DD50 = dest;
-    MI_CpuFill8(dest, 0U, 0xB4U);
-    *ov80_0223DD50 = arg0;
+    MI_CpuFill8(dest, 0U, sizeof(WFCFacilitySelector));
+    dest = ov80_0223DD50;
+    dest->saveData = saveData;
+    return dest;
 }
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {

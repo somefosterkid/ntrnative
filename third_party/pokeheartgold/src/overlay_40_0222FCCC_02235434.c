@@ -6,13 +6,13 @@
 #include "palette.h"
 #include "overlay_40_unk_struct_0208_c06_c.h"
 
-SysTask *ov39_02227080(void *, void *);
+void ov39_02227080(void *, void *);
 
 s32 ov39_022271C0(void *, void *);
 
 s32 ov40_0222BC54(UnkStruct_0208C06C *);
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222DA00(void *, void *, s32, s32);
 
@@ -38,7 +38,8 @@ void ov40_02236130(UnkStruct_0208C06C *param0);
 
 void *ov41_0224B530(void *, void *);
 
-s32 ov41_0224B57C();
+struct UnkStruct_ov22_0225B1BC_t;
+void ov41_0224B57C(struct UnkStruct_ov22_0225B1BC_t *param0);
 
 s32 ov41_0224B5D0(void *, s32);
 
@@ -64,8 +65,8 @@ s32 ov40_02235434(UnkStruct_0208C06C *arg0) {
     case 1:
         if (!(ov40_0222DA00(v2, v2 + 4, 1, 1) == 0)) {
             if (*(s32 *)((u8 *)v2 + 0xC) == 0) {
-                if (*(s32 *)((u8 *)v2 + 0x228) != 0) {
-                    ov41_0224B57C();
+                if (*(struct UnkStruct_ov22_0225B1BC_t **)((u8 *)v2 + 0x228) != NULL) {
+                    ov41_0224B57C(*(struct UnkStruct_ov22_0225B1BC_t **)((u8 *)v2 + 0x228));
                     ov40_0222BC54(arg0);
                     SetBgPriority(2U, 0U);
                     *(s32 *)((u8 *)v2 + 0x228) = 0;
@@ -150,8 +151,8 @@ s32 ov40_02235644(UnkStruct_0208C06C *arg0) {
     case 1:
         if (!(ov40_0222DA00(v1, v1 + 4, 1, 1) == 0)) {
             if (*(s32 *)((u8 *)v1 + 0xC) == 0) {
-                if (*(s32 *)((u8 *)v1 + 0x228) != 0) {
-                    ov41_0224B57C();
+                if (*(struct UnkStruct_ov22_0225B1BC_t **)((u8 *)v1 + 0x228) != NULL) {
+                    ov41_0224B57C(*(struct UnkStruct_ov22_0225B1BC_t **)((u8 *)v1 + 0x228));
                     ov40_0222BC54(arg0);
                     SetBgPriority(2U, 0U);
                     *(s32 *)((u8 *)v1 + 0x228) = 0;

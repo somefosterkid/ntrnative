@@ -19,6 +19,9 @@ enum BufferManagerDMAType {
     BUFFER_MANAGER_DMA_TYPE_32BIT = 1,
 };
 
+const void *sub_02014A60(const BufferManager *bufferManager);
+void sub_02014AB0(const void *src, void *dst, int size, enum BufferManagerDMAType dmaType);
+
 typedef void (*VBlankDMAFunc)(void *);
 
 // sizeof == 0x1C on the DS

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "overlay_74_mystery_gift_menu.h"
+#include "save_layout.h"
 #include "sprite_resources_header.h"
 #include "gf_gfx_planes.h"
 #include "struct_defs/resdat_narc_structs.h"
@@ -75,7 +77,6 @@ struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
-struct StateTransitionMenuOptionTemplate;
 
 struct String;
 
@@ -803,7 +804,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -909,17 +910,16 @@ typedef struct PGT {
 } PGT;
 
 typedef struct UnkWonderCardSubstruct_104 {
-    u16 title[36];
-    u32 validGames;
+    u16 name[36];
+    u32 version;
     u16 id;
     u8 unique : 1;
-    u8 unk_4E_1 : 1;
-    u8 hasWonderCard : 1;
-    u8 savePgt : 1;
-    u8 shareable : 1;
-    u8 fromSharing : 1;
-    u8 : 2;
-    u8 padding_4F;
+    u8 unk8E_1 : 1;
+    u8 unk8E_2 : 1;
+    u8 unk8E_3 : 1;
+    u8 unk8E_4 : 1;
+    u8 unk8E_5 : 1;
+    u8 unk8E_6 : 2;
 } UnkWonderCardSubstruct_104;
 
 typedef struct WonderCard {
@@ -1117,13 +1117,13 @@ struct MysteryGiftAppData {
     int canReceiveGiftStatus;
     int foundGiftType;
     int unused_88;
-    struct { u8 header[80]; struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard; } eventData;
+    MysteryGiftEventData eventData;
     int wirelessCommsTimeout;
     int unk_438;
     int delay;
     BOOL exitToWondercardsApp;
     SpriteList *unusedSpriteList;
-    struct { struct { struct { struct NNSG2dRndCoreSurface *pCurrentTargetSurface; u32 affineOverwriteMode; struct NNSG2dImageProxy *pImgProxy; struct NNSG2dImagePaletteProxy *pPltProxy; u32 base2DCharOffset; u32 baseTexAddr3D; u32 basePltAddr3D; void *pFuncOamRegister; void *pFuncOamAffineRegister; u32 flipFlag; struct NNSG2dRndCore2DMtxCache *pCurrentMtxCacheFor2D; void *pCurrentMxt; BOOL bDrawEnable; fx32 zFor3DSoftwareSprite; struct { u8 unk_0_anon[4]; u8 unk_4_anon[4]; } currentOam; u8 mtxFor3DGE[48]; } rendererCore; struct NNSG2dRenderSurface *pTargetSurfaceList; struct NNSG2dRenderSurface *pCurrentSurface; struct NNSG2dPaletteSwapTable *pPaletteSwapTbl; u32 opzHint; fx32 spriteZoffsetStep; u32 overwriteEnableFlag; u16 overwritePriority; u16 overwritePlttNo; u32 overwriteObjMode; BOOL overwriteMosaicFlag; u16 overwritePlttNoOffset; u16 pad16_; } rendererInstance; struct { u8 unk_0_anon[40]; void *pFuncOamRegister; void *pFuncOamAffineRegister; void *pNextSurface; void *pFuncVisibilityCulling; void *pBeforeDrawCellBackFunc; void *pAfterDrawCellBackFunc; void *pBeforeDrawOamBackFunc; void *pAfterDrawOamBackFunc; } renderSurface[2]; } unusedG2dRenderer;
+    G2dRenderer unusedG2dRenderer;
     SpriteResourceCollection *unusedSpriteResourceCollections[GF_GFX_RES_TYPE_MAX];
     SpriteResource *unusedSpriteResources[GF_GFX_RES_TYPE_MAX];
     SpriteResourcesHeader unusedSpriteResourcesHeader;
@@ -1153,7 +1153,7 @@ struct MysteryGiftAppData {
     BOOL wifiExitRequested;
     void *dwcCallback;
     Window wifiCommErrorWindow;
-    struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } wonderCard;
+    WonderCard wonderCard;
     void *mainCallback;
     BOOL cancelSave;
     void *waitDial;
@@ -1166,22 +1166,13 @@ void DrawFrameAndWindow1(Window *window, u8 skipTransfer, u16 tile, u8 palette);
 
 typedef enum MysteryGiftAppState (*StateTransitionFuncPtr)(OverlayManager *);
 
-typedef struct StateTransitionMenuOptionTemplate {
-    int textEntryId;
-    StateTransitionFuncPtr stateTransitionFuncPtr;
-} StateTransitionMenuOptionTemplate;
-
 enum MysteryGiftAppState ov74_0222A5CC(OverlayManager *appMan);
 
 enum MysteryGiftAppState ExitToWonderCardsApp(OverlayManager *appMan);
 
 enum MysteryGiftAppState ov74_0222A6C0(OverlayManager *appMan);
 
-void ov74_0222A89C(OverlayManager *appMan, StateTransitionMenuOptionTemplate *entries, int numEntries, Window *window, u32 msgBoxEntryId);
-
-extern StateTransitionMenuOptionTemplate ov74_0223C220[];
-
-extern StateTransitionMenuOptionTemplate ov74_0223C2A0[];
+void ov74_0222A89C(OverlayManager *appMan, MysteryGiftMenuOption *entries, int numEntries, Window *window, u32 msgBoxEntryId);
 
 enum MysteryGiftAppState ov74_02229F90(OverlayManager *appMan);
 
@@ -1221,15 +1212,23 @@ void *Save_MysteryGift_Get(SaveData *saveData);
 
 void ov74_0222A94C(OverlayManager *appMan, int windowBaseTile, u32 textEntryId) {
     MysteryGiftAppData *appData = OverlayManager_GetData(appMan, windowBaseTile);
-    StateTransitionMenuOptionTemplate entries[4];
+    MysteryGiftMenuOption entries[4];
     int numEntries = 0;
     MysteryGift *mysteryGift = Save_MysteryGift_Get(appData->saveData);
 
     Window *window = &appData->menuWindows[0];
-    entries[numEntries++] = ov74_0223C220[14];
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    entries[numEntries++] = ov74_0223C290[0];
+#else
+    entries[numEntries++] = ov74_0223C220[14]; // asm: the entries 0x70 bytes after ov74_0223C220
+#endif
 
     if (SaveMysteryGift_HasAnyCard(mysteryGift)) {
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        entries[numEntries++] = ov74_0223C290[1];
+#else
         entries[numEntries++] = ov74_0223C220[15];
+#endif
     }
 
     if (SaveMysteryGift_SpecialCardTagIsValid(mysteryGift)) {

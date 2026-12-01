@@ -134,7 +134,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -181,7 +182,7 @@ BattleMonOBJData *ov07_0221FDFC(BattleSystem *battleSys, enum HeapID heapID);
 
 BattleMonOBJData *ov07_0221FDFC(BattleSystem *battleSys, enum HeapID heapID);
 void ov07_0221FE08(BattleMonOBJData *btlMonObjData);
-void ov07_0221FE3C(BattleMonOBJData *btlMonObjData);
+void ov07_0221FE3C(BattleMonOBJData *btlMonObjData, u8);
 int ov07_0221FE70(BattleMonOBJData *btlMonObjData);
 
 BattleMonOBJData *ov07_0221FDFC(BattleSystem *battleSys, enum HeapID heapID) {
@@ -202,7 +203,7 @@ void ov07_0221FE08(BattleMonOBJData *btlMonObjData) {
     Heap_Free(btlMonObjData);
 }
 
-void ov07_0221FE3C(BattleMonOBJData *btlMonObjData) {
+void ov07_0221FE3C(BattleMonOBJData *btlMonObjData, u8 unused1) {
     for (int i = 0; i < 4; i++) {
         if (btlMonObjData->managedSprites[i] == 0L) {
             continue;

@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_96_ov96rival.h"
+
 #include "error_handling.h"
 #include "math_util.h"
 
@@ -11,24 +13,9 @@ extern u32 ov96_0221CE34[];
 
 extern s32 ov96_0221CE48[];
 
-typedef struct {
-    u32 unk_0 : 18;
-    u32 key : 8;
-    u32 unk_26 : 6;
-} UnkStruct_ov96_0220CC38_Entry4;
+s32 ov96_0220CC38(Ov96Rival *arg0);
 
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov96_0220CC38_Entry4 entries[4];
-    u32 unk_14_0 : 16;
-    u32 key : 8;
-    u32 unk_14_24 : 6;
-    u32 idx : 2;
-} UnkStruct_ov96_0220CC38_Work;
-
-s32 ov96_0220CC38(UnkStruct_ov96_0220CC38_Work *arg0);
-
-s32 ov96_0220CC38(UnkStruct_ov96_0220CC38_Work *arg0) {
+s32 ov96_0220CC38(Ov96Rival *arg0) {
     s32 i;
     s32 sum;
     u8 roll;
@@ -38,7 +25,7 @@ s32 ov96_0220CC38(UnkStruct_ov96_0220CC38_Work *arg0) {
         GF_AssertFail();
     }
     for (i = 0; i < 5; i++) {
-        if (arg0->entries[arg0->idx].key >= ov96_0221CE34[i]) {
+        if (arg0->statBits[arg0->idx].cur >= ov96_0221CE34[i]) {
             sum += ov96_0221CE48[i];
             break;
         }

@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "frontier/frontier_script_context.h"
 struct UnkStruct_ov104_0223C634;
 
 #include "error_handling.h"
@@ -11,11 +13,8 @@ void ov80_0222EEC8(SysTask *task, void *data);
 
 void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov63_0222D77C_t *param3, u8 *movementCount, enum HeapID heapID);
 
-struct ItemFieldUseContext;
-typedef struct ItemFieldUseContext ItemFieldUseContext;
-void *ov80_0222C80C(void *fieldSystem);
-void FrontierScriptContext_Pause(ItemFieldUseContext *usageContext, void *param1);
-BOOL FrtCmd_041(ItemFieldUseContext *usageContext);
+BOOL ov80_0222C80C(FrontierScriptContext *ctx);
+BOOL FrtCmd_041(FrontierScriptContext *usageContext);
 
 void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov63_0222D77C_t *param3, u8 *movementCount, enum HeapID heapID) {
     FrontierAnimData *animData = Heap_Alloc(heapID, sizeof(FrontierAnimData));
@@ -31,7 +30,7 @@ void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const Frontier
     object->movementTask = SysTask_CreateOnMainQueue(ov80_0222EEC8, animData, 0xEAC4U);
 }
 
-BOOL FrtCmd_041(ItemFieldUseContext *usageContext) {
+BOOL FrtCmd_041(FrontierScriptContext *usageContext) {
     FrontierScriptContext_Pause(usageContext, ov80_0222C80C);
     return 1;
 }

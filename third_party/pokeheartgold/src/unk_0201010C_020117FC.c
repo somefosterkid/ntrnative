@@ -1,60 +1,20 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 #include "sys_task.h"
-
-struct WipeWnd;
-
-typedef struct WipeWnd WipeWnd;
-
-typedef struct {
-    u32 visible;
-    u32 screen;
-} WipeWndDisp;
-
-typedef struct {
-    u32 planes;
-    BOOL effect;
-    u32 window;
-    u32 screen;
-} WipeWndIn;
-
-typedef struct {
-    u32 planes;
-    BOOL effect;
-    u32 screen;
-} WipeWndOut;
-
-typedef struct {
-    s16 x1;
-    s16 y1;
-    s16 x2;
-    s16 y2;
-    u32 window;
-    u32 screen;
-} WipeWndPos;
-
-struct WipeWnd {
-    WipeWndDisp disp[2];
-    WipeWndIn in[2][2];
-    u8 unk50[0x18];
-    WipeWndOut out[2];
-    WipeWndPos pos[2][2];
-};
-
-void sub_02013488(WipeWnd *wnd, int x1, int y1, int x2, int y2, u32 window, u32 screen);
 
 typedef struct {
     s32 cur[4];
     s32 step[4];
     s32 end[4];
-    s32 screen;
+    enum DSScreen screen;
     s32 window;
     s32 division;
     s32 sync;
     s32 syncCount;
     BOOL isOut;
-    WipeWnd *wnd;
+    HardwareWindowSettings *wnd;
 } WipeRectWork;
 
 void sub_02010A8C(s32 *cur, s32 *step);
@@ -67,8 +27,6 @@ struct ScreenFadeHBlanks;
 struct SysTask;
 struct SysTaskQueue;
 void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
-void sub_02010F34(int param0, HardwareWindowSettings *param1, enum DSScreen screen);
-void sub_02010F84(HardwareWindowSettings *param0, int param1, int param2, int param3, enum DSScreen screen, int param5, int param6, int param7, int param8, int param9);
 void sub_02010710(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
 void sub_02010E48(UnkStruct_02010EA4 *param0, const UnkStruct_0200F980 *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5);
 void sub_02011298(UnkStruct_02011360 *param0, const UnkStruct_0200FC2C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
@@ -79,23 +37,15 @@ void sub_02011D34(UnkStruct_02011E04 *param0, UnkStruct_0200FF30 *param1, int pa
 void sub_02011FE8(UnkStruct_020120D4 *param0, UnkStruct_0200FE6C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 void sub_02012384(UnkStruct_02012290 *param0, UnkStruct_0201006C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 void Heap_Free(void *ptr);
-void sub_02010EC8(UnkStruct_02010588 *param0);
 BOOL sub_020119F4(UnkStruct_0201109C *param0);
 void sub_02010FC0(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enum DSScreen screen, enum HeapID heapID);
 SysTask * SysTask_CreateOnVWaitQueue(SysTaskFunc func, void *data, u32 priority);
 int sub_02010A6C(int param0, int param1, int param2);
-void sub_02010C38(void *param0);
-UnkStruct_02010FC0 *sub_02010EE0(UnkStruct_02010588 *param0, int param1);
-void sub_02010F00(SysTask *param0, void *param1);
 void sub_02011AD8(UnkStruct_0201109C *param0);
-void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID);
-void sub_02011068(HardwareWindowSettings *param0, int param1, enum DSScreen screen, int param3);
-void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID);
 void sub_02011884(ScreenFade *param0, const UnkStruct_0200FB7C *param1);
 BOOL sub_020118BC(ScreenFade *param0);
 void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, int param2, int param3, enum DSScreen screen, HardwareWindowSettings *param5, ScreenFadeHBlanks *param6, enum HeapID heapID);

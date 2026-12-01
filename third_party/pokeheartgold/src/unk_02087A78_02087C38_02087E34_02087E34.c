@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -40,6 +41,7 @@
 #include "union_room_manager.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "unk_struct_0208bc3c.h"
+#include "unk_0205C22C.h"
 
 struct OverlayManager;
 
@@ -179,7 +181,7 @@ struct TerrainAttributes;
 
 struct TerrainCollisionManager;
 
-struct TouchScreenActions;
+struct TouchHitboxController;
 
 struct TradeRoom;
 
@@ -743,7 +745,7 @@ typedef struct {
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
-typedef struct TouchScreenActions TouchScreenActions;
+typedef struct TouchScreenActions TouchHitboxController;
 
 typedef struct {
     int unk_00;
@@ -810,8 +812,6 @@ typedef struct {
 } UnkStruct_0208C06C;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -1549,7 +1549,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

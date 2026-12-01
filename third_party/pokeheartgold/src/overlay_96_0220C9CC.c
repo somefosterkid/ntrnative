@@ -9,12 +9,12 @@ void ov96_0220C9CC(Ov96RivalSet *arg0);
 
 void ov96_0220D200(u32 *, s32, PokeathlonCourseData *);
 void ov96_0220C9F4(Ov96Rival *arg0, s32 arg1, PokeathlonCourseData *arg2);
-s32 ov96_0220CAC4(void *);
-s32 ov96_0220CBC0(void *);
-s32 ov96_0220CBEC(void *);
+s32 ov96_0220CAC4(Ov96Rival *);
+s32 ov96_0220CBC0(Ov96Rival *);
+s32 ov96_0220CBEC(Ov96Rival *);
 s32 ov96_0220CC18(Ov96Rival *);
-s32 ov96_0220D07C(void *);
-s32 ov96_0220D2AC(void *, u32, int);
+s32 ov96_0220D07C(Ov96Rival *);
+s32 ov96_0220D2AC(Ov96RivalStat *, u32, int);
 s32 ov96_0220CA28(Ov96Rival *arg0);
 
 void ov96_0220C9CC(Ov96RivalSet *arg0) {
@@ -72,7 +72,7 @@ s32 ov96_0220CA28(Ov96Rival *arg0) {
     if (((u32)(arg0->unk_14 * 4) >> 0x1A) != 3) {
         ov96_0220D07C(arg0);
     }
-    ov96_0220D2AC(&arg0->stat[0], (u32)(arg0->unk_18 << 0x15) >> 0x15, (u8)((u32)arg0->unk_14 >> 0x1E));
+    ov96_0220D2AC(&arg0->statBits[0], (u32)(arg0->unk_18 << 0x15) >> 0x15, (u8)((u32)arg0->unk_14 >> 0x1E));
     v1 = arg0->unk_18;
     arg0->unk_18 = (s32)((v1 & 0xFFFFF800) | ((0xFFFFF800U >> 0x15) & (((u32)(v1 << 0x15) >> 0x15) + 1)));
     return v2;
@@ -108,7 +108,7 @@ s32 ov96_0220CA28(Ov96Rival *arg0) {
     if (((u32)(*(u32 *)((u8 *)arg0 + 0x14) * 4) >> 0x1A) != 3) {
         ov96_0220D07C(arg0);
     }
-    ov96_0220D2AC((u8 *)arg0 + 4, (u32)(*(s32 *)((u8 *)arg0 + 0x18) << 0x15) >> 0x15, (u8)((u32) * (u32 *)((u8 *)arg0 + 0x14) >> 0x1E));
+    ov96_0220D2AC(&arg0->statBits[0], (u32)(*(s32 *)((u8 *)arg0 + 0x18) << 0x15) >> 0x15, (u8)((u32) * (u32 *)((u8 *)arg0 + 0x14) >> 0x1E));
     v1 = *(s32 *)((u8 *)arg0 + 0x18);
     *(s32 *)((u8 *)arg0 + 0x18) = (s32)((v1 & 0xFFFFF800) | ((0xFFFFF800U >> 0x15) & (((u32)(v1 << 0x15) >> 0x15) + 1)));
     return v2;

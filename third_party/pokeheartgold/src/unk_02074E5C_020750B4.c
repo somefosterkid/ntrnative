@@ -1,4 +1,6 @@
 #include "global.h"
+#include "link_battle_comm_state.h"
+#include "save_layout.h"
 
 #include "constants/heap.h"
 
@@ -695,7 +697,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 typedef struct PokemonDataBlockD {
     u16 otName[7 + 1];
@@ -948,18 +950,6 @@ struct FieldBattleDTO {
     SaveData *saveData;
     u32 recordingStopped;
 };
-typedef struct LinkBattleCommState {
-    FieldBattleDTO *dto;
-    BgConfig *bgConfig;
-    Window *window;
-    PaletteData *paletteData;
-    PalPad *palPad[4];
-    u8 sendBuffer[0x1000];
-    u8 recvCount;
-    u8 handshakeStep;
-    u16 syncTimer;
-    void *waitDial;
-} LinkBattleCommState;
 void sub_0203049C(int param0, u32 param1);
 void PlayerProfile_Copy(const TrainerInfo *src, TrainerInfo *dst);
 int sub_02037190(void);

@@ -49,10 +49,10 @@ s32 ov14_021F2020(void *arg0) {
     return 6;
 }
 
-s32 ov14_021F40DC();
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 
 s32 ov14_021F20C4(void *arg0) {
-    ov14_021F40DC();
+    ov14_021F40DC(arg0);
     ov14_021F6654(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys), 0x25);
     ov14_021E71E8(arg0);
     ov14_021F3354(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_88DC);

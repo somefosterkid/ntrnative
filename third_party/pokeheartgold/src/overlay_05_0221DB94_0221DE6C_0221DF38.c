@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "sprite_resources_header.h"
 #include "bg_window.h"
 #include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
@@ -1167,7 +1168,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {

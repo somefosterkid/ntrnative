@@ -30,7 +30,7 @@ BOOL ov96_02204DF8(PokeathlonCourseData *param_1, int unused);
 
 s32 ov96_021E9C0C(void *);
 s32 ov96_021EA894(void *);
-s32 ov96_02207D64(void *);
+void ov96_02207D64(struct Ov96HurdleHud *);
 BOOL ov96_02204E58(PokeathlonCourseData *arg0, int unused);
 
 BOOL ov96_02204DF8(PokeathlonCourseData *param_1, int unused) {

@@ -528,7 +528,7 @@ typedef struct {
     u16 max;
 } BattleHallGroupRange;
 
-u16 ov80_022379C0(u8 typeRank, u8);
+u16 ov80_022379C0(u8 typeRank);
 
 extern const u16 ov80_0223CD4A[477][2];
 
@@ -546,7 +546,7 @@ void ov80_02237448(u8 numOpponentsToPick, u8 selectedType, u8 typeRank, u8 curre
 
     u8 loopedThrough = 0;
     u8 currentBattleIndex = currentBattle * 2;
-    typeRank = ov80_022379C0(typeRank, selectedType);
+    typeRank = ov80_022379C0(typeRank);
 
     if (battleType != 0) {
         u16 i, playersMonIndex;

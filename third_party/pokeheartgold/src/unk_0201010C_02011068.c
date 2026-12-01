@@ -1,52 +1,11 @@
 #include "global.h"
+#include "screen_fade_internal.h"
 
 #include "screen_fade_fx.h"
 #include "sys_task.h"
 
-struct WipeWnd;
-
-typedef struct WipeWnd WipeWnd;
-
-typedef struct {
-    u32 visible;
-    u32 screen;
-} WipeWndDisp;
-
-typedef struct {
-    u32 planes;
-    BOOL effect;
-    u32 window;
-    u32 screen;
-} WipeWndIn;
-
-typedef struct {
-    u32 planes;
-    BOOL effect;
-    u32 screen;
-} WipeWndOut;
-
-typedef struct {
-    s16 x1;
-    s16 y1;
-    s16 x2;
-    s16 y2;
-    u32 window;
-    u32 screen;
-} WipeWndPos;
-
-struct WipeWnd {
-    WipeWndDisp disp[2];
-    WipeWndIn in[2][2];
-    u8 unk50[0x18];
-    WipeWndOut out[2];
-    WipeWndPos pos[2][2];
-};
-
 void sub_020131F4(u32 visible, u32 screen);
 
-void sub_02013424(WipeWnd *wnd, u32 visible, u32 screen);
-
-void sub_02011068(WipeWnd *wnd, u32 visible, s32 screen, BOOL deferred);
 
 void sub_02011080(UnkStruct_0201076C *arg0, s8 arg1, s8 arg2, s32 arg3, s32 arg4);
 
@@ -60,11 +19,8 @@ SysTask * SysTask_CreateOnVWaitQueue(SysTaskFunc func, void *data, u32 priority)
 void sub_02011104(SysTask *param0, void *param1);
 void sub_020110C4(UnkStruct_0201076C *param0);
 
-s32 sub_0200FF88(u8 *, void *, s32 *, enum DSScreen, s32);
-extern s32 sub_02011130;
-void sub_020110DC(void *arg0, UnkStruct_0201076C *arg1, s32 arg2);
 
-void sub_02011068(WipeWnd *wnd, u32 visible, s32 screen, BOOL deferred) {
+void sub_02011068(HardwareWindowSettings *wnd, GXWndMask visible, enum DSScreen screen, int deferred) {
     if (deferred == 0) {
         sub_020131F4(visible, screen);
     } else {
@@ -152,6 +108,6 @@ void sub_020110C4(UnkStruct_0201076C *param0) {
     SysTask_CreateOnVWaitQueue(sub_02011104, param0, 1023);
 }
 
-void sub_020110DC(void *arg0, UnkStruct_0201076C *arg1, s32 arg2) {
+void sub_020110DC(ScreenFadeHBlanks *arg0, UnkStruct_0201076C *arg1, enum HeapID arg2) {
     sub_0200FF88(arg0, arg1, &sub_02011130, (enum DSScreen)(u8)arg1->screen, arg2);  /* the DS call narrows the screen to u8 */
 }

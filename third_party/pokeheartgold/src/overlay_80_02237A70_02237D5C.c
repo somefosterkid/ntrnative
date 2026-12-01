@@ -1,4 +1,5 @@
 #include "global.h"
+#include "pokemon.h"
 
 #include "constants/heap.h"
 
@@ -499,7 +500,6 @@ typedef union MailIconData {
     } asStruct;
     u16 asValue;
 } MailIconData;
-void sub_0207217C(Pokemon *mon, PlayerProfile *trainer, int monPokeball, int metLocation, int metTerrain, int heapID);
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
 
 u32 ov80_02237D88(void);

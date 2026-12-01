@@ -11,16 +11,13 @@
 #include "screen_fade.h"
 #include "overlay_96_hurdle_cpu.h"
 #include "overlay_96_ov96hurdle_work.h"
-
-s32 ov96_021EB52C(void *, s32, s32);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 s32 ov96_02205D30(PokeathlonCourseData *);
 
 s32 ov96_0220764C(void *);
 
-s32 ov96_02207870(void *);
-
-
+void ov96_02207870(Ov96HurdleWork *);
 
 BOOL ov96_022052B0(PokeathlonCourseData *arg0, u8 *arg1);
 
@@ -97,8 +94,8 @@ BOOL ov96_022052B0(PokeathlonCourseData *arg0, u8 *arg1) {
         } while (var_r7_2 < 0xA);
         var_r3 = 0;
         do {
-            sp18->points_5C8[var_r3].x = (s16)(*(u8 *)sp14 * 8);
-            sp18->points_5C8[var_r3].y = (s16)(*(u8 *)((u8 *)sp14 + 1) * 8);
+            sp18->ring.points[var_r3].x = (s16)(*(u8 *)sp14 * 8);
+            sp18->ring.points[var_r3].y = (s16)(*(u8 *)((u8 *)sp14 + 1) * 8);
             var_r3 += 1;
             sp14 = (void *)((u8 *)sp14 + (2));
         } while (var_r3 < 0x14);
@@ -118,7 +115,7 @@ BOOL ov96_022052B0(PokeathlonCourseData *arg0, u8 *arg1) {
                 *(s32 *)((u8 *)var_r5 + 0x37C) = 1;
                 *(u16 *)((u8 *)var_r5 + 0x384) = temp_r0_3;
                 *(u16 *)((u8 *)var_r5 + 0x386) = temp_r1;
-                ov96_021EB52C(*(void **)((u8 *)var_r5 + 0x380), 1, 1);
+                ov96_021EB52C(*(struct Ov96Obj **)((u8 *)var_r5 + 0x380), 1, 1);
             }
             var_r4 = (void *)((u8 *)var_r4 + (2));
             var_r7 += 4;
@@ -137,8 +134,8 @@ BOOL ov96_022052B0(PokeathlonCourseData *arg0, u8 *arg1) {
                 *(s32 *)((u8 *)var_r4_2 + 0x46C) = 1;
                 *(u16 *)((u8 *)var_r4_2 + 0x478) = temp_r0_4;
                 *(u16 *)((u8 *)var_r4_2 + 0x47A) = temp_r1_2;
-                ov96_021EB52C(*(void **)((u8 *)var_r4_2 + 0x470), 1, 1);
-                ov96_021EB52C(*(void **)((u8 *)var_r4_2 + 0x474), 1, 1);
+                ov96_021EB52C(*(struct Ov96Obj **)((u8 *)var_r4_2 + 0x470), 1, 1);
+                ov96_021EB52C(*(struct Ov96Obj **)((u8 *)var_r4_2 + 0x474), 1, 1);
             }
             var_r7_2 += 1;
             var_r6 = (void *)((u8 *)var_r6 + (2));
@@ -170,7 +167,7 @@ BOOL ov96_022052B0(PokeathlonCourseData *arg0, u8 *arg1) {
 #else
             ov96_02208AF8(sp18->cpu, sp20);
 #endif
-            ov96_02208AF0(sp18->cpu, sp18->slots);
+            ov96_02208AF0(sp18->cpu, sp18->ring.slots);
         }
         ov96_0220764C(sp18);
         if (GF_heap_c_dummy_return_true(HEAP_ID_POKEATHLON) == 0) {

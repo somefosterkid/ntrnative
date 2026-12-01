@@ -22,6 +22,18 @@
 #include "system/rtc.h"
 #include "field/field_map_chunk.h"
 
+#ifdef SDK_PORT
+#include "nitro/os.h"
+
+int PortMapLoad_Sync(void);
+int PortMapLoad_CheckOn(void);
+void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, unsigned id, int x, int z, int kind);
+BOOL FieldChunk_PortHoldsProps(FieldChunk *chunk);
+void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk);
+void PortMapLoad_LogProps(const char *game, unsigned frame, unsigned n, unsigned hash);
+static void PortProps_LogState(FieldPropSystem *system);
+#endif
+
 u16 func_ov021_0218bc1c(u32 param_1);
 void func_ov021_0218bc40(FieldPropSystem *system, u32 arcId, u32 fileId, void *postFx);
 
@@ -104,6 +116,9 @@ void FieldPropSystem_Update(FieldPropSystem *system) {
     s32 i;
     u32 j;
 
+#ifdef SDK_PORT
+    PortProps_LogState(system);
+#endif
     FieldPropRTCState_Update(&system->rtcState);
     for (i = 0; i < 7; i++) {
         if (system->handles[i] != NULL) {
@@ -886,6 +901,14 @@ FieldChunkPropHolder *FieldPropSystem_LinkPropToChunk(FieldPropSystem *system, F
     FieldChunkPropHolder *holder;
     u32 i;
 
+#ifdef SDK_PORT
+    // a block loaded at once (field_g3d_map.c, BWPORT_MAPLOAD_SYNC): the prop is drawn from now on and takes its holder
+    // in the call the DS would link it (FieldPropSystem_PortLinkHeldProps)
+    if (FieldChunk_PortHoldsProps(chunk)) {
+        FieldPropSystem_InstantiateProp(chunk, instance, propIndex);
+        return NULL;
+    }
+#endif
     for (i = 0; i < 0x120; i++) {
         holder = &system->chunkPropHolders[i];
         if (holder->chunk != NULL) {
@@ -901,6 +924,130 @@ FieldChunkPropHolder *FieldPropSystem_LinkPropToChunk(FieldPropSystem *system, F
     }
     return NULL;
 }
+
+#ifdef SDK_PORT
+// field_g3d_map.c's FieldChunk_CallLoaderUpdate, in the call the DS's setup links a block loaded at once (propHold): its
+// props, in the block's instances since the load (LinkPropToChunk above), take holders now as LinkPropToChunk gives them,
+// the first free one, in the order the setup linked them: rising prop index (InstantiateProps' n and its doors' n + 1,
+// the resort's count + i after them), every slot the load filled (ChangeDatID emptied them all before it). With no
+// holder free the DS never instantiated the prop: it goes
+void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk) {
+    FieldPropSystem *system = FieldChunkContext_GetPropSystem(chunk->context);
+    FieldChunkPropHolder *holder;
+    FieldPropInstance *instance;
+    u32 i;
+    u32 j;
+
+    for (j = 0; j < chunk->propCapacity1; j++) {
+        instance = FieldChunk_GetPropInstance(chunk, j);
+        if (instance == NULL) {
+            continue;
+        }
+        holder = NULL;
+        for (i = 0; i < 0x120; i++) {
+            if (system->chunkPropHolders[i].chunk == NULL) {
+                holder = &system->chunkPropHolders[i];
+                break;
+            }
+        }
+        if (holder == NULL) {
+            FieldChunk_ReleasePropInstance(chunk, j);
+            continue;
+        }
+        holder->chunk = chunk;
+        holder->savedResIndex = -1;
+        holder->propIndex = j;
+        holder->visible = TRUE;
+        holder->instance = instance;
+    }
+}
+
+// BWPORT_MAPLOAD_CHECK: a prop a search meets on a block whose props the DS has not linked yet (propHold). SYNC=1: the
+// block's props have no holders yet, so the search cannot return it; the "held" line says it would have. SYNC=2 (no
+// hold): "early", the search returned a prop the DS's would not have
+static void PortProps_LogHeld(FieldPropSystem *system, const FieldPropAreaBounds *bounds, u32 filter) {
+    FieldG3DMapper *mapper = system->mapper;
+    FieldPropInstance *instance;
+    FieldChunk *chunk;
+    VecFx32 base;
+    fx32 x;
+    fx32 z;
+    u32 index;
+    u32 i;
+    u32 j;
+
+    if (!PortMapLoad_CheckOn() || mapper == NULL) {
+        return;
+    }
+    for (i = 0; i < mapper->chunkCapacity; i++) {
+        chunk = mapper->chunkHandles[i].chunk;
+        if (chunk == NULL || chunk->propHold == 0) {
+            continue;
+        }
+        FieldChunk_GetWorldPos(chunk, &base);
+        for (j = 0; j < chunk->propCapacity1; j++) {
+            instance = FieldChunk_GetPropInstance(chunk, j);
+            if (instance == NULL) {
+                continue;
+            }
+            index = instance->resIndex;
+            if (index >= 0x80 || index >= system->resInfoCount) {
+                index = 0;
+            }
+            if (filter != 0 && filter != FieldPropResInfo_GetTypeConv(FieldPropSystem_GetResInfo(system, index))) {
+                continue;
+            }
+            x = base.x + instance->pos.position.x;
+            z = base.z + instance->pos.position.z;
+            if (bounds->minX <= x && bounds->maxX >= x && bounds->minZ <= z && bounds->maxZ >= z) {
+                PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "prop", chunk->reqLoadDatID, x >> 16, z >> 16,
+                                    PortMapLoad_Sync() == 1 ? 0 : 1);
+            }
+        }
+    }
+}
+
+// BWPORT_MAPLOAD_CHECK: a line each frame the prop holders change (PortMapLoad_LogProps: their count and a hash of every
+// linked slot's number, block (its handle in the mapper), prop index, kind, place and visibility): what every prop search
+// walks, in its order. BWPORT_MAPLOAD_SYNC=0 and 1 must print the same lines (the DS's slots, on the DS's frames)
+static void PortProps_LogState(FieldPropSystem *system) {
+    static u32 sLast;
+    FieldG3DMapper *mapper = system->mapper;
+    FieldChunkPropHolder *holder;
+    u32 v[7];
+    u32 h = 2166136261u;
+    u32 n = 0;
+    u32 i;
+    u32 k;
+
+    if (!PortMapLoad_CheckOn() || mapper == NULL) {
+        return;
+    }
+    for (i = 0; i < 0x120; i++) {
+        holder = &system->chunkPropHolders[i];
+        if (holder->chunk == NULL) {
+            continue;
+        }
+        for (k = 0; k < mapper->chunkCapacity && mapper->chunkHandles[k].chunk != holder->chunk; k++) {
+        }
+        v[0] = i;
+        v[1] = k;
+        v[2] = holder->propIndex;
+        v[3] = holder->instance != NULL ? holder->instance->resIndex : 0xfffffffe;
+        v[4] = holder->instance != NULL ? (u32)holder->instance->pos.position.x : 0;
+        v[5] = holder->instance != NULL ? (u32)holder->instance->pos.position.z : 0;
+        v[6] = holder->visible;
+        for (k = 0; k < sizeof(v); k++) {
+            h = (h ^ ((const u8 *)v)[k]) * 16777619u;
+        }
+        n++;
+    }
+    if (h != sLast) {
+        sLast = h;
+        PortMapLoad_LogProps("gen5", OS_GetVBlankCount(), n, h);
+    }
+}
+#endif
 
 void FieldPropSystem_ReleaseChunkPropHolders(FieldPropSystem *system, FieldChunk *chunk) {
     FieldChunkPropHolder *holders;
@@ -977,6 +1124,9 @@ FieldChunkPropHolder **FieldPropSystem_FindPropsInArea(FieldPropSystem *system, 
             found++;
         }
     }
+#ifdef SDK_PORT
+    PortProps_LogHeld(system, bounds, filter);
+#endif
     *count = found;
     return props;
 }

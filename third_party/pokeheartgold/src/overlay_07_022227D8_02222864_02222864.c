@@ -15,7 +15,7 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
 s32 ov07_022220FC(void *, u16, u16, u16, u16, s32, s32, s32);
 void ov07_02222A44(void *arg0, s32 arg1, s32 arg2);
-s32 ov07_022222B4(void *);
+s32 ov07_022222B4(XYTransformContext *);
 void ov07_02222A7C(SysTask *arg0, void *arg1);
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0) {
@@ -157,16 +157,18 @@ void ov07_02222A44(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void ov07_02222A7C(SysTask *task, void *arg1) {
-    if (ov07_022222B4(arg1) == 0) {
-        *((s32 *)&((AlphaFadeContext *)arg1)->done) = 1;
+    AlphaFadeContext *ctx = arg1;
+
+    if (ov07_022222B4(&ctx->lerp) == 0) {
+        ctx->done = 1;
         SysTask_Destroy(task);
         return;
     }
-    if ((s32) * (s16 *)arg1 < 0) {
-        *(s16 *)arg1 = 0;
+    if ((s32)ctx->lerp.x < 0) {
+        ctx->lerp.x = 0;
     }
-    if ((s32) ((AlphaFadeContext *)arg1)->lerp.y < 0) {
-        ((AlphaFadeContext *)arg1)->lerp.y = 0;
+    if ((s32)ctx->lerp.y < 0) {
+        ctx->lerp.y = 0;
     }
-    reg_G2_BLDALPHA = *(s16 *)arg1 | (((AlphaFadeContext *)arg1)->lerp.y << 8);
+    reg_G2_BLDALPHA = ctx->lerp.x | (ctx->lerp.y << 8);
 }

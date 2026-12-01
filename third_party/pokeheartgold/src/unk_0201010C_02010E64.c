@@ -2,11 +2,8 @@
 
 #include "screen_fade_fx.h"
 #include "sys_task.h"
-#include "unk_struct_ov66_022342_f4.h"
 
 
-void sub_02010ED0(UnkStruct_ov66_022342F4 *param0);
-void sub_02010EC8(UnkStruct_ov66_022342F4 *param0);
 
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {
     if (param4 == 0) {
@@ -66,7 +63,6 @@ static inline void inline_020107D8_sub_1(int param0, BOOL param1, int param4, en
     }
 }
 
-void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID);
 
 void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, enum HeapID heapID) {
     switch (param1) {
@@ -93,6 +89,6 @@ void sub_02010E64(UnkStruct_02010588 *param0, int param1, enum DSScreen screen, 
     }
 }
 
-void sub_02010EC8(UnkStruct_ov66_022342F4 *param0) {
+void sub_02010EC8(UnkStruct_02010588 *param0) {
     sub_02010ED0(param0);
 }

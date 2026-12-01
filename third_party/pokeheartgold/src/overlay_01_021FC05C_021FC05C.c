@@ -8,7 +8,7 @@
 
 void ov01_021FC14C(BgConfig *);
 
-void ov01_021FC1A4(LinearInterpolationTaskS32 *, u32, u32, u32);
+void ov01_021FC1A4(LinearInterpolationTaskS32 *, fx32, fx32, int);
 
 void ov01_021FC05C(Field3dObjectTask *task, FieldSystem *fieldSystem, void *data) {
     HoneyScentFadeData *fade = data;

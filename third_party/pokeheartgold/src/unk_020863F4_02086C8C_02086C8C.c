@@ -15,6 +15,7 @@
 #include "sys_task.h"
 #include "touchscreen.h"
 #include "unk_020863F4.h"
+#include "unk_struct_02089688.h"
 #include "filesystem_files_def.h"
 #include "font.h"
 #include "unk_02013534.h"
@@ -22,86 +23,6 @@
 #include "touch_hitbox_controller.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-struct TextOBJ;
-
-struct TouchHitboxController;
-
-struct UnkStruct_02012744_t;
-
-typedef struct {
-    int unk_00;
-    int unk_04[5];
-    int unk_18;
-    String *unk_1C;
-    Options *options;
-    int unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-} UnkStruct_02089438;
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    BgConfig *unk_0C;
-    PaletteData *unk_10;
-    TouchHitboxController *unk_14;
-    TouchscreenHitbox unk_18[28];
-    BOOL unk_88;
-    UnkStruct_02013534 *unk_8C;
-    TextOBJ *unk_90[2];
-    UnkStruct_02021AC8 unk_98[2];
-    Window unk_B0;
-} UnkStruct_02089688_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-} UnkStruct_02089688_sub2;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-} UnkStruct_0208AF44_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    BOOL unk_08;
-    ManagedSprite *unk_0C;
-    TouchscreenHitbox *unk_10;
-    UnkStruct_0208AF44_sub1 unk_14;
-} UnkStruct_0208AF44;
-
-typedef struct {
-    UnkStruct_0208AF44 unk_00[16];
-    UnkStruct_0208AF44 unk_1C0[3];
-    UnkStruct_0208AF44 unk_214[3];
-    UnkStruct_0208AF44 unk_268[2];
-    s16 unk_2A0[5];
-    u16 unk_2AA[5][2];
-    u8 pad_2BE[2];
-    int unk_2C0;
-    int unk_2C4;
-    int unk_2C8;
-    int unk_2CC;
-    int unk_2D0;
-    int unk_2D4;
-    int unk_2D8;
-    int unk_2DC;
-    int unk_2E0;
-    int unk_2E4;
-    int unk_2E8;
-    UnkStruct_02089688_sub1 unk_2EC;
-    UnkStruct_02089688_sub2 unk_3AC;
-    UnkStruct_02089438 unk_3B8;
-    int unk_3EC;
-    int unk_3F0;
-} UnkStruct_02089688;
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
@@ -248,22 +169,22 @@ s32 sub_02086D98(s32 arg0, s32 arg1) {
     return v0 + arg0;
 }
 
-void sub_02086DA4(void *arg0) {
+void sub_02086DA4(UnkStruct_02089688 *arg0) {
     s32 v0;
-    void *v1;
+    UnkStruct_0208AF44 *v1;
 
     v0 = 0;
-    if ((s32) * (s32 *)((u8 *)arg0 + 0x2D0) > 0) {
-        v1 = arg0;
+    if (arg0->unk_2D0 > 0) {
+        v1 = arg0->unk_00;
         do {
-            if ((v0 >= (s32) * (s32 *)((u8 *)arg0 + 0x2DC)) && (v0 < (s32) * (s32 *)((u8 *)arg0 + 0x2E0))) {
-                *(s32 *)((u8 *)v1 + 8) = 1;
+            if ((v0 >= arg0->unk_2DC) && (v0 < arg0->unk_2E0)) {
+                v1->unk_08 = 1;
             } else {
-                *(s32 *)((u8 *)v1 + 8) = 0;
+                v1->unk_08 = 0;
             }
             v0 += 1;
-            v1 += 0x1C;
-        } while (v0 < (s32) * (s32 *)((u8 *)arg0 + 0x2D0));
+            v1++;
+        } while (v0 < arg0->unk_2D0);
     }
 }
 

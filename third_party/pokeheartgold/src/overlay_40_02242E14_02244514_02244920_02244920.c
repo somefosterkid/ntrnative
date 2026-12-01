@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "overlay_12_field_battle_dto.h"
 #include "constants/heap.h"
 #include "pm_string.h"
@@ -344,7 +345,7 @@ typedef struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 } UnkStruct_0202F41C;
 
@@ -1267,7 +1268,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {

@@ -13,7 +13,7 @@ void ov70_02238D84(GTSApplicationState *arg0, s32 arg1, s32 arg2);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov70_0223CAC4(GTSApplicationState *arg0, s32 strno, u32 textSpeed);
 #else
-undefined4 ov70_0223CAC4();
+void ov70_0223CAC4();
 #endif
 
 undefined4 ov70_0223C23C(GTSApplicationState *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4);

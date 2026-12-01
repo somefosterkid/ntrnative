@@ -23,7 +23,7 @@ void ov02_02246048(Ov02App_02245E68 *arg0) {
             }
             Field3dModelAnimation_FrameAdvanceAndLoop((struct Field3DModelAnimation *)((u8 *)arg0->anims + var_r6), (s32)var_r0);
             var_r4 += 1;
-            var_r6 += 0x14;
+            var_r6 += sizeof(Field3DModelAnimation);
         } while (var_r4 < (s32) * &arg0->animCount);
     }
     Field3dObject_Draw(&arg0->object);

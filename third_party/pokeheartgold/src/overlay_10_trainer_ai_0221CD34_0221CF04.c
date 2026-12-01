@@ -15,7 +15,7 @@ void ov10_0221CF04(BattleSystem *battleSystem, BattleContext *ctx) {
     ov10_0221EF24(ctx, 1);
     v0 = ov10_0221EEF0(ctx);
     v1 = ov10_0221EEF0(ctx);
-    if (v0 == CheckSortSpeed(battleSystem, ctx, (s32)ctx->trainerAIData.battlerIdAttacker, (s32)ctx->trainerAIData.battlerIdTarget, 1)) {
+    if (v0 == CheckSortSpeed(battleSystem, ctx, (s32)ctx->trainerAIData.attacker, (s32)ctx->trainerAIData.defender, 1)) {
         ov10_0221EF24(ctx, v1);
     }
 }
@@ -29,7 +29,7 @@ void ov10_0221CF48(BattleSystem *battleSystem, BattleContext *ctx) {
     ov10_0221EF24(ctx, 1);
     v0 = ov10_0221EEF0(ctx);
     v1 = ov10_0221EEF0(ctx);
-    if (v0 != CheckSortSpeed(battleSystem, ctx, (s32)ctx->trainerAIData.battlerIdAttacker, (s32)ctx->trainerAIData.battlerIdTarget, 1)) {
+    if (v0 != CheckSortSpeed(battleSystem, ctx, (s32)ctx->trainerAIData.attacker, (s32)ctx->trainerAIData.defender, 1)) {
         ov10_0221EF24(ctx, v1);
     }
 }

@@ -5,7 +5,7 @@
 #include "overlay_112_pokewalker_app.h"
 struct NNSG2dCharacterData;
 
-void ov112_021EA9BC(void *, void *);
+void ov112_021EA9BC(Ov112PokewalkerApp *, void *);
 
 void ov112_021EAA10(Ov112PokewalkerApp *arg0);
 #if defined(SDK_PORT) || defined(NONMATCHING)

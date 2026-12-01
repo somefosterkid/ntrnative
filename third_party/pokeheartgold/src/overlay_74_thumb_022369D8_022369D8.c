@@ -96,7 +96,7 @@ typedef enum {
     DWC_ETYPE_NUM
 } DWCErrorType;
 
-extern DWCError DWC_GetLastErrorEx(int *errorCode, DWCErrorType *errorType, s32);
+extern DWCError DWC_GetLastErrorEx(int *errorCode, DWCErrorType *errorType);
 
 typedef struct ListMenuCursor ListMenuCursor;
 
@@ -665,25 +665,25 @@ void MysteryGiftApp_ToggleWaitDial(MysteryGiftAppData *appData, BOOL show);
 
 int ov00_021E6A70(int errorCode, int errorType);
 
-extern int ov74_0223E304[];
+#include "overlay_74_mg_wifi_shutdown.h"
 
-int ov74_022369D8(MysteryGiftAppData *param0, s32 arg1, s32 arg2);
+int ov74_022369D8(MysteryGiftAppData *param0);
 
-void ov74_02229E60(MysteryGiftAppData *appData, void *show);
+void ov74_02229E60(MysteryGiftAppData *appData, BOOL show);
 
-int ov74_022369D8(MysteryGiftAppData *param0, s32 arg1, s32 arg2) {
+int ov74_022369D8(MysteryGiftAppData *param0) {
     DWCError v0;
     DWCErrorType v1;
     int v2;
 
-    v0 = DWC_GetLastErrorEx(&v2, &v1, arg2);
+    v0 = DWC_GetLastErrorEx(&v2, &v1);
 
     param0->wifiCommErrorStringID = ov00_021E6A70(-v2, v1);
     param0->wifiCommErrorCode = -v2;
     param0->wifiCommErrorType = v1;
     param0->wifiCommErrored = 1;
 
-    ov74_0223E304[4] = 1;
+    ov74_0223E304.errored = 1;
     param0->dwcCallback = 0L;
 
     ov74_02229E60(param0, 0);

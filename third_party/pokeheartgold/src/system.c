@@ -8,7 +8,7 @@
 #include "unk_02027010.h"
 
 #define SYSTEM_MAIN_TASK_MAX   160
-#ifdef __LP64__
+#if defined(__LP64__) || defined(_WIN64)
 // On DS the V-blank IRQ drains the V-blank queue while a long load runs; hosts only run it at the V-blank wait in the
 // main loop, so the tasks one load queues (one texture bind per map model) must fit in the queue meanwhile.
 #define SYSTEM_VBLANK_TASK_MAX 256

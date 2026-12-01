@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_45_unk_struct_ov66_02234548.h"
+
 #include "constants/heap.h"
 
 #include "field/overlay_01_021FB878.h"
@@ -18,11 +20,9 @@ struct GF_3DGfxRawResMan;
 
 struct UnkStruct_ov63_0222BEC0_t;
 
-struct UnkStruct_ov66_02234548_t;
 
 struct UnkStruct_ov66_02234798_t;
 
-typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
 
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
@@ -43,32 +43,18 @@ typedef struct GF_3DGfxRawResMan TextureResourceManager;
 
 
 
-typedef struct {
-    Field3dModel unk_00;
-    u32 unk_10;
-} UnkStruct_ov66_02234958;
 
-struct UnkStruct_ov66_02234548_t {
-    ResourceCollection *unk_00;
-    ResourceCollection *unk_04;
-    TextureResourceManager *unk_08;
-    BillboardList *unk_0C;
-    UnkStruct_ov66_02234798 *unk_10;
-    u32 unk_14;
-    UnkStruct_ov66_02234958 unk_18;
-    int unk_2C;
-};
 
 void ov45_02230A44(UnkStruct_ov66_02234958 *param0);
 
 void ov45_02230638(UnkStruct_ov66_02234548 *param0);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov45_02230A4C(void *);
+void ov45_02230A4C(void *, s32);
 #else
-s32 ov45_02230A4C(void *);
+s32 ov45_02230A4C(void *, s32);
 #endif
-void ov45_02230700(u8 *arg0);
+void ov45_02230700(u8 *arg0, s32 arg1);
 
 void ov45_02230638(UnkStruct_ov66_02234548 *param0) {
     {
@@ -136,7 +122,7 @@ struct CoordinatesS16;
 
 struct Sprite;
 
-void sub_02023910(Sprite *sprite, BOOL draw);
+void sub_02023910(Sprite *sprite);
 
 typedef struct BattleFactoryAppCursorSprite {
     u8 numSlots;
@@ -149,12 +135,12 @@ typedef struct BattleFactoryAppCursorSprite {
     u8 numBallSlots;
 } BattleFactoryAppCursor;
 
-void ov45_022306F4(BattleFactoryAppCursor *cursor, BOOL draw);
+void ov45_022306F4(BattleFactoryAppCursor *cursor);
 
-void ov45_022306F4(BattleFactoryAppCursor *cursor, BOOL draw) {
-    sub_02023910(cursor->sprite, draw);
+void ov45_022306F4(BattleFactoryAppCursor *cursor) {
+    sub_02023910(cursor->sprite);
 }
 
-void ov45_02230700(u8 *arg0) {
-    ov45_02230A4C(arg0 + 0x18);
+void ov45_02230700(u8 *arg0, s32 arg1) {
+    ov45_02230A4C(arg0 + 0x18, arg1);
 }

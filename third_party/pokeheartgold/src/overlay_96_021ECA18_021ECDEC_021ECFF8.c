@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "sprite_system.h"
+#include "overlay_96_fall_sprites.h"
 
 struct G2dRenderer;
 
@@ -24,21 +25,14 @@ struct SpriteResourceHeaderList;
 
 struct SpriteSystem;
 
-struct UnkStruct_ov96_021ECFF8;
 
-typedef struct UnkStruct_ov96_021ECFF8 {
-    ManagedSprite *sprite;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 x;
-    fx32 y;
-} UnkStruct_ov96_021ECFF8;
+
 
 extern const ManagedSpriteTemplate ov96_0221B0F0;
 
-void ov96_021ECFF8(UnkStruct_ov96_021ECFF8 *param0, SpriteSystem *spriteSystem, SpriteManager *spriteManager);
+void ov96_021ECFF8(Ov96FallEntry *param0, SpriteSystem *spriteSystem, SpriteManager *spriteManager);
 
-void ov96_021ECFF8(UnkStruct_ov96_021ECFF8 *param0, SpriteSystem *spriteSystem, SpriteManager *spriteManager) {
+void ov96_021ECFF8(Ov96FallEntry *param0, SpriteSystem *spriteSystem, SpriteManager *spriteManager) {
     ManagedSpriteTemplate tmpl = ov96_0221B0F0;
 
     param0->y = 0;

@@ -2,10 +2,9 @@
 
 #include "overlay_96_ov96hurdle_hud.h"
 #include "sprite.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-Sprite *ov96_021EB5B8(void *param_1);
 
-void ov96_021EB630(void *param_1, s32 arg1);
 
 void ov96_02208784(Ov96HurdleHud *hud, s32 param_2);
 

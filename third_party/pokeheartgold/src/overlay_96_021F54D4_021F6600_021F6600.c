@@ -3,6 +3,7 @@
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
 #include "overlay_96_unk_struct_ov96_021_f74a4.h"
+#include "overlay_96_sprite_res_man.h"
 
 u8 ov96_021F65D8(UnkStruct_ov96_021F5018_Ball *arg0);
 
@@ -11,10 +12,6 @@ void ov96_021E8228(PokeathlonCourseData *, u32, u32, s32, s32);
 #else
 void ov96_021E8228(PokeathlonCourseData *, u32, u8, s32, s32);
 #endif
-
-void ov96_021EAF78(void *, s32, s32, s32 *, s32 *, s32 *);
-
-void ov96_021EB0A4(void *, s32, s32, s32 *, s32 *);
 
 u32 ov96_021F6060(VecFx32 *, s32, VecFx32 *, s32);
 
@@ -42,7 +39,7 @@ void ov96_021F75E8(UnkStruct_ov96_021F74A4 *, u8, u8);
 
 s32 sub_02005944(s32, u16, s32);
 
-s32 sub_0200606C(s32, s32);
+BOOL sub_0200606C(u32 seqID, int playerID);
 
 extern s32 ov96_0221C110[];
 

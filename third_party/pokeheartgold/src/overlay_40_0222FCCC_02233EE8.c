@@ -1,10 +1,11 @@
 #include "global.h"
+#include "overlay_40_unk_struct_0208_c06_c.h"
 
 #include "overlay_40.h"
 #include "touchscreen.h"
 #include "unk_02005D10.h"
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_02233EE8(void *arg0) {
     u32 x;

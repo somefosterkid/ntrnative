@@ -140,6 +140,17 @@ typedef struct FlyTaskEnv {
     struct SysTask *task;
 } FlyTaskEnv; // DS 0x68
 
+// OverworldAnimManager context of the player sprite hop animations (ov02_0224B298 .. ov02_0224B3B0), DS 0x24.
+typedef struct PlayerAnimEnv {
+    int state;
+    BOOL animationPartFinished;
+    BOOL _;
+    int positionDeltaIdx;
+    VecFx32 position;
+    HMCutIn *cutIn;
+    struct Sprite *playerSprite;
+} PlayerAnimEnv;
+
 // sizeof(HMCutIn) == 0x2f8
 
 #endif // POKEHEARTGOLD_OVERLAY_02_HMCUT_IN_H

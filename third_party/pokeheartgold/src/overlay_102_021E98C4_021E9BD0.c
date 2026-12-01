@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "pokemon_types_def.h"
@@ -9,6 +10,7 @@
 #include "overlay_102_easy_chat_categories_context.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 #include "touch_hitbox_controller.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
 
 struct EasyChatApp;
 
@@ -20,17 +22,14 @@ struct SpriteList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 struct EasyChatSentenceView;
 
 struct UnkStruct_ov20_021D3980_t;
 
-struct UnkStruct_ov20_021D4210_t;
 
 struct UnkStruct_ov20_021D4AD4_t;
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 
@@ -38,28 +37,7 @@ typedef void (*EasyChatTaskFunc)(EasyChatApp *easyChatApp, int *state);
 
 u32 ov102_021E9028(const EasyChatApp *easyChatApp);
 
-typedef struct {
-    BgConfig *unk_00;
-    u32 unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    fx32 unk_10;
-    fx32 unk_14;
-    u16 unk_18;
-    u16 unk_1A;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4E8C;
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4FF0;
 
 void ov102_021EB98C(EasyChatCategoriesContext *ctx, BOOL param1);
 
@@ -67,81 +45,40 @@ void ov102_021EBB50(EasyChatCategoriesContext *ctx);
 
 BOOL ov102_021EBB6C(EasyChatCategoriesContext *ctx);
 
-typedef struct UnkStruct_ov20_021D3980_t UnkStruct_ov20_021D3980;
 
-typedef struct UnkStruct_ov20_021D4210_t UnkStruct_ov20_021D4210;
 
-void ov102_021EBDEC(UnkStruct_ov20_021D4210 *param0);
 
-void ov102_021EBE3C(UnkStruct_ov20_021D4210 *param0);
 
-BOOL ov102_021EBE80(UnkStruct_ov20_021D4210 *param0);
 
-void ov102_021EBEF4(UnkStruct_ov20_021D4210 *param0, BOOL param1);
 
-void ov102_021EBF38(UnkStruct_ov20_021D4210 *param0, u32 param1);
 
 typedef struct UnkStruct_ov20_021D4AD4_t UnkStruct_ov20_021D4AD4;
 
-void ov102_021EC290(UnkStruct_ov20_021D4AD4 *param0, BOOL param1);
-
-struct UnkStruct_ov20_021D2128_t {
-    SysTask *unk_00;
-    SysTask *unk_04;
-    SysTask *unk_08[4];
-    const EasyChatApp *unk_18;
-    const EasyChatWordList *unk_1C;
-    BgConfig *unk_20;
-    SpriteList *unk_24;
-    G2dRenderer unk_28;
-    NNSG2dImageProxy unk_1B4[2];
-    NNSG2dImagePaletteProxy unk_1FC[2];
-    NNSG2dCellDataBank *unk_224[2];
-    NNSG2dCellAnimBankData *unk_22C[2];
-    void *unk_234[2];
-    void *unk_23C[2];
-    EasyChatSentenceView *unk_244;
-    UnkStruct_ov20_021D3980 *unk_248;
-    EasyChatCategoriesContext *unk_24C;
-    UnkStruct_ov20_021D4210 *unk_250;
-    UnkStruct_ov20_021D4AD4 *unk_254;
-};
-
-typedef struct {
-    UnkStruct_ov20_021D2128 *unk_00;
-    const EasyChatApp *unk_04;
-    const EasyChatWordList *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    int unk_14;
-} UnkStruct_ov20_021D2238;
-
-void ov102_021E94A4(UnkStruct_ov20_021D2238 *param0);
 
 void ov102_021E9BD0(SysTask *param0, void *param1);
 
 void ov102_021E9BD0(SysTask *param0, void *param1) {
-    UnkStruct_ov20_021D2238 *v0 = param1;
-    UnkStruct_ov20_021D2128 *v1 = v0->unk_00;
+    UnkStruct_ov102_021E978C *v0 = param1;
+    Ov102App_021E937C *v1 = v0->unk_0;
 
     switch (v0->unk_14) {
     case 0:
-        ov102_021EBDEC(v1->unk_250);
-        ov102_021EB98C(v1->unk_24C, 0);
-        ov102_021EBB50(v1->unk_24C);
+        ov102_021EBDEC(v1->unk_1EC);
+        ov102_021EB98C(v1->unk_1E8, 0);
+        ov102_021EBB50(v1->unk_1E8);
         v0->unk_14++;
         break;
     case 1:
-        if (ov102_021EBB6C(v1->unk_24C)) {
-            ov102_021EBE3C(v1->unk_250);
+        if (ov102_021EBB6C(v1->unk_1E8)) {
+            ov102_021EBE3C(v1->unk_1EC);
             v0->unk_14++;
         }
         break;
     case 2:
-        if (ov102_021EBE80(v1->unk_250)) {
-            ov102_021EBF38(v1->unk_250, ov102_021E9028(v1->unk_18));
-            ov102_021EBEF4(v1->unk_250, 1);
-            ov102_021EC290(v1->unk_254, 1);
+        if (ov102_021EBE80(v1->unk_1EC)) {
+            ov102_021EBF38(v1->unk_1EC, ov102_021E9028(v1->unk_18));
+            ov102_021EBEF4(v1->unk_1EC, 1);
+            ov102_021EC290(v1->unk_1F0, 1);
             ov102_021E94A4(v0);
         }
         break;

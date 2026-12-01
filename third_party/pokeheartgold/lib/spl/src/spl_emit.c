@@ -10,6 +10,14 @@
 #include "spl_random.h"
 #include "spl_resource.h"
 
+// The DS's divide by zero returns the dividend (_s32_div_f: r0 stays the dividend, r1 = 0), x86 traps and arm64's sdiv gives 0.
+// A particle resource with a life time of 1 makes a child's loop time (life / 2) 0.
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#define SPL_DIV(n, d) ((d) == 0 ? (n) : (n) / (d))
+#else
+#define SPL_DIV(n, d) ((n) / (d))
+#endif
+
 static void SPLEmitter_ComputeOrthogonalAxes(SPLEmitter *emtr);
 static void SPLUtil_TiltCoordinates(VecFx32 *ptclPos, VecFx32 *pos, SPLEmitter *emtr);
 
@@ -267,8 +275,8 @@ void SPLEmitter_EmitParticles(SPLEmitter *emtr, SPLParticleList *list) {
             ptcl->texture = header->misc.textureIndex;
         }
 
-        ptcl->loopTimeFactor = 0xFFFF / res->header->misc.loopFrames;
-        ptcl->lifeTimeFactor = 0xFFFF / ptcl->lifeTime;
+        ptcl->loopTimeFactor = SPL_DIV(0xFFFF, res->header->misc.loopFrames);
+        ptcl->lifeTimeFactor = SPL_DIV(0xFFFF, ptcl->lifeTime);
 
         ptcl->lifeRateOffset = 0;
 
@@ -340,8 +348,8 @@ void SPLEmitter_EmitChildren(SPLParticle *ptcl, SPLEmitter *emtr, SPLParticleLis
         child->age = 0;
         child->texture = childRes->misc.texture;
 
-        child->loopTimeFactor = 0xFFFF / (ptcl->lifeTime / 2);
-        child->lifeTimeFactor = 0xFFFF / ptcl->lifeTime;
+        child->loopTimeFactor = SPL_DIV(0xFFFF, ptcl->lifeTime / 2);
+        child->lifeTimeFactor = SPL_DIV(0xFFFF, ptcl->lifeTime);
         child->lifeRateOffset = 0;
     }
 }

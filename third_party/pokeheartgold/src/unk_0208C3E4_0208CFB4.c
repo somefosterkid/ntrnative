@@ -6,16 +6,16 @@
 #include "unk_0208C3E4.h"
 #include "pokemon_summary_app.h"
 
-void sub_0208CFB4(Window *window, Pokemon *a0, s32 a1, s32 a3);
+void sub_0208CFB4(Window *window, Pokemon *a0, s32 a1);
 
-void sub_0208CFB4(Window *window, Pokemon *a0, s32 a1, s32 a3) {
+void sub_0208CFB4(Window *window, Pokemon *a0, s32 a1) {
     String *string;
     String *v0;
     String *v1;
     String *v2;
     Unk0208E600 *unk0208E600;
 
-    unk0208E600 = sub_0208E600(a0, a1, HEAP_ID_19, a3);
+    unk0208E600 = sub_0208E600(a0, a1, HEAP_ID_19);
     string = unk0208E600->notepad.nature;
     if (string != NULL) {
         AddTextPrinterParameterizedWithColor(window, FONT_SYSTEM, string, 6U, (unk0208E600->notepad.natureLine - 1) * 0x10, 0xFFU, 0x10200U, NULL);

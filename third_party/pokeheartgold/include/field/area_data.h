@@ -5,7 +5,12 @@
 
 #include "filesystem.h"
 
-typedef struct BuildModelShapes BuildModelShapes;
+struct MapPropMaterialShapeIDsLocator;
+struct MapPropMaterialShapeIDs;
+typedef struct BuildModelShapes {
+    struct MapPropMaterialShapeIDsLocator *idsLocators;
+    struct MapPropMaterialShapeIDs *ids;
+} BuildModelShapes;
 typedef BuildModelShapes AreaDataManager_Sub8AC;
 typedef struct AreaDataManager AreaDataManager;
 

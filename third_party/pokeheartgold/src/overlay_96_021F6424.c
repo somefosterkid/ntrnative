@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 ov96_021F6524(s32 (*)[0x80], s32, s32, s32);
+void ov96_021F6524(s32 (*arg0)[0x80], s32 arg1, u8 arg2, u8 arg3);
 
 void ov96_021F6424(s32 (*arg0)[0x80]);
 
@@ -98,3 +98,39 @@ void ov96_021F64A0(s32 (*arg0)[0x80], s32 arg1, s32 *arg2) {
         v8 += 1;
     } while (v8 < 0x80);
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+// Fills row 4 + arg1 with a linear interpolation between the entries of rows arg2 + 1 / arg3 + 1 picked by
+// the smaller / larger of the two row-7 entries.
+void ov96_021F6524(s32 (*arg0)[0x80], s32 arg1, u8 arg2, u8 arg3) {
+    s32 *lo;
+    s32 *hi;
+    u8 *loIdx;
+    u8 *hiIdx;
+    s32 loVal;
+    s32 hiVal;
+    s32 n;
+    s32 i;
+
+    if (arg0[7][arg2] > arg0[7][arg3]) {
+        lo = &arg0[7][arg3];
+        hi = &arg0[7][arg2];
+        loIdx = &arg3;
+        hiIdx = &arg2;
+    } else {
+        lo = &arg0[7][arg2];
+        hi = &arg0[7][arg3];
+        loIdx = &arg2;
+        hiIdx = &arg3;
+    }
+    for (i = 0; i < 0x80; i++) {
+        arg0[4 + arg1][i] = 0;
+    }
+    loVal = arg0[*loIdx + 1][*lo];
+    hiVal = arg0[*hiIdx + 1][*hi];
+    n = *hi - *lo;
+    for (i = 0; i < n - 1; i++) {
+        arg0[4 + arg1][*lo + i + 1] = loVal + (i + 1) * (hiVal - loVal) / n;
+    }
+}
+#endif

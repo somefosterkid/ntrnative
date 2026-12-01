@@ -1,11 +1,6 @@
 #include "global.h"
 
-typedef struct {
-    u32 agbGameCodeReversed;
-    u8 gameSet;
-    u8 gameType;
-    u16 language;
-} GBAPokemonCartInfo;
+#include "overlay_74_gba_cart_info.h"
 
 extern u8 sAgbCartNintendoLogo[0xa0 - 4];
 

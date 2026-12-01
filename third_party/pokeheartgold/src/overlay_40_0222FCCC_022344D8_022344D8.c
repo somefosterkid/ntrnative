@@ -14,7 +14,7 @@ typedef struct UnkStruct_ov40_022344D8_temp_r5 {
     u8 unk_5[0x3];
     s32 unk_8;
     u8 unk_C[0x21C];
-    s32 unk_228;
+    struct UnkStruct_ov22_0225B1BC_t *unk_228;
     void *unk_22C;
     u8 unk_230[0x8];
     void *unk_238;
@@ -34,7 +34,7 @@ void ov40_0222BD04(void *);
 
 s32 ov40_0222BF64(void *, s32, s32, s32 *);
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222D88C(void *);
 
@@ -72,7 +72,8 @@ void *ov40_0223D540(void *);
 
 s32 ov40_0223D5CC(void *);
 
-s32 ov41_0224B57C();
+struct UnkStruct_ov22_0225B1BC_t;
+void ov41_0224B57C(struct UnkStruct_ov22_0225B1BC_t *param0);
 
 void *sub_020314A4(s32);
 
@@ -181,7 +182,7 @@ s32 ov40_022344D8(void *arg0) {
         if (ov40_0222FBB4(arg0) != 0) {
             if (ov40_0222DA84((u8 *)&temp_r5->unk_8, 0) != 0) {
                 if (temp_r5->unk_228 != 0) {
-                    ov41_0224B57C();
+                    ov41_0224B57C(temp_r5->unk_228);
                     ov40_0222BC54(arg0);
                     SetBgPriority(2U, 0U);
                     ov40_02235994();

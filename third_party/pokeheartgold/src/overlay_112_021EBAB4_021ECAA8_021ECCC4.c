@@ -8,7 +8,7 @@ void ov112_021EA570(Ov112PokewalkerApp *arg0);
 
 void ov112_021E9C10(Ov112PokewalkerApp *, u32);
 
-extern void *ov112_021FF0C4;
+extern s32 ov112_021FF0C4[];
 
 u32 ov112_021ECCC4(Ov112PokewalkerApp *param_1) {
     s8 sVar1;
@@ -22,7 +22,7 @@ u32 ov112_021ECCC4(Ov112PokewalkerApp *param_1) {
     case 2:
     case 3:
     case 4:
-        ov112_021EA51C(param_1, *(u32 *)(&ov112_021FF0C4 + iVar2));
+        ov112_021EA51C(param_1, ov112_021FF0C4[iVar2]);
         sVar1 = ov112_021ECA88(param_1);
         if (sVar1 >= 0) {
             ov112_021EA570(param_1);
@@ -37,7 +37,7 @@ u32 ov112_021ECCC4(Ov112PokewalkerApp *param_1) {
         ov112_021E9C10(param_1, 3);
         ov112_021E9A78(param_1, 1);
         ov112_021E9A78(param_1, 0);
-        param_1->unk_1D77C = 0;
+        param_1->link.unk_18 = 0;
         ov112_021EA570(param_1);
         FillBgTilemapRect(param_1->bgConfig, 1, 0, 0, 0x10, 0x20, 8, 0x10);
         return 0;

@@ -2,9 +2,10 @@
 
 #include "overlay_80_02239AF8.h"
 #include "sys_task.h"
+#include "sprite_system.h"
 
-SysTask *Sprite_DeleteAndFreeResources(SysTaskFunc callback, void *param, u32 priority);
+void Sprite_DeleteAndFreeResources(ManagedSprite *managedSprite);
 
-SysTask *ov80_02239BE8(SysTaskFunc callback, void *param, int priority) {
-    return Sprite_DeleteAndFreeResources(callback, param, priority);
+void ov80_02239BE8(ManagedSprite *managedSprite) {
+    Sprite_DeleteAndFreeResources(managedSprite);
 }

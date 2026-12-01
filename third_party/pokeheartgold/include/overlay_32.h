@@ -40,7 +40,7 @@ void ov32_0225DD74(struct NamePickerData *data);
 
 void ov32_0225DDAC(struct NamePickerData *data);
 void ov32_0225DDB8(void);
-void ov32_0225DDBC(void);
+void ov32_0225DDBC(void *arg0, s32 arg1);
 void ov32_0225DDC4(SysTask *task, void *param);
 
 u32 ov32_0225DE34(struct NamePickerData *data);

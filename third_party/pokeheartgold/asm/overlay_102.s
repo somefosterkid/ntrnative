@@ -45,6 +45,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _021EC5D8
 _021EC5D8:

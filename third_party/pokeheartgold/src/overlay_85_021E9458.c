@@ -25,7 +25,7 @@ struct UnkStruct_ov109_021D0F70_t;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
 typedef struct ListMenu2D ListMenu2D;
-void ov85_021E943C(UnkStruct_ov109_021D5140 *param0);
+void ov85_021E943C(void *);
 int ov85_021EA17C(int param0);
 int ov85_021E9468(UnkStruct_ov109_021D5140 *param0, int param1);
 u16 sub_0203769C(void);

@@ -16,16 +16,16 @@ s32 sub_02037824(s32 arg0) {
 
 s32 sub_02033C50(void *);
 
-void sub_0203783C(void);
+BOOL sub_0203783C(void);
 
-void sub_0203783C(void) {
-    sub_02033C50(&_021D4140.sCommunicationSystem->commQueueManSendServer);
+BOOL sub_0203783C(void) {
+    return sub_02033C50(&_021D4140.sCommunicationSystem->commQueueManSendServer);
 }
 
-void sub_02037854(void);
+BOOL sub_02037854(void);
 
-void sub_02037854(void) {
-    sub_02033C50(&_021D4140.sCommunicationSystem->commQueueManSend);
+BOOL sub_02037854(void) {
+    return sub_02033C50(&_021D4140.sCommunicationSystem->commQueueManSend);
 }
 
 void sub_0203786C(s32 arg0);

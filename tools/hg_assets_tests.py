@@ -114,6 +114,14 @@ def tests():
                 rom.find(b'\x09\x08\x07\x06\0\0\x05', b'\1\1\1\1\0\0\1', 3) == [(3, 0x02200000), (-1, 0x02000010)])
     ok &= check("a name's address and module", H.name_address('ov12_0226D680') == (12, 0x0226D680) and
                 H.path_module('asm/overlay_18.s') == 18)
+    # a table of named constants with a numeric terminator (sECMenu_Misc: 2 known bytes of 48) found no place by search
+    two = FakeRom({-1: (0x02000000, b'\0' * 46 + b'\xff\xff' + b'\0' * 6 + b'\xff\xff')})
+    roms = {'hg': two, 'ss': two}
+    d, m = bytes(46) + b'\xff\xff', bytes(46) + b'\1\1'
+    ok &= check("locate: a mostly-unknown object is not placed by a byte search",
+                isinstance(H.locate(roms, 'sT', 'asm/a.s', d, m), str) and H.weak(d, m) and not H.weak(b'\xff\xff', b'\1\1'))
+    ok &= check("locate: ... but at its own name's address it is",
+                H.locate(roms, 'sT_02000000', 'asm/a.s', d, m) == {'hg': (-1, 0x02000000), 'ss': (-1, 0x02000000)})
     return ok
 
 

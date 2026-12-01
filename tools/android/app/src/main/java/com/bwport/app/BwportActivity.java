@@ -65,6 +65,7 @@ public class BwportActivity extends SDLActivity {
             Log.w("bwport", "setenv BWPORT_DENSITY: " + e);
         }
         Platform.early(this);    // (Platform.java: the log's build line)
+        LogExport.start(this);   // (log.txt also in Download/bwport/: adb and Test Lab cannot read the app's own files on Android 11+)
         super.onCreate(savedInstanceState);
         Platform.init(this);     // (the heat state in the log, the panel rate)
         // (SDL loaded the game's library: the insets can be reported)
@@ -133,6 +134,7 @@ public class BwportActivity extends SDLActivity {
                 } catch (java.io.IOException e) {
                     Log.w("bwport", "testlab: log copy: " + e);
                 }
+                LogExport.copy(BwportActivity.this);   // Download/bwport/log.txt: what Test Lab pulls on Android 11+
                 finishAndRemoveTask();
                 android.os.Process.killProcess(android.os.Process.myPid());
             }
@@ -177,15 +179,51 @@ public class BwportActivity extends SDLActivity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        DualScreen.onStart(this);   // a second display for presentations shows the other DS screen (docs/android-dual-screen.md)
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         vsyncStart();
+        DualScreen.onResume(this);
     }
 
     @Override
     protected void onPause() {
+        DualScreen.onPause(this);
         vsyncStop();
+        LogExport.copy(this);
         super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        DualScreen.onStop(this);   // the Presentation first: the game's surfaces go with the stop
+        LogExport.copy(this);
+        super.onStop();
+    }
+
+    /**
+     * SDLActivity.onDestroy joins the game's thread, which does not end on SDL_QUIT (the game goes on drawing to nothing): the UI
+     * thread then waits for ever ("bwport isn't responding", dsf3: a system configuration change the manifest did not list, here a
+     * SIM load's mcc/mnc or a font scale, relaunched the activity; the stack was SDLActivity.onDestroy -> Thread.join). An activity
+     * that is going away ends the game's process (the launcher's lives on); nothing the game keeps lives in this process only.
+     */
+    @Override
+    protected void onDestroy() {
+        DualScreen.onStop(this);
+        LogExport.copy(this);
+        android.os.Process.killProcess(android.os.Process.myPid());
+        super.onDestroy();
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        DualScreen.onConfigurationChanged(this);   // the second display may have turned or moved with it
     }
 
     /**

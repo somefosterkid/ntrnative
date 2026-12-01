@@ -35,6 +35,21 @@ struct Ov96Obj {
     u16 resId;             // 0xA
 };
 
+// One slot of the arena's item flashes (the object ov96_021F30A4 allocates, ov96_021F30C4 fills, ov96_021F31F0 / 021F3298 walk):
+// a record of 4 words on the DS, 0x10 bytes, whose last word is the sprite object pointer (8 bytes on the PC: the DS offset
+// 0xC / stride 0x10 / 0x84 total overran the slot, the next slot's flag and the ring index).
+typedef struct Ov96ArenaItemSlot {
+    s32 used;              // 0x0
+    struct Ov96ArenaSpawn *spawn; // 0x4 spawn record it shows (never read back)
+    s32 kind;              // 0x8 field layout it was made for (0xF: free)
+    struct Ov96Obj *obj;   // 0xC
+} Ov96ArenaItemSlot;       // DS size 0x10
+
+typedef struct Ov96ArenaItemSlots {
+    Ov96ArenaItemSlot slot[8]; // 0x00
+    s32 next;                  // 0x80 ring index of the next slot to use
+} Ov96ArenaItemSlots;          // DS size 0x84
+
 // One loaded resource set (Ov96SpriteMgr.res[i]); DS size 0x14.
 typedef struct Ov96SpriteMgrRes {
     s32 id;                                         // 0x0
@@ -68,8 +83,21 @@ void ov96_021EB36C(Ov96SpriteMgr *mgr, s32 narcId, s32 fileId, s32 resId);
 void ov96_021EB630(struct Ov96Obj *obj, u32 priority);
 void ov96_021EB52C(struct Ov96Obj *obj, s32 arg1, s32 arg2);
 void ov96_021EB564(struct Ov96Obj *obj, s32 seq);
+void ov96_021EB570(struct Ov96Obj *obj, s32 seq);
+int ov96_021EB57C(struct Ov96Obj *obj);
 void ov96_021EB588(struct Ov96Obj *obj, VecFx32 *pos);
 VecFx32 *ov96_021EB594(struct Ov96Obj *obj);
+void ov96_021EB5A0(struct Ov96Obj *obj, VecFx32 *vec, u8 affine);
+void ov96_021EB5AC(struct Ov96Obj *obj, u32 rotation, u8 affine);
 struct Sprite *ov96_021EB5B8(struct Ov96Obj *obj);
+void ov96_021EB5BC(Ov96SpriteMgr *mgr);
+void ov96_021EB5C8(Ov96SpriteMgr *mgr, fx32 mainX, fx32 mainY, fx32 subX, fx32 subY);
+struct SpriteList *ov96_021EB5E8(Ov96SpriteMgr *mgr);
+
+void ov96_021EB63C(Ov96SpriteMgr *mgr, s32 flag);
+struct PokeathlonCourseData;
+struct UnkStruct_ov96_021E9A78;
+void ov96_021E62AC(struct PokeathlonCourseData *data, s32 baseY, struct UnkStruct_ov96_021E9A78 *resSrc, SpriteList *list, NNS_G2D_VRAM_TYPE vram, u16 count, u16 *pos);
+void ov96_021E634C(struct PokeathlonCourseData *data, s32 baseY, struct UnkStruct_ov96_021E9A78 *resSrc, Ov96SpriteMgr *mgr, NNS_G2D_VRAM_TYPE vram, u8 count, u16 *pos);
 
 #endif // POKEHEARTGOLD_OVERLAY_96_OV96_SPRITE_MGR_H

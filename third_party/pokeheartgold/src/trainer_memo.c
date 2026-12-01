@@ -75,7 +75,7 @@ static void BoxMon_SetFatefulEncounter(BoxPokemon *boxMon);
 static void BoxMon_CopyLevelToMetLevel(BoxPokemon *boxMon);
 static void BoxMon_SetOriginalTrainerData(BoxPokemon *boxMon, PlayerProfile *profile, enum HeapID heapID);
 
-Unk0208E600 *sub_0208E600(Pokemon *mon, BOOL isMine, enum HeapID heapID, int a3) {
+Unk0208E600 *sub_0208E600(Pokemon *mon, BOOL isMine, enum HeapID heapID) {
     Unk0208E600 *ptr = Heap_Alloc(heapID, sizeof(Unk0208E600));
     ptr->heapID = heapID;
     ptr->msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0302, heapID);

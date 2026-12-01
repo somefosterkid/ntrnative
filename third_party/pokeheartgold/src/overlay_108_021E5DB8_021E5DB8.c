@@ -6,7 +6,7 @@ struct SafariAreaCustomizer;
 
 void ov108_021E61E8(SafariAreaCustomizer *arg0);
 
-SysTask *ov108_021E6238(void *);
+void ov108_021E6238(void *);
 
 void ov108_021E6804(SafariAreaCustomizer *arg0);
 
@@ -24,7 +24,7 @@ s32 ov108_021E5DB8(SafariAreaCustomizer *arg0) {
         return 1;
     }
     temp_r0_2 = arg0->listMenu;
-    temp_r4 = (u32)(*(u8 *)((u8 *)temp_r0_2 + 0x27) << 0x18) >> 0x19;
+    temp_r4 = temp_r0_2->isTouch;
     TouchscreenListMenu_Destroy(temp_r0_2);
     if (temp_r4 != arg0->inTouchMode) {
         if (temp_r4 == 0) {

@@ -13,7 +13,7 @@
 
 s32 sub_0206234C(s32, s32);
 
-void sub_0205D658(PlayerAvatar *arg0, s32 arg1);
+int sub_0205D658(PlayerAvatar *arg0, s32 arg1);
 
 enum AvatarMoveSpeed {
     AVATAR_MOVE_SPEED_0 = 0,
@@ -29,7 +29,7 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 int sub_0205D684(PlayerAvatar *playerAvatar);
 int sub_0205D6B4(PlayerAvatar *playerAvatar);
 
-void sub_0205D658(PlayerAvatar *avatar, s32 arg1) {
+int sub_0205D658(PlayerAvatar *avatar, s32 arg1) {
     s32 v0;
     s32 v1;
 
@@ -46,7 +46,7 @@ void sub_0205D658(PlayerAvatar *avatar, s32 arg1) {
         v1 = 0x14;
         break;
     }
-    sub_0206234C(arg1, v1);
+    return sub_0206234C(arg1, v1);
 }
 
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {

@@ -1,16 +1,16 @@
 #include "global.h"
 #include "sprite.h"
+#include "overlay_96_sprite_res_man.h"
 
 struct Sprite;
 
 void Sprite_TryChangeAnimSeq(Sprite *sprite, int seq);
 
-Sprite *ov96_021E8BAC(u32 param0);
 
-void ov96_021EAC5C(u32 *param0, int animId);
+void ov96_021EAC5C(Ov96SpriteSetElem *elem, int animId);
 
-void ov96_021EAC5C(u32 *param0, int animId) {
-    Sprite *sprite = ov96_021E8BAC(param0[0]);
+void ov96_021EAC5C(Ov96SpriteSetElem *elem, int animId) {
+    Sprite *sprite = ov96_021E8BAC(elem->entry);
     u32 seq;
 
     switch (animId) {
@@ -23,13 +23,13 @@ void ov96_021EAC5C(u32 *param0, int animId) {
     case 0x15:
     case 0x16:
     case 0x1a:
-        param0[0xe] = animId;
+        elem->unk_38 = animId;
         break;
     default:
         return;
     }
     if (!(animId == 0x14 || animId == 0x15)) {
-        switch (param0[0xd]) {
+        switch (elem->unk_34) {
         case 1:
             seq = (u8)animId;
             break;

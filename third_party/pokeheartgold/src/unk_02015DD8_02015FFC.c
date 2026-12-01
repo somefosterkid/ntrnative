@@ -11,6 +11,7 @@
 #include "pokemon_types_def.h"
 #include "save.h"
 #include "sprite_system.h"
+#include "software_sprite.h"
 #include "sys_task.h"
 #include "unk_struct_0209_bdf8.h"
 #include "overlay_85_ov109_021D5140.h"
@@ -22,7 +23,7 @@
 #include "msgdata.h"
 #include "unk_struct_0209_c194.h"
 
-void sub_02015FFC(void *arg0, s8 arg1);
+void sub_02015FFC(SoftwareSprite *sprite, s8 alpha);
 
 struct GameStats;
 struct JournalEntry;
@@ -34,38 +35,6 @@ struct PlayerProfile;
 struct UnkStruct_0205C22C_t;
 struct UnkStruct_ov109_021D0F70_t;
 struct UnkStruct_ov109_021D5140_t;
-typedef struct MapPropAnimation {
-    NNSG3dAnmObj *animationObj;
-    BOOL loaded;
-    int currentLoop;
-    int animeArchiveID;
-    BOOL paused;
-    void *animationFile;
-    int loopCount;
-    BOOL looping;
-    BOOL reversed;
-    int pastoriaGymButtonGroup;
-} MapPropAnimation;
-typedef struct SoftwareSprite SoftwareSprite;
-struct SoftwareSprite {
-    NNSG2dSVec2 position;
-    NNSG2dSVec2 center;
-    NNSG2dSVec2 dimensions;
-    fx32 scaleX;
-    fx32 scaleY;
-    int priority;
-    int rotation;
-    BOOL inUse;
-    BOOL visible;
-    NNSG2dImageAttr *attributes;
-    u32 vramAddressChars;
-    u32 vramAddressPalette;
-    u32 paletteSlot;
-    BOOL flipH;
-    BOOL flipV;
-    GXRgb diffuse;
-    u8 alpha;
-};
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
@@ -73,21 +42,21 @@ struct SoftwareSpriteChars {
     NNSGfdTexKey vramKey;
     NNSG2dImageProxy proxy;
 };
-void sub_02016004(MapPropAnimation *animation, const int pastoriaGymButtonGroup);
+void sub_02016004(SoftwareSprite *sprite, NNSG2dImageAttr *attributes);
 void sub_02016008(SoftwareSprite *sprite, u32 address);
 void sub_0201600C(SoftwareSprite *sprite, u32 address);
 void sub_02016010(UnkStruct_ov109_021D0F70 *param0, int param1);
 void sub_02016014(SoftwareSprite *sprite, int direction, BOOL flip);
-void sub_02016020(MapPropAnimation *animation, const int loopCount);
+void sub_02016020(SoftwareSprite *sprite, const int rotation);
 void sub_02016024(SoftwareSprite *sprite);
 void sub_02016044(SoftwareSpriteChars *chars);
 
-void sub_02015FFC(void *arg0, s8 arg1) {
-    *(s8 *)((u8 *)arg0 + 0x3E) = arg1;
+void sub_02015FFC(SoftwareSprite *sprite, s8 alpha) {
+    sprite->alpha = alpha;
 }
 
-void sub_02016004(MapPropAnimation *animation, const int pastoriaGymButtonGroup) {
-    animation->pastoriaGymButtonGroup = pastoriaGymButtonGroup;
+void sub_02016004(SoftwareSprite *sprite, NNSG2dImageAttr *attributes) {
+    sprite->attributes = attributes;
 }
 
 void sub_02016008(SoftwareSprite *sprite, u32 address) {
@@ -110,8 +79,8 @@ void sub_02016014(SoftwareSprite *sprite, int direction, BOOL flip) {
     }
 }
 
-void sub_02016020(MapPropAnimation *animation, const int loopCount) {
-    animation->loopCount = loopCount;
+void sub_02016020(SoftwareSprite *sprite, const int rotation) {
+    sprite->rotation = rotation;
 }
 
 void sub_02016024(SoftwareSprite *sprite) {

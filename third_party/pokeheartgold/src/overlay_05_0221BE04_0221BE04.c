@@ -28,17 +28,17 @@ struct CameraAngle;
 
 struct CameraLookAt;
 
-struct CameraPerspectiveProjection;
+struct CameraPerspective;
 
 struct CameraPositionHistory;
 
 struct CaptureAttempt;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
 struct ColoredArrow;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct EncodingSeed;
 
@@ -46,13 +46,12 @@ struct FieldBagCursor;
 
 struct FieldBattleDTO;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G2dRenderer;
 
 struct G3DPipelineBuffers;
 
-struct GameRecords;
 
 struct JournalEntry;
 
@@ -82,13 +81,13 @@ struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct PaletteBuffer;
 
 struct PaletteData;
 
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 
 struct ParticleSystem;
 
@@ -110,9 +109,9 @@ struct PokemonDataBlockD;
 
 struct Poketch;
 
-struct Resource;
+struct GF_2DGfxRawResObj;
 
-struct ResourceCollection;
+struct GF_2DGfxRawResMan;
 
 struct SPLAlphaAnim;
 
@@ -164,9 +163,9 @@ struct SpriteResource;
 
 struct SpriteResourceCollection;
 
-struct SpriteResourceList;
+struct GF_2DGfxResObjList;
 
-struct SpriteResourceTable;
+struct GF_2DGfxResHeader;
 
 struct SpriteResourcesHeader;
 
@@ -176,9 +175,9 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringList;
+struct ListMenuItem;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct StringTemplateArg;
 
@@ -186,7 +185,7 @@ struct StringTemplateArgHeader;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
 
 struct TrainerIntroData;
@@ -225,28 +224,7 @@ enum BattleBackground {
     BACKGROUND_BATTLE_HALL,
 };
 
-typedef struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-} ChatotCry;
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
 typedef u16 charcode_t;
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
 
 typedef struct WiFiHistory {
     u32 unused_00;
@@ -879,33 +857,10 @@ typedef union MailIconData {
     u16 asValue;
 } MailIconData;
 
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
-typedef struct Resource {
-    int id;
-    void *data;
-} Resource;
-
-typedef struct ResourceCollection {
-    Resource *resources;
-    int capacity;
-    int count;
-} ResourceCollection;
 
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
@@ -916,26 +871,6 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MULTI_ANIM,
     SPRITE_RESOURCE_MAX,
 };
-
-typedef struct SpriteResourceTable {
-    void *entries;
-    int count;
-    enum SpriteResourceType type;
-    u8 loadFromNARC;
-} SpriteResourceTable;
-
-
-typedef struct EncodingSeed {
-    u16 byteSum;
-    u16 modifier;
-} EncodingSeed;
-
-typedef struct GameRecords {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameRecords;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -966,21 +901,6 @@ typedef struct JournalEntry {
     JournalEntryTrainer trainer;
     u8 onlineEvents[2][42];
 } JournalEntry;
-
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
-
 
 typedef struct Poketch {
     u8 poketchEnabled : 1;
@@ -1041,8 +961,6 @@ typedef struct CaptureAttempt {
     u16 pokeballItemID;
 } CaptureAttempt;
 
-typedef struct FontOAM FontOAM;
-
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 
 #include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
@@ -1066,6 +984,8 @@ typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 #include "particle_system.h"
 #include "screen_fade_internal.h"
 #include "overlay_05.h"
+#include "unk_02013534.h"
+#include "message_format.h"
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;
@@ -1122,16 +1042,16 @@ typedef struct MessageBank {
 } MessageBank;
 
 
-typedef struct StringList {
+typedef struct ListMenuItem {
     void *entry;
     union {
         u32 index;
         void *callbackFunction;
     };
-} StringList;
+} ListMenuItem;
 
 typedef struct MenuTemplate {
-    StringList *choices;
+    ListMenuItem *choices;
     Window *window;
     u8 fontID;
     u8 xSize;
@@ -1155,14 +1075,6 @@ typedef struct Menu {
     u8 lastAction;
     u8 heapID;
 } Menu;
-
-typedef struct CameraPerspectiveProjection {
-    fx32 sinFovY;
-    fx32 cosFovY;
-    fx32 aspectRatio;
-    fx32 nearClip;
-    fx32 farClip;
-} CameraPerspectiveProjection;
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -1429,13 +1341,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct StringTemplate {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} StringTemplate;
 
 void sub_0203A880(void);
 
@@ -2476,7 +2381,6 @@ enum MessageLoaderMode {
 
 struct MsgData *NewMsgDataFromNarc(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID);
 
-struct MessageFormat *MessageFormat_New(u32 heapID);
 
 PlayerProfile *sub_02034818(int netId);
 

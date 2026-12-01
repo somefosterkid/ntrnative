@@ -21,6 +21,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.global _0210FACC
 _0210FACC:

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 #include "constants/heap.h"
 #include "struct_defs/resdat_narc_structs.h"
 
@@ -38,12 +39,14 @@ struct SysTaskManager {
     SysTask *nextTask;
 };
 
-SysTask *NARC_Delete(SysTaskFunc callback, void *param, u32 priority);
+struct NARC;
 
-SysTask *ov40_0222FE98(SysTaskFunc callback, void *param, int priority);
+void NARC_Delete(struct NARC *narc);
 
-SysTask *ov40_0222FE98(SysTaskFunc callback, void *param, int priority) {
-    return NARC_Delete(callback, param, priority);
+void ov40_0222FE98(struct NARC *narc);
+
+void ov40_0222FE98(struct NARC *narc) {
+    NARC_Delete(narc);
 }
 
 struct BgConfig;
@@ -694,7 +697,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

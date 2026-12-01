@@ -2,19 +2,20 @@
 
 #include "frontier/frontier.h"
 #include "frontier/frontier_map.h"
+#include "frontier/frontier_script_manager.h"
 #include "frontier/frontier_system.h"
 
 #include "options.h"
 
-void ov80_0222E2B8(FrontierSystem *param_1, void *, u32);
+void ov80_0222E2B8(FrontierScriptManager *param_1, void *, u32);
 
-void ov80_0222E328(FrontierSystem *, void *, u32);
+void ov80_0222E328(FrontierScriptManager *, void *, u32);
 
-void ov80_0222E344(FrontierSystem *, int, u32, u32, int);
+void ov80_0222E344(FrontierScriptManager *, int, u32, u32, int);
 
-void ov80_0222E268(FrontierSystem *param_1, void *param_2, u32 param_3, u8 param_4, u8 *param_5);
+void ov80_0222E268(FrontierScriptManager *param_1, void *param_2, u32 param_3, u8 param_4, u8 *param_5);
 
-void ov80_0222E268(FrontierSystem *param_1, void *param_2, u32 param_3, u8 param_4, u8 *param_5) {
+void ov80_0222E268(FrontierScriptManager *param_1, void *param_2, u32 param_3, u8 param_4, u8 *param_5) {
     u8 uVar1;
     u8 uVar2;
     FrontierMap *pFVar3;

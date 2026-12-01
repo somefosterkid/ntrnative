@@ -474,7 +474,7 @@ void ov07_022208F8(SPLEmitter *emitter, GenericEmitterCallbackData *data, VecFx3
 
 void ov07_02220938(SPLEmitter *emitter, GenericEmitterCallbackData *data, VecFx32 *pos);
 
-void ov07_02231C20(void *ctx, void *param1, void *param2);
+void ov07_02231C20(void *ctx, s32 param1, void *param2);
 
 void ov07_02231C50(void *arg0, s32 arg1, void *arg2);
 
@@ -525,10 +525,10 @@ void ov07_02220978(SPLEmitter *emitter, GenericEmitterCallbackData *data) {
         ov07_02231BF0(data->battleAnimSys, data->endBattler, &pos);
         break;
     case 14:
-        ov07_02231C20(data->battleAnimSys, (void *)(data->startBattler), &pos);
+        ov07_02231C20(data->battleAnimSys, data->startBattler, &pos);
         break;
     case 15:
-        ov07_02231C20(data->battleAnimSys, (void *)(data->endBattler), &pos);
+        ov07_02231C20(data->battleAnimSys, data->endBattler, &pos);
         break;
     case 16:
         ov07_02231C50((data->battleAnimSys), data->startBattler, (u8 *)(&pos));

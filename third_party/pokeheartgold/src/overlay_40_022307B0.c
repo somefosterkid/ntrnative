@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "constants/heap.h"
 
@@ -677,7 +678,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 BOOL sub_020878B0(UnkStruct_0208B878 *param0, BOOL param1);

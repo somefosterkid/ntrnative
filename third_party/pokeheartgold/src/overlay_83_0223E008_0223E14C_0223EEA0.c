@@ -27,11 +27,11 @@ void ov83_02241BC4(BattleCastleSelfApp *app, u8 slot, u8 menuOption);
 
 s32 ov83_0224776C(u32, u32);
 
-s32 ov83_022477EC(s32, s32, void *, s32);
+s32 ov83_022477EC(s32, s32, void *);
 
-s32 ov83_0223EEA0(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 ov83_0223EEA0(BattleCastleSelfApp *arg0);
 
-s32 ov83_0223EEA0(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 ov83_0223EEA0(BattleCastleSelfApp *arg0) {
     u8 temp_r1;
     u8 temp_r2;
 
@@ -39,7 +39,7 @@ s32 ov83_0223EEA0(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (temp_r1) {
     case 0:
         arg0->syncIncreaseRank = 0;
-        ov83_022477EC(2, 0, &arg0->unk_868, arg3);
+        ov83_022477EC(2, 0, &arg0->unk_868);
         if (ov83_02241368(arg0, 0xB, arg0->selectedMonSlot) == 1) {
             arg0->syncPurchaseAction = 0;
             arg0->subState = (u8)(arg0->subState + 1);

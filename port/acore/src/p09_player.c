@@ -33,6 +33,8 @@
  *    muted for the duration), the tick counter advanced by N.
  */
 #include "ac_shared.h"
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define PL(s, p) (&(s)->work.player[p])
@@ -87,6 +89,11 @@ void ac_player_prepare(AcoreState *s, int p, u32 base, u32 offset, u32 bank) {
   if (!pl_ok(p)) return;
   ac_player_stop(s, p);
   ac_bus_player_started(s, p);
+  {
+    static int on = -1;
+    if (on < 0) on = getenv("BWPORT_TICKLOG") != NULL;
+    if (on) fprintf(stderr, "seqlog: start slot %d base %08x off %x bank %08x music %d dom %d now %llu\n", p, base, offset, bank, (s->bus.music_players >> p) & 1, s->bus.dom, (unsigned long long)s->now);
+  }
   AC_Player *pl = PL(s, p);
   pl->flags = 0;
   pl->myNo = (u8)p;
@@ -143,6 +150,9 @@ int ac_player_open_track(AcoreState *s, int p, int no, u32 addr) {
   return 1;
 }
 
+/* sequencer ticks run per driver slot and bus domain (0 joined, 1 music clock, 2 frame clock), for BWPORT_TICKLOG */
+unsigned gAcoreTickCount[AC_NPLAYER][3];
+
 /* one tick of every active track of player p; 1 when the player went on, 0 when it ended */
 static int player_tick(AcoreState *s, int p) {
   AC_Player *pl = PL(s, p);
@@ -152,6 +162,7 @@ static int player_tick(AcoreState *s, int p) {
     if (ac_track_tick(s, p, t)) TR(s, t)->flags &= (u8)~AC_TRF_ACTIVE;
   }
   set_ticks(s, p, s->p09.ticks[p] + 1);
+  gAcoreTickCount[p][s->bus.dom]++;
   for (int n = 0; n < AC_TRACKS_PER_PLAYER; n++) {
     int t = slot_track(s, p, n);
     if (t >= 0 && (TR(s, t)->flags & AC_TRF_ACTIVE)) return 1;

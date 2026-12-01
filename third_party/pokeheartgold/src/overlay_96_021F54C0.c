@@ -4,8 +4,8 @@
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
 
 #include "vram_transfer_manager.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EB5BC(void *param_1);
 
 BOOL ov96_021F54C0(PokeathlonCourseData *param_1, int unused);
 

@@ -1,13 +1,13 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
 s32 ov102_021E8F6C(struct EasyChatApp *app);
 
-u16 ov102_021E8F90(struct EasyChatApp *app, s32 slot);
 
-BgConfig *ov102_021EA268(struct UnkStruct_ov20_021D2128_t *parent);
 
 void ov102_021EAA3C(EasyChatSentenceView *view) {
     s32 sp4;

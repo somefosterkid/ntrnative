@@ -29,3 +29,26 @@ u32 ov108_021E929C(SafariDecorationApp *param_1) {
     param_1->initState = param_1->initState + 1;
     return 0;
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "bg_window.h"
+#include "yes_no_prompt.h"
+
+extern const WindowTemplate ov108_021EAC18[6];
+
+void ov108_021E9D30(SafariDecorationApp *app) {
+    int i;
+    u16 baseTile;
+
+    for (i = 0; i < 6; i++) {
+        AddWindow(app->bgConfig, &app->windows[i], &ov108_021EAC18[i]);
+        FillWindowPixelBuffer(&app->windows[i], 0);
+    }
+    baseTile = 0x2E2;
+    for (i = 0; i < 6; i++) {
+        AddWindowParameterized(app->bgConfig, &app->windows[6 + i], 5, (i % 2) * 16 + 1, (i / 2) * 5 + 6, 14, 2, 4, baseTile);
+        baseTile -= 0x1C;
+    }
+    app->yesNoPrompt = YesNoPrompt_Create(app->heapID);
+}
+#endif

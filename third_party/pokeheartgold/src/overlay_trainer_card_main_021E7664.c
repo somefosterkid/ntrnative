@@ -12,7 +12,7 @@ typedef u32 TextColor;
 
 void ov51_021E7664(Window *window, BOOL showColon, String *string);
 
-void ov51_021E76A4(void *arg0);
+void ov51_021E76A4(void *arg0, int);
 
 void ov51_021E7664(Window *window, BOOL showColon, String *string) {
     if (showColon) {
@@ -23,7 +23,7 @@ void ov51_021E7664(Window *window, BOOL showColon, String *string) {
     }
 }
 
-void ov51_021E76A4(void *arg0) {
+void ov51_021E76A4(void *arg0, int unused1) {
     u32 v0;
 
     v0 = 0x30 - FontID_String_GetWidth(FONT_UNK_4, ((TrainerCardMain *)arg0)->buttonStrings[0], 0U);

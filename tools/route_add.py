@@ -17,11 +17,21 @@ needs no save), 1 otherwise.
 A look leg (`Md C`, end `zone 0 0,0`) is run as it is: the verdict is `look`, its product is the map dump (the path is printed).
 
 --from-file SPEC: the spec is route-file syntax, one leg a line; `#` lines above a leg are its comment lines and a line
-`desc: README text` above it is its README text (--desc/--comment/--replace on the command line apply to every leg)."""
+`desc: README text` above it is its README text (--desc/--comment/--replace on the command line apply to every leg).
+
+HeartGold + SoulSilver in one command: `route.py hg add "name | hg-start | tokens | end | hg-save" --both` runs the hg leg (x3), then
+its ss twin (same name, tokens, flags and end; ss-* start and save; the ss.txt line goes after the leg that precedes the new one
+in hg.txt), stores both saves + README lines and prints one line a game. An ss end or verdict that differs from hg's: the hg
+result stays, the difference is printed, exit 1. `--segment hg_segD.txt` writes into that file (and ss_segD.txt for the twin)
+instead of hg.txt / ss.txt; --both and --segment refuse a leg name that is already in the target file (plain add replaces).
+`--parallel` runs the two games at once (one build first; the ss twin then learns its end like hg and the ends are compared)."""
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
@@ -82,7 +92,16 @@ def routes_file(root, game):
     return Path(os.environ.get("BWPORT_ROUTES_DIR") or Path(root) / "tools/routes") / f"{game}.txt"
 
 
-def write_leg(path, spec, comments):
+def has_leg(path, name):
+    return path.exists() and any(l.startswith(name + " |") for l in path.read_text().split("\n"))
+
+
+def last_leg_name(path):
+    legs = [l for l in (path.read_text().split("\n") if path.exists() else []) if l.strip() and not l.startswith("#")]
+    return legs[-1].split(" |", 1)[0] if legs else None
+
+
+def write_leg(path, spec, comments, after=None):
     """put the leg in the route file: a leg of that name is replaced (its comment lines too when `comments` is given, else they
     stay), a new one goes after the last leg line (a comment block at the end of the file stays the file's last lines).
     Returns "added" or "replaced"."""
@@ -101,6 +120,8 @@ def write_leg(path, spec, comments):
         res = "replaced"
     else:
         last = max([i for i, l in enumerate(lines) if l.strip() and not l.startswith("#")], default=-1)
+        hit = [i for i, l in enumerate(lines) if after and l.startswith(after + " |")]   # `after`: that leg's line, else the last
+        last = hit[0] if hit else last
         lines[last + 1:last + 1] = new + [leg_line(spec)]
         res = "added"
     path.write_text("\n".join(lines) + "\n")
@@ -191,31 +212,44 @@ def cut(s, n=220):
     return s if len(s) <= n else s[:n - 3] + "..."
 
 
-def run_route(root, game, argv):
+def run_route(root, game, argv, env=None):
     p = subprocess.run([sys.executable, str(Path(root) / "tools/route.py"), game] + argv, stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, text=True, errors="replace", stdin=subprocess.DEVNULL)
+                       stderr=subprocess.STDOUT, text=True, errors="replace", stdin=subprocess.DEVNULL,
+                       env=dict(os.environ, **env) if env else None)
     return p.stdout
 
 
-def add_leg(game, spec, comments, desc, replace, ctx, build=True, runner=None):
-    """add one leg and run it: (ok, [the lines to print]). ctx: root, saves, work, store (route.py's)"""
-    runner = runner or (lambda argv: run_route(ctx["root"], game, argv))
+def add_leg(game, spec, comments, desc, replace, ctx, build=True, runner=None, target=None, mirror=None, after=None, refuse=False):
+    """add one leg and run it: (ok, [the lines to print]). ctx: root, saves, work, store (route.py's; env: extra environment of the
+    route.py runs). target: the file to write the leg to (default GAME.txt); mirror: a copy of it where route.py reads GAME.txt
+    (a segment file); after: the leg the new one goes after; refuse: a leg of that name in target is an error, not a replacement"""
+    runner = runner or (lambda argv: run_route(ctx["root"], game, argv, ctx.get("env")))
     name = spec["name"]
     out = []
-    path = routes_file(ctx["root"], game)
-    res = write_leg(path, spec, comments)
+    path = target or routes_file(ctx["root"], game)
+    if refuse and has_leg(path, name):
+        return False, [f"REFUSED: {game} {name} is already in {path.name} (plain `add` replaces a leg; --both / --segment never do)"]
+    res = write_leg(path, spec, comments, after)
+    if mirror:
+        shutil.copy(path, mirror)
+        run = runner
+
+        def runner(argv):   # route.py --learn writes the end into the mirror: back into the segment file
+            text = run(argv)
+            shutil.copy(mirror, path)
+            return text
     nb = [] if build else ["--no-build"]
     learn = spec["end"] == "?"
-    text = runner([name, "--map"] + nb + (["--learn"] if learn else ["--repeat", "2"]))
+    text = runner([name, "--map"] + nb + (["--learn"] if learn else []) + ["--repeat", "2"])
     r = parse_output(text, game, name)
     learned = r["learned"]
-    if learn and learned:   # the end is in the file now: the same run again, with the repeats
+    if learn and learned and r["repeat"] is None:   # (route.py --serial-repeat, or a host that runs them one by one) the end is in the file now: the same run again, with the repeats
         text = runner([name, "--map", "--no-build", "--repeat", "2"])
         r = parse_output(text, game, name)
     if r["line"] is None:
         out.append("no verdict from route.py: " + cut(" | ".join(text.strip().splitlines()[-3:])))
         return False, out
-    out.append(cut(re.sub(r" map=\S+", "", r["line"]) + (f" ({res}{', end learned' if learned else ''})")))
+    out.append(cut(re.sub(r" \(end learned: [^)]*\)", "", re.sub(r" map=\S+", "", r["line"])) + (f" ({res}{', end learned' if learned else ''})")))
     ch = story_changes(r["dump_text"])
     if ch:
         out.append(cut(f"story: {len(ch)} changed: " + "; ".join(ch[:SHOW_CHANGES]) + (f"; +{len(ch) - SHOW_CHANGES} more" if len(ch) > SHOW_CHANGES else "")))
@@ -255,6 +289,111 @@ def add_leg(game, spec, comments, desc, replace, ctx, build=True, runner=None):
         out.append(cut(msg.replace("not stored", "NOT STORED", 1)))
     out.append("end dump: " + str(dump))
     return True, out
+
+
+POS_RE = re.compile(r"zone \d+ -?\d+,-?\d+")
+
+
+def twin_name(n):
+    """the ss name of an hg start/save (hg-x -> ss-x; NEWGAME, - and others stay)"""
+    return "ss-" + n[3:] if n.startswith("hg-") else n
+
+
+def seg_paths(root, segment, both):
+    """--segment FILE -> (the game's segment file, the ss twin's or None): a bare name lives in the routes dir; the twin of
+    hg_segD.txt is ss_segD.txt"""
+    p = Path(segment)
+    if p.parent == Path("."):
+        p = routes_file(root, "x").parent / p.name
+    if not both:
+        return p, None
+    if not p.name.startswith("hg"):
+        raise ValueError(f"--segment with --both: the file name must start with hg (got {p.name}); its twin is ss...")
+    return p, p.with_name("ss" + p.name[2:])
+
+
+def compact(game, name, ok, out):
+    """one line for a leg that passed (verdict line, SAME, stored), the whole output when it did not"""
+    if not ok:
+        return [out[0]] + ["  " + l for l in out[1:]] if out else [f"{game} {name}: failed"]
+    same = any(l.startswith("repeat x") and " SAME " in l + " " for l in out)
+    rest = [l for l in out if l.startswith(("stored", "no save", "NOT STORED"))]
+    return [out[0] + (" SAME" if same else "") + ("; " + "; ".join(rest) if rest else "")]
+
+
+def prebuild(root):
+    """build the port once (route.py's own step), so two route.py runs at once do not both build"""
+    code = "import sys; sys.path.insert(0, 'tools'); import port_run; e = port_run.build(); print(e or ''); sys.exit(1 if e else 0)"
+    p = subprocess.run([sys.executable, "-c", code], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                       stdin=subprocess.DEVNULL)
+    return p.returncode == 0, p.stdout.strip()[-200:]
+
+
+def add_checked(game, both, spec, comments, desc, replace, ctx, build=True, segment=None, parallel=False, runners=None):
+    """the --both / --segment path of add: (ok, [lines]). game hg + both: the hg leg, then its ss twin (after the same
+    predecessor leg), one compact line each; an ss end or verdict unlike hg's is printed and not ok"""
+    root, name = ctx["root"], spec["name"]
+    games = [game] + (["ss"] if both else [])
+    if segment:
+        files = seg_paths(root, segment, both)
+        paths = {g: f for g, f in zip(games, files)}
+    else:
+        paths = {g: routes_file(root, g) for g in games}
+    for g in games:
+        if has_leg(paths[g], name):
+            return False, [f"REFUSED: {g} {name} is already in {paths[g].name} (plain `add` replaces a leg; --both / --segment never do)"]
+    after = last_leg_name(paths[game])
+    tmp = tempfile.mkdtemp(prefix="route-seg-") if segment else None
+    try:
+        env = {"BWPORT_ROUTES_DIR": tmp} if tmp else None
+        c = dict(ctx, env=env)
+        mirror = {g: Path(tmp) / f"{g}.txt" for g in games} if tmp else {}
+        runners = runners or {}
+
+        def one(g, sp, aft, bld):
+            return add_leg(g, sp, comments, desc, replace, c, build=bld, runner=runners.get(g), target=paths[g],
+                           mirror=mirror.get(g), after=aft, refuse=True)
+
+        def twin(end):
+            return dict(spec, start=twin_name(spec["start"]), save=twin_name(spec["save"]), end=end)
+        ss_after = after if both and after and has_leg(paths["ss"], after) else None
+        res = {}
+        if both and parallel:
+            if build and not runners:
+                ok, msg = prebuild(root)
+                if not ok:
+                    return False, ["build failed: " + msg]
+            ths = [threading.Thread(target=lambda: res.__setitem__(game, one(game, spec, None, False))),
+                   threading.Thread(target=lambda: res.__setitem__("ss", one("ss", twin(spec["end"]), ss_after, False)))]
+            for t in ths:
+                t.start()
+            for t in ths:
+                t.join()
+        else:
+            res[game] = one(game, spec, None, build)
+            if both and res[game][0]:
+                m = POS_RE.search(res[game][1][0].split(": ", 1)[-1])
+                end = spec["end"] if spec["end"] != "?" or not m else m.group(0)   # the end hg reached: ss must reach it too
+                res["ss"] = one("ss", twin(end), ss_after, False)
+        lines, ok = [], True
+        for g in games:
+            if g not in res:
+                continue
+            ok = ok and res[g][0]
+            lines += compact(g, name, *res[g])
+        if both and "ss" in res and res[game][0]:
+            h, s = res[game][1][0], res["ss"][1][0]
+            hm, sm = POS_RE.search(h), POS_RE.search(s)
+            hv, sv = h.split(": ", 1)[-1].split(" ", 1)[0], s.split(": ", 1)[-1].split(" ", 1)[0]
+            if res["ss"][0] and (hv != sv or (hm and sm and hm.group(0) != sm.group(0))):
+                lines.append(f"ss DIFFERS from hg: verdict {sv} vs {hv}, end {sm and sm.group(0)} vs {hm and hm.group(0)}")
+                ok = False
+            elif not res["ss"][0]:
+                lines.append(f"ss DIFFERS from hg: hg {hv} {hm and hm.group(0)}, ss failed (the hg leg and save stay)")
+        return ok, lines
+    finally:
+        if tmp:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 STORY_NEXT_LINES = 30   # lines of `story.py next` a look prints (the rest as a count)
@@ -351,9 +490,16 @@ def main(game, argv, root, saves, work, store):
     ap.add_argument("--from-file", metavar="SPEC", help="legs, one a line, run in order; stops at the first failure")
     ap.add_argument("--replace", action="store_true", help="may overwrite the leg's b2-*/w2-* test save (never another)")
     ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("--both", action="store_true", help="hg only: also run the ss twin (ss-* start/save, same tokens and end), one line each")
+    ap.add_argument("--segment", metavar="FILE", help="write the leg to this route file (hg_segD.txt; with --both its ss_segD.txt twin)")
+    ap.add_argument("--parallel", action="store_true", help="with --both: both games at once (builds first; the ss end is learned and compared)")
     a = ap.parse_args(argv)
     if bool(a.spec) == bool(a.from_file):
         ap.error("give one leg line or --from-file SPEC")
+    if a.both and game != "hg":
+        ap.error("--both is for `route.py hg add` (it adds the ss twin)")
+    if a.parallel and not a.both:
+        ap.error("--parallel needs --both")
     try:
         if a.from_file:
             legs = [(parse_spec(s), c + a.comment, d or a.desc) for s, c, d in parse_spec_file(Path(a.from_file).read_text())]
@@ -367,7 +513,15 @@ def main(game, argv, root, saves, work, store):
         return 2
     ctx = dict(root=root, saves=saves, work=work, store=store)
     for n, (spec, comments, desc) in enumerate(legs):
-        ok, out = add_leg(game, spec, comments, desc, a.replace, ctx, build=not a.no_build and n == 0)
+        if a.both or a.segment:
+            try:
+                ok, out = add_checked(game, a.both, spec, comments, desc, a.replace, ctx, build=not a.no_build and n == 0,
+                                      segment=a.segment, parallel=a.parallel)
+            except ValueError as e:
+                print(f"route add: {e}")
+                return 2
+        else:
+            ok, out = add_leg(game, spec, comments, desc, a.replace, ctx, build=not a.no_build and n == 0)
         print("\n".join(out), flush=True)
         if not ok:
             if len(legs) > 1:

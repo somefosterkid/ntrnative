@@ -11,6 +11,7 @@
 #include "heap.h"
 #include "msgdata.h"
 #include "overlay_33.h"
+#include "overlay_33_ov33work.h"
 #include "pm_string.h"
 #include "sys_task.h"
 #include "systask_environment.h"
@@ -57,27 +58,6 @@ typedef struct Ov33Args {
     u16 unk6;
 } Ov33Args;
 
-typedef struct Ov33Config {
-    const WindowTemplate *windowTemplates;
-    const TouchscreenHitbox *hitboxes;
-    u8 unk8;
-    u8 unk9;
-    u16 unkA;
-} Ov33Config;
-
-typedef struct Ov33Work {
-    BgConfig *bgConfig;
-    void *unk4;
-    u32 unk8;
-    Ov33Args *unkC;
-    Ov33Args *unk10;
-    SysTask *sysTask;
-    Window windows[2];
-    u8 buffer[0x180];
-    u16 state;
-    u16 count;
-    u32 touchedHitbox;
-} Ov33Work;
 
 extern const Ov33Config ov33_0225DA50[2];
 

@@ -1079,11 +1079,8 @@ typedef struct ColoredArrow {
 } ColoredArrow;
 
 typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
+    void *text;
+    s32 value;
 } ListMenuItem;
 
 typedef struct MenuTemplate {

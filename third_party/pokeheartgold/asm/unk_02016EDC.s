@@ -45,6 +45,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _020F61BC
 _020F61BC:

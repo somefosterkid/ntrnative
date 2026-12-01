@@ -1,6 +1,15 @@
 #include "global.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
+#include "save.h"
+#include "options.h"
+#include "pm_string.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "sys_task.h"
+#include "player_data.h"
+#include "screen_fade_internal.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
 
 struct BgConfig;
 
@@ -36,7 +45,7 @@ struct MessageFormat;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct System;
 
@@ -170,108 +179,18 @@ typedef struct Window {
     void *pixels;
 } Window;
 
-typedef struct SaveData SaveData;
-
-typedef struct Options Options;
-
-typedef struct String String;
-
 void TextFlags_SetCanTouchSpeedUpPrint(BOOL val);
 
 typedef u32 TextColor;
 
 u8 TextPrinterCheckActive(u8 printerID);
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct PlayerProfile PlayerProfile;
-
 typedef struct MessageFormat MessageFormat;
-
-typedef void (*Callback)(void *);
 
 typedef void (*UnkCallback)(void);
 
@@ -282,10 +201,10 @@ typedef struct System {
     void *hBlankIntrArg;
     UnkCallback unk10;
     UnkCallback unk14;
-    SysTaskManager *mainTaskQueue;
-    SysTaskManager *vblankTaskQueue;
-    SysTaskManager *vwaitTaskQueue;
-    SysTaskManager *printTaskQueue;
+    SysTaskQueue *mainTaskQueue;
+    SysTaskQueue *vblankTaskQueue;
+    SysTaskQueue *vwaitTaskQueue;
+    SysTaskQueue *printTaskQueue;
     u32 *unk28;
     u32 vblankCounter;
     u32 frameCounter;
@@ -374,13 +293,6 @@ typedef struct {
     int unk_04;
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
 
 typedef struct {
     int gbaVersion;

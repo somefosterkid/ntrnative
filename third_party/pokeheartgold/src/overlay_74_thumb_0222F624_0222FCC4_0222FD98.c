@@ -1,31 +1,9 @@
 #include "global.h"
 
 #include "mystery_gift.h"
+#include "overlay_74_mystery_gift_app_data.h"
 #include "save.h"
 #include "save_arrays.h"
-
-typedef struct MysteryGiftEventHeader MysteryGiftEventHeader;
-
-typedef struct MysteryGiftEventData MysteryGiftEventData;
-
-struct MysteryGiftEventHeader {
-    u16 title[36];
-    u32 validGames;
-    u16 id;
-    u8 unique : 1;
-    u8 unk_4E_1 : 1;
-    u8 hasWonderCard : 1;
-    u8 savePgt : 1;
-    u8 shareable : 1;
-    u8 fromSharing : 1;
-    u8 : 2;
-    u8 padding_4F;
-};
-
-struct MysteryGiftEventData {
-    MysteryGiftEventHeader header;
-    WonderCard wonderCard;
-};
 
 s32 ov74_0222FD98(SaveData *saveData, MysteryGiftEventData *param1);
 
@@ -36,7 +14,7 @@ s32 ov74_0222FD98(SaveData *saveData, MysteryGiftEventData *param1) {
     u32 uVar2;
 
     mg = Save_MysteryGift_Get(saveData);
-    uVar2 = (param1->header).validGames;
+    uVar2 = (param1->header).version;
     if ((uVar2 == 0xffffffff) && ((param1->header).id == 0xffff)) {
         Save_MysteryGift_Init(mg);
         Save_NowWriteFile_AfterMGInit(saveData, 0);
@@ -55,14 +33,14 @@ s32 ov74_0222FD98(SaveData *saveData, MysteryGiftEventData *param1) {
     if (((param1->header).unique == 1) && (BVar1 = SaveMysteryGift_ReceivedFlagTest(mg, index), BVar1 == 1)) {
         return 2;
     }
-    if (((param1->header).hasWonderCard == 1) && (BVar1 = SaveMysteryGift_CardFindAvailable(mg), BVar1 == 0)) {
+    if (((param1->header).unk8E_2 == 1) && (BVar1 = SaveMysteryGift_CardFindAvailable(mg), BVar1 == 0)) {
         return 4;
     }
     BVar1 = SaveMysteryGift_FindAvailable(mg);
     if (BVar1 == 0) {
         return 3;
     }
-    if ((param1->header).fromSharing == 1) {
+    if ((param1->header).unk8E_5 == 1) {
         return 5;
     }
     return 0;

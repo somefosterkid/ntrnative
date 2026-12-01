@@ -17,6 +17,7 @@
 #include "msgdata.h"
 #include "options.h"
 #include "overlay_manager.h"
+#include "overlay_65_trade_room.h"
 #include "pm_string.h"
 #include "pokedex.h"
 #include "pokemon_types_def.h"
@@ -63,8 +64,6 @@ typedef struct JournalEntry JournalEntry;
 typedef struct EncodingSeed EncodingSeed;
 
 typedef struct GameStats GameStats;
-
-typedef struct TradeRoom TradeRoom;
 
 typedef struct WiFiHistory WiFiHistory;
 
@@ -212,111 +211,6 @@ struct TradeRoomArgs {
     Pokemon *receivingMon;
 };
 
-struct TradeRoom {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TradeRoomArgs *args;
-    PokemonSummaryArgs summaryArgs;
-    int summarySide;
-    OverlayManager *appMan;
-    int subAppActive;
-    int phase;
-    int connectStep;
-    int partySendCount;
-    int commMilestone;
-    int partyReceiveCount;
-    int didConfirmTrade;
-    int partnerSyncStatus[2];
-    int notificationMsgId;
-    BOOL unk_6C;
-    UnkStruct_02095E80_sub1 unk_70;
-    int selectedSlot[2];
-    u16 cursorGlowAngle;
-    u16 unk_92[5][17];
-    u16 unk_13C;
-    u16 unk_13E;
-    int subStepResult;
-    u16 unk_144[3];
-    u32 pendingDirection[2];
-    u32 unk_154[2][3];
-    int unk_16C;
-    int unk_170;
-    BgConfig *bgConfig;
-    MessageFormat *strTemplate;
-    MessageFormat *strTemplate2;
-    MessageFormat *unread_180;
-    MsgData *msgLoader;
-    String *unk_188;
-    String *playerNameStr;
-    String *itemLabelStr;
-    SpriteList *spriteList;
-    G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
-    SpriteResource *spriteResources[2][4];
-    SpriteResourcesHeader mainSpriteResourcesHeader;
-    SpriteResourcesHeader subSpriteResourcesHeader;
-    Sprite *cursorSprites[14];
-    Sprite *iconSprites[12];
-    Sprite *itemIconSprites[12];
-    Sprite *capsuleIconSprites[12];
-    Sprite *detailCardSprites[6];
-    Sprite *convergeIndicatorSprite;
-    SysTask *unk_480[7];
-    Window windows[34];
-    ListMenu2D *yesNoMenu;
-    ListMenuItem *actionMenuChoices;
-    ListMenu2D *actionMenu;
-    int yesNoMenuStep;
-    int unk_6CC;
-    int unk_6D0;
-    int unk_6D4;
-    VecFx32 unk_6D8[2];
-    int unk_6F0;
-    TradeRoomMonDisplayData monDisplayData[13];
-    int unk_7B8;
-    int unk_7BC;
-    int unk_7C0;
-    int unk_7C4[7];
-    void *unk_7E0;
-    NNSG2dCharacterData *unk_7E4;
-    void *iconGraphicsBuffers[12];
-    NNSG2dCharacterData *iconCharacterData[12];
-    u8 previewSpritePixelBuf[2][3200];
-    PokepicTemplate previewSpriteTemplate[2];
-    int pendingPreviewLoadSide;
-    u8 unk_216C[256];
-    int (*subStepCallback)(TradeRoom *);
-    Party *playerParty;
-    Party *partnerParty;
-    ChatotCry *unk_2278;
-    PalPad *palPad;
-    PalPad palPadNetworkObject;
-    int unk_2308;
-    int unk_230C;
-    int bgScrollOffset;
-    int slideAnimFrame;
-    int staggerCountdown;
-    VecFx32 playerSlidePath[2];
-    VecFx32 partnerSlidePath[2];
-    u8 partyTransferBuffer[2][1424];
-    u8 chatotCryBuffer[2][1004];
-    int pendingRegistrationFlags[32];
-    int registrationTargetNetId;
-    int friendToDeleteSlot;
-    MessageFormat *palPadStrTemplate;
-    MsgData *palPadMsgLoader;
-    ListMenuItem *friendListChoices;
-    ListMenu *friendListMenu;
-    Window friendListWindow;
-    WiFiList *wifiList;
-    int tradeCompletedCount;
-    int syncSaveState;
-    int lastSyncedValue;
-    int lastSyncedCmd;
-    void *waitDialHandle;
-    int connectionTimeoutArmed;
-    int connectionTimeoutFrames;
-};
 
 void ov65_0221CE98(void);
 
@@ -354,8 +248,8 @@ s32 WirelessTradeSelectMon_Init(OverlayManager *man, s32 *state) {
     Heap_Create(HEAP_ID_3, HEAP_ID_26, 0x70FA0U);
     FontID_Alloc(FONT_UNK_4, HEAP_ID_26);
     temp_r5 = NARC_New(NARC_a_0_5_2, HEAP_ID_26);
-    temp_r0 = OverlayManager_CreateAndGetData(man, 0x36CCU, HEAP_ID_26);
-    MIi_CpuClearFast(0U, temp_r0, 0x36CCU);
+    temp_r0 = OverlayManager_CreateAndGetData(man, sizeof(TradeRoom), HEAP_ID_26);
+    MIi_CpuClearFast(0U, temp_r0, sizeof(TradeRoom));
     temp_r0->bgConfig = BgConfig_Alloc(HEAP_ID_26);
     temp_r0->strTemplate = (struct MessageFormat *)(MessageFormat_New_Custom(0xCU, 0x16U, HEAP_ID_26));
     temp_r0->strTemplate2 = (struct MessageFormat *)(MessageFormat_New(HEAP_ID_26));

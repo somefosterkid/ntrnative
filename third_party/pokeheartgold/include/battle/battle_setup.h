@@ -45,7 +45,7 @@ struct BattleSetup {                     // declared in trainer_data.h
     GameStats *gameStats; // 144
     SavePalPad *palPad;   // 148
     BattleBg battleBg;    // 14C
-    Terrain terrain;
+    BattleTerrain terrain;
     u32 mapSection;        // 154
     u32 mapNumber;         // 158
     TIMEOFDAY timeOfDay;   // 15C

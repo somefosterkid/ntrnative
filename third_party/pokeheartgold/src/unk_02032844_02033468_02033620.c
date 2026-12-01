@@ -24,7 +24,7 @@ void sub_02033620(void *arg0) {
     sub_02032844(1);
 }
 
-void sub_02033664(void);
+void sub_02033664(void *);
 
-void sub_02033664(void) {
+void sub_02033664(void * unused0) {
 }

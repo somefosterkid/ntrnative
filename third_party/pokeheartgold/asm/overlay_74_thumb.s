@@ -80,6 +80,7 @@
 	.data
 
 	.data
+	.balign 4, 0
 
 	.public gApp_MainMenu
 gApp_MainMenu:
@@ -106,6 +107,7 @@ _0223B368:
 gApp_MainMenu_SelectOption_MysteryGift:
 	.word ov74_0222AE6C, ov74_0222C2EC, ov74_0222CD94, 0xFFFFFFFF
 	.data
+	.balign 4, 0
 
 	.global ov74_0223BD5C
 ov74_0223BD5C: ; 0x0223BD5C
@@ -201,9 +203,7 @@ ov74_0223C1F4:
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 
 	.global ov74_0223C220
-ov74_0223C220:
-	.global hgasset_asm_overlay_74_thumb_s_ov74_0223C220
-	.set hgasset_asm_overlay_74_thumb_s_ov74_0223C220, ov74_0223C220 ; 0x0223C220
+ov74_0223C220: ; 0x0223C220
 	.word 0, ov74_0222A560
 	.word 0, ov74_0222A2A4
 

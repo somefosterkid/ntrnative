@@ -2,20 +2,21 @@
 
 #include "pokeathlon/pokeathlon.h"
 #include "error_handling.h"
-#include "overlay_01_choose_starter_app.h"
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
+#include "overlay_96_scene.h"
+#include "overlay_96_text_list.h"
 
 void *ov96_021E94EC(void *, u32);
 
-s32 ov96_021E9524(ChooseStarterApp *app);
+s32 ov96_021E9524(const Ov96TextList *list);
 
-s32 *ov96_021F8830(s32 *, s32, s32, s32 *);
+Ov96NamePlate *ov96_021F8830(Ov96Scene *, s32, s32, Ov96TextEntry *);
 
 void *ov96_021F8378(UnkStruct_ov96_021F8094 *arg0, PokeathlonCourseData *arg1, s32 arg2, s32 arg3);
 
 void ov96_021F8354(UnkStruct_ov96_021F8128 *param_1);
 
-void ov96_021F8918(void *param_1);
+void ov96_021F8918(Ov96NamePlate *param_1);
 
 void ov96_021F83BC(UnkStruct_ov96_021F8094 *param_1, UnkStruct_ov96_021F8128 *param_2);
 

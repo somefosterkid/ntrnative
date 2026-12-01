@@ -1,11 +1,12 @@
 #include "global.h"
+#include "overlay_96_app_02210C98.h"
 #include "pokeathlon/pokeathlon.h"
 
 s32 ov96_02213514(VecFx32 *arg0, VecFx32 *arg1);
 
 s32 ov96_02213534(void *arg0, void *arg1, u8 arg2);
 
-void ov96_02213558(void *arg0);
+void ov96_02213558(Ov96App_02210C98_Unit *arg0);
 u32 _s32_div_f(s32, u32);
 void ov96_0221359C(PokeathlonCourseData *param_1, u8 *param_2, s32 param_3, s32 param_4, u8 *param_5);
 
@@ -16,16 +17,16 @@ s32 ov96_02213534(void *arg0, void *arg1, u8 arg2) {
     return 0;
 }
 
-void ov96_02213558(void *arg0) {
+void ov96_02213558(Ov96App_02210C98_Unit *arg0) {
     u8 v0;
 
-    *(u8 *)((u8 *)arg0 + 0x61) = (u8)(*(u8 *)((u8 *)arg0 + 0x61) + 1);
-    if ((u32) * (u8 *)((u8 *)arg0 + 0x61) >= 0xAU) {
-        *(u8 *)((u8 *)arg0 + 0x61) = 0U;
-        *(u8 *)((u8 *)arg0 + 0x71) = (u8)(*(u8 *)((u8 *)arg0 + 0x71) + 2);
-        v0 = *(u8 *)((u8 *)arg0 + 0x70);
-        if ((u32) * (u8 *)((u8 *)arg0 + 0x71) > (u32)v0) {
-            *(u8 *)((u8 *)arg0 + 0x71) = v0;
+    arg0->unk_61 = (u8)(arg0->unk_61 + 1);
+    if ((u32)arg0->unk_61 >= 0xAU) {
+        arg0->unk_61 = 0U;
+        arg0->unk_71 = (u8)(arg0->unk_71 + 2);
+        v0 = arg0->unk_70;
+        if ((u32)arg0->unk_71 > (u32)v0) {
+            arg0->unk_71 = v0;
         }
     }
 }

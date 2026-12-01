@@ -19,6 +19,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 	.global _02108594
 _02108594:
 	.word ov80_0222B140, sub_020342B8, 0

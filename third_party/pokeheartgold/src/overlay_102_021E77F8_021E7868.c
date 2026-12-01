@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "overlay_manager.h"
 
@@ -18,9 +19,7 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 

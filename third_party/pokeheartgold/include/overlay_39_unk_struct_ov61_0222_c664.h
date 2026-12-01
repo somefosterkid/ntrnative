@@ -5,10 +5,13 @@
 // src/overlay_39_thumb_02227FEC_022285CC_022285CC.c) and 32 accesses; fields at every accessed offset, pads elsewhere.
 
 #include "bg_window.h"
+#include "unk_struct_02017498.h"
 
 struct BgConfig;
 struct ListMenu;
 struct Menu;
+struct WaitingIcon;
+struct YesNoPrompt;
 struct MsgData;
 struct String;
 struct StringList;
@@ -16,7 +19,7 @@ struct StringTemplate;
 struct SysTask;
 
 typedef struct UnkStruct_ov61_0222C664 {
-    void *unk_00;
+    UnkStruct_02017498 *unk_00;
     struct BgConfig *unk_04;
     int unk_08;
     int unk_0C;
@@ -37,8 +40,8 @@ typedef struct UnkStruct_ov61_0222C664 {
     struct { struct BgConfig *bgConfig; u8 bgLayer; u8 tilemapLeft; u8 tilemapTop; u8 width; u8 height; u8 palette; u16 baseTile : 15; u16 colorMode : 1; void *pixels; } unk_54;
     Window unk_64;
     struct { struct BgConfig *bgConfig; u8 bgLayer; u8 tilemapLeft; u8 tilemapTop; u8 width; u8 height; u8 palette; u16 baseTile : 15; u16 colorMode : 1; void *pixels; } unk_74;
-    struct Menu *unk_84;
-    void *unk_88;
+    struct YesNoPrompt *unk_84;
+    struct WaitingIcon *unk_88;
     int unk_8C;
     int unk_90;
     int unk_94;

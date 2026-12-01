@@ -12,6 +12,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global _02237D1C
 _02237D1C:

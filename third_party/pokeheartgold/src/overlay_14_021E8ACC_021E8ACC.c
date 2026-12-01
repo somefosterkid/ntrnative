@@ -14,11 +14,15 @@
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "unk_02013534.h"
 #include "overlay_41_unk_struct_ov22_0225a154.h"
+#include "overlay_14.h"
 #include "overlay_14_box_funcs.h"
 #include "overlay_41_unk_struct_ov22_02258A48.h"
 #include "touchscreen.h"
 #include "constants/heap.h"
 #include "overlay_41_unk_struct_ov22_022597BC.h"
+#include "software_sprite.h"
+#include "touch_hitbox_controller.h"
+#include "yes_no_prompt.h"
 
 struct CharTransferAllocation;
 
@@ -88,8 +92,6 @@ typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 
-typedef struct SoftwareSprite SoftwareSprite;
-
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 
 
@@ -100,8 +102,6 @@ typedef struct UnkStruct_ov22_02259C58_tag {
     void (*unk_0C)(struct UnkStruct_ov22_02259C58_tag *param0, void *param1);
 } UnkStruct_ov22_02259C58;
 
-typedef struct TouchHitboxController TouchHitboxController;
-
 typedef struct {
     UnkStruct_ov22_02259C58 unk_00[4];
     UnkStruct_ov22_0225A154 unk_40;
@@ -109,12 +109,11 @@ typedef struct {
     UnkStruct_02012744 *unk_64;
     TouchHitboxController *unk_68;
     TouchscreenHitbox unk_6C[5];
+    u8 *unk_80;
 } UnkStruct_ov22_02259D2C;
 
 
 void ov41_0224A5D4(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
-
-typedef struct YesNoPrompt YesNoPrompt;
 
 void ov22_02256AE4(UnkStruct_ov22_02259C58 *param0, void *param1);
 
@@ -134,16 +133,13 @@ extern u8 gOverlayManagerTemplate_Bag[];
 
 FS_EXTERN_OVERLAY(OVY_15);
 
-int ov14_021E8ACC(void **param0) {
-    void **args;
+int ov14_021E8ACC(UnkStruct_ov14_boxapp *param0) {
     Bag *bag;
 
-    args = (void **)param0[0];
-    bag = Save_Bag_Get((SaveData *)args[0]);
-    param0[6] = Bag_CreateView(bag, ov14_021F7D14, HEAP_ID_9);
-    args = (void **)param0[0];
-    BagView_Init((BagView *)param0[6], (SaveData *)args[0], 1, NULL, (MenuInputStateMgr *)args[1]);
+    bag = Save_Bag_Get(param0->unk_0->saveData);
+    param0->bagView = Bag_CreateView(bag, ov14_021F7D14, HEAP_ID_9);
+    BagView_Init(param0->bagView, param0->unk_0->saveData, 1, NULL, param0->unk_0->menuInputStatePtr);
     HandleLoadOverlay(FS_OVERLAY_ID(OVY_15), OVY_LOAD_ASYNC);
-    param0[5] = OverlayManager_New((const OverlayManagerTemplate *)gOverlayManagerTemplate_Bag, param0[6], HEAP_ID_9);
+    param0->unk_14 = OverlayManager_New((const OverlayManagerTemplate *)gOverlayManagerTemplate_Bag, param0->bagView, HEAP_ID_9);
     return 0;
 }

@@ -18,7 +18,15 @@
 void ov43_0222AD20(PalPadGfx *, u32);
 
 void ov43_0222C9A4(PalPadRosterPage *, PalPadGfx *, PalPadScreens *);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov43_0222C46C();
+void ov43_0222C4B8();
+
+// asm: .word ov43_0222C46C, 0, ov43_0222C4B8, 0
+void (*ov43_0222F0EC[4])() = { ov43_0222C46C, NULL, ov43_0222C4B8, NULL };
+#else
 extern u32 ov43_0222F0EC;
+#endif
 extern NNSG2dViewRect ov43_0222F0FC;
 BOOL ov43_0222C024(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2, enum HeapID heapID);
 s32 ov43_0222AB20(void *, SaveData *, s32, s32);
@@ -61,9 +69,15 @@ BOOL ov43_0222C024(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2
     NStack_28.posTopLeft.x += iVar2 * 0x1000;
     GF_SetG2dRendererSurface(&param2->renderSurface, &NStack_28);
     iVar2 = (s32)param0->scrollStep;
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    if (iVar2 % 2 != 0 && ov43_0222F0EC[iVar2 / 2] != NULL) {
+        ov43_0222F0EC[iVar2 / 2](param0, param2, (s32)param0->page, (s32)param0->prevPage);
+    }
+#else
     if (iVar2 % 2 != 0 && *(void (**)())(&ov43_0222F0EC + (iVar2 / 2)) != NULL) {
         (**(void (**)())(&ov43_0222F0EC + (iVar2 / 2)))(param0, param2, (s32)param0->page, (s32)param0->prevPage);
     }
+#endif
     param0->scrollStep = param0->scrollStep + 1;
     return 0;
 }

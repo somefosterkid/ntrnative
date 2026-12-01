@@ -4,6 +4,7 @@
 
 #include "bg_window.h"
 #include "frontier_map.h"
+#include "gf_3d_vramman.h"
 #include "gf_gfx_planes.h"
 #include "heap.h"
 #include "palette.h"
@@ -24,7 +25,7 @@ s32 ov80_0222ADB4(void *, void *, int);
 
 s32 ov80_0223927C(void *);
 
-SysTask *ov80_0223937C(void *);
+void ov80_0223937C(GF3DVramMan *vramMan);
 
 s32 ov80_022393E8(void *);
 
@@ -32,7 +33,6 @@ s32 ov80_02239980(void *);
 
 struct BattleFrontier;
 struct FrontierParticleSystem;
-struct G3DPipelineBuffers;
 struct UnkStruct_ov63_0222AE60_t;
 struct UnkStruct_ov63_0222BB38_t;
 struct UnkStruct_ov63_0222BCE8_t;
@@ -113,37 +113,36 @@ typedef struct {
     u32 unk_30;
     u16 unk_34[8];
 } UnkStruct_ov104_0223D3B0_1;
-typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 s32 ov42_02228188(const UnkStruct_ov63_0222BEC0 *param0, int param1);
 BOOL ov42_022291F4(const UnkStruct_ov63_0222CE44 *param0);
 void ov80_02239740(FrontierGraphics *param0);
 void ov80_022389C4(FrontierGraphics *param0);
 
-void FrontierMap_Free(void *ptr) {
-    Frontier_GetLaunchArgs(*(void **)((u8 *)ptr + 8));
-    ov80_0222ADB4(ptr, ptr + 0x90, *(u8 *)((u8 *)ptr + 0xC1));
+void FrontierMap_Free(FrontierGraphics *ptr) {
+    Frontier_GetLaunchArgs(ptr->frontier);
+    ov80_0222ADB4(ptr, &ptr->unk_90, ptr->sceneID);
     ov80_0223927C(ptr);
     GfGfx_EngineATogglePlanes(1U, 0U);
     GfGfx_EngineATogglePlanes(2U, 0U);
-    FreeBgTilemapBuffer(*(BgConfig **)ptr, 1U);
-    FreeBgTilemapBuffer(*(BgConfig **)ptr, 2U);
-    FreeBgTilemapBuffer(*(BgConfig **)ptr, 3U);
+    FreeBgTilemapBuffer(ptr->bgConfig, 1U);
+    FreeBgTilemapBuffer(ptr->bgConfig, 2U);
+    FreeBgTilemapBuffer(ptr->bgConfig, 3U);
     ToggleBgLayer(4U, 0U);
-    FreeBgTilemapBuffer(*(BgConfig **)ptr, 4U);
+    FreeBgTilemapBuffer(ptr->bgConfig, 4U);
     ov80_022393E8(ptr);
-    ov80_02239980(*(void **)((u8 *)ptr + 0x10));
+    ov80_02239980(ptr->particleSys);
     GF_DestroyVramTransferManager();
-    PaletteData_FreeBuffers(*(PaletteData **)((u8 *)ptr + 4), PLTTBUF_MAIN_BG);
-    PaletteData_FreeBuffers(*(PaletteData **)((u8 *)ptr + 4), PLTTBUF_SUB_BG);
-    PaletteData_FreeBuffers(*(PaletteData **)((u8 *)ptr + 4), PLTTBUF_MAIN_OBJ);
-    PaletteData_FreeBuffers(*(PaletteData **)((u8 *)ptr + 4), PLTTBUF_SUB_OBJ);
-    PaletteData_Free(*(PaletteData **)((u8 *)ptr + 4));
-    Heap_Free(*(BgConfig **)ptr);
-    SysTask_Destroy(*(SysTask **)((u8 *)ptr + 0x94));
-    SysTask_Destroy(*(SysTask **)((u8 *)ptr + 0x98));
-    SysTask_Destroy(*(SysTask **)((u8 *)ptr + 0x9C));
-    SysTask_Destroy(*(SysTask **)((u8 *)ptr + 0xA0));
-    ov80_0223937C(*(void **)((u8 *)ptr + 0xC));
+    PaletteData_FreeBuffers(ptr->plttData, PLTTBUF_MAIN_BG);
+    PaletteData_FreeBuffers(ptr->plttData, PLTTBUF_SUB_BG);
+    PaletteData_FreeBuffers(ptr->plttData, PLTTBUF_MAIN_OBJ);
+    PaletteData_FreeBuffers(ptr->plttData, PLTTBUF_SUB_OBJ);
+    PaletteData_Free(ptr->plttData);
+    Heap_Free(ptr->bgConfig);
+    SysTask_Destroy(ptr->unk_94);
+    SysTask_Destroy(ptr->unk_98);
+    SysTask_Destroy(ptr->unk_9C);
+    SysTask_Destroy(ptr->dummyExecuteOnVBlank);
+    ov80_0223937C(ptr->g3dPipeline);
     DisableTouchPad();
     Heap_Free(ptr);
     reg_GX_DISPCNT &= 0xFFFF1FFF;

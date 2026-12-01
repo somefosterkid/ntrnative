@@ -8,7 +8,7 @@
 
 extern void ov51_021E74D4(Window windows[], u8 start, u8 end);
 
-u8 ov51_021E74F4(Window *param_1, s32 param_2, s32 param_3, u32 param_4, String *param_5, s32 param_6, u8 param_7, PrintingMode param_8);
+u8 ov51_021E74F4(Window *param_1, s32 param_2, s32 param_3, u32 param_4, String *param_5, s32 param_6, u8 param_7, PrintingMode param_8, u32);
 u8 ov51_021E7540(Window *param_1, s32 param_2, s32 param_3, u32 param_4, String *param_5);
 
 void ov51_021E74D4(Window windows[], u8 start, u8 end) {
@@ -17,7 +17,7 @@ void ov51_021E74D4(Window windows[], u8 start, u8 end) {
     }
 }
 
-u8 ov51_021E74F4(Window *param_1, s32 param_2, s32 param_3, u32 param_4, String *param_5, s32 param_6, u8 param_7, PrintingMode param_8) {
+u8 ov51_021E74F4(Window *param_1, s32 param_2, s32 param_3, u32 param_4, String *param_5, s32 param_6, u8 param_7, PrintingMode param_8, u32 unused8) {
     u8 uVar1;
     u32 uVar2;
 

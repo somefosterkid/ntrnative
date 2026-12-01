@@ -10,6 +10,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public ov95_021E7538
 	.global ov95_021E7538

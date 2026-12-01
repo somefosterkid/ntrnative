@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_96_sprite_res_man.h"
 
 #include "pokeathlon/pokeathlon.h"
 
@@ -6,7 +7,7 @@
 #include "touchscreen.h"
 #include "overlay_96_ov96_arena_work.h"
 
-u8 ov96_021F46B4(void *arg0);
+u8 ov96_021F46B4(struct Ov96Hud *arg0);
 
 
 void ov96_021E8228(PokeathlonCourseData *, u32, s32, s32, s32);
@@ -15,7 +16,6 @@ s32 ov96_021E8318(PokeathlonCourseData *, s16);
 
 s32 ov96_021EB144(void *, s32);
 
-s32 ov96_021EB63C(void *, s32 arg1);
 
 s32 ov96_021F1614(PokeathlonCourseData *);
 

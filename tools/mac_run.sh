@@ -1,11 +1,13 @@
 #!/bin/bash
-# macOS run: tools/mac_run.sh [--save NAME] [--store NAME] RUNDIR SECONDS [KEYS] [SHOT_SECONDS,...]   (the maintainers' notes, "Mac")
+# macOS run: tools/mac_run.sh [--play NAME | --pin] [--save NAME] [--store NAME] RUNDIR SECONDS [KEYS] [SHOT_SECONDS,...]   (the maintainers' notes, "Mac")
 # Runs build/port/macos/bwport in RUNDIR (its own folder: extracted ROM, save.bin, sim_config.ini) for SECONDS, then kills it by PID.
 # A new RUNDIR is an APFS clone of the template $HOME/bw-cache/runbase (ROM extracted once; tools/mac_runbase.sh), so no ~15 s extraction.
 # --save NAME   start from $HOME/bw-saves/NAME.bin (README lists them): copied to save.bin, and BWPORT_SKIPMENU=1 goes straight into
 #               CONTINUE (no title or menu; the log's "field: up at V-blank N", printed at the end, is the first frame the player can move:
 #               ~f220 from the room). BWPORT_CONTINUE_KEYS="start@f600 start@f750 start@f900 a@f1000" presses the title's keys instead
 #               (a build without the skip; the field then comes up at ~f1250)
+# --play NAME|FILE  a tools/plays play (or env BWPORT_PLAY): the run is pinned as tools/play_pin.py says (pin1: BWPORT_BENCH_CLOCK=2026-10-29T12:00:00,
+#               BWPORT_BENCH_SEED=100, BWPORT_MUSICNORMAL=off; the caller's environment, then the play's env line, then these). --pin: the same pin with no play
 # --realtime    the game's own pace (battle speed, timing and audio checks need it). Default: BWPORT_FRAMERATE=unlimited and the Max
 #               fast-forward path from frame 0 (cfgscript f0:ff=1; BWPORT_FFMAX=0 turns Max off), so a test does not wait in real
 #               time; a run with seconds-based keys or shots runs in real time by itself (a note says so)
@@ -24,10 +26,10 @@
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SAVES=${BWPORT_SAVES:-$HOME/bw-saves}
-SAVE=; STORE=; ROOTMODE=; SKIP=${BWPORT_FRAMESKIP-4}; REALTIME=
+PLAY=; PINNED=; SAVE=; STORE=; ROOTMODE=; SKIP=${BWPORT_FRAMESKIP-4}; REALTIME=
 while [ $# -gt 0 ]; do
   case $1 in --save) SAVE=$2; shift 2;; --store) STORE=$2; shift 2;; --noskip) SKIP=0; shift;; --root) ROOTMODE=1; shift;;
-    --realtime) REALTIME=1; shift;; *) break;; esac
+    --realtime) REALTIME=1; shift;; --play) PLAY=$2; shift 2;; --pin) PINNED=1; shift;; *) break;; esac
 done
 RUN=$1; SECS=$2; KEYS=${3:-}; SHOTS=${4:-}
 # a full disk stops every agent and the agent harness itself (2026-11-04: 707 forgotten run folders): refuse under 15 GB free
@@ -53,6 +55,19 @@ if [ -n "$SAVE" ]; then
   else
     export BWPORT_SKIPMENU=${BWPORT_SKIPMENU:-1}   # port/src/skip_menu.c
   fi
+fi
+# the pinned clock and seed (tools/play_pin.py, the one rule "pin1": the caller's environment, then the play's own env line, then
+# BWPORT_BENCH_CLOCK / BWPORT_BENCH_SEED / BWPORT_MUSICNORMAL=off): for a play (--play NAME|FILE or BWPORT_PLAY) or --pin, so the same keys
+# play the same frames on every machine (a wild encounter on one machine and none on another was a clock/seed difference)
+PLAYARG=${PLAY:-${BWPORT_PLAY:-}}
+if [ -n "$PLAYARG" ] || [ -n "$PINNED" ]; then
+  PLAYF=
+  if [ -n "$PLAYARG" ]; then
+    case $PLAYARG in */*|*.txt) PLAYF=$PLAYARG;; *) PLAYF=$(ls "$ROOT"/tools/plays/*/"$PLAYARG".txt 2> /dev/null | head -n 1);; esac
+    [ -f "$PLAYF" ] || { echo "mac_run: no play file for '$PLAYARG' (tools/plays/GAME/NAME.txt)"; exit 1; }
+  fi
+  PINOUT=$(python3 "$ROOT/tools/play_pin.py" ${PLAYF:+"$PLAYF"}) || exit 1
+  eval "$PINOUT"
 fi
 # fN shots -> cfgscript steps; every key and shot frame-counted (and no cfgscript of the caller's) -> quit=1 after the last
 MAXSHOTS=0; [ -z "$REALTIME" ] && [ "${BWPORT_FFMAX:-1}" != 0 ] && MAXSHOTS=1

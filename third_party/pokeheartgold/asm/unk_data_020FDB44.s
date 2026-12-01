@@ -13,6 +13,7 @@
 	.include "global.inc"
 
 	.rodata
+	.balign 4, 0
 
 	.public gMovementCmdSteps_098
 gMovementCmdSteps_098:

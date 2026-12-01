@@ -15,12 +15,11 @@
 #include "sound.h"
 #include "system.h"
 #include "unk_0203A3B0.h"
-#include "overlay_01_choose_starter_app.h"
+#include "overlay_96_text_list.h"
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 #include "overlay_96_text_box.h"
 #include "overlay_96_ov96_sprite_mgr.h"
 
-void ov96_021EE6A0(void *arg0);
 
 void ov96_021F7DA8(UnkStruct_ov96_021F7934 *arg0);
 
@@ -28,23 +27,19 @@ void sub_0203A86C(void);
 
 void sub_0203A9C8(void);
 
-u8 ov96_021E9524(ChooseStarterApp *app);
+s32 ov96_021E9524(const Ov96TextList *list);
 
-s32 ov96_021E9528(void *);
+s32 ov96_021E9528(const Ov96TextList *list);
 
-s32 ov96_021EB5C8(void *, s32, s32, s32, s32);
 
-void *ov96_021EE5B4(u32, s32);
 
-s32 ov96_021EE60C(void *, BgConfig *);
 
-s32 ov96_021EE644(void *);
 
 Ov96TextBox *ov96_021EE740(enum HeapID heapId);
 
 void ov96_021EE75C(Ov96TextBox *box, BgConfig *bgConfig, s32 bgLayer, s32 mode, SaveData *saveData);
 
-s32 ov96_021EEA88(void *, s32, s32, enum HeapID);
+void ov96_021EEA88(ManagedSprite *, s32, s32, enum HeapID);
 
 u16 ov96_021EEBC8(s32);
 
@@ -60,17 +55,17 @@ s32 ov96_021F8094(UnkStruct_ov96_021F8094 *, enum HeapID, BgConfig *, Pokeathlon
 
 s32 ov96_021F80A8(UnkStruct_ov96_021F8094 *, PokeathlonCourseData *, u8, s32);
 
-s32 ov96_021F8448(UnkStruct_ov96_021F7934 *);
+void ov96_021F8448(UnkStruct_ov96_021F7934 *);
 
 s32 ov96_021F8528(UnkStruct_ov96_021F7934 *);
 
 s32 ov96_021F85A0(UnkStruct_ov96_021F7934 *);
 
-void *ov96_021F8EB0(enum HeapID, BgConfig *, void *);
+struct Ov96Panel *ov96_021F8EB0(enum HeapID, BgConfig *, struct Ov96SpriteMgr *);
 
-s32 ov96_021F8F44(u8 *, s32);
+void ov96_021F8F44(struct Ov96Panel *, s32);
 
-s32 ov96_021F8F94(enum HeapID *, PokeathlonCourseData *, s32);
+s32 ov96_021F8F94(struct Ov96Panel *, PokeathlonCourseData *, s32);
 
 extern Ov96SpriteMgrParam ov96_0221C2A8;
 
@@ -79,11 +74,11 @@ BOOL ov96_021F7934(PokeathlonCourseData *arg0, int unused);
 BOOL ov96_021F7934(PokeathlonCourseData *arg0, int unused) {
     Ov96SpriteMgrParam sp1C;
     s32 spC[4];
-    u8 *temp_r0_3;
+    struct Ov96Panel *temp_r0_3;
     u32 temp_r0;
     u32 temp_r6_2;
     u8 *temp_r4_2;
-    u16 temp_r6;
+    s32 temp_r6;
     UnkStruct_ov96_021F7934 *temp_r0_2;
     UnkStruct_ov96_021F7934 *temp_r4;
     void *temp_r7;
@@ -186,4 +181,34 @@ BOOL ov96_021F7934(PokeathlonCourseData *arg0, int unused) {
         break;
     }
     return 0;
+}
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+#include "sprite_system.h"
+
+static SpriteResourceCountsListUnion hgasset_ov96_021F8448_countsList __attribute__((section(BWPORT_DATA_SECTION))) = { { 0, 0, 0, 0, 0, 0 } };
+
+static OamManagerParam hgasset_ov96_021F8448_oamManagerParam __attribute__((section(BWPORT_DATA_SECTION))) = { 0, 0, 0, 0, 0, 0, 0, 0 };
+
+void ov96_021F8448(UnkStruct_ov96_021F7934 *arg0) {
+    __typeof__(hgasset_ov96_021F8448_countsList) countsList; __builtin_memcpy((void *)&countsList, &hgasset_ov96_021F8448_countsList, sizeof(countsList));
+    __typeof__(hgasset_ov96_021F8448_oamManagerParam) oamManagerParam; __builtin_memcpy((void *)&oamManagerParam, &hgasset_ov96_021F8448_oamManagerParam, sizeof(oamManagerParam));
+    OamCharTransferParam oamCharTransferParam = { 0, 0x20000, 0x4000, (GXOBJVRamModeChar)0x00100010, (GXOBJVRamModeChar)0x00100010 };
+
+    oamCharTransferParam.maxTasks = 0x1a;
+    arg0->spriteSystem = SpriteSystem_Alloc(arg0->heapID);
+    arg0->spriteManager = SpriteManager_New(arg0->spriteSystem);
+    SpriteSystem_Init(arg0->spriteSystem, &oamManagerParam, &oamCharTransferParam, 0x20);
+    SpriteSystem_InitSprites(arg0->spriteSystem, arg0->spriteManager, 2);
+    SpriteSystem_InitManagerWithCapacities(arg0->spriteSystem, arg0->spriteManager, &countsList);
+}
+#endif
+
+// tools/hg_assets.py: the tables above are blanks, port/src/asset_load.c fills them from the ROM at start
+void PORT_AssetAdd(const char *game, const char *name, void *p, unsigned long size, const char *layout);
+__attribute__((constructor)) static void hgasset_register_src_overlay_96_021F7934_021F7934_c_0(void) {
+    PORT_AssetAdd("IPKE", "src/overlay_96_021F7934_021F7934.c:hgasset_ov96_021F8448_countsList", (void *)&hgasset_ov96_021F8448_countsList, sizeof(hgasset_ov96_021F8448_countsList), "u8");
+    PORT_AssetAdd("IPGE", "src/overlay_96_021F7934_021F7934.c:hgasset_ov96_021F8448_countsList", (void *)&hgasset_ov96_021F8448_countsList, sizeof(hgasset_ov96_021F8448_countsList), "u8");
+    PORT_AssetAdd("IPKE", "src/overlay_96_021F7934_021F7934.c:hgasset_ov96_021F8448_oamManagerParam", (void *)&hgasset_ov96_021F8448_oamManagerParam, sizeof(hgasset_ov96_021F8448_oamManagerParam), "u8");
+    PORT_AssetAdd("IPGE", "src/overlay_96_021F7934_021F7934.c:hgasset_ov96_021F8448_oamManagerParam", (void *)&hgasset_ov96_021F8448_oamManagerParam, sizeof(hgasset_ov96_021F8448_oamManagerParam), "u8");
 }

@@ -2124,9 +2124,9 @@ BOOL ov07_0221C01C(BattleAnimSystem *system, MoveAnimation *moveAnim, u16 move, 
     }
 
     system->scriptPtr = (u32 *)system->scriptData;
-    *(u8 *)((u8 *)system + 0x1AC) = GetBgPriority(system->bgConfig, 0U);
-    *(u8 *)((u8 *)system + 0x1AD) = GetBgPriority(system->bgConfig, 1U);
-    *(u8 *)((u8 *)system + 0x1AE) = GetBgPriority(system->bgConfig, BG_LAYER_MAIN_2);
+    system->bgLayerPriorities[0] = GetBgPriority(system->bgConfig, 0U);
+    system->bgLayerPriorities[1] = GetBgPriority(system->bgConfig, 1U);
+    system->bgLayerPriorities[2] = GetBgPriority(system->bgConfig, BG_LAYER_MAIN_2);
     system->bgLayerPriorities[BG_LAYER_MAIN_3] = GetBgPriority(system->bgConfig, BG_LAYER_MAIN_3);
 
     for (i = 0; i < 10 ; i++) {

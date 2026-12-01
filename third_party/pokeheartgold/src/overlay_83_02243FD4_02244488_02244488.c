@@ -5,7 +5,7 @@
 #include "palette.h"
 #include "unk_0200B150.h"
 #include "vram_transfer_manager.h"
-#include "overlay_83_battle_castle_self_app.h"
+#include "overlay_83_battle_castle_opponent_app.h"
 #include "pm_string.h"
 #include "save.h"
 #include "options.h"
@@ -53,13 +53,13 @@ typedef struct ListMenu2D ListMenu2D;
 void ov83_02244488(void *data);
 
 void ov83_02244488(void *data) {
-    u8 *app = data;
+    BattleCastleOpponentApp *app = data;
 
-    if (*(PaletteData **)(app + 0x2b0) != NULL) {
-        PaletteData_PushTransparentBuffers(*(PaletteData **)(app + 0x2b0));
+    if (app->plttData != NULL) {
+        PaletteData_PushTransparentBuffers(app->plttData);
     }
 
-    DoScheduledBgGpuUpdates(*(BgConfig **)(app + 0x4c));
+    DoScheduledBgGpuUpdates(app->bgConfig);
     GF_RunVramTransferTasks();
     OamManager_ApplyAndResetBuffers();
 

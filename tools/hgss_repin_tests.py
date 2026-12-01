@@ -65,6 +65,51 @@ def test_failed_files():
     assert set(R.FAILED_FILE.findall(out)) == {'src/a.c', 'include/new.h'}
 
 
+def test_drop_retired():
+    t, gone = R.drop_retired(PATCH, {'src/a.c'})
+    assert gone == ['src/a.c'] and 'src/a.c' not in t and 'include/b.h' in t and t.startswith('From: x'), (gone, t)
+    assert R.drop_retired(PATCH, {'src/zz.c'}) == (PATCH, [])
+    assert R.drop_retired('prose only\n', {'a'}) == ('prose only\n', [])
+
+
+def test_retired_step_covers_zhostfix():
+    """tl2: the retired step drops the blocks of retired files from zhostfix too (all pieces of one path), keeps the rest."""
+    import subprocess as sp
+    z = PATCH + 'prose\n--- a/src/a.c\n+++ b/src/a.c\n@@ -5 +5 @@\n-x\n+y\n'
+    with tempfile.TemporaryDirectory() as d:
+        pp = lambda n: os.path.join(d, 'pokeheartgold-%s.patch' % n)  # noqa: E731
+        open(pp(R.HAND), 'w').write(z)
+        saved = (R.patch_path, sp.call, R.REGEN)
+        R.patch_path = lambda n: pp(n)
+        sp.call = lambda cmd, **k: 1 if cmd[-1] == 'new:src/a.c' else 0
+        R.REGEN = set()
+        try:
+            fake = type('F', (), {'old': 'old', 'new': 'new', 'hdrop': {}, 'say': lambda s, m: None})()
+            msg = R.Repin.retired(fake)
+        finally:
+            R.patch_path, sp.call, R.REGEN = saved
+        t = open(pp(R.HAND)).read()
+        assert 'src/a.c' not in t and 'include/b.h' in t, t
+        assert 'zhostfix:src/a.c' in msg and msg.startswith("1 blocks dropped"), msg
+
+
+def test_reach_why():
+    deps = {'a.c': ['x.h', 'y.h'], 'b.c': ['x.h']}
+    s = R.reach_why({'x.h', 'y.h'}, deps, ['a.c', 'b.c', 'c.c'])
+    assert 'no deps for 1' in s and 'x.h 2' in s and 'y.h 1' in s, s
+    assert 'no ninja deps' in R.reach_why({'x.h'}, {}, ['a.c'])
+
+
+def test_parse_deps_prefix_first():
+    # the forced prefix header is the first path of every entry: the source is the one the caller lists
+    txt = ('port/hg_src_a.c.o: #deps 4, deps mtime 1 (VALID)\n    ../../../port/pch/gen4_prefix.h\n'
+           '    ../../pokeheartgold/src/a.c\n    ../../pokeheartgold/include/b.h\n    ../../../port/include/port.h\n')
+    d = R.parse_deps(txt, '/r/build/port/linux-hgss', '/r/build/pokeheartgold', {'src/a.c', 'src/c.c'})
+    assert d == {'src/a.c': ['include/b.h']}, d
+    assert R.affected({'include/b.h'}, d, ['src/a.c', 'src/c.c']) == ['src/a.c', 'src/c.c']   # c.c: no deps known
+    assert R.affected({'include/z.h'}, d, ['src/a.c']) == []
+
+
 def test_parse_deps_affected():
     d = R.parse_deps(DEPS, '/r/build/port/linux-hgss', '/r/build/pokeheartgold')
     assert d == {'src/a.c': ['include/b.h'], 'src/c.c': ['gen/files/msg.h']}, d
@@ -390,6 +435,254 @@ def test_hgss_build():
         os.environ.pop('HGSS_BUILD', None)
         if old is not None:
             os.environ['HGSS_BUILD'] = old
+
+
+def test_asset_tables_guard():
+    """tl4: a boot exe with 178 asset tables (stale configure) is an error, 2834 is not, no line is not."""
+    assert R.asset_tables('x\nassets: IPKE: 178 tables, 5 bytes\n') == 178
+    assert R.asset_tables('nothing') is None
+    assert 'stale' in R.tables_error('assets: IPKE: 178 tables, 1 bytes, x\n')
+    assert R.tables_error('assets: IPKE: 2834 tables, 1 bytes, x\n') == ''
+    assert R.tables_error('no line') == ''
+    assert 'no `assets: IPKE' in R.tables_error('no line', strict=True)      # rp35: a missing line fails the post-vendor boot
+    assert R.tables_error('assets: IPKE: 2834 tables, 1 bytes, x\n', strict=True) == ''
+    assert 'stale' in R.tables_error('assets: IPKE: 178 tables, 1 bytes, x\n', strict=True)
+
+
+def test_boot_fails_on_few_tables():
+    out = tempfile.mkdtemp()
+    r = _repin_on(out, out)
+    r.secs = 1
+    class P:
+        stdout = 'port_run: done\n'
+    d = os.path.join(out, 'new', 'run')
+
+    def sh(*a, **k):    # port_run writes the exe's log into run/
+        os.makedirs(d, exist_ok=True)
+        Path(d, 'log.txt').write_text(text[0])
+        return P()
+    text = ['assets: IPKE: 178 tables, 1 bytes\n']
+    r.sh = sh
+    old = R.OUT
+    R.OUT = out
+    try:
+        try:
+            r.boot('new', 10)
+            assert False, 'no error'
+        except RuntimeError as e:
+            assert '178' in str(e)
+        text[0] = 'assets: IPKE: 2834 tables, 1 bytes\n'
+        assert r.boot('new', 10) == 'port_run: done'
+    finally:
+        R.OUT = old
+
+
+def test_boot_strict_after_vendor():
+    """rp35: the `post` boot (after the vendor step) fails on a missing tables line; `new` does too once the build tree
+    has hg_rom_assets.c, and does not before it."""
+    out = tempfile.mkdtemp()
+    r = _repin_on(out, out)
+    r.secs = 1
+    class P:
+        stdout = 'port_run: done\n'
+    cur = ['post']
+
+    def sh(*a, **k):    # port_run writes the exe's log into run/ (boot() cleared it first)
+        os.makedirs(os.path.join(out, cur[0], 'run'), exist_ok=True)
+        Path(out, cur[0], 'run', 'log.txt').write_text('no tables line here')
+        return P()
+    r.sh = sh
+    old, oldw = R.OUT, R.W
+    R.OUT, R.W = out, os.path.join(out, 'w')
+    try:
+        try:
+            r.boot('post', 10)
+            assert False, 'no error'
+        except RuntimeError as e:
+            assert 'no `assets: IPKE' in str(e)
+        cur[0] = 'new'
+        assert r.boot('new', 10) == 'port_run: done'         # no hg_rom_assets.c in the tree yet
+        os.makedirs(os.path.join(R.W, 'port/asmdata'))
+        Path(R.W, 'port/asmdata/hg_rom_assets.c').write_text('')
+        try:
+            r.boot('new', 10)
+            assert False, 'no error'
+        except RuntimeError as e:
+            assert 'no `assets: IPKE' in str(e)
+    finally:
+        R.OUT, R.W = old, oldw
+
+
+def test_post_vendor_order():
+    """rp35/rp36: commit() vendors, writes the asset rows, then post_vendor() (gen, ninja, post boot): the post build reads asset_rows_fnv.tsv, so a moved row fails it if the rows come after."""
+    import types
+    r = _repin_on(tempfile.mkdtemp(), tempfile.mkdtemp())
+    calls = []
+    r.git = lambda *a, **k: 'subject\n'
+    r.post_vendor = lambda: calls.append('post')
+    r.asset_rows = lambda: calls.append('rows')
+    r.worker, r.new, r.lines = 'x', 'abc' * 13, []
+    import hg_vendor
+    old = hg_vendor.vendor
+    hg_vendor.vendor = lambda *a, **k: calls.append('vendor')
+    oldout = R.OUT
+    R.OUT = tempfile.mkdtemp()
+    try:
+        r.commit('x')
+    finally:
+        hg_vendor.vendor, R.OUT = old, oldout
+    assert calls == ['vendor', 'rows', 'post'], calls
+
+
+def test_post_vendor_without_hgss_src():
+    """rp35: pokehg_gen.py (and meson's run of it) must not see HGSS_SRC after the vendor step, or it makes the tree from
+    the decomp clone again and the hg_rom_assets.c never reaches it; the variables are back afterwards."""
+    r = _repin_on(tempfile.mkdtemp(), tempfile.mkdtemp())
+    seen = []
+    os.environ['HGSS_SRC'], os.environ['HGSS_REV'] = '/x', 'abc'
+    r.sh = lambda cmd, **k: seen.append(os.environ.get('HGSS_SRC'))
+    r.say = lambda s: None
+    r.errors = []
+    r.step = lambda name, f, *a: f(*a)
+    r.ninja = lambda: seen.append(os.environ.get('HGSS_SRC')) or 'ok'
+    r.boot = lambda d, n: seen.append((d, n, os.environ.get('HGSS_REV')))
+    try:
+        r.post_vendor()
+        assert seen == [None, None, ('post', R.POST_FRAMES, None)], seen
+        assert os.environ['HGSS_SRC'] == '/x' and os.environ['HGSS_REV'] == 'abc'
+    finally:
+        del os.environ['HGSS_SRC'], os.environ['HGSS_REV']
+
+
+def test_ninja_refreshes_when_pending():
+    import port_wraps as PW
+    r = _repin_on(tempfile.mkdtemp(), tempfile.mkdtemp())
+    calls = []
+    class P:
+        returncode = 0
+        stdout = '[1/1] x\n'
+    r.sh = lambda cmd, **k: (calls.append(cmd[0]), P())[1]
+    pend = [True, False]
+    old = PW.hg_list_pending
+    PW.hg_list_pending = lambda b: pend.pop(0) if pend else False
+    try:
+        r.ninja()
+    finally:
+        PW.hg_list_pending = old
+    assert calls == ['meson', 'nice'], calls
+
+
+def _repin_on(w, out):
+    os.makedirs(w, exist_ok=True), os.makedirs(out, exist_ok=True)
+    return R.Repin.__new__(R.Repin)
+
+
+HDR3 = """diff --git a/include/h.h b/include/h.h
+--- a/include/h.h
++++ b/include/h.h
+@@ -1,2 +1,2 @@
+-int f1(int);
++uintptr_t f1(int);
+ l2
+@@ -10,2 +10,2 @@
+-int f2(int);
++uintptr_t f2(int);
+ l11
+@@ -20,2 +20,2 @@
+-int f3(int);
++uintptr_t f3(int);
+ l21
+"""
+
+
+def _hfile(f1='int f1(int);', f2='int f2(int);', f3='int f3(int);'):
+    ls = ['l%d' % i for i in range(1, 25)]
+    ls[0], ls[9], ls[19] = f1, f2, f3
+    return '\n'.join(ls) + '\n'
+
+
+def test_empty_hand_patch():
+    """tl3: a hand patch with no hunk left (zhostfix after --zdrop) is deleted and listed; patch_empty() skips it."""
+    with tempfile.TemporaryDirectory() as d:
+        pp = lambda n: os.path.join(d, 'pokeheartgold-%s.patch' % n)  # noqa: E731
+        Path(pp('zhostfix')).write_text('hand patch prose\n\ndiff --git a/x.c b/x.c\n')
+        Path(pp('compile')).write_text(PATCH)
+        Path(pp('wideprotos')).write_text('From: x\n')       # generated: never deleted
+        assert G4.patch_empty(pp('zhostfix')) and not G4.patch_empty(pp('compile')) and G4.patch_empty(pp('nope'))
+        saved, R.patch_path = R.patch_path, pp
+        try:
+            fake = type('F', (), {'hdrop': {}, 'say': lambda s, m: None})()
+            msg = R.Repin.empties(fake)
+        finally:
+            R.patch_path = saved
+        assert msg == '1 deleted: zhostfix' and fake.hdrop == {'zhostfix': 'deleted'}, (msg, fake.hdrop)
+        assert not os.path.exists(pp('zhostfix')) and os.path.exists(pp('compile')) and os.path.exists(pp('wideprotos'))
+        # checkout() / vendored_checkout() skip such a patch (no clone needed: nothing to apply)
+        assert G4.patch_empty(pp('zhostfix'))
+
+
+def test_split_failing_hunk():
+    """tl3: one stale hunk of a generated header block (rp29: sub_02037030) drops only itself, not the whole block."""
+    with tempfile.TemporaryDirectory() as t:
+        w, out = os.path.join(t, 'w'), os.path.join(t, 'out')
+        r = _repin_on(w, out)
+        os.makedirs(os.path.join(w, 'include'))
+        Path(w, 'include/h.h').write_text(_hfile(f2='int f2(int, int);'))     # upstream changed f2's line
+        ins = os.path.join(t, 'wideprotos.head.patch')
+        Path(ins).write_text('From: x\n\n' + HDR3)
+        old_w, old_out, R.W, R.OUT = R.W, R.OUT, w, out
+        r.partdrop, r.say = set(), lambda m: None
+        try:
+            assert r.sh(['git', 'apply', '--check', ins], check=False, cwd=w).returncode != 0
+            whole = r.split_failing(ins, {'include/h.h'})
+            assert whole == [] and r.partdrop == {'include/h.h'}, (whole, r.partdrop)
+            txt = Path(ins).read_text()
+            assert 'f1' in txt and 'f3' in txt and 'f2' not in txt and txt.startswith('From: x'), txt
+            assert r.sh(['git', 'apply', '--check', ins], check=False, cwd=w).returncode == 0
+            # every hunk failing: the file is returned to be dropped whole as before
+            Path(w, 'include/h.h').write_text(_hfile('a', 'b', 'c'))
+            Path(ins).write_text('From: x\n\n' + HDR3)
+            assert r.split_failing(ins, {'include/h.h'}) == ['include/h.h']
+        finally:
+            R.W, R.OUT = old_w, old_out
+
+
+def test_prune_head_upstream_drops_block():
+    """rp27: a partly landed block whose head hunk is upstream goes whole: the trailing hunk that still applies (an #endif)
+    would survive alone and break the build. A block whose head still applies keeps it; a FAILS hunk is a person's."""
+    body = ('diff --git a/include/h.h b/include/h.h\n--- a/include/h.h\n+++ b/include/h.h\n'
+            '@@ -1,2 +1,2 @@\n-int f1(int);\n+uintptr_t f1(int);\n l2\n'
+            '@@ -20,2 +20,2 @@\n-int f3(int);\n+uintptr_t f3(int);\n l21\n')
+    with tempfile.TemporaryDirectory() as t:
+        w, out = os.path.join(t, 'w'), os.path.join(t, 'out')
+        r = _repin_on(w, out)
+        os.makedirs(os.path.join(w, 'include'))
+        old_w, old_out, R.W, R.OUT = R.W, R.OUT, w, out
+        try:
+            Path(w, 'include/h.h').write_text(_hfile(f1='uintptr_t f1(int);'))      # head upstream, tail still applies
+            assert r.prune(body) == '', r.prune(body)
+            Path(w, 'include/h.h').write_text(_hfile())                              # nothing upstream
+            assert r.prune(body) == body
+            Path(w, 'include/h.h').write_text(_hfile(f3='uintptr_t f3(int);'))      # only the tail upstream
+            pr = r.prune(body)
+            assert 'f1' in pr and 'f3' not in pr, pr
+            Path(w, 'include/h.h').write_text(_hfile(f3='other'))                    # tail FAILS, head applies
+            assert r.prune(body) is None
+        finally:
+            R.W, R.OUT = old_w, old_out
+
+
+def test_dirty_generated():
+    with tempfile.TemporaryDirectory() as t:
+        p = Path(t, 'port/subprojects/pokeheartgold-wideprotos.patch')
+        p.parent.mkdir(parents=True)
+        p.write_text('x\n')
+        git = lambda *a: R.subprocess.run(['git', '-C', t, '-c', 'user.name=t', '-c', 'user.email=t@t'] + list(a),
+                                          check=True, capture_output=True)
+        git('init', '-q'), git('add', '.'), git('commit', '-qm', 'x')
+        assert R.dirty_generated(t) == []
+        p.write_text('y\n')
+        assert R.dirty_generated(t) == ['port/subprojects/pokeheartgold-wideprotos.patch']
 
 
 def main():

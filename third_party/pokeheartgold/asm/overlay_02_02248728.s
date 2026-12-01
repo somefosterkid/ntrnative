@@ -151,6 +151,7 @@
 	.data
 
     .data
+	.balign 4, 0
 
 ov02_022532F8:
 	.word ov02_02248E10

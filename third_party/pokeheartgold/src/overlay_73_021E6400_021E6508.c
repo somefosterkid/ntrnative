@@ -116,7 +116,7 @@ int ov73_021E746C(void);
 
 void ov73_021E781C(UnkStruct_020961E8 *param0, int param1);
 
-s32 ov73_021E64B0(UnkStruct_020961E8 *, s32);
+s32 ov73_021E64B0(UnkStruct_020961E8 *);
 
 s32 ov73_021E670C(UnkStruct_020961E8 *, s32);
 
@@ -126,15 +126,15 @@ s32 ov73_021E756C(UnkStruct_020961E8 *, s32, s32);
 
 extern TouchscreenHitbox ov73_021EA534;
 
-void ov73_021E6508(UnkStruct_020961E8 *arg0, s32 arg1);
+void ov73_021E6508(UnkStruct_020961E8 *arg0);
 
-void ov73_021E6508(UnkStruct_020961E8 *arg0, s32 arg1) {
+void ov73_021E6508(UnkStruct_020961E8 *arg0) {
     u8 sp4[8];
     s32 temp_r6;
     u8 var_r4;
 
     var_r4 = 0;
-    ov73_021E64B0(arg0, arg1);
+    ov73_021E64B0(arg0);
     temp_r6 = TouchscreenHitbox_FindRectAtTouchNew(&ov73_021EA534);
     *(u16 *)&sp4[4] = 0xFFD5;
     if ((temp_r6 != -1) && (DoesPixelAtScreenXYMatchPtrVal(arg0->unk_00, 1U, gSystem.touchX, gSystem.touchY, (u16 *)&sp4[4]) != 0)) {

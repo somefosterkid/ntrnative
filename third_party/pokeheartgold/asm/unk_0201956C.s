@@ -6,6 +6,7 @@
     .text
 
     .rodata
+	.balign 4, 0
 
 	.global _020F6298
 _020F6298:

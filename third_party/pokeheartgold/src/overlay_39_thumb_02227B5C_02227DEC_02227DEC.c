@@ -1,5 +1,6 @@
 #include "global.h"
 #include "constants/heap.h"
+#include "ptr_align.h"
 
 void *Heap_Alloc(u32 heapID, u32 size);
 
@@ -20,8 +21,8 @@ void *ov39_02227DEC(enum HeapID heapID) {
 
     OS_SetArenaLo(OS_ARENA_MAIN, v0);
 
-    v0 = (void *)(((u32)(v0) + 32 - 1) & ~(32 - 1));
-    v1 = (void *)(((u32)(v1) + 32 - 1) & ~(32 - 1));
+    v0 = PTR_ALIGN_UP(v0, 32);
+    v1 = PTR_ALIGN_UP(v1, 32);
 
     _0222AB80 = OS_CreateHeap(OS_ARENA_MAIN, v0, v1);
     OS_SetCurrentHeap(OS_ARENA_MAIN, _0222AB80);

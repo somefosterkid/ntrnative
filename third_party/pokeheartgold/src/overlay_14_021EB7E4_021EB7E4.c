@@ -18,7 +18,7 @@ extern s32 ov14_021F7D2C;
 
 extern s32 ov14_021F7D3C;
 
-void ov14_021EB7E4(void *arg0) {
+int ov14_021EB7E4(void *arg0) {
     s32 temp_r0;
     s32 var_r4;
     void *temp_r0_2;
@@ -59,5 +59,5 @@ void ov14_021EB7E4(void *arg0) {
         }
     }
     ov14_021E8434(((u8 *)((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E9434, var_r4);
+    return ov14_021F0234(arg0, ov14_021E9434, var_r4);
 }

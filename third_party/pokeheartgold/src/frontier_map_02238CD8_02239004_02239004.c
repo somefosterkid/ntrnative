@@ -183,7 +183,7 @@ void ov80_02239004(FrontierMapInternal *map, u8 scene, PlayerProfile *profile) {
         }
     }
     map->unk2C = ov42_02229A40(0x80, HEAP_ID_101);
-    map->unk30 = (UnkStruct_ov42_022299C0 *)ov42_02229974(0x80, HEAP_ID_101);
+    map->unk30 = ov42_02229974(0x80, HEAP_ID_101);
     ov42_02227F48(map->unk18, ov80_0223D554.ov80_0223D654);
     variant = ov80_0222ACA0(scene, 0);
     narcId = (NarcId)ov80_0222ACA0(scene, 5);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "touchscreen.h"
 #include "sprite_resources_header.h"
@@ -1944,7 +1945,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 
@@ -1980,6 +1981,7 @@ typedef struct {
     int unk_794;
     int unk_798;
     u8 unk_79C;
+    u8 pad_79D[3];
 } UnkStruct_ov62_02241204;
 
 extern u16 ov40_02245E44[10];

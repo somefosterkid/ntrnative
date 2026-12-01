@@ -22,6 +22,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_022066DC
 ov01_022066DC: ; 0x022066DC

@@ -1,6 +1,8 @@
 #include "global.h"
 
-void *ov74_0223105C(void);
+#include "overlay_74_wifi_state.h"
+
+UnkStruct_ov97_0223222C *ov74_0223105C(void);
 
 u8 ov74_0223107C(void);
 
@@ -8,35 +10,6 @@ s32 ov74_02231724(void);
 
 s32 ov74_0222FE78(void);
 
-typedef struct {
-    union {
-        u8 val1[4];
-        u32 val2;
-    } unk_00;
-} UnkStruct_ov97_022335A8;
-typedef struct {
-    union {
-        u8 val1[2];
-        u16 val2;
-    } unk_00;
-} UnkStruct_ov97_022335C8;
-typedef struct {
-    UnkStruct_ov97_022335A8 unk_00;
-    UnkStruct_ov97_022335C8 unk_04;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov97_02232254_sub1;
-typedef struct {
-    UnkStruct_ov97_02232254_sub1 unk_00[8];
-    u8 unk_60;
-    u8 unk_61;
-    u16 unk_62;
-    u8 unk_64;
-    u8 unk_65[3];
-} UnkStruct_ov97_02232254;
 UnkStruct_ov97_02232254 *ov74_0223115C(void);
 void ov74_0222FEA0(u32 param0);
 u32 ov74_0222FEC8(void);
@@ -46,13 +19,13 @@ void *ov74_02231054(void);
 void ov74_0222FF68(void);
 
 s32 ov74_0222FE78(void) {
-    void *v0;
+    UnkStruct_ov97_0223222C *v0;
 
     if (ov74_0223107C() == 0xC) {
         v0 = ov74_0223105C();
-        if (*(s32 *)((u8 *)v0 + 0x1C) == 0) {
+        if (v0->unk_1C == 0) {
             ov74_02231724();
-            *(s32 *)((u8 *)v0 + 0x1C) = 1;
+            v0->unk_1C = 1;
         }
         return 1;
     }

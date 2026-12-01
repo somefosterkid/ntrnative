@@ -214,9 +214,9 @@ void sub_02078D10(void *a0);
 extern const OverlayManagerTemplate _02101260[5];
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-extern int ov44_0222A4B4(OverlayManager *manager, int *state);
-extern int ov44_0222A60C(OverlayManager *manager, int *state);
-extern int ov44_0222A758(OverlayManager *manager, int *state);
+extern s32 ov44_0222A4B4(OverlayManager *manager, s32 *state);
+extern s32 ov44_0222A60C(OverlayManager *manager, s32 *state);
+extern s32 ov44_0222A758(OverlayManager *manager, int *state);
 
 // The asm cuts this table into five labels (_02101260, _02101270, _02101280, _02101290, _021012A0), one record each.
 const OverlayManagerTemplate _02101260[5] = {

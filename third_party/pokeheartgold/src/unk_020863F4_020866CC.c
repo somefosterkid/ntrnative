@@ -97,10 +97,8 @@ SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
-struct DotArtistGraphics;
-typedef struct DotArtistGraphics DotArtistGraphics;
-void sub_020136B4(void *ptr);
-void sub_02086C80(DotArtistGraphics *graphics);
+void sub_020136B4(struct TextOBJ *textOBJ, int x, int y);
+void sub_02086C80(struct TextOBJ *textOBJ, int x, int y);
 
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {
     NNSG2dPaletteData *v0;
@@ -446,8 +444,8 @@ void sub_02086BB4(UnkStruct_02089688 *param0) {
     }
 }
 
-void sub_02086C80(DotArtistGraphics *graphics) {
-    if (graphics != 0L) {
-        sub_020136B4(graphics);
+void sub_02086C80(struct TextOBJ *textOBJ, int x, int y) {
+    if (textOBJ != 0L) {
+        sub_020136B4(textOBJ, x, y);
     }
 }

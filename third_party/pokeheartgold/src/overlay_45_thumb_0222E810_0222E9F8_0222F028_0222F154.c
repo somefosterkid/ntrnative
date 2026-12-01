@@ -3,7 +3,7 @@
 #include "error_handling.h"
 #include "overlay_45_unk_struct_ov66_022336_c4.h"
 
-s32 ov45_0222F74C();
+BOOL ov45_0222F74C(PPW_LOBBY_RESULT param0);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov45_022301E0(void *, u32, s32);
@@ -13,7 +13,7 @@ s32 ov45_022301E0(void *, u16, s32);
 
 s32 ov45_02232580();
 
-s32 ov45_02232CA4();
+PPW_LOBBY_RESULT ov45_02232CA4();
 
 void ov45_0222F154(void);
 
@@ -24,8 +24,7 @@ void ov45_0222F154(void) {
         GF_AssertFail();
     }
     if ((_022577C0->gameKind != 3) && (_022577C0->unk_69E != 0)) {
-        ov45_02232CA4();
-        if (ov45_0222F74C() == 0) {
+        if (ov45_0222F74C(ov45_02232CA4()) == 0) {
             GF_AssertFail();
         }
         v0 = _022577C0;
@@ -36,7 +35,7 @@ void ov45_0222F154(void) {
     }
 }
 
-s32 ov45_02232BB0(void *);
+PPW_LOBBY_RESULT ov45_02232BB0(void *);
 
 void ov45_0222F1BC(void);
 
@@ -46,8 +45,7 @@ void ov45_0222F1BC(void) {
     }
     if (_022577C0->unk_69E != 0) {
         _022577C0->unk_5B8[_022577C0->gameKind].lobbyRecruitInfo.paramVal = 1;
-        ov45_02232BB0(&_022577C0->unk_5B8[_022577C0->gameKind]);
-        if (ov45_0222F74C() == 0) {
+        if (ov45_0222F74C(ov45_02232BB0(&_022577C0->unk_5B8[_022577C0->gameKind])) == 0) {
             GF_AssertFail();
         }
     }

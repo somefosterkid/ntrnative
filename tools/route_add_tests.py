@@ -151,7 +151,7 @@ def test_add_leg_learns_then_repeats_then_stores_and_writes_the_readme():
     f = Fake([OUT_OK, OUT_REP])
     ok, out = A.add_leg("b", A.parse_spec(SPEC), ["why"], "Black: out of the gym", False, ctx, runner=f)
     assert ok and len(out) <= 8, out
-    assert f.calls == [["gym-out", "--map", "--learn"], ["gym-out", "--map", "--no-build", "--repeat", "2"]]
+    assert f.calls == [["gym-out", "--map", "--learn", "--repeat", "2"], ["gym-out", "--map", "--no-build", "--repeat", "2"]]   # (no repeat line in the first: the serial way)
     assert out[0].startswith("b gym-out: ok zone 31 17,62") and out[0].endswith("(added, end learned)") and "map=" not in out[0]
     assert out[1].startswith("story: 4 changed: flag 0x0101 = 1 FLAG_SOMETHING; flag 0x0320 = 1;")
     assert out[2] == "repeat x3 SAME zone 31 17,62 v=1237 save=a0cfd4145e"
@@ -159,6 +159,18 @@ def test_add_leg_learns_then_repeats_then_stores_and_writes_the_readme():
     assert stored == [("b-r4-0", str(ctx["work"] / "b-gym-out.save.bin"), "")]
     assert (ctx["saves"] / "README").read_text() == "b-r4-0".ljust(14) + " Black: out of the gym   (route b gym-out from b-badge3)\n"
     assert p.read_text() == "# why\ngym-out | b-badge3 | Pa G:warp:31 Wf S W30 | zone 0 0,0 | b-r4-0\n"   # the placeholder end: the fake route.py does not learn
+
+
+def test_add_leg_learns_and_repeats_in_one_route_py_run_when_route_py_did_the_repeats():
+    d, p = routes("")
+    ctx, stored = ctx_for(d)
+    one = OUT_REP.replace("b gym-out: ok zone 31 17,62 4s v=1237", "b gym-out: ok zone 31 17,62 4s v=1237 (end learned: zone 31 17,62)", 1)
+    f = Fake([one])
+    ok, out = A.add_leg("b", A.parse_spec(SPEC), [], "Black: out of the gym", False, ctx, runner=f)
+    assert ok and len(f.calls) == 1 and f.calls[0] == ["gym-out", "--map", "--learn", "--repeat", "2"], f.calls
+    assert out[0] == "b gym-out: ok zone 31 17,62 4s v=1237 (added, end learned)", out
+    assert "repeat x3 SAME zone 31 17,62 v=1237 save=a0cfd4145e" in out and any(l.startswith("stored b-r4-0.bin") for l in out), out
+    assert stored == [("b-r4-0", str(ctx["work"] / "b-gym-out.save.bin"), "")]
 
 
 def test_add_leg_with_an_end_runs_once_and_does_not_learn():
@@ -267,6 +279,125 @@ def test_look_passes_full_map_to_route():
             assert rc == 1 and len(seen) == 1 and ("--full-map" in seen[0]) == want and "--map" in seen[0], seen
     finally:
         A.subprocess.run = old
+
+HG_SPEC = "gym-out | hg-y | Pa G:warp:31 Wf S W30 | ? | hg-z"
+
+
+def both_root(extra_ss=""):
+    d = Path(tempfile.mkdtemp())
+    (d / "tools/routes").mkdir(parents=True)
+    (d / "tools/routes/hg.txt").write_text("a | NEWGAME | Pa | zone 1 1,1 | hg-x\nb | hg-x | Pa | zone 2 2,2 | hg-y\n# tail note\n")
+    (d / "tools/routes/ss.txt").write_text("a | NEWGAME | Pa | zone 1 1,1 | ss-x\nb | ss-x | Pa | zone 2 2,2 | ss-y\n" + extra_ss)
+    return d
+
+
+def game_out(text, g):
+    return text.replace("b gym-out", g + " gym-out")
+
+
+def test_write_leg_after_a_named_leg():
+    d, p = routes("a | s | Pa | zone 1 1,1 | x\nb | s | Pa | zone 2 2,2 | y\nc | s | Pa | zone 3 3,3 | z\n")
+    A.write_leg(p, A.parse_spec("n | s | Pa | zone 4 4,4 | -"), [], after="a")
+    assert [l.split(" |")[0] for l in p.read_text().splitlines()] == ["a", "n", "b", "c"]
+    A.write_leg(p, A.parse_spec("m | s | Pa | zone 4 4,4 | -"), [], after="nope")   # unknown predecessor: the end
+    assert p.read_text().splitlines()[-1].startswith("m |")
+
+
+def test_twin_name_and_seg_paths():
+    assert [A.twin_name(x) for x in ("hg-segD-seam", "NEWGAME", "-", "hg-x")] == ["ss-segD-seam", "NEWGAME", "-", "ss-x"]
+    d = Path("/r")
+    assert A.seg_paths(d, "hg_segD.txt", True) == (d / "tools/routes/hg_segD.txt", d / "tools/routes/ss_segD.txt")
+    assert A.seg_paths(d, "/x/hg_segD.txt", False) == (Path("/x/hg_segD.txt"), None)
+    try:
+        A.seg_paths(d, "segD.txt", True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a --both segment file without the hg prefix was accepted")
+
+
+def test_add_checked_both_runs_hg_then_ss_after_the_same_predecessor_and_prints_one_line_each():
+    d = both_root("c | ss-y | Pa | zone 3 3,3 | ss-c\n")
+    ctx, stored = ctx_for(d)
+    fh = Fake([game_out(OUT_OK, "hg"), game_out(OUT_REP, "hg")])
+    fs = Fake([game_out(OUT_REP, "ss")])
+    ok, lines = A.add_checked("hg", True, A.parse_spec(HG_SPEC), ["why"], "HG: out of the gym", False, ctx, runners=dict(hg=fh, ss=fs))
+    assert ok and len(lines) == 2, lines
+    assert lines[0].startswith("hg gym-out: ok zone 31 17,62") and " SAME" in lines[0] and "stored" in lines[0], lines
+    assert lines[1].startswith("ss gym-out: ok zone 31 17,62") and " SAME" in lines[1], lines
+    assert [s[0] for s in stored] == ["hg-z", "ss-z"]
+    hg = (d / "tools/routes/hg.txt").read_text().splitlines()
+    ss = (d / "tools/routes/ss.txt").read_text().splitlines()
+    assert hg[-3] == "# why" or hg[2] == "# why", hg
+    assert hg[3] == "gym-out | hg-y | Pa G:warp:31 Wf S W30 | zone 0 0,0 | hg-z", hg   # after b; the tail note stays last (the fake does not learn)
+    assert hg[-1] == "# tail note"
+    assert ss[2] == "# why" and ss[3] == "gym-out | ss-y | Pa G:warp:31 Wf S W30 | zone 31 17,62 | ss-z" and ss[4].startswith("c |"), ss
+    assert fs.calls[0][:1] == ["gym-out"] and "--learn" not in fs.calls[0] and "--no-build" in fs.calls[0]   # ss: the hg end, no build
+    readme = (d / "saves/README").read_text()
+    assert "hg-z " in readme and "ss-z " in readme and "(route ss gym-out from ss-y)" in readme, readme
+
+
+def test_add_checked_ss_that_ends_elsewhere_exits_not_ok_and_keeps_hg():
+    d = both_root()
+    ctx, stored = ctx_for(d)
+    bad = game_out(OUT_REP, "ss").replace("zone 31 17,62", "zone 31 17,63")
+    ok, lines = A.add_checked("hg", True, A.parse_spec(HG_SPEC), [], "", False, ctx,
+                              runners=dict(hg=Fake([game_out(OUT_OK, "hg"), game_out(OUT_REP, "hg")]), ss=Fake([bad])))
+    assert not ok and any("ss DIFFERS from hg" in l and "17,63" in l for l in lines), lines
+    assert [s[0] for s in stored][:1] == ["hg-z"] and "gym-out | hg-y" in (d / "tools/routes/hg.txt").read_text()
+
+
+def test_add_checked_hg_failure_skips_ss():
+    d = both_root()
+    ctx, stored = ctx_for(d)
+    fs = Fake([])
+    ok, lines = A.add_checked("hg", True, A.parse_spec(HG_SPEC), [], "", False, ctx,
+                              runners=dict(hg=Fake(["route: no such leg\n"]), ss=fs))
+    assert not ok and fs.calls == [] and not stored and "ss.txt" and "gym-out" not in (d / "tools/routes/ss.txt").read_text()
+
+
+def test_add_checked_refuses_a_name_that_exists_in_either_file_and_changes_nothing():
+    for which in ("hg", "ss"):
+        d = both_root()
+        pth = d / "tools/routes" / f"{which}.txt"
+        pth.write_text(pth.read_text() + f"gym-out | {which}-y | Pa | zone 1 1,1 | -\n")
+        before = {f: (d / "tools/routes" / f).read_text() for f in ("hg.txt", "ss.txt")}
+        ctx, _ = ctx_for(d)
+        f = Fake([])
+        ok, lines = A.add_checked("hg", True, A.parse_spec(HG_SPEC), [], "", False, ctx, runners=dict(hg=f, ss=f))
+        assert not ok and lines[0].startswith(f"REFUSED: {which} gym-out is already in {which}.txt") and f.calls == [], lines
+        assert before == {f: (d / "tools/routes" / f).read_text() for f in ("hg.txt", "ss.txt")}
+
+
+def test_add_checked_segment_writes_the_segment_files_and_not_hg_txt():
+    d = both_root()
+    (d / "tools/routes/hg_segD.txt").write_text("r44 | hg-x | Pa | zone 5 5,5 | hg-sd1\n")
+    (d / "tools/routes/ss_segD.txt").write_text("r44 | ss-x | Pa | zone 5 5,5 | ss-sd1\n")
+    before = (d / "tools/routes/hg.txt").read_text()
+    ctx, _ = ctx_for(d)
+    seen = []
+
+    def runner(g):
+        def f(argv):
+            seen.append((g, argv))
+            return game_out(OUT_OK if "--learn" in argv else OUT_REP, g)
+        return f
+    ok, lines = A.add_checked("hg", True, A.parse_spec(HG_SPEC.replace("hg-y", "hg-sd1")), [], "", False, ctx, segment="hg_segD.txt",
+                              runners=dict(hg=runner("hg"), ss=runner("ss")))
+    assert ok, lines
+    assert (d / "tools/routes/hg.txt").read_text() == before
+    assert (d / "tools/routes/hg_segD.txt").read_text().splitlines()[-1] == "gym-out | hg-sd1 | Pa G:warp:31 Wf S W30 | zone 0 0,0 | hg-z"
+    assert (d / "tools/routes/ss_segD.txt").read_text().splitlines()[-1] == "gym-out | ss-sd1 | Pa G:warp:31 Wf S W30 | zone 31 17,62 | ss-z"
+
+
+def test_route_py_add_rejects_bad_both_arguments_before_running_anything():
+    for argv, msg in ((["b", "add", HG_SPEC, "--both"], "--both is for"), (["hg", "add", HG_SPEC, "--parallel"], "--parallel needs --both")):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "route.py")] + argv, capture_output=True, text=True)
+        assert r.returncode == 2 and msg in r.stderr, (r.stdout, r.stderr)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "route.py"), "hg", "add", HG_SPEC, "--both", "--segment", "segD.txt"],
+                       capture_output=True, text=True)
+    assert r.returncode == 2 and "must start with hg" in r.stdout, (r.stdout, r.stderr)
+
 
 
 if __name__ == "__main__":

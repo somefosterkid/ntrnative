@@ -60,7 +60,7 @@ void ov12_02260030(SysTask *task, void *data);
 
 void ov12_022609F8(SysTask *task, void *data);
 
-void ov12_02261B2C(BattleSystem *param_1, u32 param_2, s32 param_3, s32 param_4, BOOL param_5, s16 param_6, s16 param_7);
+ManagedSprite *ov12_02261B2C(BattleSystem *param_1, u32 param_2, s32 param_3, s32 param_4, BOOL param_5, s16 param_6, s16 param_7);
 
 BOOL ov12_02261DC8(struct TrainerEncounterData *arg0, ManagedSprite *unused);
 

@@ -13,7 +13,7 @@ void ov14_021F3488(void *arg0, s32 arg1, s32 arg2);
 void ov14_021F43F4(void *arg0, s32 arg1);
 void ov14_021F685C(UnkStruct_ov14_boxapp *param_1, u32 param_2, u32 param_3, u32 param_4);
 
-void ov14_021EB2EC(UnkStruct_ov14_boxapp *param_1) {
+int ov14_021EB2EC(UnkStruct_ov14_boxapp *param_1) {
     u32 unaff_r5;
 
     PlaySE(0x60c);
@@ -40,6 +40,5 @@ void ov14_021EB2EC(UnkStruct_ov14_boxapp *param_1) {
         ov14_021E7588(param_1, 0);
         unaff_r5 = 0x75;
     }
-    ov14_021F01D8(param_1, unaff_r5);
-    return;
+    return ov14_021F01D8(param_1, unaff_r5);
 }

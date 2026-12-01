@@ -1,9 +1,9 @@
 #include "global.h"
 #include "overlay_07_battle_anim_system.h"
 
-BOOL ov07_02231AD0(const char *key, u32 *numEntry, BOOL a2, int a3);
+void ov07_02231AD0(int key, VecFx32 *numEntry, BOOL a2, int a3);
 
-BOOL ov07_02231DE0(const char *key, void *numEntry, BOOL a2, int a3);
+void ov07_02231DE0(int key, VecFx32 *numEntry, BOOL a2, int a3);
 
 void sub_02015510(VecFx32 *up);
 extern const VecFx32 ov07_02236858;
@@ -15,8 +15,8 @@ void ov07_02231E08(BattleAnimSystem *system, int spriteAlpha, int bgAlpha);
 
 void ov07_02231E44(BattleAnimSystem *system, int planes, int spriteAlpha, int otherAlpha);
 
-BOOL ov07_02231DE0(const char *key, void *numEntry, BOOL a2, int a3) {
-    return ov07_02231AD0(key, numEntry, a2, a3);
+void ov07_02231DE0(int key, VecFx32 *numEntry, BOOL a2, int a3) {
+    ov07_02231AD0(key, numEntry, a2, a3);
 }
 
 void ov07_02231DE8(int battler, VecFx32 *up) {

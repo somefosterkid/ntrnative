@@ -8,11 +8,11 @@ struct UnkStruct_ov14_boxapp;
 #include "overlay_14_irc_battle_match.h"
 struct UnkStruct_ov14_boxsys;
 
-void ov14_021F2B68(struct IrcBattleMatch *arg0);
+void ov14_021F2B68(struct UnkStruct_ov14_boxsys *arg0);
 
-void ov14_021F2B68(IrcBattleMatch *arg0) {
-    SpriteSystem_FreeResourcesAndManager(*((SpriteSystem * *)&arg0->unk_2F4), *((SpriteManager * *)&arg0->unk_2F8));
-    SpriteSystem_Free(*((SpriteSystem * *)&arg0->unk_2F4));
+void ov14_021F2B68(UnkStruct_ov14_boxsys *arg0) {
+    SpriteSystem_FreeResourcesAndManager(arg0->unk_2F4, arg0->unk_2F8);
+    SpriteSystem_Free(arg0->unk_2F4);
 }
 
 s32 ov14_021F2C84(UnkStruct_ov14_boxsys *);

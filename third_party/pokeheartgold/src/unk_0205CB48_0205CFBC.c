@@ -179,7 +179,7 @@ void sub_0205CFBC(PlayerAvatar *playerAvatar, int dir);
 
 s32 sub_0205D01C(PlayerAvatar *playerAvatar, int dir);
 s32 sub_0205D07C(PlayerAvatar *, s32, s32);
-void sub_0205D004(void *arg0, s32 arg1);
+BOOL sub_0205D004(void *arg0, s32 arg1);
 
 void sub_0205CFBC(PlayerAvatar *playerAvatar, int dir) {
     PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_NONE);
@@ -194,6 +194,6 @@ void sub_0205CFBC(PlayerAvatar *playerAvatar, int dir) {
     MapObject_SetHeldMovement(mapObj, sub_0206234C(dir, MOVEMENT_ACTION_FACE_NORTH));
 }
 
-void sub_0205D004(void *arg0, s32 arg1) {
-    sub_0205D07C(arg0, sub_0205D01C(arg0, arg1), arg1);
+BOOL sub_0205D004(void *arg0, s32 arg1) {
+    return sub_0205D07C(arg0, sub_0205D01C(arg0, arg1), arg1);
 }

@@ -5,7 +5,7 @@
 #include "poke_overlay.h"
 #include "system.h"
 
-SysTask *ov99_021E5B74(void *);
+void ov99_021E5B74(void *);
 
 FS_EXTERN_OVERLAY(OVY_98);
 

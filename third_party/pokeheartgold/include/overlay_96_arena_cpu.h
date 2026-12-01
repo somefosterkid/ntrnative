@@ -42,6 +42,19 @@ typedef struct Ov96ArenaCpuItem {
     u16 y;      // 0x6
 } Ov96ArenaCpuItem;
 
+// one spawn of a field layout (8 bytes): item kind (0 = none, else index + 1 into ov96_0221DBB8) and its pixel position
+typedef struct Ov96ArenaSpawn {
+    u32 kind; // 0x0
+    u16 x;    // 0x4
+    u16 y;    // 0x6
+} Ov96ArenaSpawn;
+
+// one item kind (rodata ov96_0221DBB8[kind - 1])
+typedef struct Ov96ArenaItemDef {
+    u16 radius; // 0x0
+    u16 score;  // 0x2
+} Ov96ArenaItemDef;
+
 typedef struct Ov96ArenaCpu {
     Ov96ArenaCpuMon mons[12];   // 0x000
     Ov96ArenaCpuCell cells[25]; // 0x180

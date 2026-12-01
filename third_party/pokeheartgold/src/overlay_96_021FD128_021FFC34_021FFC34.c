@@ -4,10 +4,7 @@
 
 #include "sprite.h"
 #include "unk_02005D10.h"
-
-s32 ov96_021EB52C(void *, s32, s32);
-
-s32 ov96_021EB588(void *arg0, s32 *arg1);
+#include "overlay_96_ov96_sprite_mgr.h"
 
 extern s32 ov96_0221C5CC;
 
@@ -18,16 +15,16 @@ extern s32 ov96_0221C5F0;
 void ov96_021FFC34(Ov96RowerScore *arg0, s32 arg1);
 
 void ov96_021FFC34(Ov96RowerScore *arg0, s32 arg1) {
-    s32 sp18[3];
-    s32 spC[3];
-    s32 sp0[3];
+    VecFx32 sp18;
+    VecFx32 spC;
+    VecFx32 sp0;
     s32 var_r0;
     u8 temp_r5;
     u8 temp_r6;
 
-    *(VecFx32 *)((u8 *)sp18) = *(VecFx32 *)((u8 *)&ov96_0221C5CC);
-    *(VecFx32 *)((u8 *)spC) = *(VecFx32 *)((u8 *)&ov96_0221C5D8);
-    *(VecFx32 *)((u8 *)sp0) = *(VecFx32 *)((u8 *)&ov96_0221C5F0);
+    sp18 = *(VecFx32 *)&ov96_0221C5CC;
+    spC = *(VecFx32 *)&ov96_0221C5D8;
+    sp0 = *(VecFx32 *)&ov96_0221C5F0;
     if ((s32) arg0->unk0E < arg1) {
         arg0->unk0E = (u16)arg1;
         var_r0 = 1;
@@ -38,20 +35,20 @@ void ov96_021FFC34(Ov96RowerScore *arg0, s32 arg1) {
         temp_r6 = (u8)(arg1 / 10);
         temp_r5 = (u8)(arg1 % 10);
         if (temp_r6 != 0) {
-            sp18[0] = 0x60000;
-            spC[0] = 0x90000;
-            sp0[0] = 0xB0000;
+            sp18.x = 0x60000;
+            spC.x = 0x90000;
+            sp0.x = 0xB0000;
             Sprite_SetAnimCtrlSeq(arg0->digit0, temp_r6 + 1);
             Sprite_SetAnimCtrlSeq(arg0->digit1, temp_r5 + 1);
         } else {
-            sp18[0] = 0x70000;
-            spC[0] = 0xA0000;
+            sp18.x = 0x70000;
+            spC.x = 0xA0000;
             Sprite_SetAnimCtrlSeq(arg0->digit0, temp_r5 + 1);
             Sprite_SetAnimCtrlSeq(arg0->digit1, 0);
         }
-        ov96_021EB588(arg0->unk08, sp18);
-        Sprite_SetMatrix(arg0->digit0, (VecFx32 *)spC);
-        Sprite_SetMatrix(arg0->digit1, (VecFx32 *)sp0);
+        ov96_021EB588(arg0->unk08, &sp18);
+        Sprite_SetMatrix(arg0->digit0, &spC);
+        Sprite_SetMatrix(arg0->digit1, &sp0);
         ov96_021EB52C(arg0->unk08, 1, 1);
         Sprite_SetDrawFlag(arg0->digit0, 1);
         Sprite_SetDrawFlag(arg0->digit1, 1);

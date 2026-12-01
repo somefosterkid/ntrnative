@@ -1,6 +1,7 @@
 #include "global.h"
 struct UnkStruct_ov61_0222C664;
 
+#include "overlay_39_thumb.h"
 #include "filesystem.h"
 #include "gf_gfx_loader.h"
 #include "palette.h"
@@ -9,18 +10,11 @@ struct UnkStruct_ov61_0222C664;
 #include "overlay_39_unk_struct_ov61_0222_c664.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-typedef struct UnkStruct_ov39_02228A8C {
-    u8 unk_0[0x44];
-    u8 unk_44;
-    u8 unk_45[0x43];
-    WaitingIcon *unk_88;
-} UnkStruct_ov39_02228A8C;
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
-void ov39_02228A8C(UnkStruct_ov39_02228A8C *arg0);
 void ov39_02228AA8(struct UnkStruct_ov61_0222C664 *arg0);
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0) {
@@ -91,9 +85,9 @@ int ov39_02228A70(int param0) {
     return 1;
 }
 
-void ov39_02228A8C(UnkStruct_ov39_02228A8C *arg0) {
+void ov39_02228A8C(UnkStruct_ov61_0222C664 *arg0) {
     if (arg0->unk_88 == NULL) {
-        arg0->unk_88 = WaitingIcon_New((void *)&arg0->unk_44, 1U);
+        arg0->unk_88 = WaitingIcon_New(&arg0->unk_44, 1U);
     }
 }
 

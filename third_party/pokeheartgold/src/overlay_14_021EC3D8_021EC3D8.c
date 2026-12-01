@@ -25,8 +25,8 @@ s32 ov14_021F07F0(void *, s32);
 #endif
 s32 ov14_021F2270(void *, s32, s32);
 s32 ov14_021F2A18(struct UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F40E8(void *, s32);
-s32 ov14_021F6A24(void *);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
+s32 ov14_021F6A24(void);
 s32 ov14_021F7AC4(UnkStruct_ov14_boxsys *, s32, s32);
 
 s32 ov14_021EA180(UnkStruct_ov14_boxapp *app);
@@ -40,7 +40,7 @@ s32 ov14_021EC3D8(UnkStruct_ov14_boxapp *arg0) {
     u8 temp_r5;
     UnkStruct_ov14_boxsys *temp_r2;
 
-    temp_r0_2 = ov14_021F6A24(arg0);
+    temp_r0_2 = ov14_021F6A24();
     if (temp_r0_2 != -1U) {
         if (ov14_021E6070(arg0, temp_r0_2 + 0x1E, 0xAC, 0) != 0) {
             PlaySE(0x5EBU);

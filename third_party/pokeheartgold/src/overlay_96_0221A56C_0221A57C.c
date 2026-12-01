@@ -1,19 +1,18 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_96_ov96_cb_table.h"
 
 void *ov96_021E94EC(s32 *, u32);
-
-extern void *ov96_0221D9C8;
 
 void ov96_0221A57C(void *arg0, s32 arg1);
 
 void ov96_0221A57C(void *arg0, s32 arg1) {
-    s16 (*v1)(u16);
+    Ov96_CbFn v1;
     u8 v2;
     void *v0;
 
-    v1 = (short (*)(unsigned short))(*(void **)(&ov96_0221D9C8 + arg1));
+    v1 = ov96_0221D9C8[arg1];
     if (v1 != NULL) {
         v2 = 0;
         do {

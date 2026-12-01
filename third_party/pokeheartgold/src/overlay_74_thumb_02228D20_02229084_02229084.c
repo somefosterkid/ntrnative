@@ -1375,7 +1375,7 @@ typedef struct MessageFormat {
     String *templateBuf;
 } MessageFormat;
 
-MessageFormat *MessageFormat_New(u32 heapID, s32, s32);
+MessageFormat *MessageFormat_New(u32 heapID);
 
 void MessageFormat_Delete(MessageFormat *template);
 
@@ -1492,14 +1492,14 @@ typedef struct RangerLinkManager {
     MysteryGift *mysteryGift;
     int unused_3178;
     int deliveryManOverloadedPrinterID;
-    struct { u16 tag; u16 flag; u8 data[256]; struct { u16 name[36]; u32 version; u16 id; u8 unique : 1; u8 unk8E_1 : 1; u8 unk8E_2 : 1; u8 unk8E_3 : 1; u8 unk8E_4 : 1; u8 unk8E_5 : 1; u8 unk8E_6 : 2; } unk104; u16 text[250]; u8 shareMax; u8 unk_34A_pad[1]; u16 monIcon[3]; u8 shareCount; u8 unk_354_pad[3]; s32 receiveDate; } manaphyEggWonderCard;
+    WonderCard manaphyEggWonderCard;
     WaitingIcon *waitDial;
 } RangerLinkManager;
 
-void ov74_02229084(RangerLinkManager *param0, s32 arg1, s32 arg2);
+void ov74_02229084(RangerLinkManager *param0);
 
-void ov74_02229084(RangerLinkManager *param0, s32 arg1, s32 arg2) {
-    MessageFormat *strTemplate = MessageFormat_New(param0->heapID, arg1, arg2);
+void ov74_02229084(RangerLinkManager *param0) {
+    MessageFormat *strTemplate = MessageFormat_New(param0->heapID);
 
     ov74_02235414(&param0->playerCommsDetails, &param0->appNumberStdWindow, 0, (enum TextBank)247, 1, 1);
     ov74_02235464(&param0->playerCommsDetails, 26, ((2) * ((16 + 7) / 8)), param0->nextWindowBasetile);

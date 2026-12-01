@@ -245,12 +245,12 @@ typedef struct {
     SelectedMonData selectedMonData[6];
     int selectedCount;
     Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
+    UnkStruct_ov97_02233DAC unk_42C;
+    Window unk_478;
+    Window unk_488;
+    Window unk_498;
+    int unk_4A8;
+    int unk_4AC;
     GBASaveSlot saveSlot;
     GBAPokemonStorage *pokemonStorage;
     int currentBox;

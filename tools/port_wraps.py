@@ -8,6 +8,8 @@
   into the tree, 11-21) there: removed, then `git checkout -- port/subprojects/libntr` restores the tree's files (a nested .git
   would make git treat the directory as another repository). libntr is a plain directory of the tree now (tools/libntr_fold.py,
   docs/libntr/fold.md): a change to it is a normal commit, and ninja rebuilds what it reaches.
+- build/pokeheartgold has a port/asmdata or port/nonmatching .c that build.ninja has no object for (the list is read at configure
+  time only; 11-28 mm1: hg_rom_assets.c missing = every HG table of the asm data zero, the title menu crashed): meson setup --reconfigure
 - White's assets (build/w_us/asset) there but the dir configured without White (no libgame_w.a in build.ninja): meson setup
   --reconfigure (port/meson.build looks for the assets at configure time only).
 - a dir made before port/machine/linux-ccache.ini named the ccache-nopch launcher (11-21) still compiles with plain `ccache clang`:
@@ -128,6 +130,59 @@ def white_pending(build):
     return not any(o.get('name') == 'white' and o.get('value') == 'disabled' for o in opts)
 
 
+def buildtype_drift(build, setup_args):
+    """bdx1 11-27: the buildtype the native files' [built-in options] want when this dir was set up with another one, else None.
+    Meson keeps a dir's options: a build dir made before port/machine/linux.ini said buildtype=debugoptimized (11-26 41e35b4f6) stays
+    -O0 for ever, so one slot's plays ran unoptimized code (lost-return decomp bugs hid there) while a freshly made dir crashed at -O2."""
+    want = None
+    try:
+        for p in native_files(setup_args):
+            sec = ''
+            with open(os.path.join(REPO, p), errors='replace') as f:
+                for ln in f:
+                    ln = ln.strip()
+                    if ln.startswith('['):
+                        sec = ln
+                    m = re.match(r"buildtype\s*=\s*'([a-z]+)'", ln)
+                    if m and sec == '[built-in options]':
+                        want = m[1]
+        with open(os.path.join(build, 'meson-info/intro-buildoptions.json')) as f:
+            have = next(o.get('value') for o in json.load(f) if o.get('name') == 'buildtype')
+    except (OSError, ValueError, StopIteration):
+        return None
+    return want if want and want != have else None
+
+
+def hg_list_pending(build):
+    """True when build/pokeheartgold has a port/asmdata or port/nonmatching .c file this dir's build.ninja has no object for.
+    port/meson.build lists those at configure time (run_command's output is no meson dependency), so a re-pin or
+    pokehg_gen.py run that adds one (11-28: hg_rom_assets.c, the 2,656 asm tables' registrations) leaves a stale build.ninja
+    that links a game whose tables are zero: every play crashed in the title's main menu (mm1)."""
+    hg = os.path.join(REPO, 'build/pokeheartgold')
+    ninja = os.path.join(build, 'build.ninja')
+    if not os.path.isdir(os.path.join(hg, 'port')) or not os.path.exists(ninja):
+        return False
+    have = set()
+    with open(ninja, 'rb') as f:
+        data = f.read()
+    for m in re.finditer(rb'_build_pokeheartgold_port_(asmdata|nonmatching)_([A-Za-z0-9_.-]+?)\.c\.o', data):
+        have.add((m.group(1).decode(), m.group(2).decode()))
+    if not have:
+        return False   # not an HG build dir (-Dhgss=false)
+    skip = set()
+    try:
+        with open(os.path.join(REPO, 'port/hgss_exclude.txt')) as f:
+            skip = {l.split(' ')[0].strip() for l in f if l.strip() and not l.startswith('#')}
+    except OSError:
+        pass
+    for kind in ('asmdata', 'nonmatching'):
+        d = os.path.join(hg, 'port', kind)
+        for n in os.listdir(d) if os.path.isdir(d) else []:
+            if n.endswith('.c') and (kind, n[:-2]) not in have and f'port/{kind}/{n}' not in skip:
+                return True
+    return False
+
+
 def refresh(build, setup_args=(), log=None):
     """meson setup / subprojects reset / reconfigure as the state needs; the error output, or None"""
     ninja = os.path.join(build, 'build.ninja')
@@ -159,9 +214,21 @@ def refresh(build, setup_args=(), log=None):
     elif mtime(['port/src', 'port/exclude.txt', 'port/gpu/src', 'port/gpu/shaders', 'port/gpu/msl'] + extern_dirs) > os.path.getmtime(ninja):   # a file added or taken out
         say('sources changed: reconfigure')
         r = sh(slice_cmd(['meson', 'setup', '--reconfigure', build, 'port']), cwd=REPO)
+    elif hg_list_pending(build):
+        say('build/pokeheartgold has asmdata/nonmatching files this dir was not configured with: reconfigure')
+        r = sh(slice_cmd(['meson', 'setup', '--reconfigure', build, 'port']), cwd=REPO)
     elif white_pending(build):
         say("White's assets are there now: reconfigure")
         r = sh(slice_cmd(['meson', 'setup', '--reconfigure', build, 'port']), cwd=REPO)
+    if r is not None and r.returncode != 0:
+        return r.stdout
+    if r is None or r.returncode == 0:   # rp20: also after a successful reconfigure above (BD slots took the White branch, skipped this, and stayed -O0)
+        want = buildtype_drift(build, setup_args)
+        if want:
+            say(f'built with another buildtype than the native files ask: meson configure -Dbuildtype={want}')
+            r = sh(slice_cmd(['meson', 'configure', build, f'-Dbuildtype={want}']), cwd=REPO)
+            if r.returncode == 0:
+                r = None
     if r is not None and r.returncode != 0:
         return r.stdout
     if r is None:

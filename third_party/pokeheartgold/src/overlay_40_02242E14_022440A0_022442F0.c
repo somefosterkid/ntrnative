@@ -18,14 +18,14 @@ void ov40_022442F0(void *arg0, s32 strno, s32 arg2) {
     int new_var;
     String *string;
     s32 v0;
-    void *new_var3;
+    Window *new_var3;
     MessageFormat *messageFormat;
     String *v1;
     u8 *new_var2;
     String *v3;
     String *v4;
     void *v2;
-    new_var3 = arg0 + 0x8A4;
+    new_var3 = &((UnkStruct_0208C06C *)arg0)->unk_8A4;
     new_var2 = (u8 *)arg0;
     v0 = strno;
     if (strno == 0x11A) {
@@ -46,7 +46,7 @@ void ov40_022442F0(void *arg0, s32 strno, s32 arg2) {
         v4 = NewString_ReadMsgData(((UnkStruct_0208C06C *)new_var2)->unk_14.unk_34, strno);
     }
     FillWindowPixelBuffer(new_var3, 0xCCU);
-    AddTextPrinterParameterizedWithColor(arg0 + 0x8A4, FONT_SYSTEM, v4, 0U, 0U, 0xFFU, 0xF0D0CU, 0L);
-    ScheduleWindowCopyToVram(arg0 + 0x8A4);
+    AddTextPrinterParameterizedWithColor(&((UnkStruct_0208C06C *)arg0)->unk_8A4, FONT_SYSTEM, v4, 0U, 0U, 0xFFU, 0xF0D0CU, 0L);
+    ScheduleWindowCopyToVram(&((UnkStruct_0208C06C *)arg0)->unk_8A4);
     String_Delete(v4);
 }

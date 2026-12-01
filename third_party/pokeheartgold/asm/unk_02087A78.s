@@ -27,6 +27,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public _02102830
 _02102830:
@@ -44,6 +45,7 @@ _02102880:
 _02102890:
 	.word sub_02087B1C, sub_02087B64, sub_02087BAC, 0xFFFFFFFF
 	.data
+	.balign 4, 0
 
 	.global _02110594
 _02110594:

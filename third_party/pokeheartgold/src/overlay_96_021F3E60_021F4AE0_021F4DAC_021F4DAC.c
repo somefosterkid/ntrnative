@@ -1,12 +1,12 @@
 #include "global.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #include "sprite.h"
 
-Sprite *ov96_021EB5B8(s32);
 
-void ov96_021F4DAC(u32 arg0, VecFx32 *arg1, s32 arg2);
+void ov96_021F4DAC(u32 arg0, VecFx32 *arg1, struct Ov96Obj *arg2);
 
-void ov96_021F4DAC(u32 arg0, VecFx32 *arg1, s32 arg2) {
+void ov96_021F4DAC(u32 arg0, VecFx32 *arg1, struct Ov96Obj *arg2) {
     VecFx32 sp4;
     s32 x;
     s32 y;

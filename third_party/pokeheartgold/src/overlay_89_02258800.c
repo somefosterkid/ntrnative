@@ -94,8 +94,8 @@ typedef struct OverlayManagerTemplate {
 
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;
@@ -501,7 +501,7 @@ struct UnkStruct_ov113_0225DBCC_t {
     BgConfig *unk_08;
     PaletteData *unk_0C;
     UnkStruct_02012744 *unk_10;
-    G3DPipelineBuffers *unk_14;
+    struct GF3DVramMan *unk_14;
     SysTask *unk_18;
     SpriteSystem *unk_1C;
     SpriteManager *unk_20;
@@ -527,7 +527,7 @@ struct UnkStruct_ov113_0225DBCC_t {
     int unk_190;
     UnkStruct_ov113_0225EB20 unk_194;
     UnkStruct_ov113_02260818 unk_8D8[6];
-    u8 unk_920;
+    s8 unk_920;
     u8 unk_921;
     u8 pad_922[2];
     ManagedSprite *unk_924[6];
@@ -591,7 +591,7 @@ SaveData *ov45_0222A2C8(WiFiPlazaSystem *param0);
 
 BOOL ov45_0222A2CC(const WiFiPlazaSystem *param0);
 
-G3DPipelineBuffers *ov89_02259D70(enum HeapID heapID);
+struct GF3DVramMan *ov89_02259D70(enum HeapID heapID);
 
 void FontID_Alloc(enum Font fontId, enum HeapID heapID);
 

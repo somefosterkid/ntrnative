@@ -353,8 +353,8 @@ void ov12_0225C18C(SysTask *arg0, void *arg1) {
     OpponentData *temp_r3_2;
     OpponentData *temp_r3_3;
     PokepicManager *temp_r5_2;
-    u32 *temp_r0;
-    u32 *temp_r5;
+    struct BattleAnimSystem *temp_r0;
+    struct BattleAnimSystem *temp_r5;
     u8 temp_r1;
     u8 temp_r1_3;
     u8 temp_r1_4;

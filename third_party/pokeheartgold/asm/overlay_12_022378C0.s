@@ -19,10 +19,10 @@
 
 	.data
 
-	.global _0226BFD8
-_0226BFD8:
-	.global hgasset_asm_overlay_12_022378C0_s__0226BFD8
-	.set hgasset_asm_overlay_12_022378C0_s__0226BFD8, _0226BFD8
+	.global ov12_0226BFD8
+ov12_0226BFD8:
+	.global hgasset_asm_overlay_12_022378C0_s_ov12_0226BFD8
+	.set hgasset_asm_overlay_12_022378C0_s_ov12_0226BFD8, ov12_0226BFD8
 	.byte 0x00, 0, 0x00, 0x00
 
 	.global ov12_0226BFDC

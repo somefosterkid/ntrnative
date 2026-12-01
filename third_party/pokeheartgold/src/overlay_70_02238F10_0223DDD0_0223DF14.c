@@ -4,6 +4,7 @@
 #include "text.h"
 #include "yes_no_prompt.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 s32 ov70_02238D84(GTSApplicationState *, s32, s32);
 
@@ -41,7 +42,7 @@ s32 ov70_0223DF6C(GTSApplicationState *arg0) {
     v0 = ov70_02238C8C(arg0);
     if (v0 == 1) {
         YesNoPrompt_Destroy(arg0->unk_11C8);
-        arg0->selectedBoxMon = ov70_0223E49C(*(void **)((u8 *)arg0->playerData + 8), *(void **)((u8 *)arg0->playerData + 0xC), arg0->selectedBoxId, arg0->partySlotIndex);
+        arg0->selectedBoxMon = ov70_0223E49C(arg0->playerData->party, arg0->playerData->pcBoxes, arg0->selectedBoxId, arg0->partySlotIndex);
         arg0->currentScreenInstruction = 2;
         ov70_02238E50(arg0, 6, 0);
     } else if (v0 == 2) {

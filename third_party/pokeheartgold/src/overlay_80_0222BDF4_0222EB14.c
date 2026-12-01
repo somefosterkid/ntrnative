@@ -8,6 +8,7 @@ struct FrontierMenuManager;
 #include "sys_task.h"
 #include "frontier/frontier_script_context.h"
 #include "list_menu_items.h"
+#include "frontier/frontier_script_manager.h"
 
 s32 ov80_0222EB14(struct FrontierMenuManager *arg0);
 
@@ -20,9 +21,6 @@ struct Menu;
 struct MsgData;
 struct MessageFormat;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 typedef struct ColoredArrow ColoredArrow;
 enum ListMenuPagerMode {
     PAGER_MODE_NONE = 0,
@@ -83,7 +81,6 @@ typedef struct MenuTemplate {
     u8 loopAround : 2;
 } MenuTemplate;
 typedef struct Menu Menu;
-typedef struct FrontierScriptManager FrontierScriptManager;
 typedef struct FrontierMenuManager {
     FrontierScriptManager *scriptMan;
     SysTask *sysTask;
@@ -117,38 +114,6 @@ typedef struct FrontierMenuManager {
     u16 choicesAltTextEntryIDs[28];
     u16 cursorPos;
 } FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 void ov80_0222EC60(ListMenu *listMenu, u32 index, u8 yOffset);
 void ov80_0222EC84(ListMenu *listMenu, u32 index, u8 onInit);
 void ov80_0222EB54(FrontierMenuManager *menuManager);

@@ -1,12 +1,7 @@
 #include "global.h"
 
 #include "bg_window.h"
-
-typedef struct UnkStruct_ov99_021E7D30 {
-    BgConfig *bgConfig;
-    u32 unk04[2];
-    enum HeapID heapID;
-} UnkStruct_ov99_021E7D30;
+#include "overlay_99_pokeathlon_medals.h"
 
 typedef struct ov99_021EA0BC_Array {
     BgTemplate t[7];
@@ -18,14 +13,14 @@ extern const ov99_021EA0BC_Array ov99_021EA0BC;
 
 extern const u8 ov99_021EA348[7];
 
-void ov99_021E7D30(UnkStruct_ov99_021E7D30 *arg0);
+void ov99_021E7D30(PokeathlonMedals *arg0);
 
-void ov99_021E7D30(UnkStruct_ov99_021E7D30 *arg0) {
+void ov99_021E7D30(PokeathlonMedals *arg0) {
     struct GraphicsModes v0;
     ov99_021EA0BC_Array v1;
     int i;
 
-    arg0->bgConfig = BgConfig_Alloc(arg0->heapID);
+    arg0->bgConfig = BgConfig_Alloc(arg0->heapId);
 
     v0 = ov99_021E9F80;
     SetBothScreensModesAndDisable(&v0);
@@ -34,6 +29,6 @@ void ov99_021E7D30(UnkStruct_ov99_021E7D30 *arg0) {
     for (i = 0; i < 7; i++) {
         InitBgFromTemplate(arg0->bgConfig, ov99_021EA348[i], &v1.t[i], 0);
         BgClearTilemapBufferAndCommit(arg0->bgConfig, ov99_021EA348[i]);
-        BG_ClearCharDataRange(ov99_021EA348[i], 0x20, 0, arg0->heapID);
+        BG_ClearCharDataRange(ov99_021EA348[i], 0x20, 0, arg0->heapId);
     }
 }

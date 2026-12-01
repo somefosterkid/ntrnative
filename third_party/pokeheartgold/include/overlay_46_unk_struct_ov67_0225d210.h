@@ -9,10 +9,10 @@
 struct BgConfig;
 struct MsgData;
 struct String;
-struct StringTemplate;
+struct MessageFormat;
 
 typedef struct UnkStruct_ov67_0225D210 {
-    struct StringTemplate *unk_00;
+    struct MessageFormat *unk_00;
     struct MsgData *unk_04;
     Window unk_08;
     struct String *unk_18;

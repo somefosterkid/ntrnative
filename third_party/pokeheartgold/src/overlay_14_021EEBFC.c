@@ -23,17 +23,17 @@ s32 ov14_021F3488(void *, s32, s32);
 s32 ov14_021F391C(UnkStruct_ov14_boxsys *, s32);
 s32 ov14_021F6654(void *, s32);
 s32 ov14_021F0254(void *, s16);
-s32 ov14_021F68C0(void *, s32, s32);
+void ov14_021F68C0(UnkStruct_ov14_boxapp *, u32, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov14_021F40DC(void *);
+void ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #else
-s32 ov14_021F40DC(void *);
+s32 ov14_021F40DC(UnkStruct_ov14_boxapp *);
 #endif
 
 s32 ov14_021E9450(UnkStruct_ov14_boxapp *app);
 
-void ov14_021EEBFC(UnkStruct_ov14_boxapp *arg0) {
+int ov14_021EEBFC(UnkStruct_ov14_boxapp *arg0) {
     if (ov14_021F2A44(arg0->sys, 0xB) == 1) {
         ov14_021F40DC(arg0);
         ov14_021F391C(arg0->sys, 1);
@@ -49,7 +49,7 @@ void ov14_021EEBFC(UnkStruct_ov14_boxapp *arg0) {
     } else {
         ov14_021F3488(arg0, 0x82, 1);
     }
-    ov14_021F0234(arg0, ov14_021E9450, 0x7B);
+    return ov14_021F0234(arg0, ov14_021E9450, 0x7B);
 }
 
 s32 ov14_021EEC8C(void *arg0) {
@@ -61,7 +61,7 @@ s32 ov14_021EEC9C(UnkStruct_ov14_boxapp *arg0) {
     u8 py[2];
     u16 v0;
 
-    if (((u32) * (u8 *)((u8 *)arg0 + 0x21) >= 0x1EU) && (ItemIdIsMail(arg0->sys->unk_88C8) == 1)) {
+    if (((u32)arg0->unk21 >= 0x1EU) && (ItemIdIsMail(arg0->sys->unk_88C8) == 1)) {
         v0 = arg0->unk21 - 0x1E;
         GridInputHandler_SetNextInput(arg0->sys->unk_2C, (s32)(u8)v0);
         DpadMenuBox_GetPosition(GridInputHandler_GetDpadBox(arg0->sys->unk_2C, (s32)v0), &py[1], &py[0]);

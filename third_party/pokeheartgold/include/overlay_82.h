@@ -6,6 +6,7 @@
 #include "gf_gfx_planes.h"
 #include "bg_window.h"
 #include "sys_task.h"
+#include "yes_no_prompt.h"
 
 struct BattleHallApp;
 
@@ -42,8 +43,10 @@ void ov82_0223F8E4(struct BattleHallApp *arg0);
 
 void ov82_0223F948(s32 arg0);
 
-SysTask *ov82_0223FDB8(SysTaskFunc callback, void *param, int priority);
+YesNoPrompt *ov82_0223FDB8(enum HeapID heapID);
 
-SysTask *ov82_0223FE18(SysTaskFunc callback, void *param, int priority);
+YesNoResponse ov82_0223FE18(YesNoPrompt *yesNoPrompt);
+struct BattleHallAppSprite;
+void ov82_0223FCB0(struct BattleHallAppSprite *sprite, BOOL draw);
 
 #endif // POKEHEARTGOLD_OVERLAY_82_H

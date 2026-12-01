@@ -3,6 +3,7 @@
 #include "pokeathlon/pokeathlon.h"
 
 #include "overlay_96_ov96hurdle_work.h"
+#include "overlay_96_sprite_res_man.h"
 
 struct PokeathlonCourseData;
 
@@ -14,13 +15,12 @@ u8 ov96_02207BD4(u8 value);
 
 void ov96_021E8228(PokeathlonCourseData *data, u32 index, u32 sub, u32 kind, u32 value);
 
-u32 ov96_021EAF8C(void *obj);
 
 u32 ov96_02207300(Ov96HurdleWork *ctx, u32 dir, u32 param, VecFx32 *prevPos, VecFx32 *pos, VecFx32 *outPos);
 
 int ov96_02207418(PokeathlonCourseData *data, Ov96HurdleRunner *players, VecFx32 *out);
 
-void ov96_022078B0(void *unk564, Ov96HurdleRunner *player, u8 *out);
+s32 ov96_022078B0(Ov96HurdleRing *ring, Ov96HurdleRunner *runner, u8 *out);
 
 void ov96_02205E30(PokeathlonCourseData *data);
 
@@ -212,6 +212,6 @@ void ov96_02205E30(PokeathlonCourseData *data) {
             }
         }
 
-        ov96_022078B0(ctx->slots, player, &ctx->unk_6BC[i]);
+        ov96_022078B0(&ctx->ring, player, &ctx->unk_6BC[i]);
     }
 }

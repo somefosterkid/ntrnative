@@ -2,10 +2,12 @@
 #define POKEHEARTGOLD_FRONTIER_MAP_H
 
 #include "global.h"
+#include "gf_3d_vramman.h"
 #include "sys_task.h"
 #include "constants/heap.h"
 
-void FrontierMap_Free(void *arg0);
+struct FrontierGraphics;
+void FrontierMap_Free(struct FrontierGraphics *graphics);
 
 void FrontierMap_VBlank(void *param);
 
@@ -20,7 +22,7 @@ void FrontierMap_LoadPaletteData(void **param_1);
 
 void ov80_02238FA0(void *arg0);
 
-void ov80_022392DC(enum HeapID arg0);
+GF3DVramMan *ov80_022392DC(enum HeapID arg0);
 
 void ov80_02239384(void *arg0);
 

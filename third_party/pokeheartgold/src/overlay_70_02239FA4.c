@@ -14,6 +14,7 @@ struct GTSApplicationState;
 #include "sprite.h"
 #include "unk_0203A3B0.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "gts_player_data.h"
 
 void ov70_02239CF8(GTSApplicationState *);
 
@@ -31,7 +32,7 @@ void ov70_02239FA4(GTSApplicationState *param_1) {
     GfGfxLoader_GXLoadPalFromOpenNarc(narc, 8, GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_0_OFFSET, 0x60, HEAP_ID_61);
     GfGfxLoader_GXLoadPalFromOpenNarc(narc, 5, GF_PAL_LOCATION_SUB_BG, GF_PAL_SLOT_0_OFFSET, 0x100, HEAP_ID_61);
     LoadFontPal1(GF_PAL_LOCATION_MAIN_BG, GF_PAL_SLOT_13_OFFSET, HEAP_ID_61);
-    uVar1 = Options_GetFrame(*(Options **)((u8 *)param_1->playerData + 0x24));
+    uVar1 = Options_GetFrame(param_1->playerData->options);
     LoadUserFrameGfx2(bgConfig, GF_BG_LYR_MAIN_0, 1, 0xe, (u8)uVar1, HEAP_ID_61);
     LoadUserFrameGfx1(bgConfig, GF_BG_LYR_MAIN_0, 0x1f, 0xb, 0, HEAP_ID_61);
     GfGfxLoader_LoadCharDataFromOpenNarc(narc, 0x14, bgConfig, GF_BG_LYR_MAIN_1, 0, 0xa00, 1, HEAP_ID_61);

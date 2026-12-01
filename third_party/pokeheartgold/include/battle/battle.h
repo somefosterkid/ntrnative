@@ -120,35 +120,35 @@ typedef struct SelfTurnData {
 } SelfTurnData;
 
 typedef struct TrainerAIData {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    s8 movePoints[4]; // higher points = more priority for selection
-    int unk8;
-    u32 aiFlags;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-    u32 unk14; // unused (the m2c BattleContext copies: padding0014); was u8 *, whose 8 host bytes put every later field 8 bytes from those copies
-    u8 unk18[4];
-    u16 moves[BATTLER_MAX][MOVES_MAX];
-    u8 abilities[BATTLER_MAX];
-    u16 heldItems[BATTLER_MAX];
-    u16 unk68[2][4];
-    u32 unk78[8];
-    u8 unk98;
-    u8 unk99[2];
-    u8 battlerIdAttacker;
-    u8 battlerIdTarget;
-    u8 useItem[2];
-    u8 unk9F[2];
-    u16 unkA0[2];
-    u8 unkA4[4];
-    MoveTbl moveData[NUM_MOVES + 1];
-    ItemData *itemData;
-    u16 unk280[4];
-    u16 unk288[4];
+    u8 evalStep;
+    u8 moveSlot;
+    u16 move;
+    s8 moveScore[4]; // higher points = more priority for selection
+    int calcTemp;
+    u32 thinkingMask;
+    u8 stateFlags;
+    u8 thinkingBitShift;
+    u8 padding0012;
+    u8 padding0013;
+    u32 padding0014; // unused (the m2c BattleContext copies: padding0014); was u8 *, whose 8 host bytes put every later field 8 bytes from those copies
+    u8 moveDamageRolls[4];
+    u16 battlerMoves[BATTLER_MAX][MOVES_MAX];
+    u8 battlerAbilities[BATTLER_MAX];
+    u16 battlerHeldItems[BATTLER_MAX];
+    u16 trainerItems[2][4];
+    u32 scriptStackPointer[8];
+    u8 scriptStackSize;
+    u8 trainerItemCounts[2];
+    u8 attacker;
+    u8 defender;
+    u8 usedItemType[2];
+    u8 usedItemCondition[2];
+    u16 usedItem[2];
+    u8 selectedTarget[4];
+    MoveTbl moveTable[NUM_MOVES + 1];
+    ItemData *itemTable;
+    u16 padding1DD0[4];
+    u16 padding1DD8[4];
 } TrainerAIData;
 
 typedef struct MoveFailFlags {
@@ -551,7 +551,7 @@ struct BattleSystem {
     BgConfig *bgConfig;
     Window *window;
     MsgData *msgData;
-    u32 *unk10;
+    MsgData *unk10;
     MessageFormat *msgFormat;
     String *msgBuffer;
     SysTask *unk1C; // the sprite draw task (ov12_02239810); was u32: these 3 are pointers, 8 bytes each on the PC
@@ -570,27 +570,27 @@ struct BattleSystem {
     Party *trainerParty[4];
     SOUND_CHATOT *chatotVoice[4];
     PokepicManager *pokepicManager;
-    u32 *unk8C;
+    struct BattleAnimSystem *unk8C;
     SpriteSystem *spriteRenderer;
     SpriteManager *gfxHandler;
-    u32 *unk98;
-    u32 *unk9C;
+    struct Poketch *unk98;
+    struct CaptureAttempt *unk9C;
     u16 trainerId[4];
     u8 trainerGender[4];
     Trainer trainers[4];
     UnkBattleSystemSub17C unk17C[2]; // Battle Background..?
     BattleInput *battleInput;
     u32 *unk1A0[2];
-    BattleNumberPrinter *hpNumPrinter;
-    BattleNumberPrinter *levelNumPrinter;
+    MessagePrinter *hpNumPrinter;
+    MessagePrinter *levelNumPrinter;
     void *msgIcon;
     Options *options;
-    u32 *unk1B8;
+    struct PalPad *unk1B8;
     void *unk1BC;
     u8 *unk1C0;
     struct TrainerIntroData *unk1C4; // the link intro block (ov12_0223A0D4 / ov12_0223A260 / ov12_0223A3F0)
     void *unk1C8; // related to animations
-    u32 *unk1CC;
+    struct NNSG2dCellTransferState *unk1CC;
     PokemonSpriteData unk1D0[4];
     UnkBattleSystemSub220 unk210;
     GameStats *gameStats;
@@ -616,7 +616,7 @@ struct BattleSystem {
     u8 unk240E_F : 1;
     u8 criticalHpMusic : 2;
     u8 criticalHpMusicDelay : 3;
-    Terrain terrain;
+    BattleTerrain terrain;
     int backgroundId;
     int location;
     u32 battleSpecial;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
 
 #include "constants/heap.h"
 
@@ -9,29 +10,20 @@
 #include "sys_task.h"
 #include "overlay_102_app_021e937c.h"
 
-typedef struct UnkStruct_ov102_021E9694_param1 {
-    void *unk_0;
-    u8 unk_4[0x10];
-    s32 unk_14;
-} UnkStruct_ov102_021E9694_param1;
-
-void ov102_021E94A4(void *arg0);
-
 void ov102_021EA380(void *arg0);
 
-void ov102_021EB1E0(void *arg0);
+void ov102_021EB1E0(struct Ov102App_021EB1E0 *arg0);
 
 s32 ov102_021E937C(void *);
 
-s32 ov102_021EB6C8(void *);
+struct EasyChatCategoriesContext;
+void ov102_021EB6C8(struct EasyChatCategoriesContext *);
 
-s32 ov102_021EBCBC(void *);
 
-SysTask *ov102_021EC240(void *);
 
-void ov102_021E9694(SysTask *param0, UnkStruct_ov102_021E9694_param1 *param1);
+void ov102_021E9694(SysTask *param0, UnkStruct_ov102_021E978C *param1);
 
-void ov102_021E9694(SysTask *param0, UnkStruct_ov102_021E9694_param1 *param1) {
+void ov102_021E9694(SysTask *param0, UnkStruct_ov102_021E978C *param1) {
     s32 v0;
     s32 v3;
     void *ptr;
@@ -47,11 +39,11 @@ void ov102_021E9694(SysTask *param0, UnkStruct_ov102_021E9694_param1 *param1) {
         return;
     case 1:
         if (IsPaletteFadeFinished() != 0) {
-            ov102_021EA380(*(void **)((u8 *)(param1->unk_0) + 0x1E0));
-            ov102_021EB1E0(*(void **)((u8 *)(param1->unk_0) + 0x1E4));
-            ov102_021EB6C8(*(void **)((u8 *)(param1->unk_0) + 0x1E8));
-            ov102_021EBCBC(*(void **)((u8 *)(param1->unk_0) + 0x1EC));
-            ov102_021EC240(*(void **)((u8 *)(param1->unk_0) + 0x1F0));
+            ov102_021EA380(param1->unk_0->unk_1E0);
+            ov102_021EB1E0(param1->unk_0->unk_1E4);
+            ov102_021EB6C8(param1->unk_0->unk_1E8);
+            ov102_021EBCBC(param1->unk_0->unk_1EC);
+            ov102_021EC240(param1->unk_0->unk_1F0);
             ov102_021E937C(param1->unk_0);
             v3 = 0;
             do {

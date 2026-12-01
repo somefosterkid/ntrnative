@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_45_unk_struct_ov66_02234548.h"
+
 #include "constants/heap.h"
 
 #include "field/overlay_01_021FB878.h"
@@ -16,6 +18,7 @@
 #include "overlay_45_unk_struct_ov66_0223177_c_t.h"
 #include "overlay_90_unk_struct_ov70_0225_ca20_t.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
+#include "overlay_49_plaza_api.h"
 
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 
@@ -28,15 +31,8 @@ typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
-typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
 
 typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
-
-typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
-
-typedef struct UnkStruct_ov70_0225CC54_t UnkStruct_ov70_0225CC54;
-
-typedef struct UnkStruct_ov70_02260AD4_t UnkStruct_ov70_02260AD4;
 
 typedef struct UnkStruct_ov70_02269204_t UnkStruct_ov70_02269204;
 
@@ -49,17 +45,6 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov66_02231D38_sub1;
-
-typedef struct {
-    UnkStruct_ov66_02231D38_sub1 unk_00[20];
-    u16 unk_50;
-    u16 unk_52;
-} UnkStruct_ov66_02231D38;
-
 struct UnkStruct_ov66_02231FB0_t {
     u8 unk_00;
     u32 unk_04[3];
@@ -71,21 +56,7 @@ struct UnkStruct_ov66_02231FB0_t {
     struct UnkStruct_ov66_02231FB0_t *unk_30;
 };
 
-typedef struct {
-    Field3dModel unk_00;
-    u32 unk_10;
-} UnkStruct_ov66_02234958;
 
-struct UnkStruct_ov66_02234548_t {
-    GF_2DGfxRawResMan *unk_00;
-    GF_2DGfxRawResMan *unk_04;
-    GF_3DGfxRawResMan *unk_08;
-    BillboardList *unk_0C;
-    UnkStruct_ov66_02234798 *unk_10;
-    u32 unk_14;
-    UnkStruct_ov66_02234958 unk_18;
-    int unk_2C;
-};
 
 typedef struct {
     fx32 unk_00;

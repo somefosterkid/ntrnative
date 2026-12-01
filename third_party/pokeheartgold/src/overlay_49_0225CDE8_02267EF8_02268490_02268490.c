@@ -40,11 +40,7 @@ extern const UnkStruct_ov70_0226E678 ov49_0226A7E0[6];
 
 extern const UnkStruct_ov70_0226E670 ov49_0226A7D8[4];
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void ov49_022686E4(u8 *arg0);
-#else
-void ov49_022686E4();
-#endif
+void ov49_022686E4(u8 *arg0, const GXRgb *arg1);
 
 UnkStruct_ov70_0226C39C *ov49_02268490(u32 heapID, int param1, int param2, int param3);
 
@@ -56,11 +52,7 @@ UnkStruct_ov70_0226C39C *ov49_02268490(u32 heapID, int param1, int param2, int p
     memset(v0, 0, sizeof(UnkStruct_ov70_0226C39C));
 
     ov49_022686C0(&v0->unk_00, &ov49_0226A7E0[param1]);
-#if defined(SDK_PORT) || defined(NONMATCHING)
-    ov49_022686E4((u8 *)(&v0->unk_00));
-#else
-    ov49_022686E4((s32)(&v0->unk_00), &ov49_0226A7D8[param2]);
-#endif
+    ov49_022686E4((u8 *)(&v0->unk_00), &ov49_0226A7D8[param2].unk_00);
 
     for (v1 = 0; v1 < 2; v1++) {
         v0->unk_48[v1] = 60;

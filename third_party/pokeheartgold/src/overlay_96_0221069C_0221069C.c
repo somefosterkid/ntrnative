@@ -60,3 +60,25 @@ void ov96_0221069C(Ov96App_0221040C *arg0) {
         i += 1;
     } while (var_r4 < 4);
 }
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_0221075C(Ov96App_0221040C *app);
+
+void ov96_0221075C(Ov96App_0221040C *app) {
+    s32 i;
+    s32 j;
+    s32 x;
+    s32 y;
+
+    y = 8;
+    for (i = 0; i < 12; i++) {
+        x = (i + 4) * 8;
+        for (j = 0; j < 2; j++) {
+            s32 sign = (j == 0) ? 1 : -1;
+            app->sprites[7 + i * 2 + j] = ov96_022104D8(app->spriteSystem, app->spriteManager, (s16)(0x80 + sign * x), (s16)y, 0x14, 0x40);
+            ManagedSprite_SetPriority(app->sprites[7 + i * 2 + j], 3);
+        }
+        y += 0x10;
+    }
+}
+#endif

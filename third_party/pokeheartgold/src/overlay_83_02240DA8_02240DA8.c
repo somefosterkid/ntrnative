@@ -38,24 +38,24 @@ s32 ov83_02242814(void *, s32);
 
 s32 ov83_02242844(BattleCastleSelfApp *, s32);
 
-s32 ov83_02247568(s32, u16, u16);
+s32 ov83_02247568(BattleCastleAppSprite *, u16, u16);
 
-s32 ov83_022475D4(s32, s32);
+s32 ov83_022475D4(BattleCastleAppSprite *, s32);
 
 void ov83_02240DE0(BattleCastleSelfApp *arg0, u32 arg1, s32 arg2) {
     s32 v1;
     s32 v0;
     s32 v2;
     s32 v3;
-    s32 v4;
+    BattleCastleAppSprite *v4;
 
     if (arg2 == 0) {
-        v4 = *((s32 *)&arg0->cursorSprite);
+        v4 = arg0->cursorSprite;
         v3 = 1;
         v2 = 0;
     } else {
         v3 = 2;
-        v4 = *((s32 *)&arg0->partnerCursorSprite);
+        v4 = arg0->partnerCursorSprite;
         v2 = 0x11;
     }
     if (arg1 >= (u32) arg0->exitSlot) {

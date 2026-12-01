@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 
 #include "heap.h"
+#include "overlay_96_ov96_effect_work.h"
 #include "overlay_96_ov96_icon_work.h"
 #include "sprite.h"
 
@@ -21,12 +22,10 @@ void ov96_021FC5E0(SpriteTemplate *template, Ov96IconWork *work, SpriteResources
     template->heapID = work->heapID;
 }
 
-void *ov96_021FC618(enum HeapID param_1);
+Ov96EffectWork *ov96_021FC618(enum HeapID heapID) {
+    Ov96EffectWork *work;
 
-void *ov96_021FC618(enum HeapID param_1) {
-    void *dest;
-
-    dest = Heap_Alloc(param_1, 0x84);
-    MI_CpuFill8(dest, 0, 0x84);
-    return dest;
+    work = Heap_Alloc(heapID, sizeof(Ov96EffectWork));
+    MI_CpuFill8(work, 0, sizeof(Ov96EffectWork));
+    return work;
 }

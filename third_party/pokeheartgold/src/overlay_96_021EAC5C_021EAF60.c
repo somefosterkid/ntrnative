@@ -7,6 +7,7 @@
 #include "filesystem.h"
 #include "overlay_74_main_menu_util.h"
 #include "sprite.h"
+#include "overlay_96_sprite_res_man.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_41_unk_struct_ov22_0225_a0_e4.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
@@ -102,26 +103,24 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
 void ov22_0225B588(UnkStruct_ov22_0225A0E4 *param0, UnkStruct_ov22_02255CB8 *param1, const UnkStruct_ov22_0225B4E4 *param2, enum HeapID heapID);
 
-void ov96_021EAF6C(UnkStruct_ov22_0225B1BC *param0, BOOL param1);
 
-void ov96_021EAF6C(UnkStruct_ov22_0225B1BC *param0, BOOL param1) {
-    param0->unk_00.unk_1C = param1;
+void ov96_021EAF6C(Ov96SpriteSetElem *param0, BOOL param1) {
+    param0->unk_1C[0] = param1;
 }
 
-void ov96_021EAF70(struct UnkStruct_ov22_0225B1BC_t *arg0, s32 arg1, s32 arg2);
 
-void ov96_021EAF70(struct UnkStruct_ov22_0225B1BC_t *arg0, s32 arg1, s32 arg2) {
-    *((s32 *)&arg0->unk_00.unk_2C) = arg1;
-    *((s32 *)&arg0->unk_00.unk_30) = arg2;
+void ov96_021EAF70(Ov96SpriteSetElem *arg0, s32 arg1, s32 arg2) {
+    arg0->unk_2C[0] = arg1;
+    arg0->unk_2C[1] = arg2;
 }
 
-void ov96_021EB03C(void *param_1, u32 param_2, s32 param_3, u32 *param_4, s32 *param_5);
+void ov96_021EB03C(Ov96SpriteSetElem *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 *param_5);
 
-void ov96_021EAF78(u8 *param_1, u32 param_2, s32 param_3, u32 *param_4, s32 *param_5, u32 *param_6);
+void ov96_021EAF78(Ov96SpriteSetElem *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 *param_5, s32 *param_6);
 
-void ov96_021EAF78(u8 *param_1, u32 param_2, s32 param_3, u32 *param_4, s32 *param_5, u32 *param_6) {
+void ov96_021EAF78(Ov96SpriteSetElem *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 *param_5, s32 *param_6) {
     ov96_021EB03C(param_1, param_2, param_3, param_4, param_5);
-    *param_6 = *(u32 *)(param_1 + 0x30);
+    *param_6 = param_1->unk_2C[1];
     return;
 }
 
@@ -990,10 +989,8 @@ void MapObject_SetMapID(LocalMapObject *mapObj, enum MapHeaderID mapHeaderID);
 
 void MapObject_SetMovementAction(LocalMapObject *mapObj, enum MovementAction movementAction);
 
-int ov96_021EAF8C(const LocalMapObject *mapObj);
-
-int ov96_021EAF8C(const LocalMapObject *mapObj) {
-    return mapObj->previousFacing;
+s32 ov96_021EAF8C(Ov96SpriteSetElem *elem) {
+    return elem->unk_2C[1];
 }
 
 struct AlarmClockData;
@@ -1002,7 +999,6 @@ struct AlarmClockGraphics;
 
 struct Poketch;
 
-struct PoketchAlarmClock;
 
 struct PoketchButtonManager;
 
@@ -1112,24 +1108,8 @@ struct PoketchSystem {
     enum ButtonDir buttonDir;
 };
 
-typedef struct PoketchAlarmClock {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    AlarmClockData clockData;
-    AlarmClockGraphics *graphics;
-    PoketchSystem *poketchSys;
-    Poketch *poketch;
-    PoketchButtonManager *buttonManager;
-    u32 pressedButton;
-    u32 buttonState;
-    RTCTime currentTime;
-    BOOL alwaysFalse;
-    BOOL currentTimeLoaded;
-} PoketchAlarmClock;
+BOOL ov96_021EAF90(Ov96SpriteSetElem *elem);
 
-BOOL ov96_021EAF90(PoketchAlarmClock *appData);
-
-BOOL ov96_021EAF90(PoketchAlarmClock *appData) {
-    return appData->alwaysFalse;
+BOOL ov96_021EAF90(Ov96SpriteSetElem *elem) {
+    return elem->unk_2C[0];
 }

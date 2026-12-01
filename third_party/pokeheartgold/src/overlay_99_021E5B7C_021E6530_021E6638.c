@@ -17,8 +17,9 @@
 #include "overlay_98.h"
 #include "overlay_98_ov98text_sys.h"
 #include "overlay_99.h"
+#include "overlay_99_pokeathlon_course_record.h"
 
-s32 ov99_021E64E0(s32 *, s32);
+void ov99_021E64E0(PokeathlonCourseRecord *, s32);
 
 extern s32 ov99_021E9574;
 
@@ -26,25 +27,25 @@ extern s32 ov99_021E9576;
 
 extern TouchscreenHitbox ov99_021E95BC;
 
-s32 ov99_021E6638(s32 *arg0);
+s32 ov99_021E6638(PokeathlonCourseRecord *arg0);
 
-s32 ov99_021E6638(s32 *arg0) {
+s32 ov99_021E6638(PokeathlonCourseRecord *arg0) {
     s32 sp0;
     ManagedSprite *temp_r0_2;
-    s32 *var_r4;
-    s32 *var_r5;
+    PokeathlonCourseRecord *var_r5;
+    __typeof__(var_r5->selection) *var_r4;
     s32 temp_r2;
     s32 var_r0;
     s32 var_r1;
+    BOOL *p;
     s32 var_r7;
     s8 temp_r0;
     s8 var_r1_2;
     s8 var_r6;
 
     var_r5 = arg0;
-    var_r4 = var_r5;
-    var_r4 = (void *)((u8 *)var_r4 + (0x80));
-    var_r6 = *(s8 *)((u8 *)var_r5 + 0x80);
+    var_r4 = &var_r5->selection;
+    var_r6 = var_r5->selection.cursor;
     sp0 = 0;
     if (2 & gSystem.newKeys) {
         return 1;
@@ -56,30 +57,30 @@ s32 ov99_021E6638(s32 *arg0) {
                 sp0 = 1;
             } else {
                 var_r1 = 0;
-                if ((s32) * (s8 *)var_r4 < var_r7) {
+                if ((s32)var_r4->cursor < var_r7) {
                     var_r1 = 1;
                 }
-                *(s32 *)((u8 *)var_r4 + 4) = var_r1;
-                ManagedSprite_SetAnim(*(ManagedSprite **)((u8 *)var_r5 + 0x18), 9);
-                ManagedSprite_SetAnimateFlag(*(ManagedSprite **)((u8 *)var_r5 + 0x18), 1);
+                var_r4->scrollForward = var_r1;
+                ManagedSprite_SetAnim(var_r5->sprites[0], 9);
+                ManagedSprite_SetAnimateFlag(var_r5->sprites[0], 1);
                 PlaySE(0x5DCU);
             }
-            *(s8 *)var_r4 = (s8)var_r7;
+            var_r4->cursor = (s8)var_r7;
         }
         goto block_20;
     }
     if ((0x10 & gSystem.newAndRepeatedKeys) || (0x80 & gSystem.newAndRepeatedKeys)) {
         if ((s32)var_r6 < 5) {
-            *(s8 *)var_r4 = (s8)(*(s8 *)var_r4 + 1);
-            *(s32 *)((u8 *)var_r4 + 4) = 1;
+            var_r4->cursor = (s8)(var_r4->cursor + 1);
+            var_r4->scrollForward = 1;
             PlaySE(0x5DCU);
         }
         goto block_20;
     }
     if ((0x20 & gSystem.newAndRepeatedKeys) || (0x40 & gSystem.newAndRepeatedKeys)) {
         if ((s32)var_r6 > 0) {
-            *(s8 *)var_r4 = (s8)(*(s8 *)var_r4 - 1);
-            *(s32 *)((u8 *)var_r4 + 4) = 0;
+            var_r4->cursor = (s8)(var_r4->cursor - 1);
+            var_r4->scrollForward = 0;
             PlaySE(0x5DCU);
         }
         goto block_20;
@@ -87,29 +88,29 @@ s32 ov99_021E6638(s32 *arg0) {
     var_r0 = 1;
     if (!(gSystem.newKeys & 1) || (var_r6 != 5)) {
 block_20:
-        var_r1_2 = *(s8 *)var_r4;
+        var_r1_2 = var_r4->cursor;
         if ((s32)var_r1_2 > 5) {
             var_r1_2 = 5;
         } else if ((s32)var_r1_2 < 0) {
             var_r1_2 = 0;
         }
-        *(s8 *)var_r4 = var_r1_2;
-        *(s32 *)((u8 *)var_r5 + 0x88) = (s32) * (s8 *)var_r4;
-        temp_r0 = *(s8 *)var_r4;
+        var_r4->cursor = var_r1_2;
+        var_r5->selection.page = (s32)var_r4->cursor;
+        temp_r0 = var_r4->cursor;
         if (var_r6 != temp_r0) {
             temp_r2 = temp_r0 * 4;
-            ManagedSprite_SetPositionXY(*(ManagedSprite **)((u8 *)var_r5 + 0x18), *(s16 *)(((u8 *)&ov99_021E9574) + temp_r2), *(s16 *)(((u8 *)&ov99_021E9576) + temp_r2));
-            if (*(s8 *)var_r4 == 5) {
-                ManagedSprite_SetAnim(*(ManagedSprite **)((u8 *)var_r5 + 0x18), 0xC);
+            ManagedSprite_SetPositionXY(var_r5->sprites[0], *(s16 *)(((u8 *)&ov99_021E9574) + temp_r2), *(s16 *)(((u8 *)&ov99_021E9576) + temp_r2));
+            if (var_r4->cursor == 5) {
+                ManagedSprite_SetAnim(var_r5->sprites[0], 0xC);
             } else {
-                temp_r0_2 = *(ManagedSprite **)((u8 *)var_r5 + 0x18);
+                temp_r0_2 = var_r5->sprites[0];
                 if (ManagedSprite_GetActiveAnim(temp_r0_2) != 9) {
-                    ManagedSprite_SetAnim(*(ManagedSprite **)((u8 *)var_r5 + 0x18), 8);
+                    ManagedSprite_SetAnim(var_r5->sprites[0], 8);
                 }
-                if ((var_r6 != 5) || (*(s8 *)var_r4 != 4)) {
+                if ((var_r6 != 5) || (var_r4->cursor != 4)) {
                     ov99_021E64E0(var_r5, 0);
-                    var_r5 = (void *)((u8 *)var_r5 + (0x90));
-                    *var_r5 = 1;
+                    p = &var_r5->selection.pageChanged;
+                    *p = 1;
                 }
             }
         }

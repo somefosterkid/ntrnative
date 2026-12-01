@@ -36,7 +36,7 @@ int ov112_021EAC5C(Ov112PokewalkerApp *work) {
     switch (state[1]) {
     case 0:
         work->unk_4 = 3;
-        work->unk_1D77C = 0;
+        work->link.unk_18 = 0;
         work->unk_10 = 0;
         ov112_021E9C10(work, 3);
         ov112_021E9A78(work, 1);
@@ -45,7 +45,7 @@ int ov112_021EAC5C(Ov112PokewalkerApp *work) {
         sub_020326A4(work->pokewalker, 0, 0);
         return 4;
     case 1:
-        work->unk_1D77C = 0;
+        work->link.unk_18 = 0;
         work->unk_10 = 0;
         ov112_021E9C10(work, 3);
         ov112_021E9A78(work, 7);

@@ -27,7 +27,8 @@
  *   C_NEW        a list of KEY marked new (VC_IP_NEW: vc_ip_windows): not drawn before its keyframe, as without Smooth motion (info: err = what
  *                drawing it at KEY's place would have been off, |ref|; vis 0)
  *   C_BLINK      a C_NEW list whose key vanished (C_VANISH) where ref puts it in the pair before: a list the game draws every other
- *                keyframe would be drawn only at its keyframes (err = its size, in every in-between)
+ *                keyframe would be drawn only at its keyframes (err = its size, in every in-between). One kept there (C_KEPT, C_EDGE
+ *                leaving) was drawn until KEY: on the screen as long as without Smooth motion, no blink
  *   C_KEPT       a list of OLD with no partner drawn until KEY (vc_ip_windows' gone), as without Smooth motion (info: err = the motion it is
  *                drawn with, px; vis 0); C_VANISH is then the rest
  *   C_EDGE       a list with no partner that vc_ip_windows moves by the projection: one of KEY entering the screen (blended toward
@@ -38,7 +39,7 @@
  * Output: with --events one line per event (`EV class frame oldframe list key n cx cy size err vis120 vis60 info`), then `STAT ...` and one
  * `SUM class count vis>=1 vis>=3 maxvis120 frame list` per class.
  * --oracle adds the list identity of docs/interp-sweep.md (the comment before orc_pair) and its classes: O_DISAGREE, O_MISSED, V_NONE,
- * V_TWICE, V_STALE, P_NONE, P_TWICE, P_CROSS (the table there), an `ORACLE` line, `OA` lines (each A_ event judged right / wrong /
+ * V_TWICE, V_STALE, P_NONE, P_TWICE, P_CROSS, V_JUMP (the table there), an `ORACLE` line, `OA` lines (each A_ event judged right / wrong /
  * unknown by it) and with --pairs `ORC` lines; --orcdump FRAME prints the oracle's view of the pair whose KEY is FRAME. Without it the
  * output is the same as before. */
 #include "vc_shared.h"
@@ -196,12 +197,12 @@ static double median(double *v, int n) {
 }
 
 enum { A_MISPAIR, A_OFFMOTION, B_TEXSTEP, B_TEXSCROLL, B_HELD, B_HELDRUN, B_WRAP, C_MISSED, C_APPEAR, C_VANISH, C_NEW, C_BLINK, C_KEPT, C_EDGE, E_SPEED, E_CUT,
-       AL_MISPAIR, AL_OFFMOTION, O_DISAGREE, O_MISSED, V_NONE, V_TWICE, V_STALE, P_NONE, P_TWICE, P_CROSS, NCLS }; /* (AL_, O_, V_, P_: --oracle only) */
+       AL_MISPAIR, AL_OFFMOTION, O_DISAGREE, O_MISSED, V_NONE, V_TWICE, V_STALE, P_NONE, P_TWICE, P_CROSS, V_JUMP, NCLS }; /* (AL_, O_, V_, P_: --oracle only) */
 static const char *cls_name[NCLS] = {"A_MISPAIR", "A_OFFMOTION", "B_TEXSTEP", "B_TEXSCROLL", "B_HELD", "B_HELDRUN", "B_WRAP", "C_MISSED",
                                      "C_APPEAR",  "C_VANISH",    "C_NEW",     "C_BLINK",     "C_KEPT",   "C_EDGE",  "E_SPEED", "E_CUT",
                                      "AL_MISPAIR", "AL_OFFMOTION",
                                      "O_DISAGREE", "O_MISSED",   "V_NONE",    "V_TWICE",     "V_STALE",
-                                     "P_NONE",    "P_TWICE",     "P_CROSS"};
+                                     "P_NONE",    "P_TWICE",     "P_CROSS",     "V_JUMP"};
 typedef struct Gone { u32 key; double cx, cy; } Gone; /* a C_VANISH list of the pair before: its key and place in that pair's OLD */
 static Gone *gone[2];
 static int ngone[2], capgone;
@@ -289,7 +290,8 @@ static double aff_dist(const Aff *x, const Aff *y, double *dt) { /* the largest 
   *dt = t;
   return da;
 }
-typedef struct OBin { u32 h; int proj, votes, last, uniq, pairs; Aff d; } OBin; /* uniq: votes of signatures unique in both frames */
+typedef struct OBin { u32 h; int proj, votes, last, uniq, pairs; Aff d; int cam; } OBin; /* uniq: votes of signatures unique in both
+  * frames; cam: step 2's camera test (orc_cam_explains), 0 not made, 1 the camera's motion explains its pairs, 2 not */
 /* step 2's order (p23_interp.c bin_better): votes, then votes of signatures unique in both frames, then the candidate pairs it explains
  * (a grid of copies: the true D maps every copy, one step over a row fewer), then the smaller translation, then the hash */
 static int obin_better(const OBin *p, const OBin *q) {
@@ -301,7 +303,8 @@ static int obin_better(const OBin *p, const OBin *q) {
   if (tp != tq) return tp < tq;
   return p->h < q->h;
 }
-typedef struct OCand { int i, j, d, g; } OCand; /* a candidate pair, the chosen D it fits (-1 none), its signature's group */
+typedef struct OCand { int i, j, d, g; u32 h; int u; } OCand; /* a candidate pair, the chosen D it fits (-1 none), its signature's group,
+                                                             * its D's bin and whether the signature is drawn once in each frame */
 static int ocand_cmp(const void *x, const void *y) {
   const OCand *a = (const OCand *)x, *b = (const OCand *)y;
   if ((a->d < 0) != (b->d < 0)) return a->d < 0 ? 1 : -1;
@@ -330,7 +333,7 @@ static int orc_plaus(const OBin *ch, int nch, const Aff *d) {
   return aff_dist(&one, d, &dt) <= ORC_QA && dt <= ORC_QT ? nch : -1;
 }
 static struct {
-  unsigned long long cls[NOCLS], gone, far, wfar, ds, disagree, missed, ptp, pfp, twod;
+  unsigned long long cls[NOCLS], gone, far, wfar, ds, disagree, missed, ptp, pfp, twod, camskip; /* camskip: Ds step 2's camera test left */
   double rmax, tmax;
 } ost;
 /* the tags (docs/interp-sweep.md M3) when both frames have some: every tagged list with vertices is decided (dk / dob = 1); KEY's list
@@ -366,6 +369,21 @@ static int orc_tags(const VC_IpRec *k, const VC_IpRec *o, int *tko, int *tok, u8
  * list has two plausible candidates, even through one motion, is left (HeartGold's grass over a sprite's feet: the sprite's shape at its
  * place, another palette).
  * dk / dob: the lists the tags decide (orc_tags): they vote in step 2 and no step pairs them. */
+/* step 2's camera test: 1 when every candidate pair (of a signature drawn once in each frame) of bin h is a list leaving and another
+ * entering as the camera moves (cam: KEY's camera space to OLD's): the camera's motion takes the OLD list off KEY's view and brings the
+ * KEY list from off OLD's (vc_ip_moved_off); 0 when one is not, or when not every one of its uniq such pairs is tested (a pair the tags
+ * decide is one thing that moved by D: cand leaves it out) */
+static int orc_cam_explains(const VC_IpRec *k, const VC_IpRec *o, const Aff *cam, const OCand *cand, int ncand, u32 h, int uniq) {
+  Aff icam;
+  if (!aff_inv(cam, &icam)) return 0;
+  int n = 0;
+  for (int c = 0; c < ncand; c++) {
+    if (!cand[c].u || cand[c].h != h) continue;
+    if (!vc_ip_moved_off(k, &k->l[cand[c].i], o, cam->a, cam->t) || !vc_ip_moved_off(o, &o->l[cand[c].j], k, icam.a, icam.t)) return 0;
+    n++;
+  }
+  return n > 0 && n == uniq;
+}
 static int orc_pair(const VC_IpRec *k, const VC_IpRec *o, int *ko, int *ok_o, u8 *cls, int tier, OBin *ch, int *pnch, const u8 *dk,
                     const u8 *dob) {
   int nk = (int)k->nl, no = (int)o->nl;
@@ -435,24 +453,38 @@ static int orc_pair(const VC_IpRec *k, const VC_IpRec *o, int *ko, int *ok_o, u8
           }
           u32 p = h & (u32)(capb - 1);
           while (bin[p].votes && bin[p].h != h) p = (p + 1) & (u32)(capb - 1);
-          if (!bin[p].votes) bin[p] = (OBin){h, k->l[i].proj, 0, 0, 0, 0, cd[ncand]}, nb++;
+          if (!bin[p].votes) bin[p] = (OBin){h, k->l[i].proj, 0, 0, 0, 0, cd[ncand], 0}, nb++;
           bin[p].pairs++;
           if (bin[p].last != gid) bin[p].votes++, bin[p].last = gid;
           if (ge - g == 1 && xe - x == 1) bin[p].uniq++;
-          if (!dk[i] && !dob[j]) cand[ncand++] = (OCand){i, j, -1, gid};
+          if (!dk[i] && !dob[j]) cand[ncand++] = (OCand){i, j, -1, gid, h, ge - g == 1 && xe - x == 1};
         }
     g = ge;
     x = xe;
   }
   /* step 2: the chosen Ds: per projection the most voted (the camera's), then every other bin that two signatures unique in both
    * frames voted for (a rigid group with two anchors: copies alone, a shadow and its twin, vote as much for swapping places as for
-   * standing still, and one lone coincidence is enough to make such a D), by votes */
+   * standing still, and one lone coincidence is enough to make such a D), by votes, unless the camera's motion explains its pairs as
+   * lists leaving and entering the view (orc_cam_explains; 2026-11-27, Striaton City at Run 4x: a house of two materials culled at the
+   * right edge and its twin drawn at the bottom in the same keyframe made its own group, and the jump rule below let the swap be a
+   * pair; p23_interp.c rule 2) */
   int nch = tier ? *pnch : 0, capch = 64;
   while (!tier) {
     int best = -1;
     for (int q = 0; q < capb; q++) {
       if (bin[q].votes < 2 || bin[q].last < 0) continue;
       if (nch && bin[q].uniq < 2) continue;
+      if (nch && bin[q].cam != 2) {
+        int fit = 0; /* (a D a chosen one fits: no test) */
+        for (int c = 0; c < nch && !fit; c++) {
+          double dt, da = aff_dist(&ch[c].d, &bin[q].d, &dt);
+          fit = da <= ORC_QA && dt <= ORC_QT;
+        }
+        if (!fit) {
+          if (!bin[q].cam) bin[q].cam = orc_cam_explains(k, o, &ch[0].d, cand, ncand, bin[q].h, bin[q].uniq) ? 1 : 2, ost.camskip += bin[q].cam == 1;
+          if (bin[q].cam == 1) continue;
+        }
+      }
       if (best < 0 || obin_better(&bin[q], &bin[best])) best = q;
     }
     if (best < 0 || nch == capch) break;
@@ -741,6 +773,7 @@ int main(int argc, char **argv) {
       OBin och[64];
       int nds = 0;
       const int tagged = key.ntag && old.ntag, ntp = orc_tags(&key, &old, tko, tok, tdk, tdo);
+      const unsigned long long skip0 = ost.camskip;
       orc_pair(&key, &old, ko, oko, ocls, 0, och, &nds, tdk, tdo);
       orc_pair(&key, &old, ko, oko, ocls, 1, och, &nds, tdk, tdo);
       for (u32 i = 0; i < key.nl; i++)
@@ -765,6 +798,7 @@ int main(int argc, char **argv) {
         printf("ORC %u %u uniq %d static %d moved %d ambig %d new %d empty %d gone %d ds %d", kf, of, oc[O_UNIQ], oc[O_STATIC], oc[O_MOVED],
                oc[O_AMBIG], oc[O_NEW], oc[O_EMPTY], gone_o, nds);
       if (pairlog && tagged) printf(" tag %d", ntp);
+      if (pairlog && ost.camskip > skip0) printf(" camskip %llu", ost.camskip - skip0);
       if (pairlog) printf("\n");
     }
     const double t2 = timing ? now_us() : 0;
@@ -1052,6 +1086,18 @@ int main(int argc, char **argv) {
             ost.disagree++;
             snprintf(info, sizeof info, "live=%d its=%d ocls=%s", map[i], oko[map[i]], ocls_name[ocls[i]]);
             ev(O_DISAGREE, kf, (int)i, &key.l[i], &bk[i], hypot(bk[i].cx - bk[oko[map[i]]].cx, bk[i].cy - bk[oko[map[i]]].cy), info);
+          } else if (map[i] >= 0 && oko[map[i]] < 0 && bk[i].front && bo[map[i]].front && (bk[i].vis || bo[map[i]].vis)) {
+            /* V_JUMP: a live pair of two lists the oracle pairs with nothing (KEY's new, OLD's gone), more than LIMIT px off the camera's
+             * motion there: the in-betweens draw one thing gliding into another (2026-11-27, Striaton City at Run 4x: a house culled at
+             * the right edge and its twin 14 tiles away drawn in the same keyframe, the house drawn halfway, mid-screen) */
+            double rx, ry, ox, oy;
+            REF(bk[i].cx, bk[i].cy, (int)i, rx, ry);
+            motion_c(&key, &key.l[i], &old, &old.l[map[i]], &ox, &oy);
+            const double off = hypot(ox - rx, oy - ry);
+            if (off > LIMIT) {
+              snprintf(info, sizeof info, "live=%d ocls=%s off=%.1f ref=%.1f,%.1f", map[i], ocls_name[ocls[i]], off, rx, ry);
+              ev(V_JUMP, kf, (int)i, &key.l[i], &bk[i], off, info);
+            }
           }
           continue;
         }
@@ -1217,6 +1263,10 @@ int main(int argc, char **argv) {
         v120f = sv120;
         v60f = sv60;
       }
+      /* only a vanished list can blink: a kept one was drawn until KEY, so a list the game draws every other keyframe (HG/SS's
+       * translucent splash under the player in shallow water) or a run of sparks whose keys cycle (Gen 5's battles) is on the screen
+       * as long as without Smooth motion */
+      if (kept[j]) continue;
       if (ngone[1] == capgone) {
         capgone = capgone * 2 + 64;
         gone[0] = (Gone *)realloc(gone[0], sizeof(Gone) * (size_t)capgone);
@@ -1284,8 +1334,9 @@ int main(int argc, char **argv) {
       if (c != O_TAG || otagged) printf(" %s %llu", ocls_name[c], ost.cls[c]);
     if (otagged) printf(" tagpairs %llu", otagged);
     printf(" twod %llu", ost.twod);
-    printf(" gone %llu wfar %llu far %llu ds_per_pair %.1f disagree %llu missed %llu dres_rot %.1f dres_trans %.1f proxy_tp %llu proxy_fp %llu\n", ost.gone,
-           ost.wfar, ost.far, npair + ncut ? (double)ost.ds / (double)(npair + ncut) : 0, ost.disagree, ost.missed, ost.rmax, ost.tmax, ost.ptp, ost.pfp);
+    printf(" gone %llu wfar %llu far %llu ds_per_pair %.1f disagree %llu missed %llu dres_rot %.1f dres_trans %.1f proxy_tp %llu proxy_fp %llu camskip %llu\n", ost.gone,
+           ost.wfar, ost.far, npair + ncut ? (double)ost.ds / (double)(npair + ncut) : 0, ost.disagree, ost.missed, ost.rmax, ost.tmax, ost.ptp, ost.pfp,
+           ost.camskip);
     for (int w = 0; w < NHOW; w++)
       printf("ORACLEP %s pairs %llu right %llu wrong %llu unknown %llu useen %llu uoff %llu oracle %llu\n", wname[w], wp[w][0], wp[w][1], wp[w][2],
              wp[w][3], wp[w][4], wp[w][5], wp[w][6]);

@@ -33,25 +33,6 @@ struct UnkStruct_02012744_t;
 
 struct Window;
 
-typedef struct {
-    int unk_00;
-    int unk_04[5];
-    int unk_18;
-    String *unk_1C;
-    Options *options;
-    int unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
-} UnkStruct_02089438;
-
-typedef struct CharTransferAllocation {
-    u32 size;
-    u32 offset;
-    u16 vramType;
-    u16 atEnd;
-} CharTransferAllocation;
-
 typedef union {
     struct {
         u8 top;
@@ -69,43 +50,6 @@ typedef union {
 } TouchScreenRect, TouchScreenHitTable;
 
 typedef struct TouchScreenActions TouchScreenActions;
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    BgConfig *unk_0C;
-    PaletteData *unk_10;
-    TouchScreenActions *unk_14;
-    TouchScreenRect unk_18[28];
-    BOOL unk_88;
-    UnkStruct_02012744 *unk_8C;
-    FontOAM *unk_90[2];
-    CharTransferAllocation unk_98[2];
-    Window unk_B0;
-} UnkStruct_02089688_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-} UnkStruct_02089688_sub2;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-} UnkStruct_0208AF44_sub1;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    BOOL unk_08;
-    ManagedSprite *unk_0C;
-    TouchScreenRect *unk_10;
-    UnkStruct_0208AF44_sub1 unk_14;
-} UnkStruct_0208AF44;
 
 void sub_02085808(UnkStruct_02089688 *param0, int param1);
 

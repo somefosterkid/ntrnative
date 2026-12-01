@@ -48,7 +48,7 @@ u16 sub_02031108(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex
 void ov80_02232E9C(BattleCastle *castle);
 void ov80_02232EE0(BattleCastle *castle);
 
-SysTask *ov80_02237E30(SysTaskFunc callback, void *param, u32 priority);
+void ov80_02237E30(BattleCastle *battleCastle);
 
 u16 ov80_02232E68(BattleCastle *castle, u8 trainerSlot) {
     UnkStruct_ov80_022324C4_02232E68_2CEC trainer;
@@ -78,6 +78,6 @@ void ov80_02232EE0(BattleCastle *castle) {
     ov80_02232B58(castle, 0);
 }
 
-SysTask *ov80_02232F00(SysTaskFunc callback, void *param, int priority) {
-    return ov80_02237E30(callback, param, priority);
+void ov80_02232F00(BattleCastle *battleCastle) {
+    ov80_02237E30(battleCastle);
 }

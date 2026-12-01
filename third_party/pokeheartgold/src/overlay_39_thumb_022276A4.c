@@ -26,22 +26,20 @@ s32 ov39_022276E0(void *arg0) {
     return 1;
 }
 
-s32 ov39_02227720(void *arg0, s32 arg1, s32 arg2) {
+s32 ov39_02227720(void *arg0, u64 arg1) {
     if (ov39_02227DB8(arg0) == 0) {
         return 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x3AC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x3B0) = arg2;
+    *(u64 *)((u8 *)arg0 + 0x3AC) = arg1;
     *(s32 *)((u8 *)arg0 + 0x3E8) = 0x59DA;
     return 1;
 }
 
-s32 ov39_0222774C(void *arg0, s32 arg1, s32 arg2) {
+s32 ov39_0222774C(void *arg0, u64 arg1) {
     if (ov39_02227DB8(arg0) == 0) {
         return 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x3AC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x3B0) = arg2;
+    *(u64 *)((u8 *)arg0 + 0x3AC) = arg1;
     *(s32 *)((u8 *)arg0 + 0x3E8) = 0x59DB;
     return 1;
 }

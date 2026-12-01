@@ -868,7 +868,7 @@ typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 typedef struct BerryPatchManager BerryPatchManager;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
-BOOL ov07_0221FB78(FieldSystem *fieldSystem, TVEpisode *episode);
+BOOL ov07_0221FB78(BattleAnimSystem *system, int battlerRole);
 
 enum BgNarcMemberType {
     BG_NARC_MEMBER_NCGR = 0,
@@ -969,7 +969,7 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL ov07_0221FB78(FieldSystem *fieldSystem, TVEpisode *episode) {
+BOOL ov07_0221FB78(BattleAnimSystem *system, int battlerRole) {
     return 0;
 }
 

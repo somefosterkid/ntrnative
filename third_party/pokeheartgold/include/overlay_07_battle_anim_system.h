@@ -1,6 +1,7 @@
 #ifndef POKEHEARTGOLD_OVERLAY_07_BATTLE_ANIM_SYSTEM_H
 #define POKEHEARTGOLD_OVERLAY_07_BATTLE_ANIM_SYSTEM_H
 
+#include "constants/heap.h"
 #include "filesystem_files_def.h"
 #include "managed_sprite_template.h"
 
@@ -26,7 +27,7 @@ typedef struct BattleAnimPokemonDrawContext {
 } BattleAnimPokemonDrawContext;
 
 typedef struct BattleAnimSystem {
-    u32 heapID;
+    enum HeapID heapID;
     u32 moveArcID;
     BOOL isContest;
     BOOL isActive;
@@ -34,7 +35,7 @@ typedef struct BattleAnimSystem {
     void *scriptData;
     u32 *scriptPtr;
     u32 *callStack[3];
-    struct { u32 *startPos; u8 curIteration; u8 maxIterations; u8 unk_8_pad[0x2]; BOOL isActive; } loopStack[3];
+    struct { u32 *startPos; u8 curIteration; u8 maxIterations; BOOL isActive; } loopStack[3];
     BattleAnimPokemonDrawContext pokemonSpriteDrawContexts[2];
     u8 cameraProjections[16];
     u8 particleSystemCameraFlip[16];
@@ -68,5 +69,12 @@ typedef struct BattleAnimSystem {
 } BattleAnimSystem;
 
 // sizeof(BattleAnimSystem) == 0x1c8
+
+typedef struct BattleAnimBrightnessTask {
+    BattleAnimSystem *ctx;
+    u32 stepCount : 8;
+    u32 done : 1;
+    u32 unk4_9 : 23;
+} BattleAnimBrightnessTask;
 
 #endif // POKEHEARTGOLD_OVERLAY_07_BATTLE_ANIM_SYSTEM_H

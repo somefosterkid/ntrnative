@@ -3,10 +3,44 @@
 #include "overlay_manager.h"
 
 extern char sub_02087B10[];
+extern char sub_02087B1C[];
+extern char sub_02087B28[];
+extern char sub_02087B34[];
+extern char sub_02087B40[];
+extern char sub_02087B4C[];
+extern char sub_02087B58[];
 extern char sub_02087B64[];
 extern char sub_02087BAC[];
 extern const OverlayManagerTemplate _02102830;
+extern const OverlayManagerTemplate *const _02110594[7];
+extern const struct OverlayManagerTemplate _02102890;
+extern const struct OverlayManagerTemplate _02102880;
+extern const struct OverlayManagerTemplate _02102870;
+extern const struct OverlayManagerTemplate _02102860;
+extern const struct OverlayManagerTemplate _02102850;
+extern const struct OverlayManagerTemplate _02102840;
+
+/* _02110594: asm unk_02087A78.s data+0x0 (28 bytes) */
+const OverlayManagerTemplate *const _02110594[7] = { (const struct OverlayManagerTemplate *)&_02102830, (const struct OverlayManagerTemplate *)&_02102890, (const struct OverlayManagerTemplate *)&_02102880, (const struct OverlayManagerTemplate *)&_02102870, (const struct OverlayManagerTemplate *)&_02102860, (const struct OverlayManagerTemplate *)&_02102850, (const struct OverlayManagerTemplate *)&_02102840 };
 
 /* _02102830: asm unk_02087A78.s rodata+0x0 (16 bytes) */
 const OverlayManagerTemplate _02102830 = { (OverlayFunction)&sub_02087B10, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102840: asm unk_02087A78.s rodata+0x10 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102840 = { (OverlayFunction)&sub_02087B58, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102850: asm unk_02087A78.s rodata+0x20 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102850 = { (OverlayFunction)&sub_02087B4C, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102860: asm unk_02087A78.s rodata+0x30 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102860 = { (OverlayFunction)&sub_02087B40, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102870: asm unk_02087A78.s rodata+0x40 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102870 = { (OverlayFunction)&sub_02087B34, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102880: asm unk_02087A78.s rodata+0x50 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102880 = { (OverlayFunction)&sub_02087B28, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
+
+/* _02102890: asm unk_02087A78.s rodata+0x60 (16 bytes) [typed through a pointer] */
+const struct OverlayManagerTemplate _02102890 = { (OverlayFunction)&sub_02087B1C, (OverlayFunction)&sub_02087B64, (OverlayFunction)&sub_02087BAC, 4294967295 };
 

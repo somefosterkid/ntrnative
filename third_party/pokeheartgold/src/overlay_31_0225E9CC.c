@@ -14,10 +14,11 @@
 #include "render_window.h"
 #include "text.h"
 
-String *ov31_0225E9CC(MartData *param_1, MsgData *param_2, u32 param_3, s32 param_4);
+String *ov31_0225E9CC(MartData *param_1, MsgData *param_2);
 String *ov31_0225E95C(MartData *, MsgData *);
 
-String *ov31_0225E9CC(MartData *param_1, MsgData *param_2, u32 param_3, s32 param_4) {
+String *ov31_0225E9CC(MartData *param_1, MsgData *param_2) {
+    s32 param_4;
     u8 cVar1;
 
     cVar1 = param_1->martType;

@@ -1,17 +1,16 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
+#include "overlay_102_easy_chat_app.h"
 #include "simple3dmodel.h"
 struct EasyChatCategoriesContext;
 
 #include "bg_window.h"
 #include "overlay_102_easy_chat_categories_context.h"
-#include "overlay_85_ov109_021D0F70.h"
 
-u8 ov102_021E8F7C(void *);
 
 void ov102_021EBBD0(struct EasyChatCategoriesContext *arg0);
 
-void ov102_021EC2EC(fx32 *param0, fx32 param1);
-void ov102_021EBC28(UnkStruct_ov109_021D2AE4 *param0, fx32 param1);
+BOOL ov102_021EBC28(EasyChatCategoriesContext *param0);
 
 void ov102_021EBBD0(EasyChatCategoriesContext *arg0) {
     s32 val;
@@ -24,7 +23,6 @@ void ov102_021EBBD0(EasyChatCategoriesContext *arg0) {
     BgSetPosTextAndCommit(arg0->bgConfig, 1U, BG_POS_OP_SET_ROT, val);
 }
 
-s32 ov102_021EC298(void *, BgConfig *, s32, s32, s32, s32);
 
 void ov102_021EBBF4(EasyChatCategoriesContext *arg0);
 
@@ -39,6 +37,6 @@ void ov102_021EBBF4(EasyChatCategoriesContext *arg0) {
     ov102_021EC298(&arg0->unk_3C, arg0->bgConfig, 1, 0, v0, 0x10);
 }
 
-void ov102_021EBC28(UnkStruct_ov109_021D2AE4 *param0, fx32 param1) {
-    ov102_021EC2EC(&param0->unk_3C, param1);
+BOOL ov102_021EBC28(EasyChatCategoriesContext *param0) {
+    return ov102_021EC2EC(&param0->unk_3C);
 }

@@ -14,6 +14,10 @@ struct BattleFrontier;
 struct FrontierMenuManager;
 struct Menu;
 
+typedef struct UnkStruct_ov104_0222E8C8 {
+    u16 unk_00[8];
+} UnkStruct_ov104_0222E8C8;
+
 // The object FrontierScriptContext::frontierSystem really points at (DS size 0xBC).
 // "FrontierSystem" in frontier_system.h is a 0x48-byte stand-in for its head; never
 // index it as an array (param[1].unk4 + N) and never use raw +0xNN offsets on it:
@@ -21,7 +25,7 @@ struct Menu;
 typedef struct FrontierScriptManager {
     struct BattleFrontier *frontier; // 0x00
     FrontierScriptContext *ctx[8]; // 0x04
-    u16 unk_24[8]; // 0x24
+    UnkStruct_ov104_0222E8C8 unk_24; // 0x24
     enum HeapID heapID; // 0x34
     u8 unk_38; // 0x38
     u8 unk_39; // 0x39

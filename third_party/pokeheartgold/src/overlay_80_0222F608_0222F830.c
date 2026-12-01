@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "unk_02096910.h"
 #include "overlay_80_battle_factory.h"
@@ -194,7 +195,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -519,6 +520,7 @@ struct FrontierScriptManager {
     UnkStruct_ov104_0222E8C8 unk_24;
     enum HeapID heapID;
     u8 unk_38;
+    u8 unk_39;
     MsgData *msgLoader;
     u8 *script;
     MessageFormat *strTemplate;

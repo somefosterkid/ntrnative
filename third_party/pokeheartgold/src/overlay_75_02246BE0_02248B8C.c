@@ -89,7 +89,7 @@ s32 ov75_02248C84(void *arg0) {
         *((s32 *)&((UnkStruct_ov98_02247704 *)arg0)->unk_94) = (s32)(*((s32 *)&((UnkStruct_ov98_02247704 *)arg0)->unk_94) + 1);
         break;
     case 1:
-        *((YesNoPrompt **)&((UnkStruct_ov98_02247704 *)arg0)->unk_88) = ov75_02247890(*(void **)((u8 *)arg0 + 4), 0x234, 0);
+        *((YesNoPrompt **)&((UnkStruct_ov98_02247704 *)arg0)->unk_88) = ov75_02247890(((UnkStruct_ov98_02247704 *)arg0)->unk_04, 0x234, 0);
         *((s32 *)&((UnkStruct_ov98_02247704 *)arg0)->unk_94) = (s32)(*((s32 *)&((UnkStruct_ov98_02247704 *)arg0)->unk_94) + 1);
         break;
     case 2:

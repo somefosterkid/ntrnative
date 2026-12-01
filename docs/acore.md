@@ -735,6 +735,12 @@ the music out of that stretch:
   stays in real time. The bus is split at S > 1 and also while the game runs unpaced at Speed 1 (`SIM_FastForwarding`: Space held,
   Frame rate Unlimited; frames then go straight from `RingPush` to `RingOutM`). S changes and the split toggling go through
   StDisengage/StEngage, the tail played with the music added. Backends without a bus (Sound=libntr) keep sp77's tempo division.
+- No-output mode (rpf1 11-28): BWPORT_ACORE_SKIP=1 (tools/route.py sets it; 0 or empty = off) makes the core advance the channels' timers,
+  start delays, positions, busy bits and one-shot ends and the capture units' buffer positions (ac_ch_skip, hw_block) without
+  fetching, decoding or mixing a sample: silence goes out, the capture units record zeros. What the game can read is unchanged
+  (tests/t21_skip.c compares it with the full run, channel by channel and as a core); nothing of the sound is right afterwards.
+  It was about half of a Gen 4 / 5 leg's game thread (the games' reverb keeps a capture unit running, which also took hw_block's
+  block path away: a sample at a time).
 - Switches for measuring: BWPORT_MUSICBUS=off (no bus: main's tempo division, music still tagged), BWPORT_ACORE_SOLO=music|rest
   (mutes the other channels' share of the mix; they still run), BWPORT_AUDIO_WAV (the output after the stretch, the frames the
   ring takes, 32728 Hz), BWPORT_SNDLOG=1 (each sequence start, with its slot, NitroSystem player and the WAV frame it started at:
@@ -795,3 +801,50 @@ the saves reach (no real fanfare could be started from a save cheaply); 1 s of i
   cuts each file at the N-th start on the NitroSystem player (BWPORT_SNDLOG's `wav` field) and runs `an84.py` (numpy; waveform
   correlation, spectra, envelope, tempo (an77), decay) on each speed against 1x; `ev.py` pairs SE events by start time, `sc.py`
   checks live changes against the 1x music. All of them are in port/acore/tools/bus/ (an77.py is sp77's tempo analysis, walk.py the key-script maker).
+
+### Music speed in Black's battles (2026-11-27; report: the music speeds up in the battle intro and in moves, also with Music at normal speed on; HG fine)
+Not reproduced, so nothing was changed in the sound path. `BWPORT_TICKLOG=1` (port/bridge/acore_bridge.c, p09_player.c; script port/acore/tools/bus/tl_battle.sh, play tools/plays/black/snd1-battle) logs once a wall second the sequencer
+ticks each driver slot ran per bus domain (j joined, m frame clock, f music clock) and a `seqlog:` line per sequence start with its bus class. Route 1 wild battle (V-blank 1757), real-time, Sound=acore:
+the battle BGM (slot 10, nns-player 0, bank 02153e00) ran 157-160 ticks per wall second throughout at Battle speed 1 (every second of the battle) and at Battle speed 4 (split: all of it in the music domain f, or j in the join
+seconds); the jingles started on player 0 afterwards (slots 8, 13, 2; same or ME bank) are tagged music too; every SE (nns-player 1-4, other banks) is tagged SE and runs 4x faster in wall time at Battle speed 4, as designed.
+WAV (SOLO=music) of the first 5 s of the battle BGM, Battle speed 4 against 1: tempo ratio 1.000, envelope correlation 0.88; Game speed 3 against 1: ratio 1.000, 0.99. So acore's flags and clocks are right for Black's
+wild-battle BGM; if the speed-up is still heard, the place left is the output (libntr sim_audio: MusNeed / RingOutM / the ring's rate controller on a real device, the dummy driver is exact) or a battle kind not run here (trainer, N).
+
+### The output path at Battle speed / Game speed > 1 with an exactly clocked device (2026-11-27, follow-up)
+Still not reproduced: with a device on an exact clock the music bus plays one music frame per frame the device takes, at every speed.
+- Counters: `BWPORT_AUDIORATE=1` (sim_audio.cpp) prints once a wall second (CLOCK_MONOTONIC) `audiorate: ticks T waits W ahead A` (frame ticks,
+  WaitPump steps, sound clock minus frame clock in samples) and `audiorate: dt .. S .. split .. push P in I out O dev D (RATE Hz, calls, max frames)
+  mus made M used U dropped .. under .. fill .. rate ..` (frames a second: P what the sound side made, I what the ring took, O what the callback
+  read, D device frames, U music-bus frames mixed into the ring). U / O is the music's speed against the device.
+- `BWPORT_AUDIO_FAKEDEV=RATE,FRAMES` (Linux only): a thread calls the callback for FRAMES frames at RATE on absolute CLOCK_MONOTONIC deadlines (SDL's
+  device stays paused): a real device's clock and period without a sound card (SDL's dummy driver sleeps whole milliseconds, 5 ms for a 5.2 ms
+  buffer; on Windows its pull was 3-4 % slow). `BWPORT_RUN_AUDIODRIVER=NAME` makes port_run.py use another SDL driver than dummy.
+- This desktop has no real device: Windows' SDL finds no output device (wasapi -> "no output device"), and WSLg's PulseServer is not a clock
+  (the RDP sink stalls: 0 callbacks, or the connect fails). So the real-device check is the Mac's (below).
+- Script: `bash port/acore/tools/bus/rate_battle.sh NAME:black/snd1-battle:BS:GS:on:fake=48000,480 ...` (one summary per case, ticks/s of slot 10).
+  Black wild battle, real time, Music at normal speed on, in S>1 seconds (median a second; U/O 1.000 = right):
+
+| case | device | push | in | out | music used | slot 10 ticks/s |
+|---|---|---|---|---|---|---|
+| Battle speed 1 | fake 48 kHz, 480 | 34026 | 32819 | 32854 | (in the main bus) | 160 |
+| Battle speed 4 | fake 48 kHz, 480 | 136214 | 33020 | 32727 | 33020 | 152-160 |
+| Battle speed 4 | fake 48 kHz, 1024 (iOS-like) | 136116 | 32621 | 32775 | 32616 | 151-160 |
+| Game speed 3 | fake 48 kHz, 480 | 102094 | 32573 | 32610 | 32573 (sum ratio 0.9999) | 144-159 |
+| Battle speed 4 | SDL dummy | 136114 | 33143 | 33476 | 33127 | 153-160 |
+
+- Black's Battle speed goes on and off INSIDE a battle (overlay 93 / 76-79 come and go: on f1773, off f1875, on f1879, off ~f2390, on ~f2500 ...):
+  the S>1 stretches are the battle's load-in and the moves, the windows the speed-up was reported in. Each change runs StDisengage / the split join; the music stays
+  continuous across them (music time is made only for frames the ring takes), but a disengage tail can overfill the ring at S=1, and a cut there
+  drops joined frames (music included): a jump of up to ~60 ms, not a tempo change.
+- A measuring trap found on the way: on the laptop slot SDL_GetPerformanceCounter (the pacing's clock, CLOCK_MONOTONIC_RAW) runs ~4 % slow
+  against CLOCK_MONOTONIC, so a real-time run there plays 62.2 frame ticks a wall second (BWPORT_PRESENTLOG says 60 by its own clock): the sound
+  side makes 34030 frames a second for a 32728 device, the ring cuts ~1100 a second and the S=1 music is 4 % fast (160 ticks/s against 153 at S=4,
+  where the bus is on the device's clock). Real-time sound numbers from that machine are 4 % off at S=1; S>1 music-bus numbers are not.
+  The desktop's two clocks agree (5 s: ratio 0.99999).
+- HG control (hg-trainer, Battle speed 4): Battle speed never came on in that play (no S>1 second), so HG's "fine" may be HG not entering the
+  battle window at all; check a HG battle with `bwport: battle speed on` in its log before comparing.
+- Left for the Mac (a real device): `SDL_AUDIODRIVER=coreaudio BWPORT_AUDIO_MUTE=1 BWPORT_AUDIORATE=1 BWPORT_BATTLESPEED=4 BWPORT_MUSICNORMAL=on`
+  on black/snd1-battle in real time, and the same at Game speed 3 and with fast forward in the field: U / O in the S>1 seconds, `audio: device`
+  (rate, frames a callback), and whether `split 1` shows in every S>1 second. On the phone the same counters in the device log. If U / O is 1.000
+  there too, the output path is cleared and the speed-up is in what reaches it (a sequence not tagged music: BWPORT_SNDLOG's `nns-player` of the
+  tune heard, against the music mask 0x41).

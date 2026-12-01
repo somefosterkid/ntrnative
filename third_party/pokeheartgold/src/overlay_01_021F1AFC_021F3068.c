@@ -12,7 +12,7 @@ int ov02_0224953C(SysTask *cutInTask);
 void ov02_02249548(SysTask *cutInTask);
 typedef struct MapObject MapObject;
 MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
-u32 ov01_021FA930(MapObject *mapObj, int dir);
+void ov01_021FA930(MapObject *mapObj, u32 sprite);
 int PlayerAvatar_GetXCoord(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetZCoord(PlayerAvatar *const playerAvatar);
 const MapObjectManager *MapObject_GetManager(const MapObject *mapObj);
@@ -21,7 +21,7 @@ int GetDeltaXByFacingDirection(int dir);
 int GetDeltaYByFacingDirection(int dir);
 
 BOOL ov01_021F3068(MonRideTask *monRideTask);
-u32 ov01_021F3084(PlayerAvatar *playerAvatar, int dir);
+void ov01_021F3084(PlayerAvatar *playerAvatar, u32 sprite);
 MapObject *ov01_021F3094(PlayerAvatar *playerAvatar, int param1);
 
 BOOL ov01_021F3068(MonRideTask *monRideTask) {
@@ -33,9 +33,9 @@ BOOL ov01_021F3068(MonRideTask *monRideTask) {
     return 0;
 }
 
-u32 ov01_021F3084(PlayerAvatar *playerAvatar, int dir) {
+void ov01_021F3084(PlayerAvatar *playerAvatar, u32 sprite) {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
-    return ov01_021FA930(mapObj, dir);
+    ov01_021FA930(mapObj, sprite);
 }
 
 MapObject *ov01_021F3094(PlayerAvatar *playerAvatar, int param1) {

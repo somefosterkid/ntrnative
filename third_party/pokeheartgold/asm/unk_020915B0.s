@@ -11,6 +11,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public gApp_MainMenu_SelectOption_NintendoWFCSetup
 gApp_MainMenu_SelectOption_NintendoWFCSetup:

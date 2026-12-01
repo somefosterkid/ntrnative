@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "overlay_02_fly_landing.h"
 
@@ -147,7 +148,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -213,6 +214,7 @@ typedef struct PokepicTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokepicTemplate;
@@ -280,8 +282,8 @@ typedef struct SpriteResource {
 typedef struct SpriteResourceCollection {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     GfGfxResType type;
 } SpriteResourceCollection;
 

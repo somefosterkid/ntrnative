@@ -49,7 +49,11 @@ BOOL ov99_021E6888(OverlayManager *man, s32 *state) {
     case 4:
         return 1;
     default:
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        if (_021EA5CC != NULL) {
+#else
         if ((u32)_021EA5CC != 0) {
+#endif
             GF_AssertFail();
         }
     }

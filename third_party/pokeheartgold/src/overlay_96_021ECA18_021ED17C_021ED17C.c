@@ -1,6 +1,35 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_96_fall_sprites.h"
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021ECDEC(Ov96FallEntry *, SpriteSystem *, SpriteManager *);
+void ov96_021ED17C(Ov96FallSprites *arg0, s32 arg1);
+
+void ov96_021ED17C(Ov96FallSprites *arg0, s32 arg1) {
+    s32 sp4;
+    s32 sp0;
+    Ov96FallEntry *var_r5;
+    s32 var_r7;
+
+    sp0 = arg1;
+    var_r7 = 0;
+    if (arg0 == NULL) {
+        GF_AssertFail();
+    }
+    sp4 = 0;
+    var_r5 = arg0->entries;
+loop_3:
+    if ((var_r5->active != 0) || (ov96_021ECDEC(var_r5, arg0->spriteSystem, arg0->spriteManager), var_r7 += 1, (var_r7 < sp0))) {
+        sp4 = sp4 + 1;
+        var_r5++;
+        if (sp4 < 0xF) {
+            goto loop_3;
+        }
+    }
+}
+#else
 
 typedef struct UnkStruct_ov96_021ED17C {
     u8 unk_0[0x4];
@@ -43,3 +72,4 @@ loop_3:
         }
     }
 }
+#endif

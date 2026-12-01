@@ -10,6 +10,7 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "sprite.h"
+#include "gts_player_data.h"
 
 s32 ov70_0223E114(BoxPokemon *, void *);
 
@@ -43,7 +44,7 @@ void ov70_0223E264(GTSApplicationState *arg0, s32 arg1) {
     u32 var_r4_2;
     PokemonIcon *temp_r0;
     sp10 = arg1;
-    sp20 = *((PCStorage **)((u8 *)arg0->playerData + 0xC));
+    sp20 = arg0->playerData->pcBoxes;
     temp_r0 = Heap_AllocAtEnd(HEAP_ID_3, 30 * sizeof(PokemonIcon));
     arg0->selectPokemonIconHeapPtr = temp_r0;
     sp18 = temp_r0;
@@ -66,12 +67,12 @@ void ov70_0223E264(GTSApplicationState *arg0, s32 arg1) {
         } while (var_r4_2 < 0x1EU);
         PCStorage_GetBoxName(sp20, (u32)sp10, arg0->selectPokemonBoxName);
     } else {
-        temp_r0_2 = Party_GetCount(*((Party **)((u8 *)arg0->playerData + 8)));
+        temp_r0_2 = Party_GetCount(arg0->playerData->party);
         var_r4_3 = 0;
         sp14 = temp_r0_2;
         if (temp_r0_2 > 0) {
             do {
-                temp_r0_3 = Party_GetMonByIndex(*((Party **)((u8 *)arg0->playerData + 8)), var_r4_3);
+                temp_r0_3 = Party_GetMonByIndex(arg0->playerData->party, var_r4_3);
                 sp24 = temp_r0_3;
                 temp_r0_4 = Mon_GetBoxMon(temp_r0_3);
                 temp_r6_2 = var_r4_3 * 4;

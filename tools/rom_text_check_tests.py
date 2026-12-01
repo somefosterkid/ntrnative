@@ -17,6 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rom_text_check as T  # noqa: E402
 
+os.environ['BWPORT_ROM_TEXT_CACHE'] = '0'   # the tests' synthetic ROMs leave nothing in the real cache
+
 CODE = {c: k for k, c in T.CHARMAP.items() if c != "'"}
 CODE.update({' ': 0x1DE, "'": 0x1B3, '.': 0x1AE, ',': 0x1AD, '\n': 0xE000})
 
@@ -217,6 +219,34 @@ def test_gen5_rom_and_main():
         assert run_main(['--rom', os.path.join(d, 'none.nds'), f]) == 2
         Path(f).write_text('// the quick brown fox jumps over\n')
         assert run_main(['--rom', r5, '--rom', r4, f]) == 1
+
+
+def test_index_cache_gives_the_same_index_and_follows_the_rom():
+    gen5 = nds({'a/0/0/2': narc([bank5(['Please wait until the other player decides.'])]),
+                'a/0/0/3': narc([bank5(['Nothing here but seven words in a row.'])])})
+    with tempfile.TemporaryDirectory() as d:
+        rom, cache = os.path.join(d, 'r.nds'), os.path.join(d, 'cache')
+        Path(rom).write_bytes(gen5)
+        os.environ['BWPORT_ROM_TEXT_CACHE'] = cache
+        try:
+            plain = T.rom_index(rom)
+            first = T.rom_index_cached(rom, set())
+            assert len(os.listdir(cache)) == 1 and first == plain, (first, plain)
+            seen = set(plain[0])
+            assert T.rom_index_cached(rom, set()) == plain and len(os.listdir(cache)) == 1   # the second one reads the file
+            idx = {b'x' * 8}
+            assert T.rom_index_cached(rom, idx)[0] is idx and len(idx) == len(seen) + 1      # added to the caller's set
+            Path(rom).write_bytes(nds({'a/0/0/2': narc([bank5(['Another text entirely about other things.'])])}))
+            other = T.rom_index_cached(rom, set())
+            assert other[0] != seen and other == T.rom_index(rom) and len(os.listdir(cache)) == 2   # a changed ROM: a new file
+            for name in os.listdir(cache):   # a damaged cache file is rebuilt, not trusted
+                Path(os.path.join(cache, name)).write_bytes(b'12 5\nodd')
+            assert T.rom_index_cached(rom, set()) == T.rom_index(rom)
+            os.environ['BWPORT_ROM_TEXT_CACHE'] = '0'
+            T.rom_index_cached(rom, set())
+            assert len(os.listdir(cache)) == 2
+        finally:
+            os.environ['BWPORT_ROM_TEXT_CACHE'] = '0'
 
 
 def test_scan_finds_comment():

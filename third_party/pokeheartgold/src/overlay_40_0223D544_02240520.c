@@ -4,7 +4,7 @@
 #include "overlay_40_unk_struct_0208_c06_c.h"
 #include "overlay_40_unk_struct_ov62_02241204.h"
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_02243538(UnkStruct_ov62_02246BF4 *);
 

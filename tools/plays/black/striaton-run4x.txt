@@ -1,0 +1,10 @@
+# game: black
+# from: b-striaton
+# reaches: Striaton City at Run 4x: up the south path, right along row 590, then running left past the Pokemon Center. About V-blank
+# 386 the house east of the south path (x 790-793) is culled at the right edge in the keyframe its twin west of it (x 775-778, below the
+# screen's bottom edge) starts to be drawn: two lists of one model, so Smooth motion must not pair them (p23_interp.c ident_pair rule 2:
+# the camera's motion explains both as leaving and entering; vcore_ipsweep's oracle the same). With the old rule
+# (BWPORT_INTERP_GROUPCAM=0) the in-between draws the house in the middle of the screen: V_JUMP 6 (362 px), AL_OFFMOTION max 304.79 px
+# end: f460
+env BWPORT_RUNSPEED=4
+keys right*f10@f240 b*f36@f270 up*f33@f270 b*f24@f320 right*f24@f320 b*f80@f360 left*f80@f360

@@ -6,15 +6,6 @@
 
 struct HMCutIn;
 
-typedef struct PlayerAnimEnv {
-    int state;
-    BOOL animationPartFinished;
-    BOOL _;
-    int positionDeltaIdx;
-    VecFx32 position;
-    HMCutIn *cutIn;
-    Sprite *playerSprite;
-} PlayerAnimEnv;
 
 extern const fx32 ov02_02253520[12];
 

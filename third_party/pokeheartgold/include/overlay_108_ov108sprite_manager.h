@@ -20,11 +20,13 @@ struct SpriteList;
 
 typedef struct Ov108SpriteManager {
     enum HeapID heapID;
-    u8 unk4[8];
+    s32 transferType;
+    u16 unk8;
+    u16 numPalettes;
     u16 maxSprites;
-    u8 unkE[2];
+    u16 vramType;
     struct SpriteList *spriteList;
-    u8 unk14[4];
+    struct SpriteList *altSpriteList;
     G2dRenderer renderer;
     u8 unk18_pad[4];
     struct GF_2DGfxResMan *resMan[4];

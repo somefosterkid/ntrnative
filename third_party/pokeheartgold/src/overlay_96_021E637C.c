@@ -9,9 +9,7 @@
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021e9a78.h"
 
-void ov96_021E65D8(void *arg0);
 
-s32 ov96_021E661C(void *arg0);
 
 s32 ov96_021E637C(void *arg0);
 
@@ -21,7 +19,6 @@ void ov96_021E81D8(SysTask *task, void *data);
 Sprite *ov96_021EA7A4(UnkStruct_ov96_021E9A78 *, SpriteList *, s32, s32);
 Sprite *ov96_021E64F8(PokeathlonCourseData *arg0, void *arg1, UnkStruct_ov96_021E9A78 *arg2, SpriteList *arg3, s32 arg4);
 void ov96_021E658C(PokeathlonCourseData *param_1, s32 param_2, s32 param_3);
-void ov96_021E6670(void *arg0, s32 arg1);
 
 s32 ov96_021E637C(void *arg0) {
     s32 v2;
@@ -220,33 +217,31 @@ void ov96_021E65A4(PokeathlonCourseData *param_1) {
 }
 #endif
 
-void ov96_021E65D8(void *arg0) {
+void ov96_021E65D8(PokeathlonCourseData *data) {
     u8 v0;
     u8 v2;
-    void *v1;
 
-    v0 = ((PokeathlonCourseData *)arg0)->unk_728;
+    v0 = data->unk_728;
     if (v0 != 0) {
         v2 = 0;
-        while ((u32)v2 < (u32) ((PokeathlonCourseData *)arg0)->unk_728) {
-            v1 = arg0 + (v2 * 4);
-            Sprite_SetDrawFlag(*(Sprite **)((u8 *)v1 + 0x71C), 1);
-            Sprite_SetAnimCtrlSeq(*(Sprite **)((u8 *)v1 + 0x71C), 0);
+        while ((u32)v2 < (u32)data->unk_728) {
+            Sprite_SetDrawFlag(data->hud.sprites[v2], 1);
+            Sprite_SetAnimCtrlSeq(data->hud.sprites[v2], 0);
             v2 += 1;
         }
     }
 }
 
-s32 ov96_021E661C(void *arg0) {
+s32 ov96_021E661C(PokeathlonCourseData *data) {
     u8 v0;
 
-    if (*(u8 *)((u8 *)arg0 + 0x728) == 0) {
+    if (data->unk_728 == 0) {
         return 1;
     }
-    if (Sprite_IsAnimated(*(Sprite **)((u8 *)arg0 + 0x71C)) == 0) {
+    if (Sprite_IsAnimated(data->hud.sprites[0]) == 0) {
         v0 = 0;
-        while ((u32)v0 < (u32) * (u8 *)((u8 *)arg0 + 0x728)) {
-            Sprite_SetDrawFlag(*(Sprite **)((u8 *)(arg0 + (v0 * 4)) + 0x71C), 0);
+        while ((u32)v0 < (u32)data->unk_728) {
+            Sprite_SetDrawFlag(data->hud.sprites[v0], 0);
             v0 += 1;
         }
         return 1;
@@ -254,6 +249,6 @@ s32 ov96_021E661C(void *arg0) {
     return 0;
 }
 
-void ov96_021E6670(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x718) = arg1;
+void ov96_021E6670(PokeathlonCourseData *data, s32 arg1) {
+    *(s32 *)&data->hud.planes = arg1;
 }

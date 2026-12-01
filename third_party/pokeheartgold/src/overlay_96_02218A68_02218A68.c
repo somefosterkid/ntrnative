@@ -1,8 +1,7 @@
 #include "global.h"
 
 #include "overlay_96_ov96_rd_obj.h"
-
-void ov96_021EB0A4(void *sprite, s32 x, s32 y, s32 *outX, s32 *outY);
+#include "overlay_96_sprite_res_man.h"
 
 extern Ov96RdPos16 ov96_0221D6E4[];
 

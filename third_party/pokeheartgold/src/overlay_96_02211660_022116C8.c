@@ -70,7 +70,7 @@ BOOL ov96_022116C8(PokeathlonCourseData *param_1, int unused) {
     Main_SetHBlankIntrCB((GFIntrCB)0x0, (void *)0x0);
     Heap_Free(app->unk_81C);
     PokeathlonCourse_FreePtr4HeapAlloc(param_1);
-    ((u8 *)&gSystem)[0x69] = 0;
+    gSystem.screensFlipped = 0;
     GfGfx_SwapDisplay();
     *(u16 *)REG_BLDCNT_ADDR = 0;
     Heap_Destroy(HEAP_ID_147);

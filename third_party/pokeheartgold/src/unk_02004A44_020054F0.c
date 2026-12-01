@@ -1,14 +1,14 @@
 #include "global.h"
 
-void GF_NNS_SndPlayerGetSeqNo(NNSSndHandle *arg0);
+int GF_NNS_SndPlayerGetSeqNo(NNSSndHandle *arg0);
 
 u16 GF_GetBankBySeqNo(int seqID);
-void GF_GetBankInfoBySeqNo(int seqID);
+const NNSSndArcBankInfo *GF_GetBankInfoBySeqNo(int seqID);
 
-void GF_NNS_SndPlayerGetSeqNo(NNSSndHandle *handle) {
-    NNS_SndPlayerGetSeqNo(handle);
+int GF_NNS_SndPlayerGetSeqNo(NNSSndHandle *handle) {
+    return NNS_SndPlayerGetSeqNo(handle);
 }
 
-void GF_GetBankInfoBySeqNo(int seqID) {
-    NNS_SndArcGetBankInfo(GF_GetBankBySeqNo(seqID));
+const NNSSndArcBankInfo *GF_GetBankInfoBySeqNo(int seqID) {
+    return NNS_SndArcGetBankInfo(GF_GetBankBySeqNo(seqID));
 }

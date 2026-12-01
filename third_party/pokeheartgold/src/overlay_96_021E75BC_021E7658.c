@@ -25,9 +25,8 @@ void ov96_021E7658(PokeathlonCourseData *arg0, s32 arg1) {
     var_r4 = 0;
     do {
         temp_r0 = ov96_021E9370(arg0->graphicsSystem, var_r4);
-        temp_r2 = (((u8 *)arg0) + (sp0 * 2)) + (var_r4 * 8);
-        *((u16 *)(((u8 *)temp_r2) + 0x8B4)) = (u16)(*((u16 *)(((u8 *)temp_r0) + 0xA)));
-        *((s16 *)(((u8 *)temp_r2) + 0x8D4)) = (s16)(*((s32 *)(((u8 *)temp_r0) + 0xC)));
+        arg0->laneRecord.unk_08[var_r4][sp0] = (u16)(*((u16 *)(((u8 *)temp_r0) + 0xA)));
+        arg0->laneRecord.unk_28[var_r4][sp0] = (s16)(*((s32 *)(((u8 *)temp_r0) + 0xC)));
         var_r4 += 1;
     } while (((u32)var_r4) < 4U);
     var_r4_2 = 0;

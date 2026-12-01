@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -738,8 +739,8 @@ typedef struct OverlayManagerTemplate {
 } OverlayManagerTemplate;
 struct OverlayManager {
     OverlayManagerTemplate template;
-    int execState;
-    int procState;
+    int exec_state;
+    int proc_state;
     void *args;
     void *data;
     OverlayManager *parent;
@@ -759,20 +760,13 @@ struct TaskManager {
 };
 typedef struct MapObjectManager MapObjectManager;
 typedef struct MessageFormat MessageFormat;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
 typedef struct MapLoadMode MapLoadMode;
@@ -889,8 +883,8 @@ struct TradeRoom {
     G2dRenderer spriteRenderer;
     struct SpriteResourceCollection *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
-    struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } mainSpriteResourcesHeader;
-    struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } subSpriteResourcesHeader;
+    struct { NNSG2dImageProxy *imageProxy; NNSG2dCharacterData *charData; NNSG2dImagePaletteProxy *plttProxy; NNSG2dCellDataBank *cellData; NNSG2dCellAnimBankData *cellAnim; NNSG2dMultiCellDataBank *multiCellData; NNSG2dMultiCellAnimBankData *multiCellAnim; int flag; u8 priority; } mainSpriteResourcesHeader;
+    struct { NNSG2dImageProxy *imageProxy; NNSG2dCharacterData *charData; NNSG2dImagePaletteProxy *plttProxy; NNSG2dCellDataBank *cellData; NNSG2dCellAnimBankData *cellAnim; NNSG2dMultiCellDataBank *multiCellData; NNSG2dMultiCellAnimBankData *multiCellAnim; int flag; u8 priority; } subSpriteResourcesHeader;
     struct Sprite *cursorSprites[14];
     struct Sprite *iconSprites[12];
     struct Sprite *itemIconSprites[12];
@@ -955,6 +949,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 typedef struct MapPropAnimationManager MapPropAnimationManager;
 typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;

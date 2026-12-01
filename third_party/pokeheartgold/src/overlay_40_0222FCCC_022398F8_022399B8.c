@@ -10,7 +10,7 @@
 #include "overlay_40_unk_struct_ov62_022312b0.h"
 #include "overlay_40_unk_struct_ov62_02233310.h"
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222D9E8(void *, void *, s32);
 

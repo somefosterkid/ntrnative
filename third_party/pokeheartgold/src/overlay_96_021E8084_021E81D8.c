@@ -3,8 +3,9 @@
 #include "pokeathlon/pokeathlon.h"
 #include "sprite.h"
 #include "sys_task.h"
+#include "overlay_96_sprite_res_man.h"
 
-void ov96_021EAEC8(void *, s32 *, s32 *);
+void ov96_021EAEC8(Ov96SpriteSetElem *, s32 *, s32 *);
 
 s32 ov96_021EB120(s32 *);
 

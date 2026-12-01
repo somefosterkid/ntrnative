@@ -35,7 +35,7 @@
 s32 ov70_0224089C(GTSApplicationState *arg0);
 
 s32 ov70_0224089C(GTSApplicationState *arg0) {
-    if (Save_WriteFileAsync(*(SaveData **)((u8 *)(arg0->playerData) + 0x20)) == 1) {
+    if (Save_WriteFileAsync(arg0->playerData->saveData) == 1) {
         arg0->currentScreenInstruction = (s32) arg0->unk_11D4;
     }
     return 3;
@@ -46,7 +46,7 @@ s32 ov70_02238F80(void *);
 s32 ov70_022408BC(GTSApplicationState *arg0);
 
 s32 ov70_022408BC(GTSApplicationState *arg0) {
-    if (Save_WriteFileAsync(*(SaveData **)((u8 *)(arg0->playerData) + 0x20)) == 2) {
+    if (Save_WriteFileAsync(arg0->playerData->saveData) == 2) {
         arg0->currentScreenInstruction = (s32) arg0->unk_11D6;
         ov70_02238F80(arg0);
     }

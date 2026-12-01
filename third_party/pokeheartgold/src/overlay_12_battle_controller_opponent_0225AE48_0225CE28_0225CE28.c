@@ -22,7 +22,7 @@ struct SysTask;
 
 struct SysTaskQueue;
 
-struct Terrain;
+struct UnkBattleSystemSub17C;
 
 struct TrainerEncounterData;
 
@@ -90,14 +90,15 @@ void BattleController_EmitClearCommand(BattleSystem *battleSys, int battler, int
 
 void Heap_Free(void *ptr);
 
-typedef struct Terrain {
+typedef struct UnkBattleSystemSub17C {
     ManagedSprite *managedSprite;
     BattleSystem *battleSys;
     u8 side;
     u8 terrainType;
     s16 unused_0A;
     s16 unused_0C;
-} Terrain;
+    u16 unused_0E;
+} UnkBattleSystemSub17C;
 
 BgConfig *BattleSystem_GetBgConfig(BattleSystem *battleSys);
 

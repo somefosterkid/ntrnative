@@ -11,9 +11,14 @@ nothing unless its environment variables are set; game behaviour and the DS buil
 - scrcmd_c.c sub_020416E4 (ScrCmd_YesNo's wait): PortRoute4_YesNo with the cursor's row each frame, -1 at the answer (Py, Pn).
 - overlay 1's field menu tasks (ov01_021EDE8C: ScrCmd_MenuExec's 2D menu; ov01_021EE49C: the scrolling list): PortRoute4_FieldMenu
   each frame they read keys and at the answer (Pl:N).
+- overlay 27's touch menu of 2..8 items (ov27_0225CA98, ScrCmd_MenuExec's app with the touch buttons: the shrine's quiz): PortRoute4_TouchMenu
+  each frame it takes keys and at the A answer (Pl:N).
 - the battle pilot (overlay 12, the player's tasks): ov12_0225DAD4 (the action menu), ov12_0225E250 (the move menu; its
   local struct gets MoveSelectMenuData's invalidMoves) and ov12_0225FA44 (the yes/no) call PortRoute4_BattleMenu each frame
   they wait, ov12_022609F8 (forget a move) too; the move menu's answer goes through PortRoute4_BattleMove.
+- battle_input.c BattleInput_CursorMove_TargetMenu (the double battle's target menu, cursor shown at the first key press) asks
+  PortRoute4_TargetCursorKeep before it restores the saved cursor position: a saved button whose Pokemon has fainted (A does
+  nothing on it, the menu waits for ever) is not restored; the cursor starts where the game puts it with no saved position.
 - the test cheats: battle_controller_player.c ov12_0224B1FC (PP) and BattleSystem_CheckMoveHit ask PortRoute4_CheatSide,
   BattleControllerPlayer_HpCalc PortRoute4_CheatDamage; battle_command.c BtlCmd_UpdateHealthbar and
   BtlCmd_UpdateHealthbarValue pass hpCalc through PortRoute4_CheatHpCalc (the player's side's HP loss a script applies: burn,
@@ -28,6 +33,11 @@ nothing unless its environment variables are set; game behaviour and the DS buil
 - F:fly (port/src/route_fly.h): party_menu.c PortRoute4_PartyMenu each frame the list takes keys (PartyMenu_Subtask_MainNormal) and
   each frame of the context menu (PartyMenu_Subtask_HandleContextMenuInput); the Pokegear's fly map (fly_map.c) PortRoute4_FlyMap each
   frame of FlyMap_MainTask_HandleInput / _ContextMenu, PortRoute4_TownMapEnd at FlyMap_Exit (the pick and its map).
+- F:radio (port/src/route_radio.h): pokegear_main.c Pokegear_Main PortRoute4_Gear each frame (the app, whether the cursor is on the app buttons
+  and which one); pokegear_radio.c PokegearRadio_MainTask_InputLoop PortRoute4_Radio each frame the radio takes input (the dial's cursor, the
+  station under it, the sequence playing).
+- F:teach (port/src/route_teach4.h): bag_app_main.c Bag_Main PortRoute4_Bag each frame (the pocket, the cursor, the item menu); the party
+  list is the F:fly hook's (a TM's context, TM_HM, is in PartyMenu_Subtask_MainNormal as the field menu's).
 Handover-ID: none (port-only)
 
 --- a/src/field_system.c
@@ -452,3 +462,111 @@ index f0a9727..0ba3d8d 100644
 +                       && evolutionData->state <= EVOLUTION_STATE_PROCESS_INPUT_SHOULD_A_MOVE_BE_DELETED);
      if (evolutionData->shrinkAndGrowState) {
          if ((evolutionData->shrinkAndGrowState & 1) == 0) {
+diff --git a/src/overlay_27_0225C41C_0225C9F8_0225CA98.c b/src/overlay_27_0225C41C_0225C9F8_0225CA98.c
+--- a/src/overlay_27_0225C41C_0225C9F8_0225CA98.c
++++ b/src/overlay_27_0225C41C_0225C9F8_0225CA98.c
+@@ -9,10 +9,13 @@
+ 
+ // asm table of 7 pointers (the .word symbols), one hitbox list per menu size 2..8
+ extern TouchscreenHitbox *ov27_0225D49C[];
+ 
++void PortRoute4_TouchMenu(int count, int row, int kind, int answer); // the port's route pilot (port/game/route_gen4.c)
++
+ s32 ov27_0225CA98(Ov27TaskData *data) {
+     s32 iVar1;
+     u32 uVar2;
+ 
+     s32 table = data->nMenuWindows - 2;
++    PortRoute4_TouchMenu(data->nMenuWindows, data->selection, 1, 0);
+ 
+@@ -69,5 +72,6 @@
+                     } else {
+                         if ((gSystem.newKeys & 1) != 0) {
++                            PortRoute4_TouchMenu(0, 0, 0, data->selection);
+                             ov27_0225CD74(data, data->nMenuWindows);
+                             data->state = 9;
+                             PlaySE(0x5dc);
+--- a/src/battle/battle_input.c
++++ b/src/battle/battle_input.c
+@@ -3967,6 +3967,10 @@
+     }
+ }
+ 
++// the port's route pilot (port/game/route_gen4.c): 0 when the saved target button has no Pokemon (the pilot's cursor then starts where
++// the game puts it with no saved position)
++int PortRoute4_TargetCursorKeep(int button, const u8 *present);
++
+ static int BattleInput_CursorMove_TargetMenu(BattleInput *battleInput, int param1) {
+     BattleMenuCursor *cursor;
+     u32 keyPressed;
+@@ -4125,7 +4129,8 @@
+ 
+     if (param1 == 1) {
+         if (multiTarget == FALSE) {
+-            if (cursorPos->monTargetType == battleInput->monTargetType) {
++            if (cursorPos->monTargetType == battleInput->monTargetType
++                && PortRoute4_TargetCursorKeep(sTargetMenuButtonInputArray[cursorPos->targetY][cursorPos->targetX], moveRange)) {
+                 cursor->menuX = cursorPos->targetX;
+                 cursor->menuY = cursorPos->targetY;
+             } else if (moveRange[3] == 1) {
+--- a/src/application/bag/bag_app_main.c
++++ b/src/application/bag/bag_app_main.c
+@@ -404,6 +404,8 @@
+     return TRUE;
+ }
+ 
++void PortRoute4_Bag(int phase, int state, int pocketId, int cursorPos, int scroll, int count, const u16 *slots, int menuCursor, int menuMask); // the port's route pilot (port/game/route_gen4.c)
++
+ BOOL Bag_Main(OverlayManager *man, int *state) {
+     BagAppData *appData = OverlayManager_GetData(man);
+ 
+@@ -552,6 +554,11 @@
+         break;
+     }
+ 
++    PortRoute4_Bag(*state == BAG_APP_STATE_HANDLE_INPUT_NORMAL_MODE ? 1 : *state == BAG_APP_STATE_CONTEXT_MENU ? 2 : 0, *state,
++                   appData->bagView->pockets[appData->bagView->curPocket].pocketId, appData->cursorPos,
++                   appData->bagView->pockets[appData->bagView->curPocket].scroll, appData->bagView->pockets[appData->bagView->curPocket].count,
++                   (const u16 *)appData->bagView->pockets[appData->bagView->curPocket].slots, appData->moveItemCursorPos,
++                   (appData->contextMenuActions[0] != NULL) | (appData->contextMenuActions[1] != NULL) << 1 | (appData->contextMenuActions[2] != NULL) << 2 | (appData->contextMenuActions[3] != NULL) << 3);
+     BagApp_UpdateSpriteAnims(appData);
+     SpriteSystem_DrawSprites(appData->spriteManager);
+     BagApp_Update3D(appData);
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -590,6 +590,7 @@
+ }
+ 
+ static int PartyMenu_Subtask_UseTMHM(PartyMenu *partyMenu) {
++    PortRoute4_PartyMenu(partyMenu, 0); // the port's route pilot (F:teach: the TM's list; port/game/route_gen4.c)
+     u8 x = PartyMenu_GiveOrUseItemOnMon_HandleInput(partyMenu);
+     if (x == 0 || x == 2) {
+         thunk_Sprite_SetPaletteOverride(partyMenu->sprites[PARTY_MENU_SPRITE_ID_CURSOR], 1);
+--- a/src/application/pokegear/main/pokegear_main.c
++++ b/src/application/pokegear/main/pokegear_main.c
+@@ -94,8 +94,11 @@
+     return TRUE;
+ }
+ 
++void PortRoute4_Gear(PokegearAppData *pokegearApp, int state); // the port's route pilot (port/game/route_gen4.c)
++
+ BOOL Pokegear_Main(OverlayManager *man, int *state) {
+     PokegearAppData *pokegearApp = OverlayManager_GetData(man);
++    PortRoute4_Gear(pokegearApp, *state);
+     switch (*state) {
+     case POKEGEAR_APP_MAIN_STATE_SETUP:
+         *state = Pokegear_MainStep_Setup(pokegearApp);
+--- a/src/application/pokegear/radio/pokegear_radio.c
++++ b/src/application/pokegear/radio/pokegear_radio.c
+@@ -187,8 +187,11 @@
+     }
+ }
+ 
++void PortRoute4_Radio(PokegearRadioAppData *radioApp); // the port's route pilot (port/game/route_gen4.c)
++
+ int PokegearRadio_MainTask_InputLoop(PokegearRadioAppData *radioApp) {
+     BOOL inputWasTouch = FALSE;
++    PortRoute4_Radio(radioApp);
+     int result = Radio_HandleTouchInput(radioApp, &inputWasTouch);
+     if (!inputWasTouch) {
+         PokegearApp_HandleInputModeChangeToButtons(radioApp->pokegear);

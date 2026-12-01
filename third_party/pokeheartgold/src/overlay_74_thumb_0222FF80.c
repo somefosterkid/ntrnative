@@ -34,7 +34,7 @@ void ov74_02230070(void *arg0);
 s32 ov74_0222FEC8(void);
 s32 ov74_0222FF68(void);
 void *ov74_0223115C(void);
-s32 ov74_022314DC();
+s32 ov74_022314DC(u32 param0);
 s32 ov74_02231508(void);
 void ov74_022300A8(void *arg0);
 s32 ov74_0222FE78(void);
@@ -125,6 +125,7 @@ void ov74_02230070(void *arg0) {
 void ov74_022300A8(void *arg0) {
     u16 v1;
     void *v0;
+    u32 channel;
 
     if (*(u16 *)((u8 *)arg0 + 2) == 0) {
         v0 = ov74_0223115C();
@@ -133,8 +134,9 @@ void ov74_022300A8(void *arg0) {
             *(u8 *)((u8 *)v0 + 0x61) = (u8)v1;
             *(s8 *)((u8 *)v0 + 0x64) = (s8) * (u16 *)((u8 *)arg0 + 8);
         }
-        if (ov74_0222FEC8() != 0) {
-            if (ov74_022314DC() == 0) {
+        channel = ov74_0222FEC8();
+        if (channel != 0) {
+            if (ov74_022314DC(channel) == 0) {
                 ov74_0222FE4C();
             }
         } else if ((u32) * (u8 *)((u8 *)v0 + 0x61) < 0x66U) {

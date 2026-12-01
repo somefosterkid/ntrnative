@@ -307,13 +307,14 @@ VCT_TEST(p23_identity_camera_d_of_copies_only) {
 /* a perspective projection (row vectors: clip = (x, y, z, 1) x P; 90 degrees across, near 1) and a quad recorded with it (VC_IpRec
  * projm: the projection test needs the frame's projection) of half-size h at world (x, y, -100), the camera at x = cx */
 static const double kP[16] = {2, 0, 0, 0, 0, 8.0 / 3, 0, 0, 0, 0, -1.02, -1, 0, 0, -2.02, 0};
-static void addq(Fx *f, int k, const double *P, u32 tex, u32 geo, double x, double y, double z, double cx, double h) {
+static const double kSquare[4][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}, kDiamond[4][2] = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+/* addq's quad with corners c (x h) */
+static void addqc(Fx *f, int k, const double *P, u32 tex, u32 geo, double x, double y, double z, double cx, double h, const double (*c)[2]) {
   double m[12];
   cam_mv(m, x, y, z, cx, 0, 0, 0, 1);
   VC_IpList *l = &f->l[f->r.nl++];
   l->first = f->r.nv, l->n = 4, l->type = 1, l->attr = 0x001F00C0, l->texparam = tex, l->pltt = 0x40, l->geo = geo, l->proj = (u8)k;
   for (int k = 0; k < 12; k++) l->mv[k] = (s32)lround(m[k] * 4096);
-  static const double c[4][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
   for (int k = 0; k < 4; k++) {
     double p[3];
     for (int j = 0; j < 3; j++) p[j] = c[k][0] * h * m[j] + c[k][1] * h * m[3 + j] + m[9 + j];
@@ -325,7 +326,111 @@ static void addq(Fx *f, int k, const double *P, u32 tex, u32 geo, double x, doub
   for (int j = 0; j < 16; j++) f->r.projm[k][j] = (s32)lround(P[j] * 4096);
   fin(f);
 }
+static void addq(Fx *f, int k, const double *P, u32 tex, u32 geo, double x, double y, double z, double cx, double h) {
+  addqc(f, k, P, tex, geo, x, y, z, cx, h, kSquare);
+}
 static void addp(Fx *f, u32 tex, u32 geo, double x, double y, double cx, double h) { addq(f, 0, kP, tex, geo, x, y, -100, cx, h); }
+
+/* A house of two materials (two lists drawn with one matrix) and its twin (Black's Striaton City at Run 4x, 2026-11-27): running left,
+ * the camera moves a tile (16 units) a keyframe; the house at the right edge is culled in the keyframe its twin 14 tiles to the left
+ * starts to be drawn at the edge of the view. Each material is a signature drawn once in each frame (rule 1) and both voted for the
+ * swap's D, which made it a rigid group (two signatures), so rule 5 found the swap plausible and the in-between drew the house halfway,
+ * in the middle of the screen. The camera's motion takes the house off the view and brings the twin from off it: no group, rule 5
+ * parts them; the same with the twin past the bottom-left corner (below for some vertices, left for the rest: only the hull of its
+ * vertices misses the screen; Striaton's twin). A thing of two materials moving 20 units on its own in view (beyond rule 5's 12) still
+ * pairs (its group's D), and one moving 50 units in view (the wild encounter's effect flies at the camera) too, also when the camera's
+ * motion takes one of its lists off the other view but not the other (the test is both ways). A material the tags decide is one thing
+ * moved: no camera test then. BWPORT_INTERP_GROUPCAM=0 (vc_ip_groupcamon 0): the swap pairs as before. kP's view is 45 units either
+ * side at z -90 (33.75 up and down). */
+static void tagl(Fx *f, u32 kind, u32 id, u32 inst, u32 state);
+/* the background and the house (corners c, half-size h) at (x, y) (x > 1e8: culled); tag: its roof is a tagged sprite */
+static void house(Fx *f, double cx, double x, double y, double h, const double (*c)[2], int tag) {
+  for (int i = 0; i < 6; i++) addp(f, 0x100u + (u32)i, 0x7000u + (u32)i, kBg[i][0] * 0.6, kBg[i][1] * 0.6, cx, 4);
+  if (x > 1e8) return;
+  addqc(f, 0, kP, 0x400, 0xB000, x, y, -90, cx, h, c); /* the roof */
+  if (tag) tagl(f, VC_IP_TAG_SPRITE, 1, 1, 0);
+  addqc(f, 0, kP, 0x401, 0xB001, x, y, -90, cx, h, c); /* the walls: the same matrix */
+}
+VCT_TEST(p23_identity_a_house_and_its_twin_are_two_things) {
+  const int was = vc_ip_groupcamon;
+  for (int t = 0; t < 8; t++) {
+    Fx key, old;
+    memset(&key, 0, sizeof key);
+    memset(&old, 0, sizeof old);
+    if (t < 2 || t == 7) {
+      house(&old, 0, 42, -20, 6, kSquare, t == 7);    /* the house at the right edge (36..48), its twin culled */
+      house(&key, -16, -56, -20, 6, kSquare, t == 7); /* a tile on: the house culled (52..64 there), its twin at the left edge (-46..-34) */
+    } else if (t == 2) {
+      house(&old, 0, 10, -20, 6, kSquare, 0);
+      house(&key, -16, -10, -20, 6, kSquare, 0); /* 20 units on its own, in view in both */
+    } else if (t == 3) {
+      house(&old, 0, -25, -20, 6, kSquare, 0);
+      house(&key, -16, 25, -20, 6, kSquare, 0); /* 50 units on its own, in view in both */
+    } else if (t == 4) {
+      house(&old, 0, 46, -20, 12, kDiamond, 0); /* at the right edge (34..58), 50..74 in key's view */
+      /* the twin at the bottom-left of key's view, entering; at (-53.4, -42.2) in old's: past its bottom-left corner */
+      house(&key, -16, -1.187 * 45, -1.249 * 33.75, 12, kDiamond, 0);
+    } else if (t == 5) {
+      house(&old, 0, 40, -20, 6, kSquare, 0);    /* at the right edge: off key's view after the camera's motion (50..62) */
+      house(&key, -16, -10, -20, 6, kSquare, 0); /* 50 units on its own: in old's view moved back (-16..-4) */
+    } else {
+      house(&old, 0, 0, -20, 6, kSquare, 0);     /* in key's view moved (10..22) */
+      house(&key, -16, -55, -20, 6, kSquare, 0); /* 55 units on its own, at the left edge (-45..-33): off old's view moved back */
+    }
+    vc_ip_groupcamon = t != 1;
+    int map[NMAX];
+    VC_IpStats st;
+    vc_ip_pair(&key.r, &old.r, map, 48.0, &st);
+    for (int i = 0; i < 6; i++) VCT_EQ(map[i], i);
+    if (t == 0 || t == 4) {
+      VCT_CHECK(map[6] < 0);
+      VCT_CHECK(map[7] < 0);
+      VCT_EQ(st.ident, 6);
+    } else if (t == 7) {
+      VCT_EQ(map[7], 7); /* (the roof is the tags': not identity's) */
+    } else {
+      VCT_EQ(map[6], 6);
+      VCT_EQ(map[7], 7);
+      VCT_EQ(st.ident, 8);
+    }
+  }
+  vc_ip_groupcamon = was;
+}
+
+/* vc_ip_moved_off with no motion (the same projection in both frames): a triangle past the screen's bottom-left corner, below for one
+ * vertex and left for another, is off only by its hull; one over the corner is not; past it with a vertex behind the camera only the
+ * outcodes count (not off), and beyond the left plane with one behind it is off; a projection the other frame does not have: 0 */
+VCT_TEST(p23_moved_off_past_a_corner_by_the_hull) {
+  static const double tri[5][3][3] = { /* NDC x, y and w */
+      {{-1.6, -0.6, 1}, {-0.6, -1.6, 1}, {-2, -2, 1}},
+      {{-1.2, -0.5, 1}, {-0.5, -1.2, 1}, {-1.5, -1.5, 1}},
+      {{-1.6, -0.6, 1}, {-0.6, -1.6, 1}, {-2, -2, -1}},
+      {{-1.6, -0.6, 1}, {-1.2, 0.5, 1}, {2, 0, -0.5}}, /* (clip x = 2 x -0.5 = -1 < -w: left of the left plane too) */
+      {{-1.6, -0.6, 1}, {-0.6, -1.6, 1}, {-2, -2, 1}},
+  };
+  static const int want[5] = {1, 0, 0, 1, 0};
+  static const double one[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1}, zero[3] = {0, 0, 0};
+  Fx r, o;
+  memset(&r, 0, sizeof r);
+  memset(&o, 0, sizeof o);
+  r.r.nproj = o.r.nproj = 2;
+  for (int k = 0; k < 2; k++) {
+    r.r.projh[k] = 1u + (u32)k, o.r.projh[k] = 1u + 2 * (u32)k; /* (r's projection 1 is not in o) */
+    for (int j = 0; j < 16; j++) r.r.projm[k][j] = o.r.projm[k][j] = (s32)lround(kP[j] * 4096);
+  }
+  for (int t = 0; t < 5; t++) {
+    VC_IpList *l = &r.l[r.r.nl++];
+    l->first = r.r.nv, l->n = 3, l->type = 0, l->proj = (u8)(t == 4);
+    for (int k = 0; k < 3; k++) {
+      VC_IpVtx *v = &r.v[r.r.nv++];
+      const double w = tri[t][k][2] * 4096;
+      v->clip[0] = (s32)lround(tri[t][k][0] * w), v->clip[1] = (s32)lround(tri[t][k][1] * w), v->clip[2] = 0, v->clip[3] = (s32)lround(w);
+    }
+  }
+  fin(&r);
+  fin(&o);
+  for (int t = 0; t < 5; t++) VCT_EQ(vc_ip_moved_off(&r.r, &r.l[t], &o.r, one, zero), want[t]);
+}
 static double scr_x(const s32 *c) { return 128.0 * c[0] / c[3]; }
 
 /* ---- behaviour M5 keeps, from the tests of the order passes before it (the M5 review, finding 4) ---- */
@@ -1226,4 +1331,44 @@ VCT_TEST(p23_texcoords_across_a_wrap) {
   VCT_EQ(vc_ip_tex_step(rep | 1u << 18, rep | 1u << 18, 0, 509), 509); /* mirrored: under half of 64 texels */
   VCT_EQ(vc_ip_tex_step(rep & ~(7u << 26), rep & ~(7u << 26), 0, 1021), 1021); /* untextured */
   vc_ip_texwrapon = was;
+}
+
+/* A big list's texture animation that restarts (HG/SS's shore waves, 64-texel repeat: t -17 a keyframe, then +85 texels = +21 the short
+ * way): its axis is held (the jump at the middle, as the game shows it), not slid a third of the texture; a steady step, a wrap that is
+ * the steady step the short way (the sea), a first step out of a still texture, the first pair after a cut and
+ * BWPORT_INTERP_RESTART=0 stay blended; nstep keeps every uniform step for the pair after */
+VCT_TEST(p23_texhold_restarted_scroll) {
+  const int was = vc_ip_restarton, waswrap = vc_ip_texwrapon;
+  const u32 rep = 3u << 16 | 3u << 20 | 3u << 23 | 3u << 26; /* repeat s and t, 64 x 64 */
+  static const struct { int d0, prev, on, nostep, held; } cs[] = {
+      {1360, -17, 1, 0, 1},       /* the restart */
+      {1360, -17, 0, 0, 0},       /* RESTART=0 */
+      {-17, -17, 1, 0, 0},        /* the steady step */
+      {-17 + 1024, -17, 1, 0, 0}, /* one period (64 texels) and the steady step */
+      {1360, 0, 1, 0, 0},         /* out of a still texture (or no uniform step before) */
+      {1360, -17, 1, 1, 0},       /* the first pair after a cut */
+      {100, -17, 1, 0, 0},        /* under 8 texels from the step before */
+      {-17, 1360, 1, 0, 0},       /* the steady step again after the restart: a small step */
+  };
+  vc_ip_texwrapon = 1;
+  for (unsigned c = 0; c < sizeof cs / sizeof cs[0]; c++) {
+    vc_ip_restarton = cs[c].on;
+    Fx key, old;
+    memset(&key, 0, sizeof key);
+    memset(&old, 0, sizeof old);
+    addt(&key, 128, 96, 80, 4, rep);
+    addt(&old, 128, 96, 80, 4, rep);
+    for (int k = 0; k < 4; k++) {
+      old.v[k].tex[0] = (s16)(16 * 16 * k), old.v[k].tex[1] = (s16)(16 * 16 * k);
+      key.v[k].tex[0] = old.v[k].tex[0], key.v[k].tex[1] = (s16)(old.v[k].tex[1] + cs[c].d0);
+    }
+    fin(&key), fin(&old);
+    int map[1] = {0}, pstep[2] = {0, cs[c].prev}, nstep[2] = {0, 0};
+    u8 th[1];
+    vc_ip_texhold(&key.r, &old.r, map, th, 128, 64.0, cs[c].nostep ? vc_ip_nostep : pstep, nstep);
+    VCT_EQ(th[0], cs[c].held ? 2 : 0);
+    VCT_EQ(nstep[1], cs[c].d0);
+  }
+  vc_ip_restarton = was;
+  vc_ip_texwrapon = waswrap;
 }

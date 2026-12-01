@@ -7,7 +7,7 @@
 #include "touch_hitbox_controller.h"
 #include "sprite.h"
 
-void *ov41_0224A258(u8 *);
+void ov41_0224A258(u8 *);
 
 s32 ov41_0224A264(u8 *);
 

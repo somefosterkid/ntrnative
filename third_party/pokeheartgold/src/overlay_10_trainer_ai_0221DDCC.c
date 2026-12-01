@@ -5,7 +5,7 @@
 
 void ov10_0221DDCC(BattleSystem *battleSys, BattleContext *ctx) {
     ov10_0221EF24(ctx, 1);
-    ctx->trainerAIData.unk10 = ctx->trainerAIData.unk10 | 0xb;
+    ctx->trainerAIData.stateFlags = ctx->trainerAIData.stateFlags | 0xb;
 }
 
 void ov10_0221DDE8(void) {

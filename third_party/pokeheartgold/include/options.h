@@ -18,9 +18,9 @@ Options *Options_New(enum HeapID heapID);
 void Options_Copy(Options *src, Options *dest);
 void Options_Init(Options *options);
 void Options_SetButtonModeOnMain(SaveData *saveData, u32 buttonMode);
-u32 Options_GetTextSpeed(Options *options);
+u32 Options_GetTextSpeed(const Options *options);
 void Options_SetTextSpeed(Options *options, u32 textSpeed);
-u8 Options_GetTextFrameDelay(Options *options);
+u8 Options_GetTextFrameDelay(const Options *options);
 u32 Options_GetSoundMethod(Options *options);
 void Options_SetSoundMethod(Options *options, u32 soundMethod);
 u32 Options_GetBattleScene(Options *options);
@@ -29,7 +29,7 @@ u32 Options_GetBattleStyle(Options *options);
 void Options_SetBattleStyle(Options *options, u32 battleStyle);
 u32 Options_GetButtonMode(Options *options);
 void Options_SetButtonMode(Options *options, u32 buttonMode);
-u32 Options_GetFrame(Options *options);
+u32 Options_GetFrame(const Options *options);
 void Options_SetFrame(Options *options, u32 frame);
 
 #endif // POKEHEARTGOLD_OPTIONS_H

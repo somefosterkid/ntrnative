@@ -91,19 +91,19 @@ void ov08_02221088(BattleParty *battleParty) {
     BattlePartyContext *context;
     u8 partyIndex;
     u8 moveSlot;
-    void *pokemon;
+    BattlePartyPokemon *pokemon;
 
     partyIndex = battleParty->context->selectedPartyIndex;
     pokemon = battleParty->partyPokemon + partyIndex;
     ov08_02220A8C(battleParty->sprites[partyIndex + 7], 0x18, 0xC);
     ov08_02220BB4(battleParty, pokemon, &ov08_022253B4);
     ov08_02220A8C(battleParty->sprites[battleParty->context->selectedMoveSlot + 0x15], 0x88, 0x30);
-    ov08_02220C08(*(u16 *)((u8 *)pokemon + 0x1A), battleParty->sprites[battleParty->context->selectedPartyIndex], 0x20, 0x14);
-    ov08_02220C3C(*(u8 *)((u8 *)pokemon + 0x2D), battleParty->sprites[battleParty->context->selectedPartyIndex + 0x20], 0x28, 0x14);
+    ov08_02220C08(pokemon->heldItem, battleParty->sprites[battleParty->context->selectedPartyIndex], 0x20, 0x14);
+    ov08_02220C3C(pokemon->mail, battleParty->sprites[battleParty->context->selectedPartyIndex + 0x20], 0x28, 0x14);
     context = battleParty->context;
     moveSlot = context->selectedMoveSlot;
     if (moveSlot < 4) {
-        ov08_02220B3C(battleParty, battleParty->sprites[0x1A], *(u8 *)((u8 *)pokemon + moveSlot * 8 + 0x35));
+        ov08_02220B3C(battleParty, battleParty->sprites[0x1A], pokemon->moves[moveSlot].class);
     } else {
         ov08_02220B3C(battleParty, battleParty->sprites[0x1A], GetMoveAttr(context->moveToLearn, MOVEATTR_CLASS));
     }

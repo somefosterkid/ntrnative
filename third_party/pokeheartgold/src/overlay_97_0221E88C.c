@@ -16,7 +16,7 @@ enum TaskState {
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSprite SoftwareSprite;
-void sub_02093594(SoftwareSprite *sprite, BOOL visible);
+void sub_02093594(SoftwareSprite *sprite);
 typedef struct ChooseStarterMovement {
     s32 frameCount;
     s32 frameCountIncrement;
@@ -42,9 +42,9 @@ typedef struct StarterPreviewWindow {
     SysTask *movementTask;
 } StarterPreviewWindow;
 
-void ov97_0221E88C(StarterPreviewWindow *previewWindow, BOOL show);
+void ov97_0221E88C(StarterPreviewWindow *previewWindow);
 
-void ov97_0221E88C(StarterPreviewWindow *previewWindow, BOOL show)
+void ov97_0221E88C(StarterPreviewWindow *previewWindow)
 {
-    sub_02093594(previewWindow->sprite, show);
+    sub_02093594(previewWindow->sprite);
 }

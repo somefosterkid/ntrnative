@@ -16,16 +16,6 @@ struct UnkStruct_ov70_0225CA20_t;
 struct UnkStruct_ov70_0225CC54_t;
 typedef struct Sprite Sprite;
 void Sprite_Delete(Sprite *gfxElem);
-typedef struct BattleArcadeAppSprite {
-    u32 unk_00;
-    u32 unk_04;
-    u16 unk_08;
-    u8 unk_0A;
-    u8 onSubScreen;
-    u16 x;
-    u16 y;
-    Sprite *sprite;
-} BattleArcadeAppSprite;
 typedef struct {
     u16 unk_00;
     u8 unk_02;
@@ -37,7 +27,7 @@ typedef struct UnkStruct_ov70_0225CC54_t UnkStruct_ov70_0225CC54;
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 typedef struct UnkStruct_ov63_0222BEC0_t UnkStruct_ov63_0222BEC0;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
-void Sprite_SetDrawFlag(UnkStruct_ov63_0222D848 *param0, const UnkStruct_ov63_0222D894 *param1);
+void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
 typedef struct UnkStruct_ov66_02234798_t UnkStruct_ov66_02234798;
 typedef struct {
@@ -105,21 +95,22 @@ typedef struct BattleHallAppSprite {
 void Sprite_SetAnimSpeed(Sprite *sprite, fx32 speed);
 void Sprite_SetPalOffsetRespectVramOffset(Sprite *sprite, u8 paletteOffset);
 
-void *ov82_0223FC9C(BattleArcadeAppSprite *appSprite);
-void ov82_0223FCB0(UnkStruct_ov70_0225CA20 *param0, const UnkStruct_ov63_0222D894 *param1);
+void *ov82_0223FC9C(BattleHallAppSprite *appSprite);
 void ov82_0223FCBC(BattleHallAppSprite *sprite, u16 x, u16 y);
-void ov82_0223FCFC(BattleArcadeAppSprite *appSprite, u32 animID);
-void ov82_0223FD18(BattleArcadeAppSprite *appSprite, Pokemon *mon);
+void ov82_0223FCFC(BattleHallAppSprite *appSprite, u32 animID);
+void ov82_0223FD18(BattleHallAppSprite *appSprite, Pokemon *mon);
 
-void *ov82_0223FC9C(BattleArcadeAppSprite *appSprite) {
+void *ov82_0223FC9C(BattleHallAppSprite *appSprite) {
     Sprite_Delete(appSprite->sprite);
     Heap_Free(appSprite);
 
     return 0L;
 }
 
-void ov82_0223FCB0(UnkStruct_ov70_0225CA20 *param0, const UnkStruct_ov63_0222D894 *param1) {
-    Sprite_SetDrawFlag(param0->unk_10, param1);
+void ov82_0223FCB0(BattleHallAppSprite *sprite, BOOL draw);
+
+void ov82_0223FCB0(BattleHallAppSprite *sprite, BOOL draw) {
+    Sprite_SetDrawFlag(sprite->sprite, draw);
 }
 
 void ov82_0223FCBC(BattleHallAppSprite *sprite, u16 x, u16 y) {
@@ -135,11 +126,11 @@ void ov82_0223FCBC(BattleHallAppSprite *sprite, u16 x, u16 y) {
     Sprite_SetMatrix(sprite->sprite, &position);
 }
 
-void ov82_0223FCFC(BattleArcadeAppSprite *appSprite, u32 animID) {
+void ov82_0223FCFC(BattleHallAppSprite *appSprite, u32 animID) {
     Sprite_SetAnimSpeed(appSprite->sprite, ((fx32)0x0000000000001000L));
     Sprite_TryChangeAnimSeq(appSprite->sprite, animID);
 }
 
-void ov82_0223FD18(BattleArcadeAppSprite *appSprite, Pokemon *mon) {
+void ov82_0223FD18(BattleHallAppSprite *appSprite, Pokemon *mon) {
     Sprite_SetPalOffsetRespectVramOffset(appSprite->sprite, Pokemon_GetIconPalette(mon));
 }

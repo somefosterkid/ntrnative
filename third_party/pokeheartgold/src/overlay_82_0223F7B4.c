@@ -5,20 +5,22 @@
 #include "overlay_82_battle_hall_app.h"
 
 
-void ov82_0223F7B4(s32 netID, s32 unused, void *data, void *context) {
-    *(u8 *)((u8 *)context + 0x16) = (u8)(*(u8 *)((u8 *)context + 0x16) + 1);
+void ov82_0223F7B4(s32 netID, s32 unused, void *data, void *arg3) {
+    BattleHallApp *context = arg3;
+
+    context->numSelectionMsgsReceived = (u8)(context->numSelectionMsgsReceived + 1);
     if (netID != sub_0203769C()) {
-        *(u8 *)((u8 *)context + 0x27C) = (u8) * (u16 *)((u8 *)data + 2);
+        context->partnersSelectedCell = (u8) * (u16 *)((u8 *)data + 2);
         if (sub_0203769C() == 0) {
-            if (*(u8 *)((u8 *)context + 0x18) != 0xFF) {
-                *(u8 *)((u8 *)context + 0x27C) = 0U;
+            if (context->selectionID != 0xFF) {
+                context->partnersSelectedCell = 0U;
             } else {
-                *(u8 *)((u8 *)context + 0x18) = (u8)(*(u8 *)((u8 *)context + 0x27C) + 0x14);
+                context->selectionID = (u8)(context->partnersSelectedCell + 0x14);
             }
         } else {
-            *(u8 *)((u8 *)context + 0x18) = (u8) * (u16 *)((u8 *)data + 4);
+            context->selectionID = (u8) * (u16 *)((u8 *)data + 4);
         }
-        **(u16 **)((u8 *)context + 0x21C) = *(u16 *)((u8 *)data + 6);
+        *context->partnersLevel = *(u16 *)((u8 *)data + 6);
     }
 }
 

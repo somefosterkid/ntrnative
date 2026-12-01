@@ -16,7 +16,7 @@ s32 ov82_0223FCBC(void *, u16, u16);
 s32 ov82_0223FCBC(void *, s32, s32);
 #endif
 
-s32 ov82_0223FCFC(void *, s32);
+void ov82_0223FCFC(struct BattleHallAppSprite *, u32);
 
 s32 ov82_0223F488(struct BattleHallApp *arg0);
 
@@ -42,12 +42,12 @@ s32 ov82_0223F488(BattleHallApp *arg0) {
                     arg0->cursorPos = j + i * 4;
                     a = ov82_0223F558(arg0);
 
-                    ov82_0223FCBC(*((void **)&arg0->cursorSprite), a, ov82_0223F570(arg0));
+                    ov82_0223FCBC(arg0->cursorSprite, a, ov82_0223F570(arg0));
                     if (ov80_02237920(arg0->cursorPos) == 0xFE) {
-                        ov82_0223FCFC(*((void **)&arg0->cursorSprite), 2);
-                        ov82_0223FCBC(*((void **)&arg0->cursorSprite), 0x80, 0xA8);
+                        ov82_0223FCFC(arg0->cursorSprite, 2);
+                        ov82_0223FCBC(arg0->cursorSprite, 0x80, 0xA8);
                     } else {
-                        ov82_0223FCFC(*((void **)&arg0->cursorSprite), 1);
+                        ov82_0223FCFC(arg0->cursorSprite, 1);
                     }
                     *((u8 *)&arg0->pad_90[0]) = 1;
                     return 1;

@@ -6,7 +6,7 @@
 #include "overlay_103_mail_box_work.h"
 #include "overlay_103_mail_box_view.h"
 
-s32 ov103_021EEA24(MailBoxWork *arg0, s32);
+s32 ov103_021EEA24(void *);
 
 s32 ov103_021EDB18(MailBoxWork *, s32, s32);
 
@@ -23,7 +23,7 @@ s32 ov103_021ED5B4(MailBoxWork *arg0, s32 arg1) {
     u16 temp_r5;
     u32 temp_r0_3;
 
-    temp_r0 = ov103_021EEA24(arg0, arg1);
+    temp_r0 = ov103_021EEA24(arg0);
     switch (temp_r0) {
     case 0:
         temp_r0_2 = arg0->page;

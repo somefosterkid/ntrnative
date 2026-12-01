@@ -11,7 +11,7 @@
 
 void sub_0203A880(void);
 
-void ov72_0223A414(void);
+void ov72_0223A414(void *unused);
 
 void ov72_0223A41C(void);
 void ov72_0223A420(NintendoWfcConnect *arg0);
@@ -19,7 +19,7 @@ void ov72_0223A444(NintendoWfcConnect *arg0);
 void ov72_0223A460(NintendoWfcConnect *arg0, s32 arg1);
 void ov72_0223A4DC(NintendoWfcConnect *arg0, s32 arg1, s32 arg2);
 
-void ov72_0223A414(void) {
+void ov72_0223A414(void *unused) {
     sub_0203A880();
 }
 

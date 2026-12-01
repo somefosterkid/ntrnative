@@ -8,6 +8,7 @@
 #include "options.h"
 #include "overlay_manager.h"
 #include "palette.h"
+#include "yes_no_prompt.h"
 #include "player_data.h"
 #include "pm_string.h"
 #include "pokemon_types_def.h"
@@ -93,16 +94,17 @@ struct ListMenu2DTemplate {
 struct ListMenu2D {
     ListMenu2DTemplate template;
     ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
+    int cancelKey;
+    u8 unk14;
+    u8 selectedIndex;
+    u8 maxItemWidth;
+    u8 x;
+    u8 y;
+    u8 maxGlyphWidth;
+    u8 maxGlyphHeight;
+    u8 scheduledScroll;
     u8 heapID;
+    u8 pad_1D[3];
 };
 
 struct StringTemplateArgHeader {
@@ -175,8 +177,8 @@ struct BattleHallApp {
     u16 unused3[8];
     BgConfig *bgConfig;
     Window windows[4];
-    ListMenu2DTemplate yesNoMenuTemplate;
-    ListMenu2D *yesNoMenu;
+    YesNoPrompt *yesNoPrompt;
+    u8 unk_yesNo[12];
     ListMenuItem yesNoStrList[2];
     PaletteData *plttData;
     FontSpecialCharsContext *specialChars;
@@ -225,7 +227,11 @@ u8 ov82_0223EF1C(BattleHallApp *, Window *, u32, u32, u32, u32, u8, u8, u8, u8);
 
 u8 ov82_0223EF7C(BattleHallApp *, u32, u8);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov82_0223F300(BattleHallApp *);
+#else
 void ov82_0223F300(BattleHallApp *, u32, s32);
+#endif
 
 s32 ov82_0223F488(BattleHallApp *);
 
@@ -255,7 +261,7 @@ void ov82_0223FD78(Window *, u8);
 void ov82_0223FD78(Window *, u32);
 #endif
 
-s32 ov82_0223FE18(ListMenuItem *);
+YesNoResponse ov82_0223FE18(YesNoPrompt *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 u8 sub_02030BD0(u8, SpriteResource *);
@@ -263,9 +269,17 @@ u8 sub_02030BD0(u8, SpriteResource *);
 u8 sub_02030BD0(u32, SpriteResource *);
 #endif
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+u32 ov82_0223E2EC(BattleHallApp *param_1);
+#else
 u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2);
+#endif
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+u32 ov82_0223E2EC(BattleHallApp *param_1) {
+#else
 u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
+#endif
     u8 uVar1;
     s32 sVar2;
     u32 uVar3;
@@ -283,7 +297,12 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
         param_1->subState = 1;
         break;
     case 1:
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        ov82_0223F300(param_1);
+#else
+        /* the DS build passes gSystem.newKeys and a stale r2 to a one-parameter callee */
         ov82_0223F300(param_1, ((u32 *)&gSystem)[0x12], arg2);
+#endif
         sVar2 = ov82_0223F53C(param_1);
         if ((sVar2 != 0) || (iVar4 = ov82_0223F488(param_1), iVar4 != 0)) {
             uVar5 = ov80_02237920((u32)param_1->cursorPos);
@@ -343,7 +362,7 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
         }
         break;
     case 3:
-        iVar4 = ov82_0223FE18((param_1->yesNoMenuTemplate).choices);
+        iVar4 = ov82_0223FE18(param_1->yesNoPrompt);
         if (iVar4 != 0) {
             switch (iVar4) {
             case 1:

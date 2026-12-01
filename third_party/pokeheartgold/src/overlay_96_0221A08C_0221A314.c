@@ -1,24 +1,8 @@
 #include "global.h"
 
 #include "pokeathlon/pokeathlon.h"
+#include "overlay_96_rd_runner.h"
 
-typedef struct Ov96Pos16 {
-    s16 x;
-    s16 y;
-} Ov96Pos16;
-
-typedef struct Ov96A314Obj {
-    PokeathlonCourseData *data;
-    u8 state;
-    u8 unk5;
-    u8 unk6;
-    s8 target;
-    u32 idx : 2;
-    u32 unk8_2 : 2;
-    u32 unk8_4 : 1;
-    u32 unk8_5 : 1;
-    u32 unk8_6 : 26;
-} Ov96A314Obj;
 
 #if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_96_02215DEC.c (tools/pokehg_abi.py)
 void ov96_02215DEC(PokeathlonCourseData *data, s32 idx, VecFx32 *out);
@@ -42,9 +26,9 @@ BOOL ov96_0221A034(VecFx32 *a, VecFx32 *b, fx32 dist);
 
 extern const Ov96Pos16 ov96_0221D98C[];
 
-void ov96_0221A314(Ov96A314Obj *obj);
+void ov96_0221A314(Ov96RdRunner *obj);
 
-void ov96_0221A314(Ov96A314Obj *obj) {
+void ov96_0221A314(Ov96RdRunner *obj) {
     const Ov96Pos16 *pos = &ov96_0221D98C[obj->idx];
     VecFx32 cur = { 0, 0, 0 };
     VecFx32 target = { 0, 0, 0 };

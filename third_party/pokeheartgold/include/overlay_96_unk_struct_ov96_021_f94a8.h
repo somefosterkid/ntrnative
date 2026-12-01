@@ -4,6 +4,7 @@
 #include "constants/heap.h"
 
 #include "bg_window.h"
+#include "overlay_96_lane_fx.h"
 #include "overlay_96_unk_struct_ov96_021_fab24.h"
 #include "sprite.h"
 
@@ -35,16 +36,16 @@ typedef struct UnkStruct_ov96_021F94A8 {
     BgConfig *bgConfig;              // 0x004
     Window window;                   // 0x008
     u8 unk_18[0xC0];                 // 0x018 not reached by the C code yet
-    void *unk_D8;                    // 0x0D8 ov96_021FC028
-    void *unk_DC;                    // 0x0DC ov96_021FC618
+    struct Ov96LaneFx *unk_D8;                    // 0x0D8 ov96_021FC028
+    struct Ov96EffectWork *unk_DC;   // 0x0DC ov96_021FC618
     UnkStruct_ov96_021FAB24 rows[3]; // 0x0E0
-    void *unk_224;                   // 0x224 ov96_021EB180
+    struct Ov96SpriteMgr *unk_224;                   // 0x224 ov96_021EB180
     struct Ov96IconWork *unk_228;    // 0x228 ov96_021FC188
     s32 raceTime;                    // 0x22C frames while a lane still runs
     s32 frameCount;                  // 0x230
     u32 unk_234;                     // 0x234
     UnkStruct_ov96_021FBA3C cpu[9];  // 0x238
-    void *unk_3A0;                   // 0x3A0 ov96_021E9A78
+    struct UnkStruct_ov96_021E9A78 *unk_3A0;                   // 0x3A0 ov96_021E9A78
     void *unk_3A4;                   // 0x3A4 ov96_021EA854
     void *unk_3A8;                   // 0x3A8 ov96_021EB3E4
     Sprite *sprites[6];              // 0x3AC time digits

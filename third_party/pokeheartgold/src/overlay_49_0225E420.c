@@ -41,9 +41,9 @@ void ov49_0225E4CC(UnkStruct_ov70_02261E10 *arg0, u32 arg1, s32 arg2);
 s32 ov49_0225D07C(UnkStruct_ov70_02260E8C *, s32);
 void ov49_0225E4F8(UnkStruct_ov70_02261E10 *arg0, u32 arg1, s32 arg2);
 s32 ov49_0225D088(UnkStruct_ov70_02260E8C *);
-void ov49_0225E524(UnkStruct_ov70_02261E10 *arg0, u32 arg1);
+BOOL ov49_0225E524(UnkStruct_ov70_02261E10 *arg0, u32 arg1);
 s32 ov49_0225D090(UnkStruct_ov70_02260E8C *);
-void ov49_0225E54C(UnkStruct_ov70_02261E10 *arg0, u32 arg1);
+BOOL ov49_0225E54C(UnkStruct_ov70_02261E10 *arg0, u32 arg1);
 s32 ov49_0225CED0(struct UnkStruct_ov70_02260BB8_t *);
 void ov49_0225E574(UnkStruct_ov70_02261E10 *arg0);
 s32 ov49_0225CEFC(struct UnkStruct_ov70_02260BB8_t *);
@@ -60,18 +60,18 @@ void ov49_0225E420(const UnkStruct_ov70_02261E10 *param0, u32 param1, u32 param2
     param3->y = (FX32_CONST(40));
 }
 
-void ov49_0225E47C(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
+BOOL ov49_0225E47C(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
     if ((u32)arg0->unk_613 <= arg1) {
         GF_AssertFail();
     }
-    ov49_0225D04C(arg0->unk_208[arg1]);
+    return ov49_0225D04C(arg0->unk_208[arg1]);
 }
 
-void ov49_0225E4A4(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
+BOOL ov49_0225E4A4(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
     if ((u32)arg0->unk_613 <= arg1) {
         GF_AssertFail();
     }
-    ov49_0225D064(arg0->unk_208[arg1]);
+    return ov49_0225D064(arg0->unk_208[arg1]);
 }
 
 void ov49_0225E4CC(UnkStruct_ov70_02261E10 *arg0, u32 arg1, s32 arg2) {
@@ -88,18 +88,18 @@ void ov49_0225E4F8(UnkStruct_ov70_02261E10 *arg0, u32 arg1, s32 arg2) {
     ov49_0225D07C(arg0->unk_208[arg1], arg2);
 }
 
-void ov49_0225E524(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
+BOOL ov49_0225E524(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
     if ((u32)arg0->unk_613 <= arg1) {
         GF_AssertFail();
     }
-    ov49_0225D088(arg0->unk_208[arg1]);
+    return ov49_0225D088(arg0->unk_208[arg1]);
 }
 
-void ov49_0225E54C(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
+BOOL ov49_0225E54C(UnkStruct_ov70_02261E10 *arg0, u32 arg1) {
     if ((u32)arg0->unk_613 <= arg1) {
         GF_AssertFail();
     }
-    ov49_0225D090(arg0->unk_208[arg1]);
+    return ov49_0225D090(arg0->unk_208[arg1]);
 }
 
 void ov49_0225E574(UnkStruct_ov70_02261E10 *arg0) {

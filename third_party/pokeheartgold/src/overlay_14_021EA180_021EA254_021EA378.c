@@ -8,7 +8,6 @@ s32 ov14_021EA378(UnkStruct_ov14_boxapp *param_1);
 u32 ov14_021E65C4(UnkStruct_ov14_boxapp *param_1);
 void ov14_021E6CF8(UnkStruct_ov14_boxapp *param_1, u32 param_2, u32 param_3);
 u32 ov14_021E70B0(UnkStruct_ov14_boxapp *param_1, s32 param_2);
-void ov14_021E7148(UnkStruct_ov14_boxapp *param_1, void *param_2);
 void ov14_021F29E4(UnkStruct_ov14_boxsys *param_1, s32 param_2, s32 param_3);
 
 void sub_02019978(void *, s32);

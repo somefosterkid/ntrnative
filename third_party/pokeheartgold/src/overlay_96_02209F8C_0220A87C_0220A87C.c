@@ -4,7 +4,7 @@
 #include "unk_struct_ov96_0220b148.h"
 #include "overlay_96_app_0220a87c.h"
 
-s32 ov96_0220B354(void *);
+void ov96_0220B354(Ov96App_0220A87C_Slot *);
 
 void ov96_0220A87C(Ov96App_0220A87C *arg0);
 

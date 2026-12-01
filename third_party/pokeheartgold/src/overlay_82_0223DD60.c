@@ -26,8 +26,13 @@ s32 ov82_0223DD60(OverlayManager *arg0, s32 *arg1) {
     HandleLoadOverlay(FS_OVERLAY_ID(OVY_80), OVY_LOAD_ASYNC);
     ov82_0223E9B0();
     Heap_Create(HEAP_ID_3, HEAP_ID_105, 0x20000U);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    temp_r0 = OverlayManager_CreateAndGetData(arg0, sizeof(BattleHallApp), HEAP_ID_105);
+    memset(temp_r0, 0, sizeof(BattleHallApp));
+#else
     temp_r0 = OverlayManager_CreateAndGetData(arg0, 0x284U, HEAP_ID_105);
     memset(temp_r0, 0, 0x284U);
+#endif
     ((BattleHallApp *)temp_r0)->bgConfig = BgConfig_Alloc(HEAP_ID_105);
     *(OverlayManager **)temp_r0 = arg0;
     temp_r0_2 = OverlayManager_GetArgs(arg0);
@@ -35,9 +40,9 @@ s32 ov82_0223DD60(OverlayManager *arg0, s32 *arg1) {
     ((BattleHallApp *)temp_r0)->challengeType = (u8) * (u8 *)((u8 *)temp_r0_2 + 4);
     *((void **)&((BattleHallApp *)temp_r0)->selectedCellPtr) = (void *)(temp_r0_2 + 6);
     ((BattleHallApp *)temp_r0)->options = Save_PlayerData_GetOptionsAddr(((BattleHallApp *)temp_r0)->saveData);
-    *((s32 *)&((BattleHallApp *)temp_r0)->party) = (s32) * (s32 *)((u8 *)temp_r0_2 + 0xC);
-    *((s32 *)&((BattleHallApp *)temp_r0)->typeRanks) = (s32) * (s32 *)((u8 *)temp_r0_2 + 8);
-    *((s32 *)&((BattleHallApp *)temp_r0)->partnersLevel) = (s32) * (s32 *)((u8 *)temp_r0_2 + 0x14);
+    ((BattleHallApp *)temp_r0)->party = *(struct Party **)((u8 *)temp_r0_2 + 0xC);
+    ((BattleHallApp *)temp_r0)->typeRanks = *(u8 **)((u8 *)temp_r0_2 + 8);
+    ((BattleHallApp *)temp_r0)->partnersLevel = *(u16 **)((u8 *)temp_r0_2 + 0x14);
     *((s16 *)&((BattleHallApp *)temp_r0)->currentStreak) = (s16)(*(u16 *)((u8 *)temp_r0_2 + 0x18) + 1);
     ((BattleHallApp *)temp_r0)->cursorPos = (u8) * (u8 *)((u8 *)temp_r0_2 + 5);
     ((BattleHallApp *)temp_r0)->partnersSelectedCell = 0xFF;

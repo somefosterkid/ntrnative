@@ -5,6 +5,12 @@
 #include "gf_gfx_planes.h"
 #include "string_util.h"
 #include "msgdata.h"
+#include "screen_fade.h"
+#include "bg_window.h"
+#include "sprite.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "overlay_74_unk_struct_ov97_0223f434.h"
+#include "overlay_74_gbamigrator.h"
 
 struct BgConfig;
 
@@ -255,67 +261,6 @@ int TranslateAgbSpecies(int species);
 
 u32 ov74_02234A0C(GBABoxPokemon *gbaBoxMon);
 
-enum FadeType {
-    FADE_TYPE_BRIGHTNESS_OUT = 0,
-    FADE_TYPE_BRIGHTNESS_IN = 1,
-    FADE_TYPE_DOWNWARD_OUT = 2,
-    FADE_TYPE_DOWNWARD_IN = 3,
-    FADE_TYPE_UPWARD_OUT = 4,
-    FADE_TYPE_UNK_5 = 5,
-    FADE_TYPE_UNK_6 = 6,
-    FADE_TYPE_UNK_7 = 7,
-    FADE_TYPE_UNK_8 = 8,
-    FADE_TYPE_UNK_9 = 9,
-    FADE_TYPE_UNK_10 = 10,
-    FADE_TYPE_UNK_11 = 11,
-    FADE_TYPE_UNK_12 = 12,
-    FADE_TYPE_UNK_13 = 13,
-    FADE_TYPE_UNK_14 = 14,
-    FADE_TYPE_UNK_15 = 15,
-    FADE_TYPE_CIRCLE_OUT = 16,
-    FADE_TYPE_CIRCLE_IN = 17,
-    FADE_TYPE_TOP_HALF_CIRCLE_OUT = 18,
-    FADE_TYPE_TOP_HALF_CIRCLE_IN = 19,
-    FADE_TYPE_UNK_20 = 20,
-    FADE_TYPE_UNK_21 = 21,
-    FADE_TYPE_UNK_22 = 22,
-    FADE_TYPE_UNK_23 = 23,
-    FADE_TYPE_UNK_24 = 24,
-    FADE_TYPE_UNK_25 = 25,
-    FADE_TYPE_UNK_26 = 26,
-    FADE_TYPE_UNK_27 = 27,
-    FADE_TYPE_UNK_28 = 28,
-    FADE_TYPE_UNK_29 = 29,
-    FADE_TYPE_UNK_30 = 30,
-    FADE_TYPE_UNK_31 = 31,
-    FADE_TYPE_UNK_32 = 32,
-    FADE_TYPE_UNK_33 = 33,
-    FADE_TYPE_UNK_34 = 34,
-    FADE_TYPE_UNK_35 = 35,
-    FADE_TYPE_UNK_36 = 36,
-    FADE_TYPE_UNK_37 = 37,
-    FADE_TYPE_UNK_38 = 38,
-    FADE_TYPE_UNK_39 = 39,
-    FADE_TYPE_CLAMP_OUT = 40,
-    FADE_TYPE_CLAMP_IN = 41,
-    FADE_TYPE_MAX = 42,
-};
-
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
 void CopyWindowToVram(Window *window);
 
 enum CharsetMode {
@@ -330,59 +275,6 @@ void String_Delete(String *string);
 typedef u32 TextColor;
 
 void DestroyMsgData(MsgData *loader);
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 
 u16 UpConvertItemId_Gen3to4(u16 gbaID);
 
@@ -448,55 +340,6 @@ typedef struct {
     void *unk_08;
 } UnkStruct_ov97_02233B8C;
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    Sprite *iconSprite;
-    u8 unk_0C[512];
-} UnkStruct_ov97_0223F434;
-
-typedef struct {
-    int gbaVersion;
-    int canMigrateStatus;
-    int messageEntryID;
-    int unk_0C;
-    SaveData *saveData;
-    PlayerProfile *trainerInfo;
-    Options *options;
-    int messageBoxFrame;
-    BgConfig *bgConfig;
-    int unk_24;
-    SpriteList *unk_28;
-    G2dRenderer unk_2C;
-    SpriteResourceCollection *unk_1B8[6];
-    SpriteResource *unk_1D0[6];
-    SpriteResourcesHeader unk_1E8;
-    UnkStruct_ov97_02234A2C_sub1 unk_20C[(5 * 6)];
-    TouchScreenRect pad_310[(5 * 6) + 4];
-    Sprite *unk_3FC[4];
-    Sprite *unk_40C[4];
-    Sprite *unk_41C[4];
-    SelectedMonData selectedMonData[6];
-    int selectedCount;
-    Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
-    GBASaveSlot saveSlot;
-    GBAPokemonStorage *pokemonStorage;
-    int currentBox;
-    int fullSelectionTimer;
-    YesNoPrompt *yesNoTouchMenu;
-    UnkStruct_ov97_02233B8C unk_E8F0;
-    UnkStruct_ov97_0223F434 unk_E8FC[(5 * 6)];
-    void *unk_12664;
-    String *unk_12668;
-    String *unk_1266C;
-} GBAMigrator;
-
 void ov74_02231A1C(GBAMigrator *migrator, UnkStruct_ov97_02233DAC *param1, int param2);
 
 void *ov74_02231E00(u32 narcID, u32 memberIndex, NNSG2dCharacterData **param2, enum HeapID heapID);
@@ -520,7 +363,7 @@ void ov74_02232758(GBAMigrator *migrator, GBABoxPokemon *gbaBoxMon) {
 
     memset(&v4, 0, sizeof(UnkStruct_ov97_02233DAC));
 
-    v4.unk_00 = &migrator->unk_4EC;
+    v4.unk_00 = &migrator->unk_488;
     v4.unk_08 = 0;
     v4.unk_0C = 0;
     v4.unk_10 = 32;

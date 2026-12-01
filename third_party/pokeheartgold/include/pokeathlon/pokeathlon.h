@@ -65,12 +65,15 @@ typedef struct PokeathlonMonEntry {
     u8 filler_D[3];            // 0x0D
     u8 unk_10;                 // 0x10
     u8 unk_11;                 // 0x11
-    u8 filler_12[0x16];        // 0x12
+    u16 name[11];              // 0x12
 } PokeathlonMonEntry;
 
 // Participant data structure (0x7C = 124 bytes each)
 typedef struct PokeathlonParticipantData {
-    u8 field_00[0x04];
+    union {
+        u8 field_00[0x04];
+        u32 courseMonsId; // 0x00
+    };
     union {
         u8 field_04;
         PokeathlonMonEntry mons[3]; // 0x04
@@ -92,16 +95,37 @@ typedef struct PokeathlonCourseHud {
     struct Sprite *unk_0; // 0x00
     u8 unk_4;             // 0x04
     u8 unk_5;             // 0x05
-    s16 unk_6;            // 0x06
+    u16 unk_6;            // 0x06
     struct Sprite *unk_8; // 0x08
     struct Sprite *unk_C; // 0x0C
-    u8 filler_10[0x10];   // 0x10
+    u32 planes;           // 0x10
+    struct Sprite *sprites[3]; // 0x14 ov96_021E62AC
 } PokeathlonCourseHud;
 
+typedef struct PokeathlonHudPos {
+    u16 x;
+    u16 y;
+} PokeathlonHudPos;
+
 // Field data structure (0x60 = 96 bytes each)
-typedef struct PokeathlonFieldData {
-    u8 data[0x60]; // Opaque data for now
-} PokeathlonFieldData;
+#include "overlay_96_field_entry.h" // PokeathlonFieldEntry
+typedef struct PokeathlonFieldData { union { u8 data[0x60]; /* opaque view */ PokeathlonFieldEntry entries[3]; }; } PokeathlonFieldData;
+// (3 line-slot kept: line numbers of this header feed assert strings)
+
+// The 0x54-byte per-lane record at 0x8AC of PokeathlonCourseData (ov96_021E7658, ov96_021E786C).
+typedef struct PokeathlonLaneRecord {
+    u32 unk_00;
+    u32 unk_04;
+    u16 unk_08[4][4];
+    s16 unk_28[4][4];
+    u8 unk_48[4];
+    u8 unk_4C[4];
+    union {
+        u16 flags_50;
+        struct { u16 b0 : 1; u16 b1 : 1; u16 rest : 14; };
+    };
+    u16 unk_52;
+} PokeathlonLaneRecord;
 
 // Pokeathlon course arguments structure
 typedef struct PokeathlonCourseArgs {
@@ -110,10 +134,19 @@ typedef struct PokeathlonCourseArgs {
         u32 mode;        // 0x004 - Mode flag (1 = special mode) - accessed as u32
         u8 modeBytes[4]; // 0x004-0x007 - Individual byte access: [0]=0x4, [1]=0x5, [2]=0x6, [3]=0x7
     };
-    u8 field_8;        // 0x008
-    u8 field_9;        // 0x009
-    u8 filler_A[4];    // 0x00A
+    union {
+        struct {
+            u8 field_8; // 0x008
+            u8 field_9; // 0x009
+        };
+        u16 unk_8; // 0x008 (u16 view of field_8/field_9)
+    };
+    union {
+        u8 filler_A[4]; // 0x00A
+        u16 unk_A;      // 0x00A (u16 view of filler_A[0..1])
+    };
     u8 shouldFreeHeap; // 0x00E - Flag: if 0, free heap allocations in Exit
+    u8 field_F;        // 0x00F
     // ... more fields to be discovered
 } PokeathlonCourseArgs;
 
@@ -200,6 +233,27 @@ BOOL ov96_021E8988(Ov96Handlers *handlers, s32 cmd, void *data, s32 size);
 
 void ov96_021E87B0(Ov96System *system, s32 mode);
 
+// One reception slot (DS size 0x28). Written by ov97_0221E98C, read by the course overlay on exit.
+typedef struct PokeathlonReceptionEntry {
+    s16 species;      // 0x00
+    s16 unk_2;        // 0x02
+    u32 personality;  // 0x04
+    u8 perf[8];       // 0x08
+    u8 shiny;         // 0x10
+    s8 unk_11;        // 0x11
+    u16 name[11];     // 0x12
+} PokeathlonReceptionEntry;
+
+// View of PokeathlonCourseData from `args` to `field_27C`: the reception sub overlay's
+// OverlayManager args are &courseData->args. Keep the member sequence identical.
+typedef struct PokeathlonReceptionLink {
+    PokeathlonCourseArgs *args;
+    s32 unk_4;
+    s32 unk_8;
+    PokeathlonReceptionEntry entries[3];
+    u32 unk_80;
+} PokeathlonReceptionLink;
+
 // Pokeathlon course data structure (0xD70 = 3440 bytes)
 struct PokeathlonCourseData {
     u32 field_0[4];                            // 0x000
@@ -215,11 +269,9 @@ struct PokeathlonCourseData {
     u32 currentParticipantIndex;               // 0x1F0
     u32 field_1F4;                             // 0x1F4
     PokeathlonCourseArgs *args;                // 0x1F8
-    s32 unk_1FC;
+    s32 unk_1FC;                               // 0x1FC (args..field_27C mirror PokeathlonReceptionLink)
     s32 unk_200_PokeathlonCourseData;
-    u8 unk_204[0x6C];
-    void *field_270;                           // 0x270
-    u8 filler_274[0x8];                        // 0x274
+    PokeathlonReceptionEntry receptionEntries[3]; // 0x204
     u32 field_27C;                             // 0x27C
     OverlayManager *subOverlay;                // 0x280
     enum HeapID heapId;                        // 0x284
@@ -247,8 +299,9 @@ struct PokeathlonCourseData {
     u8 unk_729;                                // 0x729
     u8 maxParticipants;                        // 0x72A - Maximum participant limit (3 or 4)
     u8 filler_72B[1];                          // 0x72B
-    PokeathlonFieldData fieldData[6];          // 0x72C - Array of PokeathlonFieldData (6 * 0x60 = 0x1E0 bytes)
-    u8 filler_96C[8];                          // 0x96C
+    PokeathlonFieldData fieldData[4];          // 0x72C - 4 * 0x60 = 0x180 bytes
+    PokeathlonLaneRecord laneRecord;           // 0x8AC
+    Pokeathlon_UnkSubStruct_B00 unk_900;       // 0x900 - copy of the save's B00 record (ov96_021E6A00)
     PokeathlonUnkSubStruct_974 field_974[4];   // 0x974 - Array of 4 unknown sub-structures (0x74 bytes each = 0x1D0 bytes)
     u8 filler_B44[0x60];                       // 0xB44
     u8 field_BA4[0x180];                       // 0xBA4
@@ -260,8 +313,13 @@ struct PokeathlonCourseData {
     PokeathlonCourseSpriteSlot spriteSlots[3]; // 0xD34
     void *heapAllocPtr2;                       // 0xD64 - Heap allocated pointer (freed in Exit if mode == 0)
     void *heapAllocPtr3;                       // 0xD68 - Heap allocated pointer (freed in Exit if mode == 0)
-    u32 unk_D6C;
+    void (*unk_D6C)(PokeathlonCourseData *); // 0xD6C
 };
+
+void ov96_021E65D8(PokeathlonCourseData *data);
+s32 ov96_021E661C(PokeathlonCourseData *data);
+void ov96_021E6670(PokeathlonCourseData *data, s32 arg1);
+void ov96_021E8324(PokeathlonCourseData *data, void (*callback)(PokeathlonCourseData *));
 
 BOOL PokeathlonCourse_Init(OverlayManager *manager, int *state);
 BOOL PokeathlonCourse_Main(OverlayManager *manager, int *state);
@@ -302,7 +360,7 @@ PlayerProfile *PokeathlonCourse_GetPlayerProfileFromData(PokeathlonCourseData *d
 PokeathlonUnkSubStruct_974 *PokeathlonCourse_GetField974_AtIndex(PokeathlonCourseData *data, int index);
 u8 *PokeathlonCourse_GetDataCopyArea(PokeathlonCourseData *data);
 void PokeathlonCourse_ResetDataCopyArea(PokeathlonCourseData *data);
-void PokeathlonCourse_SetField3A4(PokeathlonCourseData *data, u8 *a0, u8 *a1, s32 a2);
+void PokeathlonCourse_SetField3A4(PokeathlonCourseData *data, void *a0, void *a1, s32 a2);
 void PokeathlonCourse_ResetField3A4(PokeathlonCourseData *data);
 u8 *PokeathlonCourse_GetField3A4(PokeathlonCourseData *data);
 u32 PokeathlonCourse_GetUnkConstant4(void *data);
@@ -329,8 +387,8 @@ void ov96_021E65A4(PokeathlonCourseData *data);
 void *ov96_021E8A20(void *ptr);
 const CommCmdTable *ov96_021E8A24(void);
 int ov96_021E8A2C(void);
-void *ov96_021E92E0(enum HeapID heapId);
-void ov96_021E9320(void *ptr);
+struct Ov96TextList *ov96_021E92E0(enum HeapID heapId);
+void ov96_021E9320(struct Ov96TextList *ptr);
 u32 ov96_021E9A14(void);
 
 #endif // POKEHEARTGOLD_POKEATHLON_H

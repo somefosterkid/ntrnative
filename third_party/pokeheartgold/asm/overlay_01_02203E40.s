@@ -21,6 +21,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_022095B4
 ov01_022095B4: ; 0x022095B4

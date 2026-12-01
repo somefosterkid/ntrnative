@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dex_mon_measures.h"
 
 #include "legendary_cinematic_task.h"
 #include "constants/heap.h"
@@ -83,8 +84,6 @@ struct PlayerAvatar;
 
 struct PlayerSaveData;
 
-struct PokedexData;
-
 struct PokegearRingingTask;
 
 struct SaveData;
@@ -140,7 +139,6 @@ struct SysTaskQueue {
 
 typedef struct BgConfig BgConfig;
 
-typedef struct NARC NARC;
 
 typedef struct SaveData SaveData;
 
@@ -249,52 +247,11 @@ typedef struct Signpost Signpost;
 
 typedef struct BagCursor BagCursor;
 
-typedef struct PokedexData {
-    u32 *height;
-    u32 *weight;
-    s16 *playerYPos;
-    s16 *monYPos;
-    s16 *playerScale;
-    s16 *monScale;
-} PokedexData;
 
-PokedexData *PokedexData_Create(enum HeapID heapID);
 
-void PokedexData_Delete(PokedexData *pokedexData);
 
-void PokedexData_LoadAll(PokedexData *pokedexData, int playerGender, enum HeapID heapID);
 
-void PokedexData_UnloadAll(PokedexData *pokedexData);
 
-u32 PokedexData_GetHeight(PokedexData *pokedexData, int species);
-
-u32 PokedexData_GetWeight(PokedexData *pokedexData, int species);
-
-static inline u32 SpeciesGetDexHeight(int species, enum HeapID heapID) {
-    u32 ret;
-    PokedexData *pokedexData;
-
-    pokedexData = PokedexData_Create(heapID);
-    PokedexData_LoadAll(pokedexData, 0, heapID);
-    ret = PokedexData_GetHeight(pokedexData, species);
-    PokedexData_UnloadAll(pokedexData);
-    PokedexData_Delete(pokedexData);
-
-    return ret;
-}
-
-static inline u32 SpeciesGetDexWeight(int species, enum HeapID heapID) {
-    u32 ret;
-    PokedexData *pokedexData;
-
-    pokedexData = PokedexData_Create(heapID);
-    PokedexData_LoadAll(pokedexData, 0, heapID);
-    ret = PokedexData_GetWeight(pokedexData, species);
-    PokedexData_UnloadAll(pokedexData);
-    PokedexData_Delete(pokedexData);
-
-    return ret;
-}
 
 typedef struct LinkBattleRuleset LinkBattleRuleset;
 
@@ -311,18 +268,7 @@ typedef struct MenuInputStateMgr {
 
 typedef struct FogData FogData;
 
-struct MapObjectManager {
-    u32 flags;
-    u32 objectCount;
-    u32 unk8;
-    u32 priority;
-    u8 unk10[4];
-    NARC *mapModelNarc;
-    u32 unk18;
-    u8 unk1C[0x108];
-    LocalMapObject *objects;
-    FieldSystem *fieldSystem;
-};
+
 
 typedef void (*LocalMapObject_UnkCallback)(LocalMapObject *object);
 
@@ -461,6 +407,8 @@ typedef struct FieldSystemUnkSub108 FieldSystemUnkSub108;
 
 typedef struct FieldSystemUnkSub120 FieldSystemUnkSub120;
 
+struct TradeRoom;
+struct TerrainCollisionManager;
 struct FieldSystem {
     FieldProcessManager *processManager;
     FieldSystemUnkSub4 *unk4;
@@ -486,7 +434,7 @@ struct FieldSystem {
     MapPropAnimationManager *mapPropAnimationManager;
     MapPropOneShotAnimationManager *mapPropOneShotAnimationManager;
     TerrainAttributes *terrainAttributes;
-    void *unk60;
+    const struct TerrainCollisionManager *unk60;
     BOOL skipMapAttributes;
     Signpost *signpost;
     BOOL runningFieldMap;
@@ -498,7 +446,8 @@ struct FieldSystem {
     u16 encounterInhibitSteps;
     struct UnionRoomManager *unk80;
     struct UnkStruct_0205AC88 *unk84;
-    u8 filler_88[0x8];
+    struct TradeRoom *unk88;
+    void *unk8C;
     int unk90;
     BagCursor *bagCursor;
     DynamicTerrainHeightManager *dynamicTerrainHeightManager;
@@ -519,7 +468,7 @@ struct FieldSystem {
     u8 textbox_open : 1;
     u8 unkD2_7 : 1;
     u8 unkD3;
-    u8 filler_D4[0x4];
+    SysTask *unk_D4;
     SysTask *unk_D8;
     FieldViewPhoto *viewPhotoTask;
     int lastStartMenuAction;

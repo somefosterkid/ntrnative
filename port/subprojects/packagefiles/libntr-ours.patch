@@ -1094,7 +1094,7 @@ index 0000000..f0735fe
 + * the port fills them from the ROM at the game's start (bw-port port/machine/macos_rom_section.h). */
 +#pragma clang section rodata = "__DATA,__bwrom_s" relro = "__DATA,__bwrom_s"
 diff --git a/include/simulator/config/sim_config.h b/include/simulator/config/sim_config.h
-index ce31436..e0a0e60 100644
+index ce31436..a4091ce 100644
 --- a/include/simulator/config/sim_config.h
 +++ b/include/simulator/config/sim_config.h
 @@ -9,6 +9,25 @@ typedef enum {
@@ -1123,7 +1123,7 @@ index ce31436..e0a0e60 100644
  #define SIM_CONFIG_JOY_HAT_MASK (0x10000)
  #define SIM_CONFIG_JOY_AXIS_PLUS_MASK (0x20000)
  #define SIM_CONFIG_JOY_AXIS_MINUS_MASK (0x40000)
-@@ -52,15 +71,61 @@ typedef struct {
+@@ -52,15 +71,62 @@ typedef struct {
  } SIM_config_net_settings_type;
  
  typedef struct {
@@ -1174,6 +1174,7 @@ index ce31436..e0a0e60 100644
 +    u8 overlay; /* bw-port (libntr-ios-settings.patch): the performance overlay in a corner while playing (touch mode), Overlay=on|off, default on */
 +    u8 overlayCorner; /* 0 = top-left (OverlayCorner=left, default), 1 = top-right (=right) */
 +    u8 overlayDetail; /* 0 = compact (fps and game speed, OverlayDetail=compact, default), 1 = detailed (+ frame time, game / draw ms, renderer and resolution) */
++    u8 dualScreen; /* bw-port (libntr-android-dual): second display on Android: 0 Auto, 1 Off, 2 Swap (DualScreen=auto|off|swap) */
 +    u8 hideTouch; /* bw-port (libntr-ios-input2.patch): hide the touch buttons while a controller is connected (HideTouchWithController=on|off, default on) */
 +    u8 haptics; /* bw-port: a light haptic tap when a touch button or a D-pad direction goes down (iOS; Haptics=on|off, default on). Nothing on other platforms */
 +    u8 ffSpeed; /* bw-port (libntr-ios-speedui.patch): the speed fast forward switches to (iOS button, Space on the desktop), 2..4 or 5 = Max (FastForwardSpeed=2|3|4|max, default 4) */
@@ -1188,7 +1189,7 @@ index ce31436..e0a0e60 100644
      u8 macAddr[6]; /* MAC address */
      SIM_config_pad_settings_type padSettings; /* Input pad settings */
      NVRAMConfig osNvramConfig; /* OS NVRAM config */
-@@ -74,6 +139,7 @@ extern "C" {
+@@ -74,6 +140,7 @@ extern "C" {
  BOOL SIM_Config_LoadConfigFile(SIM_config_type * aConfig);
  void SIM_Config_LoadDefaults(SIM_config_type * aConfig);
  void SIM_Config_SaveConfigFile(SIM_config_type * aConfig);
@@ -3689,15 +3690,16 @@ index b8cf1f4..9b5b9f5 100644
 +    #endif
  }
 diff --git a/libraries/gx/src/g3x.c b/libraries/gx/src/g3x.c
-index ed41f27..ef971a1 100644
+index ed41f27..f9c9046 100644
 --- a/libraries/gx/src/g3x.c
 +++ b/libraries/gx/src/g3x.c
-@@ -229,9 +229,15 @@ void G3X_SetFog (BOOL enable, GXFogBlend fogMode, GXFogSlope fogSlope, int fogOf
+@@ -229,21 +229,43 @@ void G3X_SetFog (BOOL enable, GXFogBlend fogMode, GXFogSlope fogSlope, int fogOf
  	}
  }
  
 +#ifdef SDK_PORT
 +#include <simulator/drawmsg.h>
++void SIM_G3SyncClip(void);
 +#endif
  int G3X_GetClipMtx (MtxFx44 *m)
  {
@@ -3708,7 +3710,12 @@ index ed41f27..ef971a1 100644
  
  	if (G3X_IsGeometryBusy()) {
  		return -1;
-@@ -241,9 +247,21 @@ int G3X_GetClipMtx (MtxFx44 *m)
+ 	} else {
++#ifdef SDK_PORT
++		SIM_G3SyncClip();	// bw-port (rpf2): the clip matrix is computed when read (g3_handler.cpp)
++#endif
+ 		MI_Copy64B((void *)REG_CLIPMTX_RESULT_0_ADDR, &m->_00);
+ 		return 0;
  	}
  }
  
@@ -3730,7 +3737,7 @@ index ed41f27..ef971a1 100644
  
  	if (G3X_IsGeometryBusy()) {
  		return -1;
-@@ -318,6 +336,9 @@ void G3X_InitTable (void)
+@@ -318,6 +340,9 @@ void G3X_InitTable (void)
  int G3X_GetMtxStackLevelPV (s32 *level)
  {
  	SDK_NULL_ASSERT(level);
@@ -3740,7 +3747,7 @@ index ed41f27..ef971a1 100644
  
  	if (reg_G3X_GXSTAT & REG_G3X_GXSTAT_SB_MASK) {
  		return -1;
-@@ -330,6 +351,9 @@ int G3X_GetMtxStackLevelPV (s32 *level)
+@@ -330,6 +355,9 @@ int G3X_GetMtxStackLevelPV (s32 *level)
  int G3X_GetMtxStackLevelPJ (s32 *level)
  {
  	SDK_NULL_ASSERT(level);
@@ -3750,7 +3757,7 @@ index ed41f27..ef971a1 100644
  
  	if (reg_G3X_GXSTAT & REG_G3X_GXSTAT_SB_MASK) {
  		return -1;
-@@ -348,6 +372,9 @@ void G3X_SetDisp1DotDepth (fx32 w)
+@@ -348,6 +376,9 @@ void G3X_SetDisp1DotDepth (fx32 w)
  int G3X_GetBoxTestResult (s32 *in)
  {
  	SDK_NULL_ASSERT(in);
@@ -3760,7 +3767,7 @@ index ed41f27..ef971a1 100644
  
  	if (reg_G3X_GXSTAT & REG_G3X_GXSTAT_TB_MASK)
  		return -1;
-@@ -361,6 +388,9 @@ int G3X_GetPositionTestResult (VecFx32 *vec, fx32 *w)
+@@ -361,6 +392,9 @@ int G3X_GetPositionTestResult (VecFx32 *vec, fx32 *w)
  {
  	SDK_NULL_ASSERT(vec);
  	SDK_NULL_ASSERT(w);
@@ -3770,7 +3777,7 @@ index ed41f27..ef971a1 100644
  
  	if (reg_G3X_GXSTAT & REG_G3X_GXSTAT_TB_MASK) {
  		return -1;
-@@ -376,6 +406,9 @@ int G3X_GetPositionTestResult (VecFx32 *vec, fx32 *w)
+@@ -376,6 +410,9 @@ int G3X_GetPositionTestResult (VecFx32 *vec, fx32 *w)
  int G3X_GetVectorTestResult (fx16 *vec)
  {
  	SDK_NULL_ASSERT(vec);
@@ -5551,7 +5558,7 @@ index 7ca17e6..26ba445 100644
      c_pch: nitro_pch,
      include_directories: [nitrosdk_includes, libsim_includes],
 diff --git a/libraries/sim/src/config/sim_config.c b/libraries/sim/src/config/sim_config.c
-index d2ca40c..4e9ef36 100644
+index d2ca40c..5679e57 100644
 --- a/libraries/sim/src/config/sim_config.c
 +++ b/libraries/sim/src/config/sim_config.c
 @@ -1,3 +1,6 @@
@@ -5698,7 +5705,7 @@ index d2ca40c..4e9ef36 100644
      if(MATCH("General", "MasterVolume")) {
          config->masterVolume = atoi(value);
          if(config->masterVolume > 127) {
-@@ -61,12 +151,188 @@ static int IniHandler(void* user, const char* section, const char* name,
+@@ -61,12 +151,191 @@ static int IniHandler(void* user, const char* section, const char* name,
          config->vsyncInterval = atoi(value);
      }
      if(MATCH("General", "CapFrameRate")) {
@@ -5821,6 +5828,9 @@ index d2ca40c..4e9ef36 100644
 +    if(MATCH("General", "AudioRate")) {
 +        config->audioRate = (u32)atoi(value);   /* bw-port (libntr-ios-ablate.patch): 0 or absent = 44100 */
 +    }
++    if(MATCH("General", "DualScreen")) {
++        config->dualScreen = !strcmp(value, "off") ? 1 : !strcmp(value, "swap") ? 2 : 0;
++    }
 +    if(MATCH("General", "HideTouchWithController")) {
 +        config->hideTouch = strcmp(value, "off") != 0 && strcmp(value, "0") != 0;
 +    }
@@ -5888,7 +5898,7 @@ index d2ca40c..4e9ef36 100644
              for (size_t count = 0; count < 6; count++) {
                  sscanf(pos, "%2hhx", &config->macAddr[count]);
                  pos += 2;
-@@ -172,19 +438,12 @@ static int IniHandler(void* user, const char* section, const char* name,
+@@ -172,19 +441,12 @@ static int IniHandler(void* user, const char* section, const char* name,
          config->osNvramConfig.ncd.owner.birthday.day = atoi(value);
      }
      if(MATCH("OSNVRAM", "Owner_Nickname")) {
@@ -5912,7 +5922,7 @@ index d2ca40c..4e9ef36 100644
      }
      //Alarm
      if(MATCH("OSNVRAM", "Alarm_Hour")) {
-@@ -265,7 +524,7 @@ static int IniHandler(void* user, const char* section, const char* name,
+@@ -265,7 +527,7 @@ static int IniHandler(void* user, const char* section, const char* name,
          config->osNvramConfig.ncd.option.rtcClockAdjust = atoi(value);
      }
      if(MATCH("OSNVRAM", "Option_RTCOffset")) {
@@ -5921,7 +5931,7 @@ index d2ca40c..4e9ef36 100644
      }
  
      // Net Settings
-@@ -273,6 +532,7 @@ static int IniHandler(void* user, const char* section, const char* name,
+@@ -273,6 +535,7 @@ static int IniHandler(void* user, const char* section, const char* name,
          memset(config->netSettings.serverIp, 0, sizeof(config->netSettings.serverIp));
          strncpy(config->netSettings.serverIp, value, sizeof(config->netSettings.serverIp)-1);
      }
@@ -5929,7 +5939,7 @@ index d2ca40c..4e9ef36 100644
  }
  
  static const char * BoolToString(BOOL arg)
-@@ -334,28 +594,272 @@ static SIM_config_screen_layout_type StringToScreenLayoutType(const char * str)
+@@ -334,28 +597,272 @@ static SIM_config_screen_layout_type StringToScreenLayoutType(const char * str)
  
  
  // Loads the configuration file. If it does not exist, return false
@@ -6206,7 +6216,7 @@ index d2ca40c..4e9ef36 100644
      aConfig->masterVolume = 127;
  
      aConfig->padSettings.joyAxisDeadzone = 32767 / 4;
-@@ -409,7 +913,8 @@ void SIM_Config_LoadDefaults(SIM_config_type * aConfig)
+@@ -409,7 +916,8 @@ void SIM_Config_LoadDefaults(SIM_config_type * aConfig)
      aConfig->macAddr[5] = rand();
  
      memset(&aConfig->osNvramConfig, 0, sizeof(NVRAMConfig));
@@ -6216,7 +6226,7 @@ index d2ca40c..4e9ef36 100644
      aConfig->osNvramConfig.ncd.option.input_nickname = TRUE;
      aConfig->osNvramConfig.ncd.option.input_favoriteColor = TRUE;
      aConfig->osNvramConfig.ncd.option.input_language = TRUE;
-@@ -420,23 +925,112 @@ void SIM_Config_LoadDefaults(SIM_config_type * aConfig)
+@@ -420,23 +928,113 @@ void SIM_Config_LoadDefaults(SIM_config_type * aConfig)
      strcpy(aConfig->netSettings.serverIp, "127.0.0.1");
  }
  
@@ -6314,6 +6324,7 @@ index d2ca40c..4e9ef36 100644
 +    fprintf(configFile, "MusicNormalSpeed=%s\n", aConfig->musicNormalSpeed ? "on" : "off");
 +    fprintf(configFile, "Overlay=%s\n", aConfig->overlay ? "on" : "off");
 +    fprintf(configFile, "OverlayCorner=%s\n", aConfig->overlayCorner ? "right" : "left");
++    fprintf(configFile, "DualScreen=%s\n", aConfig->dualScreen == 1 ? "off" : aConfig->dualScreen == 2 ? "swap" : "auto");
 +    fprintf(configFile, "HideTouchWithController=%s\n", aConfig->hideTouch ? "on" : "off");
 +    fprintf(configFile, "Haptics=%s\n", aConfig->haptics ? "on" : "off");
 +#ifdef __APPLE__
@@ -6333,7 +6344,7 @@ index d2ca40c..4e9ef36 100644
      fprintf(configFile, "MacAddr=%02x%02x%02x%02x%02x%02x\n", aConfig->macAddr[0],
                                                                aConfig->macAddr[1],
                                                                aConfig->macAddr[2],
-@@ -480,8 +1074,11 @@ void SIM_Config_SaveConfigFile(SIM_config_type * aConfig)
+@@ -480,8 +1078,11 @@ void SIM_Config_SaveConfigFile(SIM_config_type * aConfig)
      fprintf(configFile, "Owner_FavoriteColor=%d\n", aConfig->osNvramConfig.ncd.owner.favoriteColor);
      fprintf(configFile, "Owner_BirthdayMonth=%d\n", aConfig->osNvramConfig.ncd.owner.birthday.month);
      fprintf(configFile, "Owner_BirthdayDay=%d\n", aConfig->osNvramConfig.ncd.owner.birthday.day);
@@ -6347,7 +6358,7 @@ index d2ca40c..4e9ef36 100644
      fprintf(configFile, "Alarm_Hour=%d\n", aConfig->osNvramConfig.ncd.alarm.hour);
      fprintf(configFile, "Alarm_Minute=%d\n", aConfig->osNvramConfig.ncd.alarm.minute);
      fprintf(configFile, "Alarm_Second=%d\n", aConfig->osNvramConfig.ncd.alarm.second);
-@@ -507,14 +1104,24 @@ void SIM_Config_SaveConfigFile(SIM_config_type * aConfig)
+@@ -507,14 +1108,24 @@ void SIM_Config_SaveConfigFile(SIM_config_type * aConfig)
      fprintf(configFile, "Option_NicknameSet=%s\n", BoolToString(aConfig->osNvramConfig.ncd.option.input_nickname));
      fprintf(configFile, "Option_Timezone=%d\n", aConfig->osNvramConfig.ncd.option.timezone);
      fprintf(configFile, "Option_RTCClockAdjust=%d\n", aConfig->osNvramConfig.ncd.option.rtcClockAdjust);
@@ -6806,7 +6817,7 @@ index 0e5b64f..8cf8938 100644
 +void G3SIM_FlushArray() {}
 +void G3SIM_DrawItems() {}
 diff --git a/libraries/sim/src/g3_handler.cpp b/libraries/sim/src/g3_handler.cpp
-index e638798..a1761c7 100644
+index e638798..08fa026 100644
 --- a/libraries/sim/src/g3_handler.cpp
 +++ b/libraries/sim/src/g3_handler.cpp
 @@ -50,6 +50,21 @@ static G3SIM_Matrix_t currentClipMatrix = {0};
@@ -6831,7 +6842,7 @@ index e638798..a1761c7 100644
  
  u8 s_G3numInPoly = 0;
  u8 s_G3drawPoly = 0;
-@@ -94,6 +109,11 @@ static float GetVtxPosition(G3SIM_Vertex_t * vtx, int comp)
+@@ -94,18 +109,27 @@ static float GetVtxPosition(G3SIM_Vertex_t * vtx, int comp)
  }
  
  
@@ -6842,8 +6853,28 @@ index e638798..a1761c7 100644
 +
  void ClipSegment(fx32* outbuf, fx32 * vin, fx32 * vout, int comp, s32 plane, BOOL attribs)
  {
-     s64 factor_num = (s32)vin[3] - (plane * (s32)vin[comp]);
-@@ -143,17 +163,20 @@ static int ClipAgainstPlane(fx32 verts[][4], int nVerts, int clipStart, int comp
+-    s64 factor_num = (s32)vin[3] - (plane * (s32)vin[comp]);
+-    s32 factor_den = factor_num - ((s32)vout[3] - (plane*(s32)vout[comp]));
++    // 64-bit throughout: the differences/products of full-range fx32 overflow 32 bits (signed overflow is UB).
++    // A zero divisor (degenerate segment) yields quotient 0, i.e. outbuf = vin (the arm64 result; x86 would trap).
++    // (the product of two 33-bit values needs 128 bits)
++    s64 factor_num = (s64)(s32)vin[3] - ((s64)plane * (s32)vin[comp]);
++    s64 factor_den = factor_num - ((s64)(s32)vout[3] - ((s64)plane * (s32)vout[comp]));
+ 
+-#define INTERPOLATE(var)  { outbuf[var] = (vin[var] + ((vout[var] - vin[var]) * factor_num) / factor_den); }
++#define INTERPOLATE(var)  { __int128 q_ = (factor_den == 0) ? 0 : (((__int128)((s64)vout[var] - (s64)vin[var]) * factor_num) / factor_den); \
++                            outbuf[var] = (fx32)(u32)((u64)(s64)vin[var] + (u64)q_); }
+ 
+     if (comp != 0) INTERPOLATE(0);
+     if (comp != 1) INTERPOLATE(1);
+     if (comp != 2) INTERPOLATE(2);
+     INTERPOLATE(3);
+-    outbuf[comp] = plane*outbuf[3];
++    outbuf[comp] = (fx32)(plane < 0 ? 0u - (u32)outbuf[3] : (u32)outbuf[3]);
+ 
+     //if (attribs)
+     //{
+@@ -143,17 +167,20 @@ static int ClipAgainstPlane(fx32 verts[][4], int nVerts, int clipStart, int comp
          fx32 vtx[4];
          vtx[0] = verts[i][0]; vtx[1] = verts[i][1]; vtx[2] = verts[i][2]; vtx[3] = verts[i][3];
          if(vtx[comp] > vtx[3]) {
@@ -6867,7 +6898,7 @@ index e638798..a1761c7 100644
                  c++;
              }
          } else {
-@@ -172,13 +195,13 @@ static int ClipAgainstPlane(fx32 verts[][4], int nVerts, int clipStart, int comp
+@@ -172,13 +199,13 @@ static int ClipAgainstPlane(fx32 verts[][4], int nVerts, int clipStart, int comp
          if(vtx[comp] < -vtx[3]) {
              fx32 * vprev = temp[prev];
              if(vprev[comp] >= -vprev[3]) {
@@ -6883,7 +6914,7 @@ index e638798..a1761c7 100644
                  c++;
              }
          } else {
-@@ -287,6 +310,14 @@ static G3SIM_MatrixStack_t * getVectorMatrixStack()
+@@ -287,9 +314,42 @@ static G3SIM_MatrixStack_t * getVectorMatrixStack()
      return &s_vectorStack;
  }
  
@@ -6897,8 +6928,61 @@ index e638798..a1761c7 100644
 +
  //Calculate the clip matrix
  //Multiply the PositionMatrix * ProjectionMatrix
++// bw-port (rpf2): the clip matrix is computed when something reads it (a vertex/position/box/vector test, or the game
++// reading reg_G3X_CLIPMTX_RESULT through G3X_GetClipMtx -> SIM_G3SyncClip), not at every matrix command: a frame's
++// hundreds of matrix commands need it a few times at most. The values are the same as ever (it is a function of the
++// current position and projection matrices only: those two are copied at the call, as a scale or translate changes the
++// position matrix without one, and the clip matrix has to stay what the call made it).
++static int s_clipDirty = 0;
++static G3SIM_Matrix_t s_clipPos, s_clipProj;
++static void calculateClipMatrixNow();
  static void calculateClipMatrix()
-@@ -392,6 +423,7 @@ static void calculateVtx(float * x, float * y, float * z, float * w)
++{
++    memcpy(&s_clipPos, &currentPositionMatrix, sizeof(G3SIM_Matrix_t));
++    memcpy(&s_clipProj, &currentProjectionMatrix, sizeof(G3SIM_Matrix_t));
++    s_clipDirty = 1;
++}
++static inline void ensureClip()
++{
++    if (s_clipDirty) {
++        s_clipDirty = 0;
++        calculateClipMatrixNow();
++    }
++}
++extern "C" void SIM_G3SyncClip(void)
++{
++    ensureClip();
++}
++static void calculateClipMatrixNow()
+ {
+     fx32 curSum = 0;
+     //A * B
+@@ -302,7 +362,7 @@ static void calculateClipMatrix()
+             curSum = 0;
+             for(int k=0; k < 4; k++)
+             {
+-                curSum = curSum + FX_Mul(currentPositionMatrix.nums[i][k], currentProjectionMatrix.nums[k][j]);
++                curSum = curSum + FX_Mul(s_clipPos.nums[i][k], s_clipProj.nums[k][j]);
+             }
+             currentClipMatrix.nums[i][j] = curSum;
+         }
+@@ -335,6 +395,7 @@ static void calculateClipMatrix()
+ 
+ static void calculateVtxFx(fx32 * x, fx32 * y, fx32 * z, fx32 * w)
+ {
++    ensureClip();
+     fx32 myW = FX32_ONE;
+     fx32 oldVec[4];
+     fx32 newVec[4];
+@@ -362,6 +423,7 @@ static void calculateVtxFx(fx32 * x, fx32 * y, fx32 * z, fx32 * w)
+ 
+ static void calculateVtx(float * x, float * y, float * z, float * w)
+ {
++    ensureClip();
+     float myW = 1.0f;
+ 
+     float oldVec[4];
+@@ -392,6 +454,7 @@ static void calculateVtx(float * x, float * y, float * z, float * w)
  //Begin vertices
  void G3SIM_Begin(GXBegin type)
  {
@@ -6906,7 +6990,7 @@ index e638798..a1761c7 100644
      char debugMessage[50] = {0};
      char * typeString = "";
      switch(type) {
-@@ -410,8 +442,11 @@ void G3SIM_Begin(GXBegin type)
+@@ -410,8 +473,11 @@ void G3SIM_Begin(GXBegin type)
      }
      snprintf(debugMessage, 50, "GX_Begin %s", typeString);
  
@@ -6919,7 +7003,7 @@ index e638798..a1761c7 100644
      s_G3numInPoly = 0;
      s_G3drawPoly = 0;
      s_G3triStripTriNum = 0;
-@@ -858,29 +893,61 @@ void G3SIM_LightColor(u32 data)
+@@ -858,29 +924,61 @@ void G3SIM_LightColor(u32 data)
  
  void G3SIM_LightVector(u32 data)
  {
@@ -7001,7 +7085,7 @@ index e638798..a1761c7 100644
      }
  }
  
-@@ -1306,46 +1373,13 @@ void G3SIM_MtxTranslate(fx32* trans)
+@@ -1306,46 +1404,13 @@ void G3SIM_MtxTranslate(fx32* trans)
  
  void G3SIM_Normal(u32 data)
  {
@@ -7040,18 +7124,18 @@ index e638798..a1761c7 100644
 -    normalVector[1] = (normalVectorIn[0] * FX_FX32_TO_F32(currentVectorMatrix.nums[0][1]))
 -                    + (normalVectorIn[1] * FX_FX32_TO_F32(currentVectorMatrix.nums[1][1]))
 -                    + (normalVectorIn[2] * FX_FX32_TO_F32(currentVectorMatrix.nums[2][1]));
--
++    G3SIM_MulVecMtx(normalVectorIn, normalVector);
+ 
 -    normalVector[2] = (normalVectorIn[0] * FX_FX32_TO_F32(currentVectorMatrix.nums[0][2]))
 -                    + (normalVectorIn[1] * FX_FX32_TO_F32(currentVectorMatrix.nums[1][2]))
 -                    + (normalVectorIn[2] * FX_FX32_TO_F32(currentVectorMatrix.nums[2][2]));
-+    G3SIM_MulVecMtx(normalVectorIn, normalVector);
- 
+-
 -    // Calculate the color
 +    // Calculate the color (GBATEK "Internal Operation on Normal Command")
  
      float color[3] = {};
  
-@@ -1356,46 +1390,43 @@ void G3SIM_Normal(u32 data)
+@@ -1356,46 +1421,43 @@ void G3SIM_Normal(u32 data)
      for(int lightNum=0; lightNum<4; lightNum++) {
          if((s_curPolygonAttr.lightFlag >> lightNum) & 1)
          {
@@ -7127,7 +7211,7 @@ index e638798..a1761c7 100644
          }
      }
  
-@@ -1430,15 +1461,7 @@ void G3SIM_PolygonAttr(u32 data)
+@@ -1430,15 +1492,7 @@ void G3SIM_PolygonAttr(u32 data)
          G3SIM_FlushArray();
      }
  
@@ -7144,7 +7228,7 @@ index e638798..a1761c7 100644
      s_curPolygonAttr.lightFlag = lightFlag;
      s_curPolygonAttr.cullMode = cullMode;
      s_curPolygonAttr.polygonMode = polygonMode;
-@@ -1452,24 +1475,6 @@ void G3SIM_PolygonAttr(u32 data)
+@@ -1452,24 +1506,6 @@ void G3SIM_PolygonAttr(u32 data)
          s_curPolygonAttr.alpha = (float)alpha / 31.0f;
      }
  
@@ -7169,7 +7253,7 @@ index e638798..a1761c7 100644
  
      return;
  }
-@@ -1479,16 +1484,12 @@ void G3SIM_SpecEmi(u32 data)
+@@ -1479,16 +1515,12 @@ void G3SIM_SpecEmi(u32 data)
      u8 specularRed = (data & 0b11111);
      u8 specularGreen = (data & 0b1111100000) >> 5;
      u8 specularBlue = (data & 0b111110000000000) >> 10;
@@ -7188,7 +7272,7 @@ index e638798..a1761c7 100644
      s_g3SpecularColor[0] = specularRed << 3;
      s_g3SpecularColor[1] = specularGreen << 3;
      s_g3SpecularColor[2] = specularBlue << 3;
-@@ -1569,14 +1570,8 @@ void G3SIM_TexImageParam(u32 data)
+@@ -1569,14 +1601,8 @@ void G3SIM_TexImageParam(u32 data)
  //TexPlttBase
  void G3SIM_TexPlttBase(u32 data)
  {
@@ -7249,7 +7333,7 @@ index ec7d99b..872afce 100644
  {
      ImGuiIO& io = ImGui::GetIO();
 diff --git a/libraries/sim/src/meson.build b/libraries/sim/src/meson.build
-index 80e30d5..19e9858 100644
+index 80e30d5..0573612 100644
 --- a/libraries/sim/src/meson.build
 +++ b/libraries/sim/src/meson.build
 @@ -18,10 +18,7 @@ libsim_srcs = files(
@@ -7263,11 +7347,12 @@ index 80e30d5..19e9858 100644
      'sim_gui.cpp',
      'sim_gui_config.cpp',
      'sim_gui_net.cpp',
-@@ -30,7 +27,8 @@ libsim_srcs = files(
+@@ -30,7 +27,9 @@ libsim_srcs = files(
      'sim_net.cpp',
      'sim_RomExtractor.cpp',
      'sim_screenquads.c',
 -    'sim_shaders.cpp',
++    'sim_dual.cpp',
 +    'sim_touch.cpp',
 +    'sim_vcapture.cpp',
      'sim_vars.c'
@@ -7356,7 +7441,7 @@ index ffd028a..b6d221a 100644
          }
          color = mix(shadedColor, fogColor, fogFactor);
 diff --git a/libraries/sim/src/sim_audio.cpp b/libraries/sim/src/sim_audio.cpp
-index 44b9acf..5f03670 100644
+index 44b9acf..3797612 100644
 --- a/libraries/sim/src/sim_audio.cpp
 +++ b/libraries/sim/src/sim_audio.cpp
 @@ -3,6 +3,8 @@
@@ -7378,7 +7463,7 @@ index 44b9acf..5f03670 100644
  static SDL_AudioSpec s_requestedAudioSpec, s_actualAudioSpec;
  static SDL_AudioDeviceID s_audioDevice;
  
-@@ -75,6 +80,880 @@ static const s16 s_PSGTable[8][8] =
+@@ -75,6 +80,941 @@ static const s16 s_PSGTable[8][8] =
  
  static SIM_config_type * sConfigPtr;
  
@@ -7411,6 +7496,10 @@ index 44b9acf..5f03670 100644
 +static u64 s_ringWr = 0, s_ringRd = 0; // frames written / read (the callback and the tick are mutually exclusive)
 +static u64 s_ringDropped = 0;
 +static u64 s_ringUnderruns = 0;
++// BWPORT_AUDIORATE=1: once a wall second the rates on both sides of the ring (frames a second: what the sound side pushed,
++// what the ring took and played, what the device pulled at its rate, the music bus's frames made and mixed in)
++static u64 s_cPush = 0, s_cMusMade = 0, s_cMusUsed = 0, s_cDev = 0, s_cCb = 0, s_cTicks = 0, s_cWait = 0;
++static int s_cbMax = 0;
 +static int s_audioLog = -1; // BWPORT_AUDIOLOG=1: the ring's state once a second (stderr)
 +static int s_ringPrimed = 0;
 +static double s_ringFrac = 1.0; // position between the two samples at the middle of the resampler's window
@@ -7639,7 +7728,9 @@ index 44b9acf..5f03670 100644
 +    if(have + want > MUS_MAX) {
 +        want = MUS_MAX - have;
 +    }
-+    s_musN += SIM_soundBackend->busRun(&s_mus[have][0], want);
++    int made = SIM_soundBackend->busRun(&s_mus[have][0], want);
++    s_musN += made;
++    s_cMusMade += (u64)made;
 +}
 +
 +static void RingOutM(s16 l, s16 r) { RingOutX(l, r, s_split); }
@@ -7687,6 +7778,7 @@ index 44b9acf..5f03670 100644
 +            l = (s16)ClampS16((s32)l + s_mus[s_musRd][0]);
 +            r = (s16)ClampS16((s32)r + s_mus[s_musRd][1]);
 +            s_musRd++;
++            s_cMusUsed++;
 +        }
 +    }
 +    if(s_wav) { // libntr-mu83.patch: what the ring takes (a frame dropped at fast forward is not in the file)
@@ -7790,6 +7882,7 @@ index 44b9acf..5f03670 100644
 +// one DS-rate frame made by the sound side
 +static void RingPush(s16 l, s16 r)
 +{
++    s_cPush++;
 +    if(s_tonePushInc > 0.0) { // BWPORT_AUDIO_TONEPUSH=HZ: the sine in the game's time, before the stretch and the ring's cuts
 +        l = r = (s16)lrint(8000.0 * sin(s_tonePushPh));
 +        s_tonePushPh += s_tonePushInc;
@@ -7970,6 +8063,7 @@ index 44b9acf..5f03670 100644
 +    }
 +    SIM_PxiDrain();
 +    s_frameCyc += SND_CYC_FRAME;
++    s_cTicks++;
 +    {
 +        // libntr-sp76.patch: Speed > 1: the samples are time-stretched back to real time; the music's tempo is lowered by the
 +        // same factor (the sound effects keep the speed)
@@ -8034,6 +8128,35 @@ index 44b9acf..5f03670 100644
 +    clock_gettime(CLOCK_MONOTONIC, &lockT1);
 +    double lockMs = (double)(lockT1.tv_sec - lockT0.tv_sec) * 1e3 + (double)(lockT1.tv_nsec - lockT0.tv_nsec) * 1e-6;
 +    sLockMax = lockMs > sLockMax ? lockMs : sLockMax;
++    {
++        static int sRate = -1;
++        static double sT0 = 0.0;
++        static u64 sL[10];
++        if(sRate < 0) {
++            sRate = getenv("BWPORT_AUDIORATE") != NULL;
++        }
++        double now = (double)lockT1.tv_sec + lockT1.tv_nsec * 1e-9;
++        if(sRate && sT0 == 0.0) {
++            sT0 = now;
++            sL[0] = s_cPush, sL[1] = s_ringWr, sL[2] = s_ringRd, sL[3] = s_cDev, sL[4] = s_cMusMade, sL[5] = s_cMusUsed;
++            sL[6] = s_ringDropped, sL[7] = s_ringUnderruns;
++        } else if(sRate && now - sT0 >= 1.0) {
++            double dt = now - sT0;
++            fprintf(stderr, "audiorate: ticks %.1f waits %.1f ahead %.0f\n", (s_cTicks - sL[8]) / dt, (s_cWait - sL[9]) / dt,
++                    ((double)s_sndCyc - (double)s_frameCyc) / SND_CYC_SAMPLE);
++            sL[8] = s_cTicks, sL[9] = s_cWait;
++            fprintf(stderr, "audiorate: dt %.3f S %d split %d push %.0f in %.0f out %.0f dev %.0f (%u Hz, %llu calls, max %d) mus made %.0f used %.0f dropped %llu under %llu fill %llu rate %+.3f%%\n",
++                    dt, st_S, s_split, (s_cPush - sL[0]) / dt, (s_ringWr - sL[1]) / dt, (s_ringRd - sL[2]) / dt, (s_cDev - sL[3]) / dt, s_devRate,
++                    (unsigned long long)s_cCb, s_cbMax, (s_cMusMade - sL[4]) / dt, (s_cMusUsed - sL[5]) / dt,
++                    (unsigned long long)(s_ringDropped - sL[6]), (unsigned long long)(s_ringUnderruns - sL[7]),
++                    (unsigned long long)(s_ringWr - s_ringRd), s_rateAdj * 100.0);
++            sT0 = now;
++            sL[0] = s_cPush, sL[1] = s_ringWr, sL[2] = s_ringRd, sL[3] = s_cDev, sL[4] = s_cMusMade, sL[5] = s_cMusUsed;
++            sL[6] = s_ringDropped, sL[7] = s_ringUnderruns;
++            s_cCb = 0;
++            s_cbMax = 0;
++        }
++    }
 +    if(s_audioLog && (s_frameCyc / SND_CYC_FRAME) % 60 == 0) {
 +        fprintf(stderr, "audio: frame %llu ring %llu dropped %llu underruns %llu skips %llu rate %+.3f%% (i %+.3f%%) locked %.2f ms\n",
 +                (unsigned long long)(s_frameCyc / SND_CYC_FRAME), (unsigned long long)(s_ringWr - s_ringRd),
@@ -8075,6 +8198,7 @@ index 44b9acf..5f03670 100644
 +    }
 +    SDL_LockAudio();
 +    SoundAdvance(s_sndCyc + SND_CYC_TICK);
++    s_cWait++;
 +    double now = WaitNowMs();
 +    if(now >= sNextLog) {
 +        char st[512] = "";
@@ -8256,10 +8380,32 @@ index 44b9acf..5f03670 100644
 +    SDL_PauseAudio(1);
 +}
 +
++#if defined(__linux__) && !defined(__ANDROID__)
++static int s_fakeRate = 0, s_fakeFrames = 0;
++static int FakeDevThread(void *)
++{
++    s16 * buf = (s16 *)malloc((size_t)s_fakeFrames * 4);
++    struct timespec t0;
++    clock_gettime(CLOCK_MONOTONIC, &t0);
++    for(u64 n = 1;; n++) {
++        double due = (double)t0.tv_sec + t0.tv_nsec * 1e-9 + (double)n * s_fakeFrames / s_fakeRate;
++        struct timespec d;
++        d.tv_sec = (time_t)due;
++        d.tv_nsec = (long)((due - (double)d.tv_sec) * 1e9);
++        while(clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &d, NULL) != 0) {
++        }
++        SDL_LockAudio();
++        SIM_Audio_Callback(NULL, (Uint8 *)buf, s_fakeFrames * 4);
++        SDL_UnlockAudio();
++    }
++    return 0;
++}
++#endif
++
  void SIM_Audio_Init(int aAudioFrequency)
  {
      sConfigPtr = SIM_GetConfigPtr();
-@@ -95,12 +974,112 @@ void SIM_Audio_Init(int aAudioFrequency)
+@@ -95,12 +1035,140 @@ void SIM_Audio_Init(int aAudioFrequency)
          s_requestedAudioSpec.samples += 1;
      }
      s_requestedAudioSpec.callback = SIM_Audio_Callback;
@@ -8299,6 +8445,23 @@ index 44b9acf..5f03670 100644
 +        }
 +        printf("audio: sound clock %s\n", s_frameClock ? "follows the game's frames" : "is the audio device's");
 +    }
++#if defined(__linux__) && !defined(__ANDROID__)
++    // BWPORT_AUDIO_FAKEDEV=RATE,FRAMES (frame clock only; a measuring switch): an exactly clocked "device" in place of SDL's
++    // (whose dummy driver sleeps whole milliseconds: 5 ms for a 5.2 ms buffer, a clock 4 % off): a thread calls the callback
++    // for FRAMES frames at RATE on absolute CLOCK_MONOTONIC deadlines, the audio locked; SDL's device stays paused
++    {
++        const char * fd = getenv("BWPORT_AUDIO_FAKEDEV");
++        if(s_frameClock && fd != NULL && *fd) {
++            int rate = atoi(fd);
++            const char * c = strchr(fd, ',');
++            int frames = c != NULL ? atoi(c + 1) : 0;
++            if(rate >= 8000 && frames > 0 && frames <= 16384) {
++                s_fakeRate = rate;
++                s_fakeFrames = frames;
++            }
++        }
++    }
++#endif
 +    // bw-port: with no audio subsystem (it failed in sim_main.cpp's SIM_SdlInit) the driver's name is NULL. That is not
 +    // "a real device": one more try here, and without it the fixed-rate open below, whose failure goes to the silent driver.
 +    if(!SDL_WasInit(SDL_INIT_AUDIO) && SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) {
@@ -8358,6 +8521,17 @@ index 44b9acf..5f03670 100644
 +            printf("audio: the silent driver failed too (%s): the game may wait on sounds\n", SDL_GetError());
 +        }
      }
++#if defined(__linux__) && !defined(__ANDROID__)
++    if(s_fakeRate > 0) {
++        s_devRate = (unsigned)s_fakeRate;
++        if(s_outWav) {
++            WavHeaderR(s_outWav, 0, s_devRate);
++        }
++        printf("audio: fake device %d Hz, %d frames a callback (BWPORT_AUDIO_FAKEDEV)\n", s_fakeRate, s_fakeFrames);
++        SDL_CreateThread(FakeDevThread, "fakedev", NULL);
++        return;
++    }
++#endif
      SDL_PauseAudio(0);
  }
  
@@ -8373,12 +8547,15 @@ index 44b9acf..5f03670 100644
  static u8 GetNextADPCMByte(int chNo);
  static void PanOutput(s32 in, s32 * left, s32 * right, int chNo);
  
-@@ -109,6 +1088,28 @@ static int maxOutput = 0;
+@@ -109,6 +1177,31 @@ static int maxOutput = 0;
  
  void SIM_Audio_Callback(void *userdata, Uint8 *stream, int len)
  {
 +    // bw-port (libntr-soundclock.patch): the frame clock made the samples; this only plays them
 +    if(s_frameClock) {
++        s_cDev += (u64)(len / 4);
++        s_cCb++;
++        s_cbMax = len / 4 > s_cbMax ? len / 4 : s_cbMax;
 +        PlayRing((s16 *)stream, len / 4, sConfigPtr->masterVolume);
 +        if(s_outWav) {
 +            fwrite(stream, 4, (size_t)(len / 4), s_outWav);
@@ -8402,6 +8579,360 @@ index 44b9acf..5f03670 100644
      #ifdef SDK_TRACY_ENABLE
      TracyCZone(ctx, 1);
      #endif
+diff --git b/libraries/sim/src/sim_dual.cpp b/libraries/sim/src/sim_dual.cpp
+new file mode 100755
+index 0000000..785469a
+--- /dev/null
++++ b/libraries/sim/src/sim_dual.cpp
+@@ -0,0 +1,299 @@
++// bw-port (libntr-android-dual): Android's second display (see sim_dual.h). The whole file is Android's.
++#ifdef __ANDROID__
++#include <EGL/egl.h>
++#include <android/native_window.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <time.h>
++#include <simulator/sim_opengl.h>
++
++#include "sim_dual.h"
++
++extern "C" int SIM_UISettingGet(const char *key);   // sim_gui.cpp: "dualscreen" 0 Auto, 1 Off, 2 Swap
++
++static pthread_mutex_t sMu = PTHREAD_MUTEX_INITIALIZER;
++static ANativeWindow *sPending;        // handed over, not yet an EGLSurface
++static int sPendingSet;                // sPending is a new window
++static int sPendingDrop;               // the window goes away
++static atomic_int sPendFlag;           // one of the two above is set (the GL thread looks at this without the lock)
++static ANativeWindow *sWin;            // the GL thread's: the window sSurf is made of
++static EGLSurface sSurf = EGL_NO_SURFACE;
++static EGLDisplay sDpy = EGL_NO_DISPLAY;
++static EGLContext sCtx = EGL_NO_CONTEXT;   // the context the surface was made under (a new one = the game restarted its GL)
++static atomic_int sLive;               // sSurf exists
++static atomic_int sW, sH;              // its size (the touch maps with it)
++static int sSwapIntervalSet;
++static int sFailed;                    // the last create failed: no retry for the same window
++
++// the placement (nativeSetPlacement; JNI thread writes, GL thread reads)
++static atomic_int sPlTouchMain;        // 0 main shows the top screen, 1 main shows the touch screen
++static atomic_int sPlRot;              // the second display's picture, quarter turns clockwise (0..3)
++static atomic_int sPlFit;              // 0 fit 4:3, 1 fill, 2 integer scale
++
++// what the last second-display draw showed (GL thread): a new picture, another mode or size, or a new surface draws again
++static atomic_int sNeedDraw;
++static unsigned sDrawnSerial;
++static int sDrawnMode = -1;
++
++// the stall guard: a second display that blocks eglSwapBuffers (a panel the vendor switched off) must not stall the game
++static const double kSlowMs = 20.0;
++static const int kSlowMax = 3;
++static const double kHoldMs = 5000.0;
++static int sSlowRun, sSwapN;
++static double sHoldUntil;
++
++// the touch (JNI thread writes, GL thread reads)
++static atomic_int sTDown, sTPending, sTOk;
++static atomic_int sTx1000, sTy1000;    // the last accepted position, 0..1000 over the picture (the DS screen, not rotated)
++
++static double NowMs(void) {
++    struct timespec t;
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    return (double)t.tv_sec * 1000.0 + (double)t.tv_nsec / 1e6;
++}
++
++// where the picture goes in a W x H surface: rot quarter turns (a turned one is 3:4), fit 0 = the largest rectangle of the picture's
++// shape, 1 = the whole surface, 2 = the largest whole multiple of the DS screen (256x192), the fit when even 1x does not go in. Centred.
++static void Fit(int W, int H, int rot, int fit, float *x, float *y, float *w, float *h) {
++    const int turned = rot & 1;
++    const float aw = turned ? 3.0f : 4.0f, ah = turned ? 4.0f : 3.0f;
++    float cw, ch;
++    if (fit == 1) {
++        cw = (float)W; ch = (float)H;
++    } else {
++        cw = (float)W; ch = cw * ah / aw;
++        if (ch > (float)H) { ch = (float)H; cw = ch * aw / ah; }
++        if (fit == 2) {
++            const int bw = turned ? 192 : 256, bh = turned ? 256 : 192;
++            int k = W / bw < H / bh ? W / bw : H / bh;
++            if (k >= 1) { cw = (float)(k * bw); ch = (float)(k * bh); }
++        }
++    }
++    *w = cw; *h = ch; *x = ((float)W - cw) * 0.5f; *y = ((float)H - ch) * 0.5f;
++}
++
++static void ReleaseSurface(const char *why) {   // GL thread: the EGLSurface goes, the window stays (Serve makes a new one)
++    if (sSurf != EGL_NO_SURFACE && sDpy != EGL_NO_DISPLAY) { eglDestroySurface(sDpy, sSurf); eglGetError(); }
++    if (atomic_exchange(&sLive, 0)) fprintf(stderr, "bwport: dual screen off (%s)\n", why);
++    sSurf = EGL_NO_SURFACE; sSwapIntervalSet = 0; sDpy = EGL_NO_DISPLAY; sCtx = EGL_NO_CONTEXT;
++    atomic_store(&sTDown, 0);
++}
++
++static void Drop(const char *why) {   // GL thread: the surface and its window go (the main window carries both screens again)
++    int had = sWin != NULL;
++    ReleaseSurface(why);
++    if (sWin != NULL) ANativeWindow_release(sWin);
++    sWin = NULL;
++    if (had) sFailed = 0;
++}
++
++static void Serve(void) {   // GL thread, a context current: new window / gone window / a new context
++    static int sEnvDone;
++    if (!sEnvDone) {   // BWPORT_DUAL_PLACEMENT=touchOnMain,rot,fit: a test's placement before (or without) Java's nativeSetPlacement
++        sEnvDone = 1;
++        int a = 0, b = 0, c = 0;
++        const char *e = getenv("BWPORT_DUAL_PLACEMENT");
++        if (e != NULL && sscanf(e, "%d,%d,%d", &a, &b, &c) == 3) SIM_Dual_SetPlacement(a, b, c);
++    }
++    if (atomic_load(&sPendFlag)) {
++        pthread_mutex_lock(&sMu);
++        int drop = sPendingDrop, set = sPendingSet;
++        ANativeWindow *nw = sPending;
++        sPendingDrop = sPendingSet = 0; sPending = NULL;
++        atomic_store(&sPendFlag, 0);
++        pthread_mutex_unlock(&sMu);
++        if (drop || set) {
++            if (sWin != NULL || sSurf != EGL_NO_SURFACE) Drop(drop ? "display gone" : "display replaced");
++            sFailed = 0;
++            if (set) sWin = nw;
++            else if (nw != NULL) ANativeWindow_release(nw);
++        }
++    }
++    EGLDisplay dpy = eglGetCurrentDisplay();
++    EGLContext ctx = eglGetCurrentContext();
++    if (sSurf != EGL_NO_SURFACE && dpy != EGL_NO_DISPLAY && ctx != EGL_NO_CONTEXT && (dpy != sDpy || ctx != sCtx)) {
++        // the game restarted its GL context (pause / resume): the window is still ours, the EGLSurface is made again below
++        ReleaseSurface("context changed");
++        sFailed = 0;
++    }
++    if (sWin == NULL || sSurf != EGL_NO_SURFACE || sFailed) return;
++    if (dpy == EGL_NO_DISPLAY || ctx == EGL_NO_CONTEXT) return;
++    if (sHoldUntil > 0.0 && NowMs() < sHoldUntil) return;   // (it stalled a moment ago)
++    EGLint id = 0, n = 0, fmt = 0;
++    EGLConfig cfg;
++    EGLint attr[] = {EGL_CONFIG_ID, 0, EGL_NONE};
++    if (!eglQueryContext(dpy, ctx, EGL_CONFIG_ID, &id)) { sFailed = 1; fprintf(stderr, "bwport: dual screen: no config of the context\n"); return; }
++    attr[1] = id;
++    if (!eglChooseConfig(dpy, attr, &cfg, 1, &n) || n < 1 || !eglGetConfigAttrib(dpy, cfg, EGL_NATIVE_VISUAL_ID, &fmt)) {
++        sFailed = 1; fprintf(stderr, "bwport: dual screen: config %d not usable\n", (int)id); return;
++    }
++    ANativeWindow_setBuffersGeometry(sWin, 0, 0, fmt);
++    sSurf = eglCreateWindowSurface(dpy, cfg, sWin, NULL);
++    if (sSurf == EGL_NO_SURFACE) {
++        sFailed = 1; fprintf(stderr, "bwport: dual screen: eglCreateWindowSurface failed (0x%x)\n", (unsigned)eglGetError()); return;
++    }
++    sDpy = dpy; sCtx = ctx;
++    EGLint w = 0, h = 0;
++    eglQuerySurface(dpy, sSurf, EGL_WIDTH, &w);
++    eglQuerySurface(dpy, sSurf, EGL_HEIGHT, &h);
++    atomic_store(&sW, w); atomic_store(&sH, h);
++    sSlowRun = 0; sSwapN = 0;
++    atomic_store(&sNeedDraw, 1);
++    atomic_store(&sLive, 1);
++    fprintf(stderr, "bwport: dual screen on (%dx%d)\n", (int)w, (int)h);
++}
++
++extern "C" int SIM_Dual_Mode(void) {
++    int s = SIM_UISettingGet("dualscreen");
++    if (s == 1 || !atomic_load(&sLive)) return 0;
++    int touchMain = atomic_load(&sPlTouchMain) != 0;
++    if (s == 2) touchMain = !touchMain;   // (Swap turns the placement round)
++    return touchMain ? 2 : 1;
++}
++
++extern "C" int SIM_Dual_Rot(void) { return atomic_load(&sPlRot); }
++
++extern "C" int SIM_Dual_Frame(void) {
++    Serve();
++    return SIM_Dual_Mode();
++}
++
++extern "C" void SIM_Dual_SetWindow(void *win) {   // any thread; never waits for the GL thread
++    pthread_mutex_lock(&sMu);
++    if (sPending != NULL) ANativeWindow_release(sPending);
++    sPending = (ANativeWindow *)win;
++    sPendingSet = win != NULL;
++    sPendingDrop = win == NULL;
++    atomic_store(&sPendFlag, 1);
++    pthread_mutex_unlock(&sMu);
++}
++
++extern "C" void SIM_Dual_SetPlacement(int touchOnMain, int rot2, int fit2) {
++    int q = ((rot2 % 360) + 360) % 360 / 90;
++    if (fit2 < 0 || fit2 > 2) fit2 = 0;
++    atomic_store(&sPlTouchMain, touchOnMain != 0);
++    atomic_store(&sPlRot, q);
++    atomic_store(&sPlFit, fit2);
++    atomic_store(&sTDown, 0); atomic_store(&sTOk, 0);   // (a finger down while the picture turns would jump)
++    atomic_store(&sNeedDraw, 1);
++}
++
++extern "C" void SIM_Dual_Touch(float nx, float ny, int action) {
++    int W = atomic_load(&sW), H = atomic_load(&sH);
++    if (W <= 0 || H <= 0) return;
++    const int rot = atomic_load(&sPlRot), fit = atomic_load(&sPlFit);
++    float cx, cy, cw, ch;
++    Fit(W, H, rot, fit, &cx, &cy, &cw, &ch);
++    float ud = (nx * (float)W - cx) / cw, vd = (ny * (float)H - cy) / ch;   // over the picture as shown (y down)
++    int inside = ud >= 0.0f && ud < 1.0f && vd >= 0.0f && vd < 1.0f;
++    if (action == 2) { atomic_store(&sTDown, 0); atomic_store(&sTOk, 0); return; }
++    if (action == 0) {
++        if (!inside) { atomic_store(&sTOk, 0); return; }   // a press outside the picture is no tap
++        atomic_store(&sTOk, 1);
++        atomic_store(&sTPending, 1);
++    } else if (!atomic_load(&sTOk)) return;
++    ud = ud < 0.0f ? 0.0f : ud > 0.999f ? 0.999f : ud;   // a drag that leaves the picture stays on its edge
++    vd = vd < 0.0f ? 0.0f : vd > 0.999f ? 0.999f : vd;
++    float u, v;   // the same point on the DS screen (the picture was turned clockwise by rot quarter turns)
++    switch (rot) {
++    case 1: u = vd; v = 1.0f - ud; break;
++    case 2: u = 1.0f - ud; v = 1.0f - vd; break;
++    case 3: u = 1.0f - vd; v = ud; break;
++    default: u = ud; v = vd; break;
++    }
++    u = u < 0.0f ? 0.0f : u > 0.999f ? 0.999f : u;
++    v = v < 0.0f ? 0.0f : v > 0.999f ? 0.999f : v;
++    atomic_store(&sTx1000, (int)(u * 1000.0f));
++    atomic_store(&sTy1000, (int)(v * 1000.0f));
++    atomic_store(&sTDown, 1);
++}
++
++extern "C" int SIM_Dual_Stylus(float *u, float *v) {
++    *u = (float)atomic_load(&sTx1000) / 1000.0f;
++    *v = (float)atomic_load(&sTy1000) / 1000.0f;
++    if (atomic_exchange(&sTPending, 0)) return 1;
++    return atomic_load(&sTDown);
++}
++
++// the GL state the second draw changes, given back by End
++static EGLSurface sKeepDraw = EGL_NO_SURFACE, sKeepRead = EGL_NO_SURFACE;
++static EGLContext sKeepCtx = EGL_NO_CONTEXT;
++static EGLDisplay sKeepDpy = EGL_NO_DISPLAY;
++static GLint sKeepVp[4];
++static GLboolean sKeepBlend, sKeepScissor, sKeepDepth;
++static int sOpen;
++
++extern "C" int SIM_Dual_Begin(unsigned serial) {
++    sOpen = 0;
++    if (atomic_load(&sPendFlag)) Serve();   // a surface that came or went since the frame began: a dying one is never drawn to
++    if (!atomic_load(&sLive) || sSurf == EGL_NO_SURFACE) return 0;
++    EGLint w = 0, h = 0;
++    eglQuerySurface(sDpy, sSurf, EGL_WIDTH, &w);
++    eglQuerySurface(sDpy, sSurf, EGL_HEIGHT, &h);
++    const int mode = SIM_Dual_Mode();
++    if (w != atomic_load(&sW) || h != atomic_load(&sH)) atomic_store(&sNeedDraw, 1);
++    if (!atomic_load(&sNeedDraw) && serial == sDrawnSerial && mode == sDrawnMode) return 0;   // nothing new: the display keeps its picture
++    sKeepDpy = eglGetCurrentDisplay();
++    sKeepCtx = eglGetCurrentContext();
++    sKeepDraw = eglGetCurrentSurface(EGL_DRAW);
++    sKeepRead = eglGetCurrentSurface(EGL_READ);
++    if (sKeepCtx == EGL_NO_CONTEXT) return 0;
++    if (sKeepDpy != sDpy || sKeepCtx != sCtx) { ReleaseSurface("context changed"); return 0; }   // (Serve makes it again next frame)
++    if (!eglMakeCurrent(sDpy, sSurf, sSurf, sKeepCtx)) {
++        Drop("make current failed");
++        eglMakeCurrent(sKeepDpy, sKeepDraw, sKeepRead, sKeepCtx);
++        return 0;
++    }
++    if (!sSwapIntervalSet) { eglSwapInterval(sDpy, 0); sSwapIntervalSet = 1; }
++    atomic_store(&sW, w); atomic_store(&sH, h);
++    atomic_store(&sNeedDraw, 0);
++    sDrawnSerial = serial; sDrawnMode = mode;
++    glGetIntegerv(GL_VIEWPORT, sKeepVp);
++    sKeepBlend = glIsEnabled(GL_BLEND);
++    sKeepScissor = glIsEnabled(GL_SCISSOR_TEST);
++    sKeepDepth = glIsEnabled(GL_DEPTH_TEST);
++    glDisable(GL_BLEND); glDisable(GL_SCISSOR_TEST); glDisable(GL_DEPTH_TEST);
++    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glViewport(0, 0, w, h);
++    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
++    glClear(GL_COLOR_BUFFER_BIT);
++    float cx, cy, cw, ch;
++    Fit(w, h, atomic_load(&sPlRot), atomic_load(&sPlFit), &cx, &cy, &cw, &ch);
++    glViewport((int)(cx + 0.5f), (int)(cy + 0.5f), (int)(cw + 0.5f), (int)(ch + 0.5f));
++    sOpen = 1;
++    return 1;
++}
++
++extern "C" void SIM_Dual_End(void) {
++    if (!sOpen) return;
++    sOpen = 0;
++    const double t0 = NowMs();
++    const EGLBoolean ok = eglSwapBuffers(sDpy, sSurf);
++    const double ms = NowMs() - t0;
++    const EGLint e = ok ? EGL_SUCCESS : eglGetError();
++    eglMakeCurrent(sKeepDpy, sKeepDraw, sKeepRead, sKeepCtx);
++    glViewport(sKeepVp[0], sKeepVp[1], sKeepVp[2], sKeepVp[3]);
++    if (sKeepBlend) glEnable(GL_BLEND);
++    if (sKeepScissor) glEnable(GL_SCISSOR_TEST);
++    if (sKeepDepth) glEnable(GL_DEPTH_TEST);
++    if (!ok) {
++        char why[48];
++        snprintf(why, sizeof why, "swap failed 0x%x", (unsigned)e);
++        Drop(why);
++        return;
++    }
++    if (sSwapN++ == 0) return;   // (the first swap of a surface allocates its buffers: not a stall)
++    if (ms > kSlowMs) {
++        if (++sSlowRun >= kSlowMax) {
++            char why[64];
++            snprintf(why, sizeof why, "second display stalls: %d swaps over %d ms, last %.0f ms", sSlowRun, (int)kSlowMs, ms);
++            Drop(why);
++            sHoldUntil = NowMs() + kHoldMs;   // (a window handed over again at once waits a few seconds)
++        }
++    } else {
++        sSlowRun = 0;
++    }
++}
++#endif
+diff --git b/libraries/sim/src/sim_dual.h b/libraries/sim/src/sim_dual.h
+new file mode 100755
+index 0000000..99f6249
+--- /dev/null
++++ b/libraries/sim/src/sim_dual.h
+@@ -0,0 +1,43 @@
++// bw-port (libntr-android-dual): Android's second display. A Java Presentation hands libntr an ANativeWindow; libntr makes an
++// EGLSurface of it and draws one screen there (sim_dual.cpp); the main window shows the other one.
++// Off Android every function is a stub that says "no second display" and the header costs nothing.
++#pragma once
++#ifdef __cplusplus
++extern "C" {
++#endif
++#ifdef __ANDROID__
++// 0 = no second display (setting Off or no live surface), 1 = the main window shows the top screen and the second display the
++// bottom one, 2 = Swap (main: bottom, second: top). Safe from any thread (reads only).
++int SIM_Dual_Mode(void);
++// The GL thread's, once a frame before the layout: serves a surface that arrived or went away (JNI), then SIM_Dual_Mode().
++int SIM_Dual_Frame(void);
++// JNI (any thread): hand over the display's window (the call keeps a reference, libntr releases it); NULL = it is going away. Never
++// waits: the GL thread lets go of the EGLSurface before its next draw to it.
++void SIM_Dual_SetWindow(void *aNativeWindow);
++// JNI: the placement. touchOnMain 0 = main shows the top screen and the second display the touch screen, 1 = main shows the touch
++// screen and the second display the top one (the setting Swap turns it round); rot2 = the second display's picture turned clockwise by
++// 0/90/180/270 degrees; fit2 0 = fit 4:3, 1 = fill the display, 2 = whole multiples of the DS screen.
++void SIM_Dual_SetPlacement(int touchOnMain, int rot2, int fit2);
++// The second display's rotation in quarter turns (0..3), for the GL thread's half quad.
++int SIM_Dual_Rot(void);
++// JNI: the first finger on the second display, normalised 0..1 over its view; action 0 down, 1 move, 2 up
++void SIM_Dual_Touch(float nx, float ny, int action);
++// The GL thread, inside SIM_Swap before SDL's swap: Begin makes the second surface current (viewport = the placed picture, cleared; 0 =
++// nothing to draw there: no surface, or serial (a counter of new pictures) is the one drawn last), the caller draws, End swaps it
++// (timed: three slow swaps in a row drop the surface) and gives SDL's surface and GL's state back.
++int SIM_Dual_Begin(unsigned serial);
++void SIM_Dual_End(void);
++// The stylus the second display gives while it shows the bottom screen: 1 while down (a press that came and went between two
++// calls once), u, v = 0..1 over that screen
++int SIM_Dual_Stylus(float *u, float *v);
++#else
++static inline int SIM_Dual_Mode(void) { return 0; }
++static inline int SIM_Dual_Frame(void) { return 0; }
++static inline int SIM_Dual_Rot(void) { return 0; }
++static inline int SIM_Dual_Begin(unsigned serial) { (void)serial; return 0; }
++static inline void SIM_Dual_End(void) {}
++static inline int SIM_Dual_Stylus(float *u, float *v) { (void)u; (void)v; return 0; }
++#endif
++#ifdef __cplusplus
++}
++#endif
 diff --git a/libraries/sim/src/sim_g2.cpp b/libraries/sim/src/sim_g2.cpp
 index b67717b..43928dd 100644
 --- a/libraries/sim/src/sim_g2.cpp
@@ -8416,7 +8947,7 @@ index b67717b..43928dd 100644
              }
            }
 diff --git a/libraries/sim/src/sim_g3_CommandProcessor.cpp b/libraries/sim/src/sim_g3_CommandProcessor.cpp
-index e33c40f..bc0aba1 100644
+index e33c40f..b0148d0 100644
 --- a/libraries/sim/src/sim_g3_CommandProcessor.cpp
 +++ b/libraries/sim/src/sim_g3_CommandProcessor.cpp
 @@ -1,15 +1,35 @@
@@ -8455,21 +8986,26 @@ index e33c40f..bc0aba1 100644
  static draw_command_type_t DecodeG3Op(u32 op) {
    switch (op) {
    case G3OP_NOP:
-@@ -95,12 +115,21 @@ static draw_command_type_t DecodeG3Op(u32 op) {
+@@ -95,12 +115,25 @@ static draw_command_type_t DecodeG3Op(u32 op) {
    }
  }
  
 +
  static void ConvertMsgParams(draw_msg_t *msg) {
++  // bw-port (rpf2): only the first 17 words of the parameters are read through the copy (a 4x4 matrix is the most: 16
++  // after the type slot); the whole message is 280 bytes, and this ran for every command of every list, NOPs included
++  // (27% of a leg's game thread).
    draw_msg_t tmpMsg;
-   memcpy(&tmpMsg, msg, sizeof(draw_msg_t));
+-  memcpy(&tmpMsg, msg, sizeof(draw_msg_t));
++  memcpy(&tmpMsg.data, &msg->data, 17 * sizeof(u64));
    switch (msg->type) {
 -  // TODO Commands
 -  case DRAW_CMD_G3_VIEWPORT:
-+  // bw-port: SHININESS's 32 words (they took no parameters: a list lost its place after one)
++  // bw-port: SHININESS's 32 words (they took no parameters: a list lost its place after one). In place: word i is
++  // written at byte 4i, below every word still to be read (byte 8(i+2) on)
 +  case DRAW_CMD_G3_SHININESS:
 +    for (int i = 0; i < 32; i++) {
-+      msg->data.numsU32[i] = (u32)tmpMsg.data.numsU64[i + 1];
++      msg->data.numsU32[i] = (u32)msg->data.numsU64[i + 1];
 +    }
 +    break;
 +  case DRAW_CMD_G3_POSITIONTEST:
@@ -8479,7 +9015,7 @@ index e33c40f..bc0aba1 100644
      break;
  
    case DRAW_CMD_G3_BOXTEST:
-@@ -136,6 +165,9 @@ static void ConvertMsgParams(draw_msg_t *msg) {
+@@ -136,6 +169,9 @@ static void ConvertMsgParams(draw_msg_t *msg) {
    case DRAW_CMD_G3_NORMAL:
    case DRAW_CMD_G3_LIGHTCOLOR:
    case DRAW_CMD_G3_SPEC_EMI:
@@ -8489,7 +9025,7 @@ index e33c40f..bc0aba1 100644
      msg->data.numU32 = msg->data.numsU64[1];
      break;
    case DRAW_CMD_G3_VTX:
-@@ -239,7 +271,10 @@ static u8 GetNumParamsFromCommandType(draw_command_type_t type) {
+@@ -239,7 +275,10 @@ static u8 GetNumParamsFromCommandType(draw_command_type_t type) {
    case DRAW_CMD_G3_COLOR:
    case DRAW_CMD_G3_TEXCOORD:
    case DRAW_CMD_G3_SWAPBUFFERS:
@@ -8500,7 +9036,7 @@ index e33c40f..bc0aba1 100644
    case DRAW_CMD_G3_VTXXY:
    case DRAW_CMD_G3_VTXXZ:
    case DRAW_CMD_G3_VTXYZ:
-@@ -250,6 +285,7 @@ static u8 GetNumParamsFromCommandType(draw_command_type_t type) {
+@@ -250,6 +289,7 @@ static u8 GetNumParamsFromCommandType(draw_command_type_t type) {
    case DRAW_CMD_G3_VTX:
    case DRAW_CMD_G3_VTX16:
    case DRAW_CMD_G3_POPMTX:
@@ -8508,7 +9044,7 @@ index e33c40f..bc0aba1 100644
      return 4;
    case DRAW_CMD_G3_BOXTEST:
      return 6;
-@@ -281,6 +317,7 @@ static u8 GetParamSizeFromCommandType(draw_command_type_t type) {
+@@ -281,6 +321,7 @@ static u8 GetParamSizeFromCommandType(draw_command_type_t type) {
    case DRAW_CMD_G3_VTXXZ:
    case DRAW_CMD_G3_VTXYZ:
    case DRAW_CMD_G3_BOXTEST:
@@ -8516,7 +9052,7 @@ index e33c40f..bc0aba1 100644
      return 2;
    case DRAW_CMD_G3_LOADMTX43:
    case DRAW_CMD_G3_LOADMTX44:
-@@ -307,6 +344,8 @@ static u8 GetParamSizeFromCommandType(draw_command_type_t type) {
+@@ -307,6 +348,8 @@ static u8 GetParamSizeFromCommandType(draw_command_type_t type) {
    case DRAW_CMD_G3_COLOR:
    case DRAW_CMD_G3_TEXCOORD:
    case DRAW_CMD_G3_SWAPBUFFERS:
@@ -8525,7 +9061,7 @@ index e33c40f..bc0aba1 100644
      return 4;
    default:
      return 0;
-@@ -352,16 +391,78 @@ static u8 isParamSigned(draw_command_type_t type) {
+@@ -352,16 +395,78 @@ static u8 isParamSigned(draw_command_type_t type) {
    case DRAW_CMD_G3_VTXYZ:
    case DRAW_CMD_G3_MTXMULT33:
    case DRAW_CMD_G3_BOXTEST:
@@ -8604,7 +9140,7 @@ index e33c40f..bc0aba1 100644
    switch (msg->type) {
    case DRAW_CMD_G3_NOP:
    case DRAW_CMD_G3_DUMMY:
-@@ -458,6 +559,8 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -458,6 +563,8 @@ void HandleCommandMessage(draw_msg_t *msg) {
      prevXYZ.x = msg->data.xyz.x;
      prevXYZ.y = msg->data.xyz.y;
      prevXYZ.z = msg->data.xyz.z;
@@ -8613,7 +9149,7 @@ index e33c40f..bc0aba1 100644
      G3SIM_Vtx(msg->data.xyz.x, msg->data.xyz.y, msg->data.xyz.z);
      if (s_G3numInPoly == 0 || s_G3drawPoly == 1) {
        s_G3drawPoly = 0;
-@@ -526,6 +629,7 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -526,6 +633,7 @@ void HandleCommandMessage(draw_msg_t *msg) {
        }
      }
      break;
@@ -8621,7 +9157,7 @@ index e33c40f..bc0aba1 100644
    case DRAW_CMD_G3_LIGHTCOLOR:
      G3SIM_LightColor(msg->data.numU32);
      break;
-@@ -533,9 +637,10 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -533,9 +641,10 @@ void HandleCommandMessage(draw_msg_t *msg) {
      G3SIM_LightVector(msg->data.numU32);
      break;
    case DRAW_CMD_G3_NORMAL:
@@ -8633,7 +9169,7 @@ index e33c40f..bc0aba1 100644
      G3SIM_TexCoord(msg->data.numU32);
      break;
    case DRAW_CMD_G3_POLYGONATTR:
-@@ -551,6 +656,35 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -551,6 +660,35 @@ void HandleCommandMessage(draw_msg_t *msg) {
      msg->type = DecodeG3Op(msg->data.numU32);
      SIM_HandleG3Command(msg);
      break;
@@ -8669,7 +9205,7 @@ index e33c40f..bc0aba1 100644
    case DRAW_CMD_G3_DIRECT1:
      msg->type = DecodeG3Op(msg->data.numsU64[0]);
      // Get the parameter in the right place
-@@ -563,7 +697,9 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -563,7 +701,9 @@ void HandleCommandMessage(draw_msg_t *msg) {
          depthBufferMode); // TODO: add flush attributes here for Z/W-buffering!
    } break;
    case DRAW_CMD_G3_VIEWPORT:
@@ -8680,7 +9216,7 @@ index e33c40f..bc0aba1 100644
      break;
    case DRAW_CMD_G3_TEXPLTTBASE:
      G3SIM_FlushArray();
-@@ -576,69 +712,10 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -576,69 +716,10 @@ void HandleCommandMessage(draw_msg_t *msg) {
      break;
    case DRAW_CMD_G3_CMD_LIST:
      // Process a command List
@@ -8754,7 +9290,7 @@ index e33c40f..bc0aba1 100644
      free(msg->data.ptr);
      // TODO
      break;
-@@ -651,6 +728,44 @@ void HandleCommandMessage(draw_msg_t *msg) {
+@@ -651,6 +732,44 @@ void HandleCommandMessage(draw_msg_t *msg) {
  }
  
  // C APIs
@@ -8801,7 +9337,7 @@ index e33c40f..bc0aba1 100644
  }
 \ No newline at end of file
 diff --git a/libraries/sim/src/sim_gui.cpp b/libraries/sim/src/sim_gui.cpp
-index 95b3b71..8ba35c4 100644
+index 95b3b71..511e9cc 100644
 --- a/libraries/sim/src/sim_gui.cpp
 +++ b/libraries/sim/src/sim_gui.cpp
 @@ -1,3 +1,6 @@
@@ -11841,7 +12377,7 @@ index 95b3b71..8ba35c4 100644
  }
  
  // Generic button to open another GUI applet
-@@ -157,4 +2981,112 @@ void AppButton(const char * label, bool * state, void (*initFunc)(void), void (*
+@@ -157,4 +2981,114 @@ void AppButton(const char * label, bool * state, void (*initFunc)(void), void (*
      }
  }
  
@@ -11892,6 +12428,7 @@ index 95b3b71..8ba35c4 100644
 +    if (!strcmp(k, "overlay")) return c->overlay != 0;
 +    if (!strcmp(k, "corner")) return c->overlayCorner != 0;
 +    if (!strcmp(k, "detail")) return c->overlayDetail != 0;
++    if (!strcmp(k, "dualscreen")) return c->dualScreen <= 2 ? c->dualScreen : 0;   // 0 Auto, 1 Off, 2 Swap
 +    if (!strcmp(k, "hidetouch")) return c->hideTouch != 0;
 +    if (!strcmp(k, "haptics")) return c->haptics != 0;
 +    if (!strcmp(k, "present")) return c->present != 0;   // libntr-ios-gpuapi.patch: 0 OpenGL, 1 Metal (at the next start)
@@ -11949,6 +12486,7 @@ index 95b3b71..8ba35c4 100644
 +    else if (!strcmp(k, "overlay")) c->overlay = (u8)(v != 0);
 +    else if (!strcmp(k, "corner")) c->overlayCorner = (u8)(v != 0);
 +    else if (!strcmp(k, "detail")) c->overlayDetail = (u8)(v != 0);
++    else if (!strcmp(k, "dualscreen")) c->dualScreen = (u8)(v < 0 || v > 2 ? 0 : v);
 +    else if (!strcmp(k, "hidetouch")) c->hideTouch = (u8)(v != 0);
 +    else if (!strcmp(k, "haptics")) c->haptics = (u8)(v != 0);
 +    else if (!strcmp(k, "present")) c->present = (u8)(v != 0);
@@ -12138,7 +12676,7 @@ index 4b4d007..c7e38c2 100644
  
      ImGui::NextColumn();
 diff --git a/libraries/sim/src/sim_main.cpp b/libraries/sim/src/sim_main.cpp
-index 799d464..7388af3 100644
+index 799d464..55db642 100644
 --- a/libraries/sim/src/sim_main.cpp
 +++ b/libraries/sim/src/sim_main.cpp
 @@ -1,4 +1,5 @@
@@ -12155,7 +12693,7 @@ index 799d464..7388af3 100644
  
  #include <stdio.h>
  #include <stdlib.h>
-@@ -34,10 +34,104 @@ extern "C" int NitroSpMain(void *arg);
+@@ -34,9 +34,105 @@ extern "C" int NitroSpMain(void *arg);
  #include <simulator/sim_gui.hpp>
  
  #include <math.h>
@@ -12171,7 +12709,8 @@ index 799d464..7388af3 100644
 +#endif
  
  #include "screenquads.h"
- 
++#include "sim_dual.h"   // libntr-android-dual
++
 +// bw-port (libntr-ios-gles.patch): iOS (device and Simulator) is OpenGL ES 3.0 through SDL's UIKit view
 +#ifdef __APPLE__
 +#include <TargetConditionals.h>
@@ -12244,6 +12783,7 @@ index 799d464..7388af3 100644
 +void SimTouch_Hints(void);
 +void SimTouch_Window(SDL_Window * w);
 +void SimTouch_Layout(int winW, int winH, float * x, float * y, float * w, float * h);
++void SimTouch_SetDual(int mode);   // libntr-android-dual: SIM_Dual_Mode's value, before the layout
 +int SimTouch_Event(const SDL_Event * e);
 +unsigned SimTouch_Pressed(void);
 +int SimTouch_Stylus(float * x, float * y);
@@ -12256,11 +12796,10 @@ index 799d464..7388af3 100644
 +unsigned SimTouch_PadNow(void);
 +int SimTouch_ReleaseTaken(unsigned long long * t0);  // libntr-ios-lag.patch
 +}
-+
+ 
  #ifdef SDK_BUILD_WIN64
  #include <windows.h>
- #include <winsock2.h>
-@@ -55,7 +149,6 @@ extern "C" int NitroSpMain(void *arg);
+@@ -55,7 +151,6 @@ extern "C" int NitroSpMain(void *arg);
  #include "tracy/TracyC.h"
  #endif
  
@@ -12268,7 +12807,7 @@ index 799d464..7388af3 100644
  #include "git_info.h"
  
  // Simulator configuration
-@@ -64,7 +157,19 @@ SIM_config_type s_SIM_config = {};
+@@ -64,7 +159,19 @@ SIM_config_type s_SIM_config = {};
  // Thread
  extern OSThreadInfo OSi_ThreadInfo;
  
@@ -12289,7 +12828,7 @@ index 799d464..7388af3 100644
  
  // SND
  #include <nitro/snd/common/work.h>
-@@ -87,79 +192,178 @@ u8 s_SIM_useWBuffer = 0;
+@@ -87,79 +194,178 @@ u8 s_SIM_useWBuffer = 0;
  
  static struct timespec s_SIM_lastFrameEnd;
  static u64 sRenderFrameTime;
@@ -12528,7 +13067,7 @@ index 799d464..7388af3 100644
  // GL Context
  static SDL_GLContext context;
  
-@@ -209,6 +413,40 @@ u8 s_mosaicTable[16][256];
+@@ -209,6 +415,40 @@ u8 s_mosaicTable[16][256];
  
  static u8 isMouseDown = 0;
  
@@ -12569,7 +13108,7 @@ index 799d464..7388af3 100644
  // Local Procedure Declarations
  static void ConvertMsgParams(draw_msg_t *msg);
  static u8 GetNumParamsFromCommandType(draw_command_type_t type);
-@@ -217,13 +455,1127 @@ static u8 isParamSigned(draw_command_type_t type);
+@@ -217,16 +457,1155 @@ static u8 isParamSigned(draw_command_type_t type);
  static u64 map(u64 x, u64 in_min, u64 in_max, u64 out_min, u64 out_max);
  static void process_nibble(unsigned char data4bit, int *Index, int *Pcm16bit);
  static void DrawScreenQuad();
@@ -13698,7 +14237,54 @@ index 799d464..7388af3 100644
  
  SDL_Joystick *s_SIM_SDLJoystick = NULL;
  
-@@ -282,40 +1634,145 @@ void GLAPIENTRY MessageCallback(GLenum source, GLenum type, GLuint id,
++// libntr-android-dual: with a second display each window shows one screen: 0 both (the layout's quads), 1 the top, 2 the bottom.
++// sDualMain is the main window's; the swap draws the second display's with the other
++static int sDualHalf, sDualMain;
++static int sDualRot;                // the second display's quarter turns (clockwise), only while its half is drawn
++static unsigned sPicSerial;         // counts the pictures drawn for a present slot: the second display swaps for a new one only
++static G3SIM_Vertex_t sDualQuad[6];
++static G3SIM_Vertex_t *DualHalfQuad(int half) {   // (the shader flips t: t 0.5..1 is the top screen, 0..0.5 the bottom one)
++  const float t0 = half == 1 ? 0.5f : 0.0f;
++  const float px[6] = {-1, -1, 1, 1, 1, -1}, py[6] = {-1, 1, -1, -1, 1, 1};
++  for (int i = 0; i < 6; i++) {
++    // the picture turned clockwise by sDualRot quarter turns: view point (u, v) (v up) reads the screen at (us, vs)
++    const float u = (px[i] + 1.0f) * 0.5f, v = (py[i] + 1.0f) * 0.5f;
++    float us = u, vs = v;
++    switch (sDualRot) {
++    case 1: us = 1.0f - v; vs = u; break;
++    case 2: us = 1.0f - u; vs = 1.0f - v; break;
++    case 3: us = v; vs = 1.0f - u; break;
++    default: break;
++    }
++    sDualQuad[i] = G3SIM_Vertex_t();
++    sDualQuad[i].x = px[i]; sDualQuad[i].y = py[i]; sDualQuad[i].z = 1.0f; sDualQuad[i].s = us; sDualQuad[i].t = t0 + 0.5f * vs;
++  }
++  return sDualQuad;
++}
++
+ static void DrawScreenQuad() {
+ #ifdef SDK_TRACY_ENABLE
+   TracyCZone(ctx, 1);
+@@ -237,6 +1616,7 @@ static void DrawScreenQuad() {
+                                                      s_SIM_config.swapScreens);
+   int arrayCount = sim_GetScreenQuadVertexCount(s_SIM_config.screenLayout,
+                                                 s_SIM_config.swapScreens);
++  if (sDualHalf != 0) { quadArray = DualHalfQuad(sDualHalf); arrayCount = 6; }
+ 
+   glBufferData(GL_ARRAY_BUFFER, sizeof(G3SIM_Vertex_t) * arrayCount, quadArray,
+                GL_STATIC_DRAW);
+@@ -256,6 +1636,10 @@ static void DrawScreenQuad() {
+ 
+ SIM_config_type *SIM_GetConfigPtr() { return &s_SIM_config; }
+ 
++// 1 once sim_config.ini is read (or written with the defaults): before that the config holds zeros, e.g. DualScreen reads "Auto" whatever the ini says
++static volatile int s_SIM_configLoaded = 0;
++extern "C" int SIM_ConfigLoaded(void) { return s_SIM_configLoaded; }
++
+ SDL_Window * SIM_GetSDLWindow() {return window;}
+ 
+ static u64 map(u64 x, u64 in_min, u64 in_max, u64 out_min, u64 out_max) {
+@@ -282,40 +1666,145 @@ void GLAPIENTRY MessageCallback(GLenum source, GLenum type, GLuint id,
    //           type, severity, message );
  }
  
@@ -13866,7 +14452,7 @@ index 799d464..7388af3 100644
  
    u32 windowHeight;
    u32 windowWidth;
-@@ -355,6 +1812,36 @@ void *SIM_RenderInit(void *arg) {
+@@ -355,6 +1844,36 @@ void *SIM_RenderInit(void *arg) {
      windowWidth = s_SIM_config.windowWidth;
    }
  
@@ -13903,7 +14489,7 @@ index 799d464..7388af3 100644
    std::string windowTitle = "libntr Application";
  
    CARDRomHeader *cardHeader = (CARDRomHeader *)(HW_ROM_HEADER_BUF);
-@@ -372,14 +1859,84 @@ void *SIM_RenderInit(void *arg) {
+@@ -372,14 +1891,84 @@ void *SIM_RenderInit(void *arg) {
                    std::string(makerCode) + "]";
    }
  
@@ -13989,7 +14575,7 @@ index 799d464..7388af3 100644
  
    if(s_SIM_config.fullScreen) {
      SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
-@@ -389,159 +1946,1745 @@ void *SIM_RenderInit(void *arg) {
+@@ -389,159 +1978,1745 @@ void *SIM_RenderInit(void *arg) {
    //OpenGL is static linked on PS5
    gladLoadGLLoader(SDL_GL_GetProcAddress);
    #endif
@@ -14026,7 +14612,8 @@ index 799d464..7388af3 100644
 -  GLchar *errorBuf;
 +  return nullptr;
 +}
-+
+ 
+-  glGenTextures(4, s_bgTextureId);
 +// bw-port (libntr-vbridge.patch): the frame renderer's picture, a 256x384 RGBA8 texture (top screen in its first
 +// rows) drawn with the window's screen quads (sim_screenquads.c: the layout and the swap), which sample the top screen
 +// from the upper half of t: t is flipped for the picture's rows, which go down
@@ -14071,8 +14658,7 @@ index 799d464..7388af3 100644
 +  }
 +  return id;
 +}
- 
--  glGenTextures(4, s_bgTextureId);
++
 +static void SIM_FrameInit(void) {
 +  if (s_frameProgram != 0) return;
 +  if (sMetal) {  // libntr-ios-metal.patch: a name for "the picture uploaded last" (metal_present.mm holds the textures)
@@ -14204,7 +14790,7 @@ index 799d464..7388af3 100644
 +#ifndef SDK_BUILD_WIN64
 +    signal(SIGUSR2, SIM_FrameForceHandler);
 +#endif
-   }
++  }
 +  const u8 fs = s_SIM_config.frameSkip;
 +  // libntr-ios-pace.patch: a tick's time is the DS frame over the Game speed (auto skip measured against 16.7 ms at 2x-4x and fell behind)
 +  const s64 kFrame = 16715000 / (s_SIM_config.speed < 1 ? 1 : s_SIM_config.speed > 4 ? 4 : s_SIM_config.speed);
@@ -14230,7 +14816,7 @@ index 799d464..7388af3 100644
 +    sDrawNow = 0;
 +    sFSWasDrawn = 0;
 +    return false;
-+  }
+   }
 +  sFSRun = draw ? 0 : sFSRun + 1;
 +  if (draw) sFSNDrawn++; else sFSNSkipped++;
 +  if (sFSRun > sFSLongest) sFSLongest = sFSRun;
@@ -14475,7 +15061,7 @@ index 799d464..7388af3 100644
 +    if (!((m >> b) & 1)) continue;
 +    if (buf[0] != 0) strcat(buf, "+");
 +    strcat(buf, nm[b]);
-   }
++  }
 +  if (buf[0] == 0) strcpy(buf, "-");
 +  return buf;
 +}
@@ -14510,7 +15096,7 @@ index 799d464..7388af3 100644
 +    if (sLog || in.shown > 100.0f) {
 +      fprintf(stderr, "input: %.0f ms to the present (game read at %.0f, UIKit held it %.0f)\n", in.shown, in.read, in.uikit);
 +    }
-+  }
+   }
 +}
  
 -#define GenerateTexture(_id, _width, _height)                                  \
@@ -15870,13 +16456,16 @@ index 799d464..7388af3 100644
  
    glGenVertexArrays(1, &g2vertexArray);
    glBindVertexArray(g2vertexArray);
-@@ -549,352 +3692,496 @@ void *SIM_RenderInit(void *arg) {
+@@ -549,352 +3724,496 @@ void *SIM_RenderInit(void *arg) {
  
    glEnable(GL_BLEND);
    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 +}
  
 -  SDL_GL_SwapWindow(window);
+-
+-  // Setup ImGui
+-  SIM::GUI::Init(window, context);
 +// bw-port (glr2): the GL context was lost and a new one is current. fn (the GPU path's bridge) forgets what it holds with
 +// no GL delete call; libntr's own names, the UI's and the fences go here; the renderers start afresh (the serial).
 +typedef void (*SIM_GLLostFn)(void);
@@ -15928,8 +16517,7 @@ index 799d464..7388af3 100644
 +  while (glGetError() != GL_NO_ERROR) {}  // (what the old frame's calls or a test's poison left)
 +}
  
--  // Setup ImGui
--  SIM::GUI::Init(window, context);
+-  clock_gettime(CLOCK_MONOTONIC, &s_SIM_lastFrameEnd);
 +// BWPORT_GLRESET=<V-blank>[,<every>] (a test aid, desktop): the window's GL context is destroyed and made new, as Android does
 +// when the surface goes (BWPORT_GLRESET_POISON=1: the new context's first names are taken by objects that stay, so a stale
 +// name does not read as "nothing" but as somebody else's object)
@@ -16001,7 +16589,7 @@ index 799d464..7388af3 100644
 +  SIM_GLRecreateForTest(sPoison);
 +}
  
--  clock_gettime(CLOCK_MONOTONIC, &s_SIM_lastFrameEnd);
+-  return nullptr;
 +static bool sResetRenderers;
 +extern "C" int SIM_MachineExtra(void **addr, size_t *size, int max) {
 +  void *a[] = {OS_IRQTable, &s_SIM_GXVRamTex, &s_SIM_GXVRamTexPltt, &s_SIM_GXBgExtPltt, &s_SIM_GXSubBgExtPltt,
@@ -16019,122 +16607,6 @@ index 799d464..7388af3 100644
 +extern "C" void SIM_ResetHost(void) {
 +  sResetRenderers = true;
 +  sCfgMark = 0;
-+}
- 
--  return nullptr;
-+static bool SIM_DrawFrameRenderer(void) {
-+  sFrameRendererDrew = 0;
-+  if (sResetRenderers) {  // libntr-ios-reset.patch: after an in-process restart
-+    sResetRenderers = false;
-+    if (sIdleHook[1] != NULL) sIdleHook[1]();
-+    if (sIdleHook[2] != NULL) sIdleHook[2]();
-+  }
-+  bool gpu = SIM_RendererWanted() == SIM_CONFIG_RENDERER_GPU;
-+  {
-+    static int sWasWanted;
-+    int now = gpu ? 2 : 1;
-+    if (now != sWasWanted) {
-+      int was = sWasWanted;
-+      sWasWanted = now;
-+      if (was != 0 && sIdleHook[was] != NULL) sIdleHook[was]();
-+      if (was == 1 && s_frameTexture != 0 && !sMetal) { // the presenting texture back to nothing (a vcore frame specifies it again)
-+        GLint prevTex = 0;
-+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &prevTex);
-+        glBindTexture(GL_TEXTURE_2D, s_frameTexture);
-+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-+        sFrameTexW = 1;
-+        sFrameTexH = 1;
-+        sFrameTexSrc = NULL;
-+        glBindTexture(GL_TEXTURE_2D, (GLuint)prevTex);
-+      }
-+    }
-+  }
-+  if (gpu && sFrameRendererGL != NULL) {
-+    int tw = 0, th = 0;
-+    GLuint tex = (GLuint)sFrameRendererGL(&tw, &th);
-+    if (tex != 0) {
-+      if (sSwMeanWanted && !sMetal) SwMeanTex(tex, tw, th);  // (GL reads: not under Metal, libntr-ios-gpuapi.patch)
-+      if (sLookWant && !sMetal) LookTex(tex, tw, th);
-+      SIM_FrameInit();
-+      u64 tQuad0 = sFLOn > 0 || sPerfOn ? FLNow() : 0;
-+      GqBegin(0);
-+      if (sTickPresent) SIM_DrawFrameTexture(tex);
-+      GqEnd();
-+      if (sFLOn > 0 || sPerfOn) sFLUpload = FLNow() - tQuad0;
-+      sPresentMid = 0;
-+      if (SpHashWanted()) sPresentHash = SpHashPic(tex, tw, th);
-+      s_reg_GX_DISPCAPCNT &= ~0x80000000u;
-+      sFrameRendererDrew = 1;
-+      // libntr-ios-render.patch: vcore drew the frame before (Renderer=gpu fell back: GL errors, a failed setup): it gives
-+      // back its states and in-between pictures again (they stayed, and its last in-between came back at empty slots)
-+      if (sActive == 1 && sIdleHook[1] != NULL) sIdleHook[1]();
-+      sActive = 2;
-+      sPicW = tw;
-+      sPicH = th;
-+      return true;
-+    }
-+  }
-+  // Renderer=gpu falls back to vcore for a frame the GL renderer did not draw
-+  if (sFrameRenderer == NULL) {
-+    return false;
-+  }
-+  int pw = SIM_NDS_SCREEN_WIDTH, ph = SIM_NDS_SCREEN_HEIGHT * 2;
-+  const unsigned char *rgba = sFrameRendererSized != NULL ? sFrameRendererSized(&pw, &ph) : sFrameRenderer();
-+  if (rgba == NULL) {
-+    return false;
-+  }
-+  if (sSwMeanWanted) SwMeanRgba(rgba, pw, ph);
-+  if (sLookWant) LookRgba(rgba, pw, ph);
-+  SIM_FrameInit();
-+  GLint prevTex = 0, prevUnit = 0;
-+  if (!sMetal) {
-+    glGetIntegerv(GL_ACTIVE_TEXTURE, &prevUnit);
-+    glActiveTexture(GL_TEXTURE0);
-+    glGetIntegerv(GL_TEXTURE_BINDING_2D, &prevTex);
-+    glBindTexture(GL_TEXTURE_2D, s_frameTexture);
-+  }
-+  u64 tUp0 = sFLOn > 0 || sPerfOn ? FLNow() : 0;
-+  GqBegin(0);
-+  if (SIM_NoPresent() || !sTickPresent) {
-+    // the picture is neither uploaded nor drawn
-+  } else if (!sDrawNow && rgba == sFrameTexSrc && pw == sFrameTexW && ph == sFrameTexH) {
-+    // libntr-ios-pace.patch: a skipped frame shows the picture the texture holds (it was uploaded again: 6 MB a frame at 4x)
-+  } else if (sMetal) {  // libntr-ios-metal.patch
-+#if SIM_METAL
-+    bwport_mtl_upload(rgba, pw, ph);
-+#endif
-+    sFrameTexW = pw;
-+    sFrameTexH = ph;
-+    sFrameTexSrc = rgba;
-+    sPc.upBytes += (u64)pw * ph * 4;
-+  } else if (pw != sFrameTexW || ph != sFrameTexH) {
-+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, pw, ph, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
-+    sFrameTexW = pw;
-+    sFrameTexH = ph;
-+    sFrameTexSrc = rgba;
-+    sPc.upBytes += (u64)pw * ph * 4;
-+  } else {
-+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, pw, ph, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
-+    sFrameTexSrc = rgba;
-+    sPc.upBytes += (u64)pw * ph * 4;
-+  }
-+  if (sPresentLog != NULL && sPresentHashOn < 0) sPresentHashOn = getenv("BWPORT_PRESENTHASH") != NULL;
-+  if (sPresentHashOn > 0) sPresentHash = SpHashRgba(rgba, (size_t)pw * (size_t)ph * 4);
-+  sPresentMid = 0;
-+  if (!sMetal) {
-+    glBindTexture(GL_TEXTURE_2D, (GLuint)prevTex);
-+    glActiveTexture((GLenum)prevUnit);
-+  }
-+  if (!SIM_NoPresent() && sTickPresent) SIM_DrawFrameTexture(s_frameTexture);
-+  GqEnd();
-+  if (sFLOn > 0 || sPerfOn) sFLUpload = FLNow() - tUp0;
-+  // the DS clears DISPCAPCNT's enable bit when the captured frame ends; the renderer has stored the capture in its bank
-+  s_reg_GX_DISPCAPCNT &= ~0x80000000u;
-+  sFrameRendererDrew = 1;
-+  sActive = 1;
-+  sPicW = pw;
-+  sPicH = ph;
-+  return true;
  }
  
 -static void DrawEngine(BOOL isSub) {
@@ -16220,10 +16692,130 @@ index 799d464..7388af3 100644
 -      if (bgPriorities[j] >= maxPriority) {
 -        maxPriorityBG = j;
 -        maxPriority = bgPriorities[j];
--      }
--    }
++static bool SIM_DrawFrameRenderer(void) {
++  sFrameRendererDrew = 0;
++  if (sResetRenderers) {  // libntr-ios-reset.patch: after an in-process restart
++    sResetRenderers = false;
++    if (sIdleHook[1] != NULL) sIdleHook[1]();
++    if (sIdleHook[2] != NULL) sIdleHook[2]();
++  }
++  bool gpu = SIM_RendererWanted() == SIM_CONFIG_RENDERER_GPU;
++  {
++    static int sWasWanted;
++    int now = gpu ? 2 : 1;
++    if (now != sWasWanted) {
++      int was = sWasWanted;
++      sWasWanted = now;
++      if (was != 0 && sIdleHook[was] != NULL) sIdleHook[was]();
++      if (was == 1 && s_frameTexture != 0 && !sMetal) { // the presenting texture back to nothing (a vcore frame specifies it again)
++        GLint prevTex = 0;
++        glGetIntegerv(GL_TEXTURE_BINDING_2D, &prevTex);
++        glBindTexture(GL_TEXTURE_2D, s_frameTexture);
++        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
++        sFrameTexW = 1;
++        sFrameTexH = 1;
++        sFrameTexSrc = NULL;
++        glBindTexture(GL_TEXTURE_2D, (GLuint)prevTex);
+       }
+     }
 -    bgOrder[i] = maxPriorityBG;
 -    bgPriorities[maxPriorityBG] = 0xFF;
+   }
++  if (gpu && sFrameRendererGL != NULL) {
++    int tw = 0, th = 0;
++    GLuint tex = (GLuint)sFrameRendererGL(&tw, &th);
++    if (tex != 0) {
++      if (sSwMeanWanted && !sMetal) SwMeanTex(tex, tw, th);  // (GL reads: not under Metal, libntr-ios-gpuapi.patch)
++      if (sLookWant && !sMetal) LookTex(tex, tw, th);
++      SIM_FrameInit();
++      u64 tQuad0 = sFLOn > 0 || sPerfOn ? FLNow() : 0;
++      GqBegin(0);
++      if (sTickPresent) { SIM_DrawFrameTexture(tex); sPicSerial++; }
++      GqEnd();
++      if (sFLOn > 0 || sPerfOn) sFLUpload = FLNow() - tQuad0;
++      sPresentMid = 0;
++      if (SpHashWanted()) sPresentHash = SpHashPic(tex, tw, th);
++      s_reg_GX_DISPCAPCNT &= ~0x80000000u;
++      sFrameRendererDrew = 1;
++      // libntr-ios-render.patch: vcore drew the frame before (Renderer=gpu fell back: GL errors, a failed setup): it gives
++      // back its states and in-between pictures again (they stayed, and its last in-between came back at empty slots)
++      if (sActive == 1 && sIdleHook[1] != NULL) sIdleHook[1]();
++      sActive = 2;
++      sPicW = tw;
++      sPicH = th;
++      return true;
++    }
++  }
++  // Renderer=gpu falls back to vcore for a frame the GL renderer did not draw
++  if (sFrameRenderer == NULL) {
++    return false;
++  }
++  int pw = SIM_NDS_SCREEN_WIDTH, ph = SIM_NDS_SCREEN_HEIGHT * 2;
++  const unsigned char *rgba = sFrameRendererSized != NULL ? sFrameRendererSized(&pw, &ph) : sFrameRenderer();
++  if (rgba == NULL) {
++    return false;
++  }
++  if (sSwMeanWanted) SwMeanRgba(rgba, pw, ph);
++  if (sLookWant) LookRgba(rgba, pw, ph);
++  SIM_FrameInit();
++  GLint prevTex = 0, prevUnit = 0;
++  if (!sMetal) {
++    glGetIntegerv(GL_ACTIVE_TEXTURE, &prevUnit);
++    glActiveTexture(GL_TEXTURE0);
++    glGetIntegerv(GL_TEXTURE_BINDING_2D, &prevTex);
++    glBindTexture(GL_TEXTURE_2D, s_frameTexture);
++  }
++  u64 tUp0 = sFLOn > 0 || sPerfOn ? FLNow() : 0;
++  GqBegin(0);
++  if (SIM_NoPresent() || !sTickPresent) {
++    // the picture is neither uploaded nor drawn
++  } else if (!sDrawNow && rgba == sFrameTexSrc && pw == sFrameTexW && ph == sFrameTexH) {
++    // libntr-ios-pace.patch: a skipped frame shows the picture the texture holds (it was uploaded again: 6 MB a frame at 4x)
++  } else if (sMetal) {  // libntr-ios-metal.patch
++#if SIM_METAL
++    bwport_mtl_upload(rgba, pw, ph);
++#endif
++    sFrameTexW = pw;
++    sFrameTexH = ph;
++    sFrameTexSrc = rgba;
++    sPc.upBytes += (u64)pw * ph * 4;
++  } else if (pw != sFrameTexW || ph != sFrameTexH) {
++    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, pw, ph, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
++    sFrameTexW = pw;
++    sFrameTexH = ph;
++    sFrameTexSrc = rgba;
++    sPc.upBytes += (u64)pw * ph * 4;
++  } else {
++    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, pw, ph, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
++    sFrameTexSrc = rgba;
++    sPc.upBytes += (u64)pw * ph * 4;
++  }
++  if (sPresentLog != NULL && sPresentHashOn < 0) sPresentHashOn = getenv("BWPORT_PRESENTHASH") != NULL;
++  if (sPresentHashOn > 0) sPresentHash = SpHashRgba(rgba, (size_t)pw * (size_t)ph * 4);
++  sPresentMid = 0;
++  if (!sMetal) {
++    glBindTexture(GL_TEXTURE_2D, (GLuint)prevTex);
++    glActiveTexture((GLenum)prevUnit);
++  }
++  if (!SIM_NoPresent() && sTickPresent) { SIM_DrawFrameTexture(s_frameTexture); sPicSerial++; }
++  GqEnd();
++  if (sFLOn > 0 || sPerfOn) sFLUpload = FLNow() - tUp0;
++  // the DS clears DISPCAPCNT's enable bit when the captured frame ends; the renderer has stored the capture in its bank
++  s_reg_GX_DISPCAPCNT &= ~0x80000000u;
++  sFrameRendererDrew = 1;
++  sActive = 1;
++  sPicW = pw;
++  sPicH = ph;
++  return true;
++}
+ 
+-  // Set up the BGOrder in the shader
+-  glUniform1iv(glGetUniformLocation(g2shaderProgramID, "bgOrder"), 4, bgOrder);
+-
+-  // Clear out the textures
+-  for (int i = 0; i < 4; i++) {
+-    glActiveTexture(GL_TEXTURE0 + s_bgTexUnits[0]);
+-    glBindTexture(GL_TEXTURE_2D, dummyScreenTextureId);
 +// bw-port (libntr-ios-input2.patch): the pad bits are the OR of three sources (keyboard, controller, touch), each with its own mask of
 +// held buttons (bit B_*: A B X Y L R Start Select Up Down Left Right), so letting go on one source keeps a button another still holds
 +static unsigned sPadSrc[4];  // 0 keyboard, 1 controller, 2 touch, 3 SIM_PadExtSet's (other threads' presses, applied by PadExtApply)
@@ -16247,12 +16839,8 @@ index 799d464..7388af3 100644
 +  for (int b = 0; b < 12; b++) if ((sPadSrc[src] >> b) & 1) PadSrcSet(src, b, false);
 +}
  
--  // Set up the BGOrder in the shader
--  glUniform1iv(glGetUniformLocation(g2shaderProgramID, "bgOrder"), 4, bgOrder);
--
--  // Clear out the textures
--  for (int i = 0; i < 4; i++) {
--    glActiveTexture(GL_TEXTURE0 + s_bgTexUnits[0]);
+-  for (int i = 0; i < 5; i++) {
+-    glActiveTexture(GL_TEXTURE0 + s_objTexUnits[0]);
 -    glBindTexture(GL_TEXTURE_2D, dummyScreenTextureId);
 +// bw-port (lfx1): a button press from another thread (the restart press, port/src/restart_press.c) is a request mask here; the main
 +// thread's input poll turns it into source 3 (PadExtApply), so the pad register is only written there and a press and a release
@@ -16268,13 +16856,9 @@ index 799d464..7388af3 100644
 +  for (int b = 0; diff != 0 && b < 12; b++) {
 +    if ((diff >> b) & 1) PadSrcSet(3, b, (want >> b) & 1);
    }
--
--  for (int i = 0; i < 5; i++) {
--    glActiveTexture(GL_TEXTURE0 + s_objTexUnits[0]);
--    glBindTexture(GL_TEXTURE_2D, dummyScreenTextureId);
 +  if (diff != 0) {
 +    fprintf(stderr, "bwport: pad ext %03x: pad %04x srcs %03x %03x %03x %03x\n", want, (unsigned)s_reg_PAD_KEYINPUT, sPadSrc[0], sPadSrc[1], sPadSrc[2], sPadSrc[3]);
-   }
++  }
 +}
  
 -  // Draw the Sprites
@@ -16664,7 +17248,7 @@ index 799d464..7388af3 100644
    }
  #ifdef SDK_BUILD_NX
    else if (aKey == 8) {
-@@ -907,41 +4194,215 @@ static void HandleJoystickKeyDown(int aKey) {
+@@ -907,41 +4226,224 @@ static void HandleJoystickKeyDown(int aKey) {
  static void HandleJoystickKeyUp(int aKey) {
    if (aKey == s_SIM_config.padSettings.aJoyKey) {
      // A Button
@@ -16786,7 +17370,7 @@ index 799d464..7388af3 100644
 +      // to the foreground was only served when the sheet closed, and the pump loop (a turn every 50 ms) went on all that time)
 +      bwport_ios_settings_run(0.05);
 +    }
-+  }
+   }
 +  SDL_PumpEvents();  // (SDL's GL context made current again)
 +  SDL_FlushEvents(SDL_FINGERDOWN, SDL_FINGERMOTION);
 +  SimTouch_MenuClose();
@@ -16835,6 +17419,15 @@ index 799d464..7388af3 100644
 +    return;
 +  }
 +#endif
++  // libntr-android-dual: the other screen goes to the second display (a surface of its own, the same texture)
++  if (sDualMain != 0 && sLastPicTex != 0 && SIM_Dual_Begin(sPicSerial)) {
++    sDualHalf = sDualMain == 1 ? 2 : 1;
++    sDualRot = SIM_Dual_Rot();
++    SIM_DrawFrameTexture(sLastPicTex);
++    sDualRot = 0;
++    sDualHalf = sDualMain;
++    SIM_Dual_End();
++  }
 +  SDL_GL_SwapWindow(window);
 +}
 +// a present LagSubmit dropped: what was drawn for it goes (GL clears it at the next draw); a screenshot asked for is still taken
@@ -16875,7 +17468,7 @@ index 799d464..7388af3 100644
 +  } else {
 +    SIM_SwapDropped();
 +    if (sPresentTap != NULL) sPresentTap(2, SpNowNs(), tick, 0, 0, 0, SpSlotAbs(k), call, sPresentGame, SpTickDue(tick), where);
-   }
++  }
 +  return SpNowNs();
 +}
 +// whether the early present may be made now (with a display link, under Monitor, the Metal present and the GPU path's pictures)
@@ -16892,7 +17485,7 @@ index 799d464..7388af3 100644
  }
  
  void *SIM_Render(void *arg) {
-@@ -956,27 +4417,60 @@ void *SIM_Render(void *arg) {
+@@ -956,27 +4458,60 @@ void *SIM_Render(void *arg) {
    u16 keys;
    u32 i;
  
@@ -16965,7 +17558,7 @@ index 799d464..7388af3 100644
  
      int windowHeight;
      int windowWidth;
-@@ -988,207 +4482,316 @@ void *SIM_Render(void *arg) {
+@@ -988,207 +4523,323 @@ void *SIM_Render(void *arg) {
  
      SDL_GetWindowSize(window, &windowWidth, &windowHeight);
  
@@ -17001,6 +17594,12 @@ index 799d464..7388af3 100644
      }
 +    // The input panel sits right of the screens: the screens and the panel are fitted together
 +    const bool touchMode = SimTouch_Active() != 0;
++    {   // libntr-android-dual
++      const int dm = SIM_Dual_Frame();
++      sDualMain = touchMode && dm != 0 ? dm : 0;
++      sDualHalf = sDualMain;
++      if (touchMode) SimTouch_SetDual(sDualMain);
++    }
 +    bool sideOn = !touchMode && (s_SIM_config.showInputPanel || s_SIM_config.showMetrics);
 +    float panelW = sideOn ? layoutH * 0.625f : 0.0f;
 +    aspectRatio = (layoutW + panelW) / layoutH;
@@ -17155,6 +17754,7 @@ index 799d464..7388af3 100644
 +        }
          break;
        }
++      if (sDualMain != 0) { c[0] = vx; c[1] = vy; c[2] = vx + vw; c[3] = vy + vh; }   // libntr-android-dual: the one screen fills the view
      }
 -
      // Check Joysticks
@@ -17382,7 +17982,7 @@ index 799d464..7388af3 100644
          if (Event.jhat.value == SDL_HAT_CENTERED) {
            // send keyUp event for all hats
            HandleJoystickKeyUp(SIM_CONFIG_JOY_HAT_MASK | SDL_HAT_UP);
-@@ -1218,7 +4821,7 @@ void *SIM_Render(void *arg) {
+@@ -1218,7 +4869,7 @@ void *SIM_Render(void *arg) {
            }
          }
        }
@@ -17391,7 +17991,7 @@ index 799d464..7388af3 100644
          if (Event.jaxis.value > s_SIM_config.padSettings.joyAxisDeadzone ||
              Event.jaxis.value <
                  (s_SIM_config.padSettings.joyAxisDeadzone * -1)) {
-@@ -1239,70 +4842,220 @@ void *SIM_Render(void *arg) {
+@@ -1239,70 +4890,226 @@ void *SIM_Render(void *arg) {
                                SIM_CONFIG_JOY_AXIS_MINUS_MASK);
          }
        }
@@ -17420,13 +18020,13 @@ index 799d464..7388af3 100644
 +            fflush(sTouchLog);
 +          }
 +        }
-       }
--      if (Event.type == SDL_MOUSEBUTTONUP) {
++      }
 +      if (!touchMode && Event.type == SDL_MOUSEMOTION && isMouseDown &&
 +          TouchOnScreen((float)Event.motion.x + 0.5f, (float)Event.motion.y + 0.5f)) {
 +        sTouchLastX = (float)Event.motion.x + 0.5f; // where the pen was last (a quick click that moves on before the frame)
 +        sTouchLastY = (float)Event.motion.y + 0.5f;
-+      }
+       }
+-      if (Event.type == SDL_MOUSEBUTTONUP) {
 +      if (!touchMode && Event.type == SDL_MOUSEBUTTONUP && Event.button.button == SDL_BUTTON_LEFT) {
 +        if (isMouseDown && TouchLogFile() != NULL) {
 +          fprintf(sTouchLog, "ev up %u %d %d\n", *((u32 *)HW_VBLANK_COUNT_BUF), Event.button.x, Event.button.y);
@@ -17471,6 +18071,12 @@ index 799d464..7388af3 100644
 +      }
 +      float fx, fy;
 +      int d = SimTouch_Stylus(&fx, &fy);
++      if (sDualMain == 1) {   // libntr-android-dual: the bottom screen is the second display's: its finger is the stylus, the main window's is not
++        float du = 0, dv = 0;
++        d = SIM_Dual_Stylus(&du, &dv);
++        fx = s_TouchPanelCoords[0] + du * (s_TouchPanelCoords[2] - s_TouchPanelCoords[0]);
++        fy = s_TouchPanelCoords[1] + dv * (s_TouchPanelCoords[3] - s_TouchPanelCoords[1]);
++      }
 +      x = (int)fx;
 +      y = (int)fy;
 +      mouseButtons = d ? SDL_BUTTON_LMASK : 0;
@@ -17656,7 +18262,7 @@ index 799d464..7388af3 100644
  
      // Calculate frametime
      struct timespec curTime;
-@@ -1315,93 +5068,536 @@ void *SIM_Render(void *arg) {
+@@ -1315,93 +5122,536 @@ void *SIM_Render(void *arg) {
  #ifdef SDK_TRACY_ENABLE
      TracyCZoneEnd(SimRenderZone);
  #endif
@@ -18240,7 +18846,7 @@ index 799d464..7388af3 100644
    SDL_SemPost(vcountResetSemaphore);
  }
  
-@@ -1422,7 +5618,14 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline,
+@@ -1422,7 +5672,14 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline,
  }
  #endif
  
@@ -18255,7 +18861,15 @@ index 799d464..7388af3 100644
  #ifdef SDK_BUILD_NX
    // Start up libnx sockets
    socketInitializeDefault();
-@@ -1545,8 +5748,8 @@ int main(int argc, char *argv[]) {
+@@ -1456,6 +5713,7 @@ int main(int argc, char *argv[]) {
+     // Config file does not exist. Save config file with defaults
+     SIM_Config_SaveConfigFile(&s_SIM_config);
+   }
++  s_SIM_configLoaded = 1;
+ 
+   // Initialize Nitro registers
+   s_reg_PAD_KEYINPUT = 0x3ff;
+@@ -1545,8 +5803,8 @@ int main(int argc, char *argv[]) {
    // Set up OS NVRAM Config
    SIM_Config_SetOSNVRAMConfig(&s_SIM_config);
  
@@ -18266,7 +18880,7 @@ index 799d464..7388af3 100644
  
    WM_sp_SIM_init();
  
-@@ -1581,6 +5784,8 @@ int main(int argc, char *argv[]) {
+@@ -1581,6 +5839,8 @@ int main(int argc, char *argv[]) {
      }
    }
  
@@ -18399,10 +19013,10 @@ index a3803eb..e1bcea6 100644
          .s = 0.0f,
 diff --git b/libraries/sim/src/sim_touch.cpp b/libraries/sim/src/sim_touch.cpp
 new file mode 100644
-index 0000000..5f302d6
+index 0000000..ce3491e
 --- /dev/null
 +++ b/libraries/sim/src/sim_touch.cpp
-@@ -0,0 +1,904 @@
+@@ -0,0 +1,946 @@
 +// bw-port (libntr-ios-touch.patch): the phone's on-screen controls. Active on iOS, and on a desktop when BWPORT_TOUCH=WxH is
 +// set (a phone-shaped window for quick tests; BWPORT_TOUCH_INSETS=l,t,r,b for its safe area).
 +//
@@ -18570,6 +19184,9 @@ index 0000000..5f302d6
 +// dp (Android: 1/160 in); an Android window is in pixels, so everything is laid out in dp and scaled by the density (BWPORT_TOUCH_SCALE=N
 +// pretends a density on a desktop test). 1 everywhere else: nothing changes on iOS, macOS, Windows, Linux.
 +float sU = 1.0f;
++// bw-port (libntr-android-dual): the second display is in use (SIM_Dual_Mode: 0 no, 1 main shows the top screen, 2 swapped = the touch
++// screen is on the main window). Set by SimTouch_SetDual before the layout.
++int sDualMode;
 +float Unit() {
 +    float u = 1.0f;
 +#ifdef __ANDROID__
@@ -18665,6 +19282,12 @@ index 0000000..5f302d6
 +    } else {
 +        float sh = (float)H - s[1] - s[3];
 +        float sw = sh * (256.0f / 384.0f);
++        if (sDualMode == 2 && !Hidden()) {
++            // libntr-android-dual: the main window shows only the touch screen (4:3), so its column is wider and the pad keeps the sides:
++            // each side zone stays at least ~160 dp (the D-pad's cell 40)
++            const float room = (float)W - 2.0f * (fmaxf(s[0], s[2]) + 176.0f);
++            sw = fmaxf(sw, fminf(sh * (4.0f / 3.0f), room));
++        }
 +        L.scr[2] = sw;
 +        L.scr[3] = sh;
 +        L.scr[0] = ((float)W - sw) * 0.5f;
@@ -18717,7 +19340,7 @@ index 0000000..5f302d6
 +        }
 +    }
 +    if (bi >= 0) { *idx = bi; return K_BTN; }
-+    if (!hide && hypotf(x - L.dcx, y - L.dcy) <= L.dc * 2.0f) return K_DPAD;
++    if (!hide && L.dc > 0 && hypotf(x - L.dcx, y - L.dcy) <= L.dc * 2.0f) return K_DPAD;
 +    const Btn * t[2] = {&L.menu, &L.ff};
 +    for (int i = 0; i < 2; i++) {
 +        if (x >= t[i]->x - 6 * sU && x < t[i]->x + t[i]->w + 6 * sU && y >= t[i]->y - 6 * sU && y < t[i]->y + t[i]->h + 6 * sU) {
@@ -19004,16 +19627,47 @@ index 0000000..5f302d6
 +#endif
 +}
 +
++// bw-port (libntr-android-dual): the main window then shows one screen, 4:3 fitted. Mode 1 (it shows the top screen): no pad buttons
++// (the other display is the controller's), only the menu button. Mode 2 (it shows the touch screen): the D-pad and the buttons stay
++// where the normal layout has them (the column is wider, ComputeUnits), unless a controller is connected with "hidetouch" on.
++void SimTouch_SetDual(int mode) { sDualMode = mode; }
++int SimTouch_Dual(void) { return sDualMode; }
++static int DualKey(void) { return sDualMode * 2 + (sDualMode == 2 && Hidden() ? 1 : 0); }   // (the layout cache's key)
++static void ApplyDual(void) {
++    Layout & L = sL;
++    if (sDualMode == 2 && !Hidden()) {
++        float w = L.scr[2], h = w * 0.75f;
++        if (h > L.scr[3]) { h = L.scr[3]; w = h * (4.0f / 3.0f); }
++        const float x = L.scr[0] + (L.scr[2] - w) * 0.5f, y = L.scr[1] + (L.scr[3] - h) * 0.5f;
++        L.scr[0] = x; L.scr[1] = y; L.scr[2] = w; L.scr[3] = h;
++        L.bottom[0] = x; L.bottom[1] = y; L.bottom[2] = x + w; L.bottom[3] = y + h;
++        return;
++    }
++    const float * s = L.safe;
++    float availW = (float)L.winW - s[0] - s[2], availH = (float)L.winH - s[1] - s[3];
++    float w = availW, h = w * 0.75f;
++    if (h > availH) { h = availH; w = h * (4.0f / 3.0f); }
++    L.scr[0] = s[0] + (availW - w) * 0.5f; L.scr[1] = s[1] + (availH - h) * 0.5f; L.scr[2] = w; L.scr[3] = h;
++    for (int i = 0; i < 8; i++) L.btn[i].w = L.btn[i].h = 0;
++    L.dc = 0; L.ff = {-10000, -10000, 0, 0, false, ""};   // (the fast-forward button: gone, and its hit box with it)
++    if (L.menu.w <= 0) { L.menu.w = 88; L.menu.h = 34; }
++    L.menu.x = (float)L.winW - s[2] - L.menu.w - 8.0f * sU;   // the pillar's top right corner
++    L.menu.y = s[1] + 8.0f * sU;
++    if (sDualMode == 1) { L.bottom[0] = L.bottom[1] = L.bottom[2] = L.bottom[3] = 0; }   // (the touch screen is on the other display)
++    else { L.bottom[0] = L.scr[0]; L.bottom[1] = L.scr[1]; L.bottom[2] = L.scr[0] + L.scr[2]; L.bottom[3] = L.scr[1] + L.scr[3]; }
++}
++
 +// the screens' rectangle in points (top-left origin) for a window of this size
 +void SimTouch_Layout(int winW, int winH, float * x, float * y, float * w, float * h) {
-+    static int pw, ph;
++    static int pw, ph, pdual;
 +    static float pins[4];
 +    static float pu;
 +    float cur[4];
 +    ReadInsets(cur);
 +    float unit = Unit();
-+    if (winW != pw || winH != ph || unit != pu || memcmp(cur, pins, sizeof cur) != 0 || sL.winW == 0) {
++    if (winW != pw || winH != ph || unit != pu || DualKey() != pdual || memcmp(cur, pins, sizeof cur) != 0 || sL.winW == 0) {
 +        pu = sU = unit;
++        pdual = DualKey();
 +        pw = winW;
 +        ph = winH;
 +        memcpy(pins, cur, sizeof cur);
@@ -19025,6 +19679,7 @@ index 0000000..5f302d6
 +        }
 +        bool wasLandscape = sL.landscape;
 +        Compute(winW, winH, s);
++        if (sDualMode != 0) ApplyDual();
 +        if (wasLandscape != sL.landscape) {
 +            // libntr-ios-input2.patch: a finger on a button or the D-pad stays on it only as long as the layout does: after a turn it is
 +            // measured against the new centre (the held direction would change under it), so it is let go until it lifts
@@ -19231,7 +19886,7 @@ index 0000000..5f302d6
 +    }
 +
 +    // the D-pad: a plus of two slabs, arrows on the arms, the held arm lit
-+    if (!hide) {
++    if (!hide && L.dc > 0) {
 +        float c = L.dc, x = L.dcx, y = L.dcy, rr = c * 0.28f;
 +        // the plus as one outline (corners cut), so no line crosses its middle
 +        {
@@ -19273,6 +19928,7 @@ index 0000000..5f302d6
 +            float yy = b.y + b.h * 0.5f + (i - 1) * 8.0f * u;
 +            dl->AddRectFilled(ImVec2(b.x + 12 * u, yy - 1.5f * u), ImVec2(b.x + b.w - 12 * u, yy + 1.5f * u), ink, 1.5f * u);
 +        }
++        if (L.ff.w <= 0) return;   // (libntr-android-dual: no fast-forward button next to a second display)
 +        // the fast-forward button: a pill like SELECT / START, two arrows and the speed it gives ("4x", "MAX"), lit while on
 +        const Btn & f = L.ff;
 +        ImVec2 q0(f.x, f.y), q1(f.x + f.w, f.y + f.h);
@@ -20770,6 +21426,50 @@ index 0000000..42160ee
 +    }
 +  }
 +}
+diff --git b/libraries/sim/tests/clipsegment_test.cpp b/libraries/sim/tests/clipsegment_test.cpp
+new file mode 100644
+index 0000000..728b8ca
+--- /dev/null
++++ b/libraries/sim/tests/clipsegment_test.cpp
+@@ -0,0 +1,31 @@
++// Standalone check of ClipSegment (extracted from g3_handler.cpp): old vs new on normal inputs, no UB on overflow ones.
++// Build: sh clipsegment_test.sh   (g++ -fsanitize=undefined)
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++typedef int32_t s32; typedef int64_t s64; typedef uint32_t u32; typedef uint64_t u64; typedef s32 fx32; typedef int BOOL;
++#include CLIPSEG_BODY
++static void old_clip(fx32* o, fx32* vin, fx32* vout, int comp, s32 plane) {
++    s64 n = (s32)vin[3] - (plane * (s32)vin[comp]);
++    s32 d = n - ((s32)vout[3] - (plane*(s32)vout[comp]));
++#define I(v) { o[v] = (vin[v] + ((vout[v] - vin[v]) * n) / d); }
++    if (comp != 0) I(0); if (comp != 1) I(1); if (comp != 2) I(2); I(3);
++    o[comp] = plane*o[3];
++}
++int main() {
++    srand(1); int bad = 0;
++    for (int i = 0; i < 200000; i++) {   // small range: no overflow, no zero divisor -> must match the old code
++        fx32 a[4], b[4], x[4], y[4];
++        for (int k = 0; k < 4; k++) { a[k] = (rand() % 8001 - 4000) * 16; b[k] = (rand() % 8001 - 4000) * 16; }
++        int comp = rand() % 3; s32 pl = (rand() & 1) ? 1 : -1;
++        s32 n = a[3] - pl*a[comp], d = n - (b[3] - pl*b[comp]); if (!d) continue;
++        old_clip(x, a, b, comp, pl); ClipSegment(y, a, b, comp, pl, 0);
++        for (int k = 0; k < 4; k++) if (x[k] != y[k]) bad++;
++    }
++    const fx32 E[] = {INT32_MIN, INT32_MIN+1, -1, 0, 1, INT32_MAX};   // overflow / degenerate: just must not trap or hit UB
++    for (fx32 p : E) for (fx32 q : E) for (fx32 r : E) for (fx32 s : E) for (int c = 0; c < 3; c++) for (int pl = -1; pl <= 1; pl += 2) {
++        fx32 a[4] = {p, q, r, s}, b[4] = {s, r, q, p}, y[4]; ClipSegment(y, a, b, c, pl, 0);
++        fx32 e[4] = {p, q, r, s}; ClipSegment(y, a, e, c, pl, 0);   // identical ends: divisor 0
++    }
++    printf("%s (%d mismatches)\n", bad ? "FAIL" : "OK", bad); return bad != 0;
++}
+diff --git b/libraries/sim/tests/clipsegment_test.sh b/libraries/sim/tests/clipsegment_test.sh
+new file mode 100644
+index 0000000..2b1602b
+--- /dev/null
++++ b/libraries/sim/tests/clipsegment_test.sh
+@@ -0,0 +1 @@
++d="$(cd "$(dirname "$0")" && pwd)"; awk '/^void ClipSegment/{p=1} p{print} p&&/^}/{exit}' "$d/../src/g3_handler.cpp" > /tmp/clipseg_body.inc; g++ -O1 -fsanitize=undefined -fno-sanitize-recover=all -DCLIPSEG_BODY='"/tmp/clipseg_body.inc"' -o /tmp/clipseg_test "$d/clipsegment_test.cpp" && /tmp/clipseg_test
 diff --git a/libraries/sim7/src/pxi.c b/libraries/sim7/src/pxi.c
 index 263d1ed..48b5cec 100644
 --- a/libraries/sim7/src/pxi.c

@@ -13,6 +13,9 @@
 #include "nitro/fx/fx_vec.h"
 #include "nitro/fx/fx_mtx.h"
 #include "nitro/gx.h"
+#ifdef SDK_PORT
+#include "nitro/os.h"
+#endif
 
 const VecFx32 FIELD_CHUNK_TRANSLATION_IDENTITY = { 0, 0, 0 };
 const VecFx32 FIELD_CHUNK_SCALE_IDENTITY = { FX32_ONE, FX32_ONE, FX32_ONE };
@@ -81,9 +84,99 @@ void FieldChunk_Free(FieldChunk *chunk) {
     GFL_HeapFree(chunk);
 }
 
+#ifdef SDK_PORT
+int PortMapLoad_Sync(void);
+int PortMapLoad_DsCalls(unsigned total, unsigned step);
+unsigned long long PortMapLoad_Clock(void);
+void PortMapLoad_LogLoad(const char *game, unsigned frame, unsigned id, unsigned size, int calls, unsigned long long t0);
+void PortMapLoad_LogBuffer(const char *game, unsigned size);
+void PortMapLoad_LogLoad5(unsigned frame, unsigned id, unsigned size, int calls, unsigned kind, int propCalls,
+                          unsigned long long t0);
+void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, unsigned id, int x, int z, int kind);
+void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk);
+
+// The block a request is loading at once (FieldChunk_LoadFullSync below), the loader calls that load has made, the one
+// that set terrainLoadDone and the one that linked props: the DS's read makes the same calls, so a prop linked n calls
+// after the terrain was ready is linked n calls after the DS's terrain call there (the resort's accessor: one later)
+static FieldChunk *sPortSyncChunk;
+static u16 sPortSyncCall, sPortTerrainCall, sPortPropCall;
+
+// field_buildmodel.c's FieldPropSystem_LinkPropToChunk: TRUE when a prop of the block is to be drawn now and linked in
+// the DS's call (BWPORT_MAPLOAD_SYNC=1); it notes the call either way (SYNC=2, the A/B's control, links it now)
+BOOL FieldChunk_PortHoldsProps(FieldChunk *chunk) {
+    if (chunk != sPortSyncChunk) {
+        return FALSE;
+    }
+    sPortPropCall = sPortSyncCall;
+    return PortMapLoad_Sync() == 1;
+}
+#endif
 void FieldChunk_CallLoaderUpdate(FieldChunk *chunk) {
+#ifdef SDK_PORT
+    // bw-port (port/src/map_load.c, BWPORT_MAPLOAD_SYNC): a block asked for is loaded in this call, by the game's own
+    // map-start path (the whole file in one read, then the same setup: model, props, texture animation), so it is drawn
+    // from this frame on. The DS reads it 0x800 bytes a call, two calls a frame (about 22 V-blanks for 45 KB: at
+    // Run 4x the clear colour showed where its ground belonged). What the logic reads of it, the terrain (tile
+    // attributes, heights: map_attr.c, the shaking grass), stays unready for the calls the DS's read would still take:
+    // each call here, where the DS's loader would have run, counts one down. Its props are drawn from the load on but
+    // take their holders (what FieldPropSystem_FindPropsInArea and every prop search over it walk: doors, scripts, the
+    // PC, the Pokemon Center) in the call the DS's setup links them, so a search finds what it found on the DS, in the
+    // DS's slot order. BWPORT_MAPLOAD_SYNC=2 (the A/B's control): loaded at once, nothing held; the counts still run,
+    // for BWPORT_MAPLOAD_CHECK's "early" lines
+    int sync = PortMapLoad_Sync();
+
+    if (chunk->terrainHold != 0) {
+        if (chunk->disableStreamer || --chunk->terrainHold == 0) {
+            chunk->terrainHold = 0;
+            chunk->loader.terrainLoadDone = chunk->terrainDone;
+        }
+    }
+    if (chunk->propHold != 0) {
+        if (chunk->disableStreamer || --chunk->propHold == 0) {
+            chunk->propHold = 0;
+            if (sync == 1) {
+                FieldPropSystem_PortLinkHeldProps(chunk);
+            }
+        }
+    }
+    if (chunk->loader.state == FIELD_CHUNK_LOAD_START && !chunk->disableStreamer && sync
+        && chunk->vtable[chunk->vtableIndex].loaderUpdate != NULL) {
+        unsigned long long t0 = PortMapLoad_Clock();
+        int hold;
+
+        sPortSyncChunk = chunk;
+        sPortSyncCall = sPortTerrainCall = sPortPropCall = 0;
+        FieldChunk_LoadFullSync(chunk);
+        sPortSyncChunk = NULL;
+        hold = PortMapLoad_DsCalls(chunk->loader.totalRawLength, chunk->streamerBufSize) - 1;
+        chunk->terrainDone = chunk->loader.terrainLoadDone;
+        chunk->terrainHold = hold;
+        chunk->propHold = 0;
+        if (sPortPropCall != 0) {
+            chunk->propHold = hold + (sPortTerrainCall != 0 && sPortPropCall > sPortTerrainCall
+                                          ? sPortPropCall - sPortTerrainCall : 0);
+        }
+        if (sync == 1) {
+            chunk->loader.terrainLoadDone = FALSE;
+        }
+        PortMapLoad_LogLoad5(OS_GetVBlankCount(), chunk->reqLoadDatID, chunk->loader.totalRawLength, hold + 1,
+                             chunk->vtable[chunk->vtableIndex].magic, chunk->propHold != 0 ? chunk->propHold + 1 : 0, t0);
+        PortMapLoad_LogBuffer("gen5", chunk->bufferSize);
+        return;
+    }
+#endif
     if (chunk->loader.state != 0 && chunk->vtable[chunk->vtableIndex].loaderUpdate != NULL) {
+#ifdef SDK_PORT
+        if (chunk == sPortSyncChunk) {
+            sPortSyncCall++;
+        }
+#endif
         chunk->vtable[chunk->vtableIndex].loaderUpdate(chunk, chunk->context);
+#ifdef SDK_PORT
+        if (chunk == sPortSyncChunk && sPortTerrainCall == 0 && chunk->loader.terrainLoadDone) {
+            sPortTerrainCall = sPortSyncCall;
+        }
+#endif
     }
 }
 
@@ -186,6 +279,10 @@ void FieldChunk_ChangeDatID(FieldChunk *chunk, u32 datID) {
         i++;
     }
     chunk->vtableIndex = i;
+#ifdef SDK_PORT
+    chunk->terrainHold = 0;   // the DS drops a read still running here: a hold ends, held props are never linked
+    chunk->propHold = 0;
+#endif
     chunk->loader.state = 1;
 }
 
@@ -264,6 +361,10 @@ void FieldChunk_ResetStreamer(FieldChunk *chunk) {
     chunk->loader.unk18 = 0;
     chunk->loader.unk1c = 0;
     chunk->loader.terrainLoadDone = 0;
+#ifdef SDK_PORT
+    chunk->terrainHold = 0;
+    chunk->propHold = 0;
+#endif
 }
 
 void FieldChunk_BeginLoad(FieldChunk *chunk, u32 datID) {
@@ -358,6 +459,14 @@ void FieldChunk_RenderProps(FieldChunk *chunk, void *camera) {
 }
 
 BOOL FieldChunk_IsTerrainReady(FieldChunk *chunk) {
+#ifdef SDK_PORT
+    // BWPORT_MAPLOAD_CHECK: a read of a block the DS is still reading ("held": unready, as there; SYNC=2 "early": ready,
+    // which the DS was not; SYNC=0 "loading": the DS's own stream)
+    if (chunk->terrainHold != 0 || (!chunk->loader.terrainLoadDone && chunk->loader.state != 0)) {
+        PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "ready", chunk->reqLoadDatID, -1, -1,
+                            chunk->terrainHold == 0 ? 2 : chunk->loader.terrainLoadDone ? 1 : 0);
+    }
+#endif
     if (chunk->loader.terrainLoadDone == FALSE || chunk->vtable[chunk->vtableIndex].getTerrain == NULL) {
         return FALSE;
     }
@@ -370,6 +479,12 @@ void FieldChunk_GetTerrain(MapTerrainSamplerOutput *out, FieldChunk *chunk, cons
     void (*getTerrain)(MapTerrainSamplerOutput *, const void *, const VecFx32 *, fx32, fx32);
 
     out->layerCount = 0;
+#ifdef SDK_PORT
+    if (chunk->terrainHold != 0 || (!chunk->loader.terrainLoadDone && chunk->loader.state != 0)) {
+        PortMapLoad_LogHeld("gen5", OS_GetVBlankCount(), "terrain", chunk->reqLoadDatID, pos->x >> 16, pos->z >> 16,
+                            chunk->terrainHold == 0 ? 2 : chunk->loader.terrainLoadDone ? 1 : 0);
+    }
+#endif
     if (chunk->loader.terrainLoadDone) {
         y = chunk->worldPos.y;
         VEC_Subtract(pos, &chunk->worldPos, &local);

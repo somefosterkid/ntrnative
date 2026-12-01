@@ -20,9 +20,9 @@ s32 ov112_021F1288(void *);
 void ov112_021F179C(Ov112SpriteApp *work);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov112_021F196C(void *);
+void ov112_021F196C(Ov112SpriteApp *);
 #else
-s32 ov112_021F196C(void *);
+s32 ov112_021F196C(Ov112SpriteApp *);
 #endif
 
 void ov112_021F2EB0(void *);

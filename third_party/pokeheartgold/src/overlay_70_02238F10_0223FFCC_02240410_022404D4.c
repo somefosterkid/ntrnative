@@ -232,10 +232,10 @@ void ov70_022404D4(GTSApplicationState *appState) {
 void ov70_02240500(GTSApplicationState *arg0, Pokemon *arg1);
 
 void ov70_02240500(GTSApplicationState *arg0, Pokemon *mon) {
-    GameStats_AddScore(*(GameStats **)((u8 *)arg0->playerData + 0x28), 0x18);
-    GameStats_Inc(*(GameStats **)((u8 *)arg0->playerData + 0x28), 0x19);
+    GameStats_AddScore(arg0->playerData->records, 0x18);
+    GameStats_Inc(arg0->playerData->records, 0x19);
     if (gGameLanguage != GetMonData(mon, 0xC, NULL)) {
-        Pokewalker_UnlockCourse(Save_Pokewalker_Get(*(SaveData **)((u8 *)arg0->playerData + 0x20)), 0x14);
+        Pokewalker_UnlockCourse(Save_Pokewalker_Get(arg0->playerData->saveData), 0x14);
     }
 }
 
@@ -253,7 +253,7 @@ s32 ov70_02240540(GTSApplicationState *arg0);
 
 s32 ov70_02240540(GTSApplicationState *arg0) {
     ov70_02240A7C(arg0, &arg0->receivedListing, sub_0202DBA0(*(void **)arg0->playerData), arg0->receivedListing.exchangedFromRemote);
-    ov70_02240CE4(*(void **)((u8 *)arg0->playerData + 0x18), &arg0->receivedListing);
+    ov70_02240CE4(arg0->playerData->wiFiHistory, &arg0->receivedListing);
     ov70_02240500(arg0, &arg0->receivedListing.pokemon);
     sub_0202DB5C(*(void **)(arg0->playerData), 0);
     arg0->currentScreenInstruction = 0x1E;

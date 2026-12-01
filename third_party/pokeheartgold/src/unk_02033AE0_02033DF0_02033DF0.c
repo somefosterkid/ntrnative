@@ -64,7 +64,11 @@ s32 sub_02033DF0(CommQueueMan *param0, s32 cmd, u8 *data, s32 size, s32 param4, 
         }
         sub_02033AF0(var_r5->unk_14, sp4, var_r6, 0x109);
         sub_02033C28(var_r5->unk_14);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+        var_r4->unk_0F_1 = 1; // DS byte 0xF |= 2 (the host struct has 8-byte pointers before it)
+#else
         *(u8 *)((u8 *)var_r4 + 0xF) = (u8)(2 | *(u8 *)((u8 *)var_r4 + 0xF));
+#endif
         goto block_10;
     }
 block_10:

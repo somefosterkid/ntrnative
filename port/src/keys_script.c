@@ -14,6 +14,7 @@
 // "stylus:X,Y@f1700[-f1800]" the DS touch screen's own pixel (0..255, 0..191) for 6 frames (or to the second frame) through
 // libntr's bwport_touch_force (libntr-touchforce.patch): no window or touch layout, so it works in any desktop run (a
 // tap: finger is a window point, which the desktop build's mouse-driven touch screen does not take), and
+// "stylus:X0,Y0,X1,Y1@f1700-f1800" the same pixel pointer dragged from the first point to the second, and
 // "drag:X0,Y0,X1,Y1@f1700-f1800" a finger moving from the first point to the second over that time. They are pushed as SDL
 // finger events (a finger id of its own each), as the screen would send them: they work wherever the touch layout does.
 // On Apple systems they are pushed on the main thread's queue (libntr-ios-inputprio.patch): they reach the game as UIKit's touches
@@ -81,6 +82,9 @@ static void ParseTouch(const char *tok) {
         return;
     }
     n = sscanf(colon + 1, "%f,%f,%f,%f", &v[0], &v[1], &v[2], &v[3]);
+    if (ds && n >= 4) {   // stylus:X0,Y0,X1,Y1@FROM-TO: a stylus drag in DS pixels (the Pokeathlon team select)
+        drag = 1;
+    }
     if (n < (drag ? 4 : 2)) {
         fprintf(stderr, "bwport: BWPORT_KEYS: %s: positions missing\n", tok);
         return;

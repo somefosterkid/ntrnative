@@ -62,8 +62,9 @@ if [ -n "$SAVE" ]; then
     [ -f "$src" ] || { echo "win_play: no save $src"; exit 2; }
     cp "$src" "$RUN/$FOLDER/save.bin"
 fi
-export BWPORT_GAME=$CODE BWPORT_KEYS="$KEYS" BWPORT_FRAMESKIP=4 BWPORT_FPSLOG=1 BWPORT_MUSICNORMAL=off \
-       BWPORT_BENCH_CLOCK=2026-10-29T12:00:00 BWPORT_BENCH_SEED=100 \
+# the pinned clock and seed, and the play's own `env` line (tools/play_pin.py: the one rule; the caller's environment wins)
+eval "$(cd "$REPO" && python3 tools/play_pin.py "$PLAYF")"
+export BWPORT_GAME=$CODE BWPORT_KEYS="$KEYS" BWPORT_FRAMESKIP=4 BWPORT_FPSLOG=1 \
        BWPORT_CFGSCRIPT="f1:ff=1;f$END:shot=wfinal;f$((END + 8)):quit=1"
 unset BWPORT_LCTEST BWPORT_SKIPMENU
 echo "win_play: $GAME $NAME (from ${SAVE:-boot}), ends at f$END, kill after $SECS s, in $OUT"

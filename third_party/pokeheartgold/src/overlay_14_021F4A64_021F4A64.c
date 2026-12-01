@@ -1,6 +1,4 @@
 #include "global.h"
-#include "overlay_14_box2_sys_work.h"
-#include "overlay_14_box2_app_work.h"
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 
@@ -16,15 +14,10 @@ struct BagSave;
 
 struct BmpWin;
 
-struct Box2AppWork;
 
-struct Box2ButtonAnm;
 
-struct Box2FontOam;
 
-struct Box2IrqWork;
 
-struct Box2SysWork;
 
 struct BoxPkm;
 
@@ -116,11 +109,8 @@ typedef struct BGWinFrame BGWinFrame;
 
 typedef struct CursorMove CursorMove;
 
-typedef struct Box2FontOam Box2FontOam;
 
-typedef struct Box2IrqWork Box2IrqWork;
 
-typedef struct Box2ButtonAnm Box2ButtonAnm;
 
 typedef u16 HeapID;
 
@@ -164,23 +154,6 @@ typedef struct ClActUnit ClActUnit;
 
 typedef struct ClActor ClActor;
 
-typedef struct {
-    GameData *gameData;
-    BoxSaveAccessor *boxes;
-    PokeParty *party;
-    BagSave *bag;
-    PlayerInfo *playerInfo;
-    u32 unk14;
-    TrainerDataSave *trainerData;
-    u32 unk1C;
-
-    u8 *unk20;
-    u32 mode;
-    u16 unk28;
-
-    u8 tray;
-    u8 position;
-} Box2Param;
 
 typedef struct PrintQueue PrintQueue;
 
@@ -195,33 +168,9 @@ typedef struct {
     u32 type;
 } AppTaskMenuItem;
 
-struct Box2FontOam {
-    void *oam;
-    GFLBitmap *bitmap;
-};
 
-typedef BOOL (*Box2VFunc)(Box2SysWork *syswk);
 
-struct Box2IrqWork {
-    Box2VFunc func;
-    Box2VFunc freq;
-    void *work;
-    u16 seq;
-    u16 cnt;
-};
 
-struct Box2ButtonAnm {
-    u8 mode : 1;
-    u8 id : 7;
-    u8 pal1 : 4;
-    u8 pal2 : 4;
-    u8 seq;
-    u8 cnt;
-    u8 px;
-    u8 py;
-    u8 sx;
-    u8 sy;
-};
 
 void *PML_PersonalLoad(u32 species, s16 form, HeapID heapId);
 

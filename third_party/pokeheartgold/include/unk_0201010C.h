@@ -5,7 +5,6 @@
 
 BOOL FadeFunc_00(void *arg0);
 
-void sub_02010FEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 struct ScreenFade;
 struct UnkStruct_02011738;

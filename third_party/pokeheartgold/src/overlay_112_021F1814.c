@@ -12,7 +12,7 @@ extern u8 ov112_021FF4C0;
 void ov112_021F1814(Ov112SpriteApp *arg0);
 
 extern s32 ov112_021FF9B8;
-void ov112_021F194C(s32 arg0, u32 arg1);
+void ov112_021F194C(Ov112SpriteApp *arg0, u32 arg1);
 
 void ov112_021F1814(Ov112SpriteApp *arg0) {
     s32 v0;
@@ -62,7 +62,7 @@ void ov112_021F1904(Ov112SpriteApp *arg0, u32 arg1, s32 arg2) {
     GfGfxLoader_LoadScrnDataFromOpenNarc(arg0->narc, v0 + 3, arg0->bgConfig, GF_BG_LYR_SUB_0_F, 0U, 0U, 1, arg0->heapID);
 }
 
-void ov112_021F194C(s32 arg0, u32 arg1) {
+void ov112_021F194C(Ov112SpriteApp *arg0, u32 arg1) {
     if (arg1 >= 8U) {
         GF_AssertFail();
     }

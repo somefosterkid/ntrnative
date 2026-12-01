@@ -3,13 +3,13 @@
 
 s32 sub_02033BE4(void *);
 
-void sub_02037190(void);
+s32 sub_02037190(void);
 
 void sub_02034170(int param0, int param1, int param2, void *param3);
 void sub_020371A8(int netId, int command, int param2, void *param3, CommRecvPackage *param4);
 
-void sub_02037190(void) {
-    sub_02033BE4(&_021D4140.sCommunicationSystem->sendRing);
+s32 sub_02037190(void) {
+    return sub_02033BE4(&_021D4140.sCommunicationSystem->sendRing);
 }
 
 void sub_020371A8(int netId, int command, int param2, void *param3, CommRecvPackage *param4) {

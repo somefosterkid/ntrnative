@@ -25,7 +25,7 @@ typedef struct {
 void ov41_0224A264(UnkStruct_ov21_021DDEC8 *param0);
 void ov41_0224A270(UnkStruct_ov21_021DDEC8 *param0);
 
-void *ov41_0224A258(void *);
+void ov41_0224A258(void *);
 void ov41_0224A60C(u32 index, u32 event, void *arg);
 s32 ov41_0224A6C4(void *, s32, void *, s32, s32, s32, s32);
 s32 ov41_0224A734(void *, s32, void *, UnkStruct_02013534 *, void *, s32, s32, s32, s32);

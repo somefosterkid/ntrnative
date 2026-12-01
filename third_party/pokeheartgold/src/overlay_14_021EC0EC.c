@@ -67,7 +67,7 @@ s32 ov14_021EC13C(void *arg0) {
     return 6;
 }
 
-void ov14_021EC150(void *arg0) {
+int ov14_021EC150(void *arg0) {
     s32 *v0;
 
     ov14_021E6100(arg0, ((UnkStruct_ov14_boxapp *)arg0)->unk1F, ((UnkStruct_ov14_boxapp *)arg0)->unk21);
@@ -99,7 +99,7 @@ void ov14_021EC150(void *arg0) {
         ov14_021F3488(arg0, 2, 0);
         v0 = &ov14_021E9194;
     }
-    ov14_021F0234(arg0, v0, *((s32 *)&((UnkStruct_ov14_boxapp *)arg0)->unk30));
+    return ov14_021F0234(arg0, v0, *((s32 *)&((UnkStruct_ov14_boxapp *)arg0)->unk30));
 }
 
 s32 ov14_021EC23C(void *arg0) {

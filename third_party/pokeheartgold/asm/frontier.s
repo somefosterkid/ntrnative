@@ -19,6 +19,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public gOverlayTemplate_Frontier
 gOverlayTemplate_Frontier:

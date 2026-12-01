@@ -1,20 +1,12 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
+#include "overlay_102_easy_chat_key_table.h"
 
 #include "sys_task.h"
 #include "sys_task_api.h"
 #include "error_handling.h"
 #include "pm_string.h"
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    SysTask *unk_1C;
-} UnkStruct_ov20_021D4FF0;
 
 SysTask *ov102_021E93D4(SysTaskFunc param0, void *param1, int param2);
 
@@ -26,18 +18,6 @@ BOOL ov102_021EC450(UnkStruct_ov20_021D4FF0 *param0);
 
 s32 ov102_021EC4A4(void);
 
-typedef u16 charcode_t;
-extern const struct {
-    charcode_t charcode;
-    u8 x;
-    u8 y;
-    u8 up;
-    u8 down;
-    u8 left;
-    u8 right;
-    u8 top;
-    u8 bottom;
-} ov102_021EC820[27];
 void ov102_021EC4A8(u32 index, String *out);
 void ov102_021EC4CC(u32 index, u32 *outX, u32 *outY);
 int ov102_021EC4F8(u32 index);

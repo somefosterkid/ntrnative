@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "bg_window.h"
 #include "heap.h"
@@ -11,7 +12,7 @@
 
 u32 *ov102_021E8F68(struct EasyChatApp *app);
 
-EasyChatSentenceView *ov102_021EA314(struct UnkStruct_ov20_021D2128_t *parent, struct EasyChatApp *app, struct EasyChatWordList *wordList) {
+EasyChatSentenceView *ov102_021EA314(struct Ov102App_021E937C *parent, struct EasyChatApp *app, struct EasyChatWordList *wordList) {
     EasyChatSentenceView *view;
 
     view = Heap_Alloc(HEAP_ID_35, sizeof(EasyChatSentenceView));

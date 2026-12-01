@@ -1,4 +1,5 @@
 #include "global.h"
+#include "linear_interpolation_task.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -844,18 +845,11 @@ typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
 typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 typedef struct BerryPatchManager BerryPatchManager;
 typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-} UnkStruct_ov5_021F02B8;
-typedef struct {
-    UnkStruct_ov5_021F02B8 unk_00;
+    LinearInterpolationTaskS32 unk_00;
     BOOL unk_14;
 } UnkStruct_ov5_021F013C;
 void ov01_021FC14C(BgConfig *param0);
-void ov01_021FC1A4(UnkStruct_ov5_021F02B8 *param0, int param1, int param2, int param3);
+void ov01_021FC1A4(LinearInterpolationTaskS32 *task, fx32 start, fx32 end, int numSteps);
 
 void ov01_021FC0A8(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
 

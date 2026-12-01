@@ -20,13 +20,6 @@ struct SysTask;
 
 struct TouchHitboxController;
 
-typedef struct CharTransferAllocation {
-    u32 size;
-    u32 offset;
-    u16 vramType;
-    u16 atEnd;
-} CharTransferAllocation;
-
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
 SpriteSystem *SpriteSystem_Alloc(enum HeapID heapID);
@@ -39,23 +32,6 @@ BOOL SpriteSystem_InitSprites(SpriteSystem *spriteSys, SpriteManager *spriteMan,
 
 BOOL SpriteSystem_InitManagerWithCapacities(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteResourceCountsListUnion *capacities);
 
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
-
-typedef struct TouchHitboxController TouchHitboxController;
 
 void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 

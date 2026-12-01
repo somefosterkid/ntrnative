@@ -61,7 +61,7 @@ struct SysTaskQueue;
 
 struct SysInfo;
 
-struct WifiBattleTowerAppState;
+struct NintendoWfcConnect;
 
 struct WifiBattleTowerDownloadBuffer;
 
@@ -202,72 +202,69 @@ enum WifiBattleTowerState {
     BT_STATE_DWC_ERROR_ACK,
 };
 
-typedef struct WifiBattleTowerAppState {
+typedef struct NintendoWfcConnect {
     UnkStruct_0206BC70 *args;
     BgConfig *bgConfig;
-    int unk_08;
-    int unk_0C;
-    int screenMode;
-    int exitMode;
-    int unused_18;
+    u8 padding_0008[8];
+    int screen;
+    int nextScreen;
+    int unk_0018;
     enum WifiBattleTowerState state;
     enum WifiBattleTowerState nextState;
-    void *dwcHeapBuffer;
-    NNSFndHeapHandle dwcHeap;
+    void *heapMem;
+    NNSFndHeapHandle expHeap;
     DWCInetControl inetControl;
-    int playerRank;
-    int selectedRank;
-    int matchCount;
-    int selectedOpponentIdx;
-    WifiBattleTowerDownloadBuffer downloadBuffer;
-    WifiPlayerProfile wifiPlayerProfile;
-    u16 unk_BB8;
-    u16 unk_BBA;
-    u16 unk_BBC;
-    u16 unk_BBE;
-    BoxPokemon *unk_BC0;
-    int unk_BC4;
-    int unk_BC8;
-    MessageFormat *stringTemplate;
-    MsgData *msgLoader1;
-    MsgData *msgLoader2;
-    MsgData *msgLoader3;
+    u32 ownRank;
+    u32 rank;
+    int roomCount;
+    u32 room;
+    struct { struct { u8 team[168]; u16 name[16]; u8 useDefaultName : 1; u8 gender : 1; u8 pad : 6; u8 trainerClass; u8 messages[24]; u16 score; } trainers[7]; struct { u16 name[8]; u8 padding_10[2]; u8 country; u8 region; u8 padding_14[4]; u8 greeting[8]; u8 useDefaultName : 1; u8 gender : 1; u8 unk_20_2 : 6; u8 unk_21; } leaders[30]; } downloadBuffer;
+    struct { u8 team[168]; u16 *playerName; u8 unkAC[12]; u8 gameVersion; u8 gameLanguage; u8 playerCountry; u8 playerRegion; u32 trainerId; u8 unkC0[8]; u8 unkC8_0 : 1; u8 playerGender : 1; u8 unkC8_2 : 6; u8 trainerClass; u8 towerMessages[24]; u16 unkE2; } uploadRecord;
+    u8 padding_0BBC[20];
+    MessageFormat *msgFormat;
+    MsgData *msgDataTower;
+    MsgData *msgDataWfc;
+    MsgData *msgDataError;
     String *msgString;
     String *titleString;
-    String *opponentIdxString;
+    String *roomString;
     String *rankString;
     String *errorString;
-    int textPrinterID;
+    u32 textPrinterId;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
-    SpriteResource *spriteResource[3][4];
-    SpriteResourcesHeader arrowSpriteHeader;
-    SpriteResourcesHeader unk_DE8;
-    SpriteResourcesHeader unk_E0C;
-    Sprite *selectionArrows[2];
+    SpriteResourceCollection *resMan[4];
+    SpriteResource *resObjs[3][4];
+    struct SpriteResourcesHeader spriteHeaders[3];
+    u8 padding_0DD0[36];
+    struct Sprite *sprites[9];
     Window msgWindow;
     Window rankWindow;
-    Window opponentWindow;
+    Window roomWindow;
     Window titleWindow;
-    Window popupWindow;
-    Window unk_E88[3];
-    Window unk_EB8[11];
-    Menu *yesNoMenu;
-    void *waitDial;
-    u8 unk_F10[64];
+    Window errorWindow;
+    u8 padding_0E68[228];
+    struct WaitingIcon *waitingIcon;
     int dwcError;
-    int dwcErrorDetail;
+    int dwcErrorCode;
     int dwcErrorType;
-    int asyncResult;
-    int waitTimer;
-    WorldExchangeTrainer weTrainer;
-    WorldExchangeTrainerError weTrainerErr;
-    s16 subStep;
+    int httpResult;
+    int messageTimer;
+    struct { u8 version; u8 language; u8 country; u8 region; u32 otId; u16 name[8]; u32 unk18; u8 macAddress[8]; char wiiAddress[51]; u8 unk57[5]; u32 wiiNotificationsEnabled; u16 registrationCodePrefix; u16 registrationCode; } profile;
+    WorldExchangeTrainerError profileResponse;
+    s16 subState;
     s16 subTimer;
     int timeoutCounter;
-    UnkStruct_ov61_0222C3B0 unk_FF8;
-} WifiBattleTowerAppState;
+    struct { SysTask *task; BOOL active; u16 basePltt[64]; u16 cyclePltt[336]; s16 index; s8 direction; u8 tick; u32 screens; } paletteCycle;
+    struct YesNoPrompt *yesNoPrompt;
+    struct { u8 unk_0; u8 maxValue; s8 value; u8 cursor; s16 digitPos; u8 state; u8 nextState; s8 digits[3]; u8 unk_B; } numberInput;
+    Window numberInputWindow;
+    struct Window buttonWindows[3];
+    struct { u8 isBgRect; u8 state; u8 target; u8 timer; u8 width; u8 height; u8 x; u8 y; u16 pressedPltt; u16 normalPltt; } buttonFlash;
+    u16 padColumn[2];
+    u32 twoDigits;
+    struct { BgConfig *bgConfig; Sprite *cursorSprite; Window yesWindow; Window noWindow; enum HeapID heapID; u8 initialChoice; u8 state; u8 bgPltt; u8 bgLayer; u8 fontPltt; u8 baseTile; u8 textBgLayer; u8 choice; int cursorOffsetY; } yesNoMenu;
+} NintendoWfcConnect;
 
 enum WifiBattleTowerLoopState {
     BT_LOOP_STATE_WAIT_FOR_WIRELESS_DRIVER,
@@ -278,11 +275,11 @@ enum WifiBattleTowerLoopState {
     BT_LOOP_STATE_EXIT,
 };
 
-void ov72_0223A444(WifiBattleTowerAppState *appState);
+void ov72_0223A444(NintendoWfcConnect *appState);
 
-int ov72_02239220(WifiBattleTowerAppState *appState);
+int ov72_02239220(NintendoWfcConnect *appState);
 
-int ov72_02239220(WifiBattleTowerAppState *appState) {
+int ov72_02239220(NintendoWfcConnect *appState) {
     DWC_ProcessInet();
 
     if (DWC_CheckInet()) {
@@ -296,7 +293,7 @@ int ov72_02239220(WifiBattleTowerAppState *appState) {
             err = DWC_GetLastError(&errDetail);
 
             appState->dwcError = err;
-            appState->dwcErrorDetail = errDetail;
+            appState->dwcErrorCode = errDetail;
         }
             DWC_ClearError();
             DWC_CleanupInet();
@@ -319,7 +316,7 @@ int ov72_02239220(WifiBattleTowerAppState *appState) {
 
             ov72_0223A444(appState);
             appState->state = BT_STATE_SHOW_ERROR;
-            appState->asyncResult = -2;
+            appState->httpResult = -2;
         } break;
         case DWC_CONNECTINET_STATE_CONNECTED: {
             DWCApInfo unused;

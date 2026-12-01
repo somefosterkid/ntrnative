@@ -16,8 +16,8 @@ s32 ov103_021ED8D0(void *arg0);
 struct MapObject;
 struct ObjectEventGfxRenderDetailsEntry;
 typedef struct MapObject MapObject;
-void ov103_021EDA84(MapObject *mapObj, int param1);
-void ov103_021ED930(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
+u32 ov103_021EDA84(MapObject *mapObj, int param1);
+s32 ov103_021ED930(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 
 s32 ov103_021ED8D0(void *arg0) {
     if (ov103_021EEB04() == 1) {
@@ -42,6 +42,6 @@ s32 ov103_021ED8F8(MailBoxWork *work) {
     return 9;
 }
 
-void ov103_021ED930(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
-    ov103_021EDA84(mapObj, 0);
+s32 ov103_021ED930(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
+    return ov103_021EDA84(mapObj, 0);
 }

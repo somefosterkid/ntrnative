@@ -1,4 +1,6 @@
+#include "map_matrix.h"
 #include "global.h"
+#include "save_layout.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -7,6 +9,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
 #include "quadratic_interpolation_task.h"
+#include "overlay_80_frontier_opponent.h"
 
 struct OverlayManager;
 
@@ -1134,7 +1137,6 @@ typedef struct SaveDataState {
     volatile BOOL locked;
 } SaveDataState;
 
-typedef struct SaveData SaveData;
 
 typedef struct BagItem {
     u16 item;
@@ -1770,7 +1772,7 @@ typedef struct PokemonDataBlockC {
     u8 unused;
     u8 originGame;
 
-    u64 ribbonsDS2;
+    u64_a4 ribbonsDS2;
 } PokemonDataBlockC;
 
 typedef struct PokemonDataBlockD {
@@ -1841,6 +1843,7 @@ typedef struct PokepicTemplate {
     u16 spindaSpots;
 
     u8 dummy;
+    u8 filler_9[3];
 
     u32 personality;
 } PokepicTemplate;
@@ -1928,8 +1931,8 @@ typedef struct SpriteResource {
 typedef struct SpriteResourceCollection {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
-    void *capacity;
-    void *count;
+    int capacity;
+    int count;
     GfGfxResType type;
 } SpriteResourceCollection;
 
@@ -2203,68 +2206,8 @@ typedef struct MessageFormat {
     String *templateBuf;
 } MessageFormat;
 
-typedef struct FrontierTrainer {
-    u32 trainerID;
-    u16 trainerType;
-    u16 objectID;
-    u16 trainerName[7 + 1];
-    u16 introMsg[4];
-    u16 winMsg[4];
-    u16 loseMsg[4];
-} FrontierTrainer;
 
-typedef struct FrontierPokemon {
-    struct {
-        u16 species : 11;
-        u16 form : 5;
-    };
-    u16 item;
-    u16 moves[4];
-    u32 otID;
-    u32 personality;
-    union {
-        struct {
-            u32 hpIV : 5;
-            u32 atkIV : 5;
-            u32 defIV : 5;
-            u32 speedIV : 5;
-            u32 spAtkIV : 5;
-            u32 spDefIV : 5;
-            u32 setSpeciesAsNickname : 1;
-            u32 : 1;
-        };
-        u32 combinedIVs;
-    };
-    union {
-        struct {
-            u8 hpEV;
-            u8 atkEV;
-            u8 defEV;
-            u8 speedEV;
-            u8 spAtkEV;
-            u8 spDefEV;
-        };
-        u8 evList[STAT_MAX];
-    };
-    union {
-        struct {
-            u8 move0PPUps : 2;
-            u8 move1PPUps : 2;
-            u8 move2PPUps : 2;
-            u8 move3PPUps : 2;
-        };
-        u8 combinedPPUps;
-    };
-    u8 language;
-    u8 ability;
-    u8 friendship;
-    u16 nickname[10 + 1];
-} FrontierPokemon;
 
-typedef struct FrontierOpponent {
-    FrontierTrainer trainer;
-    FrontierPokemon pokemon[4];
-} FrontierOpponent;
 
 typedef struct WifiBattleTowerRecord {
     u16 battlePoints;
@@ -2799,52 +2742,7 @@ struct TradeRoom {
     int connectionTimeoutFrames;
 };
 
-typedef struct MapPropAnimation {
-    NNSG3dAnmObj *animationObj;
-    BOOL loaded;
-    int currentLoop;
-    int animeArchiveID;
-    BOOL paused;
-    void *animationFile;
-    int loopCount;
-    BOOL looping;
-    BOOL reversed;
-    int pastoriaGymButtonGroup;
-} MapPropAnimation;
-
-typedef struct BicycleSlopeAnimation {
-    BOOL loaded;
-    NNSG3dRenderObj *renderObj;
-    MapPropAnimation *animation;
-    int animeArchiveID;
-} BicycleSlopeAnimation;
-
-typedef struct MapPropAnimationManager {
-    NNSFndAllocator allocator;
-    MapPropAnimation animations[16];
-    BicycleSlopeAnimation bicycleSlopeAnimations[2];
-    NARC *animeNARC;
-    NARC *animeListNARC;
-} MapPropAnimationManager;
-
-typedef struct MapPropOneShotAnimationList {
-    MapPropAnimation *list[4];
-    int count;
-} MapPropOneShotAnimationList;
-
-typedef struct MapPropOneShotAnimation {
-    MapPropOneShotAnimationList animations;
-    NNSG3dRenderObj *mapPropRenderObjs[6];
-    MapPropAnimation *currentAnimation;
-    int mapPropModelID;
-    u8 tag;
-    u8 unk35;
-    u16 unk36;
-} MapPropOneShotAnimation;
-
-typedef struct MapPropOneShotAnimationManager {
-    struct MapPropOneShotAnimation items[16];
-} MapPropOneShotAnimationManager;
+typedef struct MapPropAnimationManager MapPropAnimationManager;
 
 typedef struct MapPropMaterialShapeIDsLocator {
     u16 idsCount;
@@ -3125,22 +3023,6 @@ typedef struct MapHeaderData {
     u32 initScripts[64];
     WildEncounters wildEncounters;
 } MapHeaderData;
-
-typedef struct MapMatrixData {
-    u8 height;
-    u8 width;
-    u16 mapHeaderIDs[(30 * 30)];
-    u8 altitudes[(30 * 30)];
-    u16 landDataIDs[(30 * 30)];
-    char modelNamePrefix[16];
-} MapMatrixData;
-
-typedef struct MapMatrix {
-    u8 width;
-    u8 height;
-    u8 matrixID;
-    MapMatrixData data;
-} MapMatrix;
 
 typedef struct PlayerData {
     u16 cyclingGear;

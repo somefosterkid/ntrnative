@@ -10,7 +10,7 @@
 
 void ov59_0223C380(void *, void *);
 
-void ov59_0223C3AC(void *);
+void ov59_0223C3AC(UnkStruct_ov59_0223C5B0 *);
 
 extern const u32 ov59_0223C94C[];
 

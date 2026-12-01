@@ -11,82 +11,15 @@
 #include "sprite_system.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "unk_02013534.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct TextOBJ;
 struct FrontierBrainEncounterEffectAnimations;
 struct PaletteData;
 struct SpriteManager;
 struct SpriteSystem;
-typedef struct FrontierBrainBannerAnimation {
-    s32 top;
-    s32 bottom;
-    u8 isFinished;
-    u8 state;
-    u8 left0;
-    u8 top0;
-    u8 right0;
-    u8 bottom0;
-    u8 left1;
-    u8 top1;
-    u8 right1;
-    u8 bottom1;
-} FrontierBrainBannerAnimation;
-typedef struct FrontierBrainMugshotSlideInManager {
-    int xOffset;
-    int state;
-} FrontierBrainMugshotSlideInManager;
-typedef struct FrontierBrainEncounterEffectAnimations FrontierBrainEncounterEffectAnimations;
-typedef struct FrontierBrainEncounterEffect {
-    int state;
-    int unused[2];
-    FrontierBrainEncounterEffectAnimations *anims;
-    BgConfig *bgConfig;
-    SpriteSystem *spriteSys;
-    SpriteManager *spriteMan;
-    PaletteData *currentBannerPalette;
-    u16 *effectIsFinished;
-    NARC *narc;
-    s16 xAnchor;
-    s16 yAnchor;
-    u8 facility;
-    UnkStruct_02012744 *unk_30;
-    SysTask *vBlankCallback;
-    int bannerPaletteTimer;
-    int bannerPaletteIdx;
-    u16 allPalettes[8 * (16)];
-    SysTask *bannerPaletteTask;
-    FrontierBrainBannerAnimation bannerAnim;
-    FrontierBrainMugshotSlideInManager mugshotSlideIn;
-    int mugshotPlttOffset;
-    u32 plttOffsets;
-} FrontierBrainEncounterEffect;
 void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
 void ManagedSprite_SetPositionXYWithSubscreenOffset(ManagedSprite *managedSprite, s16 x, s16 y, fx32 offset);
-typedef struct LinearInterpolationTaskFX32 {
-    fx32 currentValue;
-    fx32 startValue;
-    fx32 delta;
-    int currentStep;
-    int numSteps;
-} LinearInterpolationTaskFX32;
-typedef struct FrontierBrainNameObject {
-    TextOBJ *fontOAM;
-    UnkStruct_02021AC8 charTransferAllocation;
-    u16 width;
-} FrontierBrainNameObject;
-typedef struct FrontierBrainVsSpriteAnimation {
-    s16 taskStartDelay;
-    s16 tasksStarted;
-    ManagedSprite *vsSprites[4];
-    LinearInterpolationTaskFX32 tasks[4];
-} FrontierBrainVsSpriteAnimation;
-struct FrontierBrainEncounterEffectAnimations {
-    LinearInterpolationTaskFX32 unused;
-    FrontierBrainVsSpriteAnimation vsSpriteAnimation;
-    s32 stateDelay;
-    FrontierBrainNameObject brainName;
-    ManagedSprite *mugshotSprite;
-};
 
 void ov80_0223AA80(FrontierBrainEncounterEffect *encEffect, BOOL isClosing);
 BOOL ov80_0223AB94(FrontierBrainEncounterEffect *encEffect, FrontierBrainEncounterEffectAnimations *anims, FrontierBrainMugshotSlideInManager *mugshotSlideIn);

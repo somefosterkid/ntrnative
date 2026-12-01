@@ -39,6 +39,21 @@ def tests():
         ok &= check("placeholder: zeros and the listed pointers",
                     ph.splitlines()[-3:] == ["    { 0, NULL },", "    { 0, func_a },", "    { 0, &data_b },"])
 
+    with tempfile.TemporaryDirectory() as d:   # fnv: a version with a line but no rows file is an error, the file stays as it was
+        keep = (pa.FNV_FILE, pa.rows)
+        pa.FNV_FILE = Path(d) / "fnv.tsv"
+        text = "# h\nw_us\tIRAO\t0123456789abcdef\t00000000000000ff\n"
+        pa.FNV_FILE.write_text(text)
+        pa.rows = lambda version: []
+        try:
+            pa.write_fnv(Path(d))
+            msg = None
+        except SystemExit as e:
+            msg = str(e.code)
+        pa.FNV_FILE, pa.rows = keep
+        ok &= check("fnv: missing config with a line in the file: refuses naming version_config.py, file untouched",
+                    msg is not None and "version_config.py w_us" in msg and (Path(d) / "fnv.tsv").read_text() == text)
+
     out, found = rewritten('static const u16 tab[] ATTRIBUTE_ALIGN(4) = {\n#include "asset/a.inc"\n};\n')
     ok &= check("static table with an alignment: const dropped, alignment kept",
                 "static  u16 tab [] ATTRIBUTE_ALIGN(4)  __attribute__" in out and found[0][:2] == ("a", "tab"))

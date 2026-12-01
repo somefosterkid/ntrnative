@@ -1,12 +1,12 @@
 #include "global.h"
 
-u8 ov112_021E98F8(void *, s32, s32);
+u8 ov112_021E98F8(const void *, s32, s32);
 
-s32 ov112_021E9998(u8 *, u8 *, s32, s32, s32);
+s32 ov112_021E9998(u8 *, const u8 *, s32, s32, s32);
 
-void ov112_021E9A30(u8 *arg0, u8 *arg1, s32 arg2);
+void ov112_021E9A30(u8 *arg0, const u8 *arg1, s32 arg2);
 
-void ov112_021E9A30(u8 *arg0, u8 *arg1, s32 arg2) {
+void ov112_021E9A30(u8 *arg0, const u8 *arg1, s32 arg2) {
     s32 v0;
     s32 v1;
 

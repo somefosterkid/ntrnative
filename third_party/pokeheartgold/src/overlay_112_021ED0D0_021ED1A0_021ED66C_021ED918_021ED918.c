@@ -20,7 +20,7 @@ void ov112_021EA7D0(Ov112PokewalkerApp *);
 
 void ov112_021ED314(s32);
 
-void ov112_021ED530(Ov112PokewalkerApp *, s32);
+void ov112_021ED530(void *);
 
 u32 ov112_021ED918(Ov112PokewalkerApp *param_1) {
     s32 iVar1;
@@ -65,7 +65,7 @@ u32 ov112_021ED918(Ov112PokewalkerApp *param_1) {
         ManagedSprite_SetDrawFlag(param_1->sprites[2], 0);
         RTC_GetDateTime(&RStack_1c, &RStack_28);
         sVar3 = RTC_ConvertDateTimeToSecond(&RStack_1c, &RStack_28);
-        ov112_021ED530(param_1, (s32)(((u64)sVar3) >> 0x20));
+        ov112_021ED530(param_1);
         ov112_021ED5DC(param_1);
         ov112_021EA670(param_1, 6);
         return 0x29;

@@ -11,6 +11,7 @@
 #include "font.h"
 #include "overlay_112_sub_screen.h"
 #include "pokemon_types_def.h"
+#include "save_trainer_house.h"
 
 struct Bag;
 struct BgConfig;
@@ -39,7 +40,23 @@ typedef struct Ov112PokewalkerLink {
     u32 unk_C;                       // 0x0C
     u32 unk_10;                      // 0x10
     u32 unk_14;                      // 0x14
-} Ov112PokewalkerLink;
+    u16 unk_18;                      // 0x18: species (ov112_021EF31C)
+    u16 nickname[11];                // 0x1A
+    s8 unk_30;                       // 0x30: level
+    u8 unk_31;                       // 0x31: shiny
+    s8 unk_32;                       // 0x32
+    u8 pad_33;
+} Ov112PokewalkerLink; // 0x34
+
+// One 0x224-byte slot of Ov112PokewalkerApp.unk_B184: a 0x30-byte header (state at +4) then a TrainerHouseSet
+// (ov112_021ED530 passes &slot[k].set to ov112_021F328C).
+typedef struct Ov112PokewalkerSetSlot {
+    u8 unk_00[4];
+    u16 state; // 0x04
+    u8 pad_06[0x2A];
+    TrainerHouseSet set; // 0x30
+    u8 pad_1B0[0x74];
+} Ov112PokewalkerSetSlot;
 
 typedef struct Ov112PokewalkerRec {
     u8 unk_0[0x2];
@@ -64,6 +81,51 @@ typedef struct Ov112PokewalkerItemRec {
     u16 unk_0;
     u8 unk_2[0x2];
 } Ov112PokewalkerItemRec; // 0x4
+
+// The Pokewalker profile card buffer (Ov112PokewalkerApp.unk_C910, 0x28C0 bytes; also sent over IR as raw bytes by
+// ov112_021E74A8/ov112_021E7594), filled by ov112_021E8CB8. mons[2] is the mon whose gender picks the big sprite.
+typedef struct Ov112ProfileMon {
+    u16 species;
+    u8 pad_02[2];
+    u16 moves[4];
+    u8 unk_0C; // level
+    u8 form : 5;
+    u8 gender : 2;
+    u8 unk_0D_7 : 1;
+    u8 unk_0E_0 : 1;
+    u8 shiny : 1;
+    u8 pad_0E_2 : 6;
+    u8 pad_0F;
+} Ov112ProfileMon; // 0x10
+
+typedef struct Ov112Profile {
+    Ov112ProfileMon mon;
+    u8 unk_10[0x16]; // MON_DATA_NICKNAME copy
+    u8 unk_26;
+    u8 unk_27;
+    u16 unk_28[0x15];
+    Ov112ProfileMon mons[3]; // 0x52
+    u16 unk_82[3];
+    u8 unk_88[4];
+    u16 unk_8C[10];
+    u16 unk_A0[10];
+    u8 unk_B4[10];
+    u8 unk_BE[0xC0];
+    u8 unk_17E[0x140];
+    u8 unk_2BE[0x180];
+    u8 unk_43E[0x600];
+    u8 unk_A3E[0x140];
+    u8 unk_B7E[3][0x180];
+    u8 unk_FFE[0x600];
+    u8 unk_15FE[3][0x140];
+    u8 unk_19BE[10][0x180];
+    u8 pad_28BE[2];
+} Ov112Profile; // 0x28C0
+
+typedef union Ov112ProfileBuf {
+    Ov112Profile profile;
+    u8 raw[0x28C0];
+} Ov112ProfileBuf;
 
 typedef struct Ov112PokewalkerApp {
     u32 unk_0; // 0x0
@@ -123,9 +185,8 @@ typedef struct Ov112PokewalkerApp {
     u8 unk_AD30[0x2D2];
     u16 unk_B002; // 0xB002
     u8 pad_B004[0x180];
-    u8 unk_B184[0x178C];
-    u8 unk_C910[0x470];
-    u8 unk_CD80[0x2450];
+    Ov112PokewalkerSetSlot unk_B184[11]; // 0xB184
+    Ov112ProfileBuf unk_C910; // 0xC910 (0x28C0)
     u32 unk_F1D0; // 0xF1D0
     u16 unk_F1D4; // 0xF1D4
     u8 pad_F1D6[0x2];
@@ -139,8 +200,6 @@ typedef struct Ov112PokewalkerApp {
     u16 unk_1D760; // 0x1D760
     u8 pad_1D762[0x2];
     Ov112PokewalkerLink link; // 0x1D764
-    u16 unk_1D77C; // 0x1D77C
-    u8 pad_1D77E[0x1A];
     s32 unk_1D798; // 0x1D798
     u8 unk_1D79C[0x10];
     u8 unk_1D7AC[0xC80];
@@ -235,7 +294,7 @@ void ov112_021E7DA4(Ov112PokewalkerApp *arg0);
 void ov112_021E7DC0(Ov112PokewalkerApp *param_1);
 void ov112_021E7DFC(Ov112PokewalkerApp *arg0, void *dest);
 void ov112_021E90FC(Window *window, Ov112PokewalkerApp *arg1);
-void ov112_021E9148(u8 *param_1, Ov112PokewalkerApp *param_2, u8 *param_3, u8 *param_4);
+void ov112_021E9148(Window *param_1, Ov112PokewalkerApp *param_2, const u8 *param_3, u8 *param_4);
 s32 ov112_021E9338(Ov112PokewalkerApp *arg0);
 void ov112_021E95A0(Ov112PokewalkerApp *arg0);
 s32 ov112_021E9610(Ov112PokewalkerApp *arg0, u32 arg1);
@@ -439,7 +498,7 @@ s32 ov112_021EEF30(Ov112PokewalkerApp *arg0);
 s32 ov112_021EEF68(Ov112PokewalkerApp *arg0, s32 arg1);
 u32 ov112_021EF03C(Ov112PokewalkerApp *param_1, s32 arg1);
 s32 ov112_021EF100(Ov112PokewalkerApp *arg0);
-void ov112_021EF31C(void *arg0, Ov112PokewalkerApp *arg1);
+void ov112_021EF31C(Ov112PokewalkerLink *arg0, Ov112PokewalkerApp *arg1);
 void ov112_021EF3F8(int box, int slot, Ov112PokewalkerApp *work);
 s32 ov112_021EF568(Ov112PokewalkerApp *arg0);
 u32 ov112_021EF5AC(Ov112PokewalkerApp *param_1);

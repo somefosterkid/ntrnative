@@ -1,29 +1,21 @@
 #include "global.h"
-
-extern s32 ov102_021EC820;
+#include "overlay_102_easy_chat_key_table.h"
 
 u32 ov102_021EC5A0(u32 arg0, u32 arg1);
 
 u32 ov102_021EC5A0(u32 arg0, u32 arg1) {
-    u32 var_r3;
-    u8 temp_r2;
-    u8 temp_r2_2;
-    s32 *var_r4;
+    u32 i;
+    u8 x;
+    u8 y;
 
-    var_r4 = &ov102_021EC820;
-    var_r3 = 0;
-loop_1:
-    temp_r2 = *(u8 *)((u8 *)var_r4 + 2);
-    if (((u32)temp_r2 <= arg0) && (arg0 < (u32)(temp_r2 + 0x10))) {
-        temp_r2_2 = *(u8 *)((u8 *)var_r4 + 3);
-        if (((u32)temp_r2_2 <= arg1) && (arg1 < (u32)(temp_r2_2 + 0x10))) {
-            return var_r3;
+    for (i = 0; i < EASY_CHAT_KEY_COUNT; i++) {
+        x = ov102_021EC820[i].x;
+        if (x <= arg0 && arg0 < x + 0x10) {
+            y = ov102_021EC820[i].y;
+            if (y <= arg1 && arg1 < y + 0x10) {
+                return i;
+            }
         }
     }
-    var_r3 += 1;
-    var_r4 = (void *)((u8 *)var_r4 + (0xA));
-    if (var_r3 >= 0x1BU) {
-        return -1U;
-    }
-    goto loop_1;
+    return -1;
 }

@@ -3,15 +3,12 @@
 #include "overlay_96_ov96_mon_icon_work.h"
 #include "overlay_96_ov96_rower_work.h"
 #include "overlay_96_sprite_res_man.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 
-void ov96_021EB52C(s16 *param_1, s32 param_2, s32 param_3);
 
-void ov96_021EB564(void *param_1, s32 param_2);
 
-void ov96_021EB588(void *param_1, VecFx32 *param_2);
 
-VecFx32 *ov96_021EB594(void *param_1);
 
 void ov96_021FFE38(s32 param_1, u32 param_2, s32 param_3);
 

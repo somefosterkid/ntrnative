@@ -5,13 +5,13 @@
 #include "sprite_system.h"
 #include "unk_struct_ov96_0220b148.h"
 
-void ov96_0220B148(void **param_1, s16 *param_2, s16 *param_3);
+void ov96_0220B148(UnkStruct_ov96_0220B148 *param_1, s16 *param_2, s16 *param_3);
 
-void ov96_0220B148(void **param_1, s16 *param_2, s16 *param_3) {
+void ov96_0220B148(UnkStruct_ov96_0220B148 *param_1, s16 *param_2, s16 *param_3) {
     if (param_1 == NULL) {
         GF_AssertFail();
     }
-    ManagedSprite_GetPositionXY((ManagedSprite *)*param_1, param_2, param_3);
+    ManagedSprite_GetPositionXY(param_1->unk_0, param_2, param_3);
     return;
 }
 

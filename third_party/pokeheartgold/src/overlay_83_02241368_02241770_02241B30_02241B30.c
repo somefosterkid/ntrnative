@@ -8,7 +8,7 @@ struct BattleCastleSelfApp;
 #include "overlay_80_02229EE0.h"
 
 
-u8 ov80_02237B24(u8, s32, s32);
+u8 ov80_02237B24(u8, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov83_02247600(BattleCastleAppSprite *, u8);
@@ -20,16 +20,16 @@ s32 ov83_0224760C(void *, u8);
 
 u8 ov83_02247768(u8, u8);
 
-void ov83_02241B30(struct BattleCastleSelfApp *arg0, s32 arg1, s32 arg2);
+void ov83_02241B30(struct BattleCastleSelfApp *arg0);
 
-void ov83_02241B30(BattleCastleSelfApp *arg0, s32 arg1, s32 arg2) {
+void ov83_02241B30(BattleCastleSelfApp *arg0) {
     Pokemon *sp4;
     s32 sp0;
     Pokemon *temp_r0_2;
     s32 temp_r0;
     s32 var_r4;
     u32 *var_r5;
-    temp_r0 = ov80_02237B24(arg0->challengeType, 1, arg2);
+    temp_r0 = ov80_02237B24(arg0->challengeType, 1);
     var_r4 = 0;
     sp0 = temp_r0;
     if (temp_r0 > 0) {

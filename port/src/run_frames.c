@@ -108,10 +108,13 @@ void PORT_SweepEnd(const char *why, int exitNow) {
     }
 }
 
+void PORT_ScreenFrame(void);   // screen_log.c: the SCREEN line, when the screen changed
+
 void PORT_ExitFrame(void) {
     static int sState;   // 0: not read yet, 1: on, -1: off
     static u32 sFrame;
 
+    PORT_ScreenFrame();
     PORT_ForkFrame();
     PORT_HeapCheckFrame();   // (a heap hit since the last wait is said at this V-blank, the exit frame's too)
     PORT_OpenFilesFrame();

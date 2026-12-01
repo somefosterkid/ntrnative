@@ -1,23 +1,24 @@
 #include "global.h"
-
 #include "heap.h"
 #include "message_format.h"
 #include "msgdata.h"
+#include "pokeathlon/pokeathlon.h"
+#include "overlay_96_ov96_hud.h"
 
-s32 ov96_021F4558(void *);
+s32 ov96_021F4558(Ov96Hud *);
 
-void *ov96_021F3BF0(enum HeapID arg0, s32 arg1, void *arg2);
+Ov96Hud *ov96_021F3BF0(enum HeapID heapID, BgConfig *bgConfig, PokeathlonCourseData *data);
 
-void *ov96_021F3BF0(enum HeapID heapID, s32 arg1, void *arg2) {
-    void *dest;
+Ov96Hud *ov96_021F3BF0(enum HeapID heapID, BgConfig *bgConfig, PokeathlonCourseData *data) {
+    Ov96Hud *hud;
 
-    dest = Heap_Alloc(heapID, 0x174U);
-    MI_CpuFill8(dest, 0U, 0x174U);
-    *(enum HeapID *)dest = heapID;
-    *(s32 *)((u8 *)dest + 8) = arg1;
-    *(void **)((u8 *)dest + 4) = arg2;
-    ov96_021F4558(dest);
-    *(MsgData **)((u8 *)dest + 0x5C) = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0x135, heapID);
-    *(MessageFormat **)((u8 *)dest + 0x60) = MessageFormat_New(heapID);
-    return dest;
+    hud = Heap_Alloc(heapID, sizeof(Ov96Hud));
+    MI_CpuFill8(hud, 0U, sizeof(Ov96Hud));
+    hud->heapId = heapID;
+    hud->bgConfig = bgConfig;
+    hud->data = data;
+    ov96_021F4558(hud);
+    hud->msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0x135, heapID);
+    hud->msgFmt = MessageFormat_New(heapID);
+    return hud;
 }

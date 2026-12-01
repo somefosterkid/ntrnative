@@ -11,7 +11,7 @@
 
 struct DpadMenuBox;
 
-void ov83_02242AC0(void *data, u32 x, u32 y, int a3);
+void ov83_02242AC0(void *data, u16 x, u16 y, int a3);
 
 void ov83_02242AE0(void *data, int a1);
 

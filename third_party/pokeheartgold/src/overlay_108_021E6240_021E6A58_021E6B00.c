@@ -15,8 +15,6 @@ void ov108_021E7BB4(SafariAreaCustomizer *arg0, u8 arg1, u8 arg2);
 
 void ov108_021E767C(SafariAreaCustomizer *param_1, s8 param_2);
 
-extern void ov108_021E7700(void *data, int a1, int a2, int a3);
-
 void ov108_021E6B00(SafariAreaCustomizer *data);
 
 void ov108_021E6B00(SafariAreaCustomizer *data) {

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sys_task.h"
+#include "overlay_104_ov104_app.h"
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "palette.h"
@@ -287,14 +288,6 @@ typedef struct ov104_ModelEntry {
     u16 anims[2];
 } ov104_ModelEntry;
 
-typedef struct ov104_Slot {
-    NNSG3dRenderObj renderObj;
-    NNSG3dResMdl *model;
-    void *resource;
-    void *animFiles[2];
-    NNSG3dAnmObj *animObjs[2];
-} ov104_Slot;
-
 extern ov104_ModelEntry ov104_021E60C0[];
 
 extern ov104_ModelEntry ov104_021E60D8[];
@@ -315,18 +308,6 @@ extern u8 _021E5EF0[];
 
 extern u8 ov104_021E5F08[];
 
-typedef struct ov104_App {
-    u8 pad_00[4];
-    ov104_Slot slots[3];
-    struct NNSFndAllocator allocator;
-    u8 pad_b[0x164 - 0x158];
-    u8 flagA;
-    u8 flagB;
-    u8 flagC;
-    u8 pad_c;
-    u8 pad_d[4];
-    u8 *table;
-} ov104_App;
 
 
 void NARC_Delete(NARC *narc);

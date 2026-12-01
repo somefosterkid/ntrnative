@@ -11,6 +11,8 @@
 //   sprites[10..13]  0x88 rank labels
 //   sprites[14..15]  0x98 icon pair
 //   sprites[16..17]  0xA0 icon cursors
+#include "constants/heap.h"
+
 #include "bg_window.h"
 
 struct BgConfig;
@@ -45,7 +47,9 @@ typedef struct Ov96DigitWork {
     struct ManagedSprite *sprites[0x12];
     struct Sprite *unk_A8[2];
     struct String *names[3];
-    u8 pad_BC[0x6];
+    s8 counters[4]; // 0xBC, [1..3] per-digit tick counters (ov96_02219940)
+    u8 state;       // 0xC0 ov96_02219794 phase
+    u8 pad_C1;
     u16 unk_C2;
     u32 unk_C4;
 } Ov96DigitWork;

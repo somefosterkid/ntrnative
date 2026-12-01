@@ -94,19 +94,7 @@ typedef struct {
 
 void ov07_0223449C(BallRotation *param0, int flag);
 
-typedef struct MapPropAnimation {
-    NNSG3dAnmObj *animationObj;
-    BOOL loaded;
-    int currentLoop;
-    int animeArchiveID;
-    BOOL paused;
-    void *animationFile;
-    int loopCount;
-    BOOL looping;
-    BOOL reversed;
-    int pastoriaGymButtonGroup;
-} MapPropAnimation;
-void ov07_022344C0(MapPropAnimation *animation, const int pastoriaGymButtonGroup);
+void ov07_022344C0(BallRotation *param0, BOOL param1);
 
 void ov07_0223449C(BallRotation *param0, int flag) {
     ManagedSprite_SetDrawFlag(param0->unk_30, flag);
@@ -128,6 +116,6 @@ void ov07_022344B4(BallRotation *param0, u16 param1) {
     ManagedSprite_SetAffineZRotation(param0->unk_30, param1);
 }
 
-void ov07_022344C0(MapPropAnimation *animation, const int pastoriaGymButtonGroup) {
-    animation->pastoriaGymButtonGroup = pastoriaGymButtonGroup;
+void ov07_022344C0(BallRotation *param0, BOOL param1) {
+    param0->unk_24 = param1;
 }

@@ -5,12 +5,12 @@
 
 s32 ov14_021E85D0(void *);
 s32 ov14_021F0234(UnkStruct_ov14_boxapp *app, UnkFuncPtr_ov14_boxtask task, s32 nextState);
-void ov14_021F0EE8(struct UnkStruct_ov14_boxapp *arg0, s32 arg1);
+int ov14_021F0EE8(struct UnkStruct_ov14_boxapp *arg0, s32 arg1);
 struct UnkStruct_ov14_boxapp;
 
 s32 ov14_021E9970(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F0EE8(UnkStruct_ov14_boxapp *arg0, s32 arg1) {
+int ov14_021F0EE8(UnkStruct_ov14_boxapp *arg0, s32 arg1) {
     ov14_021E85D0(((u8 *)arg0->sys->unk_2F0));
-    ov14_021F0234(arg0, ov14_021E9970, arg1);
+    return ov14_021F0234(arg0, ov14_021E9970, arg1);
 }

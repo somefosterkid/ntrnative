@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 
 #include "overlay_02_prop_anim_tasks.h"
 #include "pokemon_summary_args.h"
@@ -788,20 +789,12 @@ typedef struct PalPad {
 
 typedef struct StringTemplate StringTemplate;
 
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 
 typedef struct BattleTower BattleTower;
@@ -893,7 +886,7 @@ struct TradeRoom {
     struct String *playerNameStr;
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
-    struct { struct { struct { struct NNSG2dRndCoreSurface *pCurrentTargetSurface; u32 affineOverwriteMode; struct NNSG2dImageProxy *pImgProxy; struct NNSG2dImagePaletteProxy *pPltProxy; u32 base2DCharOffset; u32 baseTexAddr3D; u32 basePltAddr3D; void *pFuncOamRegister; void *pFuncOamAffineRegister; u32 flipFlag; struct NNSG2dRndCore2DMtxCache *pCurrentMtxCacheFor2D; void *pCurrentMxt; BOOL bDrawEnable; fx32 zFor3DSoftwareSprite; struct { u8 unk_0_anon[4]; u8 unk_4_anon[4]; } currentOam; u8 mtxFor3DGE[48]; } rendererCore; struct NNSG2dRenderSurface *pTargetSurfaceList; struct NNSG2dRenderSurface *pCurrentSurface; struct NNSG2dPaletteSwapTable *pPaletteSwapTbl; u32 opzHint; fx32 spriteZoffsetStep; u32 overwriteEnableFlag; u16 overwritePriority; u16 overwritePlttNo; u32 overwriteObjMode; BOOL overwriteMosaicFlag; u16 overwritePlttNoOffset; u16 pad16_; } renderer; struct { u8 unk_0_anon[40]; void *pFuncOamRegister; void *pFuncOamAffineRegister; void *pNextSurface; void *pFuncVisibilityCulling; void *pBeforeDrawCellBackFunc; void *pAfterDrawCellBackFunc; void *pBeforeDrawOamBackFunc; void *pAfterDrawOamBackFunc; } mainScreen; struct { u8 unk_0_anon[40]; void *pFuncOamRegister; void *pFuncOamAffineRegister; void *pNextSurface; void *pFuncVisibilityCulling; void *pBeforeDrawCellBackFunc; void *pAfterDrawCellBackFunc; void *pBeforeDrawOamBackFunc; void *pAfterDrawOamBackFunc; } subScreen; } spriteRenderer;
+    G2dRenderer spriteRenderer;
     struct SpriteResourceCollection *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
@@ -962,6 +955,9 @@ struct TradeRoom {
     void *waitDialHandle;
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
+    struct YesNoPrompt *yesNoPrompt;
+    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
+    struct TouchscreenListMenu *touchListMenu;
 };
 
 

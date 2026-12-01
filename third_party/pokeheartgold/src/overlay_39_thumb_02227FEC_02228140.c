@@ -25,6 +25,10 @@
 #include "unk_020210A0.h"
 #include "unk_0203A3B0.h"
 #include "vram_transfer_manager.h"
+#include "unk_struct_0203E6C0.h"
+#include "unk_struct_02017498.h"
+#include "overlay_73_wifi_battle_tower_app_state.h"
+#include "overlay_39_unk_struct_ov61_0222_c664.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
@@ -140,69 +144,6 @@ struct StringTemplate {
     StringTemplateArg *args;
     String *templateBuf;
 };
-
-typedef struct {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    int unk_08;
-    u8 unk_0C;
-    u8 padding_0D[3];
-} UnkStruct_0203E6C0;
-
-typedef struct {
-    UnkStruct_0203E6C0 *unk_00;
-    BOOL unk_10;
-    ApplicationManager *appMan;
-    void *unk_18;
-    NNSFndHeapHandle unk_1C;
-    DWCInetControl unk_20;
-    int unk_88;
-    BOOL unk_8C;
-} UnkStruct_02017498;
-
-typedef struct {
-    SysTask *unk_00;
-    BOOL unk_04;
-    u16 unk_08[4][16];
-    u16 unk_88[21][16];
-    s16 unk_328;
-    s8 unk_32A;
-    u8 unk_32B;
-} UnkStruct_ov61_0222C3B0;
-
-typedef struct {
-    UnkStruct_02017498 *unk_00;
-    BgConfig *unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    StringTemplate *unk_20;
-    MsgData *unk_24;
-    MsgData *unk_28;
-    MsgData *unk_2C;
-    MsgData *unk_30;
-    String *unk_34;
-    String *unk_38;
-    String *unk_3C;
-    int unk_40;
-    Window unk_44;
-    Window unk_54;
-    Window unk_64;
-    Window unk_74;
-    Menu *unk_84;
-    void *unk_88;
-    int unk_8C;
-    int unk_90;
-    int unk_94;
-    int unk_98;
-    StringList *unk_9C;
-    ListMenu *unk_A0;
-    u8 pad_A4[4];
-    struct { struct SysTask *unk_00; BOOL unk_04; u16 unk_08[16][4]; u16 unk_88[16][21]; s16 unk_328; s8 unk_32A; u8 unk_32B; int unk_32C; } unk_A4;
-} UnkStruct_ov61_0222C664;
 
 void ov39_02228440(BgConfig *param0);
 

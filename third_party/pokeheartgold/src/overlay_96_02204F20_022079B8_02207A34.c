@@ -1,68 +1,65 @@
 #include "global.h"
 #include "pokeathlon/pokeathlon.h"
 
-void ov96_021E8228(s32, u32, u32, s32, s32);
+#include "overlay_96_ov96hurdle_work.h"
 
-s32 ov96_022079B8(void *);
+void ov96_021E8228(PokeathlonCourseData *data, u32 participant, u32 slot, s32 kind, s32 value);
 
-s32 ov96_02207A34(s32 arg0, void *arg1, void *arg2);
+u32 ov96_022079B8(VecFx32 *vel);
 
-s32 ov96_02207A34(s32 arg0, void *arg1, void *arg2) {
+s32 ov96_02207A34(PokeathlonCourseData *data, Ov96HurdleRunner *arg1, Ov96HurdleRunner *arg2);
 
-    s32 temp_r0;
-    s32 temp_r6;
-    u8 temp_r1;
-    u8 temp_r4;
-    void *temp_r2;
-    void *var_r0;
-    void *var_r5;
-    void *var_r6_2;
-    u32 var_r1;
-    temp_r6 = VEC_Mag(arg1 + 0x64);
-    temp_r0 = VEC_Mag(arg2 + 0x64);
-    if (temp_r6 > temp_r0) {
-        var_r6_2 = arg1;
-        var_r5 = arg2;
-    } else if (temp_r6 < temp_r0) {
-        var_r6_2 = arg2;
-        var_r5 = arg1;
+s32 ov96_02207A34(PokeathlonCourseData *data, Ov96HurdleRunner *arg1, Ov96HurdleRunner *arg2) {
+    s32 speed2;
+    s32 speed1;
+    u8 slot;
+    Ov96HurdleRunner *target;
+    Ov96HurdleRunner *slow;
+    Ov96HurdleRunner *fast;
+    u32 value;
+    speed1 = VEC_Mag(&arg1->vel);
+    speed2 = VEC_Mag(&arg2->vel);
+    if (speed1 > speed2) {
+        fast = arg1;
+        slow = arg2;
+    } else if (speed1 < speed2) {
+        fast = arg2;
+        slow = arg1;
     } else {
         return 0;
     }
-    if ((*((u8 *)(((u8 *)var_r6_2) + 0xB0))) != (*((u8 *)(((u8 *)var_r5) + 0xB0)))) {
+    if (fast->unk_B0 != slow->unk_B0) {
         return 0;
     }
-    if ((*((u8 *)(((u8 *)var_r6_2) + 0xB0))) != ov96_022079B8(var_r6_2 + 0x64)) {
+    if (fast->unk_B0 != ov96_022079B8(&fast->vel)) {
         return 0;
     }
-    if ((*((u8 *)(((u8 *)var_r6_2) + 0xA6))) == 1) {
+    if (fast->unk_A6 == 1) {
         return 0;
     }
-    temp_r1 = *((s8 *)(((u8 *)var_r5) + 0xAA));
-    if (((u32)temp_r1) >= 2U) {
-        *((u8 *)(((u8 *)var_r5) + 0xAA)) = (u8)((*((u8 *)(((u8 *)var_r5) + 0xAA))) - 2);
-        var_r1 = (*((u8 *)(((u8 *)var_r6_2) + 0xAA))) + 2;
-        var_r0 = var_r6_2;
+    if (slow->unk_AA >= 2) {
+        slow->unk_AA -= 2;
+        value = fast->unk_AA + 2;
+        target = fast;
     } else {
-        *((u8 *)(((u8 *)var_r6_2) + 0xAA)) = (u8)((*((u8 *)(((u8 *)var_r6_2) + 0xAA))) + temp_r1);
-        var_r1 = 0;
-        var_r0 = var_r5;
+        fast->unk_AA += slow->unk_AA;
+        value = 0;
+        target = slow;
     }
-    *((s8 *)(((u8 *)var_r0) + 0xAA)) = var_r1;
-    if (((u32)(*((u8 *)(((u8 *)var_r6_2) + 0xAA)))) > 9U) {
-        *((u8 *)(((u8 *)var_r6_2) + 0xAA)) = 9U;
+    target->unk_AA = value;
+    if (fast->unk_AA > 9) {
+        fast->unk_AA = 9;
     }
-    *((s8 *)(((u8 *)var_r5) + 0xA6)) = 1;
-    ov96_021E8228(arg0, (u8)(*((s32 *)(((u8 *)var_r5) + 0x98))), *((u8 *)(((u8 *)var_r5) + 0xB1)), 1, 1);
-    temp_r4 = *((u8 *)(((u8 *)var_r5) + 0xB1));
-    *((s8 *)(((u8 *)var_r5) + 0xA2)) = (s8)((*((s32 *)(((u8 *)(var_r5 + (temp_r4 * 0x14))) + 0x18))) + (VEC_Mag(var_r6_2 + 0x64) / 4096));
+    slow->unk_A6 = 1;
+    ov96_021E8228(data, (u8)slow->unk_98, slow->unk_B1, 1, 1);
+    slot = slow->unk_B1;
+    slow->unk_A2 = slow->mons[slot].jump + VEC_Mag(&fast->vel) / 4096;
     {
         VecFx32 sp4 = { 0 };
-        VEC_MultAdd((s32)(4096.0f * (*((f32 *)(((u8 *)(var_r6_2 + (0x14 * (*((u8 *)(((u8 *)var_r6_2) + 0xB1)))))) + 0x14)))), var_r6_2 + 0x64, &sp4, var_r5 + 0x64);
-        temp_r2 = var_r6_2 + 0x64;
-        *((VecFx32 *)(((u8 *)var_r6_2) + 0x64)) = sp4;
+        VEC_MultAdd((s32)(4096.0f * fast->mons[fast->unk_B1].skill), &fast->vel, &sp4, &slow->vel);
+        fast->vel = sp4;
     }
-    *((s8 *)(((u8 *)var_r6_2) + 0xA4)) = 0x12;
-    *((s8 *)(((u8 *)var_r5) + 0xA4)) = 6;
+    fast->active = 0x12;
+    slow->active = 6;
     return 1;
 }

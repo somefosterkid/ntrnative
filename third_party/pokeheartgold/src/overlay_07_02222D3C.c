@@ -23,13 +23,13 @@ void ov07_02222D3C(BgScrollContext *ctx) {
 
 void *sub_02014BF8(ScreenScrollManager *);
 
-void ov07_02222D60(BgScrollContext *ctx);
+void *ov07_02222D60(BgScrollContext *ctx);
 
-void ov07_02222D60(BgScrollContext *ctx) {
+void *ov07_02222D60(BgScrollContext *ctx) {
     if (ctx == NULL) {
         GF_AssertFail();
     }
-    sub_02014BF8(ctx->screenScrollMgr);
+    return sub_02014BF8(ctx->screenScrollMgr);
 }
 
 s32 ov07_02222B94(void *);

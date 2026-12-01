@@ -101,7 +101,7 @@ bool p_edge_mark(ivec2 q, PPx s) {
 // instead of the N grid's staircase. A walk along an axis finds the column's (row's) edge pixel of an x-major (y-major) edge,
 // whose coverage is along that axis. Edge=ds draws the band opaque; Edge=fine gives its outer half the DS's half blend, as
 // 4 samples draw it (a weight of 3/4 of a pixel). The weight is in 32nds (32: marked).
-bool p_edge_aa() { return uEdgeFine >= 2u && uScale > 1; }
+bool p_edge_aa() { return (uEdgeFine & 2u) != 0u && uScale > 1; } // bit 1 only: bit 2 is BWPORT_AA_INNER=0 (p_aa_keep)
 // the edge pixel's alpha (0-31) from its coverage c
 uint p_aa_a0(uint c) {
   if ((uEdgeFine & 1u) == 0u) return c;
@@ -223,13 +223,19 @@ uvec4 p_base(ivec2 q, PPx s, out bool marked) {
   return p_fog(o, s);
 }
 
+// vcore p19's rule for an opaque edge sample with no 4-neighbour behind it (an inner edge of a surface at one depth: every
+// neighbour at its depth): unmarked, it stays as drawn (uEdgeFine bit 2, BWPORT_AA_INNER=0: the old rule, alpha = coverage
+// as if the clear plane lay behind, which drew every inner edge of a flat mesh as a translucent line)
+bool p_aa_keep(bool marked) { return !marked && (uEdgeFine & 4u) == 0u; }
+
 // one sample's 3D layer value
 uvec4 p_sample(ivec2 q) {
   PPx s = p_load(q);
   bool marked;
   uvec4 o = p_base(q, s, marked);
   // antialiasing: an opaque polygon's edge pixel gets alpha = its coverage (16 when edge-marked), blended with the
-  // farthest 4-neighbour that lies behind it (as a translucent pixel is, skipped when that pixel has alpha 0)
+  // farthest 4-neighbour that lies behind it (as a translucent pixel is, skipped when that pixel has alpha 0); an unmarked one
+  // with none behind stays as drawn (p_aa_keep)
   if ((uDisp3d & 0x10u) != 0u && (s.flags & F_EDGE) != 0u && (s.flags & F_TRANS) == 0u) {
     uint a = min(marked ? (p_edge_aa() ? p_aa_a0(s.cov) : 16u) : s.cov, 31u);
     uint udep = s.depth;
@@ -243,6 +249,7 @@ uvec4 p_sample(ivec2 q) {
         best = n;
       }
     }
+    if (best.x < 0 && p_aa_keep(marked)) return o;
     uvec4 under = uvec4(0u);
     if (best.x >= 0) {
       bool m2;
@@ -378,6 +385,9 @@ void main() {
       else u3 = r;
     }
   }
+  // a sample with no neighbour behind (index 4) stays as drawn when unmarked (p_aa_keep)
+  for (int i = 0; i < 4; i++)
+    if (((bk >> (3 * i)) & 7u) == 4u && p_aa_keep((mk & (1u << i)) != 0u)) aam &= ~(1u << i);
   if ((aam & 1u) != 0u) o0 = p_aa(o0, p_under(0, bk, b0, b1, b2, b3, u0), (mk & 1u) != 0u ? 16u : s0.cov);
   if ((aam & 2u) != 0u) o1 = p_aa(o1, p_under(1, bk, b0, b1, b2, b3, u1), (mk & 2u) != 0u ? 16u : s1.cov);
   if ((aam & 4u) != 0u) o2 = p_aa(o2, p_under(2, bk, b0, b1, b2, b3, u2), (mk & 4u) != 0u ? 16u : s2.cov);

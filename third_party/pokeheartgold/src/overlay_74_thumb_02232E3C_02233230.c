@@ -10,26 +10,12 @@
 #include "sound_02004A44.h"
 #include "yes_no_prompt.h"
 #include "main.h"
+#include "overlay_74_main_menu_data.h"
 
-typedef struct UnkStruct_ov74_02233230_OverlayManager_CreateAndGetData {
-    u8 unk_0[0x10];
-    SaveData *unk_10;
-    PlayerProfile *unk_14;
-    Options *unk_18;
-    u32 unk_1C;
-    BgConfig *unk_20;
-    u8 unk_24[0xE868];
-    YesNoPrompt *unk_E88C;
-    u8 unk_E890[0xC];
-    u8 unk_E89C;
-    u8 unk_E89D[0x3D6B];
-    String *unk_12608;
-    String *unk_1260C;
-} UnkStruct_ov74_02233230_OverlayManager_CreateAndGetData;
 
 s32 ov74_02236074(void);
 
-extern void *ov74_0223D338;
+extern UnkStruct_ov97_0223F434 *ov74_0223D338;
 
 s32 ov74_02233230(OverlayManager *arg0);
 
@@ -58,6 +44,6 @@ s32 ov74_02233230(OverlayManager *man) {
         OS_InitTick();
     }
     ov74_02236074();
-    ov74_0223D338 = (void *)&v0->unk_E89C;
+    ov74_0223D338 = v0->unk_E89C;
     return 1;
 }

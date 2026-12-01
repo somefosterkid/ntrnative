@@ -16,19 +16,13 @@
 	.data
 
 ov02_0225321C:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_0225321C
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_0225321C, ov02_0225321C
 	.byte 0, 0x00
 
 ov02_0225321E:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_0225321E
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_0225321E, ov02_0225321E
 	.byte 0, 0x00
 	.byte 0, 0x00
 
 ov02_02253222:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_02253222
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_02253222, ov02_02253222
 	.byte 0, 0x00, 0, 0x00, 0, 0x00
 
 ov02_02253228:
@@ -52,13 +46,9 @@ ov02_0225323A:
 	.byte 0, 0x00, 0, 0x00, 0, 0x00
 
 ov02_02253240:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_02253240
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_02253240, ov02_02253240
 	.byte 0, 0x00, 0, 0x00, 0, 0x00
 
 ov02_02253246:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_02253246
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_02253246, ov02_02253246
 	.byte 0, 0x00, 0, 0x00, 0, 0x00
 
 	.global ov02_0225324C
@@ -69,9 +59,7 @@ ov02_0225324C:
 	.byte 0, 0x00, 0, 0x00
 
 	.global ov02_02253254
-ov02_02253254:
-	.global hgasset_asm_overlay_02_02245B80_s_ov02_02253254
-	.set hgasset_asm_overlay_02_02245B80_s_ov02_02253254, ov02_02253254 ; 0x02253254
+ov02_02253254: ; 0x02253254
 	.byte 0, 0x00, 0, 0
 	.word ov02_02253240
 	.byte 0, 0x00, 0, 0
@@ -93,6 +81,7 @@ ov02_02253264: ; 0x02253264
 	.balign 4
 
 	.data
+	.balign 4, 0
 
 	.global ov02_02253D80
 ov02_02253D80: ; 0x02253D80

@@ -45,7 +45,7 @@ typedef struct {
     UnkStruct_ov62_02239DA4_sub1 unk_5C;
 } UnkStruct_ov61_0222AE80;
 void ov39_0222915C(const DressUpPhoto *photo, UnkStruct_ov61_0222AE80 *param1);
-SysTask *ov39_02229224(SysTaskFunc callback, void *param, u32 priority);
+void ov39_02229224(const void *param0, void *photo);
 typedef u16 charcode_t;
 void String_Delete(String *string);
 void CopyStringToU16Array(const String *src, charcode_t *dst, u32 dstSize);
@@ -817,8 +817,8 @@ void ov39_02227060(SaveData *saveData, const DressUpPhoto *photo, UnkStruct_ov61
     param2->unk_5C.unk_00 = SaveArray_CalcCRC16(saveData, param2, sizeof(UnkStruct_ov61_0222AE80) - (sizeof(UnkStruct_ov62_02239DA4_sub1)));
 }
 
-SysTask *ov39_02227080(SysTaskFunc callback, void *param, int priority) {
-    return ov39_02229224(callback, param, priority);
+void ov39_02227080(const void *param0, void *photo) {
+    ov39_02229224(param0, photo);
 }
 
 void ov39_02227088(SaveData *saveData, const PCBoxes *pcBoxes, int boxID, UnkStruct_ov62_02239DA4 *param3, enum HeapID heapID) {

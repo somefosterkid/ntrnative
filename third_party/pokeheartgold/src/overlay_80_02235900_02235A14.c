@@ -19,78 +19,25 @@
 #include "save.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "frontier/frontier_script_manager.h"
+#include "sav_chatot.h"
+#include "frontier/frontier_menu_manager.h"
+#include "party_menu.h"
+#include "pokemon_summary_app.h"
+#include "overlay_80_wfcfacility_selector.h"
 
 struct BattleFrontier;
-struct ChatotCry;
+struct SOUND_CHATOT;
 struct FrontierMenuManager;
 struct FrontierScriptContext;
 struct FrontierScriptManager;
 struct Menu;
-struct MessageLoader;
+struct MsgData;
 struct PartyMenu;
-struct StringTemplate;
+struct MessageFormat;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 typedef u16 charcode_t;
-typedef struct MessageLoader MessageLoader;
 typedef struct Menu Menu;
-typedef struct ChatotCry ChatotCry;
-typedef struct StringTemplate StringTemplate;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -698,39 +645,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
-typedef struct PartyMenu PartyMenu;
-typedef struct PokemonSummary PokemonSummary;
-typedef struct WFCFacilitySelector {
-    SaveData *saveData;
-    void *unused;
-    u16 commBuffer[40];
-    u8 partnerGender;
-    u8 partnerDroppedOut;
-    u16 unused2[8];
-    u8 selectedMonSlots[4];
-    u8 partnersSelectedFacility;
-    u8 msgsReceived;
-    u8 unused3;
-    u8 partnerNotPlayingAgain;
-    u16 partnersLatestStreak;
-    u16 partnersStreakDeletionChoice;
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 partnersSelectedSpecies[4];
-    u16 partnersSelectedItems[4];
-    u8 pad_96[2];
-    FieldSystem *fieldSystem;
-    u8 unused4;
-    u8 dummy;
-    u8 unused5;
-    u8 selectedMonSlot;
-    u8 selectedFacility;
-    u8 partyMenuSelectionOrder[4];
-    u8 pad_A5[3];
-    PartyMenu *partyMenu;
-    PokemonSummary *summaryApp;
-    u16 *subAppResult;
-} WFCFacilitySelector;
 void *Frontier_GetData(BattleFrontier *frontier);
 
 BOOL FrtCmd_174(FrontierScriptContext *ctx);

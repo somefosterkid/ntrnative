@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "pokemon_types_def.h"
 #include "touch_hitbox_controller.h"
@@ -13,14 +14,12 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatMode {
     GROUP_MODE = 0,
     ABC_MODE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 typedef struct EasyChatWordList EasyChatWordList;
 

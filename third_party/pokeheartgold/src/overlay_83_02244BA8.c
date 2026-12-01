@@ -2,6 +2,10 @@
 
 #include "bg_window.h"
 #include "options.h"
+#include "msgdata.h"
+#include "message_format.h"
+#include "text.h"
+#include "string_util.h"
 #include "overlay_83_battle_castle_opponent_app.h"
 #include "overlay_83_battle_castle_self_app.h"
 
@@ -13,7 +17,20 @@ enum Gender {
     GENDER_NONE = 2,
 };
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+// ov83_0224484C is shared with BattleCastleOpponentApp; the two layouts differ on the PC (pointers), so this app gets its own copy
+static u8 ov83_0224484C_Self(BattleCastleSelfApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font) {
+    ReadMsgDataIntoString(app->msgLoader, entryID, app->fmtStr);
+    StringExpandPlaceholders(app->strTemplate, app->displayStr, app->fmtStr);
+
+    u8 result = AddTextPrinterParameterizedWithColor(window, font, app->displayStr, xOffset, yOffset, renderDelay, MAKE_TEXT_COLOR(fgColor, shadowColor, bgColor), NULL);
+    ScheduleWindowCopyToVram(window);
+    return result;
+}
+#define ov83_0224484C ov83_0224484C_Self
+#else
 u8 ov83_0224484C(BattleCastleSelfApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font);
+#endif
 
 void ov83_02244BA8(BattleCastleSelfApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font, u8 gender);
 

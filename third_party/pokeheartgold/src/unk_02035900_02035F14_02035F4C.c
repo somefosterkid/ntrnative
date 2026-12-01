@@ -3,7 +3,7 @@
 #include "unk_02035900.h"
 #include "unk_02035900_work.h"
 
-SysTask *sub_02035DD8();
+void sub_02035DD8(void);
 
 s32 sub_02037594(void);
 

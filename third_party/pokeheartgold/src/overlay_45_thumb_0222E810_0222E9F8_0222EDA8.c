@@ -78,9 +78,9 @@ void ov45_0222EEB8(void) {
     memset(&_022577C0->unk_184[1], 0, sizeof(_022577C0->unk_184[1]));
 }
 
-s32 ov45_0222F74C();
+BOOL ov45_0222F74C(PPW_LOBBY_RESULT param0);
 
-s32 ov45_0223247C(s32, u32, s32, s32);
+PPW_LOBBY_RESULT ov45_0223247C(s32, u32, s32, s32);
 
 void ov45_0222EEF0(u32 arg0, s32 arg1, s32 arg2);
 
@@ -94,13 +94,12 @@ void ov45_0222EEF0(u32 arg0, s32 arg1, s32 arg2) {
     if (arg2 != _022577C0->unk_184[0].unk_00[arg0].unk_04) {
         GF_AssertFail();
     }
-    ov45_0223247C(0, arg0, arg1, arg2);
-    if (ov45_0222F74C() != 1) {
+    if (ov45_0222F74C(ov45_0223247C(0, arg0, arg1, arg2)) != 1) {
         GF_AssertFail();
     }
 }
 
-s32 ov45_02232500(s32, u32, void *, s32);
+PPW_LOBBY_RESULT ov45_02232500(s32, u32, void *, s32);
 
 void ov45_0222EF4C(u32 arg0, s32 arg1, void *arg2, s32 arg3);
 
@@ -114,8 +113,7 @@ void ov45_0222EF4C(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     if (arg3 != _022577C0->unk_184[0].unk_00[arg0].unk_04) {
         GF_AssertFail();
     }
-    ov45_02232500(arg1, arg0, arg2, arg3);
-    if (ov45_0222F74C() != 1) {
+    if (ov45_0222F74C(ov45_02232500(arg1, arg0, arg2, arg3)) != 1) {
         GF_AssertFail();
     }
 }
@@ -137,8 +135,7 @@ void ov45_0222EFAC(u32 arg0, s32 arg1, s32 arg2) {
     if (_022577C0->unk_12D == 4) {
         GF_AssertFail();
     }
-    ov45_0223247C(ov45_0222F7B0(_022577C0->unk_12D), arg0, arg1, arg2);
-    if (ov45_0222F74C() != 1) {
+    if (ov45_0222F74C(ov45_0223247C(ov45_0222F7B0(_022577C0->unk_12D), arg0, arg1, arg2)) != 1) {
         GF_AssertFail();
     }
 }

@@ -46,12 +46,11 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokemonSpriteTransforms *);
 
 typedef struct PokepicTemplate {
     u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-
+    u16 charDataID;
+    u16 palDataID;
+    u16 species;
+    u8 isAnimated;
+    u8 filler_9[3];
     u32 personality;
 } PokepicTemplate;
 
@@ -89,7 +88,8 @@ struct PokemonSpriteTransforms {
     u32 hide : 1;
     u32 partialDraw : 1;
     u32 alpha : 5;
-    u32 padding_30_07 : 2;
+    u32 padding_30_07 : 1;
+    u32 padding_30_08 : 1;
     u32 flipH : 1;
     u32 flipV : 1;
     u32 hide2 : 1;
@@ -115,23 +115,23 @@ typedef struct PokemonSpriteShadow {
 
 struct Pokepic {
     u32 active : 1;
-    u32 polygonID : 6;
+    u32 polygonId : 6;
     u32 needReloadChar : 1;
     u32 needReloadPltt : 1;
-    u32 padding_00_9 : 23;
+    u32 filler_00_09 : 23;
     PokepicTemplate template;
-    PokepicTemplate templateBackup;
-    PokemonSpriteTransforms transforms;
+    PokepicTemplate templateBak;
+    struct { s16 xCenter; s16 yCenter; int zCenter; s16 xOffset; s16 yOffset; int zOffset; s16 affineWidth; s16 affineHeight; u16 rotX; u16 rotY; u16 rotZ; u16 unk_1A; s16 xPivot; s16 yPivot; u8 xOffset2; u8 yOffset2; u8 width; u8 height; u8 fadeCur; u8 fadeEnd; u8 fadeDelayCounter; u8 fadeDelayLength; u32 fadeTargetColor; u32 diffuseR : 5; u32 diffuseG : 5; u32 diffuseB : 5; u32 ambientR : 5; u32 ambientG : 5; u32 ambientB : 5; u32 filler_2C_30 : 2; u32 hasVanished : 1; u32 visible : 1; u32 alpha : 5; u32 unk_30_07 : 1; u32 unk_30_08 : 1; u32 hflip : 1; u32 vflip : 1; u32 dontDraw : 1; u32 fadeActive : 1; u32 mosaic : 4; u32 filler_30_11 : 15; } drawParam;
     u8 animActive;
-    u8 currAnimFrame;
-    u8 animFrameDelay;
-    u8 currSpriteFrame;
+    u8 whichAnim;
+    u8 animStepDelay;
+    u8 whichAnimStep;
     u8 animLoopTimers[10];
-    u8 padding_66[2];
+    u8 filler_66[2];
     PokemonSpriteCallback *callback;
     PokemonSpriteShadow shadow;
-    PokemonSpriteShadow shadowBackup;
-    SpriteAnimFrame animFrames[10];
+    PokemonSpriteShadow shadowBak;
+    SpriteAnimFrame animScript[10];
 };
 
 void Pokepic_StartPaletteFade(Pokepic *monSprite, int initAlpha, int targetAlpha, int delay, int color);

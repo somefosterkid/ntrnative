@@ -340,7 +340,8 @@ void sub_0204031C(FieldSystem *fieldSystem) {
 
 void ScriptRunByIndex(ScriptContext *ctx, int idx) {
     ctx->script_ptr += 4 * idx;
-    ctx->script_ptr += ScriptReadWord(ctx);
+    s32 offset = ScriptReadWord(ctx);
+    ctx->script_ptr += offset;
 }
 
 u8 *LoadScriptsForCurrentMap(u32 mapno) {

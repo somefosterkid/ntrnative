@@ -1,13 +1,11 @@
 #include "global.h"
 
-struct ItemFieldUseContext;
-typedef struct ItemFieldUseContext ItemFieldUseContext;
-void *ov80_0222C200(void *fieldSystem);
-void FrontierScriptContext_Pause(ItemFieldUseContext *usageContext, void *param1);
+#include "frontier/frontier_script_context.h"
 
-BOOL FrtCmd_020(ItemFieldUseContext *usageContext);
+BOOL ov80_0222C200(FrontierScriptContext *ctx);
+BOOL FrtCmd_020(FrontierScriptContext *usageContext);
 
-BOOL FrtCmd_020(ItemFieldUseContext *usageContext) {
+BOOL FrtCmd_020(FrontierScriptContext *usageContext) {
     FrontierScriptContext_Pause(usageContext, ov80_0222C200);
     return 1;
 }

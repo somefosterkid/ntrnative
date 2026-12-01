@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "overlay_96_name_plate.h"
+
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 
 void ov96_021F8128(UnkStruct_ov96_021F8128 *, s32, s32);
@@ -19,9 +21,9 @@ void ov96_021F8160(UnkStruct_ov96_021F8094 *arg0, s32 arg1, s32 arg2) {
     } while (v0 < 4);
 }
 
-void ov96_021F893C(void *, s32 *, s32 *);
+void ov96_021F893C(Ov96NamePlate *, s32 *, s32 *);
 
-void ov96_021F8948(void *, s32, s32);
+void ov96_021F8948(Ov96NamePlate *, s32, s32);
 
 s32 ov96_021F8180(UnkStruct_ov96_021F8128 *arg0, s32 arg1);
 

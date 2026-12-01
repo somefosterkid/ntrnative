@@ -13,7 +13,11 @@ void ov01_021F3040(FieldSystem *fieldSystem, Pokemon *partyMon, MonRideTask *mon
 
 Pokemon *ov01_021F3100(FieldSystem *, s32);
 
+#if defined(SDK_PORT) || defined(NONMATCHING) // as defined in src/overlay_01_022053EC_02205F00_022062CC.c (tools/pokehg_abi.py)
+unsigned char ov01_022062CC(FieldSystem *);
+#else
 s32 ov01_022062CC(FieldSystem *);
+#endif
 
 void CallFieldTask_Surf(TaskManager *taskManager, int playerDirection, int partySlot) {
     int new_var;

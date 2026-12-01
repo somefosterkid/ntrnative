@@ -872,14 +872,6 @@ typedef struct BallSeal {
     u8 y;
 } BallSeal;
 
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
-
 typedef struct PaletteFadeControl {
     u16 unfadedMask;
     u16 wait : 6;
@@ -1074,6 +1066,7 @@ typedef struct CaptureAttempt {
 #include "library/spl_emitter.h"
 #include "library/spl_texture.h"
 #include "library/spl_manager.h"
+#include "overlay_55.h"
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;

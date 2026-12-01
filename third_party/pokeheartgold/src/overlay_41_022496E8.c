@@ -1,5 +1,6 @@
 #include "global.h"
 #include "simple3dmodel.h"
+#include "touchscreen.h"
 #include "pokemon_types_def.h"
 #include "pokepic.h"
 #include "overlay_01_021F1348.h"
@@ -23,21 +24,6 @@ typedef struct SpriteAnimFrame {
 } SpriteAnimFrame;
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 void Pokepic_Delete(Pokepic *monSprite);
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
 typedef struct {
     Pokepic *unk_00;
     TouchscreenHitbox unk_04;
@@ -94,20 +80,14 @@ enum PokemonSpriteAttribute {
     MON_SPRITE_SHADOW_SIZE = 46,
 };
 void ov41_022497A0(UnkStruct_020298D8 *param0, int *param1, int *param2);
-void ov41_02249978(TouchScreenRect *rect, int param1, int param2, int param3, int param4);
-void TouchscreenHitbox_TouchHeldIsIn(Simple3DModel *model);
-#if defined(SDK_PORT) || defined(NONMATCHING)
-BOOL TouchscreenHitbox_PointIsIn(Simple3DModel *model);
-#else
-void TouchscreenHitbox_PointIsIn(Simple3DModel *model);
-#endif
+void ov41_02249978(TouchscreenHitbox *rect, int param1, int param2, int param3, int param4);
 
 void ov41_022496E8(UnkStruct_020298D8 *param0);
 void ov41_02249700(UnkStruct_020298D8 *param0, int param1);
 int ov41_02249710(UnkStruct_020298D8 *param0);
 void ov41_0224971C(UnkStruct_020298D8 *param0, int param1, int param2);
-void ov41_02249768(UnkStruct_ov5_021F4DD8 *param0);
-void ov41_02249774(UnkStruct_ov5_021F4DD8 *param0);
+BOOL ov41_02249768(UnkStruct_020298D8 *param0);
+BOOL ov41_02249774(UnkStruct_020298D8 *param0, u32 x, u32 y);
 void ov41_02249780(UnkStruct_020298D8 *param0, int *xCenter, int *yCenter);
 void ov41_022497A0(UnkStruct_020298D8 *param0, int *param1, int *param2);
 
@@ -137,12 +117,12 @@ void ov41_0224971C(UnkStruct_020298D8 *param0, int param1, int param2) {
     ov41_02249978(&param0->unk_04, param1, param2, v0, v1);
 }
 
-void ov41_02249768(UnkStruct_ov5_021F4DD8 *param0) {
-    TouchscreenHitbox_TouchHeldIsIn(&param0->unk_04);
+BOOL ov41_02249768(UnkStruct_020298D8 *param0) {
+    return TouchscreenHitbox_TouchHeldIsIn(&param0->unk_04);
 }
 
-void ov41_02249774(UnkStruct_ov5_021F4DD8 *param0) {
-    TouchscreenHitbox_PointIsIn(&param0->unk_04);
+BOOL ov41_02249774(UnkStruct_020298D8 *param0, u32 x, u32 y) {
+    return TouchscreenHitbox_PointIsIn(&param0->unk_04, x, y);
 }
 
 void ov41_02249780(UnkStruct_020298D8 *param0, int *xCenter, int *yCenter) {

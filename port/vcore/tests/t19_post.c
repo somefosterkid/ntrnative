@@ -232,6 +232,36 @@ VCT_TEST(p19_edge_with_antialias) {
   VCT_EQ(s->f3d.out[5][5], PX(33, 29, 0, 31));
 }
 
+/* antialiasing with nothing behind (GBATEK 51 "Polygon Size": with it on, polygons are rendered at full size, so connected
+ * polygons overlap on their shared edges): an unmarked edge pixel with no 4-neighbour behind it stays as drawn (vc_aa_inner 0,
+ * the old rule: alpha = coverage); one whose neighbour lies one depth step behind blends with it under either rule; an
+ * edge-marked pixel on the screen border (marked against the rear plane's ID, nothing in the grid behind it) keeps the edge
+ * colour at alpha 16 under either rule */
+VCT_TEST(p19_antialias_none_behind) {
+  int was = vc_aa_inner;
+  for (int old = 0; old < 2; old++) {
+    VCoreState *s = vct_state();
+    vc_aa_inner = !old;
+    vct_io16(s, VC_REG_DISP3DCNT, (1 << 4) | (1 << 5));
+    vct_io16(s, VC_REG_EDGE_COLOR, 0x001F);
+    vct_io32(s, VC_REG_CLEAR_COLOR, 0); /* the rear plane's ID 0 */
+    fill_bg(s, PX(63, 63, 63, 31), 100, 1);
+    s->f3d.flags[5][5] = VC_F3_EDGE; /* every neighbour at its depth */
+    s->f3d.coverage[5][5] = 20;
+    s->f3d.flags[10][5] = VC_F3_EDGE; /* its right neighbour red and 1 deeper */
+    s->f3d.coverage[10][5] = 20;
+    s->f3d.color[10][6] = PX(63, 0, 0, 31);
+    s->f3d.depth[10][6] = 101;
+    s->f3d.flags[50][0] = VC_F3_EDGE; /* the left border */
+    s->f3d.coverage[50][0] = 31;
+    vc_3d_post(s);
+    VCT_EQ(s->f3d.out[5][5], old ? PX(63, 63, 63, 20) : PX(63, 63, 63, 31));
+    VCT_EQ(s->f3d.out[10][5], PX(63, 41, 41, 31));
+    VCT_EQ(s->f3d.out[50][0], PX(63, 0, 0, 16));
+  }
+  vc_aa_inner = was;
+}
+
 /* ---- synthetic scenes for the oracle (VCT_EMIT=DIR): engine A BG0 = 3D, one white triangle or the bare rear plane ---- */
 static VCoreState *scene_base(u16 d3, u32 clear) {
   VCoreState *s = vct_state();
@@ -292,4 +322,29 @@ VCT_TEST(p19_scene_fog_triangle) {
   vct_io32(s, VC_REG_FOG_COLOR, 0x7FFF | (31 << 16));
   scene_tri(s, 1);
   vct_emit(s, "p19_fog_tri");
+}
+
+/* a quad of four triangles fanned around an off-centre point, all at one depth (the 3D VS of Gen 5's rival intro is such a mesh):
+ * with antialiasing on, no inner edge may turn translucent (p21_aa_flat_mesh checks the pixels; this scene is the GPU's check) */
+VCT_TEST(p19_scene_aa_flat_mesh) {
+  VCoreState *s = scene_base(1 << 4, 0x03E0);
+  u32 one = 0x1000, ident[16] = {one, 0, 0, 0, 0, one, 0, 0, 0, 0, one, 0, 0, 0, 0, one};
+  u32 p;
+  p = 0; vct_gx(s, VC_OP_MTX_MODE, 1, &p);
+  vct_gx(s, VC_OP_MTX_LOAD_4x4, 16, ident);
+  p = 2; vct_gx(s, VC_OP_MTX_MODE, 1, &p);
+  vct_gx(s, VC_OP_MTX_IDENTITY, 0, NULL);
+  p = 0xBFFF0000u; vct_gx(s, VC_OP_VIEWPORT, 1, &p);
+  p = 0x011F00C0u; vct_gx(s, VC_OP_POLYGON_ATTR, 1, &p);
+  p = 0; vct_gx(s, VC_OP_TEXIMAGE_PARAM, 1, &p);
+  p = 0x7FFF; vct_gx(s, VC_OP_COLOR, 1, &p);
+  p = 0; vct_gx(s, VC_OP_BEGIN_VTXS, 1, &p);
+  static const u32 c = 0x00CC0199u, k[5] = {0xF800F800u, 0xF8000800u, 0x08000800u, 0x0800F800u, 0xF800F800u}; /* (x, y) s16 pairs */
+  for (int t = 0; t < 4; t++) {
+    u32 v[3][2] = {{c, 0}, {k[t], 0}, {k[t + 1], 0}};
+    for (int i = 0; i < 3; i++) vct_gx(s, VC_OP_VTX_16, 2, v[i]);
+  }
+  vct_gx(s, VC_OP_END_VTXS, 0, NULL);
+  p = 0; vct_gx(s, VC_OP_SWAP_BUFFERS, 1, &p);
+  vct_emit(s, "p19_aa_flat_mesh");
 }

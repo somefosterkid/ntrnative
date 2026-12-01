@@ -4,7 +4,7 @@
 
 struct SysTask;
 struct SysTaskQueue;
-void sub_02013364(int left, int top, int right, int bottom, enum HardwareWindow windowID, enum DSScreen screen);
+void sub_02013364(int left, int top, int right, int bottom, int windowID, enum DSScreen screen);
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,

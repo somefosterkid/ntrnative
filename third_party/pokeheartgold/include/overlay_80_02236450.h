@@ -5,7 +5,7 @@
 
 u32 ov80_02236A88(u8 challengeMode);
 
-s32 ov80_02236AF0(void);
-s32 ov80_02236B18(void);
+s32 ov80_02236AF0(u8 arg0);
+s32 ov80_02236B18(u8 arg0);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_02236450_H

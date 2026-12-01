@@ -706,7 +706,7 @@ static void PrintGrid(FILE *f, const PortMap *m, const Win *w) {
                                  : in && (m->cell[cz][cx].flags & PORT_MAP_HOLE)                 ? 'o'
                                  : in && (m->cell[cz][cx].flags & PORT_MAP_SWITCH) && k == '.' ? '='
                                  : in && m->cell[cz][cx].slide && (k == '.' || k == ',')
-                                     ? (m->cell[cz][cx].slide == PORT_MAP_ICE ? 'i' : m->cell[cz][cx].slide >= PORT_MAP_CANNON ? 'c'
+                                     ? (m->cell[cz][cx].slide == PORT_MAP_ARROW ? "udlrS"[m->cell[cz][cx].ihc % 5] : m->cell[cz][cx].slide == PORT_MAP_ICE ? 'i' : m->cell[cz][cx].slide >= PORT_MAP_CANNON ? 'c'
                                         : m->cell[cz][cx].slide >= PORT_MAP_PAD ? 'p' : 's')
                                      : k;
                 any |= in && Loaded(&m->cell[cz][cx]);
@@ -1079,6 +1079,7 @@ int PortRoute_ParseGoal(const char *tok, PortRouteGoal *g, char *why, int whyN) 
 static const int kDx[4] = {0, 0, -1, 1}, kDz[4] = {-1, 1, 0, 0};
 
 static int sSurf;   // the player is surfing (m->surf, set by PortRoutePlan_Next): the water is walkable
+static int sSea;    // surfing toward a G:X,Z water tile: the plan stays on the water (a step onto land would end the surf for good)
 
 static int Walkable(char k) {
     return k == '.' || k == ',' || k == '?' || (k == '~' && sSurf);
@@ -1984,6 +1985,9 @@ static int Search(const PortMap *m, int start, int hand, int *bestHOut) {
             if (sSurf && nk == '~' && (ck == '.' || ck == ',')) {
                 continue;   // a surfing player who steps onto land stops surfing: no walking from land back into water (F:surf starts again)
             }
+            if (sSea && ck == '~' && (nk == '.' || nk == ',' || nk == 'e')) {
+                continue;   // the target is water: no landing on the way (the planner walked ashore through unloaded '?' tiles, the surf lost)
+            }
             if (sPlace[c] && m->place[sPlace[c] - 1].dir == d &&   // its way's key on an active place: the hand-off (above)
                 ((sSw >> m->place[sPlace[c] - 1].s) & 1) == (unsigned)m->place[sPlace[c] - 1].want) {
                 continue;
@@ -2246,6 +2250,8 @@ static int PlanNext(const PortRouteState *st, const PortRouteGoal *goal, PortRou
         return PLAN_NONE;
     }
     sSurf = m->surf;
+    sSea = sSurf && goal->kind == GOAL_TILE && goal->x >= m->x0 && goal->z >= m->z0 && goal->x < m->x0 + N && goal->z < m->z0 + N &&
+           m->cell[goal->z - m->z0][goal->x - m->x0].kind == '~';
     GoalName(goal, gname, sizeof gname);
     if (st->zone != sTmpZone) {
         sTmpN = 0;

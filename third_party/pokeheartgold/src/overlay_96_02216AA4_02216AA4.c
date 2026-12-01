@@ -3,15 +3,16 @@
 #include "pokeathlon/pokeathlon.h"
 
 #include "overlay_96_ov96_rd_work.h"
+#include "overlay_96_ov96_digit_work.h"
 
 
-void ov96_02216770(Ov96RdSlot *slot, s16 *pos, u32 *digits, u32 idx, void *flags, s32 param_6, s32 param_7);
+void ov96_02216770(Ov96RdSlot *slot, s16 *pos, Ov96DigitWork *digits, u32 idx, void *flags, s32 param_6, s32 param_7);
 
-void ov96_02216934(Ov96RdSlot *slot, s16 *pos, void *digits, u32 idx, void *flags, s32 param_6, s32 param_7);
+void ov96_02216934(Ov96RdSlot *slot, s16 *pos, Ov96DigitWork *digits, u32 idx, void *flags, s32 param_6, s32 param_7);
 
 void ov96_02216A54(Ov96RdSlot *slot, s16 *pos, void *flags, s32 param_4, s32 param_5);
 
-void ov96_0221996C(void *digits, u32 idx, u32 param_3, s32 param_4);
+void ov96_0221996C(Ov96DigitWork *digits, u32 idx, u32 param_3, s32 param_4);
 
 typedef struct BF_ov96_02216AA4_0 {
     u8 pad0 : 5;
@@ -19,16 +20,16 @@ typedef struct BF_ov96_02216AA4_0 {
 } BF_ov96_02216AA4_0;
 
 
-void ov96_02216AA4(void *arg0, Ov96RdSlot *slot, void *arg2, PokeathlonCourseData *arg3, u32 arg4);
+void ov96_02216AA4(void *arg0, Ov96RdSlot *slot, Ov96DigitWork *arg2, PokeathlonCourseData *arg3, u32 arg4);
 
-void ov96_02216AA4(void *arg0, Ov96RdSlot *slot, void *arg2, PokeathlonCourseData *arg3, u32 arg4) {
+void ov96_02216AA4(void *arg0, Ov96RdSlot *slot, Ov96DigitWork *arg2, PokeathlonCourseData *arg3, u32 arg4) {
     s32 sp24;
     u8 *sp20;
     s32 sp1C;
     s32 sp18;
     s32 sp14;
     PokeathlonCourseData *sp10;
-    void *spC;
+    Ov96DigitWork *spC;
     s32 var_r6;
     s32 var_r0;
     s32 both;

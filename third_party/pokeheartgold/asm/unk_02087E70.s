@@ -18,6 +18,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.public _021028B4
 _021028B4:

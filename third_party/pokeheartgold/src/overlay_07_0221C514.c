@@ -5,6 +5,13 @@
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_battle_anim_system.h"
 #include "sys_task.h"
+#include "bg_window.h"
+#include "palette.h"
+#include "sprite.h"
+#include "sprite_system.h"
+#include "overlay_07_battle_bg_anim.h"
+#include "overlay_07_battle_anim_tracking.h"
+#include "overlay_73_wifi_battle_tower_app_state.h"
 
 struct BattleAnimContext;
 struct BattleAnimSystem;
@@ -17,7 +24,6 @@ struct SpriteManager;
 struct SpriteTrackingTask;
 struct SysTask;
 struct SysTaskQueue;
-typedef struct BgConfig BgConfig;
 enum NarcID {
     NARC_INDEX_BATTLE__SKILL__WAZA_SEQ = 0,
     NARC_INDEX_BATTLE__SKILL__SUB_SEQ,
@@ -215,15 +221,7 @@ enum NarcID {
     NARC_INDEX_GRAPHIC__LIBRARY_TV,
     NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA_GIRA,
 };
-typedef struct PaletteData PaletteData;
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
-typedef struct ManagedSprite ManagedSprite;
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
     SPRITE_RESOURCE_PLTT,
@@ -233,7 +231,6 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MULTI_ANIM,
     SPRITE_RESOURCE_MAX,
 };
-typedef struct SpriteManager SpriteManager;
 typedef struct BattleBackgroundReference {
     int narcID;
     int tilesNarcMemberIdx;
@@ -268,22 +265,9 @@ typedef struct PokemonSpriteDrawContext {
     ManagedSprite *sprite;
     BOOL active;
 } PokemonSpriteDrawContext;
-typedef struct BattleBgAnim BattleBgAnim;
-typedef struct SpriteTrackingTask SpriteTrackingTask;
-typedef struct BgTrackingTask BgTrackingTask;
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
-void *Heap_Alloc(u32 heapID, u32 size);
 void Heap_Free(void *ptr);
 void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
-typedef struct {
-    SysTask *unk_00;
-    BOOL unk_04;
-    u16 unk_08[4][16];
-    u16 unk_88[21][16];
-    s16 unk_328;
-    s8 unk_32A;
-    u8 unk_32B;
-} UnkStruct_ov61_0222C3B0;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 typedef struct BattleAnimSoundContext {

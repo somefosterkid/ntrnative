@@ -172,12 +172,12 @@ struct UnkStruct_ov70_0225CC54_t {
     UnkStruct_ov70_0225CC54_sub1 unk_0C;
     void (*unk_24)(struct UnkStruct_ov70_0225CC54_t *, UnkStruct_ov70_0225CA20 *);
 };
-void ov48_0225A43C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1, int param2);
-void ov48_0225A41C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1);
+BOOL ov48_0225A43C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1, int param2);
+BOOL ov48_0225A41C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1);
 
 void ov48_0225A428(UnkStruct_ov69_0225E084 *param0);
 
-void ov48_0225A430(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1);
+BOOL ov48_0225A430(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1);
 
 void ov48_0225A338(u8 *arg0, u8 *arg1) {
     s32 v0;
@@ -237,8 +237,8 @@ void ov48_0225A354(UnkStruct_ov69_0225E084 *param0, UnkStruct_ov69_0225EF54 *par
     }
 }
 
-void ov48_0225A41C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1) {
-    ov48_0225A43C(param0, param1, 2);
+BOOL ov48_0225A41C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1) {
+    return ov48_0225A43C(param0, param1, 2);
 }
 
 void ov48_0225A428(UnkStruct_ov69_0225E084 *param0) {
@@ -246,6 +246,6 @@ void ov48_0225A428(UnkStruct_ov69_0225E084 *param0) {
     param0->unk_3C = v0 * 1;
 }
 
-void ov48_0225A430(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1) {
-    ov48_0225A43C(param0, param1, 1);
+BOOL ov48_0225A430(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA20 *param1) {
+    return ov48_0225A43C(param0, param1, 1);
 }

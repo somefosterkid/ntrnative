@@ -26,6 +26,10 @@
 #include "gf_gfx_planes.h"
 #include "palette.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "frontier/frontier_script_manager.h"
+#include "frontier/frontier_menu_manager.h"
+#include "overlay_80_unk_struct_ov104_0223f174.h"
+#include "sprite_system.h"
 
 struct BattleFrontier;
 struct BgConfig;
@@ -42,7 +46,7 @@ struct JournalEntry;
 struct ListMenu2D;
 struct MsgData;
 struct PaletteData;
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 struct ParticleSystem;
 struct SPLAlphaAnim;
 struct SPLBehavior;
@@ -73,63 +77,7 @@ struct UnkStruct_ov63_0222D77C_t;
 struct SaveVarsFlags;
 struct Window;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 typedef struct ListMenu2D ListMenu2D;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    ListMenu2D *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 typedef struct JournalEntry JournalEntry;
@@ -144,7 +92,6 @@ typedef struct {
     SysTask *unk_04;
     u32 unk_08;
 } UnkStruct_ov104_0223F094;
-typedef struct UnkStruct_ov104_0223F174_t UnkStruct_ov104_0223F174;
 void ov80_0223AC24(int param0, u32 param1, u32 param2, BOOL *param3, u32 param4);
 enum FadeType {
     FADE_TYPE_BRIGHTNESS_OUT = 0,
@@ -240,38 +187,11 @@ void RemoveWindow(Window *window);
 void ScheduleWindowCopyToVram(Window *window);
 void ClearWindowTilemapAndCopyToVram(Window *window);
 void FillWindowPixelBuffer(Window *window, u8 val);
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
 void PaletteData_FillPaletteInBuffer(PaletteData *paletteData, enum PaletteBufferId bufferID, enum PaletteSelector selector, u16 fillVal, u16 start, u16 end);
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-typedef struct SpriteSystem {
-    enum HeapID heapID;
-    int spriteManagerCount;
-    BOOL inUse;
-    NNSG2dCellTransferState *cellTransferStates;
-    G2dRenderer renderer;
-} SpriteSystem;
-typedef struct SpriteManager {
-    SpriteList *sprites;
-    SpriteResourcesHeaderList *resourceHeaders;
-    GF_2DGfxResHeader *resourcePaths;
-    SpriteResourceCollection *ownedResources[GF_GFX_RES_TYPE_MAX];
-    GF_2DGfxResObjList *unownedResources[GF_GFX_RES_TYPE_MAX];
-    int loadedResourceCount[GF_GFX_RES_TYPE_MAX];
-    int numResourceTypes;
-} SpriteManager;
 typedef struct CameraPositionHistory {
     int historySize;
     int currentHistoryIndex;

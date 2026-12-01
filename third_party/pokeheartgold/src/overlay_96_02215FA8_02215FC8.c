@@ -4,7 +4,7 @@
 
 #include "overlay_96_ov96_rd_work.h"
 
-void ov96_02219FE4(void *arg0);
+void ov96_02219FE4(struct Ov96RdRunnerPool *arg0);
 
 s32 ov96_022158D4(s32, s32);
 

@@ -6,7 +6,7 @@
 #include "overlay_96_ov96_pic_panel.h"
 #include "sprite.h"
 
-void ov96_02203B44(u32 param_1, Ov96SpriteMgr *mgr) {
+void ov96_02203B44(Ov96PicPanel *panel, Ov96SpriteMgr *mgr) {
     ov96_021EB2BC(mgr, NARC_a_2_1_7, 0xd, 0x65, 2);
     ov96_021EB2F4(mgr, NARC_a_2_1_7, 10, 0x65, 2, 4);
     ov96_021EB334(mgr, NARC_a_2_1_7, 0xc, 0x65);

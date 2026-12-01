@@ -15,11 +15,11 @@ extern OamCharTransferParam ov108_021EA98C;
 extern OamManagerParam ov108_021EA9A0;
 void ov108_021E838C(SafariAreaCustomizer *arg0);
 void ov108_021E83C8(SafariAreaCustomizer *arg0);
-s32 ov108_021E853C(void *, SpriteList *);
+void ov108_021E853C(struct Ov108SpriteManager *, SpriteList *);
 extern ResdatIdList ov108_021EA97C;
 void ov108_021E83F0(SafariAreaCustomizer *arg0);
 void ov108_021E844C(SafariAreaCustomizer *arg0);
-void ov108_021E852C(void *arg0);
+void ov108_021E852C(struct Ov108SpriteManager *arg0);
 void ov108_021E846C(SafariAreaCustomizer *arg0);
 
 s32 ov108_021E82E0(SafariAreaCustomizer *arg0, s32 arg1) {

@@ -1,9 +1,9 @@
 #include "global.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 #include "math_util.h"
 #include "overlay_96_unk_struct_ov96_021_f74a4.h"
 
-void ov96_021EB564(void *param_1, s32 param_2);
 
 void ov96_021F7620(UnkStruct_ov96_021F74A4 *param_1);
 

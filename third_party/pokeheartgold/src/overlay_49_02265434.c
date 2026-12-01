@@ -3,19 +3,7 @@
 #include "constants/heap.h"
 
 #include "field/overlay_01_021FB878.h"
-
-typedef struct {
-    s32 unk_00;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 unk_0C;
-    fx32 unk_10;
-    fx32 unk_14;
-    fx32 unk_18;
-    fx32 unk_1C;
-    fx32 unk_20;
-    fx32 unk_24;
-} UnkStruct_ov70_022692B4;
+#include "overlay_49_unk_struct_ov70_02269800.h"
 
 BOOL ov49_02265434(UnkStruct_ov70_022692B4 *param0, s32 param1);
 

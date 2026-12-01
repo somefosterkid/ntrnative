@@ -4,6 +4,7 @@
 
 #include "heap.h"
 #include "math_util.h"
+#include "overlay_96_unk_struct_ov96_022044a0.h"
 
 void ov96_02204320(s32 arg0, VecFx32 *arg1);
 
@@ -16,17 +17,17 @@ void ov96_02204320(s32 arg0, VecFx32 *arg1) {
     MTX_MultVec43(arg1, &v0, arg1);
 }
 
-void *ov96_02204364(enum HeapID param_1, s8 param_2);
+UnkStruct_ov96_022044A0 *ov96_02204364(enum HeapID param_1, s8 param_2);
 
-void *ov96_02204364(enum HeapID param_1, s8 param_2) {
-    void *dest;
+UnkStruct_ov96_022044A0 *ov96_02204364(enum HeapID param_1, s8 param_2) {
+    UnkStruct_ov96_022044A0 *dest;
 
-    dest = Heap_Alloc(param_1, 0xcc);
-    MI_CpuFill8(dest, 0, 0xcc);
-    *(s8 *)((u8 *)dest + 0xc4) = param_2;
-    *(s8 *)((u8 *)dest + 0xc9) = 4 - param_2;
-    *(u8 *)((u8 *)dest + 200) = *(u8 *)((u8 *)dest + 0xc9);
-    *(u8 *)((u8 *)dest + 199) = 0x28;
-    *(u8 *)((u8 *)dest + 0xc6) = *(u8 *)((u8 *)dest + 199);
+    dest = Heap_Alloc(param_1, sizeof(UnkStruct_ov96_022044A0));
+    MI_CpuFill8(dest, 0, sizeof(UnkStruct_ov96_022044A0));
+    dest->unk_C4 = param_2;
+    dest->unk_C9 = 4 - param_2;
+    dest->unk_C8 = dest->unk_C9;
+    dest->unk_C7 = 0x28;
+    dest->unk_C6 = dest->unk_C7;
     return dest;
 }

@@ -4,6 +4,7 @@
 #include "sys_task_api.h"
 #include "constants/heap.h"
 #include "bg_window.h"
+#include "overlay_80_02239DD0.h"
 #include "overlay_80_02239F48.h"
 #include "palette.h"
 #include "sys_task.h"
@@ -44,16 +45,16 @@ void ov80_02239EC4(SysTask **ptr) {
 }
 
 void ov80_02239ED8(SysTask *task, void *param) {
-    u8 *param_2 = param;
-    if (*(u8 *)(param_2 + 0x22008) < 0xc) {
-        *(u8 *)(param_2 + 0x22008) = *(u8 *)(param_2 + 0x22008) + 1;
+    UnkStruct_ov104_0223DB34 *param_2 = param;
+    if (param_2->unk_22008 < 0xc) {
+        param_2->unk_22008 = param_2->unk_22008 + 1;
         return;
     }
-    *(u8 *)(param_2 + 0x22008) = 0;
-    BG_LoadCharTilesData(*(BgConfig **)(param_2 + 4), 3, (void *)(param_2 + 0x2008 + (u32) * (u8 *)(param_2 + 0x22009) * 0x10000), 0x10000, 0);
-    BG_LoadScreenTilemapData(*(BgConfig **)(param_2 + 4), 3, (void *)(param_2 + 8 + (u32) * (u8 *)(param_2 + 0x22009) * 0x1000), 0x1000);
-    ScheduleBgTilemapBufferTransfer(*(BgConfig **)(param_2 + 4), 3);
-    *(u8 *)(param_2 + 0x22009) = *(u8 *)(param_2 + 0x22009) ^ 1;
+    param_2->unk_22008 = 0;
+    BG_LoadCharTilesData(param_2->unk_04, 3, param_2->unk_2008[param_2->unk_22009], 0x10000, 0);
+    BG_LoadScreenTilemapData(param_2->unk_04, 3, param_2->unk_08[param_2->unk_22009], 0x1000);
+    ScheduleBgTilemapBufferTransfer(param_2->unk_04, 3);
+    param_2->unk_22009 = param_2->unk_22009 ^ 1;
     return;
 }
 

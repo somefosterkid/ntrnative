@@ -1,15 +1,15 @@
 #include "global.h"
+#include "overlay_96_sprite_res_man.h"
+#include "overlay_96_ov96_sprite_mgr.h"
+#include "pokeathlon/pokeathlon.h"
+#include "overlay_96_unk_struct_ov96_021e9a78.h"
+#include "unk_02009D48.h"
 
-void ov96_021E62AC(void *param_1, s32 param_2, u32 param_3, u32 param_4, u32 param_5, u16 param_6, void *param_7);
 
-u32 ov96_021EB5E8(s32 param_1);
 
-void ov96_021E634C(void *param_1, s32 param_2, u32 param_3, s32 param_4, u32 param_5, u8 param_6, void *param_7);
+void ov96_021E634C(PokeathlonCourseData *data, s32 baseY, UnkStruct_ov96_021E9A78 *resSrc, Ov96SpriteMgr *mgr, NNS_G2D_VRAM_TYPE vram, u8 count, u16 *pos) {
+    SpriteList *list;
 
-void ov96_021E634C(void *param_1, s32 param_2, u32 param_3, s32 param_4, u32 param_5, u8 param_6, void *param_7) {
-    u32 uVar1;
-
-    uVar1 = ov96_021EB5E8(param_4);
-    ov96_021E62AC(param_1, param_2, param_3, uVar1, param_5, (u32)param_6, param_7);
-    return;
+    list = ov96_021EB5E8(mgr);
+    ov96_021E62AC(data, baseY, resSrc, list, vram, count, pos);
 }

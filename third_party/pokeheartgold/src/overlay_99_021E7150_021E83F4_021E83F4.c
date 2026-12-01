@@ -48,7 +48,6 @@ enum PokeathlonRecordScreenState {
     RECORD_SCREEN_STATE_EXIT,
 };
 
-typedef struct PokeathlonEventRecordData PokeathlonEventRecordData;
 
 extern const char _021EA5E4[];
 

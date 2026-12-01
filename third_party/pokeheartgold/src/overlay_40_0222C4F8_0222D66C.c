@@ -26,10 +26,10 @@ void ov40_0222D66C(UnkStruct_ov62_022312B0 *arg0, UnkStruct_ov62_0223118C *arg1,
     RemoveWindow(&window);
 }
 
-void ov40_0222D6D0(void *arg0);
+void ov40_0222D6D0(UnkStruct_ov62_022312B0 *arg0);
 
-void ov40_0222D6D0(void *arg0) {
-    sub_02013938(((UnkStruct_02013910 *)((UnkStruct_ov62_022312B0 *)arg0)->unk_10));
-    TextOBJ_Destroy(((TextOBJ *)((UnkStruct_ov62_022312B0 *)arg0)->unk_0C));
-    sub_02021B5C(arg0 + 0x10);
+void ov40_0222D6D0(UnkStruct_ov62_022312B0 *arg0) {
+    sub_02013938(((UnkStruct_02013910 *)arg0->unk_10));
+    TextOBJ_Destroy(((TextOBJ *)arg0->unk_0C));
+    sub_02021B5C(&arg0->unk_14);
 }

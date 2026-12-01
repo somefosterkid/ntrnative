@@ -30,6 +30,8 @@
 #include "save/save_control.h"
 #include "system/game_system.h"
 #include "system/wipe.h"
+#include "field/event_mapchange.h"
+#include <stdlib.h>
 
 u32 func_ov021_021a308c(FieldPlayer *player);   // src/ov021/field_player.c: the player's observe status (pokebw2's FieldPlayer_GetMoveObserveStatus)
 
@@ -176,6 +178,32 @@ static void PortSaveFirst_Frame(GameSystem *gsys) {
     }
 }
 
+void PortScreen_Map(int map);   // port/src/screen_log.c: the SCREEN line's map
+
+// BWPORT_G5_WARP=ZONE:X:Z[:DIR] (a test hook for checks in places no test save reaches, docs/speed-options.md's map
+// loading): once the field is up and no event runs, the game's own grid map change to that zone and tile (DIR: the
+// facing, 0 up 1 down 2 left 3 right; default 1), once a boot
+static GameEvent *PortWarp5_Provider(GameSystem *gsys, void *data) {
+    const int *w = data;
+    VecFx32 pos = {FX32_CONST(w[1] * 16 + 8), 0, FX32_CONST(w[2] * 16 + 8)};
+
+    return EventMapChange_CreateGridDefault(gsys, GSYS_GetField(gsys), (u16)w[0], &pos, (u16)w[3]);
+}
+
+static void PortWarp5_Frame(GameSystem *gsys) {
+    static int sState = -1, sWarp[4] = {0, 0, 0, 1};
+
+    if (sState < 0) {
+        const char *e = getenv("BWPORT_G5_WARP");
+
+        sState = e != NULL && sscanf(e, "%d:%d:%d:%d", &sWarp[0], &sWarp[1], &sWarp[2], &sWarp[3]) >= 3 ? 1 : 0;
+    }
+    if (sState == 1 && GSYS_GetField(gsys) != NULL && GSYS_FeedEventsFromProvider(gsys, PortWarp5_Provider, sWarp)) {
+        fprintf(stderr, "bwport: warp zone %d %d,%d (V-blank %u)\n", sWarp[0], sWarp[1], sWarp[2], (unsigned)OS_GetVBlankCount());
+        sState = 2;
+    }
+}
+
 BOOL GSYS_UpdateEvents(GameSystem *gsys) {
     static BOOL sOn, sSaveOn;
     static int sSaveState = -1;
@@ -215,6 +243,9 @@ BOOL GSYS_UpdateEvents(GameSystem *gsys) {
         fprintf(stderr, "bwport: field: up at V-blank %u (no event running)\n", (unsigned)OS_GetVBlankCount());
         sFieldUp = TRUE;
     }
+    if (sFieldUp) {
+        PortWarp5_Frame(gsys);
+    }
     // the route test hooks (port/src/route_test.c): the position log and the pilot; both off unless their variable is set
     PlayerState *ps = GSYS_GetPlayerState(gsys);
     if (ps != NULL) {
@@ -222,11 +253,13 @@ BOOL GSYS_UpdateEvents(GameSystem *gsys) {
         PortRouteState rs = {PORT_ROUTE_GAME, PlayerState_GetZoneID(ps), pos->x / (16 << 12), pos->z / (16 << 12),
                              GSYS_GetNowEvent(gsys) != NULL, saveState, -1, pos->x >> 12, pos->z >> 12};
 
+        PortScreen_Map((int)PlayerState_GetZoneID(ps));
         sPortMapGsys = gsys;   // the pilot's map (port/include/port_route_map_game.h)
         PortRouteMap_SetAdapter(&kPortRouteGen5);
         PortStory_Hook(gsys);   // the story readout (port/include/port_route_story_game.h)
         PortBwSweep_Frame(gsys);   // the battle sweep's wild battle (port/include/port_bw_sweep_field.h)
         PortRoute_Frame(&rs);
+        PortRoute_NpcLog(PORT_ROUTE_GAME);
     }
     return ret;
 }

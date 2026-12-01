@@ -3,7 +3,7 @@
 #include "overlay_01_021F1348.h"
 #include "player_avatar.h"
 
-s32 ov01_021F3084(PlayerAvatar *, u32);
+void ov01_021F3084(PlayerAvatar *, u32);
 
 void ov01_021F1B38(PlayerAvatar *arg0);
 

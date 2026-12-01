@@ -32,7 +32,13 @@ typedef struct Ov96CourseHud {
 struct Ov96CourseHud *ov96_0221464C(enum HeapID heapID, struct BgConfig *bgConfig, struct PokeathlonCourseData *course);
 void ov96_02214690(Ov96CourseHud *hud);
 void ov96_022146C0(Ov96CourseHud *hud);
-void ov96_02214718(void *arg0, Ov96CourseHud *hud, s32 arg2, s32 arg3);
+struct Ov96SpriteMgr;
+struct UnkStruct_ov96_021E9A78;
+#if defined(SDK_PORT)
+void ov96_02214718(struct Ov96SpriteMgr *mgr, Ov96CourseHud *hud, struct UnkStruct_ov96_021E9A78 *res);
+#else
+void ov96_02214718(struct Ov96SpriteMgr *arg0, Ov96CourseHud *hud, struct UnkStruct_ov96_021E9A78 *arg2, s32 arg3);
+#endif
 void ov96_022147FC(Ov96CourseHud *hud);
 void ov96_022148A4(Ov96CourseHud *hud);
 void ov96_022148E8(Ov96CourseHud *hud, s32 arg1, s32 arg2);

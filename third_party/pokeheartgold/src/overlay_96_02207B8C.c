@@ -32,10 +32,10 @@ s32 ov96_02207B8C(Ov96HurdleRunner *arg0) {
     return 0;
 }
 
-void ov96_02207BD4(void);
+u8 ov96_02207BD4(u8 value);
 
-void ov96_02207BD4(void) {
-    return;
+u8 ov96_02207BD4(u8 value) {
+    return value;
 }
 
 s32 ov96_02207BD8(s32 param_1);

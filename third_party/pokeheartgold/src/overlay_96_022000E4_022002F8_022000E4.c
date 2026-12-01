@@ -21,6 +21,7 @@
 #include "unk_02013FDC.h"
 #include "overlay_96_ov96_mon_icon_work.h"
 #include "overlay_96_unk_struct_ov96_021e9a78.h"
+#include "overlay_96_ov96_sprite_mgr.h"
 
 typedef struct Words2 {
     u32 w[2];
@@ -31,13 +32,9 @@ typedef struct Ov96MonSpec {
     u16 form;
 } Ov96MonSpec;
 
-void ov96_021EB2BC(void *, u32, u32, u32, u32);
 
-void ov96_021EB2F4(void *, u32, u32, u32, u32, u8);
 
-void ov96_021EB334(void *, u32, u32, u32);
 
-void ov96_021EB36C(void *, u32, u32, u32);
 
 static const u8 ov96_0221C718[6] = { 0x90, 0x98, 0xA8, 0xB8, 0xC0, 0xD0 };
 
@@ -47,9 +44,9 @@ static const VecFx32 ov96_0221C748 = { 0, 0x50000, 0 };
 
 static const VecFx32 ov96_0221C754 = { 0xA0000, 0x260000, 0 };
 
-void ov96_022000E4(u32 param_1, void *param_2, u32 param_3, u32 param_4);
+void ov96_022000E4(Ov96MonIconWork *param_1, void *param_2, u32 param_3, u32 param_4);
 
-void ov96_022000E4(u32 param_1, void *param_2, u32 param_3, u32 param_4) {
+void ov96_022000E4(Ov96MonIconWork *param_1, void *param_2, u32 param_3, u32 param_4) {
     u32 *puVar1;
     s32 iVar2;
     u32 auStack_20[2] = { 0x66, 0x67 };
@@ -73,19 +70,12 @@ void ov96_022000E4(u32 param_1, void *param_2, u32 param_3, u32 param_4) {
 
 Sprite *ov96_021EA2C4(UnkStruct_ov96_021E9A78 *, SpriteList *, s32, enum HeapID);
 
-Ov96Obj *ov96_021EB3E4(void *, s32, s32, u8, u8);
 
-Sprite *ov96_021EB408(void *, s32, s32, u8, u8);
 
-Ov96Obj *ov96_021EB4F4(void *, s32, s32);
 
-void ov96_021EB52C(Ov96Obj *, s32, s32);
 
-void ov96_021EB564(Ov96Obj *, s32);
 
-void ov96_021EB588(Ov96Obj *, VecFx32 *);
 
-SpriteList *ov96_021EB5E8(void *);
 
 void ov96_02200C8C(void *arg0, Ov96MonIconWork *arg1);
 
@@ -261,7 +251,6 @@ void ov96_022003E8(Ov96MonIconWork *arg0, Ov96MonPicSpec *arg1) {
 
 void ov96_02200454(Ov96MonIconWork *work, u32 idx, u32 slot);
 
-Sprite *ov96_021EB5B8(Ov96Obj *);
 
 void ov96_02200454(Ov96MonIconWork *work, u32 idx, u32 slot) {
     if ((1 + 1) <= idx) {
@@ -393,7 +382,6 @@ void ov96_022005B4(Ov96MonIconWork *arg0, s32 arg1, u32 arg2) {
 
 void _s32_div_f(s32, u32);
 
-VecFx32 *ov96_021EB594(Ov96Obj *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov96_022006BC(Ov96MonIconWork *work, s32 param_2) {
@@ -653,7 +641,6 @@ void ov96_02200A64(Ov96MonIconWork *work, int time) {
     Sprite_SetAnimCtrlSeq(work->timeSprites[5], (u8)(time / 10) + 1);
 }
 
-void ov96_021EB630(Ov96Obj *, s32);
 
 void ov96_02200B04(Ov96MonIconWork *arg0, s32 arg1);
 
@@ -839,7 +826,6 @@ void ov96_02200C8C(void *arg0, Ov96MonIconWork *arg1) {
 }
 #endif
 
-SpriteResource **ov96_021EB5EC(void *, s32, s32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_02200D7C(void *arg0, Ov96MonIconWork *arg1) {

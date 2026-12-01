@@ -42,7 +42,7 @@ void Options_SetButtonModeOnMain(SaveData *saveData, u32 buttonMode) {
     }
 }
 
-u32 Options_GetTextSpeed(Options *options) {
+u32 Options_GetTextSpeed(const Options *options) {
     return options->textSpeed;
 }
 
@@ -50,7 +50,7 @@ void Options_SetTextSpeed(Options *options, u32 textSpeed) {
     options->textSpeed = textSpeed;
 }
 
-u8 Options_GetTextFrameDelay(Options *options) {
+u8 Options_GetTextFrameDelay(const Options *options) {
     u32 textSpeed = Options_GetTextSpeed(options);
 
     if (textSpeed == 0) {
@@ -96,7 +96,7 @@ void Options_SetButtonMode(Options *options, u32 buttonMode) {
     options->buttonMode = buttonMode;
 }
 
-u32 Options_GetFrame(Options *options) {
+u32 Options_GetFrame(const Options *options) {
     return options->frame;
 }
 

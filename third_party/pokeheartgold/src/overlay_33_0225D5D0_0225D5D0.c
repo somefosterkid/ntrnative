@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_33_ov33work.h"
 
 #include "bg_window.h"
 #include "filesystem.h"
@@ -40,14 +41,6 @@ typedef struct Ov33Args {
     u8 unk5;
     u16 unk6;
 } Ov33Args;
-
-typedef struct Ov33Config {
-    const WindowTemplate *windowTemplates;
-    const TouchscreenHitbox *hitboxes;
-    u8 unk8;
-    u8 unk9;
-    u16 unkA;
-} Ov33Config;
 
 extern const Ov33Config ov33_0225DA50[];
 

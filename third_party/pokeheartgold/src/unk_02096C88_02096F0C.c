@@ -144,8 +144,8 @@ s32 sub_02096FFC(void) {
     return iVar2;
 }
 
-s32 sub_02097018(UnkStruct_0209BDF8 *param_1, s32 param_2);
+void *sub_02097018(UnkStruct_0209BDF8 *param_1, s32 param_2);
 
-s32 sub_02097018(UnkStruct_0209BDF8 *param_1, s32 param_2) {
-    return *((s32 *)&param_1->unk_50) + param_2 * 0x590;
+void *sub_02097018(UnkStruct_0209BDF8 *param_1, s32 param_2) {
+    return param_1->unk_50 + param_2 * 0x590;
 }

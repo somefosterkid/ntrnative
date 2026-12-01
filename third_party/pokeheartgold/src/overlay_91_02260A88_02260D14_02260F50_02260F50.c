@@ -112,18 +112,6 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct {
-    Field3dObject unk_00[3];
-    Field3dModel unk_168[3];
-    Field3DModelAnimation unk_198[3];
-    fx32 unk_1D4;
-    u8 unk_1D8;
-    u8 unk_1D9;
-    s16 unk_1DA;
-    fx32 unk_1DC;
-    fx32 unk_1E0;
-} UnkStruct_ov115_02264FA0;
-
 extern const u16 ov91_02261D64[4][4];
 
 void ov91_02260F50(UnkStruct_ov115_02264FA0 *param0, UnkStruct_ov115_02261ADC *param1, NARC *param2, int param3, u32 param4, u32 heapID, NNSFndAllocator *param6);

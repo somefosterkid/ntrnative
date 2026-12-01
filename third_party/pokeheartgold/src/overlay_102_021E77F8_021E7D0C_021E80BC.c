@@ -3,27 +3,25 @@
 #include "unk_02005D10.h"
 #include "overlay_102_easy_chat_app.h"
 
-void ov102_021E7968(void *, MailMessage *);
 
-void ov102_021E79A0(void *, MailMessage *);
 
 u32 ov102_021E7D30(void *param_1, u32 param_2);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov102_021E7F6C(void *param_1, s32);
+s32 ov102_021E7F6C(void *param_1);
 #else
-u8 ov102_021E7F6C(void *param_1, s32);
+u8 ov102_021E7F6C(void *param_1);
 #endif
 
 void ov102_021E940C(void *, u32);
 
-u32 ov102_021E80BC(EasyChatApp *param_1, s32 arg1);
+u32 ov102_021E80BC(EasyChatApp *param_1);
 
-u32 ov102_021E80BC(EasyChatApp *param_1, s32 arg1) {
+u32 ov102_021E80BC(EasyChatApp *param_1) {
     u8 iVar1;
     u32 uVar2;
 
-    iVar1 = ov102_021E7F6C(param_1, arg1);
+    iVar1 = ov102_021E7F6C(param_1);
     switch (iVar1) {
     case 0:
     case 1:

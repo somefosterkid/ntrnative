@@ -13,7 +13,6 @@ void ov96_02217820(Ov96RdSprites *sprites);
 
 void ov96_021E8228(PokeathlonCourseData *, u32, s32, s32, s32);
 
-s32 ov96_021E8324(PokeathlonCourseData *, void (*)(PokeathlonCourseData *));
 
 s32 ov96_021EB144(void *, s32);
 

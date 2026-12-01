@@ -573,21 +573,21 @@ void *ov42_022298B4(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, Unk
     return NULL;
 }
 
-UnkStruct_ov42_02229A40 *ov42_02229974(s32 arg0, enum HeapID heapID) {
-    UnkStruct_ov42_02229A40 *temp_r0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov42_02229A40));
+UnkStruct_ov42_022299C0 *ov42_02229974(s32 arg0, enum HeapID heapID) {
+    UnkStruct_ov42_022299C0 *temp_r0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov42_022299C0));
     GF_ASSERT(temp_r0);
     s32 temp_r1 = arg0 + 1;
     temp_r0->unk4 = temp_r1;
-    void *temp_r0_2 = Heap_Alloc(heapID, temp_r1 * 8);
+    UnkStruct_ov44_02232031 *temp_r0_2 = Heap_Alloc(heapID, temp_r1 * sizeof(UnkStruct_ov44_02232031));
     temp_r0->unk0 = temp_r0_2;
-    memset(temp_r0_2, 0, temp_r0->unk4 * 8);
+    memset(temp_r0_2, 0, temp_r0->unk4 * sizeof(UnkStruct_ov44_02232031));
     temp_r0->unk8 = 0;
     temp_r0->unkA = 0;
     return temp_r0;
 }
 
-void ov42_022299AC(u32 *arg0) {
-    Heap_Free((void *)*arg0);
+void ov42_022299AC(UnkStruct_ov42_022299C0 *arg0) {
+    Heap_Free(arg0->unk0);
     Heap_Free(arg0);
 }
 

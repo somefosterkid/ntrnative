@@ -8,8 +8,6 @@
 /* unk_0200FA24.h (it declares IsPaletteFadeFinished as s32, screen_fade.h as BOOL): its other prototypes */
 void sub_0200FC20(u16 arg0);
 void sub_0200FE14(u32 arg0, void *arg1);
-void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enum DSScreen screen, enum HeapID heapID);
-void sub_0200FFB4(void *arg0, s32 arg1, enum HeapID arg2);
 
 enum ScreenFadeOrder {
     ORDER_SIMULTANEOUS,
@@ -101,11 +99,6 @@ BOOL FadeFunc_41(void *fade);
 BOOL FadeFunc_42(void *fade);
 
 void sub_020131F4(int visible, enum DSScreen screen);
-void sub_02013424(HardwareWindowSettings *settings, GXWndMask windowMask, enum DSScreen screen);
-void sub_02013440(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, enum HardwareWindow windowID, enum DSScreen screen);
-void sub_02013468(HardwareWindowSettings *settings, int wnd, BOOL applyColorEffect, enum DSScreen screen);
-void sub_02013488(HardwareWindowSettings *settings, int left, int top, int right, int bottom, enum HardwareWindow windowID, enum DSScreen screen);
-
 void SetMasterBrightness(enum DSScreen screen, int brightness);
 void sub_0200FC60(enum DSScreen screen, u16 color);
 void sub_0200FCDC(u16 color);
@@ -447,10 +440,10 @@ void sub_0200FF88(ScreenFadeHBlanks *hblanks, void *data, Callback callback, enu
     SysTask_CreateOnVWaitQueue(sub_0200FFD8, args, 0x400);
 }
 
-void sub_0200FFB4(void *arg0, s32 arg1, enum HeapID heapID) {
+void sub_0200FFB4(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID) {
     HBlankStopArgs *args = Heap_AllocAtEnd(heapID, sizeof(HBlankStopArgs));
-    args->hblanks = (ScreenFadeHBlanks *)arg0;
-    args->screen = (enum DSScreen)arg1;
+    args->hblanks = hblanks;
+    args->screen = screen;
     SysTask_CreateOnVWaitQueue(sub_0200FFF8, args, 0x400);
 }
 

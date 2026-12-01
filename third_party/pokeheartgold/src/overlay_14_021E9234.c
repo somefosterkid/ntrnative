@@ -13,9 +13,8 @@ struct UnkStruct_ov14_boxapp;
 
 s32 ov14_021E65C4(void *);
 s32 ov14_021E6CF8(void *, unsigned int, s32);
-s32 ov14_021E7148(void *, void *);
 s32 ov14_021F34C8(UnkStruct_ov14_boxsys *, s32, s32);
-s32 ov14_021F40E8(void *, s32);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 s32 ov14_021E9234(UnkStruct_ov14_boxapp *app);
 s32 ov14_021E8514(UnkStruct_0201956C *);
 s32 ov14_021E92AC(UnkStruct_ov14_boxapp *app);

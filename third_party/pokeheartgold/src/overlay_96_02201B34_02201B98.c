@@ -14,6 +14,7 @@
 #include "unk_0200B150.h"
 #include "unk_0203A3B0.h"
 #include "overlay_96_ov96_02203468work.h"
+#include "overlay_96_unk_struct_ov96_022044a0.h"
 #include "overlay_96_ov96_sprite_mgr.h"
 
 void ov96_021E9C0C(void *arg0);
@@ -22,7 +23,7 @@ void ov96_021EA894(void *arg0);
 
 void ov96_02203A30(void *);
 
-void ov96_022043B8(void *);
+void ov96_022043B8(UnkStruct_ov96_022044A0 *);
 
 BOOL ov96_02201B98(PokeathlonCourseData *param_1, int unused);
 
@@ -63,7 +64,7 @@ BOOL ov96_02201B98(PokeathlonCourseData *param_1, int unused) {
     Main_SetHBlankIntrCB((GFIntrCB)0x0, (void *)0x0);
     Heap_Free(puVar1->unk_598);
     PokeathlonCourse_FreePtr4HeapAlloc(param_1);
-    ((u8 *)&gSystem)[0x69] = 0;
+    gSystem.screensFlipped = 0;
     GfGfx_SwapDisplay();
     reg_G2_BLDCNT = 0;
     Heap_Destroy(HEAP_ID_146);

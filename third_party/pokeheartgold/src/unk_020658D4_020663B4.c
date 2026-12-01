@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0206A0BC.h"
+#include "port_ds_addr.h"
 
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
@@ -9,13 +11,6 @@ void sub_02066420(MapObject *param0, OverworldAnimManager *param1);
 OverworldAnimManager *ov01_021FFF5C(MapObject *param0, int param1);
 void MapObject_ClearSingleMovement(MapObject *mapObj);
 void MapObject_ClearEndMovement(MapObject *mapObj);
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    OverworldAnimManager *unk_04;
-} UnkStruct_0206A0BC;
 void sub_02066420(MapObject *mapObj, OverworldAnimManager *param1);
 OverworldAnimManager *sub_0206642C(MapObject *param0);
 void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
@@ -60,5 +55,9 @@ int sub_020663E4(MapObject *mapObj, UnkStruct_0206A0BC *param1) {
 
 void sub_02066420(MapObject *mapObj, OverworldAnimManager *param1) {
     UnkStruct_0206A0BC *v0 = sub_0205F394(mapObj);
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    v0->unk_04 = PortHg_DsAddr(param1);
+#else
     v0->unk_04 = param1;
+#endif
 }

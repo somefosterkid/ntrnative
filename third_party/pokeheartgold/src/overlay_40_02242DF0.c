@@ -1,4 +1,5 @@
 #include "global.h"
+#include "save_layout.h"
 
 #include "constants/heap.h"
 
@@ -636,7 +637,8 @@ typedef struct {
     UnkStruct_0208C06C_sub2 unk_41D8;
     SysTask *unk_41E8;
 } UnkStruct_0208C06C;
-u64 ov39_02227FEC(UnkStruct_ov62_022349A8 *param0);
+
+u64 ov39_02227FEC(void *param0);
 UnkStruct_ov62_022349A8 *ov40_0223D540(UnkStruct_0208C06C *param0);
 typedef struct {
     int unk_00;
@@ -697,7 +699,7 @@ struct UnkStruct_0202F41C_t {
     BattleRegulation battleRegulation;
     u16 unk_48;
     u8 unk_4A[14];
-    u64 unk_58;
+    u64_a4 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 };
 

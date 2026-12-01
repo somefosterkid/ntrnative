@@ -13,6 +13,7 @@
 
 struct NARC;
 struct Ov96SpriteSet;
+struct UnkStruct_ov96_0220B7F4;
 struct UnkStruct_ov96_021E9A78;
 
 // Ov96_0220Data: the 0x270-byte work of the ov96_02209448 app (PokeathlonCourse_AllocPtr4FromHeap, reached through
@@ -48,9 +49,9 @@ typedef struct Ov96_0220Data {
     Sprite *unk_2C[3]; // 0x02C
     Sprite *unk_38[2]; // 0x038
     void *unk_40; // 0x040 ov96_0220A744 work
-    void *unk_44; // 0x044 ov96_0220B7F4 work
+    struct UnkStruct_ov96_0220B7F4 *unk_44; // 0x044 ov96_0220B7F4 work (rival panels)
     void *unk_48; // 0x048 ov96_0220C93C work
-    void *unk_4C; // 0x04C ov96_0220B374 work
+    struct UnkStruct_ov96_0220B9A8 *unk_4C; // 0x04C ov96_0220B374 work
     struct NARC *narc; // 0x050
     Ov96_0220DataLane lanes[4]; // 0x054
     u16 unk_214; // 0x214

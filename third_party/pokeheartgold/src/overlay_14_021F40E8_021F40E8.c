@@ -6,11 +6,11 @@
 
 s32 ov14_021F2A74(struct UnkStruct_ov14_boxsys *, s32, s32);
 
-void ov14_021F40E8(void *arg0, s32 arg1);
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag);
 
 struct UnkStruct_ov14_boxsys;
 
-void ov14_021F40E8(void *arg0, s32 flag) {
+void ov14_021F40E8(UnkStruct_ov14_boxapp *arg0, s32 flag) {
     s32 v0;
     ManagedSprite *managedSprite;
     UnkStruct_ov14_boxsys *v1;
@@ -27,17 +27,17 @@ void ov14_021F40E8(void *arg0, s32 flag) {
     v5 = 0;
     v4 = 0;
     do {
-        managedSprite = ((UnkStruct_ov14_boxapp *)arg0)->sys->sprites[0x3D + v5];
+        managedSprite = arg0->sys->sprites[0x3D + v5];
         if (managedSprite != NULL) {
             ManagedSprite_SetDrawFlag(managedSprite, flag);
             if (flag == 1) {
-                v2 = ((UnkStruct_ov14_boxapp *)arg0)->unk21;
+                v2 = arg0->unk21;
                 if (v2 != 0xFF) {
-                    v1 = ((UnkStruct_ov14_boxapp *)arg0)->sys;
+                    v1 = arg0->sys;
                     v3 = v1->unk_4094[v2];
                     v0 = v3;
-                    ov14_021F2A74(((UnkStruct_ov14_boxapp *)arg0)->sys, v5 + 0x3D, ManagedSprite_GetDrawPriority(v1->sprites[v3]) + 1);
-                    ManagedSprite_SetPriority(((UnkStruct_ov14_boxapp *)arg0)->sys->sprites[0x3D + v5], ManagedSprite_GetPriority(((UnkStruct_ov14_boxapp *)arg0)->sys->sprites[v0]));
+                    ov14_021F2A74(arg0->sys, v5 + 0x3D, ManagedSprite_GetDrawPriority(v1->sprites[v3]) + 1);
+                    ManagedSprite_SetPriority(arg0->sys->sprites[0x3D + v5], ManagedSprite_GetPriority(arg0->sys->sprites[v0]));
                 }
             }
         }

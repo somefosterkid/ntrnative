@@ -4,7 +4,7 @@
 #include "seal_case.h"
 
 
-void ov07_02234510(SEAL *arg0);
+int ov07_02234510(SEAL *arg0);
 
 int ov07_022344E4(s16 x1, s16 y1, s16 x2, s16 y2) {
     int distance;
@@ -16,9 +16,9 @@ int ov07_022344E4(s16 x1, s16 y1, s16 x2, s16 y2) {
     return distance;
 }
 
-void ov07_02234510(SEAL *seal) {
+int ov07_02234510(SEAL *seal) {
     u8 x1;
 
     x1 = SealOnCapsuleGetX(seal);
-    ov07_022344E4((s16)x1, (s16)SealOnCapsuleGetY(seal), 0xBE, 0x46);
+    return ov07_022344E4((s16)x1, (s16)SealOnCapsuleGetY(seal), 0xBE, 0x46);
 }

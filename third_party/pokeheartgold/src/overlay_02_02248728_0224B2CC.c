@@ -7,15 +7,6 @@
 
 struct HMCutIn;
 
-typedef struct PlayerAnimEnv {
-    int state;
-    BOOL animationPartFinished;
-    BOOL _;
-    int positionDeltaIdx;
-    VecFx32 position;
-    HMCutIn *cutIn;
-    Sprite *playerSprite;
-} PlayerAnimEnv;
 
 void ov02_0224B2CC(OverworldAnimManager *param0);
 

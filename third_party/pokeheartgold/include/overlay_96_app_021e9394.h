@@ -4,11 +4,22 @@
 // Ov96App_021E9394: hk65 per-app struct: size from the asm (alloc / reach of the asm closure), embedded typed records at the shifts
 // generic callees take them, pads elsewhere (split into fields where code accesses them).
 
+typedef struct Ov96GfxEntry {
+    s32 id;
+    u8 unk_4[5];
+    u8 rank;
+    u8 unk_A[2];
+    s32 key;
+    s32 unk_10[2];
+} Ov96GfxEntry; // size: 0x18
+
 typedef struct Ov96App_021E9394 {
-    u8 unk_0[0xC];
-    s32 unk_C[13];
-    u8 unk_40[0x104];
-    s32 unk_144[12];
+    s32 count;
+    s32 unk_4[2];
+    s32 mode;
+    s32 unk_10[5];
+    Ov96GfxEntry entries[12];
+    Ov96GfxEntry *sorted[12];
 } Ov96App_021E9394;
 
 // sizeof(Ov96App_021E9394) == 0x174

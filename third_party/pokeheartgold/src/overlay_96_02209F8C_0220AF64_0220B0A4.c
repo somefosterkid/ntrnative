@@ -8,7 +8,7 @@
 
 extern s32 ov96_0221CDA0;
 
-extern s32 ov96_0221DC68;
+extern void *ov96_0221DC68[];
 
 s32 ov96_0220B0A4(UnkStruct_ov96_0220B148 *arg0, s32 arg1);
 
@@ -40,7 +40,7 @@ s32 ov96_0220B0A4(UnkStruct_ov96_0220B148 *arg0, s32 arg1) {
     if (arg1 >= 3) {
         GF_AssertFail();
     }
-    var_r4 = (void *)(*(void **)((u8 *)&ov96_0221DC68 + (arg1 * 4)));
+    var_r4 = ov96_0221DC68[arg1];
     temp_r5 = *(u8 *)((u8 *)&ov96_0221CDA0 + arg1) - 1;
     ManagedSprite_GetPositionXY(arg0->unk_4, &sp0[1], &sp0[0]);
     var_r0 = 0;

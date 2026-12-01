@@ -1,52 +1,33 @@
 #include "global.h"
+#include "overlay_102_unk_struct_ov20_021d4210.h"
+#include "overlay_102_easy_chat_app.h"
+#include "overlay_102_app_021e937c.h"
+#include "overlay_102_easy_chat_categories_context.h"
 
-typedef struct UnkStruct_ov102_021E9C70_arg1 {
-    void *unk_0;
-    u8 unk_4[0x10];
-    u32 unk_14;
-} UnkStruct_ov102_021E9C70_arg1;
 
-typedef struct UnkStruct_ov102_021E9C70_v1 {
-    u8 unk_0[0x18];
-    void *unk_18;
-    u8 unk_1C[0x1C8];
-    void *unk_1E4;
-    void *unk_1E8;
-    void *unk_1EC;
-    void *unk_1F0;
-} UnkStruct_ov102_021E9C70_v1;
+s32 ov102_021EB624(struct Ov102App_021EB1E0 *);
 
-u16 ov102_021E8FD0(void *);
+s32 ov102_021EB654(struct Ov102App_021EB1E0 *);
 
-s32 ov102_021E94A4(void *);
+void ov102_021EB98C(struct EasyChatCategoriesContext *, s32);
 
-s32 ov102_021EB624(void *);
+void ov102_021EB9C0(struct EasyChatCategoriesContext *, u32);
 
-s32 ov102_021EB654(void *);
+void ov102_021EBB88(struct EasyChatCategoriesContext *);
 
-s32 ov102_021EB98C(u8 *, s32);
+BOOL ov102_021EBBC4(struct EasyChatCategoriesContext *);
 
-s32 ov102_021EB9C0(void *, s32);
+void ov102_021EBBD0(struct EasyChatCategoriesContext *);
 
-s32 ov102_021EBB88(u8 *);
 
-s32 ov102_021EBBC4(void *);
 
-s32 ov102_021EBBD0(void *);
 
-s32 ov102_021EBEA4(void *);
 
-s32 ov102_021EBEC8(u8 *);
+void ov102_021E9C70(s32 arg0, UnkStruct_ov102_021E978C *arg1);
 
-s32 ov102_021EBEF4(u8 *, s32);
-
-s32 ov102_021EC290(void *, s32);
-
-void ov102_021E9C70(s32 arg0, UnkStruct_ov102_021E9C70_arg1 *arg1);
-
-void ov102_021E9C70(s32 arg0, UnkStruct_ov102_021E9C70_arg1 *arg1) {
+void ov102_021E9C70(s32 arg0, UnkStruct_ov102_021E978C *arg1) {
     u32 v0;
-    UnkStruct_ov102_021E9C70_v1 *v1;
+    Ov102App_021E937C *v1;
 
     v0 = arg1->unk_14;
     v1 = arg1->unk_0;

@@ -18,6 +18,7 @@
 	.text
 
 	.rodata
+	.balign 4, 0
 
 	.global ov01_02208E0C
 ov01_02208E0C: ; 0x02208E0C

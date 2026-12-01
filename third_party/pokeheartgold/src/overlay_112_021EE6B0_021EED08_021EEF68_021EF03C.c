@@ -4,12 +4,11 @@
 
 #include "overlay_112_pokewalker_app.h"
 #include "screen_fade.h"
+#include "unk_020932E0.h"
 
 void ov112_021F050C(Ov112SubScreen *);
 
-s32 sub_020935E0(void *arg0, s32);
 
-void sub_02093A40(void *);
 
 u32 ov112_021EF03C(Ov112PokewalkerApp *param_1, s32 arg1) {
     s32 iVar1;
@@ -32,7 +31,7 @@ u32 ov112_021EF03C(Ov112PokewalkerApp *param_1, s32 arg1) {
         }
         break;
     case 3:
-        iVar1 = sub_020935E0(puVar3->unk_4, arg1);
+        iVar1 = sub_020935E0(puVar3->unk_4);
         if (iVar1 == 2) {
             puVar3->unk_14 = 0;
             puVar3->active = 4;

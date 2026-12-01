@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_app_021e937c.h"
 
 #include "overlay_manager.h"
 #include "mail_misc.h"
@@ -15,7 +16,6 @@ struct EasyChatWordList;
 
 struct TouchHitboxController;
 
-struct UnkStruct_ov20_021D2128_t;
 
 enum EasyChatType {
     EASY_CHAT_TYPE_ONE_WORD = 0,
@@ -23,7 +23,6 @@ enum EasyChatType {
     EASY_CHAT_TYPE_SENTENCE,
 };
 
-typedef struct UnkStruct_ov20_021D2128_t UnkStruct_ov20_021D2128;
 
 BOOL Heap_Create(enum HeapID parent, enum HeapID child, u32 size);
 
@@ -63,11 +62,11 @@ enum EasyChatTask {
     EASY_CHAT_SYSTASK_28,
 };
 
-void ov102_021E940C(UnkStruct_ov20_021D2128 *param0, int param1);
+void ov102_021E940C(Ov102App_021E937C *param0, int param1);
 
-BOOL ov102_021E9464(UnkStruct_ov20_021D2128 *param0);
+BOOL ov102_021E9464(Ov102App_021E937C *param0);
 
-u32 ov102_021EA238(UnkStruct_ov20_021D2128 *param0);
+u32 ov102_021EA238(Ov102App_021E937C *param0);
 
 enum SoundScene {
     SOUND_SCENE_NONE = 0,

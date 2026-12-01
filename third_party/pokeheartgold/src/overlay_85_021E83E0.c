@@ -51,11 +51,6 @@ void ov85_021E83E0(UnkStruct_ov109_021D0F70 *param0);
 void ov85_021E8418(UnkStruct_ov109_021D0F70 *param0);
 void ov85_021E8428(UnkStruct_ov109_021D0F70 *param0, UnkStruct_ov109_021D2D78 *param1);
 void ov85_021E8454(UnkStruct_ov109_021D0F70 *param0);
-typedef struct {
-    UnkStruct_ov109_021D0F70 *unk_00;
-    int unk_04;
-    u32 unk_08;
-} UnkStruct_ov109_021D3948;
 void ov85_021E6EA8(UnkStruct_ov109_021D0F70 *param0, u32 param1);
 
 void ov85_021E83E0(UnkStruct_ov109_021D0F70 *param0) {

@@ -1,8 +1,8 @@
 #include "global.h"
 
+#include "overlay_96_sprite_res_man.h"
 #include "overlay_96_unk_struct_ov96_0220e3f0.h"
 
-s32 ov96_021EAF8C(void *);
 
 s32 ov96_021EB06C(void *, s32, s32, s32 *, s32 *);
 

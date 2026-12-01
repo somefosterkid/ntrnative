@@ -13,6 +13,7 @@
 	.include "global.inc"
 
 	.rodata
+	.balign 4, 0
 
 _020FCBD8:
 	.word 0x00000024

@@ -21,7 +21,7 @@ typedef struct UnkStruct_ov40_02238BB0_v1 {
     s32 unk_2F64;
 } UnkStruct_ov40_02238BB0_v1;
 
-s32 ov40_0222BF80(void *, s32);
+void ov40_0222BF80(void *, s32);
 
 s32 ov40_0222DA00(void *, void *, s32, s32);
 

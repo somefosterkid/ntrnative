@@ -25,6 +25,7 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "screen_fade.h"
+#include "field/terrain_collision_manager.h"
 
 struct BattleRegulation;
 
@@ -721,8 +722,6 @@ LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 

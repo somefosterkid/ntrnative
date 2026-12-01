@@ -1,4 +1,5 @@
 #include "global.h"
+#include "error_handling.h"
 #include "overlay_74_main_menu_util.h"
 #include "sprite_resources_header.h"
 #include "bg_window.h"
@@ -18,6 +19,32 @@ struct OverlayManager;
 struct CharTransferTemplate;
 
 struct MainMenuUtilManager;
+
+#if defined(SDK_PORT) || defined(NONMATCHING)
+MainMenuSpriteManager *ov74_02235708(void) {
+    if (ov74_0223D454.spriteManager.spriteList == NULL) {
+        GF_AssertFail();
+    }
+    return &ov74_0223D454.spriteManager;
+}
+
+void ov74_0223539C(enum FadeType fadeType, int destState, int *state, int waitState);
+
+// Starts a screen fade, then queues destState for after it and puts waitState in *state.
+void ov74_0223539C(enum FadeType fadeType, int destState, int *state, int waitState) {
+    MainMenuUtilManager *utilMan = &ov74_0223D454;
+
+    if (utilMan->fadeToWhite == FALSE) {
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, fadeType, fadeType, RGB_BLACK, 6, 1, utilMan->heapID);
+    } else {
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, fadeType, fadeType, RGB_WHITE, 6, 1, utilMan->heapID);
+    }
+    if (state != NULL) {
+        *state = waitState;
+    }
+    utilMan->screenFadeQueuedState = destState;
+}
+#endif
 
 struct Pokemon;
 

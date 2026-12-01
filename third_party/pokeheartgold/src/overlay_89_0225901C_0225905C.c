@@ -521,7 +521,7 @@ typedef struct GXBanks {
 
 void GfGfx_SetBanks(const GXBanks *banks);
 
-void GfGfx_DisableEngineAPlanes(BgConfig *);
+void GfGfx_DisableEngineAPlanes(void);
 
 void GfGfx_EngineATogglePlanes(u8 layerMask, u8 enable);
 
@@ -563,7 +563,7 @@ typedef struct {
 extern const ov89_0225CC6C_Array ov89_0225CC6C;
 
 void ov89_0225905C(BgConfig *param0) {
-    GfGfx_DisableEngineAPlanes(param0);
+    GfGfx_DisableEngineAPlanes();
     GfGfx_DisableEngineBPlanes();
 
     {

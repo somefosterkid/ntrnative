@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_102_easy_chat_app.h"
 
 #include "bg_window.h"
 #include "font.h"
@@ -6,9 +7,7 @@
 #include "text.h"
 #include "overlay_102_easy_chat_sentence_view.h"
 
-u16 ov102_021E8F90(struct EasyChatApp *app, s32 slot);
 
-String *ov102_021E8FA8(struct EasyChatApp *app, s32 id);
 
 s32 ov102_021EAB30(EasyChatSentenceView *view, Window *window) {
     String *sp20;
@@ -20,7 +19,7 @@ s32 ov102_021EAB30(EasyChatSentenceView *view, Window *window) {
     u16 temp_r3;
     EasyChatSentenceViewPos *pos;
 
-    sp20 = ov102_021E8FA8(view->app, 0x23);
+    sp20 = ov102_021E8FA8(view->app, HEAP_ID_35);
     sp18 = 1;
     sp1C = 0;
     var_r4 = 0;

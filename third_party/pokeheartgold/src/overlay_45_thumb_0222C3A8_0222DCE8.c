@@ -17,58 +17,58 @@ s32 ov45_0222DCF4(UnkStruct_ov66_0223177C_t *param0, UnkStruct_ov66_02231428 *pa
     return param0->unk_04;
 }
 
-s32 ov45_0222DECC(void *);
+s32 ov45_0222DECC(void *, u32);
 
-void ov45_0222DCFC(void *arg0);
+s32 ov45_0222DCFC(void *arg0, u32 arg1);
 
-void ov45_0222DCFC(void *arg0) {
-    ov45_0222DECC(arg0 + 8);
+s32 ov45_0222DCFC(void *arg0, u32 arg1) {
+    return ov45_0222DECC(arg0 + 8, arg1);
 }
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-u32 ov45_0222DEE0(void *);
+u32 ov45_0222DEE0(void *, u32);
 #else
-s32 ov45_0222DEE0(void *);
+s32 ov45_0222DEE0(void *, u32);
 #endif
 
-void ov45_0222DD08(u8 *arg0);
+u32 ov45_0222DD08(u8 *arg0, u32 arg1);
 
-void ov45_0222DD08(u8 *arg0) {
-    ov45_0222DEE0(arg0 + 8);
+u32 ov45_0222DD08(u8 *arg0, u32 arg1) {
+    return ov45_0222DEE0(arg0 + 8, arg1);
 }
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-BOOL ov45_0222DEF4(void *);
+BOOL ov45_0222DEF4(void *, u32);
 #else
-s32 ov45_0222DEF4(void *);
+s32 ov45_0222DEF4(void *, u32);
 #endif
 
-void ov45_0222DD14(u8 *arg0);
+BOOL ov45_0222DD14(u8 *arg0, u32 arg1);
 
-void ov45_0222DD14(u8 *arg0) {
-    ov45_0222DEF4(arg0 + 8);
+BOOL ov45_0222DD14(u8 *arg0, u32 arg1) {
+    return ov45_0222DEF4(arg0 + 8, arg1);
 }
 
 s32 ov45_0222DF14(u8 *arg0, u32 arg1);
 
-void ov45_0222DD20(u8 *arg0, u32 arg1);
+s32 ov45_0222DD20(u8 *arg0, u32 arg1);
 
-void ov45_0222DD20(u8 *arg0, u32 arg1) {
-    ov45_0222DF14(arg0 + 8, arg1);
+s32 ov45_0222DD20(u8 *arg0, u32 arg1) {
+    return ov45_0222DF14(arg0 + 8, arg1);
 }
 
 s32 ov45_0222DF58(void *arg0, u32 arg1);
 
-void ov45_0222DD2C(u8 *arg0, u32 arg1);
+s32 ov45_0222DD2C(u8 *arg0, u32 arg1);
 
-void ov45_0222DD2C(u8 *arg0, u32 arg1) {
-    ov45_0222DF58(arg0 + 8, arg1);
+s32 ov45_0222DD2C(u8 *arg0, u32 arg1) {
+    return ov45_0222DF58(arg0 + 8, arg1);
 }
 
 u16 ov45_0222DF50(void *);
 
-void ov45_0222DD38(u8 *arg0);
+u16 ov45_0222DD38(u8 *arg0);
 
-void ov45_0222DD38(u8 *arg0) {
-    ov45_0222DF50(arg0 + 8);
+u16 ov45_0222DD38(u8 *arg0) {
+    return ov45_0222DF50(arg0 + 8);
 }

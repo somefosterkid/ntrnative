@@ -2,17 +2,18 @@
 #define POKEHEARTGOLD_OVERLAY_93_THUMB_1_H
 
 #include "global.h"
+#include "gf_3d_vramman.h"
 #include "overlay_manager.h"
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "sys_task.h"
 struct UnkStruct_ov117_02261280_t;
 
-s32 ov93_0225C540(OverlayManager *arg0);
+s32 ov93_0225C540(OverlayManager *arg0, int *);
 
-s32 ov93_0225C6C0(OverlayManager *arg0);
+s32 ov93_0225C6C0(OverlayManager *arg0, int *);
 
-void ov93_0225CF14(enum HeapID arg0);
+GF3DVramMan *ov93_0225CF14(enum HeapID arg0);
 
 void ov93_0225D380(struct UnkStruct_ov117_02261280_t *arg0);
 

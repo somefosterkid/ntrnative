@@ -1737,6 +1737,49 @@ static void PortMap_GridSwitches(PortMap *m, int set, unsigned sw) {
 #endif
 }
 
+// BWPORT_NPCLOG=1 (the map loading A/B): "npc: GAME uid:x,z ... (V-blank N)", every actor but the player by the tile its
+// world position is in, each time one of them changes tile, comes or goes (port/extern*/src/system/game_event.c)
+static void PortRoute_NpcLog(const char *game) {
+    static int sOn = -1;
+    static unsigned sLast;
+    static char line[4096];
+    Field *field;
+    FieldPlayer *player;
+    FieldActor *actor, *other = NULL;
+    MMSys *mmsys;
+    VecFx32 wpos;
+    u32 index = 0;
+    unsigned h = 2166136261u;
+    int n = 0;
+
+    if (sOn < 0) {
+        const char *e = getenv("BWPORT_NPCLOG");
+
+        sOn = e != NULL && e[0] == '1';
+    }
+    if (!sOn || sPortMapGsys == NULL || (field = GSYS_GetField(sPortMapGsys)) == NULL ||
+        (player = Field_GetPlayer(field)) == NULL || (actor = FieldPlayer_GetActor(player)) == NULL ||
+        (mmsys = GetActorMModelSystem(actor)) == NULL) {
+        return;
+    }
+    while (NextActor(mmsys, &other, &index) && n < (int)sizeof(line) - 40) {
+        if (other == actor) {
+            continue;
+        }
+        CopyActorWPos(other, &wpos);
+        n += snprintf(line + n, sizeof(line) - n, " %u:%d,%d", (unsigned)GetActorUID(other), (int)(wpos.x >> 16),
+                      (int)(wpos.z >> 16));
+    }
+    line[n] = 0;
+    for (n = 0; line[n] != 0; n++) {
+        h = (h ^ (unsigned char)line[n]) * 16777619u;
+    }
+    if (h != sLast) {
+        sLast = h;
+        fprintf(stderr, "npc: %s%s (V-blank %u)\n", game, line, (unsigned)OS_GetVBlankCount());
+    }
+}
+
 static const PortRouteAdapter kPortRouteGen5 = {"gen5",        PortMap_Fill,      PortMap_ZoneAt,   PortRail_At,
                                                 PortRail_Step, PortHybrid_ToGrid, PortHybrid_ToRail, PortMap_PassActor,
                                                 PortMap_Ride,      PortMap_RideState, PortMap_RideWhy, PortHybrid_Land,

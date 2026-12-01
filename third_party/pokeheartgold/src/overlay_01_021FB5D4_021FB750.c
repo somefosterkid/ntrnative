@@ -18,7 +18,6 @@ struct MsgData;
 struct MessageFormat;
 struct UnkStruct_ov101_021D13C8_t;
 struct UnkStruct_ov101_021D7E48_t;
-const void *sub_02014A60(const BufferManager *bufferManager);
 typedef struct UnkStruct_ov101_021D13C8_t UnkStruct_ov101_021D13C8;
 typedef enum {
     UnkEnum_ov101_021D9688_00 = 0,

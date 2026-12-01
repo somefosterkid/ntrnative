@@ -32,7 +32,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-s32 ov01_021F3084(PlayerAvatar *, u32);
+void ov01_021F3084(PlayerAvatar *, u32);
 
 s32 ov01_021F30F4(void *);
 

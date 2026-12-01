@@ -62,7 +62,7 @@ typedef struct UnkStruct_ov112_021E7830_Table {
 
 extern UnkStruct_ov112_021E7830_Table ov112_021FF54C[];
 
-void ov112_021E9C94(void *data);
+void ov112_021E9C94(void *);
 
 BOOL ov112_021E7830(OverlayManager *man, int *state);
 

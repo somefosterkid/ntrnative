@@ -18,7 +18,7 @@ void ov108_021E78F4(SafariAreaCustomizer *arg0, s32 arg1, u32 arg2);
 
 void ov108_021E79A8(SafariAreaCustomizer *arg0, u8 arg1, s32 arg2, s32 arg3);
 
-s32 ov108_021E84F8(void *, s32, s32);
+void ov108_021E84F8(struct Ov108SpriteManager *, s32, s32);
 
 void ov108_021E81A8(SafariAreaCustomizer *app);
 
