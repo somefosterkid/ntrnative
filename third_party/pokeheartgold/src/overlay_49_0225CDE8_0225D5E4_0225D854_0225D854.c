@@ -2,6 +2,8 @@
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "field/overlay_01_021FB878.h"
+#include "unk_02018000.h"
+#include "gf_gfx_loader.h"
 
 struct Field3DModelAnimation;
 
@@ -9,7 +11,7 @@ struct Field3dModel;
 
 struct NARC;
 
-void sub_020180BC(Field3DModelAnimation *anim, const Field3dModel *model, NARC *narc, u32 memberIndex, enum HeapID heapID, NNSFndAllocator *allocator);
+
 
 void ov49_02258830(void **param0, NARC *param1, u32 param2, u32 heapID);
 
@@ -27,7 +29,7 @@ typedef struct {
     u32 unk_1A0[5];
 } UnkStruct_ov70_02261418;
 
-void *GfGfxLoader_LoadFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd);
+
 
 typedef struct {
     Field3dModel unk_00[2];

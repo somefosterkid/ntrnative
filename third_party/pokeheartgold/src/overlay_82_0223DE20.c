@@ -24,12 +24,7 @@ struct ListMenu2DTemplate;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
-
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 

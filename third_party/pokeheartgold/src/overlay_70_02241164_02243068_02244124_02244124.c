@@ -15,6 +15,7 @@
 #include "sav_chatot.h"
 #include "overlay_manager.h"
 #include "gts_player_data.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -31,8 +32,6 @@ struct ColoredArrow;
 struct DWCstInetControl;
 
 struct EvolutionData;
-
-struct G2dRenderer;
 
 struct GTSApplicationState;
 
@@ -68,14 +67,6 @@ struct Pokemon;
 
 struct PokemonSummary;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -102,23 +93,16 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
 void Heap_Free(void *ptr);
 
 typedef u16 charcode_t;
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
 enum TradeType {
     TRADE_TYPE_NORMAL = 1,
@@ -133,8 +117,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 typedef struct ColoredArrow ColoredArrow;
@@ -145,15 +127,7 @@ typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
 typedef struct Menu Menu;
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
-
 
 enum GTSWFCInitScreenStates {
     GTSWFCINIT_ASK_TO_SETUP_CONNECTION,
@@ -182,7 +156,6 @@ enum GTSWFCInitScreenStates {
     GTSWFCINIT_SHOW_NETWORK_ERROR,
     GTSWFCINIT_RESTART_CONNECTION
 };
-
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

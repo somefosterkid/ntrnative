@@ -40,6 +40,14 @@ def test_meson_lines_are_the_own_args_and_the_nonmatching_files():
     assert a[-2:] == ['-include', 'port_hgss.h'], a[-2:]
 
 
+def test_nonmatching_skips_a_function_the_lsf_c_defines():
+    with tempfile.TemporaryDirectory() as tmp:
+        write(tmp, {'main.lsf.in': 'Object src/overlay_67_021E6A40.c\n', 'src/overlay_67_021E6A40.c': 'void ov67_021E6A40(int x) {\n}\n',
+                    'port/nonmatching/ov67_021E6A40.c': '', 'port/nonmatching/ov67_021E6B00.c': ''})
+        C.HG = tmp
+        assert [os.path.basename(f) for f in C.nonmatching()] == ['ov67_021E6B00.c']
+
+
 def test_resolver_prefers_the_c_tree_then_the_build():
     with tempfile.TemporaryDirectory() as tmp:
         co, b = tmp, os.path.join(tmp, 'hbuild')

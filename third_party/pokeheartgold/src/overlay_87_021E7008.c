@@ -22,8 +22,6 @@ struct MessagePrinter;
 struct MsgData;
 struct PaletteAnimator;
 struct ScratchOffCardsAppSprite;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct YesNoPrompt;
 void ov87_021E810C(BgConfig *bgConfig, Window *window);

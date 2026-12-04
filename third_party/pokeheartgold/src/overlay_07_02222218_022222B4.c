@@ -4,7 +4,7 @@
 #include "overlay_07_battle_anim_common.h"
 
 struct ManagedSprite;
-struct PokemonSprite;
+struct Pokepic;
 
 s32 ov07_022222B4(XYTransformContext *arg0);
 
@@ -35,11 +35,11 @@ s32 ov07_022222F0(XYTransformContext *arg0, struct ManagedSprite *arg1) {
     return 0;
 }
 
-void ov07_022220B8(XYTransformContext *ctx, struct PokemonSprite *sprite, s16 cx, s16 cy);
+void ov07_022220B8(XYTransformContext *ctx, struct Pokepic *sprite, s16 cx, s16 cy);
 
-s32 ov07_02222314(XYTransformContext *arg0, struct PokemonSprite *arg1);
+s32 ov07_02222314(XYTransformContext *arg0, struct Pokepic *arg1);
 
-s32 ov07_02222314(XYTransformContext *arg0, struct PokemonSprite *arg1) {
+s32 ov07_02222314(XYTransformContext *arg0, struct Pokepic *arg1) {
     if (ov07_022222B4(arg0) != 0) {
         ov07_022220B8(arg0, arg1, 0, 0);
         return 1;

@@ -4,6 +4,7 @@
 #include "bg_window.h"
 #include "filesystem.h"
 #include "overlay_80_02239DD0.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -17,9 +18,9 @@ NARC *NARC_New(enum NarcId narcID, enum HeapID heapID);
 
 void NARC_Delete(NARC *narc);
 
-void *GfGfxLoader_GetCharDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID);
 
-void *GfGfxLoader_GetScrnDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData, enum HeapID heapID);
+
+
 
 void Heap_Free(void *ptr);
 

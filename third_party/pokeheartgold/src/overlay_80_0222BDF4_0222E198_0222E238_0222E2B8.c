@@ -10,7 +10,7 @@
 void ov80_0222E2B8(FrontierScriptManager *scriptMan);
 
 void ov80_0222E2B8(FrontierScriptManager *scriptMan) {
-    FrontierMap *pFVar1;
+    FrontierGraphics *pFVar1;
 
     pFVar1 = FrontierSystem_GetFrontierMap(scriptMan);
     if (scriptMan->isMsgBoxOpen == 0) {

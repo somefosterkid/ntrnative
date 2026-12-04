@@ -32,6 +32,8 @@ typedef struct VC_P14 {
  * (GBATEK 44, "Clipping"); out holds up to 10 vertices, new ones have clipped = 1. Returns the count (< 3: nothing
  * left). far_ok = POLYGON_ATTR bit 12: when 0 a polygon with a vertex beyond the far plane is dropped (returns 0). */
 int vc_p14_clip(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out);
+/* the same with the x planes at |x| = w * wt / 256 (widescreen: wt the 3D's width in DS pixels; 256 = vc_p14_clip) */
+int vc_p14_clip_wide(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out, int wt);
 /* sx, sy and sz of v from its clip coordinates and the viewport (x1, y1, x2, y2 as VIEWPORT sends them) */
 void vc_p14_viewport(VC_Vertex *v, int x1, int y1, int x2, int y2);
 /* the sign of the polygon's facing from its first three vertices: > 0 front (anti-clockwise), < 0 back, 0 degenerate */

@@ -60,6 +60,7 @@ port/gpu/
   shaders/g04_texture.glsl      texture decode + blending (modulate, decal, toon, highlight)         G4
   shaders/g05_plot.glsl         the per-pixel rules: depth/alpha test, translucency, IDs, shadows    G5
   shaders/g06_post.frag         pass P: edge marking, fog, antialiasing                              G6
+  shaders/g06_fill.frag         pass F (wide, fill on): the side strips' holes per row (widescreen.md) widescreen
   shaders/g07_compose.frag      pass C: engine A's compositing at N x                                G7
   shaders/g00_full.vert         the full-screen triangle                                             SKELETON
   tools/embed_glsl.py           shaders/*.glsl|frag|vert -> a C table (build step)                   SKELETON

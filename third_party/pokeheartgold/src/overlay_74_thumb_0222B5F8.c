@@ -10,7 +10,6 @@
 struct Sprite;
 struct SysTask;
 struct SysTaskQueue;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 fx32 GF_SinDeg(u16 degrees);
 fx32 GF_CosDeg(u16 degrees);
 u16 LCRandom(void);

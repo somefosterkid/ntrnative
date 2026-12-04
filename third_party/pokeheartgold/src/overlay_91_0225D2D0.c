@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -25,20 +27,46 @@
 #include "unk_0200A090.h"
 #include "unk_0200B150.h"
 #include "vram_transfer_manager.h"
+#include "overlay_91_unk_struct_ov115_02260d78.h"
+#include "unk_02013534.h"
+#include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "overlay_49_plaza_api.h"
+#include "overlay_49_unk_struct_ov70_02263344_t.h"
+#include "field/hblank_system_priv.h"
+#include "sav_chatot.h"
+#include "save_palpad.h"
+#include "map_object.h"
+#include "unk_0205C22C.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0202C034.h"
+#include "pokemon_summary_app.h"
+#include "list_menu_2d.h"
+#include "overlay_65_trade_room.h"
+#include "field/area_light.h"
+#include "overlay_01_021F1348.h"
+#include "overlay_01_land_data_manager.h"
+#include "field/map_prop.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
+#include "field/terrain_collision_manager.h"
+#include "trainer_case.h"
+#include "union_room_manager.h"
+#include "overlay_01_unk_struct_ov5_021ef4f8.h"
+#include "overlay_01_unk_struct_ov83_0223_da94.h"
 
-struct ApplicationManager;
+struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
 struct BattleRegulation;
 struct BattleTower;
 struct BerryPatchManager;
-struct ChatotCry;
+struct SOUND_CHATOT;
 struct FieldEffectManager;
 struct FieldProcessManager;
 struct FieldTask;
 struct FieldTextureManager_t;
 struct FogManager;
-struct FontOAM;
+struct TextOBJ;
 struct G3DPipelineBuffers;
 struct HBlankSystem;
 struct HoneyTreeShakeList;
@@ -50,8 +78,8 @@ struct MapNamePopUp;
 struct MapObjectManager;
 struct MapObjectsToPreload;
 struct MapPropManager;
-struct Menu;
-struct MessageLoader;
+struct ListMenu2D;
+struct MsgData;
 struct PlayerAvatar;
 struct PokedexMemory;
 struct Poketch;
@@ -60,16 +88,14 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
-struct StringList;
-struct StringTemplate;
+struct ListMenuItem;
+struct MessageFormat;
 struct TerrainAttributes;
 struct TerrainCollisionManager;
 struct TradeRoom;
 struct TradeRoomArgs;
 struct TrainerCase;
-struct TrainerInfo;
+struct PlayerProfile;
 struct UndergroundTopScreenContext_t;
 struct UnionRoomManager;
 struct UnkStruct_02012744_t;
@@ -85,207 +111,24 @@ struct UnkStruct_ov5_021EF4F8_t;
 struct UnkStruct_ov70_0225DEE8_t;
 struct UnkStruct_ov70_02263344_t;
 struct WiFiList;
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 padding_02[2];
-} UnkStruct_ov115_022612BC;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-} UnkStruct_ov115_02262DC4;
-typedef struct TrainerInfo TrainerInfo;
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov115_02262DC4 *unk_04;
-    const TrainerInfo *unk_08[4];
-    u32 unk_18[4];
-} UnkStruct_ov115_02262F50;
-typedef struct {
-    u32 unk_00[4];
-} UnkStruct_ov115_02265AD4;
-typedef struct FontOAM FontOAM;
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-typedef struct UnkStruct_ov114_02025CAD4_t UnkStruct_ov114_0225CAD4;
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
     ROTATION_AXIS_Y,
     ROTATION_AXIS_Z,
     ROTATION_AXIS_COUNT
 };
-typedef struct Easy3DModel {
-    void *data;
-    NNSG3dResMdlSet *set;
-    NNSG3dResMdl *model;
-    NNSG3dResTex *texture;
-} Easy3DModel;
-typedef struct Easy3DAnim {
-    void *data;
-    void *anim;
-    NNSG3dAnmObj *animObj;
-    fx32 frame;
-    BOOL dataBorrowed;
-} Easy3DAnim;
-typedef struct Easy3DObject {
-    NNSG3dRenderObj renderObj;
-    VecFx32 position;
-    VecFx32 scale;
-    BOOL visible;
-    u16 rotation[ROTATION_AXIS_COUNT];
-    u8 padding_76[2];
-} Easy3DObject;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-typedef struct MessageLoader MessageLoader;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-typedef struct StringTemplate StringTemplate;
-typedef struct TouchPadDataBuffer {
-    u16 bufferSize;
-    TPData buffer[8];
-} TouchPadDataBuffer;
 typedef struct {
-    fx32 unk_00;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 unk_0C;
-    int unk_10;
-    int unk_14;
-} UnkStruct_ov115_02261304;
-typedef struct {
-    u32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    Window unk_0C;
-} UnkStruct_ov115_022617E8;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u16 unk_02;
-    u16 unk_04;
-    u16 unk_06;
-    fx32 unk_08;
-    u8 pad_C[36];
-    u8 pad_30[36];
-    u8 pad_54[36];
-    VecFx32 unk_78;
-    VecFx32 unk_84;
-    fx32 unk_90;
-    fx32 unk_94;
-    fx32 unk_98;
-    VecFx32 unk_9C;
-    fx32 unk_A8;
-    fx32 unk_AC;
-    fx32 unk_B0;
-    fx32 unk_B4;
-    fx32 unk_B8;
-    fx32 unk_BC;
-    fx32 unk_C0;
-    fx32 unk_C4;
-    fx32 unk_C8;
-    fx32 unk_CC;
-    fx32 unk_D0;
-    fx32 unk_D4;
-    VecFx32 unk_D8;
-    fx32 unk_E4;
-} UnkStruct_ov115_02261C18;
-typedef struct {
-    Easy3DObject unk_00[3];
-    Easy3DModel unk_168[3];
-    Easy3DAnim unk_198[6];
-    u16 unk_210;
-    u16 unk_212;
-    Easy3DAnim unk_214[1];
-    fx32 unk_228;
-    u16 unk_22C;
-    u16 unk_22E;
-} UnkStruct_ov115_02263DF8;
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    VecFx32 unk_04;
-    fx32 unk_10;
-    VecFx32 unk_14;
-    s32 unk_20;
-    BOOL unk_24;
-} UnkStruct_ov115_02262134;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u16 unk_02;
-    UnkStruct_ov115_02262134 unk_04;
-    VecFx32 unk_2C;
-    s16 unk_38;
-    u16 unk_3A;
-    BOOL unk_3C;
-    fx32 unk_40;
-} UnkStruct_ov115_022622F8;
-typedef struct {
-    u32 unk_00;
-    NNSG2dSVec2 unk_04[8];
-    u16 unk_24;
-    u16 unk_26;
-    u32 unk_28;
-} UnkStruct_ov115_02262CA4;
-typedef struct {
-    Easy3DModel unk_00[5];
-    Easy3DModel unk_50;
+    Field3dModel unk_00[5];
+    Field3dModel unk_50;
     SpriteResource *unk_60[4];
     SpriteResourcesHeader unk_70;
 } UnkStruct_ov115_02264A40;
 typedef struct {
     Sprite *unk_00;
-    Easy3DObject unk_04;
-    Easy3DObject unk_7C;
+    Field3dObject unk_04;
+    Field3dObject unk_7C;
     BOOL unk_F4;
     const UnkStruct_ov115_022622F8 *unk_F8;
     u16 unk_FC;
@@ -295,171 +138,16 @@ typedef struct {
     s16 unk_104;
 } UnkStruct_ov115_022647A0;
 typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-} UnkStruct_ov115_02264BA0;
-typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-    VecFx32 unk_08;
-    s32 unk_14;
-    BOOL unk_18;
-} UnkStruct_ov115_02264D80;
-typedef struct {
-    UnkStruct_ov115_02264D80 unk_00[8];
-} UnkStruct_ov115_02264C90;
-typedef struct {
-    Sprite *unk_00[3];
-    u32 unk_0C[3];
-    VecFx32 unk_18[3];
-    BOOL unk_3C;
-} UnkStruct_ov115_022615B0;
-typedef struct {
-    UnkStruct_ov115_022615B0 unk_00[4];
-} UnkStruct_ov115_02261574;
-typedef struct {
     u32 unk_00;
     u32 unk_04;
     UnkStruct_ov115_02261304 unk_08;
 } UnkStruct_ov115_02261ADC_sub1;
-typedef struct {
-    Easy3DObject unk_00[3];
-    Easy3DModel unk_168[3];
-    Easy3DAnim unk_198[3];
-    fx32 unk_1D4;
-    u8 unk_1D8;
-    u8 unk_1D9;
-    s16 unk_1DA;
-    fx32 unk_1DC;
-    fx32 unk_1E0;
-} UnkStruct_ov115_02264FA0;
-typedef struct {
-    u16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-} UnkStruct_ov115_022653CC;
-typedef struct {
-    UnkStruct_ov115_02262DC4 unk_00;
-    UnkStruct_ov115_02262DC4 unk_18;
-    UnkStruct_ov115_02262DC4 unk_30;
-    s32 unk_48;
-} UnkStruct_ov115_02262E64;
-typedef struct {
-    SpriteResource *unk_00[4];
-    SpriteResourcesHeader unk_10;
-    Sprite *unk_34;
-    u8 unk_38;
-    u8 unk_39;
-    u8 unk_3A;
-    u8 unk_3B;
-    s32 unk_3C;
-} UnkStruct_ov115_02263130;
-typedef struct {
-    u32 unk_00[4];
-    u32 unk_10;
-    u32 unk_14;
-} UnkStruct_ov115_022632C8;
-typedef struct {
-    SpriteResource *unk_00[4];
-    SpriteResourcesHeader unk_10;
-    Sprite *unk_34;
-    Window unk_38;
-    FontOAM *unk_48;
-    UnkStruct_02012B20 *unk_4C;
-    UnkStruct_02021AC8 unk_50;
-    String *unk_5C;
-    SpriteResource *unk_60;
-    UnkStruct_ov115_02261304 unk_64;
-    UnkStruct_ov115_02261304 unk_7C;
-    s16 unk_94;
-    s16 unk_96;
-    u16 unk_98;
-    s16 unk_9A;
-    enum HeapID heapID;
-} UnkStruct_ov115_02265788;
-typedef struct {
-    u16 unk_00;
-    u8 unk_02;
-    s8 unk_03;
-} UnkStruct_ov115_022658E0;
-typedef struct {
-    BgConfig *unk_00;
-    StringTemplate *unk_04;
-    MessageLoader *unk_08;
-    String *unk_0C;
-    String *unk_10;
-    u16 unk_14;
-    u16 unk_16;
-    G3DPipelineBuffers *unk_18;
-    SpriteList *unk_1C;
-    G2dRenderer unk_20;
-    SpriteResourceCollection *unk_1AC[4];
-    SpriteResourcesHeader unk_1BC;
-    SpriteResource *unk_1E0[4];
-    UnkStruct_02012744 *unk_1F0;
-    Camera *camera;
-    VecFx32 unk_1F8;
-    UnkStruct_ov115_02264FA0 unk_204;
-    UnkStruct_ov115_02261574 unk_3E8;
-    UnkStruct_ov115_022617E8 unk_4E8;
-    UnkStruct_ov115_02261ADC_sub1 unk_504;
-    UnkStruct_ov115_02263DF8 unk_524;
-    UnkStruct_ov114_0225CAD4 *unk_754;
-    UnkStruct_ov115_022653CC unk_758;
-    UnkStruct_ov115_02264A40 unk_760;
-    UnkStruct_ov115_022647A0 unk_7F4[96];
-    UnkStruct_ov115_02264BA0 unk_6A34;
-    UnkStruct_ov115_02264C90 unk_6A3C;
-    UnkStruct_ov115_02265788 unk_6B1C;
-    NNSFndAllocator unk_6BBC;
-} UnkStruct_ov115_02261ADC;
-struct UnkStruct_ov115_02260D78_t {
-    u32 unk_00;
-    BOOL unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-    UnkStruct_ov115_02262CA4 unk_20;
-    UnkStruct_ov115_022622F8 unk_4C[96];
-    UnkStruct_ov115_02261C18 unk_19CC;
-    UnkStruct_ov115_02261ADC unk_1AB4;
-    UnkStruct_ov115_02265AD4 unk_8680;
-    TouchPadDataBuffer unk_8690;
-    UnkStruct_ov115_02262E64 unk_86D4;
-    const UnkStruct_ov115_02262F50 *unk_8720;
-    u16 unk_8724;
-    u16 unk_8726;
-    UnkStruct_ov115_022612BC unk_8728;
-    BOOL unk_872C;
-    UnkStruct_ov115_02263130 unk_8730;
-    UnkStruct_ov115_022632C8 unk_8770;
-    UnkStruct_ov115_022658E0 unk_8788;
-};
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
-typedef struct UnkStruct_ov70_02263344_t UnkStruct_ov70_02263344;
-typedef BOOL (*UnkFuncPtr_ov70_0226DA18)(UnkStruct_ov70_02263344 *, UnkStruct_ov70_0225DEE8 *, u32);
-typedef struct {
-    UnkFuncPtr_ov70_0226DA18 unk_00;
-    UnkFuncPtr_ov70_0226DA18 unk_04;
-} UnkStruct_ov70_0226DA18;
 typedef struct {
     const UnkStruct_ov70_0226DA18 *unk_00;
     void *unk_04;
     void *unk_08;
     u32 unk_0C;
 } UnkStruct_ov70_0226308C;
-struct UnkStruct_ov70_02263344_t {
-    u16 heapID;
-    u8 unk_02;
-    u8 unk_03;
-    UnkStruct_ov70_0226308C unk_04;
-    UnkStruct_ov70_0226308C unk_14;
-};
 typedef struct {
     u16 unk_00;
     u16 unk_02;
@@ -474,7 +162,6 @@ void ov91_0225E294(const UnkStruct_ov115_02265AD0 *param0, UnkStruct_ov115_02262
 void ov91_0225E2E4(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262134 *param1, u32 param2);
 void ov91_0225E23C(const UnkStruct_ov115_02262134 *param0, UnkStruct_ov115_02265AD0 *param1);
 void ov91_0225E400(UnkStruct_ov115_022622F8 *param0);
-typedef struct HBlankSystem HBlankSystem;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -1073,22 +760,8 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct ChatotCry ChatotCry;
 typedef u16 charcode_t;
 typedef struct JournalEntry JournalEntry;
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
 enum PoketchAppID {
     POKETCH_APPID_DIGITALWATCH = 0,
     POKETCH_APPID_CALCULATOR = 1,
@@ -1119,36 +792,13 @@ enum PoketchAppID {
     POKETCH_APPID_NONE = -1,
 };
 typedef struct Poketch Poketch;
-typedef struct EncounterEffect {
-    int state;
-    BOOL effectComplete;
-    int unk_08;
-    void *param;
-    FieldSystem *fieldSystem;
-    BOOL *done;
-    BOOL hBlankFlag;
-    BOOL unk_1C;
-    NARC *narc;
-} EncounterEffect;
-typedef struct MapObjectManager MapObjectManager;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
-typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -1157,19 +807,6 @@ typedef struct {
     int unk_10;
     int unk_14;
 } UnkStruct_02095E80_sub1;
-typedef struct PokemonSummary PokemonSummary;
-typedef struct StringList StringList;
-typedef struct Menu Menu;
-typedef struct ApplicationManager ApplicationManager;
-struct ApplicationManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
 typedef struct TradeRoomMonDisplayData {
     u16 species;
     u16 heldItemType;
@@ -1181,127 +818,8 @@ typedef struct TradeRoomMonDisplayData {
     int ballCapsuleId;
 } TradeRoomMonDisplayData;
 typedef struct TradeRoomArgs TradeRoomArgs;
-typedef struct TradeRoom TradeRoom;
-struct TradeRoom {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TradeRoomArgs *args;
-    PokemonSummaryArgs summaryArgs;
-    int summarySide;
-    ApplicationManager *appMan;
-    int subAppActive;
-    int phase;
-    int connectStep;
-    int partySendCount;
-    int commMilestone;
-    int partyReceiveCount;
-    int didConfirmTrade;
-    int partnerSyncStatus[2];
-    int notificationMsgId;
-    BOOL unk_6C;
-    UnkStruct_02095E80_sub1 unk_70;
-    int selectedSlot[2];
-    u16 cursorGlowAngle;
-    u16 unk_92[17][5];
-    u16 unk_13C;
-    u16 unk_13E;
-    int subStepResult;
-    u16 unk_144[3];
-    u8 pad_156[2];
-    u32 pendingDirection[2];
-    u32 unk_154[3][2];
-    int unk_16C;
-    int unk_170;
-    StringTemplate *bgConfig;
-    MessageLoader *strTemplate;
-    String *strTemplate2;
-    String *unread_180;
-    String *msgLoader;
-    SpriteList *unk_188;
-    struct String *playerNameStr;
-    struct String *itemLabelStr;
-    struct SpriteList *spriteList;
-    G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
-    struct SpriteResource *spriteResources[4][2];
-    SpriteResourcesHeader mainSpriteResourcesHeader;
-    SpriteResourcesHeader subSpriteResourcesHeader;
-    struct Sprite *cursorSprites[14];
-    struct Sprite *iconSprites[12];
-    struct Sprite *itemIconSprites[12];
-    struct Sprite *capsuleIconSprites[12];
-    struct Sprite *detailCardSprites[6];
-    struct Sprite *convergeIndicatorSprite;
-    struct SysTask *unk_480[7];
-    Window windows[34];
-    struct Menu *yesNoMenu;
-    struct StringList *actionMenuChoices;
-    struct Menu *actionMenu;
-    int yesNoMenuStep;
-    int unk_6CC;
-    int unk_6D0;
-    int unk_6D4;
-    VecFx32 unk_6D8[2];
-    int unk_6F0;
-    struct { u16 species; u16 heldItemType; u8 pokeBall; u8 isEgg; u8 form; u8 unk_8_pad[1]; u16 gender; u16 iconShouldFlip; int ballCapsuleId; } monDisplayData[13];
-    int unk_7B8;
-    int unk_7BC;
-    int unk_7C0;
-    int unk_7C4[7];
-    void *unk_7E0;
-    struct NNSG2dCharacterData *unk_7E4;
-    void *iconGraphicsBuffers[12];
-    struct NNSG2dCharacterData *iconCharacterData[12];
-    u8 previewSpritePixelBuf[3200][2];
-    PokepicTemplate previewSpriteTemplate[2];
-    int pendingPreviewLoadSide;
-    u8 pad_2120[244];
-    void *unk_2214;
-    Party *unk_2218;
-    Party *unk_221C;
-    ChatotCry *subStepCallback;
-    PalPad *playerParty;
-    struct Party *partnerParty;
-    struct ChatotCry *unk_2278;
-    struct PalPad *palPad;
-    PalPad palPadNetworkObject;
-    int unk_2308;
-    int unk_230C;
-    int bgScrollOffset;
-    int slideAnimFrame;
-    int staggerCountdown;
-    VecFx32 playerSlidePath[2];
-    VecFx32 partnerSlidePath[2];
-    u8 partyTransferBuffer[1424][2];
-    u8 chatotCryBuffer[1004][2];
-    int pendingRegistrationFlags[32];
-    int registrationTargetNetId;
-    int friendToDeleteSlot;
-    ListMenu *palPadStrTemplate;
-    struct MessageLoader *palPadMsgLoader;
-    struct StringList *friendListChoices;
-    struct ListMenu *friendListMenu;
-    Window friendListWindow;
-    struct WiFiList *wifiList;
-    int tradeCompletedCount;
-    int syncSaveState;
-    int lastSyncedValue;
-    int lastSyncedCmd;
-    void *waitDialHandle;
-    int connectionTimeoutArmed;
-    int connectionTimeoutFrames;
-    struct YesNoPrompt *yesNoPrompt;
-    struct TouchscreenListMenuSpawner *touchListMenuSpawner;
-    struct TouchscreenListMenu *touchListMenu;
-};
-typedef struct AreaDataManager AreaDataManager;
-typedef struct AreaLightManager AreaLightManager;
-typedef struct FieldEffectManager FieldEffectManager;
 typedef struct FogManager FogManager;
-typedef struct LandDataManager LandDataManager;
-typedef struct MapPropManager MapPropManager;
 typedef struct UnkStruct_ov5_021EB0E0 UnkStruct_ov5_021EB0E0;
-typedef struct Signpost Signpost;
 typedef struct UnkStruct_ov56_02256468_t UnkStruct_ov56_02256468;
 typedef struct {
     s64 unk_00;
@@ -1321,12 +839,8 @@ struct FieldTask {
     int *dummy1C;
 };
 typedef struct MapHeaderData MapHeaderData;
-typedef struct PlayerAvatar PlayerAvatar;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainAttributes TerrainAttributes;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
-typedef struct TrainerCase TrainerCase;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -1338,41 +852,7 @@ enum UnionRoomPendingConnection {
     UR_PENDING_CONNECTION_UNION,
     UR_PENDING_CONNECTION_DRAW,
 };
-typedef struct UnionRoomManager UnionRoomManager;
 typedef void (*UnionRoomTask)(UnionRoomManager *);
-struct UnionRoomManager {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TrainerInfo *trainerInfo;
-    SysTask *sysTask;
-    UnionRoomTask task;
-    int timer;
-    u32 connectionID;
-    enum UnionRoomConnectState connectState;
-    enum UnionRoomPendingConnection pendingConnection;
-    int unused_24;
-    int unused_28;
-    int unused_2C;
-    u32 peerActivity;
-    u32 proposedActivity;
-    u32 unused_38;
-    BOOL answerDeclined;
-    u32 activityAnswer;
-    BOOL chatEnded;
-    u16 unused_48[10][2];
-    u16 unused_70[40][2];
-    WMbssDesc *bssDesc[16];
-    MATHRandContext32 rand;
-    int unused_168;
-    int unused_16C;
-    int unused_170;
-    u16 unused_174;
-    u8 partySelectionResults[2];
-    MailMessage pendingSentence;
-    BOOL sentencePending;
-    TrainerCase *trainerCase;
-    TrainerCase *receivedTrainerCases[2];
-};
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
@@ -1430,8 +910,6 @@ struct PoketchSystem {
 typedef struct MapNamePopUp MapNamePopUp;
 typedef struct UnkStruct_ov5_021D1A94_t UnkStruct_ov5_021D1A94;
 typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
-typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
-typedef struct FieldTextureManager_t FieldTextureManager;
 typedef struct BerryPatchManager BerryPatchManager;
 void ov91_0225EED0(UnkStruct_ov115_02262E64 *param0, const UnkStruct_ov115_02262F50 *param1, const UnkStruct_ov115_022612BC *param2, u16 param3, u16 param4);
 void ov91_0225F3A0(UnkStruct_ov115_022632C8 *param0, u32 param1, u32 param2);
@@ -1441,21 +919,13 @@ void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262
 #else
 void ov91_0225F008(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02262E64 *param1);
 #endif
-typedef struct {
-    fx32 unk_00;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 unk_0C;
-    int unk_10;
-    int unk_14;
-} UnkStruct_ov83_0223DA94;
 
 void ov91_0225D2D0(UnkStruct_ov115_02260D78 *param0);
-void *ov91_0225D2E8(UnkStruct_ov70_02263344 *param0);
+s32 ov91_0225D2E8(const UnkStruct_ov115_02260D78 *param0);
 void ov91_0225D2EC(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD0 *param1);
 BOOL ov91_0225D32C(UnkStruct_ov115_02260D78 *param0, UnkStruct_ov115_02265AD0 *param1);
 void ov91_0225D368(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD4 *param1);
-BOOL ov91_0225D37C(EncounterEffect *encEffect);
+u32 ov91_0225D37C(const UnkStruct_ov115_02260D78 *param0);
 void ov91_0225D380(UnkStruct_ov115_02260D78 *param0, u32 param1);
 void ov91_0225D3B4(UnkStruct_ov115_02260D78 *param0, u32 param1, u32 param2);
 void ov91_0225D3C4(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_022612BC *param1);
@@ -1468,8 +938,8 @@ void ov91_0225D2D0(UnkStruct_ov115_02260D78 *param0) {
     OamManager_ApplyAndResetBuffers();
 }
 
-void *ov91_0225D2E8(UnkStruct_ov70_02263344 *param0) {
-    return param0->unk_04.unk_04;
+s32 ov91_0225D2E8(const UnkStruct_ov115_02260D78 *param0) {
+    return param0->unk_08;
 }
 
 void ov91_0225D2EC(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD0 *param1) {
@@ -1500,30 +970,30 @@ BOOL ov91_0225D32C(UnkStruct_ov115_02260D78 *param0, UnkStruct_ov115_02265AD0 *p
 }
 
 void ov91_0225D368(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD4 *param1) {
-    param0->unk_8680 = *param1;
+    param0->unk_86DC = *param1;
 }
 
-BOOL ov91_0225D37C(EncounterEffect *encEffect) {
-    return encEffect->hBlankFlag;
+u32 ov91_0225D37C(const UnkStruct_ov115_02260D78 *param0) {
+    return param0->unk_18;
 }
 
 void ov91_0225D380(UnkStruct_ov115_02260D78 *param0, u32 param1) {
-    param0->unk_8726 = param0->unk_8724;
-    param0->unk_8724 = param1;
+    param0->unk_8782 = param0->unk_8780;
+    param0->unk_8780 = param1;
 
-    ov91_0225EED0(&param0->unk_86D4, param0->unk_8720, &param0->unk_8728, param0->unk_8726, param0->unk_8724);
+    ov91_0225EED0(&param0->unk_8730, param0->unk_877C, &param0->unk_8784, param0->unk_8782, param0->unk_8780);
 }
 
 void ov91_0225D3B4(UnkStruct_ov115_02260D78 *param0, u32 param1, u32 param2) {
-    ov91_0225F3A0(&param0->unk_8770, param1, param2);
+    ov91_0225F3A0(&param0->unk_87CC, param1, param2);
 }
 
 void ov91_0225D3C4(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_022612BC *param1) {
-    param0->unk_8728 = *param1;
-    param0->unk_872C = 1;
+    param0->unk_8784 = *param1;
+    param0->unk_8788 = 1;
 
-    ov91_0225EEBC(&param0->unk_86D4, param0->unk_8720, &param0->unk_8728);
-    ov91_0225F008(param0, &param0->unk_86D4);
+    ov91_0225EEBC(&param0->unk_8730, param0->unk_877C, &param0->unk_8784);
+    ov91_0225F008(param0, &param0->unk_8730);
 }
 
 void ov91_0225D40C(UnkStruct_ov83_0223DA94 *param0, fx32 param1, fx32 param2, fx32 param3, int param4) {

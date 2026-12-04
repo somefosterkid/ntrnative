@@ -4,22 +4,21 @@
 #include "overlay_01_021FE200.h"
 #include "map_object.h"
 
-s32 ov01_021FE3F4(void *);
+BOOL ov01_021FE3F4(LocalMapObject *mapObj);
 
 s32 sub_02060EA4(void *, u16);
 
 u32 sub_02060ED4(void *, u16);
 
-void sub_02060328(void *arg0, s32 arg1, u8 arg2, u16 *arg3);
+void sub_02060328(LocalMapObject *arg0, s32 arg1, u8 arg2, u16 *arg3);
 
 struct LocalMapObject;
 struct ObjectEventGfxRenderDetailsEntry;
-typedef struct LocalMapObject MapObject;
-void ov01_021FF4FC(MapObject *param0, int param1);
-void sub_0206039C(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
-void sub_020603D0(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
+void ov01_021FF4FC(LocalMapObject *param0, int param1);
+void sub_0206039C(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
+void sub_020603D0(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 
-void sub_02060328(void *arg0, s32 arg1, u8 tile, u16 *arg3) {
+void sub_02060328(LocalMapObject *arg0, s32 arg1, u8 tile, u16 *arg3) {
     u32 v0;
     u32 v1;
 
@@ -49,7 +48,7 @@ void sub_02060328(void *arg0, s32 arg1, u8 tile, u16 *arg3) {
     }
 }
 
-void sub_0206039C(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
+void sub_0206039C(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
     if (MetatileBehavior_IsShallowWater(currTileBehavior) == 1) {
         if (MapObject_CheckFlag26(mapObj) == 0) {
             ov01_021FF4FC(mapObj, 1);
@@ -60,6 +59,6 @@ void sub_0206039C(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, c
     }
 }
 
-void sub_020603D0(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
+void sub_020603D0(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails) {
     MapObject_SetFlag26(mapObj, 0);
 }

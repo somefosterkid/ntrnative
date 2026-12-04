@@ -4,7 +4,7 @@ snapshot / keep_mtimes (scratch trees; no git, no clang, no exe):
 
     python3 tools/hgss_repin_tests.py        # prints "ok" per test, exits 1 on a failure
 """
-import os, sys, tempfile
+import os, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -404,6 +404,115 @@ def test_protos_stale_widening():
         assert 'uintptr_t' in Path(d, 'src/b.c').read_text()
 
 
+def test_protos_follow_dropped():
+    """rp48/rp49: a file whose wideprotos hunk the re-pin dropped has its local prototype (int slot) widened again
+    where the rest of the tree carries uintptr_t and no pointer is left (the conflict scan sees nothing); files not
+    dropped, and a slot with a plain int everywhere, are left alone."""
+    import pokehg_protos as PP
+    with tempfile.TemporaryDirectory() as d:
+        for rel, text in {
+            'include/a.h': 'void f_a(Sprite *s, uintptr_t draw);\nvoid g_a(int x);\n',
+            'src/a.c': 'void f_a(Sprite *s, uintptr_t draw) {\n}\nvoid g_a(int x) {\n}\n',
+            'src/b.c': 'void f_a(Sprite *sprite, BOOL draw);\nvoid g_a(int x);\n',
+            'src/c.c': 'void f_a(Sprite *sprite, BOOL draw);\n',
+        }.items():
+            p = Path(d, rel)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+        occ, nd = PP.scan(d)
+        assert PP.conflicts(occ, nd) == []
+        assert PP.follow(d, occ, nd, ['src/b.c']) == 1
+        assert Path(d, 'src/b.c').read_text().splitlines() == [
+            'void f_a(Sprite *sprite, uintptr_t draw);', 'void g_a(int x);']
+        assert 'BOOL' in Path(d, 'src/c.c').read_text()
+
+
+def test_protos_pc_view_skips_ds_only():
+    """rpt3: a declaration in a DS-only branch (#ifndef SDK_PORT, !defined(SDK_PORT), the #else of #ifdef SDK_PORT, nested)
+    is not scanned (the PC build never sees it): no conflict from it; branches that do not depend on SDK_PORT stay."""
+    import pokehg_protos as PP
+    h = ('#ifdef SDK_PORT\nvoid f_a(Sprite *s);\n#else\nvoid f_a(int s);\n#endif\n'
+         '#ifndef SDK_PORT\nvoid g_a(int s);\n#endif\n'
+         '#if !defined(SDK_PORT) && defined(X)\nvoid h_a(int s);\n#elif defined(SDK_PORT)\nvoid h_a(Sprite *s);\n#endif\n'
+         '#ifdef SDK_PORT\n#ifndef SDK_PORT\nvoid n_a(int s);\n#endif\nvoid n_a(Sprite *s);\n#endif\n'
+         '#ifdef OTHER\nvoid k_a(int s);\n#else\nvoid k_a(Sprite *s);\n#endif\n'
+         '#if defined(SDK_PORT) || defined(X)\nvoid m_a(Sprite *s);\n#else\nvoid m_a(int s);\n#endif\n'
+         '#if FOO > 1 \\n  && 2\nvoid u_a(int s);\n#endif\n')
+    v = PP.pc_view(h)
+    assert len(v) == len(h) and v.count('\n') == h.count('\n')
+    kept = [ln.strip() for ln in v.split('\n') if ln.strip() and not ln.startswith('#')]
+    assert kept == ['void f_a(Sprite *s);', 'void h_a(Sprite *s);', 'void n_a(Sprite *s);', 'void k_a(int s);',
+                    'void k_a(Sprite *s);', 'void m_a(Sprite *s);', 'void u_a(int s);'], kept
+    with tempfile.TemporaryDirectory() as d:
+        for rel, text in {'include/a.h': h, 'src/a.c': 'void f_a(Sprite *s) {\n}\nvoid g_a(Sprite *s) {\n}\n'}.items():
+            p = Path(d, rel)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+        occ, nd = PP.scan(d)
+        assert [r for r in PP.conflicts(occ, nd) if r[0] in ('f_a', 'g_a')] == [], PP.conflicts(occ, nd)
+
+
+def test_rebase_rederives_wideprotos():
+    """rpt2: the old wideprotos patch is not applied by rebase() (protos --write makes it again from the clean pin: a
+    carried widening hides its own evidence and the ones upstream made right never went away); its files are listed
+    for the chains pass, the other generated patches are still applied."""
+    with tempfile.TemporaryDirectory() as t:
+        pp = lambda n: os.path.join(t, 'pokeheartgold-%s.patch' % n)  # noqa: E731
+        for n in ('widepointers', 'widepointers2'):
+            Path(pp(n)).write_text('From: x\n\n' + HDR3.replace('h.h', n + '.h'))
+        Path(pp('wideprotos')).write_text('From: x\n\n' + HDR3)
+        w, out = os.path.join(t, 'w'), os.path.join(t, 'out')
+        os.makedirs(w), os.makedirs(out)
+        applied = []
+
+        class Fake(R.Repin):
+            def __init__(self):
+                pass
+
+            def say(self, m):
+                pass
+
+            def git(self, where, *a, check=True):
+                return {'show': 'From: x\n\n' + HDR3, 'write-tree': 'T\n'}.get(a[0], '')
+
+            def sh(self, cmd, log=None, check=True, env=None, cwd=None):
+                applied.append(os.path.basename(cmd[-1]))
+                return type('P', (), {'returncode': 0, 'stdout': ''})()
+
+        saved = (R.W, R.OUT, R.DECOMP, R.patch_path, subprocess.call)
+        R.W, R.OUT, R.DECOMP, R.patch_path = w, out, t, pp
+        subprocess.call = lambda *a, **k: 0
+        try:
+            r = Fake()
+            r.new = 'abc'
+            r.rebase()
+        finally:
+            R.W, R.OUT, R.DECOMP, R.patch_path, subprocess.call = saved
+        assert sorted(set(applied)) == ['widepointers.head.patch', 'widepointers2.head.patch'], applied
+        assert r.trees['wideprotos'][0] == r.trees['wideprotos'][1]
+        assert Path(out, 'rederived.txt').read_text().split() == ['include/h.h']
+        assert r.rederived == ['include/h.h']
+
+
+def test_protos_clean_tree_no_ratchet():
+    """rpt2: on a clean decomp tree the generator widens only a slot with a real pointer in it (def pointer, a declaration
+    int); a slot every occurrence agrees is a BOOL / u32 is left, whatever an old pin's patch said about it."""
+    import pokehg_protos as PP
+    with tempfile.TemporaryDirectory() as d:
+        for rel, text in {
+            'include/a.h': 'void f_a(Sprite *s, BOOL draw);\nvoid g_a(void *p, int x);\nBOOL h_a(void);\n',
+            'src/a.c': 'void f_a(Sprite *s, BOOL draw) {\n}\nvoid g_a(void *p, int x) {\n}\nBOOL h_a(void) {\n}\n',
+            'src/b.c': 'void f_a(Sprite *s, BOOL draw);\nvoid g_a(int p, int x);\nBOOL h_a(void);\n',
+        }.items():
+            p = Path(d, rel)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+        occ, nd = PP.scan(d)
+        assert PP.stale(d, occ, nd) == []
+        cs = PP.conflicts(occ, nd, d)
+        assert [(c[0], c[1]) for c in cs] == [('g_a', 1)], cs
+
+
 def test_missing_patches():
     with tempfile.TemporaryDirectory() as t:
         p = Path(t, 'port/subprojects/pokeheartgold-zhostfix.patch')
@@ -532,6 +641,48 @@ def test_post_vendor_order():
     finally:
         hg_vendor.vendor, R.OUT = old, oldout
     assert calls == ['vendor', 'rows', 'post'], calls
+
+
+def test_vendor_made_beside_boot():
+    """rpf2 12-01: run() starts vendor_tree() beside the boot/battle runs; commit() then waits for it and puts its tree in
+    place of the submodule dir (no second hg_vendor.vendor), before the asset rows and the post-vendor build."""
+    import concurrent.futures as cf
+    r = _repin_on(tempfile.mkdtemp(), tempfile.mkdtemp())
+    calls = []
+    r.git = lambda *a, **k: 'subject\n'
+    r.post_vendor = lambda: calls.append('post')
+    r.asset_rows = lambda: calls.append('rows')
+    r.worker, r.new, r.lines = 'x', 'abc' * 13, []
+    import hg_vendor
+    old, oldout, oldroot = hg_vendor.vendor, R.OUT, R.ROOT
+    hg_vendor.vendor = lambda *a, **k: calls.append('vendor')
+    R.OUT, R.ROOT = tempfile.mkdtemp(), tempfile.mkdtemp()
+    try:
+        os.makedirs(os.path.join(R.OUT, 'vendor'))
+        open(os.path.join(R.OUT, 'vendor', 'PIN'), 'w').write('new\n')
+        os.makedirs(os.path.join(R.ROOT, R.SUB))
+        open(os.path.join(R.ROOT, R.SUB, 'PIN'), 'w').write('old\n')
+        r.vendor_fut = cf.ThreadPoolExecutor(1).submit(lambda: calls.append('made'))
+        r.commit('x')
+        assert open(os.path.join(R.ROOT, R.SUB, 'PIN')).read() == 'new\n'
+        assert not os.path.exists(os.path.join(R.OUT, 'vendor'))
+    finally:
+        hg_vendor.vendor, R.OUT, R.ROOT = old, oldout, oldroot
+    assert calls == ['made', 'rows', 'post'], calls
+
+
+def test_vendor_tree_dest():
+    """rpf2: vendor_tree() makes the tree under the run's out dir (never third_party/ while the runs read it)."""
+    r = _repin_on(tempfile.mkdtemp(), tempfile.mkdtemp())
+    r.new = 'abc' * 13
+    import hg_vendor
+    old, seen = hg_vendor.vendor, []
+    hg_vendor.vendor = lambda src, rev, dest=None, **k: seen.append((rev, dest)) or ('c', 7)
+    try:
+        assert r.vendor_tree() == '7 files'
+    finally:
+        hg_vendor.vendor = old
+    assert seen == [(r.new, os.path.join(R.OUT, 'vendor'))], seen
 
 
 def test_post_vendor_without_hgss_src():

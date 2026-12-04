@@ -12,9 +12,9 @@ struct UnkStruct_02017498;
 
 void sub_020194F8(UnkStruct_02017498 *param0);
 
-s32 sub_02019490(OverlayManager *man, s32 *state);
+BOOL sub_02019490(OverlayManager *man, s32 *state);
 
-s32 sub_02019490(OverlayManager *man, s32 *state) {
+BOOL sub_02019490(OverlayManager *man, s32 *state) {
     UnkStruct_02017498 *v0;
 
     v0 = OverlayManager_GetData(man);

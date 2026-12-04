@@ -20,33 +20,33 @@ void ov05_0221D890(UnkStruct_ov10_0221FB28 *arg0) {
     NARC_Delete(narc);
 }
 
-void ov05_0221D904(u8 **param_1) {
+void ov05_0221D904(UnkStruct_ov10_0221FB28 *param_1) {
     BOOL BVar1;
 
-    ManagedSprite_SetDrawFlag((ManagedSprite *)param_1[0x72], 0);
-    ManagedSprite_SetDrawFlag((ManagedSprite *)param_1[0x73], 0);
-    if (*(u8 *)(*param_1 + 0x2a) == 3) {
-        ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x72], 0x80, 0x48);
-        ManagedSprite_SetAnim((ManagedSprite *)param_1[0x72], 2);
+    ManagedSprite_SetDrawFlag(param_1->unk_198[12], 0);
+    ManagedSprite_SetDrawFlag(param_1->unk_198[13], 0);
+    if (param_1->trainerIntroData->battleResult == 3) {
+        ManagedSprite_SetPositionXY(param_1->unk_198[12], 0x80, 0x48);
+        ManagedSprite_SetAnim(param_1->unk_198[12], 2);
         return;
     }
     BVar1 = ov05_0221CCF4();
     if (BVar1 == 1) {
-        if (*(u8 *)(*param_1 + 0x2a) == 1) {
-            ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x72], 0x30, 0x48);
-            ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x73], 0xd0, 0x48);
+        if (param_1->trainerIntroData->battleResult == 1) {
+            ManagedSprite_SetPositionXY(param_1->unk_198[12], 0x30, 0x48);
+            ManagedSprite_SetPositionXY(param_1->unk_198[13], 0xd0, 0x48);
         } else {
-            ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x72], 0xd0, 0x48);
-            ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x73], 0x30, 0x48);
+            ManagedSprite_SetPositionXY(param_1->unk_198[12], 0xd0, 0x48);
+            ManagedSprite_SetPositionXY(param_1->unk_198[13], 0x30, 0x48);
         }
-    } else if (*(u8 *)(*param_1 + 0x2a) == 1) {
-        ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x72], 0xd0, 0x48);
-        ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x73], 0x30, 0x48);
+    } else if (param_1->trainerIntroData->battleResult == 1) {
+        ManagedSprite_SetPositionXY(param_1->unk_198[12], 0xd0, 0x48);
+        ManagedSprite_SetPositionXY(param_1->unk_198[13], 0x30, 0x48);
     } else {
-        ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x72], 0x30, 0x48);
-        ManagedSprite_SetPositionXY((ManagedSprite *)param_1[0x73], 0xd0, 0x48);
+        ManagedSprite_SetPositionXY(param_1->unk_198[12], 0x30, 0x48);
+        ManagedSprite_SetPositionXY(param_1->unk_198[13], 0xd0, 0x48);
     }
-    ManagedSprite_SetAnim((ManagedSprite *)param_1[0x72], 0);
-    ManagedSprite_SetAnim((ManagedSprite *)param_1[0x73], 1);
+    ManagedSprite_SetAnim(param_1->unk_198[12], 0);
+    ManagedSprite_SetAnim(param_1->unk_198[13], 1);
     return;
 }

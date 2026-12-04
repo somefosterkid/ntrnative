@@ -1,8 +1,8 @@
 #include "global.h"
 #include "pokeathlon/pokeathlon.h"
 #include "heap.h"
+#include "unk_proto_wide.h"
 
-s32 sub_02036FD8(s32, void *, s32);
 
 void ov96_021E88FC(Ov96Handlers *);
 

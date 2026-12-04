@@ -17,28 +17,15 @@ enum Gender {
     GENDER_NONE = 2,
 };
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-// ov83_0224484C is shared with BattleCastleOpponentApp; the two layouts differ on the PC (pointers), so this app gets its own copy
-static u8 ov83_0224484C_Self(BattleCastleSelfApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font) {
-    ReadMsgDataIntoString(app->msgLoader, entryID, app->fmtStr);
-    StringExpandPlaceholders(app->strTemplate, app->displayStr, app->fmtStr);
+u8 ov83_0224484C(BattleCastleOpponentApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font);
 
-    u8 result = AddTextPrinterParameterizedWithColor(window, font, app->displayStr, xOffset, yOffset, renderDelay, MAKE_TEXT_COLOR(fgColor, shadowColor, bgColor), NULL);
-    ScheduleWindowCopyToVram(window);
-    return result;
-}
-#define ov83_0224484C ov83_0224484C_Self
-#else
-u8 ov83_0224484C(BattleCastleSelfApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font);
-#endif
-
-void ov83_02244BA8(BattleCastleSelfApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font, u8 gender);
+void ov83_02244BA8(BattleCastleOpponentApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font, u8 gender);
 
 u8 ov83_022447E0(BattleCastleOpponentApp *app, Window *window, u32, u32, u32, u32, u8, u8, u8, u8);
 void ov83_02247944(Window *window, u32);
 void ov83_02244BEC(BattleCastleOpponentApp *param_1);
 
-void ov83_02244BA8(BattleCastleSelfApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font, u8 gender) {
+void ov83_02244BA8(BattleCastleOpponentApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font, u8 gender) {
     u32 entryID;
     u8 fgColor, shadowColor, bgColor;
 

@@ -18,6 +18,7 @@
 #include "game_stats.h"
 #include "msgdata.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_02034354.h"
 
 struct BgConfig;
 
@@ -82,7 +83,7 @@ enum TaskState {
 
 typedef struct JournalEntry JournalEntry;
 
-PlayerProfile *sub_02034818(int netId);
+
 
 enum SoundScene {
     SOUND_SCENE_NONE = 0,

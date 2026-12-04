@@ -1,18 +1,17 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
 
-void *sub_0205F3E4(MapObject *mapObj);
+void *sub_0205F3E4(LocalMapObject *mapObj);
 
-void MapObject_IncrementMovementStep(MapObject *mapObj);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
 
-void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
+void MapObject_SetFacingVector(LocalMapObject *mapObj, const VecFx32 *vec);
 
-void sub_02066438(MapObject *param0);
+void sub_02066438(LocalMapObject *param0);
 
 typedef struct RevealTrainerMovementData {
     u32 jumpHeightIndex;
@@ -26,9 +25,9 @@ enum {
     JUMP_HEIGHT_NORMAL,
 };
 
-BOOL MapObjectMovementCmd101_Step1(MapObject *mapObj);
+BOOL MapObjectMovementCmd101_Step1(LocalMapObject *mapObj);
 
-BOOL MapObjectMovementCmd101_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd101_Step1(LocalMapObject *mapObj) {
     RevealTrainerMovementData *data = sub_0205F3E4(mapObj);
     const fx32 *jumpHeightsTable = _0210FACC[JUMP_HEIGHT_HIGH];
     VecFx32 v2 = { 0, 0, 0 };

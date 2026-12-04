@@ -29,9 +29,9 @@ typedef struct SpeciesAndItem {
     u16 item;
 } SpeciesAndItem;
 
-static u32 FrontierFieldSystem_0204B318(FrontierFieldSystem *frontierFsys);
-static void FrontierFieldSystem_SetFrontierMons(FrontierFieldSystem *frontierFsys, SaveData *saveData, BOOL isWifiRoom);
-static BOOL TryGiveTowerRibbons(SaveData *saveData, u32 ribbon, FrontierFieldSystem *frontierFsys);
+static u32 FrontierFieldSystem_0204B318(BattleTower *frontierFsys);
+static void FrontierFieldSystem_SetFrontierMons(BattleTower *frontierFsys, SaveData *saveData, BOOL isWifiRoom);
+static BOOL TryGiveTowerRibbons(SaveData *saveData, u32 ribbon, BattleTower *frontierFsys);
 
 static const u8 WifiBattlePointRewards[] = { 0, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 0 };
 static const u8 _020FBF8C[] = { 0, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0 };
@@ -226,94 +226,94 @@ u16 sub_0204A800(SaveData *saveData) {
     return sub_0202D7B0(sub_0202D928(saveData));
 }
 
-void FrontierFieldSystem_0204A810(FrontierFieldSystem **frontierFsys) {
+void FrontierFieldSystem_0204A810(BattleTower **frontierFsys) {
     GF_ASSERT(*frontierFsys == NULL);
     *frontierFsys = NULL;
 }
 
-FrontierFieldSystem *FrontierFieldSystem_New(SaveData *saveData, BOOL resumeFromPrevious, u32 towerMode) {
-    FrontierFieldSystem *frontierFsys = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FrontierFieldSystem));
-    MI_CpuClear8(frontierFsys, sizeof(FrontierFieldSystem));
+BattleTower *FrontierFieldSystem_New(SaveData *saveData, BOOL resumeFromPrevious, u32 towerMode) {
+    BattleTower *frontierFsys = Heap_Alloc(HEAP_ID_FIELD2, sizeof(BattleTower));
+    MI_CpuClear8(frontierFsys, sizeof(BattleTower));
     frontierFsys->heapID = HEAP_ID_FIELD2;
     frontierFsys->towerSave = sub_0202D908(saveData);
-    frontierFsys->frontierData = Save_FrontierData_Get(saveData);
-    frontierFsys->initMagicNumber = 0x12345678;
+    frontierFsys->wifiRecord = Save_FrontierData_Get(saveData);
+    frontierFsys->sentinel = 0x12345678;
     sub_0202D3E4(frontierFsys->towerSave, 0);
     if (!resumeFromPrevious) {
-        frontierFsys->towerMode = towerMode;
-        frontierFsys->numMons = NumMonsForTowerMode(frontierFsys->towerMode);
-        frontierFsys->currentBattleNumber = 1;
-        frontierFsys->curWinStreak = 0;
+        frontierFsys->challengeMode = towerMode;
+        frontierFsys->partySize = NumMonsForTowerMode(frontierFsys->challengeMode);
+        frontierFsys->nextOpponentNum = 1;
+        frontierFsys->currentBattle = 0;
         for (u16 i = 0; i < 4; i++) {
-            frontierFsys->partyMonIndexes[i] = 0xff;
+            frontierFsys->partySlots[i] = 0xff;
         }
         for (u16 i = 0; i < 14; i++) {
-            frontierFsys->trainersInCurrentRound[i] = 0xffff;
+            frontierFsys->trainerIDs[i] = 0xffff;
         }
         sub_0202D234(frontierFsys->towerSave);
-        u8 data = frontierFsys->towerMode;
+        u8 data = frontierFsys->challengeMode;
         sub_0202D308(frontierFsys->towerSave, 0, &data);
     } else {
-        frontierFsys->towerMode = sub_0202D284(frontierFsys->towerSave, 0, 0);
-        frontierFsys->currentBattleNumber = sub_0202D284(frontierFsys->towerSave, 1, 0);
-        frontierFsys->curWinStreak = frontierFsys->currentBattleNumber - 1;
-        frontierFsys->numMons = NumMonsForTowerMode(frontierFsys->towerMode);
-        sub_0202D284(frontierFsys->towerSave, 5, frontierFsys->partyMonIndexes);
-        sub_0202D284(frontierFsys->towerSave, 8, frontierFsys->trainersInCurrentRound);
-        frontierFsys->unk08 = sub_0202D284(frontierFsys->towerSave, 10, 0);
-        if (frontierFsys->towerMode == TOWER_MODE_MULTI) {
-            frontierFsys->multiBattleAllyID = sub_0202D284(frontierFsys->towerSave, 9, 0);
-            sub_0202D284(frontierFsys->towerSave, 6, &frontierFsys->multiBattleAllyData[frontierFsys->multiBattleAllyID]);
+        frontierFsys->challengeMode = sub_0202D284(frontierFsys->towerSave, 0, 0);
+        frontierFsys->nextOpponentNum = sub_0202D284(frontierFsys->towerSave, 1, 0);
+        frontierFsys->currentBattle = frontierFsys->nextOpponentNum - 1;
+        frontierFsys->partySize = NumMonsForTowerMode(frontierFsys->challengeMode);
+        sub_0202D284(frontierFsys->towerSave, 5, frontierFsys->partySlots);
+        sub_0202D284(frontierFsys->towerSave, 8, frontierFsys->trainerIDs);
+        frontierFsys->rng = sub_0202D284(frontierFsys->towerSave, 10, 0);
+        if (frontierFsys->challengeMode == TOWER_MODE_MULTI) {
+            frontierFsys->partnerID = sub_0202D284(frontierFsys->towerSave, 9, 0);
+            sub_0202D284(frontierFsys->towerSave, 6, &frontierFsys->partnerData[frontierFsys->partnerID]);
             FrontierFieldSystem_GenerateAllyFrontierMons(frontierFsys,
-                &frontierFsys->frontierStatTrainers[frontierFsys->multiBattleAllyID],
-                300 + frontierFsys->multiBattleAllyID,
+                &frontierFsys->partners[frontierFsys->partnerID],
+                300 + frontierFsys->partnerID,
                 sub_0202D284(frontierFsys->towerSave, 7, 0),
-                &frontierFsys->multiBattleAllyData[frontierFsys->multiBattleAllyID],
+                &frontierFsys->partnerData[frontierFsys->partnerID],
                 frontierFsys->heapID);
         }
     }
-    frontierFsys->trainerGender = PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(saveData));
-    if (frontierFsys->towerMode != TOWER_MODE_WIFI_PRACTICE) {
+    frontierFsys->playerGender = PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(saveData));
+    if (frontierFsys->challengeMode != TOWER_MODE_WIFI_PRACTICE) {
         FrontierSave *frontierSaveData = Save_Frontier_GetStatic(saveData);
         GameStats *gameStats = Save_GameStats_Get(saveData);
         u16 unk0;
-        if (frontierFsys->towerMode == TOWER_MODE_6) {
+        if (frontierFsys->challengeMode == TOWER_MODE_6) {
             unk0 = Save_VarsFlags_GetVar4052(Save_VarsFlags_Get(saveData));
         } else {
-            unk0 = sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 0);
+            unk0 = sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 0);
         }
         if (unk0 != 0) {
             u32 unk0;
-            if (frontierFsys->towerMode == TOWER_MODE_6) {
+            if (frontierFsys->challengeMode == TOWER_MODE_6) {
                 unk0 = FrontierSave_GetStat(frontierSaveData, 113, sub_0205C268(113));
             } else {
-                unk0 = FrontierSave_GetStat(frontierSaveData, 2 * frontierFsys->towerMode + 1, 0xff);
+                unk0 = FrontierSave_GetStat(frontierSaveData, 2 * frontierFsys->challengeMode + 1, 0xff);
             }
-            frontierFsys->currentBattleInSession = unk0;
-            frontierFsys->currentRound = sub_0202D57C(frontierFsys->frontierData, frontierFsys->towerMode, 0);
+            frontierFsys->startingStreak = unk0;
+            frontierFsys->roomNum = sub_0202D57C(frontierFsys->wifiRecord, frontierFsys->challengeMode, 0);
         }
-        frontierFsys->totalTowerWins = GameStats_GetCapped(gameStats, GAME_STAT_BATTLE_TOWER_WIN_COUNT);
+        frontierFsys->victoryRecord = GameStats_GetCapped(gameStats, GAME_STAT_BATTLE_TOWER_WIN_COUNT);
     }
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
-        frontierFsys->currentRound = sub_0202D5C4(frontierFsys->frontierData, 6, frontierFsys->currentBattleInSession / 7);
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
+        frontierFsys->roomNum = sub_0202D5C4(frontierFsys->wifiRecord, 6, frontierFsys->startingStreak / 7);
     }
     return frontierFsys;
 }
 
-void FrontierFieldSystem_Free(FrontierFieldSystem *frontierFsys) {
+void FrontierFieldSystem_Free(BattleTower *frontierFsys) {
     if (frontierFsys == NULL) {
         return;
     }
-    GF_ASSERT(frontierFsys->initMagicNumber == 0x12345678);
-    MI_CpuClear8(frontierFsys, sizeof(FrontierFieldSystem));
+    GF_ASSERT(frontierFsys->sentinel == 0x12345678);
+    MI_CpuClear8(frontierFsys, sizeof(BattleTower));
     Heap_Free(frontierFsys);
 }
 
-void FrontierFieldSystem_0204AA58(FrontierFieldSystem *frontierFsys, TaskManager *taskManager, void *a2) {
-    sub_02067118(taskManager, a2, 17, 0, frontierFsys->numMons, frontierFsys->numMons, 100, 0);
+void FrontierFieldSystem_0204AA58(BattleTower *frontierFsys, TaskManager *taskManager, void *a2) {
+    sub_02067118(taskManager, a2, 17, 0, frontierFsys->partySize, frontierFsys->partySize, 100, 0);
 }
 
-BOOL FrontierFieldSystem_0204AA78(FrontierFieldSystem *frontierFsys, void **a1, SaveData *saveData) {
+BOOL FrontierFieldSystem_0204AA78(BattleTower *frontierFsys, void **a1, SaveData *saveData) {
     Party *party;
     u8 *unk = *a1;
     if (unk[0x27] != 0 || unk[0x26] == 7) {
@@ -322,23 +322,23 @@ BOOL FrontierFieldSystem_0204AA78(FrontierFieldSystem *frontierFsys, void **a1, 
         return FALSE;
     }
     party = SaveArray_Party_Get(saveData);
-    for (u16 i = 0; i < frontierFsys->numMons; i++) {
-        frontierFsys->partyMonIndexes[i] = unk[0x30 + i] - 1;
-        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partyMonIndexes[i]);
-        frontierFsys->partyMonSpecies[i] = GetMonData(mon, MON_DATA_SPECIES, NULL);
-        frontierFsys->partyMonItems[i] = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
+    for (u16 i = 0; i < frontierFsys->partySize; i++) {
+        frontierFsys->partySlots[i] = unk[0x30 + i] - 1;
+        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partySlots[i]);
+        frontierFsys->selectedSpecies[i] = GetMonData(mon, MON_DATA_SPECIES, NULL);
+        frontierFsys->selectedItems[i] = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
     }
     Heap_Free(*a1);
     *a1 = NULL;
     return TRUE;
 }
 
-u32 FrontierFieldSystem_PartyHasDuplicateSpeciesOrItems(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
+u32 FrontierFieldSystem_PartyHasDuplicateSpeciesOrItems(BattleTower *frontierFsys, SaveData *saveData) {
     u16 species[4];
     u16 items[4];
     Party *party = SaveArray_Party_Get(saveData);
-    for (u16 i = 0; i < frontierFsys->numMons; i++) {
-        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partyMonIndexes[i]);
+    for (u16 i = 0; i < frontierFsys->partySize; i++) {
+        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partySlots[i]);
         species[i] = GetMonData(mon, MON_DATA_SPECIES, NULL);
         items[i] = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
         if (i == 0) {
@@ -365,53 +365,53 @@ static BOOL FrontierTrainerAlreadyInCurrentRound(u16 *existingIDs, u32 frontierT
     return FALSE;
 }
 
-void FrontierFieldSystem_SetRandomFrontierTrainers(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
+void FrontierFieldSystem_SetRandomFrontierTrainers(BattleTower *frontierFsys, SaveData *saveData) {
     // saveData is unused
     s32 i;
     u32 frontierTrainerID;
     u8 difficultyBracket;
-    if (frontierFsys->towerMode == TOWER_MODE_MULTI || frontierFsys->towerMode == TOWER_MODE_6 || frontierFsys->towerMode == TOWER_MODE_LINK) {
+    if (frontierFsys->challengeMode == TOWER_MODE_MULTI || frontierFsys->challengeMode == TOWER_MODE_6 || frontierFsys->challengeMode == TOWER_MODE_LINK) {
         u32 round;
-        if ((frontierFsys->towerMode == TOWER_MODE_LINK && frontierFsys->linkAllyRound > frontierFsys->currentRound)
-            || (frontierFsys->towerMode == TOWER_MODE_6 && frontierFsys->linkAllyRound > frontierFsys->currentRound)) {
+        if ((frontierFsys->challengeMode == TOWER_MODE_LINK && frontierFsys->linkAllyRound > frontierFsys->roomNum)
+            || (frontierFsys->challengeMode == TOWER_MODE_6 && frontierFsys->linkAllyRound > frontierFsys->roomNum)) {
             round = frontierFsys->linkAllyRound;
         } else {
-            round = frontierFsys->currentRound;
+            round = frontierFsys->roomNum;
         }
         difficultyBracket = round;
         for (i = 0; i < 14; i++) {
             do {
-                frontierTrainerID = FrontierFieldSystem_GetRandomFrontierTrainerID(frontierFsys, difficultyBracket, i / 2, frontierFsys->towerMode);
-            } while (FrontierTrainerAlreadyInCurrentRound(frontierFsys->trainersInCurrentRound, frontierTrainerID, i));
-            frontierFsys->trainersInCurrentRound[i] = frontierTrainerID;
+                frontierTrainerID = FrontierFieldSystem_GetRandomFrontierTrainerID(frontierFsys, difficultyBracket, i / 2, frontierFsys->challengeMode);
+            } while (FrontierTrainerAlreadyInCurrentRound(frontierFsys->trainerIDs, frontierTrainerID, i));
+            frontierFsys->trainerIDs[i] = frontierTrainerID;
         }
     } else {
         for (i = 0; i < 7; i++) {
             do {
-                frontierTrainerID = FrontierFieldSystem_GetRandomFrontierTrainerID(frontierFsys, frontierFsys->currentRound, i, frontierFsys->towerMode);
-            } while (FrontierTrainerAlreadyInCurrentRound(frontierFsys->trainersInCurrentRound, frontierTrainerID, i));
-            frontierFsys->trainersInCurrentRound[i] = frontierTrainerID;
+                frontierTrainerID = FrontierFieldSystem_GetRandomFrontierTrainerID(frontierFsys, frontierFsys->roomNum, i, frontierFsys->challengeMode);
+            } while (FrontierTrainerAlreadyInCurrentRound(frontierFsys->trainerIDs, frontierTrainerID, i));
+            frontierFsys->trainerIDs[i] = frontierTrainerID;
         }
     }
 }
 
-u8 FrontierFieldSystem_GetFrontierBattleNumber(FrontierFieldSystem *frontierFsys) {
-    return frontierFsys->currentBattleNumber;
+u8 FrontierFieldSystem_GetFrontierBattleNumber(BattleTower *frontierFsys) {
+    return frontierFsys->nextOpponentNum;
 }
 
-BOOL FrontierFieldSystem_0204AC7C(FrontierFieldSystem *frontierFsys) {
-    if (frontierFsys->unk10_0) {
+BOOL FrontierFieldSystem_0204AC7C(BattleTower *frontierFsys) {
+    if (frontierFsys->defeatedSevenTrainers) {
         return TRUE;
     }
-    if (frontierFsys->currentBattleNumber > 7) {
-        frontierFsys->unk10_0 = TRUE;
+    if (frontierFsys->nextOpponentNum > 7) {
+        frontierFsys->defeatedSevenTrainers = TRUE;
         return TRUE;
     }
     return FALSE;
 }
 
-static void sub_0204ACA0(FrontierFieldSystem *frontierFsys, SaveData *saveData, BOOL unused_2, u16 unused_3) {
-    switch (frontierFsys->towerMode) {
+static void sub_0204ACA0(BattleTower *frontierFsys, SaveData *saveData, BOOL unused_2, u16 unused_3) {
+    switch (frontierFsys->challengeMode) {
     case TOWER_MODE_SINGLE:
         FrontierFieldSystem_SetFrontierMons(frontierFsys, saveData, FALSE);
         break;
@@ -419,38 +419,38 @@ static void sub_0204ACA0(FrontierFieldSystem *frontierFsys, SaveData *saveData, 
         break;
     case TOWER_MODE_WIFI:
         FrontierFieldSystem_SetFrontierMons(frontierFsys, saveData, TRUE);
-        sub_0202D3B0(frontierFsys->towerSave, frontierFsys->unk28, frontierFsys->unk24, frontierFsys->unk26);
-        u8 data = frontierFsys->towerMode;
+        sub_0202D3B0(frontierFsys->towerSave, frontierFsys->unk_28, frontierFsys->unk_24, frontierFsys->unk_26);
+        u8 data = frontierFsys->challengeMode;
         sub_0202D308(frontierFsys->towerSave, 0, &data);
-        data = frontierFsys->currentBattleNumber;
+        data = frontierFsys->nextOpponentNum;
         sub_0202D308(frontierFsys->towerSave, 1, &data);
-        sub_0202D4FC(frontierFsys->frontierData, frontierFsys->towerSave);
+        sub_0202D4FC(frontierFsys->wifiRecord, frontierFsys->towerSave);
     }
 }
 
-void FrontierFieldSystem_0204AD04(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
+void FrontierFieldSystem_0204AD04(BattleTower *frontierFsys, SaveData *saveData) {
     GameStats *gameStats = Save_GameStats_Get(saveData);
     FrontierSave *frontierSaveData = Save_Frontier_GetStatic(saveData);
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI_PRACTICE) {
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI_PRACTICE) {
         return;
     }
-    u32 unk4 = frontierFsys->towerMode == TOWER_MODE_6 ? 112 : frontierFsys->towerMode * 2;
+    u32 unk4 = frontierFsys->challengeMode == TOWER_MODE_6 ? 112 : frontierFsys->challengeMode * 2;
     FrontierSave_GetStat(frontierSaveData, unk4, sub_0205C268(unk4));
-    sub_0203126C(frontierSaveData, unk4, sub_0205C268(unk4), frontierFsys->currentBattleInSession + frontierFsys->curWinStreak);
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    sub_0203126C(frontierSaveData, unk4, sub_0205C268(unk4), frontierFsys->startingStreak + frontierFsys->currentBattle);
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         FrontierSave_GetStat(Save_Frontier_GetStatic(saveData), 100, sub_0205C268(100));
     } else {
-        sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 0);
+        sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 0);
     }
-    u32 unk = sub_02031108(frontierSaveData, unk4 + 1, sub_0205C268(unk4 + 1), frontierFsys->currentBattleInSession + frontierFsys->curWinStreak);
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    u32 unk = sub_02031108(frontierSaveData, unk4 + 1, sub_0205C268(unk4 + 1), frontierFsys->startingStreak + frontierFsys->currentBattle);
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         sub_02031108(Save_Frontier_GetStatic(saveData), 100, sub_0205C268(100), 0);
     } else {
-        sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 2);
+        sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 2);
     }
-    GameStats_Add(gameStats, GAME_STAT_BATTLE_TOWER_WIN_COUNT, frontierFsys->curWinStreak);
-    sub_0202D57C(frontierFsys->frontierData, frontierFsys->towerMode, 2);
-    if (frontierFsys->towerMode != TOWER_MODE_6) {
+    GameStats_Add(gameStats, GAME_STAT_BATTLE_TOWER_WIN_COUNT, frontierFsys->currentBattle);
+    sub_0202D57C(frontierFsys->wifiRecord, frontierFsys->challengeMode, 2);
+    if (frontierFsys->challengeMode != TOWER_MODE_6) {
         GameStats_Add(Save_GameStats_Get(saveData), GAME_STAT_BATTLE_TOWER_BATTLE_COUNT, 1);
     }
     FrontierFieldSystem_0204B318(frontierFsys);
@@ -461,29 +461,29 @@ void FrontierFieldSystem_0204AD04(FrontierFieldSystem *frontierFsys, SaveData *s
     sub_0204ACA0(frontierFsys, saveData, 0, unk);
 }
 
-void FrontierFieldSystem_0204AE20(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI_PRACTICE) {
+void FrontierFieldSystem_0204AE20(BattleTower *frontierFsys, SaveData *saveData) {
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI_PRACTICE) {
         return;
     }
     GameStats *gameStats = Save_GameStats_Get(saveData);
     FrontierSave *frontierSaveData = Save_Frontier_GetStatic(saveData);
-    u32 unk4 = frontierFsys->towerMode == TOWER_MODE_6 ? 112 : frontierFsys->towerMode * 2;
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    u32 unk4 = frontierFsys->challengeMode == TOWER_MODE_6 ? 112 : frontierFsys->challengeMode * 2;
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         FrontierSave_GetStat(Save_Frontier_GetStatic(saveData), 100, sub_0205C268(100));
     } else {
-        sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 0);
+        sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 0);
     }
-    u32 unk6 = sub_02031108(frontierSaveData, unk4 + 1, sub_0205C268(unk4 + 1), frontierFsys->currentBattleInSession + frontierFsys->curWinStreak);
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    u32 unk6 = sub_02031108(frontierSaveData, unk4 + 1, sub_0205C268(unk4 + 1), frontierFsys->startingStreak + frontierFsys->currentBattle);
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         sub_02031108(Save_Frontier_GetStatic(saveData), 100, sub_0205C268(100), 1);
     } else {
-        sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 1);
+        sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 1);
     }
     FrontierSave_GetStat(frontierSaveData, unk4, sub_0205C268(unk4));
     sub_0203126C(frontierSaveData, unk4, sub_0205C268(unk4), unk6);
     GameStats_Add(gameStats, GAME_STAT_BATTLE_TOWER_WIN_COUNT, 7);
-    sub_0202D57C(frontierFsys->frontierData, frontierFsys->towerMode, 3);
-    if (frontierFsys->towerMode != TOWER_MODE_6) {
+    sub_0202D57C(frontierFsys->wifiRecord, frontierFsys->challengeMode, 3);
+    if (frontierFsys->challengeMode != TOWER_MODE_6) {
         GameStats_Add(gameStats, GAME_STAT_BATTLE_TOWER_BATTLE_COUNT, 1);
     }
     GameStats_AddScore(gameStats, SCORE_EVENT_BATTLE_TOWER_SET_WON);
@@ -491,35 +491,35 @@ void FrontierFieldSystem_0204AE20(FrontierFieldSystem *frontierFsys, SaveData *s
     sub_0204ACA0(frontierFsys, saveData, 1, unk6);
 }
 
-void FrontierFieldSystem_0204AF2C(FrontierFieldSystem *frontierFsys) {
-    u8 data = frontierFsys->towerMode;
+void FrontierFieldSystem_0204AF2C(BattleTower *frontierFsys) {
+    u8 data = frontierFsys->challengeMode;
     sub_0202D308(frontierFsys->towerSave, 0, &data);
-    data = frontierFsys->currentBattleNumber;
+    data = frontierFsys->nextOpponentNum;
     sub_0202D308(frontierFsys->towerSave, 1, &data);
-    sub_0202D308(frontierFsys->towerSave, 5, frontierFsys->partyMonIndexes);
-    sub_0202D3B0(frontierFsys->towerSave, frontierFsys->unk28, frontierFsys->unk24, frontierFsys->unk26);
-    sub_0202D308(frontierFsys->towerSave, 8, frontierFsys->trainersInCurrentRound);
-    sub_0202D308(frontierFsys->towerSave, 10, &frontierFsys->unk08);
+    sub_0202D308(frontierFsys->towerSave, 5, frontierFsys->partySlots);
+    sub_0202D3B0(frontierFsys->towerSave, frontierFsys->unk_28, frontierFsys->unk_24, frontierFsys->unk_26);
+    sub_0202D308(frontierFsys->towerSave, 8, frontierFsys->trainerIDs);
+    sub_0202D308(frontierFsys->towerSave, 10, &frontierFsys->rng);
     sub_0202D3E4(frontierFsys->towerSave, 1);
-    if (frontierFsys->towerMode == TOWER_MODE_MULTI) {
-        data = frontierFsys->multiBattleAllyID;
+    if (frontierFsys->challengeMode == TOWER_MODE_MULTI) {
+        data = frontierFsys->partnerID;
         sub_0202D308(frontierFsys->towerSave, 9, &data);
-        sub_0202D308(frontierFsys->towerSave, 6, &frontierFsys->multiBattleAllyData[frontierFsys->multiBattleAllyID]);
-        sub_0202D308(frontierFsys->towerSave, 7, &frontierFsys->unk838[frontierFsys->multiBattleAllyID]);
+        sub_0202D308(frontierFsys->towerSave, 6, &frontierFsys->partnerData[frontierFsys->partnerID]);
+        sub_0202D308(frontierFsys->towerSave, 7, &frontierFsys->partnerConflicts[frontierFsys->partnerID]);
     }
 }
 
-void FrontierFieldSystem_0204AFE0(FrontierFieldSystem *frontierFsys) {
+void FrontierFieldSystem_0204AFE0(BattleTower *frontierFsys) {
     for (s32 i = 0; i < 5; i++) {
-        frontierFsys->unk838[i] = FrontierFieldSystem_0204BA04(frontierFsys, &frontierFsys->frontierStatTrainers[i], 300 + i, frontierFsys->numMons, frontierFsys->partyMonSpecies, frontierFsys->partyMonItems, &frontierFsys->multiBattleAllyData[i], frontierFsys->heapID);
+        frontierFsys->partnerConflicts[i] = FrontierFieldSystem_0204BA04(frontierFsys, &frontierFsys->partners[i], 300 + i, frontierFsys->partySize, frontierFsys->selectedSpecies, frontierFsys->selectedItems, &frontierFsys->partnerData[i], frontierFsys->heapID);
     }
 }
 
-u32 FrontierFieldSystem_0204B044(FrontierFieldSystem *frontierFsys, u32 a1) {
-    return GetFrontierTrainerOverworld(frontierFsys->unk78[a1].trainerClass);
+u32 FrontierFieldSystem_0204B044(BattleTower *frontierFsys, u32 a1) {
+    return GetFrontierTrainerOverworld(frontierFsys->opponents[a1].trainer.trainerType);
 }
 
-u32 FrontierFieldSystem_GetBattleTowerMode(FrontierFieldSystem *frontierFsys) {
+u32 FrontierFieldSystem_GetBattleTowerMode(BattleTower *frontierFsys) {
 #if defined(SDK_PORT) || defined(UBFIX)
     // The map script of the Battle Tower elevator asks for the mode on entry; a warp straight into the
     // elevator (no Battle Tower visit, so no frontier system) finds none. The DS reads low memory here.
@@ -527,31 +527,31 @@ u32 FrontierFieldSystem_GetBattleTowerMode(FrontierFieldSystem *frontierFsys) {
         return 0;
     }
 #endif
-    return frontierFsys->towerMode;
+    return frontierFsys->challengeMode;
 }
 
-u32 FrontierFieldSystem_GetPalmerDefeated(FrontierFieldSystem *frontierFsys) {
-    return frontierFsys->palmerDefeated;
+u32 FrontierFieldSystem_GetPalmerDefeated(BattleTower *frontierFsys) {
+    return frontierFsys->beatPalmer;
 }
 
-u32 FrontierFieldSystem_AwardTowerBattlePoints(FrontierFieldSystem *frontierFsys) {
+u32 FrontierFieldSystem_AwardTowerBattlePoints(BattleTower *frontierFsys) {
     u16 battlePoints;
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI_PRACTICE) {
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI_PRACTICE) {
         return 0;
     }
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI) {
-        battlePoints = WifiBattlePointRewards[sub_0202D488(frontierFsys->frontierData, 0)];
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI) {
+        battlePoints = WifiBattlePointRewards[sub_0202D488(frontierFsys->wifiRecord, 0)];
     } else {
-        if (frontierFsys->towerMode == TOWER_MODE_LINK || frontierFsys->towerMode == TOWER_MODE_6) {
-            u32 round = sub_0202D57C(frontierFsys->frontierData, frontierFsys->towerMode, 0);
+        if (frontierFsys->challengeMode == TOWER_MODE_LINK || frontierFsys->challengeMode == TOWER_MODE_6) {
+            u32 round = sub_0202D57C(frontierFsys->wifiRecord, frontierFsys->challengeMode, 0);
             if (round >= 7) {
                 battlePoints = 18;
             } else {
                 battlePoints = LinkBattlePointRewards[round];
             }
         } else {
-            u32 round = sub_0202D57C(frontierFsys->frontierData, frontierFsys->towerMode, 0);
-            if (frontierFsys->palmerDefeated) {
+            u32 round = sub_0202D57C(frontierFsys->wifiRecord, frontierFsys->challengeMode, 0);
+            if (frontierFsys->beatPalmer) {
                 battlePoints = 20;
             } else if (round >= 7) {
                 battlePoints = 7;
@@ -560,25 +560,25 @@ u32 FrontierFieldSystem_AwardTowerBattlePoints(FrontierFieldSystem *frontierFsys
             }
         }
     }
-    FrontierData_BattlePointAction(frontierFsys->frontierData, battlePoints, 5);
+    FrontierData_BattlePointAction(frontierFsys->wifiRecord, battlePoints, 5);
     return battlePoints;
 }
 
-BOOL FrontierFieldSystem_0204B0E0(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
-    u32 unk = sub_0204A6F8(saveData, frontierFsys->towerMode);
+BOOL FrontierFieldSystem_0204B0E0(BattleTower *frontierFsys, SaveData *saveData) {
+    u32 unk = sub_0204A6F8(saveData, frontierFsys->challengeMode);
     if (unk < 50) {
         return FALSE;
     } else if (unk >= 100) {
-        if (sub_0202D5DC(frontierFsys->frontierData, 1, 0)) {
+        if (sub_0202D5DC(frontierFsys->wifiRecord, 1, 0)) {
             return FALSE;
         }
-    } else if (sub_0202D5DC(frontierFsys->frontierData, 0, 0)) {
+    } else if (sub_0202D5DC(frontierFsys->wifiRecord, 0, 0)) {
         return FALSE;
     }
     return TRUE;
 }
 
-u32 FrontierFieldSystem_0204B120(FrontierFieldSystem *frontierFsys, SaveData *saveData, u32 a2) {
+u32 FrontierFieldSystem_0204B120(BattleTower *frontierFsys, SaveData *saveData, u32 a2) {
     FrontierData *frontierData = Save_FrontierData_Get(saveData);
     switch (a2) {
     case 0:
@@ -587,12 +587,12 @@ u32 FrontierFieldSystem_0204B120(FrontierFieldSystem *frontierFsys, SaveData *sa
         sub_0202D5DC(frontierData, 4, 2);
         s32 unk0 = sub_0202D488(frontierData, 0); // Wifi Battle Rank?
         if (unk0 == 10) {
-            frontierFsys->unk10_4 = TRUE;
+            frontierFsys->ribbonsEarned = TRUE;
             return 0;
         }
         sub_0202D488(frontierData, 3);
         if (unk0 + 1 >= 5) {
-            frontierFsys->unk10_4 = TRUE;
+            frontierFsys->ribbonsEarned = TRUE;
         }
         return 1;
     case 2: {
@@ -614,11 +614,11 @@ u32 FrontierFieldSystem_0204B120(FrontierFieldSystem *frontierFsys, SaveData *sa
     return 0;
 }
 
-BOOL FrontierFieldSystem_TryGivePalmerRibbons(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
-    if (frontierFsys->towerMode != TOWER_MODE_SINGLE) {
+BOOL FrontierFieldSystem_TryGivePalmerRibbons(BattleTower *frontierFsys, SaveData *saveData) {
+    if (frontierFsys->challengeMode != TOWER_MODE_SINGLE) {
         return FALSE;
     }
-    switch (frontierFsys->palmerDefeated) {
+    switch (frontierFsys->beatPalmer) {
     case 1:
         return TryGiveTowerRibbons(saveData, MON_DATA_ABILITY_RIBBON, frontierFsys);
     case 2:
@@ -627,18 +627,18 @@ BOOL FrontierFieldSystem_TryGivePalmerRibbons(FrontierFieldSystem *frontierFsys,
     return FALSE;
 }
 
-BOOL FrontierFieldSystem_TryGiveOtherTowerRibbons(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI_PRACTICE) {
+BOOL FrontierFieldSystem_TryGiveOtherTowerRibbons(BattleTower *frontierFsys, SaveData *saveData) {
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI_PRACTICE) {
         return FALSE;
     }
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         return FALSE;
     }
-    if (!frontierFsys->unk10_4) {
+    if (!frontierFsys->ribbonsEarned) {
         return FALSE;
     }
     u32 ribbon;
-    switch (frontierFsys->towerMode) {
+    switch (frontierFsys->challengeMode) {
     case TOWER_MODE_DOUBLE:
         ribbon = MON_DATA_DOUBLE_ABILITY_RIBBON;
         break;
@@ -655,27 +655,27 @@ BOOL FrontierFieldSystem_TryGiveOtherTowerRibbons(FrontierFieldSystem *frontierF
     return TryGiveTowerRibbons(saveData, ribbon, frontierFsys);
 }
 
-u16 FrontierFieldSystem_0204B258(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
+u16 FrontierFieldSystem_0204B258(BattleTower *frontierFsys, SaveData *saveData) {
     u8 unk;
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         unk = FrontierSave_GetStat(Save_Frontier_GetStatic(saveData), 100, sub_0205C268(100));
     } else {
-        unk = sub_0202D5DC(frontierFsys->frontierData, frontierFsys->towerMode + 8, 0);
+        unk = sub_0202D5DC(frontierFsys->wifiRecord, frontierFsys->challengeMode + 8, 0);
     }
     if (unk == 0) {
-        frontierFsys->unk08 = sub_020674E0(saveData);
+        frontierFsys->rng = sub_020674E0(saveData);
     } else {
-        frontierFsys->unk08 = sub_0206751C(saveData);
+        frontierFsys->rng = sub_0206751C(saveData);
     }
-    return frontierFsys->unk08 / 0xffff; // unk08 is a u32, so this should return between 0-3.
+    return frontierFsys->rng / 0xffff; // unk08 is a u32, so this should return between 0-3.
 }
 
-static BOOL TryGiveTowerRibbons(SaveData *saveData, u32 ribbon, FrontierFieldSystem *a2) {
+static BOOL TryGiveTowerRibbons(SaveData *saveData, u32 ribbon, BattleTower *a2) {
     u8 value = TRUE;
     Party *party = SaveArray_Party_Get(saveData);
     u8 count = 0;
-    for (s32 i = 0; i < a2->numMons; i++) {
-        Pokemon *mon = Party_GetMonByIndex(party, a2->partyMonIndexes[i]);
+    for (s32 i = 0; i < a2->partySize; i++) {
+        Pokemon *mon = Party_GetMonByIndex(party, a2->partySlots[i]);
         if (GetMonData(mon, ribbon, NULL) == FALSE) {
             SetMonData(mon, ribbon, &value);
             count++;
@@ -688,14 +688,14 @@ static BOOL TryGiveTowerRibbons(SaveData *saveData, u32 ribbon, FrontierFieldSys
     }
 }
 
-static u32 FrontierFieldSystem_0204B318(FrontierFieldSystem *frontierFsys) {
-    if (frontierFsys->towerMode == TOWER_MODE_WIFI_PRACTICE || frontierFsys->towerMode == TOWER_MODE_SINGLE || frontierFsys->towerMode == TOWER_MODE_6 || frontierFsys->towerMode == TOWER_MODE_WIFI) {
+static u32 FrontierFieldSystem_0204B318(BattleTower *frontierFsys) {
+    if (frontierFsys->challengeMode == TOWER_MODE_WIFI_PRACTICE || frontierFsys->challengeMode == TOWER_MODE_SINGLE || frontierFsys->challengeMode == TOWER_MODE_6 || frontierFsys->challengeMode == TOWER_MODE_WIFI) {
         return FALSE;
     }
-    if ((u16)(frontierFsys->currentBattleInSession + frontierFsys->curWinStreak) < 50) {
+    if ((u16)(frontierFsys->startingStreak + frontierFsys->currentBattle) < 50) {
         return FALSE;
     }
-    frontierFsys->unk10_4 = TRUE;
+    frontierFsys->ribbonsEarned = TRUE;
     return TRUE;
 }
 
@@ -719,14 +719,14 @@ static void SetFrontierMon(FrontierPokemon *frontierMon, Pokemon *mon) {
     GetMonData(mon, MON_DATA_NICKNAME, frontierMon->nickname);
 }
 
-static void FrontierFieldSystem_SetFrontierMons(FrontierFieldSystem *frontierFsys, SaveData *saveData, BOOL isWifiRoom) {
+static void FrontierFieldSystem_SetFrontierMons(BattleTower *frontierFsys, SaveData *saveData, BOOL isWifiRoom) {
     FrontierPokemon *frontierMons = Heap_AllocAtEnd(frontierFsys->heapID, 3 * sizeof(FrontierPokemon));
     MI_CpuClear8(frontierMons, 3 * sizeof(FrontierPokemon));
     Party *party = SaveArray_Party_Get(saveData);
     for (s32 i = 0; i < 3; i++) {
-        SetFrontierMon(&frontierMons[i], Party_GetMonByIndex(party, frontierFsys->partyMonIndexes[i]));
+        SetFrontierMon(&frontierMons[i], Party_GetMonByIndex(party, frontierFsys->partySlots[i]));
     }
-    sub_0202D4B8(frontierFsys->frontierData, isWifiRoom, frontierMons); // FrontierData_SetFrontierMons?
+    sub_0202D4B8(frontierFsys->wifiRecord, isWifiRoom, frontierMons); // FrontierData_SetFrontierMons?
     MI_CpuClear8(frontierMons, 3 * sizeof(FrontierPokemon));
     Heap_Free(frontierMons);
 }
@@ -756,10 +756,10 @@ u8 GetFrontierTrainerIVs(u32 frontierTrainerIndex) {
     return 31;
 }
 
-u16 FrontierFieldSystem_0204B510(FrontierFieldSystem *frontierFsys) {
-    if (frontierFsys->towerMode == TOWER_MODE_6) {
+u16 FrontierFieldSystem_0204B510(BattleTower *frontierFsys) {
+    if (frontierFsys->challengeMode == TOWER_MODE_6) {
         return LCRandom();
     }
-    frontierFsys->unk08 = sub_020674A4(frontierFsys->unk08);
-    return frontierFsys->unk08 / 0xffff; // unk08 is a u32, so this should return between 0-3.
+    frontierFsys->rng = sub_020674A4(frontierFsys->rng);
+    return frontierFsys->rng / 0xffff; // unk08 is a u32, so this should return between 0-3.
 }

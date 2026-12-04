@@ -48,7 +48,7 @@ void ov96_021FCF00(BgConfig *bgConfig);
 void ov96_021FD060(Ov96RowerWork *arg0);
 void ov96_021FD0E4(Ov96SpriteMgr *param_1);
 void ov96_021FD128(Ov96RowerWork *param_1, Ov96SpriteMgr *param_2);
-void ov96_021FDA30(Ov96RowerWork *work, void *pkt);
+void ov96_021FDA30(Ov96RowerWork *work, Ov96RowerPacket *pkt);
 void ov96_021FEFE8(PokeathlonCourseData *arg0, s32 (*arg1)[5], s32 arg2, u8 arg3, Ov96Rower *arg4);
 void ov96_021FFD4C(Ov96RowerWork *arg0);
 Ov96MonIconWork *ov96_021FFF3C(enum HeapID heapID, BgConfig *bgConfig, PokeathlonCourseData *course);

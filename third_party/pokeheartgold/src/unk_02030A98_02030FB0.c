@@ -11,12 +11,12 @@ void sub_02030FB0(BattleArcadeStreakFlags *flags, u8 field, u8 challengeType, u8
 u32 sub_02030FE4(BattleArcadeStreakFlags *flags, u8 field, u8 challengeType, u8 unused, void *unused2);
 u32 Save_Frontier_sizeof(void);
 
-s32 sub_02030A98(void *);
-s32 sub_02030C50(void *);
+void sub_02030A98(BattleFactoryStreakFlags *);
+void sub_02030C50(BattleHallStreakFlags *);
 s32 sub_02030DFC(void *);
-s32 sub_02030F94(void *);
+void sub_02030F94(BattleArcadeStreakFlags *);
 extern s32 _021D2AFC;
-void Save_Frontier_Init(void *arg0);
+void Save_Frontier_Init(FrontierSave *save);
 
 void sub_02030FB0(BattleArcadeStreakFlags *flags, u8 field, u8 challengeType, u8 unused, const void *value) {
     u8 *value_dupe = (u8 *)value;
@@ -50,14 +50,14 @@ u32 Save_Frontier_sizeof(void) {
     return sizeof(FrontierSave);
 }
 
-void Save_Frontier_Init(void *arg0) {
-    MI_CpuFill8(arg0, 0U, 0x1628U);
-    sub_0202D240(arg0 + 0x954);
-    sub_0202D254(arg0 + 0xABC);
-    sub_0202D274(arg0 + 0xADC);
-    sub_02030A98(arg0 + 0x1618);
-    sub_02030C50(arg0 + 0x161C);
-    sub_02030DFC(arg0 + 0x1620);
-    sub_02030F94(arg0 + 0x1624);
-    MI_CpuCopy8(arg0, &_021D2AFC, 0x1628U);
+void Save_Frontier_Init(FrontierSave *save) {
+    MI_CpuFill8(save, 0U, sizeof(FrontierSave));
+    sub_0202D240(&save->unk_950.wifiBattleTowerRecord);
+    sub_0202D254(save->unk_950.easyChatMessages.sentences);
+    sub_0202D274(&save->unk_950.wifiBattleTowerDownloadData);
+    sub_02030A98(&save->factory.streakFlags);
+    sub_02030C50(&save->hall.streakFlags);
+    sub_02030DFC(&save->castle.persistentSave);
+    sub_02030F94(&save->arcade.streakFlags);
+    MI_CpuCopy8(save, &_021D2AFC, sizeof(FrontierSave));
 }

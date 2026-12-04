@@ -5,14 +5,8 @@
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021_f7934.h"
 #include "save.h"
-
-struct RecordMixedRNG;
-
-struct SaveData;
-
-typedef struct RecordMixedRNG RecordMixedRNG;
-
-RecordMixedRNG *Save_SealCase_Get(SaveData *saveData);
+#include "seal_case.h"
+#include "overlay_96_text_list.h"
 
 
 void *ov73_021EA2B4(SaveData *saveData, enum HeapID heapID, u32 param2);
@@ -80,7 +74,7 @@ BOOL ov96_021F7E74(PokeathlonCourseData *param0, u8 *state) {
     UnkStruct_ov96_021F7934 *v0;
     void *v10;
     u32 v9;
-    void *arr[4];
+    Ov96TextEntry *arr[4];
     int i;
     s32 v;
 
@@ -105,10 +99,10 @@ BOOL ov96_021F7E74(PokeathlonCourseData *param0, u8 *state) {
                 for (i = 0; i < 4; i++) {
                     arr[i] = ov96_021E94EC(PokeathlonCourse_GetGraphicsSystem(param0), (u8)i);
                 }
-                if (*((u8 *)arr[0] + 9) == *((u8 *)arr[1] + 9)) {
+                if (arr[0]->rank == arr[1]->rank) {
                     v9 = 0xfe;
                 } else {
-                    void *profile = PokeathlonCourse_GetPlayerProfileFromData(param0, *(u32 *)arr[0]);
+                    void *profile = PokeathlonCourse_GetPlayerProfileFromData(param0, arr[0]->unk_00);
                     BufferPlayersName(v10, 0, profile);
                     v9 = 0xfd;
                 }

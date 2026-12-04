@@ -9,7 +9,7 @@
 #include "unk_02096910.h"
 #include "overlay_82_battle_hall_app.h"
 
-s32 ov80_0223792C(u8);
+BOOL ov80_0223792C(u8);
 
 s32 ov82_0223E9B0(void);
 
@@ -21,7 +21,7 @@ s32 ov82_0223DD60(OverlayManager *arg0, s32 *arg1);
 
 s32 ov82_0223DD60(OverlayManager *arg0, s32 *arg1) {
     void *temp_r0;
-    void *temp_r0_2;
+    BattleHallAppArgs *temp_r0_2;
 
     HandleLoadOverlay(FS_OVERLAY_ID(OVY_80), OVY_LOAD_ASYNC);
     ov82_0223E9B0();
@@ -36,15 +36,15 @@ s32 ov82_0223DD60(OverlayManager *arg0, s32 *arg1) {
     ((BattleHallApp *)temp_r0)->bgConfig = BgConfig_Alloc(HEAP_ID_105);
     *(OverlayManager **)temp_r0 = arg0;
     temp_r0_2 = OverlayManager_GetArgs(arg0);
-    ((BattleHallApp *)temp_r0)->saveData = (SaveData *)*(SaveData **)temp_r0_2;
-    ((BattleHallApp *)temp_r0)->challengeType = (u8) * (u8 *)((u8 *)temp_r0_2 + 4);
-    *((void **)&((BattleHallApp *)temp_r0)->selectedCellPtr) = (void *)(temp_r0_2 + 6);
+    ((BattleHallApp *)temp_r0)->saveData = temp_r0_2->saveData;
+    ((BattleHallApp *)temp_r0)->challengeType = temp_r0_2->challengeType;
+    ((BattleHallApp *)temp_r0)->selectedCellPtr = &temp_r0_2->selectedCell;
     ((BattleHallApp *)temp_r0)->options = Save_PlayerData_GetOptionsAddr(((BattleHallApp *)temp_r0)->saveData);
-    ((BattleHallApp *)temp_r0)->party = *(struct Party **)((u8 *)temp_r0_2 + 0xC);
-    ((BattleHallApp *)temp_r0)->typeRanks = *(u8 **)((u8 *)temp_r0_2 + 8);
-    ((BattleHallApp *)temp_r0)->partnersLevel = *(u16 **)((u8 *)temp_r0_2 + 0x14);
-    *((s16 *)&((BattleHallApp *)temp_r0)->currentStreak) = (s16)(*(u16 *)((u8 *)temp_r0_2 + 0x18) + 1);
-    ((BattleHallApp *)temp_r0)->cursorPos = (u8) * (u8 *)((u8 *)temp_r0_2 + 5);
+    ((BattleHallApp *)temp_r0)->party = temp_r0_2->party;
+    ((BattleHallApp *)temp_r0)->typeRanks = temp_r0_2->typeRanks;
+    ((BattleHallApp *)temp_r0)->partnersLevel = temp_r0_2->partnersLevel;
+    *((s16 *)&((BattleHallApp *)temp_r0)->currentStreak) = (s16)(temp_r0_2->currentStreak + 1);
+    ((BattleHallApp *)temp_r0)->cursorPos = temp_r0_2->cursorPos;
     ((BattleHallApp *)temp_r0)->partnersSelectedCell = 0xFF;
     ((BattleHallApp *)temp_r0)->selectionID = 0xFF;
     *((s8 *)&((BattleHallApp *)temp_r0)->savedCursorPos) = 0x75;

@@ -52,9 +52,9 @@ extern const struct {
     int tradeTypeFlags;
 } ov71_0224BBEC[7];
 
-int TradeSequence_Main(OverlayManager *appMan, int *state);
+BOOL TradeSequence_Main(OverlayManager *appMan, int *state);
 
-int TradeSequence_Main(OverlayManager *appMan, int *state) {
+BOOL TradeSequence_Main(OverlayManager *appMan, int *state) {
     TradeSequenceData *sequenceData = OverlayManager_GetData(appMan);
 
     if (sequenceData->currentPhase < NELEMS(ov71_0224BBEC)) {

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_81_battle_factory_app.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 s32 ov81_02240F08(void *, s32);
 

@@ -13,6 +13,7 @@
 #include "save.h"
 #include "seal_case.h"
 #include "unk_020379A0.h"
+#include "unk_proto_wide.h"
 
 struct FieldBattleDTO;
 struct PalPad;
@@ -754,19 +755,7 @@ typedef struct Party {
     struct { int maxCount; int curCount; Pokemon mons[6]; } core;
     struct { struct { u8 unk_00[5]; } aprijuiceModifiers[6]; } extra;
 } Party;
-typedef struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} TrainerInfo;
+typedef struct PlayerProfile PlayerProfile;
 typedef struct Pokedex {
     u32 magic;
     u32 caughtSpecies[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
@@ -909,7 +898,7 @@ struct FieldBattleDTO {
     int resultMask;
     int trainerIDs[4];
     Trainer trainer[4];
-    TrainerInfo *trainerInfo[4];
+    PlayerProfile *trainerInfo[4];
     Bag *bag;
     BagCursor *bagCursor;
     Pokedex *pokedex;
@@ -951,10 +940,9 @@ struct FieldBattleDTO {
     u32 recordingStopped;
 };
 void sub_0203049C(int param0, u32 param1);
-void PlayerProfile_Copy(const TrainerInfo *src, TrainerInfo *dst);
+void PlayerProfile_Copy(const PlayerProfile *src, PlayerProfile *dst);
 int sub_02037190(void);
 int PlayerProfile_sizeof(void);
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 void Party_Copy(const Party *src, Party *dest);
 int PartyCore_sizeof(void);
 
@@ -980,13 +968,13 @@ void sub_020750B4(int param0, int param1, void *param2, void *param3) {
 }
 
 BOOL sub_020750E0(LinkBattleCommState *linkBattleCommState) {
-    TrainerInfo *v0;
+    PlayerProfile *v0;
 
     if (sub_02037190() != 264) {
         return 0;
     }
 
-    v0 = (TrainerInfo *)&linkBattleCommState->sendBuffer[0];
+    v0 = (PlayerProfile *)&linkBattleCommState->sendBuffer[0];
     PlayerProfile_Copy(linkBattleCommState->dto->trainerInfo[0], v0);
 
     return 1;

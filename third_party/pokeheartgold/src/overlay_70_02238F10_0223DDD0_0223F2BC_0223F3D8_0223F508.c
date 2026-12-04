@@ -6,6 +6,7 @@
 #include "overlay_70_gtsapplication_state.h"
 #include "string_util.h"
 #include "message_format.h"
+#include "pokemon.h"
 
 struct BoxPokemon;
 
@@ -38,7 +39,7 @@ void String_Delete(String *string);
 
 u32 GetBoxMonData(BoxPokemon *boxMon, int param, void *dest);
 
-u32 CalcBoxMonLevel(BoxPokemon *boxMon);
+
 
 void FillWindowPixelBuffer(Window *window, u8 val);
 

@@ -118,4 +118,18 @@ typedef struct Ov96RowerWork {
 // The DS caller passes the course position as u8 (x / 4096, cut to a byte).
 void ov96_021FFB7C(Ov96Rower *rower, u8 pos, s32 flag);
 
+
+typedef struct Ov96RowerPacket {
+    s16 x[4];    // 0x00
+    u8 y[4];     // 0x08
+    u8 a[4];     // 0x0C
+    u8 b[4];     // 0x10
+    u32 bits;    // 0x14
+    u16 unk18;   // 0x18
+    u16 unk1A;   // 0x1A
+    u8 unk1C;    // 0x1C
+    u8 unk1D;    // 0x1D
+    u8 unk1E[4]; // 0x1E
+} Ov96RowerPacket;
+
 #endif // POKEHEARTGOLD_OVERLAY_96_OV96_ROWER_WORK_H

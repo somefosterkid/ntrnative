@@ -6,6 +6,7 @@
 #include "pokemon_types_def.h"
 #include "save_frontier.h"
 #include "overlay_80_battle_hall.h"
+#include "player_avatar.h"
 
 struct BattleHall;
 struct BattleHallSave;
@@ -19,7 +20,7 @@ struct SaveData;
 enum BattleFrontierStatsIndex sub_0205C0F4(u8 challengeType);
 enum BattleFrontierStatsIndex sub_0205C11C(u8 challengeType);
 enum BattleFrontierStatsIndex sub_0205C144(u8 challengeType);
-int sub_0205C268(u32 statIndex);
+
 BOOL sub_020313C4(SaveData *saveData, enum BattleFrontierStatsIndex recordIndex, enum BattleFrontierStatsIndex speciesIndex, int hostFriendID, int challengeType, enum HeapID heapID, int *resultCode, int *saveResult);
 
 void ov80_0223151C(BattleHall *battleHall, u16 *updated);

@@ -84,6 +84,11 @@ u32 GFL_HeapGetAllocationCountCore(HeapID heapId) {
     return data_02146954.heaps[index].allocations;
 }
 
+#ifdef SDK_PORT
+int PortMapLoad_RingHeapWanted(void);   // port/src/map_load.c
+static u16 sPortHeapId;                 // the port's heap ID + 1 (GFL_HeapMgrInit), 0: none
+#endif
+
 BOOL GFL_HeapMgrInit(const HeapDef *defs, u16 rootCount, u16 maxHeapIds, u32 reserveSize) {
     u32 heapCount = rootCount + CHILD_HEAP_COUNT;
     u32 i;
@@ -91,6 +96,18 @@ BOOL GFL_HeapMgrInit(const HeapDef *defs, u16 rootCount, u16 maxHeapIds, u32 res
     if (maxHeapIds < heapCount) {
         maxHeapIds = heapCount;
     }
+#ifdef SDK_PORT
+    // bw-port: one heap and one heap ID more than the game asks for (GFL_HeapPortID), the port's own heap through this
+    // API (the widescreen's extra map blocks, field_g3d_mapper.c), whatever the Widescreen settings (turned on while the
+    // game runs, the ring needs no restart; its memory is taken only when used): the game's heaps, IDs and child heap
+    // slots are as on the DS. BWPORT_WIDE_RING=0: none, the tables as on the DS
+    sPortHeapId = 0;
+    if (PortMapLoad_RingHeapWanted()) {
+        heapCount++;
+        maxHeapIds++;
+        sPortHeapId = maxHeapIds;
+    }
+#endif
     if (reserveSize != 0) {
         while (reserveSize % 4 != 0) {
             reserveSize++;
@@ -126,6 +143,14 @@ BOOL GFL_HeapMgrInit(const HeapDef *defs, u16 rootCount, u16 maxHeapIds, u32 res
     }
     return TRUE;
 }
+
+#ifdef SDK_PORT
+// the heap ID past the game's (GFL_HeapMgrInit), for the port's own heap: FALSE when there is none
+BOOL GFL_HeapPortID(HeapID *heapId) {
+    *heapId = sPortHeapId - 1;
+    return sPortHeapId != 0;
+}
+#endif
 
 BOOL GFL_HeapAddChild(HeapID parentHeapId, HeapID heapId, u32 size) {
     int alignment;

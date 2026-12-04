@@ -14,8 +14,6 @@
 
 struct BgConfig;
 
-struct G2dRenderer;
-
 struct GameStats;
 
 struct JournalEntry;
@@ -27,14 +25,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 

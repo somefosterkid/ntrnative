@@ -12,6 +12,7 @@
 #include "screen_fade_internal.h"
 #include "filesystem_files_def.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "overlay_74_mystery_gift_animation.h"
 
 struct OverlayManager;
 
@@ -596,17 +597,10 @@ enum MysteryGiftType {
 
 Sprite *Sprite_CreateAffine(const SpriteTemplate *template);
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 
 void Sprite_SetPriority(Sprite *sprite, u8 priority);
-
-enum MysteryGiftAnimationStatus {
-    MG_ANIMATION_STATUS_DONE = 0,
-    MG_ANIMATION_STATUS_BEGIN,
-    MG_ANIMATION_STATUS_PROCEED_IMPLOSION
-};
 
 void ov74_022352A0(enum HeapID heapID);
 

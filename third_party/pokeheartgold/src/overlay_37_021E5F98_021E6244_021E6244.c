@@ -9,8 +9,9 @@
 #include "options.h"
 #include "pm_string.h"
 #include "unk_0200A090.h"
+#include "unk_02009D48.h"
+#include "sprite.h"
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 
@@ -18,21 +19,7 @@ void Sprite_SetPriority(Sprite *sprite, u8 priority);
 
 void Sprite_SetDrawPriority(Sprite *sprite, u32 priority);
 
-void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
-    int charResourceID,
-    int plttResourceID,
-    int cellResourceID,
-    int animResourceID,
-    int mcellResourceID,
-    int manimResourceID,
-    BOOL vramTransfer,
-    int priority,
-    GF_2DGfxResMan *charResources,
-    GF_2DGfxResMan *plttResources,
-    GF_2DGfxResMan *cellResources,
-    GF_2DGfxResMan *animResources,
-    GF_2DGfxResMan *mcellResources,
-    GF_2DGfxResMan *manimResources);
+
 
 extern const u16 ov37_021E7A80[12][3];
 

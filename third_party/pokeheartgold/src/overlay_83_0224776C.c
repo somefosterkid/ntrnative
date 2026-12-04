@@ -3,6 +3,8 @@
 #include "save_frontier.h"
 #include "player_data.h"
 #include "message_format.h"
+#include "player_avatar.h"
+#include "unk_02034354.h"
 
 u32 ov83_0224776C(u32 param_1, u32 param_2);
 
@@ -12,11 +14,11 @@ struct MessageFormat;
 struct PlayerProfile;
 
 enum BattleFrontierStatsIndex sub_0205C174(u8 challengeType, u8 rankType);
-int sub_0205C268(u32 statIndex);
+
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 u16 FrontierSave_GetStat(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex, int hostFriendID);
 BOOL PlaySE(u16 seqID);
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 u8 ov83_0224777C(SaveData *saveData, u8 challengeType, u8 rankType);
 void ov83_022477B0(u32 input, u16 seqID);

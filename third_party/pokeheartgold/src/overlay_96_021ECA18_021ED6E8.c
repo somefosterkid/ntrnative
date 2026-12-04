@@ -207,17 +207,17 @@ u32 ov96_021ED8A4(PokeathlonCourseData *data, s32 arg1) {
     return (u32) v1->pairs[arg1].word1 >> 0x18;
 }
 
-s32 ov96_021EE0AC(u8 *, PokeathlonCourseData *);
+s32 ov96_021EE0AC(PokeathlonTallyPair *, PokeathlonCourseData *);
 
-s32 ov96_021EE144(u8 *, PokeathlonCourseData *, s32);
+s32 ov96_021EE144(PokeathlonTallyPair *, PokeathlonCourseData *, s32);
 
-s32 ov96_021EE1D8(u8 *, PokeathlonCourseData *, u8);
+s32 ov96_021EE1D8(PokeathlonTallyPair *, PokeathlonCourseData *, u8);
 
 void ov96_021ED8DC(PokeathlonCourseData *arg0);
 
 void ov96_021ED8DC(PokeathlonCourseData *data) {
     s32 v2;
-    u8 *v0;
+    PokeathlonTallyPair *v0;
     u32 v1;
 
     v0 = ov96_021E8A20(PokeathlonCourse_GetDataCopyArea(data) + 0x28);
@@ -230,7 +230,7 @@ void ov96_021ED8DC(PokeathlonCourseData *data) {
                 ov96_021EE1D8(v0, data, v1);
             }
             v1 += 1;
-            v0 += 8;
+            v0++;
         } while ((s32)v1 < 4);
         return;
     }
@@ -242,6 +242,6 @@ void ov96_021ED8DC(PokeathlonCourseData *data) {
             ov96_021EE1D8(v0, data, (u8)v2);
         }
         v2 += 1;
-        v0 += 8;
+        v0++;
     } while (v2 < 4);
 }

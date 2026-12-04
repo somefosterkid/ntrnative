@@ -40,6 +40,8 @@
 #include "union_room_manager.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "save_vars_flags.h"
+#include "gf_gfx_loader.h"
+#include "unk_02034354.h"
 
 struct OverlayManager;
 
@@ -77,15 +79,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct GameStats;
 
@@ -161,14 +159,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -215,7 +205,6 @@ struct Window;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-
 typedef struct BallSeal {
     u8 type;
     u8 x;
@@ -231,8 +220,6 @@ typedef union MailIconData {
     } asStruct;
     u16 asValue;
 } MailIconData;
-
-
 
 enum GameRecord {
     RECORD_STEPS = 0,
@@ -386,7 +373,6 @@ enum GameRecord {
     MAX_RECORDS = 148,
 };
 
-
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
 enum TaskState {
@@ -398,12 +384,7 @@ void PlayerProfile_Copy(const PlayerProfile *src, PlayerProfile *dst);
 
 Pokemon *AllocMonZeroed(enum HeapID heapID);
 
-
-
-
 void Pokemon_RemoveCapsule(Pokemon *mon);
-
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
 typedef struct {
     int unk_00;
@@ -415,7 +396,6 @@ typedef struct {
 } UnkStruct_02095E80_sub1;
 
 typedef struct WiFiHistory WiFiHistory;
-
 
 void Heap_Free(void *ptr);
 
@@ -1066,8 +1046,6 @@ void Chatot_Invalidate(SOUND_CHATOT *chatotCry);
 
 typedef struct BattleRegulation BattleRegulation;
 
-PlayerProfile *sub_02034818(int netId);
-
 u16 sub_0203769C(void);
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
@@ -1081,9 +1059,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
-
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
@@ -1141,9 +1116,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 
@@ -1224,8 +1196,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-
-
 SaveVarsFlags *Save_VarsFlags_Get(SaveData *saveData);
 
 u16 Save_VarsFlags_GetVar404C(SaveVarsFlags *varsFlags);
@@ -1237,7 +1207,6 @@ void MonSetTrainerMemo(Pokemon *mon, PlayerProfile *trainerInfo, int sel, int me
 void TradeRoom_RecordTradeInJournal();
 
 void ov65_0221F5A0(Party *sender, Party *receiver, int senderSlot, int receiverSlot, TradeRoomArgs *trArgs);
-
 
 void Party_ResetMonAprijuiceModifiers(Party *party, int slot);
 

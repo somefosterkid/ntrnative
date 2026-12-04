@@ -4,10 +4,8 @@ _020FDA84	DERIVED	long field (LP64-dependent)
 _020FDAC4	DERIVED	long field (LP64-dependent)
 _020FDB04	DERIVED	long field (LP64-dependent)
 _021037B8	STRUCT_PTR	asm object (220 bytes) is smaller than the C type (252)
-_02108EA0	INT_RELOC	relocation in an integer field (type unsigned char holds a pointer): the C type has to become a pointer
 _021EA7C0	PTRARR	DS compile error: unknown type name 'UnkStruct_020961E8'
 _021EC5D8	STRUCT_PTR	declaration not found in the translation unit of src/overlay_102_021E77F8_021E8294_021E848C_021E85E8.c
-_0223B368	INT_RELOC	label has no asm layout (not in an analysed asm object)
 _02254E20	PTRARR	declaration not found in the translation unit of src/overlay_45_thumb_0222C3A8_0222CDE4_0222CDE4.c
 _02259FA0	PTRARR	DS compile error: unknown type name 'UnkUnion_ov68_0225CCA8'
 ov01_02209544	INT_RELOC	long field (LP64-dependent)
@@ -24,7 +22,6 @@ ov112_021FF54C	STRUCT_PTR	extent 4 is not a whole number of 12-byte elements
 ov18_021FBE10	INT_RELOC	asm object has 40 non-padding bytes after the C type
 ov27_0225CED8	INT_RELOC	long field (LP64-dependent)
 ov27_0225CF3C	INT_RELOC	long field (LP64-dependent)
-ov33_0225DA50	PTRARR	word table mixes pointers with the non-zero integer 0xa00 at +8
 ov39_0222A8B0	DERIVED	DS compile error: expected identifier or '('
 ov39_0222A8C0	ASM_ONLY	DS compile error: expected identifier or '('
 ov39_0222AA20	PTRARR	DS compile error: expected identifier or '('

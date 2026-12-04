@@ -6,6 +6,7 @@
 #include "pokeathlon/pokeathlon_save.h"
 
 #include "comm_cmd_manager.h"
+#include "pokemon_types_def.h"
 #include "overlay_manager.h"
 #include "sys_task.h"
 #include "player_data.h"
@@ -109,7 +110,7 @@ typedef struct PokeathlonHudPos {
 
 // Field data structure (0x60 = 96 bytes each)
 #include "overlay_96_field_entry.h" // PokeathlonFieldEntry
-typedef struct PokeathlonFieldData { union { u8 data[0x60]; /* opaque view */ PokeathlonFieldEntry entries[3]; }; } PokeathlonFieldData;
+typedef struct PokeathlonFieldData { union { u8 data[0x60]; /* opaque view */ PokeathlonFieldEntry entries[3]; PokeathlonFieldWords words[3]; }; } PokeathlonFieldData;
 // (3 line-slot kept: line numbers of this header feed assert strings)
 
 // The 0x54-byte per-lane record at 0x8AC of PokeathlonCourseData (ov96_021E7658, ov96_021E786C).
@@ -143,6 +144,11 @@ typedef struct PokeathlonCourseArgs {
     };
     union {
         u8 filler_A[4]; // 0x00A
+        struct {
+            u8 pad_A[2];
+            u8 unk_C; // 0x00C
+            u8 unk_D; // 0x00D
+        };
         u16 unk_A;      // 0x00A (u16 view of filler_A[0..1])
     };
     u8 shouldFreeHeap; // 0x00E - Flag: if 0, free heap allocations in Exit
@@ -169,9 +175,9 @@ typedef struct PokeathlonCourseState {
 } PokeathlonCourseState;
 
 // Unknown sub-structure at offset 0x974 (0x74 bytes)
-typedef struct PokeathlonUnkSubStruct_974 {
-    u8 data[0x74]; // Opaque data for now
-} PokeathlonUnkSubStruct_974;
+// Same object as PokeathlonSave::unk_B00 (the save copy of the per-pokemon stat record).
+typedef Pokeathlon_UnkSubStruct_B00 PokeathlonUnkSubStruct_974;
+// (size 0x74)
 
 // The data copy area (PokeathlonCourseData + 0x28C, 0x128 bytes) is 7 records of 0x28 bytes:
 //   +0x00 PokeathlonTouchRecord, +0x28 record 1 (word array), +0x50..+0xEF four per-participant records,
@@ -179,8 +185,8 @@ typedef struct PokeathlonUnkSubStruct_974 {
 //   a union of array views.
 typedef struct PokeathlonTouchRecord {
     s32 touching; // 0x00
-    s8 touchX;    // 0x04
-    s8 touchY;    // 0x05
+    u8 touchX;    // 0x04
+    u8 touchY;    // 0x05
     u8 filler_06[2];
     s8 unk_08;    // 0x08
     s8 unk_09;    // 0x09
@@ -238,7 +244,7 @@ typedef struct PokeathlonReceptionEntry {
     s16 species;      // 0x00
     s16 unk_2;        // 0x02
     u32 personality;  // 0x04
-    u8 perf[8];       // 0x08
+    PokeathlonStatRecord perf; // 0x08
     u8 shiny;         // 0x10
     s8 unk_11;        // 0x11
     u16 name[11];     // 0x12

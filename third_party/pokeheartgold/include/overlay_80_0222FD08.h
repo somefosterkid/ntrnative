@@ -3,9 +3,9 @@
 
 #include "global.h"
 
-void ov80_0222FEEC(void *param_1, s32 param_2);
-
 struct BattleFactory;
+
+void ov80_0222FEEC(struct BattleFactory *factory, s32 param_2);
 
 u8 ov80_02230784(struct BattleFactory *factory);
 

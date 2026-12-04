@@ -26,6 +26,9 @@
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "gts_player_data.h"
+#include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "tv_broadcast.h"
 
 struct Bag;
 
@@ -99,25 +102,17 @@ struct PokepicDrawParam;
 
 struct Poketch;
 
-struct SPLAlphaAnim;
 
-struct SPLBehavior;
 
-struct SPLChildResource;
 
-struct SPLColorAnim;
 
 struct SPLEmitter;
 
-struct SPLEmitterState;
 
 struct SPLParticle;
 
-struct SPLResourceHeader;
 
-struct SPLScaleAnim;
 
-struct SPLTexAnim;
 
 struct SaveBlockInfo;
 
@@ -236,16 +231,8 @@ typedef struct EncodingSeed {
     u16 modifier;
 } EncodingSeed;
 
-typedef struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameStats;
-
 u32 GameStats_Inc(GameStats *records, int id);
 
-void GameStats_AddScore(GameStats *records, int scoreID);
 
 typedef struct GlobalTrade {
     u8 storedPokemon[sizeof(Pokemon)];
@@ -340,222 +327,6 @@ typedef struct StringTemplateArg {
 } StringTemplateArg;
 
 void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
-
-typedef u32 TextColor;
-
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
-
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;
@@ -673,8 +444,6 @@ enum GTSNetworkHandlerScreenStates {
     GTS_NETHANDLER_SHOW_COMMS_ERROR_AND_RETURN_TO_MENU,
 };
 
-typedef struct TVBroadcast TVBroadcast;
-
 BOOL ov70_02237F38(GTSApplicationState *);
 
 s32 GTSNetworking_GetErrorCode(void);
@@ -706,124 +475,6 @@ enum GTSNetworkResult {
     GTS_RESULT_ERROR = -13,
     GTS_RESULT_NOT_IN_DCF_PHASE = -14,
     GTS_RESULT_CONNECTION_FAILED = -15,
-};
-
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-    u8 nature;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 padding_21;
-    u16 unk_22;
-} UnkStruct_0202E7E4;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} UnkStruct_0202E7F0;
-
-typedef struct {
-    u8 unk_00;
-    u8 win;
-    u16 winStreak;
-} UnkStruct_0202E7FC;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 numPokemonCaught;
-} UnkStruct_0202E808;
-
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-} UnkStruct_0202E810;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 gender;
-    u8 language;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06[8];
-} UnkStruct_0202E81C;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01[3];
-    u32 battlePoints;
-} TVBroadcast_BattlePointData;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 tradedCount;
-} TVBroadcast_GTSData;
-
-typedef struct TVSegment_ContestHall_ShowcasedPokemon {
-    u8 unk_00;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 contestRank;
-    u8 contestType;
-    u8 contestPlacement;
-} TVSegment_ContestHall_ShowcasedPokemon;
-
-typedef struct TVSegmentInstance {
-    u8 segmentID;
-    u8 timesPlayed;
-    u32 timestamp;
-    u8 segment[40];
-} TVSegmentInstance;
-
-typedef struct TVWifiEpisode {
-    u32 trainerID;
-    u8 gender;
-    u8 gameVersion;
-    u8 language;
-    u16 name[8];
-    TVSegmentInstance details;
-} TVWifiEpisode;
-
-struct TVBroadcast {
-    u8 playedSegments[4];
-    int timeSlotMinutesRemaining;
-    u8 programFinished;
-    TVSegmentInstance unk_0C[4];
-    TVSegmentInstance unk_C4[4];
-    TVSegmentInstance unk_17C[4];
-    TVWifiEpisode unk_234[16];
-    TVWifiEpisode unk_684[8];
-    TVWifiEpisode unk_8AC[8];
-    TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
-    UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
-    UnkStruct_0202E7FC unk_B04;
-    UnkStruct_0202E808 safariGame;
-    UnkStruct_0202E810 unk_B10;
-    UnkStruct_0202E81C unk_B2E;
-    TVBroadcast_BattlePointData battlePointData;
-    TVBroadcast_GTSData gtsData;
 };
 
 TVBroadcast *Save_MysteryGift_Get(SaveData *saveData);

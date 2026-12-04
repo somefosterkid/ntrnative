@@ -5,35 +5,28 @@
 #include "unk_02035900.h"
 #include "overlay_73_unk_struct_020961_e8_t.h"
 
-typedef struct UnkStruct_ov73_021E6ECC {
-    u8 unk_0[0x4C];
-    s32 unk_4C;
-    u8 unk_50[0x2C8];
-    s32 unk_318;
-} UnkStruct_ov73_021E6ECC;
-
 s32 ov73_021E66F0(void *);
 
 s32 ov73_021E756C(void *, s32, s32);
 
 s32 ov73_021E75FC(s32);
 
-s32 ov73_021E6ECC(UnkStruct_ov73_021E6ECC *arg0, s32 arg1);
+s32 ov73_021E6ECC(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6ECC(UnkStruct_ov73_021E6ECC *arg0, s32 arg1) {
+s32 ov73_021E6ECC(UnkStruct_020961E8 *arg0, s32 arg1) {
     if (ov73_021E75FC(arg0->unk_4C) != 0) {
         ov73_021E756C(arg0, 9, 0);
     }
-    arg0->unk_318 = 0x12;
+    arg0->unk_3A8 = 0x12;
     ov73_021E66F0(arg0);
     return arg1;
 }
 
-s32 ov73_021E6EF8(void *arg0, s32 arg1);
+s32 ov73_021E6EF8(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6EF8(void *arg0, s32 arg1) {
-    if (ov73_021E75FC(*(s32 *)((u8 *)arg0 + 0x4C)) != 0) {
-        *(s32 *)((u8 *)arg0 + 0x318) = 0xA;
+s32 ov73_021E6EF8(UnkStruct_020961E8 *arg0, s32 arg1) {
+    if (ov73_021E75FC(arg0->unk_4C) != 0) {
+        arg0->unk_3A8 = 0xA;
     }
     ov73_021E66F0(arg0);
     return arg1;

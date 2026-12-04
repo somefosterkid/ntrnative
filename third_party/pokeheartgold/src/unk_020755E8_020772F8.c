@@ -34,11 +34,11 @@ struct Pokedex;
 struct Pokemon;
 struct PokemonAnimManager;
 struct PokemonSprite;
-struct PokemonSpriteManager;
+struct PokepicManager;
 struct PokemonSpriteTransforms;
 struct PokemonSummary;
 struct Poketch;
-struct StringTemplate;
+struct MessageFormat;
 typedef struct {
     enum HeapID heapID;
     int unk_04;
@@ -135,9 +135,9 @@ struct PokemonSprite {
     PokemonSpriteShadow shadowBackup;
     SpriteAnimFrame animFrames[10];
 };
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 typedef struct PokemonAnimManager PokemonAnimManager;
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 void StringExpandPlaceholders(struct MessageFormat *template, String *dst, String *fmtString);
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 typedef struct GameRecords GameRecords;

@@ -103,8 +103,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TVEpisode;
@@ -127,7 +125,7 @@ typedef struct BattleFrontier BattleFrontier;
 typedef struct Menu Menu;
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 void *Frontier_GetData(BattleFrontier *frontier);
-BOOL ov80_02231844(BattleArcade *arcade, u16 command, u16 arg);
+BOOL ov80_02231844(BattleHall *battleHall, u16 command, u16 arg);
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);
 u16 FrontierScriptContext_ReadHalfWord(FrontierScriptContext *ctx);
@@ -758,7 +756,6 @@ struct FieldTask {
     FieldSystem *fieldSys;
     int *dummy1C;
 };
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -989,8 +986,8 @@ BOOL FrtCmd_147(FrontierScriptContext *ctx) {
     u16 arg = FrontierScript_ReadVar(ctx);
     u16 *success = FrontierScript_ReadVarPtr(ctx);
 
-    BattleArcade *arcade = Frontier_GetData(ctx->frontierSystem->frontier);
-    *success = ov80_02231844(arcade, command, arg);
+    BattleHall *battleHall = Frontier_GetData(ctx->frontierSystem->frontier);
+    *success = ov80_02231844(battleHall, command, arg);
 
     return 1;
 }

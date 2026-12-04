@@ -15,7 +15,7 @@ void sub_02018124(Field3DModelAnimation *anim, fx32 frameDelta);
 BOOL sub_0201815C(Field3DModelAnimation *anim, fx32 frameDelta);
 void sub_02018198(Field3DModelAnimation *anim, fx32 frame);
 
-s32 sub_020181A4(void *arg0);
+s32 sub_020181A4(const Field3DModelAnimation *arg0);
 
 void sub_020181D4(NNSG3dRenderObj *arg0, struct Field3DModelAnimation *arg1);
 

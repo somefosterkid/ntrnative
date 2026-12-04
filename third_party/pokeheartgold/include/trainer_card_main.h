@@ -62,6 +62,10 @@ typedef struct TrainerCardMainSprites {
     NNSG2dPaletteData *palettes[16];
 } TrainerCardMainSprites;
 
+typedef struct BadgeChimeState {
+    u8 badgeChimePlayers[6 - 3 + 1][2];
+} BadgeChimeState;
+
 typedef struct TrainerCardMain {
     BgConfig *bgConfig;
     Window windows[14];
@@ -82,7 +86,7 @@ typedef struct TrainerCardMain {
     int flipSpeed;
     u32 unk_3398;
     u32 unk_339C;
-    u8 unk_33A0[4][2];
+    BadgeChimeState unk_33A0;
     u8 unk_33A8[8];
     void *frontScreenFile;
     NNSG2dScreenData *frontScreen;

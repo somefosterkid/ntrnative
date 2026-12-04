@@ -14,11 +14,11 @@ void ov112_021E5EEC(void) {
     s8 sp0[125];
     u8 **var_r0;
     s32 temp_r1;
-    u16 temp_r4;
+    size_t temp_r4;
     u16 var_r5;
     u8 temp_r6;
 
-    temp_r4 = (u16) ((s32)ov112_021FFB24.unk28);
+    temp_r4 = ((size_t)ov112_021FFB24.unk28 & 0xFFFF);
     var_r5 = ov112_021FFB24.unk30;
     if ((u32)var_r5 > 0x80U) {
         var_r5 = 0x80;

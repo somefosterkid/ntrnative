@@ -1,11 +1,6 @@
 fn	asm_unit	score	status	source	suspect	how
 ov00_021E733C	asm/overlay_00_thumb_021E714C_021E733C.s	0	MATCH	worker		pilot D01
 ov00_021E77F4	asm/overlay_00_thumb_021E77F4.s	0	PORTOK	worker		PORTOK ntrnative rp29 patches minus stale ov00_021E756C hunk, pk1
-ov07_0221C01C	asm/overlay_07_0221BEA4_0221C01C.s	0	PORTOK	worker		PORTOK zhostfix (ntrnative) 0x1AC..0x1AE -> bgLayerPriorities[0..2], main 11-28
-ov102_021E8600	asm/overlay_102_021E77F8_021E8294_021E848C.s	0	MATCH	twin		porter cand
-ov112_021E74A8	asm/overlay_112_021E5A68_021E74A8.s	4	PORTOK	worker		PORTOK class wave port copy (w112), main 11-28
-ov112_021E7594	asm/overlay_112_021E5A68_021E74A8_021E7594.s	5	PORTOK	worker		PORTOK class wave port copy (w112), main 11-28
-ov115_0225F978	asm/overlay_115_0225F0B4_0225F978.s	61	PORTOK	worker		PORTOK ntrnative rp29 patches (wideprotos) hunks, pk1; PORTOK ntrnative rp29 patches, pk1
 ov38_0221BF48	asm/overlay_38_thumb_0221BB68_0221BEA8.s	0	MATCH	worker		pilot hk35
 ov40_0222C884	asm/overlay_40_0222C4F8_0222C884.s	7	PORTOK	copyfit		PORTOK hk40: checked all (template fields, 6x2 loop, unk_6F8[i] 0x30 stride fields 0x08..0x2C via pool offsets, v6/v7/v8
 ov40_0222D2A0	asm/overlay_40_0222C4F8_0222D2A0.s	6	PORTOK	worker		PORTOK hk42: table Unk_ov62_022488A8[2][5] was declared without initializer (zeros in the port): filled from ov40_02244D
@@ -15,7 +10,6 @@ ov43_0222D0F8	asm/overlay_43_0222CE14_0222D0F8.s	0	PORTOK	worker		PORTOK ntrnati
 ov43_0222E0E8	asm/overlay_43_0222D508_0222DFB0.s	2	PORTOK	worker		PORTOK ntrnative rp29 patches (wideprotos+zzabi) hunks, pk1; PORTOK ntrnative rp29 patches, pk1
 ov49_0226747C	asm/overlay_49_0225CDE8_02266B28_02266EF8_022670D4.s	0	MATCH	worker		pilot M10
 ov49_02267674	asm/overlay_49_0225CDE8_02266B28_02266EF8_022670D4.s	0	MATCH	worker		pilot M10
-ov67_021E6A40	asm/overlay_67_021E6A08_021E6A40.s	0	PORTOK	worker		PORTOK hk39: checked + MATCH (score 0): bitfield struct (isBg:1 id:7 at 0x494, palette0/1 nibbles at 0x495, state/timer/
 GeonetGlobe_Main	asm/overlay_69.s	0	PORTOK	worker		PORTOK ntrnative rp29 patches (compile) hunks, pk1; PORTOK ntrnative rp29 patches, pk1 [native: static->real global]
 ov70_022381A4	asm/overlay_70_02237F64_022381A4.s	0	MATCH	tweak		reloc rename GTSNetworking_PrepareRequest->ov70_02238360, sGTSNetworkingState->_02246800
 ov70_0223F904	asm/overlay_70_02238F10_0223DDD0_0223F7E4_0223F8A8.s	4	PORTOK	permute		PORTOK semdiff: allocation-only diff (4 rows); seed: pass arg3 through to ov70_0223F8D0
@@ -26,7 +20,6 @@ ov73_021E7FB8	asm/overlay_73_021E7488_021E7D74_021E7E4C.s	0	MATCH	tweak		refine:
 ov73_021E8730	asm/overlay_73_021E7488_021E7D74_021E83F4_021E8730.s	9	PORTOK	worker		PORTOK hk42: inner BlendPalette loop counter var_r7=1 was set once before both loops (asm resets it per pass: only the 1
 ov74_02236AE0	asm/overlay_74_thumb_02236AE0.s	0	MATCH	constfit		twinconst: string "CPUE" -> "IPGE" (from worker 66f330676787b204)
 ov83_0223E14C	asm/overlay_83_0223E008_0223E14C.s	41	PORTOK	worker		PORTOK class wave port copy (w83), main 11-28
-ov83_022421E0	asm/overlay_83_02241368_02241E18_022421E0.s	4	PORTOK	worker		PORTOK class wave port copy (w83), main 11-28
 ov92_0225DF58	asm/overlay_92_0225DF58.s	0	MATCH	twin		draft: Platinum twin ov116_02261E58 (src/overlay116/ov116_02261870.c, ratio 1.000)
 ov92_0225DFA4	asm/overlay_92_0225DF58.s	0	MATCH	twin		draft: Platinum twin ov116_02261EA4 (src/overlay116/ov116_02261870.c, ratio 1.000)
 ov92_0225F878	asm/overlay_92_0225EEBC_0225F878.s	0	MATCH	twin		draft: Platinum twin ov116_0226377C (src/overlay116/ov116_02262A8C.c, ratio 1.000); hk8: rejudge

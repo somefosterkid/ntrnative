@@ -28,6 +28,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "list_menu_2d.h"
 #include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
@@ -66,8 +67,6 @@ struct MessageBank {
 
     MessageBankEntry entries[];
 };
-
-typedef u32 TextColor;
 
 struct ListMenuCursor {
     TextColor color;
@@ -129,12 +128,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
 
 struct TradeRoomMonDisplayData {
     u16 species;

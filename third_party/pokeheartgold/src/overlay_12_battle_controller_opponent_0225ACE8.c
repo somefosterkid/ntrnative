@@ -103,16 +103,11 @@ void ov12_022605D0(SysTask *task, void *data);
 
 void ov12_0225ACE8(BattleSystem *battleSys, OpponentData *battlerData, TrainerMsgMessage *message);
 
-typedef struct RecallMsgMessage {
-    u8 command;
-    u8 partySlot;
-    u16 hpPercent;
-} RecallMsgMessage;
 MsgData *BattleSystem_GetMessageLoader(BattleSystem *battleSys);
-void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message, BattleMessage *battleMsg);
-void ov12_02261464(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message, BattleMessage *battleMsg);
-void ov12_0225AD44(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message);
-void ov12_0225AD9C(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message);
+void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, ReturnMsgMessage *message, BattleMessage *battleMsg);
+void ov12_02261464(BattleSystem *battleSys, OpponentData *battlerData, SendOutMsgMessage *message, BattleMessage *battleMsg);
+void ov12_0225AD44(BattleSystem *battleSys, OpponentData *battlerData, ReturnMsgMessage *message);
+void ov12_0225AD9C(BattleSystem *battleSys, OpponentData *battlerData, SendOutMsgMessage *message);
 
 void ov12_02261544(BattleSystem *battleSys, OpponentData *battlerData, BattleMessage *battleMsg);
 void ov12_0225ADF4(BattleSystem *battleSys, OpponentData *battlerData);
@@ -130,7 +125,7 @@ void ov12_0225ACE8(BattleSystem *battleSys, OpponentData *battlerData, TrainerMs
     SysTask_CreateOnMainQueue(ov12_022605D0, waitTask, 0);
 }
 
-void ov12_0225AD44(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message) {
+void ov12_0225AD44(BattleSystem *battleSys, OpponentData *battlerData, ReturnMsgMessage *message) {
     BattleMessageWaitTask *waitTask;
     MsgData *msgLoader;
     BattleMessage battleMsg;
@@ -148,7 +143,7 @@ void ov12_0225AD44(BattleSystem *battleSys, OpponentData *battlerData, RecallMsg
     SysTask_CreateOnMainQueue(ov12_022605D0, waitTask, 0);
 }
 
-void ov12_0225AD9C(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message) {
+void ov12_0225AD9C(BattleSystem *battleSys, OpponentData *battlerData, SendOutMsgMessage *message) {
     BattleMessageWaitTask *waitTask;
     MsgData *msgLoader;
     BattleMessage battleMsg;

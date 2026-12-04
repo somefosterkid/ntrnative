@@ -9,9 +9,9 @@ void ov99_021E5B74(void *);
 
 FS_EXTERN_OVERLAY(OVY_98);
 
-s32 PokeathlonCourseRecord_Exit(OverlayManager *man, s32 *state);
+BOOL PokeathlonCourseRecord_Exit(OverlayManager *man, s32 *state);
 
-s32 PokeathlonCourseRecord_Exit(OverlayManager *man, s32 *state) {
+BOOL PokeathlonCourseRecord_Exit(OverlayManager *man, s32 *state) {
     void **v0;
 
     v0 = OverlayManager_GetData(man);

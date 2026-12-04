@@ -5,9 +5,10 @@ struct PokemonSummary;
 #include "screen_fade.h"
 #include "pokemon_summary_app.h"
 #include "unk_02088288.h"
+#include "unk_0208DE40.h"
 
 s32 sub_02089C50(PokemonSummary *);
-s32 sub_0208E444(PokemonSummary *);
+
 s32 sub_02088B08(struct PokemonSummary *arg0);
 
 void sub_02088AF8(PokemonSummary *arg0) {

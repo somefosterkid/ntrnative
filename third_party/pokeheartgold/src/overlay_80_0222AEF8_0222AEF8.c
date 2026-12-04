@@ -7,6 +7,7 @@
 #include "overlay_80_frontier_opponent.h"
 #include "player_data.h"
 #include "overlay_80_battle_hall.h"
+#include "unk_02035900.h"
 
 struct BattleHallSave;
 struct FieldBattleDTO;
@@ -14,7 +15,6 @@ struct Party;
 struct Pokemon;
 u16 sub_0203769C(void);
 typedef u16 charcode_t;
-BOOL sub_02037030(int cmd, const void *data, int size);
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
 
 BOOL ov80_0222AF10(BattleHall *battleHall);

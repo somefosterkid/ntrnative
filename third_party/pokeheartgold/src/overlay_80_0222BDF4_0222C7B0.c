@@ -11,12 +11,12 @@ struct UnkStruct_ov104_0223C634;
 
 void ov80_0222EEC8(SysTask *task, void *data);
 
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov63_0222D77C_t *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 
 BOOL ov80_0222C80C(FrontierScriptContext *ctx);
 BOOL FrtCmd_041(FrontierScriptContext *usageContext);
 
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov63_0222D77C_t *param3, u8 *movementCount, enum HeapID heapID) {
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID) {
     FrontierAnimData *animData = Heap_Alloc(heapID, sizeof(FrontierAnimData));
     MI_CpuFill8(animData, 0, sizeof(FrontierAnimData));
     animData->frontierObj = object;

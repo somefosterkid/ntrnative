@@ -1,4 +1,5 @@
 #include "global.h"
+#include "system.h"
 #include "save_layout.h"
 #include "constants/heap.h"
 #include "overlay_manager.h"
@@ -74,8 +75,6 @@ struct StringTemplate;
 struct SysTask;
 
 struct SysTaskQueue;
-
-struct System;
 
 struct PlayerProfile;
 
@@ -718,8 +717,6 @@ typedef struct MysteryGiftEventHeader {
     u8 padding_4F;
 } MysteryGiftEventHeader;
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
@@ -818,54 +815,12 @@ void sub_0200F450(void *taskData);
 
 BOOL PlaySE(u16 seqID);
 
-typedef void (*UnkCallback)(void);
-
 enum ButtonMode {
     BUTTON_MODE_NORMAL = 0,
     BUTTON_MODE_START_IS_X = 1,
     BUTTON_MODE_SWAP_XY = 2,
     BUTTON_MODE_L_IS_A = 3,
 };
-
-typedef struct System {
-    Callback vBlankIntr;
-    void *vBlankIntrArg;
-    Callback hBlankIntr;
-    void *hBlankIntrArg;
-    UnkCallback unk10;
-    UnkCallback unk14;
-    SysTaskQueue *mainTaskQueue;
-    SysTaskQueue *vblankTaskQueue;
-    SysTaskQueue *vwaitTaskQueue;
-    SysTaskQueue *printTaskQueue;
-    u32 *unk28;
-    u32 vblankCounter;
-    u32 frameCounter;
-    int buttonMode;
-    int heldKeysRaw;
-    int newKeysRaw;
-    int newAndRepeatedKeysRaw;
-    int heldKeys;
-    int newKeys;
-    int newAndRepeatedKeys;
-    int keyRepeatCounter;
-    int keyRepeatContinueDelay;
-    int keyRepeatStartDelay;
-    int simulatedInputs;
-    u16 touchX;
-    u16 touchY;
-    u16 touchNew;
-    u16 touchHeld;
-    u8 touchpadReadAuto;
-    u8 screensFlipped;
-    u8 unk6A;
-    u8 lidClosedPauseDisabled;
-    u8 softResetDisabled;
-    BOOL unk70;
-    u32 *unk74;
-} System;
-
-extern System gSystem;
 
 void sub_02034D8C(void);
 

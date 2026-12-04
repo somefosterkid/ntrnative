@@ -31,6 +31,10 @@
 #include "overlay_80_wfcfacility_selector.h"
 #include "save_palpad.h"
 #include "field/terrain_collision_manager.h"
+#include "unk_02035900.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0205C22C.h"
+#include "overlay_55.h"
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -60,8 +64,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -684,7 +686,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
 typedef struct BattleRegulation BattleRegulation;
 typedef struct FieldTask FieldTask;
 typedef BOOL (*FieldTaskFunc)(FieldTask *);
@@ -700,8 +701,6 @@ struct FieldTask {
 };
 typedef struct ColoredArrow ColoredArrow;
 typedef struct Menu Menu;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -751,14 +750,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 u16 sub_0203769C(void);
-BOOL sub_02037030(int cmd, const void *data, int size);
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
 Party *SaveArray_Party_Get(SaveData *saveData);
 
 void sub_02096A7C(int netID, int unused, void *data, void *context);

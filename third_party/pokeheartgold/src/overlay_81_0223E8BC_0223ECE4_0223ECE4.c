@@ -11,7 +11,7 @@
 #include "unk_02019BA4.h"
 #include "unk_02088288.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 u8 ov81_02242F40(BattleFactoryAppPokeballSprite *ballSprite);
 

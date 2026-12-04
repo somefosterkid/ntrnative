@@ -30,7 +30,7 @@ s32 FrtCmd_078(FrontierScriptContext *ctx) {
         GF_AssertFail();
         SysTask_Destroy(new_var3->unk_B0.unk_00);
     }
-    MI_CpuFill8(&v0->unk_B0, 0U, 0xCU);
+    MI_CpuFill8(&v0->unk_B0, 0U, sizeof(UnkStruct_ov104_022331E8));
     v0->unk_B0.unk_04 = (s8)FrontierScript_ReadVar(new_var2);
     v0->unk_B0.unk_05 = (s8)FrontierScript_ReadVar(new_var2);
     v0->unk_B0.unk_06 = (s8)FrontierScript_ReadVar(ctx);

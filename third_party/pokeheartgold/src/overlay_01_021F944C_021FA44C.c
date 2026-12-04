@@ -12,13 +12,11 @@ extern s32 ov01_02208B70;
 
 s32 ov01_021FA44C(s32 arg0);
 
-struct MapObject;
 struct GF_2DGfxRawResMan;
 struct ResourceHeap;
 struct TextureResourceManager;
 struct UnkStruct_ov5_021ED0A4_t;
 struct UnkStruct_ov5_021ED110;
-typedef struct MapObject MapObject;
 BOOL sub_020238F8(BillboardList *list);
 typedef struct TextureResourceManager TextureResourceManager;
 void *FldObjSys_ReadMModelFromNarc(UnkStruct_ov5_021ED0A4 *param0, u32 param1, int param2);

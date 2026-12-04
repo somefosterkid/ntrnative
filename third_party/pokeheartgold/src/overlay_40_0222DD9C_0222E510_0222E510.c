@@ -19,6 +19,7 @@
 #include "pokepic.h"
 #include "touch_hitbox_controller.h"
 #include "overlay_40_unk_struct_ov62_02241204.h"
+#include "pokemon_icon_idx.h"
 
 struct BgConfig;
 
@@ -139,7 +140,7 @@ struct UnkStruct_0202F41C_t {
     UnkStruct_0202F298_sub1 unk_60;
 };
 
-u32 GetMonIconNaixEx(u32 species, u32 isEgg, u32 form);
+
 
 const u8 GetMonIconPaletteEx(u32 species, u32 form, u32 isEgg);
 

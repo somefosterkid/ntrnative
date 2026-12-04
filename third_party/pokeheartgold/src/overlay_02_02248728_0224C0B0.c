@@ -14,12 +14,12 @@
 
 extern u32 ov02_02253794;
 
-u32 ov02_0224C0B0(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
+u32 ov02_0224C0B0(TaskManager *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
 
 s32 ov02_0224C1B8(TaskManager *arg0, FieldSystem *arg1, void *arg2);
 
 
-u32 ov02_0224C0B0(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
+u32 ov02_0224C0B0(TaskManager *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
     BOOL BVar1;
     EventObjectMovementMan *pEVar2;
     s32 iVar3;

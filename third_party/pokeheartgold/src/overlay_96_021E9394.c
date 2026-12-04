@@ -124,7 +124,7 @@ void ov96_021E93B4(Ov96TextList *arg0, s32 arg1) {
         } else {
             tie = 1;
         }
-        *((u8 *)arg0->sorted[k] + 9) = rank; // Ov96GfxEntry::rank (+9)
+        arg0->sorted[k]->rank = rank;
     }
 }
 #endif

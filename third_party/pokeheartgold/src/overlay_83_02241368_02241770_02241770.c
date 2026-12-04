@@ -10,7 +10,7 @@ struct BattleCastleSelfApp;
 #include "unk_0205BFF0.h"
 #include "overlay_83_battle_castle_self_app.h"
 
-u8 ov83_0223FCB4(void *, Window *, s32, u32, s32, s32, u8, u8, u8, u8);
+u8 ov83_0223FCB4(BattleCastleSelfApp *, Window *, s32, u32, s32, s32, u8, u8, u8, u8);
 
 s32 ov83_02240C48(void *, s32, s32, s32, s32);
 

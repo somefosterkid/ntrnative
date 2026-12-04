@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 
 #include "sprite_system.h"
 #include "overlay_14_unk_struct_ov14_boxapp.h"
@@ -21,7 +22,6 @@ void ov14_021F3210(void *arg0, s32 arg1) {
     UnkStruct_ov14_boxsys *temp_r1_3;
     u16 var_r4;
     u8 temp_r1;
-    void *new_var3;
     sp0 = arg1;
     if (arg1 >= 0) {
         sp8 = 0xB0;
@@ -48,7 +48,7 @@ void ov14_021F3210(void *arg0, s32 arg1) {
             temp_r1_3 = ((UnkStruct_ov14_boxapp *)arg0)->sys;
             new_var2 = temp_r1_3;
             ManagedSprite_SetDrawFlag(new_var2->sprites[sp10], (s32)temp_r1_3->unk_4058[var_r4]);
-            if ((*((s32 *)(((u8 *)(new_var3 = *((void **)arg0))) + 8))) == 3) {
+            if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
                 ov14_021F34DC(new_var, var_r4);
             }
         }

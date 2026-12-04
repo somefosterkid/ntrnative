@@ -28,11 +28,11 @@ s32 ov112_021EEE4C(Ov112PokewalkerApp *arg0) {
     return 1;
 }
 
-s32 ov112_021EEE8C(void *arg0);
+s32 ov112_021EEE8C(Ov112PokewalkerApp *arg0);
 
-s32 ov112_021EEE8C(void *arg0) {
-    SaveGameNormal(*(SaveData **)((u8 *)arg0 + 0x20));
-    Save_ClearStatusFlags(*(SaveData **)((u8 *)arg0 + 0x20));
+s32 ov112_021EEE8C(Ov112PokewalkerApp *arg0) {
+    SaveGameNormal(arg0->saveData);
+    Save_ClearStatusFlags(arg0->saveData);
     return 3;
 }
 
@@ -45,16 +45,16 @@ s32 ov112_021EEEA0(Ov112PokewalkerApp *arg0) {
     return 4;
 }
 
-s32 ov112_021EEEAC(void *arg0);
+s32 ov112_021EEEAC(Ov112PokewalkerApp *arg0);
 
-s32 ov112_021EEEAC(void *arg0) {
+s32 ov112_021EEEAC(Ov112PokewalkerApp *arg0) {
     s32 v0;
 
-    if (*(s32 *)((u8 *)arg0 + 0x10) == 4) {
+    if (arg0->unk_10 == 4) {
         v0 = 0;
     } else {
         v0 = 8;
     }
-    *(s32 *)((u8 *)arg0 + 4) = v0;
+    arg0->unk_4 = v0;
     return 0xA;
 }

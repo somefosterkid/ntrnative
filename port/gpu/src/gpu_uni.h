@@ -33,9 +33,11 @@ typedef struct GpuU {
   int32_t cCapOx, cCapOy, cCapY0, cCapY1;
   uint32_t cCapSer;
   uint32_t uExp;  /* pass R: GpuOptions.exp (GPU_EXP_*) */
-  uint32_t uPad1; /* (std140: the block's size is a multiple of 16) */
+  uint32_t uWide; /* widescreen: bits 0-15 DS pixels added on each side of the 3D layer, 16-31 of pass C's output */
+  uint32_t cWideFill; /* pass C: widescreen's fill of the side strips' holes (g07_set_fill): 0 off, 1 mirrored, 2 black */
+  uint32_t uPad0, uPad1, uPad2; /* (unused: the block a multiple of 16 bytes, as std140 may round its size up) */
 } GpuU;
 
-_Static_assert(sizeof(GpuU) == 848, "GpuU: std140 layout of shaders/g00_head.glsl's block");
+_Static_assert(sizeof(GpuU) == 864, "GpuU: std140 layout of shaders/g00_head.glsl's block");
 
 #endif

@@ -49,6 +49,7 @@
 #include "list_menu_2d.h"
 #include "game_stats.h"
 #include "gts_player_data.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct PaletteAnimator PaletteAnimator;
 
@@ -81,8 +82,6 @@ typedef struct GameTime GameTime;
 typedef struct Poketch Poketch;
 
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
-typedef u32 TextColor;
 
 typedef void (*UnkFuncPtr_020157E4)(PaletteAnimator *, u16 *);
 
@@ -201,12 +200,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
 
 struct WiFiHistory {
     u32 unused_00;

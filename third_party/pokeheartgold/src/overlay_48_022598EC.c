@@ -14,12 +14,9 @@
 #include "overlay_45_wifi_plaza_system.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
+#include "overlay_48_unk_struct_ov69_0225ca7c.h"
 
 struct G3DPipelineBuffers;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
@@ -34,19 +31,7 @@ void sub_020181B0(Field3dObject *obj, Field3dModel *model);
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    MtxFx33 unk_04;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-} UnkStruct_ov69_0225CA7C_sub1_sub1;
 
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov69_0225CA7C_sub1_sub1 unk_04[1024];
-} UnkStruct_ov69_0225CA7C_sub1;
 
 typedef struct {
     u32 unk_00_0 : 1;
@@ -56,12 +41,6 @@ typedef struct {
     u32 : 1;
 } UnkStruct_ov69_0225DA74;
 
-typedef struct {
-    UnkStruct_ov69_0225CA7C_sub1 unk_00;
-    VecFx32 unk_B804;
-    Field3dObject unk_B810[3];
-    Field3dModel unk_B978[3];
-} UnkStruct_ov69_0225CA7C;
 
 extern const u32 ov48_0225B178[3];
 

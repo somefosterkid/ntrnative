@@ -11,13 +11,19 @@ s32 sub_02060BB8(LocalMapObject *, u32);
 
 s32 sub_02062050(LocalMapObject *);
 
-s32 sub_0206207C(LocalMapObject *, void *);
+void sub_0206207C(LocalMapObject *, UnkStruct_02065550 *);
 
 s32 sub_0206234C(u32, s32);
 
-s32 sub_020619FC(LocalMapObject *arg0, void *arg1);
+typedef struct UnkStruct_020619FC {
+    s16 state;
+    s16 flag;
+    UnkStruct_02065550 sub;
+} UnkStruct_020619FC;
 
-s32 sub_020619FC(LocalMapObject *object, void *arg1) {
+s32 sub_020619FC(LocalMapObject *arg0, UnkStruct_020619FC *arg1);
+
+s32 sub_020619FC(LocalMapObject *object, UnkStruct_020619FC *arg1) {
     u32 v0;
     s32 v4;
     s32 v5;
@@ -27,7 +33,7 @@ s32 sub_020619FC(LocalMapObject *object, void *arg1) {
     u32 v3;
     u32 v6;
 
-    if (*(s16 *)((u8 *)arg1 + 2) != 0) {
+    if (arg1->flag != 0) {
         v3 = MapObject_GetInitialX(object);
         v0 = MapObject_GetInitialZ(object);
         v2 = MapObject_GetXCoord(object);
@@ -38,13 +44,13 @@ s32 sub_020619FC(LocalMapObject *object, void *arg1) {
             if (sub_02062050(object) == 0) {
                 MapObject_SetFacingDirection(object, direction);
             }
-            *(s16 *)((u8 *)arg1 + 2) = 0;
+            arg1->flag = 0;
         }
     }
     v6 = MapObject_GetNextFacingDirection(object);
     v4 = sub_02060BB8(object, v6);
     if (v4 & 1) {
-        *(s16 *)((u8 *)arg1 + 2) = 1;
+        arg1->flag = 1;
         v6 = sub_020611F4(v6);
         v4 = sub_02060BB8(object, v6);
     }
@@ -54,20 +60,20 @@ s32 sub_020619FC(LocalMapObject *object, void *arg1) {
     }
     MapObject_ForceSetHeldMovement(object, sub_0206234C(v6, v5));
     if (sub_02062050(object) == 1) {
-        sub_0206207C(object, arg1 + 4);
+        sub_0206207C(object, &arg1->sub);
     }
     MapObject_SetSingleMovement(object);
-    *(s16 *)arg1 = 2;
+    arg1->state = 2;
     return 1;
 }
 
-void sub_020620F8(LocalMapObject *param_1, void *param_2);
+void sub_020620F8(LocalMapObject *param_1, UnkStruct_02065550 *param_2);
 
 s32 sub_02062428(LocalMapObject *mapObj);
 
-u32 sub_02061ABC(LocalMapObject *param_1, u16 *param_2);
+u32 sub_02061ABC(LocalMapObject *param_1, UnkStruct_020619FC *param_2);
 
-u32 sub_02061ABC(LocalMapObject *param_1, u16 *param_2) {
+u32 sub_02061ABC(LocalMapObject *param_1, UnkStruct_020619FC *param_2) {
     s32 iVar1;
 
     iVar1 = sub_02062428(param_1);
@@ -75,9 +81,9 @@ u32 sub_02061ABC(LocalMapObject *param_1, u16 *param_2) {
         MapObject_ClearSingleMovement(param_1);
         iVar1 = sub_02062050(param_1);
         if (iVar1 == 1) {
-            sub_020620F8(param_1, (u8 *)(param_2 + 2));
+            sub_020620F8(param_1, &param_2->sub);
         }
-        *param_2 = 0;
+        param_2->state = 0;
     }
     return 0;
 }

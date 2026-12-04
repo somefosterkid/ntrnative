@@ -19,6 +19,8 @@
 #include "game_stats.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "sprite.h"
+#include "unk_0205C22C.h"
 
 struct GameStats;
 
@@ -28,10 +30,6 @@ struct ListMenu2D;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;
@@ -39,12 +37,6 @@ struct PlayerProfile;
 struct UnkStruct_0205C22C_t;
 
 struct UnkStruct_ov109_021D0F70_t;
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-
-void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 
 typedef struct JournalEntry JournalEntry;
 

@@ -1,9 +1,8 @@
 #include "global.h"
 
-s32 sub_0205D6E8(void *, void *, void *, s32, u16, u16);
+#include "overlay_01_land_data_manager.h"
+#include "unk_0205CB48.h"
 
-void sub_0205D640(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5);
-
-void sub_0205D640(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
-    sub_0205D6E8(arg0, arg1, arg2, arg3, arg4, arg5);
+void sub_0205D640(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress) {
+    sub_0205D6E8(playerAvatar, mapObj, landDataManager, dir, keyPad, keyPress);
 }

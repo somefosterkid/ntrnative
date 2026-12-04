@@ -6,9 +6,9 @@
 
 s32 sub_0205DE64(u32 movementAction);
 
-s32 sub_0205CF60(PlayerAvatar *playerAvatar);
+BOOL sub_0205CF60(PlayerAvatar *playerAvatar);
 
-s32 sub_0205CF60(PlayerAvatar *playerAvatar) {
+BOOL sub_0205CF60(PlayerAvatar *playerAvatar) {
     LocalMapObject *localMapObject;
     u32 v0;
     u32 v1;

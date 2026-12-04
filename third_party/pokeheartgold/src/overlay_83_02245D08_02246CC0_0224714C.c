@@ -5,6 +5,7 @@
 #include "constants/heap.h"
 #include "sprite.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "unk_02009D48.h"
 
 Sprite *Sprite_CreateAffine(const SpriteTemplate *template);
 
@@ -12,21 +13,7 @@ void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 
 void Sprite_SetAnimSpeed(Sprite *sprite, fx32 speed);
 
-void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
-    int charResourceID,
-    int plttResourceID,
-    int cellResourceID,
-    int animResourceID,
-    int mcellResourceID,
-    int manimResourceID,
-    BOOL vramTransfer,
-    int priority,
-    struct GF_2DGfxResMan *charResources,
-    struct GF_2DGfxResMan *plttResources,
-    struct GF_2DGfxResMan *cellResources,
-    struct GF_2DGfxResMan *animResources,
-    struct GF_2DGfxResMan *mcellResources,
-    struct GF_2DGfxResMan *manimResources);
+
 
 Sprite *ov83_0224714C(BattleCastleAppSpriteManager *spriteMan, u32 charResourceID, u32 plttResourceID, u32 cellResourceID, u32 animID, u32 priority, int resourcePriority, u8 onSubScreen);
 

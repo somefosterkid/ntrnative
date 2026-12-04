@@ -11,8 +11,12 @@
 // overlay load or an in-process restart puts the ROM's values back, not the placeholders.
 //
 // The ROM: the one PORT_AssetSetRom named for the game (main_start.c's PORT_EnterGame: the launcher's copy), else
-// BWPORT_ROM, else a .nds in the working directory, each only if its header has the game's code. Without it the game
-// cannot run (its tables would be placeholders): a message and exit. BWPORT_ASSET_LOG=1 prints each table.
+// BWPORT_ROM, else a .nds in the working directory, else one in the flat layout's ROM folder (PORT_AssetSetRomDir: iOS's
+// Documents), each only if its header has the game's code and it is not cut short; the first of them whose bytes hash as this
+// build's (a corrupt copy or one of another revision doesn't hide a good one behind it). Without it, or with one that is cut short, corrupt or of another
+// revision, the game cannot run (its tables would be placeholders): the load is refused, -1 with the reason in
+// PORT_AssetsError, and machine.c brings up the launcher (main_start.c's PORT_GameDataRefused). Nothing here ends the process.
+// BWPORT_ASSET_LOG=1 prints each table.
 #include <dirent.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -21,13 +25,6 @@
 #include <time.h>
 
 #include "asset_rows.h"
-
-#if defined(__has_include)
-#if __has_include(<SDL.h>) && !defined(BWASSET_TEST)
-#include <SDL.h>
-#define BWASSET_HAVE_SDL 1
-#endif
-#endif
 
 void PortOvl_Keep(const void *p, size_t n);        // ovl.c
 void PORT_MachineKeep(const void *p, size_t n);    // machine.c
@@ -48,6 +45,8 @@ static int sNReg;
 static char sRomFor[GAMES_MAX][5];
 static char sRomPath[GAMES_MAX][1024];
 static char sLoaded[GAMES_MAX][5];
+static char sRomDir[1024];   // the flat layout's ROM folder (PORT_AssetSetRomDir)
+static char sError[1600];    // why the last load was refused (PORT_AssetsError)
 
 // From each rewritten file's constructor (tools/port_assets.py): nothing else runs yet, so only the table is written
 void PORT_AssetAdd(const char *game, const char *name, void *p, unsigned long size, const char *layout) {
@@ -71,47 +70,80 @@ void PORT_AssetSetRom(const char *code, const char *path) {
     }
 }
 
+// main_start.c, the flat layout (no launcher): the folder its ROM was extracted from, searched after the working directory
+// (iOS: Documents; the working directory is Library/Application Support/bwport)
+void PORT_AssetSetRomDir(const char *dir) {
+    snprintf(sRomDir, sizeof(sRomDir), "%s", dir != NULL ? dir : "");
+}
+
 static unsigned Rd32(const unsigned char *p) {
     return (unsigned)p[0] | (unsigned)p[1] << 8 | (unsigned)p[2] << 16 | (unsigned)p[3] << 24;
 }
 
-static int RomHasCode(const char *path, const char *code) {
-    unsigned char h[16];
+// A ROM FindRom offers: its header has the game's code, and it is not cut short (at least the size its header says the ROM uses,
+// 0x80). A cut one is remembered (sCut) for the refusal's reason when no other ROM is there.
+static char sCut[1200];
+
+static int RomOk(const char *path, const char *code) {
+    unsigned char h[0x84];
     FILE *f = fopen(path, "rb");
+    size_t k;
+    long size;
     int ok = 0;
 
-    if (f != NULL) {
-        ok = fread(h, 1, sizeof(h), f) == sizeof(h) && memcmp(h + 12, code, 4) == 0;
-        fclose(f);
+    if (f == NULL) {
+        return 0;
     }
+    k = fread(h, 1, sizeof(h), f);
+    if (k >= 16 && memcmp(h + 12, code, 4) == 0) {
+        fseek(f, 0, SEEK_END);
+        size = ftell(f);
+        ok = k == sizeof(h) && size >= 0 && (unsigned long)size >= Rd32(h + 0x80);
+        if (!ok) {
+            snprintf(sCut, sizeof(sCut), "%s is cut short (%ld bytes, its header %s)", path, size,
+                     k < sizeof(h) ? "not even whole" : "says more");
+        }
+    }
+    fclose(f);
     return ok;
 }
 
-static int FindRom(const char *code, char *out, size_t n) {
+// The skip-th ROM (0 first) with the game's code that is not cut short: the launcher's copy, BWPORT_ROM, the .nds files of the
+// working directory, then of the flat layout's ROM folder. 0: no more.
+static int FindRom(const char *code, int skip, char *out, size_t n) {
     const char *env = getenv("BWPORT_ROM");
     DIR *dir;
     struct dirent *e;
     int i;
 
+    if (skip == 0) {
+        sCut[0] = 0;
+    }
     for (i = 0; i < GAMES_MAX; i++) {
-        if (memcmp(sRomFor[i], code, 4) == 0 && RomHasCode(sRomPath[i], code)) {
+        if (memcmp(sRomFor[i], code, 4) == 0 && RomOk(sRomPath[i], code) && skip-- == 0) {
             snprintf(out, n, "%s", sRomPath[i]);
             return 1;
         }
     }
-    if (env != NULL && *env && RomHasCode(env, code)) {
+    if (env != NULL && *env && RomOk(env, code) && skip-- == 0) {
         snprintf(out, n, "%s", env);
         return 1;
     }
-    if ((dir = opendir(".")) != NULL) {
+    for (i = 0; i < 2; i++) {   // the working directory, then the flat layout's ROM folder
+        const char *where = i == 0 ? "." : sRomDir;
+
+        if (where[0] == 0 || (dir = opendir(where)) == NULL) {
+            continue;
+        }
         while ((e = readdir(dir)) != NULL) {
             size_t len = strlen(e->d_name);
 
-            if (len > 4 && (strcmp(e->d_name + len - 4, ".nds") == 0 || strcmp(e->d_name + len - 4, ".NDS") == 0) &&
-                    RomHasCode(e->d_name, code)) {
-                snprintf(out, n, "%s", e->d_name);
-                closedir(dir);
-                return 1;
+            if (len > 4 && (strcmp(e->d_name + len - 4, ".nds") == 0 || strcmp(e->d_name + len - 4, ".NDS") == 0)) {
+                snprintf(out, n, "%s/%s", where, e->d_name);
+                if (RomOk(out, code) && skip-- == 0) {
+                    closedir(dir);
+                    return 1;
+                }
             }
         }
         closedir(dir);
@@ -142,7 +174,8 @@ unsigned char *BwAsset_Unblz(const unsigned char *in, unsigned len, unsigned *ou
     }
     hdr = in[len - 5];
     enc = Rd32(in + len - 8) & 0xFFFFFF;
-    if (hdr < 8 || hdr > 11 || enc > len || enc < hdr) {
+    // (more than the DSi's 16 MB of main RAM: a corrupt footer, whose size could wrap round below)
+    if (hdr < 8 || hdr > 11 || enc > len || enc < hdr || (unsigned long long)len + inc > 0x1000000) {
         return NULL;
     }
     dec = len - enc;       // the uncompressed head
@@ -239,13 +272,15 @@ int PORT_AssetRomOverlays(const char *code, unsigned (*rows)[4], unsigned n) {
     unsigned i, j;
     FILE *f;
 
-    if (!FindRom(code, path, sizeof(path)) || (f = fopen(path, "rb")) == NULL) {
-        return 0;
+    for (j = 0; t == NULL && FindRom(code, (int)j, path, sizeof(path)); j++) {   // (the first ROM whose table has n rows)
+        if ((f = fopen(path, "rb")) == NULL) {
+            continue;
+        }
+        if (fread(h, 1, sizeof(h), f) == sizeof(h) && Rd32(h + 0x54) == n * 32) {
+            t = ReadAt(f, Rd32(h + 0x50), n * 32);
+        }
+        fclose(f);
     }
-    if (fread(h, 1, sizeof(h), f) == sizeof(h) && Rd32(h + 0x54) == n * 32) {
-        t = ReadAt(f, Rd32(h + 0x50), n * 32);
-    }
-    fclose(f);
     if (t == NULL) {
         return 0;
     }
@@ -465,14 +500,33 @@ static int Fill(const BwAssetRow *row, const char *layout, const unsigned char *
     return 1;
 }
 
-static void Fail(const char *msg) {
+// A refused load: why (logged, and kept for PORT_AssetsError), and -1. Never an exit: machine.c shows the reason and brings up
+// the launcher. (Until 12-03 a refusal here was exit(1), then the game's MSL one, which returns: the load went on with a ROM it
+// had not opened, the iOS flat layout's crash.) RefuseBuild: the build's fault, not the ROM's (PORT_AssetsErrorIsBuild): adding
+// the ROM again can't help.
+static int sErrorBuild;
+
+static int Refuse(const char *msg) {
+    sErrorBuild = 0;
+    snprintf(sError, sizeof(sError), "%s", msg);
     fprintf(stderr, "bwport: %s\n", msg);
     printf("bwport: %s\n", msg);
     fflush(stdout);
-#ifdef BWASSET_HAVE_SDL
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "bwport", msg, NULL);
-#endif
-    exit(1);
+    return -1;
+}
+
+static int RefuseBuild(const char *msg) {
+    Refuse(msg);
+    sErrorBuild = 1;
+    return -1;
+}
+
+const char *PORT_AssetsError(void) {
+    return sError;
+}
+
+int PORT_AssetsErrorIsBuild(void) {
+    return sErrorBuild;
 }
 
 // ---- The whole image's game data (tools/port_romfill.py): every table, string and constant of the game's C that the
@@ -503,6 +557,7 @@ __attribute__((section(".bwfill"), used, aligned(16))) const unsigned char bwfil
 #endif
 
 static int sFillShared;
+static char sFillFor[5];   // the game whose own copies the image holds now (HeartGold and SoulSilver share one image)
 
 static unsigned long long FillVar(const unsigned char **p, const unsigned char *end, int *bad) {
     unsigned long long v = 0;
@@ -599,7 +654,8 @@ static const unsigned char *FillGame(const char *code) {
     return NULL;
 }
 
-// Copies the game's runs from its ROM into the image; FALSE (with msg) if the ROM lacks a module or its bytes differ
+// Copies the game's runs from its ROM into the image once their bytes hashed right; FALSE (with msg, nothing written) if the ROM
+// lacks a module or its bytes differ
 static int FillImage(BwAssetRom *r, const char *code, unsigned long *bytes, unsigned *copies, char *msg, size_t msgLen) {
     const unsigned char *volatile vtab = bwfill_table;   // (volatile: the initialiser is not what the image holds)
     const unsigned char *tab = vtab;
@@ -610,7 +666,7 @@ static int FillImage(BwAssetRom *r, const char *code, unsigned long *bytes, unsi
     FillRegion regs[16];
     unsigned char *prevDst;
     long long prevSrc = 0;
-    int bad = 0, ok = 1, doShared = !sFillShared;
+    int bad = 0, ok = 1, doShared = !sFillShared, pass;
 
     if (g == NULL) {
         return 1;
@@ -625,73 +681,90 @@ static int FillImage(BwAssetRom *r, const char *code, unsigned long *bytes, unsi
         long long rel = (long long)((unsigned long long)FillRd32(e) | (unsigned long long)FillRd32(e + 4) << 32);
 
         regs[i] = (FillRegion){(unsigned char *)(uintptr_t)tab + rel, FillRd32(e + 8), FillRd32(e + 12), 0};
-        if (!(regs[i].prot & 2) && !FillProtect(&regs[i], 1)) {
-            snprintf(msg, msgLen, "rom fill: can't make %zu bytes at %p writable", regs[i].n, (void *)regs[i].p);
-            return 0;
-        }
     }
-    p = tab + FillRd32(g + 4);
-    end = p + FillRd32(g + 8);
     n = FillRd32(g + 12);
     want = (unsigned long long)FillRd32(g + 20) | (unsigned long long)FillRd32(g + 24) << 32;
-    prevDst = (unsigned char *)(uintptr_t)tab;
-    for (k = 0; k < n && ok; k++) {
-        unsigned char *dst = prevDst + FillZig(FillVar(&p, end, &bad));
-        unsigned long long len = FillVar(&p, end, &bad), ms = FillVar(&p, end, &bad);
-        long long src = prevSrc + FillZig(FillVar(&p, end, &bad));
-        int mid = (int)(ms >> 1), shared = (int)(ms & 1);
-        unsigned base, mlen, b;
-        const unsigned char *img;
-        int inReg = -1;
+    // pass 0 hashes the copies' bytes, pass 1 (only when they are the ones this build was made for) writes them: a ROM refused
+    // here leaves the image as it was
+    for (pass = 0; pass < 2 && ok; pass++) {
+        p = tab + FillRd32(g + 4);
+        end = p + FillRd32(g + 8);
+        prevDst = (unsigned char *)(uintptr_t)tab;
+        prevSrc = 0;
+        total = 0;
+        if (pass == 1) {
+            memset(sFillFor, 0, sizeof(sFillFor));    // (from here the image holds no game's own copies until all are written and
+        }                                             // protected again: a failure on the way leaves every game's refill due)
+        for (i = 0; pass == 1 && i < nreg; i++) {
+            if (!(regs[i].prot & 2) && !FillProtect(&regs[i], 1)) {
+                snprintf(msg, msgLen, "rom fill: can't make %zu bytes at %p writable", regs[i].n, (void *)regs[i].p);
+                for (k = 0; k < i; k++) {
+                    if (!(regs[k].prot & 2)) {
+                        FillProtect(&regs[k], 0);
+                    }
+                }
+                return 0;
+            }
+        }
+        for (k = 0; k < n && ok; k++) {
+            unsigned char *dst = prevDst + FillZig(FillVar(&p, end, &bad));
+            unsigned long long len = FillVar(&p, end, &bad), ms = FillVar(&p, end, &bad);
+            long long src = prevSrc + FillZig(FillVar(&p, end, &bad));
+            int mid = (int)(ms >> 1), shared = (int)(ms & 1);
+            unsigned base, mlen, b;
+            const unsigned char *img;
+            int inReg = -1;
 
-        if (bad) {
-            snprintf(msg, msgLen, "rom fill: the table of %.4s is cut short", code);
-            ok = 0;
-            break;
+            if (bad) {
+                snprintf(msg, msgLen, "rom fill: the table of %.4s is cut short", code);
+                ok = 0;
+                break;
+            }
+            img = Module(r, mid == 0 ? -1 : mid == 1 ? -2 : mid - 2, &base, &mlen);
+            if (img == NULL || src < 0 || (unsigned long long)src + len > mlen) {
+                snprintf(msg, msgLen, "the ROM has no module %d bytes %llx+%llx (a ROM of another revision?)", mid,
+                         (unsigned long long)src, len);
+                ok = 0;
+                break;
+            }
+            for (i = 0; i < nreg; i++) {
+                if (dst >= regs[i].p && dst + len <= regs[i].p + regs[i].n) {
+                    inReg = (int)i;
+                }
+            }
+            if (inReg < 0) {
+                snprintf(msg, msgLen, "rom fill: a copy to %p is outside its regions", (void *)dst);
+                ok = 0;
+                break;
+            }
+            for (b = 0; pass == 0 && b < len; b++) {
+                h = (h ^ img[src + b]) * 0x100000001B3ULL;
+            }
+            if (pass == 1 && (!shared || doShared)) {
+                memcpy(dst, img + src, (size_t)len);
+                if (regs[inReg].prot & 2) {   // writable data: the overlay and restart snapshots get the ROM's values too
+                    PortOvl_Keep(dst, (size_t)len);
+                    PORT_MachineKeep(dst, (size_t)len);
+                }
+            }
+            total += (unsigned long)len;
+            prevDst = dst + len;
+            prevSrc = src + (long long)len;
         }
-        img = Module(r, mid == 0 ? -1 : mid == 1 ? -2 : mid - 2, &base, &mlen);
-        if (img == NULL || src < 0 || (unsigned long long)src + len > mlen) {
-            snprintf(msg, msgLen, "the ROM has no module %d bytes %llx+%llx (a ROM of another revision?)", mid,
-                     (unsigned long long)src, len);
+        if (pass == 0 && ok && h != want) {
+            snprintf(msg, msgLen, "the ROM's data is not the data this build was made for (a ROM of another revision?)");
             ok = 0;
-            break;
         }
-        for (i = 0; i < nreg; i++) {
-            if (dst >= regs[i].p && dst + len <= regs[i].p + regs[i].n) {
-                inReg = (int)i;
+        for (i = 0; pass == 1 && i < nreg; i++) {
+            if (!(regs[i].prot & 2) && !FillProtect(&regs[i], 0) && ok) {
+                snprintf(msg, msgLen, "rom fill: can't restore the protection of %p", (void *)regs[i].p);
+                ok = 0;
             }
         }
-        if (inReg < 0) {
-            snprintf(msg, msgLen, "rom fill: a copy to %p is outside its regions", (void *)dst);
-            ok = 0;
-            break;
-        }
-        for (b = 0; b < len; b++) {
-            h = (h ^ img[src + b]) * 0x100000001B3ULL;
-        }
-        if (!shared || doShared) {
-            memcpy(dst, img + src, (size_t)len);
-            if (regs[inReg].prot & 2) {   // writable data: the overlay and restart snapshots get the ROM's values too
-                PortOvl_Keep(dst, (size_t)len);
-                PORT_MachineKeep(dst, (size_t)len);
-            }
-        }
-        total += (unsigned long)len;
-        prevDst = dst + len;
-        prevSrc = src + (long long)len;
-    }
-    for (i = 0; i < nreg; i++) {
-        if (!(regs[i].prot & 2) && !FillProtect(&regs[i], 0) && ok) {
-            snprintf(msg, msgLen, "rom fill: can't restore the protection of %p", (void *)regs[i].p);
-            ok = 0;
-        }
-    }
-    if (ok && h != want) {
-        snprintf(msg, msgLen, "the ROM's data is not the data this build was made for (a ROM of another revision?)");
-        ok = 0;
     }
     if (ok) {
         sFillShared = 1;
+        memcpy(sFillFor, code, 4);
     }
     *bytes = total;
     *copies = n;
@@ -715,6 +788,16 @@ static int FillImage(BwAssetRom *r, const char *code, unsigned long *bytes, unsi
 }
 #endif
 
+// the game's own copies are due: the image has them, and holds another game's (or none yet)
+static int FillDue(const char *code) {
+#ifdef BWFILL_HAVE
+    return FillGame(code) != NULL && memcmp(sFillFor, code, 4) != 0;
+#else
+    (void)code;
+    return 0;
+#endif
+}
+
 // FNV-1a 64 of the bytes g's rows read from the ROM, the rows in order (tools/port_assets.py fnv's), without the rows of
 // another module (-2: no table registers one); FALSE (with msg) when the ROM lacks a row's module or range
 static int RowsHash(BwAssetRom *r, const BwAssetGame *g, const char *path, unsigned long long *out, char *msg, size_t msgLen) {
@@ -730,7 +813,7 @@ static int RowsHash(BwAssetRom *r, const BwAssetGame *g, const char *path, unsig
             continue;
         }
         img = Module(r, row->module, &base, &len);
-        if (img == NULL || row->start < base || row->end > base + len || row->end < row->start) {
+        if (img == NULL || row->start < base || row->end > (unsigned long long)base + len || row->end < row->start) {
             snprintf(msg, msgLen, "asset %s: %s has no module %d bytes %08x-%08x (a ROM of another revision?)", row->name, path,
                      row->module, row->start, row->end);
             return 0;
@@ -747,83 +830,39 @@ static int RowsHash(BwAssetRom *r, const BwAssetGame *g, const char *path, unsig
 // own rows, so a switch between them in one process fills them again (the restart snapshot too: PORT_MachineKeep)
 static char sRowsFor[5];
 
-// Fills the game's tables (code: its ROM header's game code) from its ROM: the image's copies once per process, the rows
-// again whenever another game's rows filled them since; 0 when the build registered none and the image has no copies for it
-// (a link without tools/port_romfill.py)
-int PORT_AssetsLoad(const char *code) {
-    const BwAssetGame *g = NULL;
-    BwAssetRom *r;
-    char path[1024], msg[1400];
-    struct timespec t0, t1;
-    int i, k, filled = 0, again = 0, log = getenv("BWPORT_ASSET_LOG") != NULL;
-    unsigned long bytes = 0, fillBytes = 0;
-    unsigned fillCopies = 0;
+// One ROM's try (FindRom's path): the image's copies (the first load of the game in this process), then the rows, each set of bytes
+// hashed before it is written; 0 with msg when this ROM can't give them (corrupt, of another revision)
+static int LoadFrom(const char *path, const char *code, const BwAssetGame *g, int fill, char *msg, size_t msgLen, int *filled,
+                    unsigned long *bytes, unsigned long *fillBytes, unsigned *fillCopies) {
+    BwAssetRom *r = calloc(1, sizeof(BwAssetRom));
+    char why[1400];
+    int i, ok = 0, log = getenv("BWPORT_ASSET_LOG") != NULL;
 
-    if (code == NULL) {
-        return 0;
-    }
-    if (sNReg > REG_MAX) {
-        Fail("asset_load.c: more tables than REG_MAX");
-    }
-    for (k = 0; k < GAMES_MAX && sLoaded[k][0] != 0; k++) {
-        if (memcmp(sLoaded[k], code, 4) == 0) {
-            again = 1;
-        }
-    }
-    for (i = 0; i < sNReg && strncmp(sReg[i].game, code, 4) != 0; i++) {
-    }
-    if (again && (i == sNReg || memcmp(sRowsFor, code, 4) == 0)) {
-        return 1;   // filled, and no other game's rows since
-    }
-    // an image filled by tools/port_romfill.py without this game's ROM: the C every game runs (group s) holds only what the
-    // listed games' ROMs agree on, the rest zeroed, so this game would run on zeroed data (port/meson.build's rom_fill gate)
-    if (FillGames() > 0 && FillGame(code) == NULL) {
-        snprintf(msg, sizeof(msg), "this build's game data was filled from other games' ROMs only, not %.4s's: it can't play "
-                 "this game (build it with every built game's ROM, or with none)", code);
-        Fail(msg);
-    }
-    if (i == sNReg && FillGame(code) == NULL) {
-        return 0;
-    }
-    if (i < sNReg) {
-        for (g = bwasset_games; g->code != NULL && strncmp(g->code, code, 4) != 0; g++) {
-        }
-    }
-    if (i < sNReg && g->code == NULL) {
-        snprintf(msg, sizeof(msg), "asset_load.c: no rows for game %.4s", code);
-        Fail(msg);
-    }
-    clock_gettime(CLOCK_MONOTONIC, &t0);
-    if (!FindRom(code, path, sizeof(path))) {
-        snprintf(msg, sizeof(msg), "the game's data is read from its ROM at start, and no ROM with the game code %.4s was "
-                 "found (the launcher's copy, BWPORT_ROM or a .nds in the working directory)", code);
-        Fail(msg);
-    }
-    r = calloc(1, sizeof(BwAssetRom));
+    *filled = 0;
+    *bytes = 0;
     if (r == NULL || (r->f = fopen(path, "rb")) == NULL || fread(r->head, 1, sizeof(r->head), r->f) != sizeof(r->head)) {
-        snprintf(msg, sizeof(msg), "%s: can't read its header", path);
-        Fail(msg);
+        snprintf(msg, msgLen, "%s: can't read its header", path);
+        goto done;
     }
     // the whole image's game data first (port_romfill.py's table, a build with the ROMs): a placeholder's zeros can be one
     // of its copies (a run of zeros in the ROM), which the rows below must overwrite, not the other way round
-    if (!again && !FillImage(r, code, &fillBytes, &fillCopies, msg, sizeof(msg))) {
-        char full[1600];
-
-        snprintf(full, sizeof(full), "%s: %s", path, msg);
-        Fail(full);
+    if (fill && !FillImage(r, code, fillBytes, fillCopies, why, sizeof(why))) {
+        snprintf(msg, msgLen, "%s: %s", path, why);
+        goto done;
     }
     // the rows' bytes are the ones this build's rows were made for (the same check as the image's copies: a ROM of another
-    // revision has the same game code, and its tables can be elsewhere or differ)
-    if (!again && g != NULL && g->code != NULL) {
+    // revision has the same game code, and its tables can be elsewhere or differ). Again too (another game's rows filled the
+    // tables since): the ROM there now may not be the one of the first load
+    if (g != NULL && g->code != NULL) {
         unsigned long long h = 0;
 
-        if (!RowsHash(r, g, path, &h, msg, sizeof(msg))) {
-            Fail(msg);
+        if (!RowsHash(r, g, path, &h, msg, msgLen)) {
+            goto done;
         }
         if (h != g->fnv) {
-            snprintf(msg, sizeof(msg), "%s: the ROM's data is not the data this build was made for (its %.4s rows' bytes hash "
+            snprintf(msg, msgLen, "%s: the ROM's data is not the data this build was made for (its %.4s rows' bytes hash "
                      "to %016llx, not %016llx: a ROM of another revision?)", path, code, h, g->fnv);
-            Fail(msg);
+            goto done;
         }
     }
     for (i = 0; i < sNReg; i++) {
@@ -843,15 +882,16 @@ int PORT_AssetsLoad(const char *code) {
             }
         }
         if (row == NULL) {
-            snprintf(msg, sizeof(msg), "asset %s: not in %.4s's rows", e->name, code);
-            Fail(msg);
+            snprintf(msg, msgLen, "asset %s: not in %.4s's rows", e->name, code);
+            goto done;
         }
+        memset(sRowsFor, 0, sizeof(sRowsFor));   // (a refusal halfway leaves the tables no game's: the next load fills them)
         img = Module(r, row->module, &base, &len);
-        if (img == NULL || row->start < base || row->end > base + len || row->end < row->start ||
+        if (img == NULL || row->start < base || row->end > (unsigned long long)base + len || row->end < row->start ||
                 !Fill(row, e->layout != NULL ? e->layout : row->layout, img + (row->start - base), e->p, e->size)) {
-            snprintf(msg, sizeof(msg), "asset %s: %s has no module %d bytes %08x-%08x of the table's %lu (a ROM of "
+            snprintf(msg, msgLen, "asset %s: %s has no module %d bytes %08x-%08x of the table's %lu (a ROM of "
                      "another revision?)", e->name, path, row->module, row->start, row->end, e->size);
-            Fail(msg);
+            goto done;
         }
         PortOvl_Keep(e->p, e->size);
         PORT_MachineKeep(e->p, e->size);
@@ -872,14 +912,120 @@ int PORT_AssetsLoad(const char *code) {
                 fclose(d);
             }
         }
-        filled++;
-        bytes += e->size;
+        (*filled)++;
+        *bytes += e->size;
     }
-    for (i = 0; i < 2 + 512; i++) {
-        free(r->mod[i]);
+    ok = 1;
+done:
+    if (r != NULL) {
+        for (i = 0; i < 2 + 512; i++) {
+            free(r->mod[i]);
+        }
+        if (r->f != NULL) {
+            fclose(r->f);
+        }
+        free(r);
     }
-    fclose(r->f);
-    free(r);
+    return ok;
+}
+
+// The build's own consistency: every table this game registered has its row. The registered names are string literals in the
+// game's C; in a build whose link went through tools/port_romfill.py (FillGames() > 0: Linux, Windows and Android with the ROMs
+// at the build) a ROM-matching run of them is zeroed until the image's copies are filled back (LoadFrom, FillImage), so there the
+// check can only run after a load. Writes the reason to msg; 1 = every table has its row.
+static int RowsComplete(const BwAssetGame *g, const char *code, char *msg, size_t msgLen) {
+    int k, j;
+
+    for (k = 0; k < sNReg; k++) {
+        if (strncmp(sReg[k].game, code, 4) != 0) {
+            continue;
+        }
+        for (j = 0; j < g->count && strcmp(g->rows[j].name, sReg[k].name) != 0; j++) {
+        }
+        if (j == g->count) {
+            snprintf(msg, msgLen, "asset_load.c: the table %s is not in %.4s's rows", sReg[k].name, code);
+            return 0;
+        }
+    }
+    return 1;
+}
+
+// Fills the game's tables (code: its ROM header's game code) from its ROM: the image's copies once per process, the rows
+// again whenever another game's rows filled them since; 0 when the build registered none and the image has no copies for it
+// (a link without tools/port_romfill.py); -1 refused (no ROM, or one cut short, corrupt or of another revision: PORT_AssetsError)
+int PORT_AssetsLoad(const char *code) {
+    const BwAssetGame *g = NULL;
+    char path[1024], msg[2600], why[2600];
+    struct timespec t0, t1;
+    int i, k, filled = 0, again = 0, ok = 0, fill;
+    unsigned long bytes = 0, fillBytes = 0;
+    unsigned fillCopies = 0;
+
+    if (code == NULL) {
+        return 0;
+    }
+    if (sNReg > REG_MAX) {
+        return RefuseBuild("asset_load.c: more tables than REG_MAX");
+    }
+    for (k = 0; k < GAMES_MAX && sLoaded[k][0] != 0; k++) {
+        if (memcmp(sLoaded[k], code, 4) == 0) {
+            again = 1;
+        }
+    }
+    for (i = 0; i < sNReg && strncmp(sReg[i].game, code, 4) != 0; i++) {
+    }
+    fill = FillDue(code);   // its own copies: the first load, or another game's own copies filled the image since
+    if (again && !fill && (i == sNReg || memcmp(sRowsFor, code, 4) == 0)) {
+        return 1;   // filled, and no other game's rows or copies since
+    }
+    // an image filled by tools/port_romfill.py without this game's ROM: the C every game runs (group s) holds only what the
+    // listed games' ROMs agree on, the rest zeroed, so this game would run on zeroed data (port/meson.build's rom_fill gate)
+    if (FillGames() > 0 && FillGame(code) == NULL) {
+        snprintf(msg, sizeof(msg), "this build's game data was filled from other games' ROMs only, not %.4s's: it can't play "
+                 "this game (build it with every built game's ROM, or with none)", code);
+        return RefuseBuild(msg);
+    }
+    if (i == sNReg && FillGame(code) == NULL) {
+        return 0;
+    }
+    if (i < sNReg) {
+        for (g = bwasset_games; g->code != NULL && strncmp(g->code, code, 4) != 0; g++) {
+        }
+    }
+    if (i < sNReg && g->code == NULL) {
+        snprintf(msg, sizeof(msg), "asset_load.c: no rows for game %.4s", code);
+        return RefuseBuild(msg);
+    }
+    // every registration has its row (the build's own consistency, whichever ROM): before any ROM is read when the names are
+    // whole in the image; with a romfill link after the load below (RowsComplete)
+    if (i < sNReg && FillGames() == 0 && !RowsComplete(g, code, msg, sizeof(msg))) {
+        return RefuseBuild(msg);
+    }
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+    // each ROM with the game's code that is not cut short, in FindRom's order, until one gives the data: a corrupt copy or one of
+    // another revision does not hide a good one behind it. None: the first one's reason
+    for (k = 0; FindRom(code, k, path, sizeof(path)); k++) {
+        if (LoadFrom(path, code, g, fill, k == 0 ? msg : why, k == 0 ? sizeof(msg) : sizeof(why), &filled, &bytes, &fillBytes,
+                     &fillCopies)) {
+            ok = 1;
+            break;
+        }
+        fprintf(stderr, "bwport: assets: %s: not this ROM: %s\n", code, k == 0 ? msg : why);
+    }
+    if (!ok) {
+        if (k == 0) {
+            if (sCut[0] != 0) {
+                snprintf(msg, sizeof(msg), "the game's data is read from its ROM at start, and its ROM %s", sCut);
+            } else {
+                snprintf(msg, sizeof(msg), "the game's data is read from its ROM at start, and no ROM with the game code %.4s was "
+                         "found (the launcher's copy, BWPORT_ROM, a .nds in the working directory or the flat layout's folder)", code);
+            }
+        }
+        return Refuse(msg);
+    }
+    if (i < sNReg && FillGames() > 0 && !RowsComplete(g, code, msg, sizeof(msg))) {   // (the names are filled back now)
+        return RefuseBuild(msg);
+    }
     for (k = 0; k < GAMES_MAX && sLoaded[k][0] != 0; k++) {
     }
     if (k < GAMES_MAX && !again) {

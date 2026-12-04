@@ -8,18 +8,17 @@
 #include "sys_task.h"
 #include "overlay_45_wifi_plaza_system.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "overlay_45.h"
 
 void ov45_0222A1F8(void);
 
 struct PasswordWordBank;
 struct SaveData;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 u8 ov45_0222E9BC(void);
 enum SaveBlockID {
@@ -701,7 +700,6 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 int ov45_0222A1FC(const WiFiPlazaSystem *param0);
 u8 ov45_0222A208(void);
-BOOL ov45_0222A210(const SaveData *saveData);
 
 void ov45_0222A1F8(void) {
 }
@@ -797,6 +795,6 @@ u8 ov45_0222A208(void) {
     return ov45_0222E9BC();
 }
 
-BOOL ov45_0222A210(const SaveData *saveData) {
-    return saveData->saveFileExists;
+struct UnkStruct_ov66_0223177C_t *ov45_0222A210(const WiFiPlazaSystem *param0) {
+    return param0->unk_04.unk_00;
 }

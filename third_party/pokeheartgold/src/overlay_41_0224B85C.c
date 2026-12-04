@@ -33,8 +33,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSprite SoftwareSprite;

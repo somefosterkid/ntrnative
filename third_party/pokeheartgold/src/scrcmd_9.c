@@ -36,7 +36,7 @@
 #include "unk_02096910.h"
 
 static BOOL sub_0204A1E8(ScriptContext *ctx);
-static u32 FrontierFieldSystem_0204A2A8(FrontierFieldSystem *frontierFsys, u8 a1);
+static u32 FrontierFieldSystem_0204A2A8(BattleTower *frontierFsys, u8 a1);
 
 static const u16 StatTrainerOverworlds[] = { SPRITE_SEVEN1, SPRITE_SEVEN5, SPRITE_SEVEN2, SPRITE_SEVEN3, SPRITE_SEVEN4 };
 
@@ -64,11 +64,11 @@ BOOL ScrCmd_412(ScriptContext *ctx) {
     u16 arg = ScriptGetVar(ctx);
     u16 resultVarId = ScriptReadHalfword(ctx);
     u16 *result = GetVarPointer(ctx->fieldSystem, resultVarId);
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
     switch (id) {
     case 1:
         if (arg == 0) {
-            *result = PartyIsValidForFrontier(frontierFsys->numMons, ctx->fieldSystem->saveData, TRUE);
+            *result = PartyIsValidForFrontier(frontierFsys->partySize, ctx->fieldSystem->saveData, TRUE);
         } else {
             *result = PartyIsValidForFrontier(arg, ctx->fieldSystem->saveData, TRUE);
         }
@@ -157,16 +157,16 @@ BOOL ScrCmd_412(ScriptContext *ctx) {
         *result = FrontierFieldSystem_TryGiveOtherTowerRibbons(frontierFsys, ctx->fieldSystem->saveData);
         break;
     case 50:
-        frontierFsys->multiBattleAllyID = arg;
+        frontierFsys->partnerID = arg;
         break;
     case 51:
-        *result = frontierFsys->multiBattleAllyID;
+        *result = frontierFsys->partnerID;
         break;
     case 52:
         FrontierFieldSystem_SetRandomFrontierTrainers(frontierFsys, ctx->fieldSystem->saveData);
         break;
     case 53:
-        *result = frontierFsys->partyMonIndexes[arg];
+        *result = frontierFsys->partySlots[arg];
         break;
     case 54:
         *result = FrontierFieldSystem_0204B120(frontierFsys, ctx->fieldSystem->saveData, 1);
@@ -185,7 +185,7 @@ BOOL ScrCmd_412(ScriptContext *ctx) {
         }
         break;
     case 58:
-        MI_CpuClear8(frontierFsys->unk884, sizeof(frontierFsys->unk884));
+        MI_CpuClear8(frontierFsys->commBuffer, sizeof(frontierFsys->commBuffer));
         break;
     default:
         GF_ASSERT(FALSE);
@@ -196,13 +196,13 @@ BOOL ScrCmd_412(ScriptContext *ctx) {
 }
 
 BOOL ScrCmd_413(ScriptContext *ctx) {
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
     u16 multiBattleAllyIndex = ScriptGetVar(ctx);
     u16 allyMonIndex = ScriptGetVar(ctx);
     u16 *speciesPtr = ScriptGetVarPointer(ctx);
     u16 *movePtr = ScriptGetVarPointer(ctx);
-    *speciesPtr = frontierFsys->frontierStatTrainers[multiBattleAllyIndex].frontierMons[allyMonIndex].species;
-    *movePtr = frontierFsys->frontierStatTrainers[multiBattleAllyIndex].frontierMons[allyMonIndex].moves[0];
+    *speciesPtr = frontierFsys->partners[multiBattleAllyIndex].pokemon[allyMonIndex].species;
+    *movePtr = frontierFsys->partners[multiBattleAllyIndex].pokemon[allyMonIndex].moves[0];
     return FALSE;
 }
 
@@ -222,7 +222,7 @@ BOOL ScrCmd_416(ScriptContext *ctx) {
     u16 unk7 = ScriptGetVar(ctx);
     u16 unk4 = ScriptGetVar(ctx);
     u16 *unkPtr = ScriptGetVarPointer(ctx);
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
     *unkPtr = FALSE;
     u32 unk0;
     switch (unk7) {
@@ -240,14 +240,14 @@ BOOL ScrCmd_416(ScriptContext *ctx) {
         break;
     }
     if (sub_0205C298(ctx->fieldSystem->saveData) == 1) {
-        if (sub_02037C0C(sub_0203769C(), frontierFsys->unk83e) == 1) {
+        if (sub_02037C0C(sub_0203769C(), frontierFsys->commPayload) == 1) {
             *unkPtr = TRUE;
         } else {
             return TRUE;
         }
     } else {
         sub_02096910((void *)frontierFsys);
-        if (sub_02037030(unk0, frontierFsys->unk83e, sizeof(frontierFsys->unk83e)) == 1) {
+        if (sub_02037030(unk0, frontierFsys->commPayload, sizeof(frontierFsys->commPayload)) == 1) {
             *unkPtr = TRUE;
         }
     }
@@ -255,26 +255,26 @@ BOOL ScrCmd_416(ScriptContext *ctx) {
 }
 
 BOOL ScrCmd_417(ScriptContext *ctx) {
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
     u16 unk6 = ScriptGetVar(ctx);
     u16 unk7 = ScriptReadHalfword(ctx);
     if (sub_0205C298(ctx->fieldSystem->saveData) == 1) {
         sub_020672A4(ctx->fieldSystem->taskman, unk6, unk7);
     } else {
-        frontierFsys->unk8DA = unk7;
-        frontierFsys->unk8D5 = unk6;
+        frontierFsys->unk_8DA = unk7;
+        frontierFsys->unk_8D5 = unk6;
         SetupNativeScript(ctx, sub_0204A1E8);
     }
     return TRUE;
 }
 
 static BOOL sub_0204A1E8(ScriptContext *ctx) {
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
-    u16 *unkPtr = GetVarPointer(ctx->fieldSystem, frontierFsys->unk8DA);
-    u32 unk = frontierFsys->unk8D5 == 1 ? 1 : 2;
-    if (frontierFsys->unk8D4 == unk) {
-        frontierFsys->unk8D4 = 0;
-        *unkPtr = frontierFsys->unk8D8;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
+    u16 *unkPtr = GetVarPointer(ctx->fieldSystem, frontierFsys->unk_8DA);
+    u32 unk = frontierFsys->unk_8D5 == 1 ? 1 : 2;
+    if (frontierFsys->msgsReceived == unk) {
+        frontierFsys->msgsReceived = 0;
+        *unkPtr = frontierFsys->unk_8D8;
         return TRUE;
     } else {
         return FALSE;
@@ -297,16 +297,16 @@ BOOL ScrCmd_419(ScriptContext *ctx) {
     return FALSE;
 }
 
-static u32 FrontierFieldSystem_0204A2A8(FrontierFieldSystem *frontierFsys, u8 a1) {
+static u32 FrontierFieldSystem_0204A2A8(BattleTower *frontierFsys, u8 a1) {
     if (a1 == 2) {
-        return frontierFsys->multiBattleAllyID;
+        return frontierFsys->partnerID;
     } else if (a1 == 1) {
-        if (frontierFsys->towerMode == TOWER_MODE_MULTI) {
-            return StatTrainerOverworlds[frontierFsys->multiBattleAllyID];
+        if (frontierFsys->challengeMode == TOWER_MODE_MULTI) {
+            return StatTrainerOverworlds[frontierFsys->partnerID];
         }
-        return frontierFsys->linkAllyGender ? SPRITE_HEROINE : SPRITE_HERO;
+        return frontierFsys->partnerGender ? SPRITE_HEROINE : SPRITE_HERO;
     } else {
-        return frontierFsys->trainerGender ? SPRITE_HEROINE : SPRITE_HERO;
+        return frontierFsys->playerGender ? SPRITE_HEROINE : SPRITE_HERO;
     }
 }
 

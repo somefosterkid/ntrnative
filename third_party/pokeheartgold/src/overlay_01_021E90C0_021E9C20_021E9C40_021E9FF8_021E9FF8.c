@@ -25,6 +25,8 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "field/terrain_collision_manager.h"
+#include "map_object.h"
+#include "overlay_80_battle_tower.h"
 
 struct BattleRegulation;
 
@@ -847,15 +849,10 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 void Camera_AdjustPerspectiveAngle(const u16 amount, Camera *camera);
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -891,7 +888,7 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-void MapObject_SetVisible(LocalMapObject *mapObj, int hidden);
+
 
 BOOL IsPaletteFadeFinished(void);
 

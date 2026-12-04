@@ -59,15 +59,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -87,7 +83,6 @@ struct MapLoadMode;
 
 struct MapMatrix;
 
-struct MapObject;
 
 struct MapObjectManager;
 
@@ -129,14 +124,6 @@ struct Simple3DModel;
 
 struct Simple3DRenderObj;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -176,8 +163,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
 
 struct Window;
-
-typedef struct MapObject MapObject;
 
 
 enum TaskState {
@@ -802,8 +787,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -894,9 +877,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 void MTX_Rot33Angles(MtxFx33 *outRot, u16 alpha, u16 beta, u16 gamma);
 

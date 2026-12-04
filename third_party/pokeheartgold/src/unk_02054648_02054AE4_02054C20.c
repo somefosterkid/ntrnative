@@ -2,8 +2,9 @@
 
 #include "field/map_load_manager.h"
 #include "field/map_prop.h"
+#include "overlay_01_021F4704.h"
 
-s32 ov01_021F652C(MapLoadManager *, s32);
+
 
 s32 sub_02054C20(void *arg0, s32 arg1, MapProp **arg2, s32 *arg3);
 

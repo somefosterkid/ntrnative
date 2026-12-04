@@ -12,6 +12,8 @@
 #include "overlay_40_unk_struct_ov62_02233310.h"
 #include "pokepic.h"
 #include "touch_hitbox_controller.h"
+#include "unk_02013534.h"
+#include "unk_proto_wide.h"
 
 struct TextOBJ;
 
@@ -117,7 +119,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchscreenHitbox *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     UnkStruct_02021AC8 unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -697,7 +699,6 @@ void ov40_0222D3E8(UnkStruct_0208C06C *param0, UnkStruct_ov62_022307C0_sub1 *par
 
 void ov40_0222CE7C(UnkStruct_0208C06C *param0);
 
-s32 sub_02013FD0(void *, s32);
 void ov40_0222CED8(void *arg0);
 
 void ov40_0222CE7C(UnkStruct_0208C06C *param0) {
@@ -722,8 +723,8 @@ void ov40_0222CED8(void *arg0) {
     v1 = arg0;
     v0 = 0;
     do {
-        sub_02013FD0(*(void **)((u8 *)v1 + 0x610), **(s32 **)((u8 *)v1 + 0x5FC));
-        sub_02013FD0(*(void **)((u8 *)v1 + 0x548), **(s32 **)((u8 *)v1 + 0x534));
+        sub_02013FD0(*(TextOBJ **)((u8 *)v1 + 0x610), **(const Sprite ***)((u8 *)v1 + 0x5FC));
+        sub_02013FD0(*(TextOBJ **)((u8 *)v1 + 0x548), **(const Sprite ***)((u8 *)v1 + 0x534));
         v0 += 1;
         v1 += 0x28;
     } while (v0 < 5);

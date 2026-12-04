@@ -29,8 +29,6 @@ struct Pokepic;
 struct PokepicManager;
 struct PokepicDrawParam;
 struct PokemonSummary;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 typedef struct BattleFactoryAppCursorSprite BattleFactoryAppCursor;
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);

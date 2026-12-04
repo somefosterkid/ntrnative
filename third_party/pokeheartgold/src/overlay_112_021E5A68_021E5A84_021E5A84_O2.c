@@ -3,7 +3,7 @@
 #include "overlay_112_ir_state.h"
 
 
-extern u8 ov112_021FFA18;
+
 
 s32 ov112_021E5A84(u32 arg0);
 
@@ -14,7 +14,7 @@ s32 ov112_021E5A84(u32 arg0) {
         if (_021FF9E0.unk_2C != 0) {
             return 1;
         }
-        if (ov112_021FFA18 != 0xFC) {
+        if (ov112_021FFA18.cmd != 0xFC) {
             return 1;
         }
         return 0;

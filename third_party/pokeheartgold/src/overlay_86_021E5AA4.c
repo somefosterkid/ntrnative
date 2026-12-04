@@ -14,9 +14,9 @@ struct FrontierRecordsApp;
 u8 ov86_021E5E98(u8);
 
 
-s32 ov86_021E5AA4(OverlayManager *man, s32 *state);
+BOOL ov86_021E5AA4(OverlayManager *man, s32 *state);
 
-s32 ov86_021E5AA4(OverlayManager *man, s32 *state) {
+BOOL ov86_021E5AA4(OverlayManager *man, s32 *state) {
     FrontierRecordsApp *v0;
 
     v0 = OverlayManager_GetData(man);

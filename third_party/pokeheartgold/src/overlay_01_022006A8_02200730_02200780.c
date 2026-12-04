@@ -50,8 +50,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -86,10 +84,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -119,8 +113,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct UnkStruct_ov5_021F600C_t;
 
 struct WiFiList;
-
-typedef struct LocalMapObject MapObject;
 
 
 Billboard *ov01_021F1740(FieldEffectManager *fieldEffMan, u32 id, const VecFx32 *position);
@@ -744,8 +736,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -829,18 +819,13 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
-
-
 typedef struct UnkStruct_ov5_021F600C_t UnkStruct_ov5_021F600C;
 
 typedef struct {
     FieldSystem *fieldSystem;
     FieldEffectManager *unk_04;
     UnkStruct_ov5_021F600C *unk_08;
-    MapObject *unk_0C;
+    LocalMapObject *unk_0C;
 } UnkStruct_ov5_021F6094;
 
 typedef struct {

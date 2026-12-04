@@ -66,8 +66,6 @@ struct FieldWildBattleMetadata;
 
 struct FogManager;
 
-struct G2dRenderer;
-
 struct HoneyTreeShakeList;
 
 struct JournalEntry;
@@ -122,14 +120,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -172,9 +162,6 @@ typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
-
-
-
 SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
 
 enum StandardWindowType {
@@ -182,8 +169,6 @@ enum StandardWindowType {
     STANDARD_WINDOW_FIELD,
     STANDARD_WINDOW_UNDERGROUND,
 };
-
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -795,8 +780,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;

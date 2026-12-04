@@ -5,6 +5,6 @@
 
 void Heap_Free(void *ptr);
 
-void sub_02078E28(void *ptr) {
-    Heap_Free(ptr);
+void WifiStatusData_Free(WifiStatusData *statusData) {
+    Heap_Free(statusData);
 }

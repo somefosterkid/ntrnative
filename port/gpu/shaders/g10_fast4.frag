@@ -1,8 +1,8 @@
 // The fast 3D renderer with 4 samples: one fragment per output pixel (g10_fast4.vert) for its four samples, the 2N grid's points
 // (2x + i, 2y + j), sample i + 2j in attachment i + 2j (pass R's k = 1 texel each, as g10_fast.frag's). The samples inside the
-// triangle (the top-left rule, as the GPU's on the 2N grid), the colour and texture coordinates once at the first sample (pass R
-// shades once per output pixel), g_plot4 on the four samples' state. "#1f": Filter=bilinear (G_FILTER). On Metal (G10_DIRECT, below)
-// the attachments are pass R's own k = 2 layers (RG32UI, g00_raster.frag's r_out) plus one of the state they drop, so there is no
+// triangle (the top-left rule, as the GPU's on the 2N grid), the colour and texture coordinates once at the first sample covered
+// (pass R shades once per output pixel), g_plot4 on the four samples' state. "#1f": Filter=bilinear (G_FILTER). On Metal (G10_DIRECT,
+// below) the attachments are pass R's own k = 2 layers (RG32UI, g00_raster.frag's r_out) plus one of the state they drop, so there is no
 // pack pass; on GL they are the four samples' k = 1 texels of a grid of their own (g10_pack.frag packs them).
 // GL (src/g10_fast_gl.c) as g10_fast.frag's: "+G10_FETCH" the outputs' old values; "+G10_ILOCK" / "+G10_IORDER" the four samples'
 // layers of an image, this main as g10_main inside the ordered part (the end of the file), a discard as a return.
@@ -83,12 +83,22 @@ void main() {
   // edges are not quite one (a vertex of one mid-way along the other's edge, each clipped on its own) it leaves no sample out, and
   // the GPU's rule left single samples empty between them: with the game's edge marking on, each drew a dark mark on its
   // neighbours, dotted black lines along tile edges (Platinum's town, 2026-11-19 fk3). The fan's inner edges (tri edge 0 from
-  // vertex 0 unless the triangle is the first, tri edge 2 back to it unless the last) do not grow
-  int nv = (vF >> 4) & 15, ti = vF >> 8;
+  // vertex 0 unless the triangle is the first, tri edge 2 back to it unless the last) do not grow. An X-major edge by 1 + ex / 2 rows
+  // (ex: its slope, rows a column, > 0 where the edge is its rows' left end): the DS's run on a row ends where the line crosses the
+  // next row, rounded (vcore p16 xmajor_q), so a left end takes samples up to 1 + s / 2 rows past the line and a right end, its last
+  // pixel left out, up to 1 - s / 2. 7/8 left a sample row out at every run's end of a flat edge (gpu_t10 "persp", the Nimbasa
+  // coaster's rails) and grew a steep right end too far (GPU_FAST_GROW0, BWPORT_FAST4_FIX bit 2 off: 7/8, until 2026-11-28). A
+  // polygon drawn whole (edge marking, AA, translucent) ends these rows at the same pixel (vcore p16 edge_run); it draws more only
+  // past right edges that do not grow (an X-major one sloping down to the left, to its previous row's run end; a Y-major one, its
+  // own pixel), which this leaves out
+  int nv = (vF >> 4) & 15, ti = (vF >> 8) & 15;
   vec3 gr = vec3(0.0);
   if (nv > 0) {
-    bvec3 ptl = bvec3(uvec3(greaterThan(ex, vec3(0.0))) | (uvec3(equal(ex, vec3(0.0))) & uvec3(greaterThan(ey, vec3(0.0)))));
-    vec3 amt = mix(vec3(0.984375), vec3(0.875), greaterThan(abs(ey), abs(ex)));
+    // the top or left ones (g10_fast4.vert: grow_poly's rule, vF bits 14-16; in the fragment until 2026-11-28, A's sign alone)
+    bvec3 xm = greaterThan(abs(ey), abs(ex));
+    bvec3 ptl = notEqual(uvec3(vF) & uvec3(0x4000u, 0x8000u, 0x10000u), uvec3(0u));
+    // (a tie, a sample exactly on the run's end, by the DS's slope: src/g10_fast.c moves such an edge's e by 1 / 2048)
+    vec3 amt = mix(vec3(0.984375), (vF & 0x20000) != 0 ? vec3(0.875) : 1.0 + 0.5 * ex, xm);
     gr = mix(vec3(0.0), amt, ptl);
   }
   bool dg0 = ti != 1, dg2 = ti + 2 != nv, sl = (vF & 4) != 0; // sl: a sliver (src/g10_fast.c), the gap between edge ti and the
@@ -106,6 +116,16 @@ void main() {
   if (sl) grown = hit;
   hit |= grown;
   if (all(equal(hit, uvec4(0u)))) G10_DISCARD; // (the attachments keep their values)
+  // the colour and texture coordinates once for the pixel (below): at its first sample the polygon covers (i + 2j: its first covered
+  // row, the first sample on it, as Exact's g_shade, which clamps to the span), a grown one's just inside its nearest edge (AA off's
+  // grown pixel, g10_fast.frag: the texel beyond the edge is not the polygon's). Sample 0's until 2026-11-28 (src/g10_fast.h
+  // GPU_FAST_SHADE0, BWPORT_FAST4_FIX bit 0 off): below a top edge with samples 2 and 3 inside, or right of a left edge with 1 and 3,
+  // sample 0 is outside and its texture coordinates ran past the edge; on an alpha-0 texel there (a texture repeated across the edge)
+  // none of the pixel's samples was drawn, and what lay behind showed: dashed black lines along Whitney's gym ceiling (SoulSilver), in
+  // the texture's period
+  bool sh0 = (vF & 0x1000) != 0;
+  int i0 = sh0 || hit.x != 0u ? 0 : hit.y != 0u ? 1 : hit.z != 0u ? 2 : 3, ig = sh0 ? -1 : i0;
+  vec2 d0 = vec2(g0 + 2 * ivec2(i0 & 1, i0 >> 1));
   uvec4 dep;
   bool wbuf = (uSwap & 2u) != 0u;
   for (int i = 0; i < 4; i++) {
@@ -115,9 +135,12 @@ void main() {
       vec3 e3 = e0 + ex * float(i & 1) + ey * float(i >> 1);
       float e = min(min(e3.x, e3.y), e3.z);
       vec2 en = e == e3.x ? vE0.xy : e == e3.y ? vE1.xy : vE2.xy;
-      vec2 de = d + 2.0 * (abs(en.x) >= abs(en.y) ? vec2(-e / en.x, 0.0) : vec2(0.0, -e / en.y)); // (G: twice the 2N grid)
+      bool mx = abs(en.x) >= abs(en.y);
+      vec2 de = d + 2.0 * (mx ? vec2(-e / en.x, 0.0) : vec2(0.0, -e / en.y)); // (G: twice the 2N grid)
       uint ze = wbuf ? uint(min(1.0 / pl(vIW, de) + 0.5, 16777215.0)) : uint(clamp(pl(vZ, de) + 0.5, 0.0, 16777215.0));
       dep[i] = min(max(dep[i], ze) + 256u, 16777215u);
+      float m = max(1.0 / 64.0 - e, 0.0);
+      if (i == ig) d0 = d + 2.0 * (mx ? vec2(m / en.x, 0.0) : vec2(0.0, m / en.y)); // the shading sample, just inside
     }
   }
   G10_LOAD4;
@@ -131,8 +154,6 @@ void main() {
     bvec4 pass = (attr & (1u << 14)) != 0u ? lessThanEqual(max(dep, D) - min(dep, D), uvec4(0x200u)) : lessThan(dep, D);
     if (!any(bvec4(uvec4(pass) & hit))) G10_DISCARD;
   }
-  // the colour and texture coordinates at the first sample
-  vec2 d0 = vec2(g0);
   float w0 = 1.0 / pl(vIW, d0);
   GPx px;
   px.x = P.x * 2;
@@ -175,6 +196,12 @@ void main() {
   // from Exact in the town and Black's battle captures; the 4 samples cover the gaps, so no black dots either way)
   uvec4 C0 = C, D0 = D, F0 = F, I0 = I;
   g_plot4(C, D, F, I, hit, dep, edge, k, col);
+#ifdef G10_DIRECT
+  // (the packed form has no room for F_SOLID, widescreen's fill flag: F was read without it, so it is compared and kept without it,
+  // else a sample this triangle wrote would differ from its neighbours by it, "alike" and "changed" alike. Fast draws no wide frame:
+  // gpu_bridge.c makes a wide 3D layer with Exact)
+  F &= ~uvec4(F_SOLID);
+#endif
   bvec4 ch = bvec4(uvec4(notEqual(C, C0)) | uvec4(notEqual(D, D0)) | uvec4(notEqual(F & 255u, F0 & 255u)) | uvec4(notEqual(I, I0)));
 #ifdef G10_DIRECT
   // the four packed as g00_raster.frag's r_out (and sample 0's bits 30, edge, and 31, alike, as it and g10_pack.frag set them)

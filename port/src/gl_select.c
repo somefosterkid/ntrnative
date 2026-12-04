@@ -166,7 +166,7 @@ static void Fatal(const char *text) {
     if (getenv("BWPORT_NOPAUSE") == NULL) {   // the .bat's switch for runs nobody watches
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Pokemon Black (bwport)", text, NULL);
     }
-    _Exit(1);   // not exit(): the game's exit() (port/src/boot_exit.c) returns
+    _Exit(1);
 }
 
 #ifdef _WIN32

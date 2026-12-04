@@ -41,8 +41,6 @@ struct BgConfig;
 
 struct ListMenuCursor;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ListMenu;
@@ -54,14 +52,6 @@ struct MsgData;
 struct NARC;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -133,9 +123,7 @@ void *OverlayManager_CreateAndGetData(OverlayManager *appMan, u32 size, enum Hea
 
 void *OverlayManager_GetArgs(OverlayManager *appMan);
 
-
 u32 ov45_0222A53C(const WiFiPlazaSystem *param0);
-
 
 BOOL ov45_0222AADC(const WiFiPlazaProfile *profile);
 

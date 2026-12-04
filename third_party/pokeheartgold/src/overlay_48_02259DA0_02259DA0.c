@@ -2,6 +2,7 @@
 
 #include "bg_window.h"
 #include "system.h"
+#include "overlay_48.h"
 
 typedef struct {
     int unk_00;
@@ -14,7 +15,7 @@ typedef struct {
     Window unk_1C;
 } UnkStruct_ov69_0225DC48;
 
-s32 ov48_02258CE4(s32, s32, s32 *, s32 *, s32 *, s32 *);
+
 
 void ov48_02259DA0(UnkStruct_ov69_0225DC48 *param0);
 

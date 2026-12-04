@@ -5,6 +5,8 @@
 #include "overlay_12_field_battle_dto.h"
 #include "battle_castle_save.h"
 #include "save_frontier.h"
+#include "player_avatar.h"
+#include "unk_02035900.h"
 
 struct BattleCastle;
 struct BattleCastlePersistentSave;
@@ -18,10 +20,9 @@ struct Party;
 struct SaveData;
 BattleCastlePersistentSave *sub_02030E08(SaveData *saveData);
 enum BattleFrontierStatsIndex sub_0205C1F0(u8 challengeType);
-int sub_0205C268(u32 statIndex);
+
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 u16 FrontierSave_GetStat(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex, int hostFriendID);
-BOOL sub_02037030(int cmd, const void *data, int size);
 u16 sub_0203769C(void);
 
 BOOL ov80_0222B5C8(BattleCastle *battleCastle);

@@ -30,8 +30,6 @@ struct Menu;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -53,7 +51,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
 typedef struct Menu Menu;
 
 enum GTSApplicationLoopState {
@@ -65,14 +62,7 @@ enum GTSApplicationLoopState {
     GTS_LOOP_STATE_EXIT
 };
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
 
 enum GTSWFCInitScreenStates {
     GTSWFCINIT_ASK_TO_SETUP_CONNECTION,

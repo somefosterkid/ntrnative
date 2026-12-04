@@ -61,15 +61,11 @@ struct FieldMenuManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -127,14 +123,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -177,7 +165,6 @@ struct WiFiList;
 
 struct Window;
 
-
 typedef u16 charcode_t;
 
 typedef struct ColoredArrow ColoredArrow;
@@ -185,8 +172,6 @@ typedef struct ColoredArrow ColoredArrow;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-
 
 void ListMenuGetCurrentItemArrayId(ListMenu *menu, u16 *outPos);
 
@@ -207,7 +192,6 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -822,8 +806,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -905,9 +887,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 typedef void (*UnkCallback)(void);
 
 enum ButtonMode {
@@ -916,8 +895,6 @@ enum ButtonMode {
     BUTTON_MODE_SWAP_XY = 2,
     BUTTON_MODE_L_IS_A = 3,
 };
-
-
 
 BOOL IsPaletteFadeFinished(void);
 

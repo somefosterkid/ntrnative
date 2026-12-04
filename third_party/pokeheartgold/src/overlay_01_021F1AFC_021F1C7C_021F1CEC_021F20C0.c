@@ -4,9 +4,9 @@
 #include "metatile_behavior.h"
 #include "player_avatar.h"
 
-s32 Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, s32 standingTile, s32 facingTile);
+BOOL Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, s32 standingTile, s32 facingTile);
 
-s32 Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, s32 standingTile, s32 facingTile) {
+BOOL Field_PlayerCanSurfOnTile(PlayerAvatar *fieldPlayerAvatar, s32 standingTile, s32 facingTile) {
     LocalMapObject *object;
 
     object = PlayerAvatar_GetMapObject(fieldPlayerAvatar);

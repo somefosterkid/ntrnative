@@ -7,7 +7,7 @@ void ov112_021E5938(void);
 s32 ov112_021E5900(s32 *, u32);
 
 
-extern void *ov112_021FFA18;
+
 
 s32 ov112_021E5B28(u32 arg0);
 

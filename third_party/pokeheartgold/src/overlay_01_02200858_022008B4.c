@@ -9,21 +9,19 @@
 
 struct FieldEffectManager;
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 typedef struct FieldEffectManager FieldEffectManager;
 
 void *ov01_021F1450(FieldEffectManager *fieldEffMan, u32 id);
 
-FieldEffectManager *ov01_021F146C(const MapObject *mapObject);
+FieldEffectManager *ov01_021F146C(const LocalMapObject *mapObject);
 
 OverworldAnimManager *ov01_021F1620(const FieldEffectManager *fieldEffMan, const OverworldAnimManagerFuncs *funcs, const VecFx32 *initialPos, int userInt, const void *userData, int sysTaskPriority);
 
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 
-int MapObject_GetPriorityPlusValue(const MapObject *mapObj, int priority);
+int MapObject_GetPriorityPlusValue(const LocalMapObject *mapObj, int priority);
 
 extern const OverworldAnimManagerFuncs ov01_02209340;
 
@@ -636,8 +634,8 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-u32 MapObject_GetID(const MapObject *mapObj);
-enum MapHeaderID MapObject_GetMapID(const MapObject *mapObj);
+u32 MapObject_GetID(const LocalMapObject *mapObj);
+enum MapHeaderID MapObject_GetMapID(const LocalMapObject *mapObj);
 int ov01_02200900(OverworldAnimManager *param0, void *param1);
 
 void ov01_02200938(void);
@@ -646,7 +644,7 @@ void ov01_022008B4(PlayerAvatar *playerAvatar) {
     int v0 = 0, v1;
     UnkStruct_021F6218 v2;
     FieldEffectManager *v3;
-    MapObject *v4;
+    LocalMapObject *v4;
     VecFx32 v5 = { 0, 0, 0 };
 
     v4 = PlayerAvatar_GetMapObject(playerAvatar);
@@ -662,7 +660,7 @@ void ov01_022008B4(PlayerAvatar *playerAvatar) {
 
 int ov01_02200900(OverworldAnimManager *param0, void *param1) {
     UnkStruct_021F6264 *v0;
-    MapObject *v1;
+    LocalMapObject *v1;
     const UnkStruct_021F6218 *v2;
 
     v0 = param1;

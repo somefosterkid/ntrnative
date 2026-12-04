@@ -1,6 +1,8 @@
 #include <dwc.h>
 
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
@@ -20,6 +22,8 @@
 #include "overlay_70_gtsapplication_state.h"
 #include "list_menu_items.h"
 #include "field_types_def.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BgConfig;
 
@@ -28,8 +32,6 @@ struct BoxPokemon;
 struct ListMenuCursor;
 
 struct FrontierPokemon;
-
-struct G2dRenderer;
 
 struct GameTime;
 
@@ -54,14 +56,6 @@ struct SaveDataBody;
 struct SaveDataState;
 
 struct SavePageInfo;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -828,38 +822,10 @@ void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dP
 
 void LoadFontPal1(enum GFPalLoadLocation palLocation, u32 palSlotOffset, enum HeapID heapID);
 
-typedef u32 TextColor;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
 } ListMenuCursor;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
 
 enum WifiBattleTowerState {
     BT_STATE_INITIAL_PROMPT = 0,
@@ -959,7 +925,7 @@ typedef struct WifiBattleTowerAppState {
     int textPrinterID;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
+    GF_2DGfxResMan *resourceCollection[4];
     SpriteResource *spriteResource[3][4];
     SpriteResourcesHeader arrowSpriteHeader;
     SpriteResourcesHeader unk_DE8;

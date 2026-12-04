@@ -462,7 +462,8 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--check-map", metavar="MAP")
-    ap.add_argument("--macho-layout", nargs="+", metavar="SRC", help="ld64: print the overlay archive's member order")
+    ap.add_argument("--macho-layout", nargs="+", metavar="SRC", help="ld64: print the overlay archive's member order (@FILE: the"
+                    " sources one a line, as port/meson.build passes them)")
     ap.add_argument("--macho-files", metavar="DIR", help="ld64: write ovlmarkNNN.c and ovltab.c into DIR")
     ap.add_argument("--gnu-tag", help="with --macho-files: GNU ld/lld/PE: the markers go in .<TAG>ovldata / .<TAG>ovlbss (b2, w2)")
     ap.add_argument("--version", default="b_us", help="with --macho-layout/--macho-files: the game (w_us: White's layout)")
@@ -490,7 +491,8 @@ def main():
         a.root = a.root or ROOT
         ovs = overlays(a.version, a.root)
     if a.macho_layout:
-        print("\n".join(macho_layout(ovs, a.macho_layout, a.root)))
+        srcs = [l for s in a.macho_layout for l in (Path(s[1:]).read_text().splitlines() if s.startswith("@") else [s]) if l]
+        print("\n".join(macho_layout(ovs, srcs, a.root)))
         return
     if a.macho_files:
         macho_files(ovs, a.macho_files, a.gnu_tag)

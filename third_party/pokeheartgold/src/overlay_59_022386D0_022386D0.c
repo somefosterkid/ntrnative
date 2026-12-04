@@ -15,9 +15,9 @@ s32 ov59_02238C24(Ov59ApricornApp *);
 
 s32 ov59_02238C40(Ov59ApricornApp *, s32);
 
-void ov59_022386D0(Ov59ApricornApp *arg0, s32 arg1, s32 arg2, s32 arg3);
+void ov59_022386D0(Ov59ApricornApp *arg0);
 
-void ov59_022386D0(Ov59ApricornApp *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void ov59_022386D0(Ov59ApricornApp *arg0) {
     u8 width;
     u8 temp_r0;
     u32 var_r5;

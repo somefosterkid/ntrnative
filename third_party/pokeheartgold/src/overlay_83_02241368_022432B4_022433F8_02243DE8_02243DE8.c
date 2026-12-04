@@ -25,6 +25,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
 #include "overlay_83_battle_castle_opponent_app.h"
+#include "list_menu_2d.h"
 
 struct BattleCastleSelfApp;
 
@@ -45,19 +46,6 @@ enum TextAlignment {
 };
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 void BeginNormalPaletteFade(enum FadeMode mode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 
@@ -88,9 +76,9 @@ void PrintStaticMessage(BattleCastleSelfApp *app, Window *window, int entryID, u
 
 void BattleArcadeGameBoard_SetState(BattleCastleSelfApp *app, int *state, enum BattleCastleAppState nextState);
 
-BOOL ov83_02243DE8(BattleCastleSelfApp *app);
+BOOL ov83_02243DE8(BattleCastleOpponentApp *app);
 
-BOOL ov83_02243DE8(BattleCastleSelfApp *app) {
+BOOL ov83_02243DE8(BattleCastleOpponentApp *app) {
     switch (app->subState) {
     case 0:
         BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, (((0) << 10) | ((0) << 5) | (0)), 6, 1, HEAP_ID_107);

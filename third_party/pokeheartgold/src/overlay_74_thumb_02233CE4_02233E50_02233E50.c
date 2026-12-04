@@ -2,12 +2,12 @@
 
 #include "pm_agb_save.h"
 
-s32 ov74_02233E50(void *arg0);
+u32 ov74_02233E50(CTRDGTaskInfo *taskInfo);
 
-s32 ov74_02233E50(void *arg0) {
+u32 ov74_02233E50(CTRDGTaskInfo *taskInfo) {
     s32 v0;
 
-    if (*(s32 *)((u8 *)arg0 + 8) == 0) {
+    if (taskInfo->result == 0) {
         v0 = ov74_0223D33C.sectorsWritten + 1;
         ov74_0223D33C.sectorsWritten = v0;
         if (v0 >= 0xE) {

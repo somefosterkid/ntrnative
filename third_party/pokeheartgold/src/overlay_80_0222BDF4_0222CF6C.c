@@ -14,6 +14,7 @@
 #include "overlay_80_field_frontier_dto.h"
 #include "frontier/frontier_script_manager.h"
 #include "frontier/frontier_menu_manager.h"
+#include "unk_02034354.h"
 
 struct BattleFrontier;
 struct FieldFrontierDTO;
@@ -29,7 +30,7 @@ typedef struct BattleFrontier BattleFrontier;
 typedef struct Menu Menu;
 typedef struct JournalEntry JournalEntry;
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 void BufferMoveName(MessageFormat *template, u32 idx, u32 type);
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);

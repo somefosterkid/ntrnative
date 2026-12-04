@@ -16,8 +16,6 @@ struct BgConfig;
 
 struct ColoredArrow;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ListMenu;
@@ -27,14 +25,6 @@ struct ListMenuTemplate;
 struct MsgData;
 
 struct NARC;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 

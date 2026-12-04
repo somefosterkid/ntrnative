@@ -17,9 +17,11 @@ s32 ov49_0225A040(void *);
 
 void ov49_0225A0EC(void *);
 
-void ov49_0225A0FC(void *, u32);
+struct UnkStruct_ov70_0225DEE8_t;
+struct String;
+void ov49_0225A0FC(struct UnkStruct_ov70_0225DEE8_t *param0, const struct String *param1);
 
-u32 ov49_0225A30C(void *, u32, u32);
+struct String *ov49_0225A30C(struct UnkStruct_ov70_0225DEE8_t *param0, int param1, u32 param2);
 
 void ov49_0225A37C(void *, u32, u32);
 
@@ -69,8 +71,7 @@ u32 ov49_02262B14(void *param_1, void *param_2) {
         }
 
         ov49_0225A37C(param_2, uVar3, 0);
-        uVar4 = ov49_0225A30C(param_2, 1, uVar4);
-        ov49_0225A0FC(param_2, uVar4);
+        ov49_0225A0FC(param_2, ov49_0225A30C(param_2, 1, uVar4));
         ov49_02262D70(countdown, param_2, uVar3, 0, 0);
         ov49_02262E04(countdown, param_2, 1);
         ov49_0225EF90(param_1);

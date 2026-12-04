@@ -7,9 +7,9 @@ struct UnkStruct_ov70_02263344_t;
 
 typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
 
-s32 ov49_0225A08C(UnkStruct_ov70_0225DEE8 *, const String *);
+void ov49_0225A08C(UnkStruct_ov70_0225DEE8 *, const String *);
 
-String *ov49_0225A30C(UnkStruct_ov70_0225DEE8 *, s32, s32);
+String *ov49_0225A30C(UnkStruct_ov70_0225DEE8 *, int, u32);
 
 s32 ov49_0225EF8C(struct UnkStruct_ov70_02263344_t *, s32);
 

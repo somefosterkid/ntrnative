@@ -257,7 +257,7 @@ u8 *sub_0205F370(LocalMapObject *object, s32 size);
 u8 *sub_0205F394(LocalMapObject *object);
 u8 *sub_0205F398(LocalMapObject *object, s32 size);
 u8 *sub_0205F3BC(LocalMapObject *object);
-u8 *sub_0205F3C0(LocalMapObject *object, s32 size);
+void *sub_0205F3C0(LocalMapObject *object, s32 size);
 u8 *sub_0205F3E4(LocalMapObject *object);
 u8 *sub_0205F3E8(LocalMapObject *object, s32 size);
 u8 *sub_0205F40C(LocalMapObject *object);

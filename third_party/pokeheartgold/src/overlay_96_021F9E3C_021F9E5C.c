@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
 #include "gf_gfx_planes.h"
@@ -16,6 +18,7 @@
 #include "list_menu.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -29,8 +32,6 @@ struct ListMenuCursor;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct GraphicsModes;
 
 struct ListMenu;
@@ -42,14 +43,6 @@ struct MsgData;
 struct NARC;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -67,7 +60,6 @@ struct TouchHitboxController;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov63_0222AE60_t;
 
@@ -83,6 +75,7 @@ struct UnkStruct_ov63_0222D1C0_t;
 
 struct UnkStruct_ov63_0222D848_t;
 
+struct UnkStruct_ov44_0223197C;
 struct UnkStruct_ov65_0222EBE0_t;
 
 struct UnkStruct_ov65_02235130_t;
@@ -113,27 +106,6 @@ void SetBgPriority(u8 bgLayer, u8 priority);
 void BG_ClearCharDataRange(u8 bgId, u32 size, u32 offset, enum HeapID heapID);
 
 void BgClearTilemapBufferAndCommit(BgConfig *bgConfig, u8 bgLayer);
-
-typedef struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
-} UnkStruct_0207E060;
-
-typedef struct {
-    UnkStruct_0207E060 unk_00;
-    UnkStruct_0207E060 unk_24[32];
-} UnkStruct_0207DFAC;
 
 typedef struct UnkStruct_ov65_02235130_t UnkStruct_ov65_02235130;
 
@@ -242,7 +214,7 @@ typedef struct {
 typedef struct {
     SpriteList *unk_00;
     G2dRenderer unk_04;
-    SpriteResourceCollection *unk_190[4];
+    GF_2DGfxResMan *unk_190[4];
     UnkStruct_ov65_022358CC_sub1 unk_1A0;
 } UnkStruct_ov65_022358CC;
 
@@ -277,15 +249,13 @@ struct UnkStruct_ov65_02235130_t {
     UnkStruct_ov63_0222D848 *unk_75C;
 };
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
-
 typedef struct ListMenuCursor ListMenuCursor;
 
 typedef struct ListMenu2D ListMenu2D;
 
 struct UnkStruct_ov65_0222EBE0_t {
     WiFiList *unk_00;
-    UnkStruct_0207DFAC *unk_04;
+    struct UnkStruct_ov44_0223197C *unk_04;
     int unk_08;
     u8 unk_0C[32];
     u8 unk_2C[32];
@@ -309,7 +279,7 @@ struct UnkStruct_ov65_0222EBE0_t {
     void *unk_188;
     SpriteList *unk_18C;
     G2dRenderer unk_190;
-    SpriteResourceCollection *unk_31C[4];
+    GF_2DGfxResMan *unk_31C[4];
     UnkStruct_02012744 *unk_32C;
     Window unk_330;
     Window unk_340;

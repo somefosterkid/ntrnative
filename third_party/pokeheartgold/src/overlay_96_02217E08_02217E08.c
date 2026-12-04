@@ -1,18 +1,19 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_96_ov96_rd_obj.h"
 
-u32 ov96_02217E08(u8 *param_1);
+u32 ov96_02217E08(Ov96RdObj *param_1);
 
-u32 ov96_02217E08(u8 *param_1) {
+u32 ov96_02217E08(Ov96RdObj *param_1) {
     s32 iVar1;
     s32 iVar2;
     u32 uVar2;
 
-    iVar2 = *(s32 *)(param_1 + 0x14);
-    iVar1 = *(s32 *)(param_1 + 0x18);
+    iVar2 = param_1->state;
+    iVar1 = param_1->lastState;
     uVar2 = 0;
-    if (!(((u32)(*(s32 *)(param_1 + 0x60) << 4)) >> 31)) {
+    if (!param_1->f27) {
         return uVar2;
     }
     {

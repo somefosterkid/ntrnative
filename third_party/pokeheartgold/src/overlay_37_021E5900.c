@@ -1,4 +1,7 @@
 #include "global.h"
+#include "sprite.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "overlay_manager.h"
 #include "filesystem_files_def.h"
@@ -7,24 +10,17 @@
 #include "unk_02095EAC.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "unk_02037C94.h"
+#include "unk_020210A0.h"
+#include "unk_02034B0C.h"
+#include "overlay_37.h"
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct JournalEntry;
 
 struct MsgData;
 
 struct NARC;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -106,7 +102,7 @@ struct UnkStruct_02095EAC_t {
     int unk_30;
     SpriteList *unk_34;
     G2dRenderer unk_38;
-    SpriteResourceCollection *unk_1C4[4];
+    GF_2DGfxResMan *unk_1C4[4];
     SpriteResource *unk_1D4[2][4];
     SpriteResourcesHeader unk_1F4;
     SpriteResourcesHeader unk_218;
@@ -157,7 +153,6 @@ struct UnkStruct_02095EAC_t {
 };
 
 void sub_02038C1C(s8 maxNumConnection);
-
 
 u16 sub_0203769C(void);
 
@@ -313,8 +308,6 @@ BOOL Sound_SetSceneAndPlayBGM(u8 scene, u16 bgmID, int unused);
 
 void EnableTouchPad(void);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
-
 enum UnionRoomStatus {
     UR_STATUS_NONE = 0,
     UR_STATUS_DRAWING,
@@ -333,8 +326,6 @@ enum UnionRoomStatus {
 };
 
 void sub_0205A904(enum UnionRoomStatus status);
-
-void sub_020356EC(BOOL param0);
 
 void sub_0208F814(void *param0);
 
@@ -356,9 +347,7 @@ void ov37_021E6244(UnkStruct_02095EAC *param0);
 
 void ov37_021E6418(UnkStruct_02095EAC *param0, OverlayManager *appMan);
 
-int ov37_021E5900(OverlayManager *appMan, BOOL *param1);
-
-int ov37_021E5900(OverlayManager *appMan, BOOL *param1) {
+BOOL ov37_021E5900(OverlayManager *appMan, BOOL *param1) {
     UnkStruct_02095EAC *v0;
     NARC *v1;
 

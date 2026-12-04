@@ -9,10 +9,10 @@
 #include "sprite_system.h"
 #include "sys_task.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
-s32 ov07_0221BFC0(BattleAnimSystem *system);
 
 enum HeapID ov07_0221BFD0(BattleAnimSystem *system);
 

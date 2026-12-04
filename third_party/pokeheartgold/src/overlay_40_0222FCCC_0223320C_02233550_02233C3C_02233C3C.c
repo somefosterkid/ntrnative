@@ -166,7 +166,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchScreenRect *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     CharTransferAllocation unk_1C;
 } UnkStruct_ov62_022307C0_sub1;

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "bg_window.h"
 #include "sprite.h"
@@ -11,8 +13,6 @@ typedef struct System System;
 
 struct DrawingState;
 
-struct G2dRenderer;
-
 struct GameStats;
 
 struct MsgData;
@@ -24,12 +24,6 @@ struct PreviousTouchDataBuffer;
 struct SignatureApp;
 
 struct SignatureTouchDataBuffer;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -63,8 +57,6 @@ struct SysTaskManager {
     SysTask *currentTask;
     SysTask *nextTask;
 };
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 
 typedef struct GameStats GameStats;
 
@@ -109,7 +101,7 @@ typedef struct SignatureApp {
     int printerID;
     SpriteList *spriteList;
     G2dRenderer g2DRenderer;
-    SpriteResourceCollection *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
+    GF_2DGfxResMan *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResource *spriteResources[2][(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResourcesHeader dummyResourcesHeader;
     SpriteResourcesHeader spriteResourcesHeader;

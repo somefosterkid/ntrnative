@@ -22,12 +22,12 @@ SysTask *ov43_0222D228(PalPadDetails *, PalPadShared *, PalPadGfx *);
 
 FS_EXTERN_OVERLAY(OVY_42);
 
-s32 PalPad_Exit(OverlayManager *man, s32 *state);
+BOOL PalPad_Exit(OverlayManager *man, s32 *state);
 
 void ov43_0222A50C(PalPadGfx *gfx);
 void ov43_0222A148(void *param0);
 
-s32 PalPad_Exit(OverlayManager *man, s32 *state) {
+BOOL PalPad_Exit(OverlayManager *man, s32 *state) {
     PalPadWork *work;
 
     work = OverlayManager_GetData(man);

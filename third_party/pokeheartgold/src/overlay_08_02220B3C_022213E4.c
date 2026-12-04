@@ -1,25 +1,20 @@
 #include "global.h"
 
 #include "sprite.h"
+#include "sprite_system.h"
 #include "unk_0208805C.h"
 #include "pokemon_types_def.h"
 #include "overlay_08_battle_party.h"
 
-void ManagedSprite_SetAnim(Sprite *sprite, u32 animID);
+void ov08_022213E4(ManagedSprite *managedSprite, u8 anim);
 
-u16 ManagedSprite_GetActiveAnim(const Sprite *sprite);
-
-void ManagedSprite_SetAnimationFrame(Sprite *sprite, u16 frame);
-
-void ov08_022213E4(Sprite *pSprite, u8 anim);
-
-void ov08_022213E4(Sprite *pSprite, u8 anim) {
-    if (ManagedSprite_GetActiveAnim(pSprite) == anim) {
+void ov08_022213E4(ManagedSprite *managedSprite, u8 anim) {
+    if (ManagedSprite_GetActiveAnim(managedSprite) == anim) {
         return;
     }
 
-    ManagedSprite_SetAnimationFrame(pSprite, 0);
-    ManagedSprite_SetAnim(pSprite, anim);
+    ManagedSprite_SetAnimationFrame(managedSprite, 0);
+    ManagedSprite_SetAnim(managedSprite, anim);
 }
 
 struct Pokemon;

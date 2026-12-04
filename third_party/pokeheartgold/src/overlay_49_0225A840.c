@@ -15,8 +15,6 @@
 #include "overlay_48_unk_struct_ov69_0225_d35_c.h"
 
 struct G3DPipelineBuffers;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
 void ov49_0225A840(UnkStruct_ov69_0225D35C *param0);

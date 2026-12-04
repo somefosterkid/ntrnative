@@ -5,10 +5,11 @@ struct EvolutionData;
 #include "sys_task_api.h"
 #include "unk_02026E30.h"
 #include "evolution_data.h"
+#include "unk_020773AC.h"
 
 s32 sub_02075E14(void *);
 
-s32 sub_020774E0(void);
+
 
 void sub_02075D08(SysTask *task, void *param);
 

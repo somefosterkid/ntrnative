@@ -1,13 +1,10 @@
 #include "global.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-void ClearWindowTilemapAndCopyToVram(MapObject *mapObj);
-void RemoveWindow(MapObject *param0);
+#include "bg_window.h"
 
-void ov95_021E5D34(MapObject *mapObj);
+void ov95_021E5D34(Window *window);
 
-void ov95_021E5D34(MapObject *mapObj) {
-    ClearWindowTilemapAndCopyToVram(mapObj);
-    RemoveWindow(mapObj);
+void ov95_021E5D34(Window *window) {
+    ClearWindowTilemapAndCopyToVram(window);
+    RemoveWindow(window);
 }

@@ -23,7 +23,7 @@ void sub_02094400(UnkStruct_020932E0 *arg0) {
         if (arg0->unk_4648(arg0->unk_463C, arg0->unk_F, i, &data) != 0) {
             arg0->unk_198[i].unk_4 = data;
             sub_02094C08(&data, arg0->unk_8D4, i, arg0->unk_198[i].unk_0, buf, narc, 0x40);
-            if (data.unk_8 != 0) {
+            if (data.isEgg != 0) {
                 Sprite_SetOamMode(arg0->unk_198[i].unk_0, GX_OAM_MODE_XLU);
             } else {
                 Sprite_SetOamMode(arg0->unk_198[i].unk_0, GX_OAM_MODE_NORMAL);

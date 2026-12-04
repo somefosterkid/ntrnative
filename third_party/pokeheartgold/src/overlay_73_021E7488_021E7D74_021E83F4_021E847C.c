@@ -1,6 +1,7 @@
 #include <dwc.h>
 
 #include "global.h"
+#include "unk_0200A090.h"
 #include "sprite_resources_header.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "pm_string.h"
@@ -15,8 +16,6 @@ struct BoxPokemon;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -24,14 +23,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -63,7 +54,6 @@ struct WorldExchangeTrainer;
 
 struct WorldExchangeTrainerError;
 
-
 typedef u16 charcode_t;
 
 enum TaskState {
@@ -74,8 +64,6 @@ enum TaskState {
 void ObjCharTransfer_Destroy(void);
 
 void OamManager_Free(void);
-
-BOOL SpriteList_Delete(SpriteList *collection);
 
 typedef struct Menu Menu;
 

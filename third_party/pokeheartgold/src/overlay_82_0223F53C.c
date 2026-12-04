@@ -18,7 +18,6 @@
 #include "overlay_82_battle_hall_app.h"
 #include "message_printer.h"
 
-
 struct OverlayManager;
 struct BattleHallAppSprite;
 struct MessagePrinter;
@@ -26,8 +25,6 @@ struct Menu;
 struct ListMenu2DTemplate;
 struct MsgData;
 struct PokemonSummary;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 typedef struct BattleHallAppSprite BattleHallAppSprite;
 typedef struct Menu Menu;

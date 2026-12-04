@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -160,61 +160,60 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
-void sub_02062958(MapObject *mapObj, int dir, fx32 distance, s16 duration, u16 param4, s16 param5, u16 param6);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
+void sub_02062958(LocalMapObject *mapObj, int dir, fx32 distance, s16 duration, u16 param4, s16 param5, u16 param6);
 enum {
     JUMP_HEIGHT_HIGH,
     JUMP_HEIGHT_LOW,
     JUMP_HEIGHT_NORMAL,
 };
 
-BOOL MapObjectMovementCmd052_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd053_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd054_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd055_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd056_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd057_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd058_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd059_Step0(MapObject *mapObj);
+BOOL MapObjectMovementCmd052_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd053_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd054_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd055_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd056_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd057_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd058_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd059_Step0(LocalMapObject *mapObj);
 
-BOOL MapObjectMovementCmd052_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd052_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 0, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 8, 3, JUMP_HEIGHT_HIGH, 0x200);
     return 1;
 }
 
-BOOL MapObjectMovementCmd053_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd053_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 1, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 8, 3, JUMP_HEIGHT_HIGH, 0x200);
     return 1;
 }
 
-BOOL MapObjectMovementCmd054_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd054_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 2, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 8, 3, JUMP_HEIGHT_HIGH, 0x200);
     return 1;
 }
 
-BOOL MapObjectMovementCmd055_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd055_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 3, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 8, 3, JUMP_HEIGHT_HIGH, 0x200);
     return 1;
 }
 
-BOOL MapObjectMovementCmd056_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd056_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 0, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 8 * 2, 3, JUMP_HEIGHT_HIGH, 0x100);
     return 1;
 }
 
-BOOL MapObjectMovementCmd057_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd057_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 1, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 16, 3, JUMP_HEIGHT_HIGH, 0x100);
     return 1;
 }
 
-BOOL MapObjectMovementCmd058_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd058_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 2, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 16, 3, JUMP_HEIGHT_HIGH, 0x100);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd059_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd059_Step0(LocalMapObject *mapObj) {
     sub_02062958(mapObj, 3, ((fx32)(((2) > 0) ? ((2) * (1 << 12) + 0.5f) : ((2) * (1 << 12) - 0.5f))), 16, 3, JUMP_HEIGHT_HIGH, 0x100);
     return 1;
 }

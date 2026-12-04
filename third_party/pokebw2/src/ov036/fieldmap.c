@@ -1327,6 +1327,10 @@ void FieldRenderPhase1_Fieldmap(Field *field) {
     FieldG3D_RenderFieldmap(field->g3DMapper, field->g3dCamera, 0);
 }
 
+#ifdef SDK_PORT
+void FieldG3DMapper_PortDrawRing(FieldG3DMapper *mapper, G3DCamera *camera, G3DLight *lights, const MtxFx44 *saved);
+#endif
+
 void FieldRenderPhase2_Fieldmap(Field *field) {
     MtxFx44 saved;
     MtxFx44 mtx;
@@ -1362,6 +1366,10 @@ void FieldRenderPhase2_Fieldmap(Field *field) {
     FieldExpObj_Draw(field->expObjSystem);
     FieldParticle_DrawAndUpdateAll();
     Fld3DCi_Draw(field->g3dCi);
+#ifdef SDK_PORT
+    // widescreen: field_g3d_mapper.c's side blocks, last (a full polygon RAM drops them, nothing else)
+    FieldG3DMapper_PortDrawRing(field->g3DMapper, field->g3dCamera, field->g3dLights, &saved);
+#endif
 }
 
 void FieldRenderPhase2_FieldEffect(Field *field) {
@@ -1379,8 +1387,17 @@ u32 Field_GetRenderMode(Field *field) {
     return field->renderMode;
 }
 
+#ifdef SDK_PORT
+void SIM_SetWideMirror(int on);
+#endif
+
 void Field_SetRenderMode(Field *field, u32 mode) {
     field->renderMode = mode;
+#ifdef SDK_PORT
+    // bw-port (widescreen, docs/widescreen.md): render mode 2 is the encounter effects' (the captured 4:3 picture drawn on
+    // models): the top screen's sides mirror the DS's 256 for them instead of staying black
+    SIM_SetWideMirror(mode == 2);
+#endif
 }
 
 Fld3DCi *Field_Get3DCi(Field *field) {

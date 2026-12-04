@@ -25,8 +25,6 @@ struct GameStats;
 struct JournalEntry;
 struct Menu;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_0205C22C_t;

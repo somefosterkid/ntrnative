@@ -11,7 +11,7 @@
 #include "overlay_07_ball_rotation.h"
 #include "overlay_12_sprite_to_oamdata.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleMonOBJData;
 
@@ -19,40 +19,6 @@ struct PokemonSprite;
 
 struct PokemonSpriteTransforms;
 
-typedef struct HealthBox {
-    u8 state;
-    ManagedSprite *mainSprite;
-    ManagedSprite *arrowSprite;
-    BattleSystem *battleSys;
-    SysTask *task_10;
-    Window unused_14;
-    u8 battler;
-    u8 type;
-    u8 selectedPartySlot;
-    u8 numSafariBalls;
-    s32 curHP;
-    s32 maxHP;
-    s32 damage;
-    s32 hpTemp;
-    s32 curExp;
-    s32 maxExp;
-    s32 expReward;
-    s32 expTemp;
-    u8 level;
-    u8 gender;
-    u8 status;
-    u8 caughtSpecies;
-    u8 command;
-    u8 delay;
-    u8 expSoundTimer;
-    u8 scrollDirection : 1;
-    u8 doneScrolling : 1;
-    u8 unused_4F_2 : 1;
-    u8 numberMode : 1;
-    u8 padding : 4;
-    SysTask *bobbingAnimTask;
-    u16 degrees;
-} HealthBox;
 
 typedef struct PokemonSprite PokemonSprite;
 

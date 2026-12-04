@@ -302,10 +302,6 @@ extern const u16 ov80_0223B628[63][2];
 
 FrontierTrainerBase *sub_0204B7D0(FrontierOpponent *trainer, u16 trainerID, enum HeapID heapID);
 
-BOOL FrontierFieldSystem_0204BA04(BattleTower *battleTower, FrontierOpponent *partner, u16 partnerBattleTowerID, int partysize, u16 *playersSpecies, u16 *playersItems, BattleTowerPartnerData *trainer, enum HeapID heapID);
-
-void FrontierFieldSystem_GenerateAllyFrontierMons(BattleTower *battleTower, FrontierOpponent *partner, u16 partnerBattleTowerID, BOOL useDefaultItems, const BattleTowerPartnerData *partnerSavedData, enum HeapID heapID);
-
 void *BattleTower_GetTrainerBase(u16 trainerID, enum HeapID heapID);
 
 u16 ov80_0222A30C(u8 trainerClass);

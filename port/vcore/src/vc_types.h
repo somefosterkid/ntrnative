@@ -195,6 +195,8 @@ enum {
   VC_F3_TRANS = 4,     /* a translucent polygon wrote the colour */
   VC_F3_STENCIL = 8,   /* the shadow volume mask (shadow polygons ID 0) */
   VC_F3_WRITTEN = 16,  /* a polygon wrote the pixel (not the clear image) */
+  VC_F3_SOLID = 64,    /* an opaque pixel (alpha 31) was written there: the clear colour no longer shows (widescreen's fill,
+                          p21_scale.c fill_solid; port/gpu's F_SOLID). 32 is port/gpu's F_GROWN */
 };
 typedef struct VC_Frame3D {
   u32 color[VC_H][VC_W];  /* RGB6 | alpha << 24 */

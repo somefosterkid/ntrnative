@@ -1,8 +1,9 @@
 #include "global.h"
 
 #include "comm_server_client.h"
+#include "unk_02034B0C.h"
 
-void sub_020356EC(BOOL param0);
+
 
 void sub_020356EC(BOOL param0) {
     if (_021D4134.sCommServerClient) {

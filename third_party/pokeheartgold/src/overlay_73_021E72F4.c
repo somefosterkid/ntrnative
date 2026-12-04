@@ -2,9 +2,10 @@
 
 #include "math_util.h"
 #include "player_data.h"
+#include "unk_02034354.h"
 
 struct PlayerProfile;
-PlayerProfile *sub_02034818(int netId);
+
 
 void ov73_021E72F4(u16 *param0);
 int ov73_021E7340(void);

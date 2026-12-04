@@ -16,6 +16,7 @@
 #include "game_stats.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_02034354.h"
 
 struct GameStats;
 
@@ -24,10 +25,6 @@ struct JournalEntry;
 struct ListMenu2D;
 
 struct MsgData;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct MessageFormat;
 
@@ -44,8 +41,6 @@ typedef struct JournalEntry JournalEntry;
 typedef struct ListMenu2D ListMenu2D;
 
 void Clear2dMenuWindowAndDelete(ListMenu2D *menu, u32 heapID);
-
-PlayerProfile *sub_02034818(int netId);
 
 u16 sub_0203769C(void);
 

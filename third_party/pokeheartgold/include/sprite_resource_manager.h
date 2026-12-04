@@ -13,7 +13,7 @@ struct NNSG2dRenderSurface;
 struct NNSG2dRndCore2DMtxCache;
 struct NNSG2dRndCoreSurface;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteResourceList;
 struct SpriteResourcesHeaderList;
 
@@ -21,7 +21,7 @@ typedef struct SpriteResourceManager {
     struct SpriteList *spriteList;
     G2dRenderer renderer;
     struct SpriteResourcesHeaderList *resourceHeaderList;
-    struct SpriteResourceCollection *resourceCollections[6];
+    struct GF_2DGfxResMan *resourceCollections[6];
     struct SpriteResourceList *resourceLists[6];
     u16 resourceTypeCount;
     u16 heapID;

@@ -17,6 +17,7 @@
 #include "unk_02014DA0.h"
 #include "particle_system.h"
 #include "frontier_graphics.h"
+#include "overlay_80_unk_struct_ov104_0223_c634.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 
 typedef struct BattleFrontier BattleFrontier;
@@ -27,7 +28,6 @@ typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 
 typedef struct UnkStruct_ov63_0222D1C0_t UnkStruct_ov63_0222D1C0;
 
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
@@ -38,73 +38,27 @@ struct FrontierParticleSystem {
     u16 heapID;
 };
 
-typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
-
-typedef struct {
-    ManagedSprite *unk_00[8];
-    u16 unk_20[8];
-    u32 unk_30;
-    u16 unk_34[8];
-} UnkStruct_ov104_0223D3B0_1;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
-
 void ov80_02239914(BattleFrontier *, s32, UnkStruct_ov42_02228110 *, UnkStruct_ov42_0222903C *, UnkStruct_ov104_0223D570 *);
 
-void *sub_02096868(BattleFrontier *);
+UnkStruct_ov104_0223C634 *sub_02096868(BattleFrontier *frontier);
 
 UnkStruct_ov63_0222BEC0 *ov80_02239510(FrontierGraphics *param0, UnkStruct_ov104_0223D570 *param1, s32 param2);
 
 UnkStruct_ov63_0222BEC0 *ov80_02239510(FrontierGraphics *param0, UnkStruct_ov104_0223D570 *param1, s32 param2) {
-    s32 *piVar1;
+    UnkStruct_ov104_0223C634 *slot;
     UnkStruct_ov42_02228110 *arg1;
     UnkStruct_ov42_0222903C *arg0;
     UnkStruct_ov42_02122667 UStack_20;
 
-    piVar1 = (s32 *)sub_02096868(param0->frontier);
+    slot = sub_02096868(param0->frontier);
     if (param2 == -1) {
         param2 = 0;
         do {
-            if (*piVar1 == 0) {
+            if (slot->unk_00 == NULL) {
                 break;
             }
             param2 = param2 + 1;
-            piVar1 = piVar1 + 0xf;
+            slot++;
         } while (param2 < 0x20);
         if (param2 == 0x20) {
             GF_AssertFail();

@@ -33,6 +33,15 @@ game is decompiled.
   or speed up only the parts you choose: walking, running, Surf, text, battles, transitions and saving.
 - **Picture**: resolution 1x to 8x, antialiasing, frame rate 60, 120, your monitor's or unlimited, and Smooth motion
   (in-between frames drawn from the game's own 3D, not blended).
+- **Screen layouts**: the two screens stacked like a real DS (the default), the top screen alone as big as the window
+  allows, or a big top screen with the small touch screen in its lower right corner (wide windows and phones held sideways;
+  an upright phone shows them stacked). On the desktop press F2 to go to the next layout and F3 to swap the screens
+  (also in the Display settings; the choice is kept). On a phone, pick it under Settings > Screen. With the top screen
+  alone there is no touch screen: press F2 again (or change the setting) to bring it back.
+- **Widescreen** (off by default; Display > Widescreen, `Widescreen=` in sim_config.ini, Settings > Screen on a phone): the top
+  screen is drawn 16:9, 16:10, 21:9 or as wide as the window allows, with more of the 3D world at the sides (the field and the
+  battle) and the touch screen unchanged under it. Checked on Black and White (the field map keeps about 19:9 loaded, wider
+  gets bars); the other games have not been looked at yet. It works with every screen layout; the GPU renderer draws it through vcore.
 - **Sound**: Enhanced (the default) smooths the DS's samples for cleaner, higher-fidelity audio; DS mode is the
   original output, bit for bit.
 

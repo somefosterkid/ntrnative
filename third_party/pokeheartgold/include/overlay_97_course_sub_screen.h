@@ -10,6 +10,26 @@
 #include "bg_window.h"
 #include "g2d_renderer.h"
 
+// Ov97CourseCardRow: one stat row of the card, filled by ov97_0221EDE4 through sub_0208B85C.
+typedef struct Ov97CourseCardRow {
+    s8 value;          // 0x00
+    u8 data[7];        // 0x01
+} Ov97CourseCardRow;
+
+// Ov97CourseCard: 0x50-byte card ov97_0221EC14 builds for ov97_0221EFD0 (state 2 = draw).
+typedef struct Ov97CourseCard {
+    u32 personality;   // 0x00
+    u16 species;       // 0x04
+    u8 shiny;          // 0x06
+    s8 form;           // 0x07
+    u8 gender;         // 0x08
+    u8 state;          // 0x09
+    u16 name[11];      // 0x0A
+    s8 flags[5];       // 0x20
+    u8 pad_25[3];      // 0x25
+    Ov97CourseCardRow rows[5]; // 0x28
+} Ov97CourseCard;
+
 struct GF_2DGfxResMan;
 struct MessageFormat;
 struct MsgData;
@@ -55,6 +75,7 @@ typedef struct Ov97CourseSubScreen {
 } Ov97CourseSubScreen;
 
 #if !defined(SDK_PORT) && !defined(NONMATCHING)
+typedef char Ov97CourseCard_size_is_0x50[(sizeof(Ov97CourseCard) == 0x50) ? 1 : -1];
 typedef char Ov97CourseSubScreenSprites_size_is_0x284[(sizeof(Ov97CourseSubScreenSprites) == 0x284) ? 1 : -1];
 typedef char Ov97CourseSubScreen_size_is_0x2FC[(sizeof(Ov97CourseSubScreen) == 0x2FC) ? 1 : -1];
 #endif

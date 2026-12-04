@@ -7,7 +7,7 @@
 #include "sys_task.h"
 #include "gf_3d_loader.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
@@ -23,7 +23,6 @@ struct TextureResourceManager;
 
 struct UnkStruct_ov5_021ED0A4_t;
 
-typedef struct MapObject MapObject;
 
 typedef struct MapObjectManager MapObjectManager;
 

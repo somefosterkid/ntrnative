@@ -30,6 +30,7 @@
 #include "frontier/frontier_menu_manager.h"
 #include "overlay_80_unk_struct_ov104_0223f174.h"
 #include "sprite_system.h"
+#include "screen_fade.h"
 
 struct BattleFrontier;
 struct BgConfig;
@@ -40,7 +41,6 @@ struct FrontierMenuManager;
 struct FrontierParticleSystem;
 struct FrontierScriptContext;
 struct FrontierScriptManager;
-struct G2dRenderer;
 struct G3DPipelineBuffers;
 struct JournalEntry;
 struct ListMenu2D;
@@ -48,21 +48,11 @@ struct MsgData;
 struct PaletteData;
 struct SelectedPaletteData;
 struct ParticleSystem;
-struct SPLAlphaAnim;
-struct SPLBehavior;
-struct SPLChildResource;
-struct SPLColorAnim;
 struct SPLEmitter;
-struct SPLEmitterState;
 struct SPLParticle;
-struct SPLResourceHeader;
-struct SPLScaleAnim;
-struct SPLTexAnim;
 struct SaveData;
 struct ScreenScrollManager;
-struct SpriteList;
 struct SpriteManager;
-struct SpriteResourceCollection;
 struct GF_2DGfxResObjList;
 struct GF_2DGfxResHeader;
 struct SpriteResourcesHeader;
@@ -73,18 +63,16 @@ struct MessageFormat;
 struct SysTask;
 struct UnkStruct_ov104_0223EBD0_t;
 struct UnkStruct_ov104_0223F174_t;
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 struct SaveVarsFlags;
 struct Window;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct ListMenu2D ListMenu2D;
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 typedef struct JournalEntry JournalEntry;
 u16 FrontierScriptContext_ReadHalfWord(FrontierScriptContext *ctx);
 SaveVarsFlags *Save_VarsFlags_Get(SaveData *saveData);
 u16 *Save_VarsFlags_GetVarAddr(SaveVarsFlags *varsFlags, u16 varID);
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 typedef struct UnkStruct_ov104_0223EBD0_t UnkStruct_ov104_0223EBD0;
 typedef struct {
@@ -93,61 +81,6 @@ typedef struct {
     u32 unk_08;
 } UnkStruct_ov104_0223F094;
 void ov80_0223AC24(int param0, u32 param1, u32 param2, BOOL *param3, u32 param4);
-enum FadeType {
-    FADE_TYPE_BRIGHTNESS_OUT = 0,
-    FADE_TYPE_BRIGHTNESS_IN = 1,
-    FADE_TYPE_DOWNWARD_OUT = 2,
-    FADE_TYPE_DOWNWARD_IN = 3,
-    FADE_TYPE_UPWARD_OUT = 4,
-    FADE_TYPE_UNK_5 = 5,
-    FADE_TYPE_UNK_6 = 6,
-    FADE_TYPE_UNK_7 = 7,
-    FADE_TYPE_UNK_8 = 8,
-    FADE_TYPE_UNK_9 = 9,
-    FADE_TYPE_UNK_10 = 10,
-    FADE_TYPE_UNK_11 = 11,
-    FADE_TYPE_UNK_12 = 12,
-    FADE_TYPE_UNK_13 = 13,
-    FADE_TYPE_UNK_14 = 14,
-    FADE_TYPE_UNK_15 = 15,
-    FADE_TYPE_CIRCLE_OUT = 16,
-    FADE_TYPE_CIRCLE_IN = 17,
-    FADE_TYPE_TOP_HALF_CIRCLE_OUT = 18,
-    FADE_TYPE_TOP_HALF_CIRCLE_IN = 19,
-    FADE_TYPE_UNK_20 = 20,
-    FADE_TYPE_UNK_21 = 21,
-    FADE_TYPE_UNK_22 = 22,
-    FADE_TYPE_UNK_23 = 23,
-    FADE_TYPE_UNK_24 = 24,
-    FADE_TYPE_UNK_25 = 25,
-    FADE_TYPE_UNK_26 = 26,
-    FADE_TYPE_UNK_27 = 27,
-    FADE_TYPE_UNK_28 = 28,
-    FADE_TYPE_UNK_29 = 29,
-    FADE_TYPE_UNK_30 = 30,
-    FADE_TYPE_UNK_31 = 31,
-    FADE_TYPE_UNK_32 = 32,
-    FADE_TYPE_UNK_33 = 33,
-    FADE_TYPE_UNK_34 = 34,
-    FADE_TYPE_UNK_35 = 35,
-    FADE_TYPE_UNK_36 = 36,
-    FADE_TYPE_UNK_37 = 37,
-    FADE_TYPE_UNK_38 = 38,
-    FADE_TYPE_UNK_39 = 39,
-    FADE_TYPE_CLAMP_OUT = 40,
-    FADE_TYPE_CLAMP_IN = 41,
-    FADE_TYPE_MAX = 42,
-};
-enum FadeMode {
-    FADE_BOTH_SCREENS = 0,
-    FADE_MAIN_THEN_SUB,
-    FADE_SUB_THEN_MAIN,
-    FADE_MAIN_ONLY,
-    FADE_SUB_ONLY,
-};
-void BeginNormalPaletteFade(enum FadeMode mode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
-BOOL IsPaletteFadeFinished(void);
-void ResetVisibleHardwareWindows(enum GFScreen screen);
 typedef struct {
     s16 unk_00;
     s16 unk_02;
@@ -203,208 +136,6 @@ typedef struct CameraPositionHistory {
     BOOL delayZ;
     VecFx32 *positions;
 } CameraPositionHistory;
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 typedef struct FrontierParticleSystem {
     ParticleSystem *particleSys[8];
     u16 heapID;
@@ -418,7 +149,6 @@ UnkStruct_ov104_0223EBD0 *ov80_0223AF30(enum HeapID heapID);
 void ov80_0223AF60(UnkStruct_ov104_0223EBD0 *param0);
 void ov80_0223AF80(UnkStruct_ov104_0223EBD0 *param0, u8 param1, u8 param2, Window *param3, u8 param4);
 BOOL ov80_0223AFC4(UnkStruct_ov104_0223EBD0 *param0);
-void sub_0200FBF4(enum GFScreen screen, u16 color);
 BOOL ov80_0222D390(UnkStruct_ov104_02231148 *param0);
 BOOL ov80_0223B1D4(UnkStruct_ov104_0223EBD0 *param0);
 
@@ -461,8 +191,8 @@ BOOL ov80_0222D390(UnkStruct_ov104_02231148 *param0) {
             break;
         }
 
-        ResetVisibleHardwareWindows(SCREEN_MAIN);
-        ResetVisibleHardwareWindows(SCREEN_SUB);
+        ResetVisibleHardwareWindows(PM_LCD_TOP);
+        ResetVisibleHardwareWindows(PM_LCD_BOTTOM);
         BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_UNK_32, FADE_TYPE_UNK_32, (((0) << 10) | ((0) << 5) | (0)), 12, 1, HEAP_ID_FIELD2);
         param0->unk_04++;
         break;
@@ -518,8 +248,8 @@ BOOL ov80_0222D404(UnkStruct_ov104_02231148 *param0) {
             RemoveWindow(param0->unk_28);
             WindowArray_Delete(param0->unk_28, 1);
 
-            sub_0200FBF4(SCREEN_MAIN, (((0) << 10) | ((0) << 5) | (0)));
-            sub_0200FBF4(SCREEN_SUB, (((0) << 10) | ((0) << 5) | (0)));
+            sub_0200FBF4(PM_LCD_TOP, (((0) << 10) | ((0) << 5) | (0)));
+            sub_0200FBF4(PM_LCD_BOTTOM, (((0) << 10) | ((0) << 5) | (0)));
 
             BG_ClearCharDataRange(GF_BG_LYR_MAIN_1, 32, 0, HEAP_ID_FIELD2);
             BgClearTilemapBufferAndCommit(param0->unk_00->bgConfig, 1);
@@ -574,8 +304,8 @@ BOOL ov80_0222D520(UnkStruct_ov104_02231148 *param0) {
             RemoveWindow(param0->unk_28);
             WindowArray_Delete(param0->unk_28, 1);
 
-            sub_0200FBF4(SCREEN_MAIN, (((0) << 10) | ((0) << 5) | (0)));
-            sub_0200FBF4(SCREEN_SUB, (((0) << 10) | ((0) << 5) | (0)));
+            sub_0200FBF4(PM_LCD_TOP, (((0) << 10) | ((0) << 5) | (0)));
+            sub_0200FBF4(PM_LCD_BOTTOM, (((0) << 10) | ((0) << 5) | (0)));
 
             BG_ClearCharDataRange(GF_BG_LYR_MAIN_1, 32, 0, HEAP_ID_FIELD2);
             BgClearTilemapBufferAndCommit(param0->unk_00->bgConfig, 1);

@@ -7,8 +7,9 @@
 #include "overlay_99_obj99.h"
 #include "overlay_98_ov98text_sys.h"
 #include "player_data.h"
+#include "overlay_98.h"
 
-s32 ov98_0221EF80(s32 param_1);
+
 
 u8 ov99_021E7068(const PokeathlonCourseSummary *);
 u8 ov99_021E7078(const PokeathlonCourseSummary *);

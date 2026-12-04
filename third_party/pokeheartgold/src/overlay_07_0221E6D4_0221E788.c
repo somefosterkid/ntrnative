@@ -16,6 +16,7 @@
 #include "overlay_07_battle_anim_context.h"
 #include "overlay_07_battle_bg_anim.h"
 #include "overlay_07_battle_anim_tracking.h"
+#include "gf_gfx_loader.h"
 
 struct BattleAnimContext;
 
@@ -92,7 +93,7 @@ u32 BattleAnimUtil_MakeBgOffsetValue(u16 x, u16 y);
 
 void *ov07_02222D90(int bgID);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

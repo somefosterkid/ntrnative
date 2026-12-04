@@ -49,8 +49,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -65,7 +63,6 @@ struct MapHeaderData;
 
 struct MapLoadMode;
 
-struct MapObject;
 
 struct MapObjectManager;
 
@@ -84,10 +81,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct StringList;
 
@@ -116,8 +109,6 @@ struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 
 struct WiFiList;
-
-typedef struct MapObject MapObject;
 
 
 enum MapHeaderID {
@@ -784,8 +775,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -863,13 +852,13 @@ typedef struct FieldWildBattleMetadata {
 
 
 
-MapObject *MapObjectManager_GetFirstObjectWithXAndZ(const MapObjectManager *mapObjMan, int x, int z, int param3);
+LocalMapObject *MapObjectManager_GetFirstObjectWithXAndZ(const MapObjectManager *mapObjMan, int x, int z, int param3);
 
 int _GetCoordsOfFacingTile(FieldSystem *fieldSystem, int *x, int *z);
 
-void FieldSystem_GetFacingObject(FieldSystem *fieldSystem, MapObject **param1);
+void FieldSystem_GetFacingObject(FieldSystem *fieldSystem, LocalMapObject **param1);
 
-void FieldSystem_GetFacingObject(FieldSystem *fieldSystem, MapObject **param1) {
+void FieldSystem_GetFacingObject(FieldSystem *fieldSystem, LocalMapObject **param1) {
     int v0, v1;
     int v2;
     u8 v3;

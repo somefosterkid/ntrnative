@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -36,6 +38,7 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -67,15 +70,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -130,14 +129,6 @@ struct RadarChain;
 struct SaveData;
 
 struct Signpost;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -205,9 +196,6 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
-
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -216,7 +204,6 @@ typedef struct {
     int unk_10;
     int unk_14;
 } UnkStruct_02095E80_sub1;
-
 
 void Heap_Free(void *ptr);
 
@@ -282,7 +269,7 @@ struct TradeRoom {
     String *itemLabelStr;
     SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
+    GF_2DGfxResMan *spriteResourceCollections[4];
     SpriteResource *spriteResources[2][4];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -962,9 +949,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
-
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
 typedef struct FogManager FogManager;
@@ -1021,9 +1005,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

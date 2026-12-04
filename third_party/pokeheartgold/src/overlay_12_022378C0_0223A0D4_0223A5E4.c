@@ -5,7 +5,7 @@
 #include "overlay_12_022378C0.h"
 #include "overlay_manager.h"
 
-s32 ov12_0223A5E4(OverlayManager *man) {
+BOOL ov12_0223A5E4(OverlayManager *man) {
     s32 i;
     BattleSetup *setup;
     TrainerIntroData *intro;

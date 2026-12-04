@@ -6,9 +6,9 @@
 #include "overlay_27_ov27task_data.h"
 #include "sys_task.h"
 
-s32 ov01_021F6B10(FieldSystem *fieldSystem);
+BOOL ov01_021F6B10(FieldSystem *fieldSystem);
 
-s32 ov01_021F6B10(FieldSystem *fieldSystem) {
+BOOL ov01_021F6B10(FieldSystem *fieldSystem) {
     SubAppTaskData *data = SysTask_GetData(fieldSystem->unk_D8);
     return data->state;
 }

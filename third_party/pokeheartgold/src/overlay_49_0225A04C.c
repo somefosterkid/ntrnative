@@ -19,8 +19,6 @@
 
 struct G3DPipelineBuffers;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TouchHitboxController;

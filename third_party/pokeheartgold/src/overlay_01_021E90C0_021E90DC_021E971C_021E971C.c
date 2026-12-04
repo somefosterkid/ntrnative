@@ -37,6 +37,15 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "screen_fade.h"
+#include "overlay_80_battle_tower.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "overlay_01_021EA6C4.h"
+#include "list_menu_2d.h"
+#include "task.h"
+#include "game_stats.h"
+#include "overlay_01_021F1348.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
 
 struct OverlayManager;
 
@@ -127,8 +136,6 @@ struct FrontierOpponent;
 struct FrontierPokemon;
 
 struct FrontierTrainer;
-
-struct G2dRenderer;
 
 struct GameStats;
 
@@ -260,14 +267,6 @@ struct SavePageInfo;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -333,19 +332,6 @@ struct Window;
 typedef struct UnkStruct_ov5_021D432C_t UnkStruct_ov5_021D432C;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef BOOL (*TaskFunc)(TaskManager *);
-
-struct TaskManager {
-    TaskManager *prev;
-    TaskFunc func;
-    int state;
-    void *env;
-    int dummy10;
-    void *dummy14;
-    FieldSystem *fieldSys;
-    int *dummy1C;
-};
 
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
@@ -506,7 +492,6 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-
 
 enum BattleBackground {
     BACKGROUND_PLAIN = 0,
@@ -1210,7 +1195,6 @@ typedef struct BattleBagCursor {
     u16 currentCategory;
 } BattleBagCursor;
 
-
 typedef struct BallSeal {
     u8 type;
     u8 x;
@@ -1226,13 +1210,6 @@ typedef struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
 } EncodingSeed;
-
-typedef struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameStats;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -1359,63 +1336,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-
-typedef struct MapLoadMode {
-    u32 fieldBottomScreen : 4;
-    u32 skipMapAttributes : 4;
-    u32 useSimpleTerrainCollisions : 4;
-    u32 unk_00_12 : 4;
-    u32 useSeparateTerrainAttributes : 4;
-    u32 loadExtOverlay : 4;
-    u32 separateTerrainAttributesBlockCount : 8;
-    u32 unk_04;
-} MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -1449,8 +1369,6 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-typedef u32 TextColor;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
@@ -1459,33 +1377,6 @@ typedef struct ListMenuCursor {
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    int cancelKey;
-    u8 unk14;
-    u8 selectedIndex;
-    u8 maxItemWidth;
-    u8 x;
-    u8 y;
-    u8 maxGlyphWidth;
-    u8 maxGlyphHeight;
-    u8 scheduledScroll;
-    u8 heapID;
-    u8 pad_1D[3];
-} ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -1518,10 +1409,6 @@ typedef struct TradeRoomArgs {
     Pokemon *receivingMon;
 } TradeRoomArgs;
 
-typedef struct MapPropAnimationManager MapPropAnimationManager;
-
-typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;
-
 void MapPropOneShotAnimationManager_LoadPropAnimations(MapPropAnimationManager *animMan, MapPropOneShotAnimationManager *const oneShotAnimMan, const int tag, const int mapPropModelID, NNSG3dRenderObj *mapPropRenderObj, NNSG3dResMdl *mapPropModel, NNSG3dResTex *mapPropTexture, const int animationCount, const u8 animationLoopCount, const BOOL animationReversed);
 
 void MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(MapPropOneShotAnimationManager *const oneShotAnimMan, const int tag, const int mapPropAnimIndex, const int soundEffectID);
@@ -1529,16 +1416,6 @@ void MapPropOneShotAnimationManager_PlayAnimationWithSoundEffect(MapPropOneShotA
 void MapPropOneShotAnimationManager_UnloadAnimation(MapPropAnimationManager *animMan, MapPropOneShotAnimationManager *oneShotAnimMan, const int tag);
 
 const BOOL MapPropOneShotAnimationManager_IsAnimationLoopFinished(MapPropOneShotAnimationManager *const oneShotAnimMan, const int tag);
-
-typedef struct MapPropMaterialShapeIDsLocator {
-    u16 idsCount;
-    u16 idsIndex;
-} MapPropMaterialShapeIDsLocator;
-
-typedef struct MapPropMaterialShapeIDs {
-    u16 materialID;
-    u16 shapeID;
-} MapPropMaterialShapeIDs;
 
 typedef struct MapPropMaterialShape {
     MapPropMaterialShapeIDsLocator *idsLocators;
@@ -1560,40 +1437,9 @@ typedef struct AreaDataFile {
     u16 areaLightArchiveID;
 } AreaDataFile;
 
-typedef struct AreaDataManager {
-    int dummy00;
-    NNSG3dResFileHeader *mapPropModelFiles[768];
-    void *mapTextureFile;
-    void *mapPropTextureFile;
-    NNSG3dResTex *mapTexture;
-    NNSG3dResTex *mapPropTexture;
-    MapPropMaterialShape *mapPropMatShp;
-    AreaDataFile areaData;
-    AreaDataManagerLoadData *loadData;
-
-    u16 *mapPropModelIDs;
-} AreaDataManager;
-
 NNSG3dResTex *AreaDataManager_GetMapPropTexture(const AreaDataManager *areaDataManager);
 
 typedef struct UnkStruct_ov5_021DF8FC_t UnkStruct_ov5_021DF8FC;
-
-typedef struct FieldEffectRenderer {
-    u32 id;
-    void *context;
-} FieldEffectRenderer;
-
-typedef struct FieldEffectManager {
-    enum HeapID heapID;
-    u32 rendererCount;
-    u32 animManCount;
-    u32 dummy0C;
-    FieldSystem *fieldSystem;
-    FieldEffectRenderer *renderers;
-    NARC *fldEffNARC;
-    OverworldAnimManagerList *animManList;
-    UnkStruct_ov5_021DF8FC *unk_20;
-} FieldEffectManager;
 
 typedef struct FogManager {
     BOOL enabled;
@@ -1635,14 +1481,6 @@ typedef struct UnkStruct_ov5_021EB0E0 {
     Camera *camera;
     VecFx32 unk_54;
 } UnkStruct_ov5_021EB0E0;
-
-typedef struct Signpost {
-    Window window;
-    u16 NARCMemberIdx;
-    u8 type;
-    u8 command : 7;
-    u8 active : 1;
-} Signpost;
 
 typedef struct BattleRegulation {
     u16 name[12];
@@ -1729,11 +1567,6 @@ typedef struct PokedexMemory {
 } PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainAttributes {
-    u8 mapMatrixIndexToBlockIndex[225];
-    u16 terrainAttributes[(0x800 / sizeof(u16)) * 16];
-} TerrainAttributes;
 
 typedef struct TerrainCollisionHitbox {
     fx32 startX;
@@ -1823,9 +1656,9 @@ NNSG3dRenderObj *MapProp_GetRenderSurface(MapProp *mapProp);
 
 NNSG3dResMdl *MapProp_GetResModel(MapProp *mapProp);
 
-BOOL MapObject_IsMovementPaused(void *);
+BOOL MapObject_IsMovementPaused(LocalMapObject *);
 
-BOOL MapObject_ClearHeldMovementIfActive(void *);
+BOOL MapObject_ClearHeldMovementIfActive(LocalMapObject *);
 
 void ov01_02205790(FieldSystem *fieldSystem, const u8 param2);
 
@@ -1949,8 +1782,6 @@ BOOL ov01_021E971C(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, con
 BOOL ov01_021E98F0(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 param2);
 
 BOOL FollowMon_IsActive(FieldSystem *fieldSystem);
-
-
 
 void ov01_02205990(int a0, int x, int z, FollowMon *);
 

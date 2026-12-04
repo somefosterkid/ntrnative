@@ -35,7 +35,7 @@ static s32 ov96_0221A3AC(Ov96RdRunner *arg0) {
 
 s32 ov96_02215DBC(struct PokeathlonCourseData *, s32);
 
-void *ov96_02215DD4(struct PokeathlonCourseData *, s32);
+VecFx32 *ov96_02215DD4(struct PokeathlonCourseData *, s32);
 
 s32 ov96_02215E94(struct PokeathlonCourseData *, s32);
 
@@ -55,8 +55,8 @@ void ov96_0221A400(Ov96RdRunner *arg0) {
     s32 v0;
     s32 v6;
     s8 v3;
-    void *v1;
-    void *v2;
+    VecFx32 *v1;
+    VecFx32 *v2;
 
     if (ov96_02215E94(arg0->data, (u8)arg0->idx) != 0) {
         return;
@@ -65,14 +65,14 @@ void ov96_0221A400(Ov96RdRunner *arg0) {
         ov96_02215DBC(arg0->data, (u8)arg0->idx);
         if ((ov96_02215DBC(arg0->data, arg0->target) == 3) || (ov96_02215E94(arg0->data, arg0->target) != 0) || (ov96_02215EB0(arg0->data, (u8)arg0->idx) != 0)) {
             v1 = ov96_02215DD4(arg0->data, (u8)arg0->idx);
-            *(s16 *)(&v0) = (s16)((s32) * (s32 *)v1 >> 0xC);
-            *(s16 *)((u8 *)(&v0) + 2) = (s16)((s32) * (s32 *)((u8 *)v1 + 4) >> 0xC);
+            *(s16 *)(&v0) = (s16)(v1->x >> 0xC);
+            *(s16 *)((u8 *)(&v0) + 2) = (s16)(v1->y >> 0xC);
             ov96_02215F80(arg0->data, (u8)arg0->idx, &v0);
             arg0->unk8_5 = 0;
         } else {
             v2 = ov96_02215DD4(arg0->data, arg0->target);
-            *(s16 *)(&v0) = (s16)((s32) * (s32 *)v2 >> 0xC);
-            *(s16 *)((u8 *)(&v0) + 2) = (s16)((s32) * (s32 *)((u8 *)v2 + 4) >> 0xC);
+            *(s16 *)(&v0) = (s16)(v2->x >> 0xC);
+            *(s16 *)((u8 *)(&v0) + 2) = (s16)(v2->y >> 0xC);
             ov96_02215F80(arg0->data, (u8)arg0->idx, &v0);
         }
     }

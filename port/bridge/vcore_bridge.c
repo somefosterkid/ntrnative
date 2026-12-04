@@ -60,6 +60,9 @@ static void GatherHDma(VCoreState *s) {
 void SIM_SetFrameRendererSized(const unsigned char *(*fn)(int *w, int *h)); /* libntr-vscale.patch */
 int SIM_GLRendererOption(int which); /* libntr-gpuopt.patch: 0 dot, 1 line, 2 edge, 3 filter (each 0 or 1: the N x looks) */
 int SIM_RenderScale(void); /* the Resolution 1..8 (sim_config.ini Resolution=, BWPORT_RESOLUTION, the Config window) */
+int SIM_WideTopWidth(void); /* widescreen: the top screen's width in DS pixels (256 = off; docs/widescreen.md) */
+unsigned SIM_WideSideBg(void); /* widescreen: the BGs continued past the edge columns (a game's hook) */
+int SIM_Config_WideFill(void);  /* widescreen: the side strips' holes, Wide edges (sim_config.ini WideEdges; BWPORT_WIDE_FILL over it) */
 void SIM_SetRendererIdle(int which, void (*fn)(void)); /* libntr-switchcheck.patch: fn runs when the other renderer is wanted */
 uint64_t SIM_FrameLogNow(void); /* libntr-vs70.patch: BWPORT_FRAMELOG's clock (0 when the log is off) and its extra columns */
 void SIM_FrameLogExtra(int i, uint64_t ns);
@@ -473,6 +476,9 @@ static const uint8_t *FrameSized(int *pw, int *ph) {
   vcore_set_aa(s, getenv("BWPORT_LSTEP") != NULL || SIM_AntialiasWanted() != 2 ? 1 : 2); /* SMAA: off here (the gpu renderer's) */
   int edgeaa = getenv("BWPORT_LSTEP") == NULL && SIM_AntialiasWanted() == 4; /* Smooth edges: p21's outline with its coverage */
   vcore_set_edge_aa(s, edgeaa);
+  vcore_set_wide(s, (SIM_WideTopWidth() - 256) / 2); /* docs/widescreen.md: 0 = off (the DS's picture) */
+  vcore_set_wide_sidebg(s, SIM_WideSideBg());
+  vcore_set_wide_fill(s, SIM_Config_WideFill()); /* (a change shows from this frame) */
   SIM_RendererAAUsed(edgeaa ? (vcore_get_scale(s) > 1 ? 4 : 1) : vcore_get_aa(s));
   vcore_set_options(s, SIM_GLRendererOption(0), SIM_GLRendererOption(1), SIM_GLRendererOption(2));
   vcore_set_filter(s, SIM_GLRendererOption(3));

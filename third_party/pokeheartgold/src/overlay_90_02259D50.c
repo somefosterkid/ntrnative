@@ -10,14 +10,14 @@
 #include "msgdata.h"
 #include "overlay_90_unk_struct_ov114_0225cbf0.h"
 #include "overlay_90_unk_struct_ov114_0225dac0.h"
+#include "overlay_90.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct MsgData;
 
 struct MessageFormat;
 
 struct PlayerProfile;
-
-typedef u32 TextColor;
 
 void ov90_02259200(UnkStruct_ov114_0225D084 *param0, const PlayerProfile *param1);
 
@@ -41,7 +41,6 @@ void ov90_02259D50(UnkStruct_ov114_0225DAC0 *param0, UnkStruct_ov114_0225D084 *p
 
 void ov90_022591F4(UnkStruct_ov114_0225D084 *param0);
 
-void ov90_02259210(UnkStruct_ov114_0225D084 *param0, u32 param1);
 
 void ov90_02259220(UnkStruct_ov114_0225D084 *param0, u32 param1, u32 param2);
 

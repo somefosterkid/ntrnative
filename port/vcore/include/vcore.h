@@ -61,6 +61,21 @@ void vcore_set_options(VCoreState *s, int dot_fine, int line_thin, int edge_fine
 void vcore_set_filter(VCoreState *s, int bilinear);
 /* Antialiasing=Smooth edges (N > 1, aa 1; port/gpu's pass P rule): 1 = the edge-marking outline drawn with its coverage, 0 = the DS's */
 void vcore_set_edge_aa(VCoreState *s, int on);
+/* widescreen (docs/widescreen.md): e DS pixels added on each side of the 3D and of engine A's screen when it is on top
+ * (0 = off, the DS's picture; at most 216); the picture is then (256 + 2 e) N wide, the bottom screen centred in it */
+void vcore_set_wide(VCoreState *s, int e);
+/* the geometry half of vcore_set_wide alone (x clipped at w (256 + 2 e) / 256): port/gpu draws the wide 3D layer from vcore's
+ * geometry (gpu_create_wide), the vcore frame of s stays as it was */
+void vcore_set_wide_clip(VCoreState *s, int e);
+/* the BGs of engine A's top screen (bit n = BGn) that continue past the DS's edge columns as the edge column's pixel in the wide
+ * sides (a game's 2D background: SIM_SetWideSideBg); 0 = none */
+void vcore_set_wide_sidebg(VCoreState *s, unsigned mask);
+/* widescreen's hole fill: where a row's polygons stop inside a side strip and its DS edge column is theirs, the rest of the strip
+ * (where it shows the clear colour) is 1 = the row's 3D pixels mirrored about where the polygons stop (ping-pong), 2 = black,
+ * 0 = as drawn (the clear colour). vcore_create sets BWPORT_WIDE_FILL's (mirror | black | off; default mirror). port/gpu reads
+ * it from the state it composes with (g07_compose.c) */
+void vcore_set_wide_fill(VCoreState *s, int mode);
+int vcore_get_wide_fill(const VCoreState *s);
 /* the last vcore_render's picture when it ran at N > 1: RGBA8, 256 N x 384 N (*w, *h), the top screen first, valid until
  * the next render; NULL when the frame was drawn at 1x (use vcore_frame_rgba) */
 const uint8_t *vcore_picture(const VCoreState *s, int *w, int *h);

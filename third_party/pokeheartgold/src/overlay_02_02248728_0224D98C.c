@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "overlay_02_field3d_effects.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -67,8 +69,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -728,7 +728,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -851,32 +850,15 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 void Field3dObject_Draw(Field3dObject *obj);
-typedef struct {
-    Field3dObject unk_00;
-    Field3DModelAnimation unk_78[4];
-    u32 unk_C8;
-} UnkStruct_ov6_022486B4;
-typedef struct {
-    Field3dModel unk_00;
-    UnkStruct_ov6_022486B4 unk_10[16];
-    void *unk_CD0[4];
-    FieldSystem *fieldSystem;
-    int unk_CE4;
-    fx32 unk_CE8;
-    fx32 unk_CEC;
-    VecFx32 unk_CF0;
-    NNSFndAllocator unk_CFC;
-    u32 unk_D0C;
-} UnkStruct_ov6_022487F8;
 
 void ov02_0224D98C(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
 
 void ov02_0224D98C(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2)
 {
-    UnkStruct_ov6_022487F8 *v0 = param2;
+    Ov02App_0224D880 *v0 = param2;
     int v1;
 
     for (v1 = 0; v1 < 16; v1++) {
-        Field3dObject_Draw(&v0->unk_10[v1].unk_00);
+        Field3dObject_Draw(&v0->slots[v1].object);
     }
 }

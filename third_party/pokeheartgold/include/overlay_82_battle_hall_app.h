@@ -7,7 +7,8 @@
 // BattleHallApp: merged by tools/hg/promote.py from 12 m2c local copies (5 variants, base
 // src/overlay_82_0223E9E8_0223EC0C_0223EC0C.c) and 213 accesses; fields at every accessed offset, pads elsewhere.
 
-struct ApplicationManager;
+struct OverlayManager;
+struct YesNoPrompt;
 struct BattleHallAppSprite;
 struct BgConfig;
 struct MessagePrinter;
@@ -26,9 +27,9 @@ struct PokemonSummary;
 struct SaveData;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
-struct StringTemplate;
+struct MessageFormat;
 
 typedef struct BattleHallAppSpriteManager {
     struct SpriteList *spriteList;
@@ -37,9 +38,23 @@ typedef struct BattleHallAppSpriteManager {
     struct SpriteResource *resources[2][4];
 } BattleHallAppSpriteManager;
 
+// Argument block passed to the Battle Hall app overlay (OverlayManager_GetArgs); only the read fields are known.
+typedef struct BattleHallAppArgs {
+    struct SaveData *saveData;
+    u8 challengeType;
+    u8 cursorPos;
+    u16 selectedCell;
+    u8 *typeRanks;
+    struct Party *party;
+    struct BattleHall *battleHall;
+    u16 *partnersLevel;
+    u16 currentStreak;
+    u8 padding_1A[6];
+} BattleHallAppArgs;
+
 typedef struct BattleHallApp {
-    struct ApplicationManager *unused;
-    struct ApplicationManager *monSummaryAppMan;
+    struct OverlayManager *unused;
+    struct OverlayManager *monSummaryAppMan;
     u8 subState;
     u8 challengeType;
     u8 printerID;
@@ -61,14 +76,14 @@ typedef struct BattleHallApp {
     u8 matronBattleAvailable;
     u8 savedCursorPos;
     struct MsgData *msgLoader;
-    struct StringTemplate *strTemplate;
+    struct MessageFormat *strTemplate;
     struct String *displayStr;
     struct String *fmtStr;
     struct String *yesNoStrs[2];
     u16 unused3[8];
     struct BgConfig *bgConfig;
     Window windows[4];
-    u32 unk_8C;
+    struct YesNoPrompt *yesNoPrompt;
     u8 pad_90[0x4];
     struct PaletteData *plttData;
     struct MessagePrinter *specialChars;

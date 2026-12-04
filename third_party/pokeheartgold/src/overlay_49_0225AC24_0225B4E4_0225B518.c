@@ -33,8 +33,6 @@ struct BgConfig;
 
 struct ColoredArrow;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ListMenu;
@@ -52,14 +50,6 @@ struct NARC;
 struct GF_2DGfxRawResObj;
 
 struct GF_2DGfxRawResMan;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -139,7 +129,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
 
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 

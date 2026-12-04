@@ -21,7 +21,7 @@ struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 void ov41_02246DA8(UnkStruct_ov22_02255CB8 *param0);
 typedef struct Resource Resource;
 typedef struct ResourceCollection ResourceCollection;
@@ -70,7 +70,7 @@ struct SpriteList {
     NNSG2dCellAnimBankData *defaultAnimBank;
     BOOL active;
 };
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -95,7 +95,7 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
     struct { u32 accessoryCounts[100]; u32 backdropCounts[18]; } unk_184;
@@ -106,7 +106,7 @@ typedef struct {
     u8 pad_47C[28];
     struct { void *unk_00; void *unk_04; void *unk_08; void *unk_0C; void *unk_10; s16 unk_14; s16 unk_16; u8 unk_18; u8 padding[3]; } unk_498;
     u8 pad_4B4[180];
-    struct { struct { struct BgConfig *unk_00; u32 narcID; int unk_08; int unk_0C; int unk_10; int unk_14; int unk_18; int unk_1C; int unk_20; int unk_24; int unk_28; } unk_00; struct Window *unk_2C; struct SpriteList *unk_30; struct SpriteResourceCollection **unk_34; struct { struct SpriteResource *unk_00[4]; struct Sprite *unk_10[20]; int unk_60; int unk_64; } unk_38; struct { struct SpriteResource *unk_00[4]; struct Sprite *unk_10[2]; struct Window *unk_18; int unk_1C; int unk_20; struct SysTask *unk_24; struct SysTask *unk_28; void *unk_2C; struct { BOOL unk_00; struct Sprite *unk_04[2]; struct { fx32 x; fx32 y; fx32 z; } unk_0C[2]; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_24; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_38; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_4C; } unk_30; BOOL unk_90; } unk_A0; struct Window *unk_134; int unk_138; int unk_13C; u32 unk_140; struct String *unk_144; } unk_568;
+    struct { struct { struct BgConfig *unk_00; u32 narcID; int unk_08; int unk_0C; int unk_10; int unk_14; int unk_18; int unk_1C; int unk_20; int unk_24; int unk_28; } unk_00; struct Window *unk_2C; struct SpriteList *unk_30; struct GF_2DGfxResMan **unk_34; struct { struct SpriteResource *unk_00[4]; struct Sprite *unk_10[20]; int unk_60; int unk_64; } unk_38; struct { struct SpriteResource *unk_00[4]; struct Sprite *unk_10[2]; struct Window *unk_18; int unk_1C; int unk_20; struct SysTask *unk_24; struct SysTask *unk_28; void *unk_2C; struct { BOOL unk_00; struct Sprite *unk_04[2]; struct { fx32 x; fx32 y; fx32 z; } unk_0C[2]; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_24; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_38; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; int unk_0C; int unk_10; } unk_4C; } unk_30; BOOL unk_90; } unk_A0; struct Window *unk_134; int unk_138; int unk_13C; u32 unk_140; struct String *unk_144; } unk_568;
     s32 unk_6B0;
     u8 pad_6B4[4];
     struct YesNoPrompt *unk_6B8;

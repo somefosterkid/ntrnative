@@ -1,5 +1,7 @@
 #include "global.h"
-struct BallRotation;
+
+#include "battle/battle.h"
+struct UnkBallData;
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "filesystem_files_def.h"
@@ -10,10 +12,10 @@ struct BallRotation;
 
 s32 ov07_02221F04(s32, s32, s16 *, s16 *);
 
-void ov07_022341A4(struct BallRotation *arg0, s16 *arg1, s16 *arg2);
+void ov07_022341A4(struct UnkBallData *arg0, s16 *arg1, s16 *arg2);
 
 s32 ov07_02232658(u32, u32);
-void ov07_022342E4(struct BallRotation *param_1);
+void ov07_022342E4(struct UnkBallData *param_1);
 
 void ov07_022341A4(BallRotation *arg0, s16 *arg1, s16 *arg2) {
     u32 v0;

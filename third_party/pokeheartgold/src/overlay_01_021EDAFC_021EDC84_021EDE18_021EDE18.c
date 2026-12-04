@@ -91,10 +91,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct SysTask;
@@ -124,7 +120,6 @@ typedef struct ListMenuCursor ListMenuCursor;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -737,8 +732,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;

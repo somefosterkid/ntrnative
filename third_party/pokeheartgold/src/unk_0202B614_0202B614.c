@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "dress_up_photo.h"
+
 #include "constants/heap.h"
 
 #include "filesystem.h"
@@ -115,18 +117,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
         }
     }
 }
-typedef struct PhotoPokemon {
-    u32 personality;
-    u32 otID;
-    u16 species;
-    u16 nickname[10 + 1];
-    u16 trainerName[7 + 1];
-    s8 priority;
-    u8 xPos;
-    u8 yPos;
-    u8 form;
-    u8 trainerGender;
-} PhotoPokemon;
 typedef u16 charcode_t;
 typedef union MailIconData {
     struct {

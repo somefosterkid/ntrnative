@@ -38,6 +38,7 @@
 #include "union_room_manager.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "filesystem_files_def.h"
+#include "overlay_80_battle_tower.h"
 
 struct BattleRegulation;
 
@@ -85,7 +86,6 @@ int Party_GetCount(const Party *party);
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 void *GfGfxLoader_GetCharData(enum NarcId narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID);
 
@@ -96,8 +96,6 @@ void Heap_Free(void *ptr);
 typedef struct JournalEntry JournalEntry;
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -721,9 +719,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

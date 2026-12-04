@@ -31,16 +31,40 @@ void sub_020616A8(LocalMapObject *param_1);
 void sub_020616B4(LocalMapObject *param_1);
 
 void sub_020616E4(LocalMapObject *param_1);
+typedef struct UnkStruct_02065550 {
+    s8 unk_00;
+    s8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+} UnkStruct_02065550;
+
+typedef struct UnkStruct_02061754 {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    s32 unk_04;
+} UnkStruct_02061754;
+
+typedef struct UnkStruct_02061C40 {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    s32 unk_04;
+    UnkStruct_02065550 unk_08;
+} UnkStruct_02061C40;
+
 void sub_020616F0(LocalMapObject *param_1);
 
-u32 sub_02061754(LocalMapObject *param_1, void *param_2);
+u32 sub_02061754(LocalMapObject *param_1, UnkStruct_02061754 *param_2);
 
 void sub_02061844(LocalMapObject *param_1);
 
 void sub_02061874(LocalMapObject *param_1, void *param_2);
-u32 sub_02061894(LocalMapObject *param_1, void *param_2);
+u32 sub_02061894(LocalMapObject *param_1, UnkStruct_02061754 *param_2);
 
-u32 sub_020618B0(LocalMapObject *param_1, void *param_2);
+u32 sub_020618B0(LocalMapObject *param_1, UnkStruct_02061754 *param_2);
 
 void sub_0206197C(LocalMapObject *param_1);
 
@@ -62,9 +86,9 @@ void sub_02061BEC(LocalMapObject *param_1);
 void sub_02061BFC(LocalMapObject *param_1);
 void sub_02061C0C(LocalMapObject *param_1);
 
-void sub_02061C40(LocalMapObject *param_1, u8 *param_2);
+void sub_02061C40(LocalMapObject *param_1, UnkStruct_02061C40 *param_2);
 
-u32 sub_02061D50(LocalMapObject *param_1, u8 *param_2);
+u32 sub_02061D50(LocalMapObject *param_1, UnkStruct_02061C40 *param_2);
 void sub_02061D80(LocalMapObject *param_1);
 void sub_02061D90(LocalMapObject *param_1);
 

@@ -32,8 +32,6 @@ struct MailMessage;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -78,17 +76,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -801,7 +791,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
 
 String *NewString_ReadMsgData(const struct MsgData *loader, u32 entryID);
 

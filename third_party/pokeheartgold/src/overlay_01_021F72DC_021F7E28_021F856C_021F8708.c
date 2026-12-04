@@ -1,17 +1,16 @@
 #include "global.h"
 #include "billboard.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
 fx32 sub_02023F30(const Billboard *billboard);
 
-void MapObject_SetFacingVector(void *, VecFx32 *facingVector);
+void MapObject_SetFacingVector(LocalMapObject *, VecFx32 *facingVector);
 
-void ov01_021F8708(MapObject *mapObj, Billboard *param1, int param2);
+void ov01_021F8708(LocalMapObject *mapObj, Billboard *param1, int param2);
 
-void ov01_021F8708(MapObject *mapObj, Billboard *param1, int param2) {
+void ov01_021F8708(LocalMapObject *mapObj, Billboard *param1, int param2) {
     VecFx32 v0 = { 0, 0, 0 };
     int v1 = sub_02023F30(param1) / ((fx32)0x0000000000001000L);
     switch (param2) {

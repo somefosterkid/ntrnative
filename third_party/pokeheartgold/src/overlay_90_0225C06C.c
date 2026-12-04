@@ -15,12 +15,10 @@
 #include "overlay_90_unk_struct_ov114_0225ccd0.h"
 #include "overlay_90_unk_struct_ov114_0225fab8.h"
 
-struct SpriteResourceCollection;
-
 struct UnkStruct_ov114_02025CAD4_t;
 
 struct UnkStruct_ov114_02025CAD4_t {
-    u32 unk_00;
+    enum HeapID unk_00;
     u16 unk_04;
     s16 unk_06;
     SpriteList *unk_08;
@@ -32,9 +30,9 @@ struct UnkStruct_ov114_02025CAD4_t {
     UnkStruct_ov114_0225FAB8 unk_34;
 };
 
-Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *param0, SpriteList *param1, s32 param2, s32 param3, u16 param4, u32 param5);
+Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *param0, SpriteList *param1, s32 param2, s32 param3, u16 param4, enum HeapID heapID);
 
-void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, u32 param3);
+void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, enum HeapID param3);
 
 BOOL ov90_0225BBD0(UnkStruct_ov114_0225FAB8 *param0);
 

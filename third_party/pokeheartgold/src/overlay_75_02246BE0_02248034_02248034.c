@@ -13,6 +13,7 @@
 #include "list_menu.h"
 #include "overlay_75_unk_struct_ov98_02247704.h"
 #include "screen_fade_internal.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -80,7 +81,7 @@ void CopyWindowToVram(Window *window);
 void FillWindowPixelBuffer(Window *window, u8 val);
 
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 

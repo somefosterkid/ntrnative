@@ -1,5 +1,7 @@
 #include "global.h"
-struct BallRotation;
+
+#include "battle/battle.h"
+struct UnkBallData;
 
 #include "sprite.h"
 #include "sprite_system.h"
@@ -9,7 +11,7 @@ void ov07_0221C69C(void);
 
 s32 ov07_022341A4(void *, ManagedSpriteTemplate *, s16 *);
 
-void ov07_0223441C(struct BallRotation *arg0);
+void ov07_0223441C(struct UnkBallData *arg0);
 
 void ov07_0223441C(BallRotation *arg0) {
     ManagedSpriteTemplate sp0;

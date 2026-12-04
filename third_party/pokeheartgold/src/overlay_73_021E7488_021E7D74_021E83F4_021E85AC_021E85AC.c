@@ -10,14 +10,13 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "message_format.h"
 #include "msgdata.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
 struct BoxPokemon;
 
 struct FrontierPokemon;
-
-struct G2dRenderer;
 
 struct Menu;
 
@@ -28,14 +27,6 @@ struct NARC;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -67,7 +58,6 @@ struct WorldExchangeTrainer;
 
 struct WorldExchangeTrainerError;
 
-
 typedef u16 charcode_t;
 
 void Heap_Free(void *ptr);
@@ -78,8 +68,6 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
 typedef struct Menu Menu;
 
@@ -211,7 +199,6 @@ int WifiBattleTower_State_ErrorCleanup(WifiBattleTowerAppState *appState);
 int WifiBattleTower_State_WaitInfo(WifiBattleTowerAppState *appState);
 
 int WifiBattleTower_State_ConnectedPrompt(WifiBattleTowerAppState *appState);
-
 
 int ov73_021E9FC8(WifiBattleTowerAppState *appState);
 

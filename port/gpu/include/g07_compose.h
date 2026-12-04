@@ -27,8 +27,13 @@ typedef struct G07 G07;
 
 /* scale 1..GPU_MAX_SCALE; NULL on failure with the reason in err */
 G07 *g07_create(int scale, char *err, size_t errlen);
+/* widescreen (docs/widescreen.md): e DS pixels added on each side (0..GPU_WIDE_MAX): the output is (256 + 2 e) N x 384 N, the 3D
+ * layer given to it must be a gpu_create_wide(e) core's (256 + 2 e) N wide one; the sides of engine A's top screen are its 3D
+ * over the backdrop (the window and the effects of the nearest DS column), the rest black */
+G07 *g07_create_wide(int scale, int e, char *err, size_t errlen);
 /* the same on the Metal core (gpu.h GPU_API_METAL): its texture names are the core's (gpu_mtl_texture) */
 G07 *g07_create_metal(int scale, char *err, size_t errlen);
+G07 *g07_create_metal_wide(int scale, int e, char *err, size_t errlen);
 void g07_destroy(G07 *c);
 
 /* engine A's 2D layers for the 192 lines of s (VC_H VC_Line records, as s->p20.stage after vc_render_line_a1): OBJs,
@@ -69,6 +74,10 @@ int g07_compose_packed(G07 *c, VCoreState *s, const G07Pack *k, unsigned tex3d, 
  * both screens are drawn next time. Counts (n[5]): composes, those that drew one screen, none, screens checked, differing */
 void g07_set_reuse(G07 *c, int mode);
 void g07_set_3d_id(G07 *c, unsigned id);
+/* widescreen: the fill bounds (gpu_fill_tex) of the 3D layer the next composes get, 0 none; with them the side strips' holes are
+ * filled as vcore fills them (vcore_set_wide_fill's mode, docs/widescreen.md). A 3D layer that is not the core's (vcore's
+ * upload) has none. */
+void g07_set_fill(G07 *c, unsigned tex);
 void g07_forget(G07 *c);
 /* a number that changes whenever the output is drawn into (a compose that drew, g07_forget) and is never given to two contents
  * (one count for every G07; 0: nothing drawn yet): the present compares it to keep a picture it sent (docs/perf.md "The same
@@ -89,6 +98,9 @@ void g07_set_up2d(G07 *c, int style);
 /* Color=full (GpuOptions.color): the 3D layer's two fraction bits reach the picture where the 3D pixel shows as it is
  * (a 3D layer at N > 1; with 0 or a 1x layer pass C is as before) */
 void g07_set_hiprec(G07 *c, int on);
+/* widescreen: the BGs of engine A's top screen (bit n = BGn) that go on past the DS's edge columns as the edge column's pixel (the
+ * plan's side columns; uWide bits 28-31) */
+void g07_set_sidebg(G07 *c, unsigned mask);
 /* a captured bank shown as engine A's BG bg (2 or 3; 0 none) drawn at N x from the bank's N x texture (docs/gpu.md "Display
  * capture"), from the next g07_compose* on: tex is that texture (g07cap_bank), DS pixel (x, y) of the BG its texel (x + ox) & 255
  * of bank row y + oy, the rows y0 .. y1 - 1 read from it (it holds them); ser: the captures drawn into it so far */

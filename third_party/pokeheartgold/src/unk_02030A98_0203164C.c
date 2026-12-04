@@ -5,12 +5,10 @@
 #include "pokemon_types_def.h"
 #include "pm_string.h"
 #include "mail_message.h"
+#include "unk_02030A80.h"
 
 struct String;
 
-struct UnkStruct_02030A80_t;
-
-typedef struct UnkStruct_02030A80_t UnkStruct_02030A80;
 
 typedef u16 charcode_t;
 
@@ -760,28 +758,6 @@ typedef struct {
     u16 unk_02;
 } UnkStruct_0202F298_sub1;
 
-struct UnkStruct_02030A80_t {
-    u16 unk_00[8];
-    u32 id;
-    u8 gender;
-    u8 month;
-    u8 appearance;
-    u8 country;
-    u8 region;
-    u8 version;
-    u8 language;
-    u8 isEgg : 1;
-    u8 form : 7;
-    u16 species;
-    u8 unk_1E;
-    u8 unk_1F;
-    union {
-        MailMessage unk_20_val1;
-        u16 unk_20_val2[40];
-    };
-    u8 unk_70[12];
-    UnkStruct_0202F298_sub1 unk_7C;
-};
 
 u16 GetECWordIndexByPair(u32 bankID, u32 bankEntry);
 
@@ -789,8 +765,8 @@ BOOL GetCategoryAndMsgNoByECWordIdx(u16 word, u32 *outLoaderIndex, u32 *outBankE
 
 String *sub_0203164C(const UnkStruct_02030A80 *param0, MailMessage *param1, enum HeapID heapID);
 
-u8 sub_020316F0(void *arg0);
-u8 sub_02031700(void *arg0);
+u8 sub_020316F0(const UnkStruct_02030A80 *arg0);
+u8 sub_02031700(const UnkStruct_02030A80 *arg0);
 
 String *sub_0203164C(const UnkStruct_02030A80 *param0, MailMessage *param1, enum HeapID heapID) {
     int v0 = 0;
@@ -826,20 +802,20 @@ String *sub_0203164C(const UnkStruct_02030A80 *param0, MailMessage *param1, enum
     }
 }
 
-u8 sub_020316F0(void *arg0) {
+u8 sub_020316F0(const UnkStruct_02030A80 *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0x15);
+    v0 = arg0->month;
     if (((u32)v0 < 1U) || ((u32)v0 > 0xCU)) {
         v0 = 1;
     }
     return v0;
 }
 
-u8 sub_02031700(void *arg0) {
+u8 sub_02031700(const UnkStruct_02030A80 *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0x16);
+    v0 = arg0->appearance;
     if ((u32)v0 > 0xFU) {
         v0 = 0;
     }

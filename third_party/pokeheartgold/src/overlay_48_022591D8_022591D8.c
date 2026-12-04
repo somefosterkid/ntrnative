@@ -1,22 +1,19 @@
 #include "global.h"
 
-s32 ov48_02258F0C(s32 *);
+#include "overlay_48_unk_struct_ov69_0225ce64.h"
 
-u32 ov48_022592E0(s32 *, s32 *);
+u32 ov48_02259BBC(const UnkStruct_ov69_0225CA7C *param0);
+void ov48_022598CC(const UnkStruct_ov69_0225D71C *param0, VecFx32 *param1);
+void ov48_02259B3C(const UnkStruct_ov69_0225CA7C *param0, VecFx32 *param1, int param2);
+u32 ov48_02259B68(const UnkStruct_ov69_0225CA7C *param0, int param1);
+void ov48_02258F0C(VecFx32 *param0);
+u32 ov48_022592E0(const VecFx32 *param0, const VecFx32 *param1);
 
-s32 ov48_022598CC(u8 *, s32 *);
+u32 ov48_022591D8(const UnkStruct_ov69_0225CE64 *arg0);
 
-s32 ov48_02259B3C(void *, s32 *, u32);
-
-s32 ov48_02259B68(u8 *, u32);
-
-u32 ov48_02259BBC(u8 *);
-
-u32 ov48_022591D8(u8 *arg0);
-
-u32 ov48_022591D8(u8 *arg0) {
-    s32 pos1[3];
-    s32 pos2[3];
+u32 ov48_022591D8(const UnkStruct_ov69_0225CE64 *arg0) {
+    VecFx32 pos1;
+    VecFx32 pos2;
     s32 sp18;
     s32 sp14;
     s32 sp10;
@@ -31,18 +28,18 @@ u32 ov48_022591D8(u8 *arg0) {
     u32 i;
     u32 var_r7;
 
-    count = ov48_02259BBC(arg0 + 0x224);
-    ov48_022598CC(arg0 + 0x178, pos1);
-    sp4 = (s16)(pos1[0] - 0x80);
-    sp0 = (s16)(pos1[0] + 0x80);
-    var_r6 = (s16)(pos1[1] - 0x80);
-    sp18 = (s16)(pos1[1] + 0x80);
+    count = ov48_02259BBC(&arg0->unk_288);
+    ov48_022598CC(&arg0->unk_1DC, &pos1);
+    sp4 = (s16)(pos1.x - 0x80);
+    sp0 = (s16)(pos1.x + 0x80);
+    var_r6 = (s16)(pos1.y - 0x80);
+    sp18 = (s16)(pos1.y + 0x80);
     dist = sp18 - var_r6;
     if (dist < 0) {
         dist = -dist;
     }
     if (dist > 0x100) {
-        var_r6 = (s16)pos1[1];
+        var_r6 = (s16)pos1.y;
         sp18 = var_r6;
         if (var_r6 > 0) {
             sp14 = var_r6 - 0x10000;
@@ -62,12 +59,12 @@ u32 ov48_022591D8(u8 *arg0) {
     var_r7 = 0x100;
     sp8 = count;
     for (i = 0; i < count; i++) {
-        ov48_02259B3C(arg0 + 0x224, pos2, i);
-        temp = ov48_02259B68(arg0 + 0x224, i);
-        if (pos2[0] > sp4 && pos2[0] < sp0 && ((pos2[1] > var_r6 && pos2[1] < sp18) || (pos2[1] > sp14 && pos2[1] < sp10)) && temp != 3) {
-            ov48_02258F0C(pos1);
-            ov48_02258F0C(pos2);
-            temp2 = ov48_022592E0(pos1, pos2);
+        ov48_02259B3C(&arg0->unk_288, &pos2, i);
+        temp = ov48_02259B68(&arg0->unk_288, i);
+        if (pos2.x > sp4 && pos2.x < sp0 && ((pos2.y > var_r6 && pos2.y < sp18) || (pos2.y > sp14 && pos2.y < sp10)) && temp != 3) {
+            ov48_02258F0C(&pos1);
+            ov48_02258F0C(&pos2);
+            temp2 = ov48_022592E0(&pos1, &pos2);
             if (temp2 < var_r7) {
                 var_r7 = temp2;
                 sp8 = i;

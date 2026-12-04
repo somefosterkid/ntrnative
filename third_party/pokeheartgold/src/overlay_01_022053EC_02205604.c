@@ -1,19 +1,15 @@
 #include "global.h"
+#include "overlay_01.h"
 
 #include "error_handling.h"
 #include "field_types_def.h"
 #include "map_object.h"
 #include "unk_02054648.h"
 
-void ov01_02205604(LocalMapObject *object, s32 *p_x, s32 *p_y);
-
-struct MapObject;
 struct ObjectEventGfxRenderDetailsEntry;
-typedef struct MapObject MapObject;
-void ov01_0220329C(MapObject *mapObj, int param1);
-void ov01_02205784(MapObject *mapObj);
+void ov01_02205784(LocalMapObject *mapObj);
 
-void ov01_02205604(LocalMapObject *object, s32 *p_x, s32 *p_y) {
+void ov01_02205604(LocalMapObject *object, int *p_x, int *p_y) {
     u8 uVar1;
     u32 uVar2;
     uVar1 = MapObject_GetFacingDirection(object);
@@ -77,9 +73,8 @@ void ov01_02205664(LocalMapObject *param_1, u32 *param_2, u32 *param_3) {
     }
 }
 
-u8 ov01_022056C4(LocalMapObject *param_1, u32 param_2);
 
-u8 ov01_022056C4(LocalMapObject *param_1, u32 param_2) {
+u32 ov01_022056C4(LocalMapObject *param_1, u32 param_2) {
     u8 uVar1;
     FieldSystem *fieldSystem;
     u32 x;
@@ -113,9 +108,7 @@ u8 ov01_022056C4(LocalMapObject *param_1, u32 param_2) {
     return uVar1;
 }
 
-void ov01_02205720(LocalMapObject *playerObj, LocalMapObject *tsurePokeObj, s32 a2, s32 a3);
-
-void ov01_02205720(LocalMapObject *playerObj, LocalMapObject *tsurePokeObj, s32 a2, s32 a3) {
+void ov01_02205720(LocalMapObject *playerObj, LocalMapObject *tsurePokeObj, int a2, int a3) {
     VecFx32 VStack_20;
     s32 iStack_14;
 
@@ -139,6 +132,6 @@ void ov01_02205720(LocalMapObject *playerObj, LocalMapObject *tsurePokeObj, s32 
     return;
 }
 
-void ov01_02205784(MapObject *mapObj) {
+void ov01_02205784(LocalMapObject *mapObj) {
     ov01_0220329C(mapObj, 0);
 }

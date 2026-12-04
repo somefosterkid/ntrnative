@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sprite.h"
 
 #include "constants/heap.h"
 
@@ -20,50 +21,8 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct Menu Menu;
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSprite SoftwareSprite;
@@ -179,7 +138,7 @@ typedef struct ChooseStarterApp {
     Menu *confirmationMenu;
     G2dRenderer g2dRenderer;
     SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
+    GF_2DGfxResMan *spriteResourceCollection[6];
     PokepicManager *spriteManager;
     Pokepic *sprites[3];
     StarterPreviewGraphics previewGraphics;

@@ -15,7 +15,7 @@
 #include "overlay_45_unk_struct_ov66_02230a6c.h"
 
 struct UnkStruct_ov66_0223177C_t;
-struct UnkStruct_0207E060_t;
+struct WifiStatusData;
 struct WallpaperPasswordBank;
 struct SaveData;
 
@@ -195,7 +195,7 @@ struct UnkStruct_ov66_0222DFF8_t {
     UnkStruct_ov66_0222E294 unk_3DF;
     UnkStruct_ov66_022308A0 unk_3E4;
     UnkStruct_ov66_022309A4 unk_49C;
-    struct UnkStruct_0207E060_t *unk_4B8;
+    struct WifiStatusData *unk_4B8;
     UnkStruct_ov66_02230A6C unk_4BC;
     UnkStruct_ov66_0222FBF0 unk_508;
     UnkStruct_ov66_0222DFF8_sub3 unk_510;

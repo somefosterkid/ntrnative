@@ -10,6 +10,7 @@
 #include "overlay_80_02239960.h"
 #include "unk_02026E30.h"
 #include "particle_system.h"
+#include "unk_02014DA0.h"
 
 struct ParticleSystem;
 typedef struct FrontierParticleSystem {
@@ -19,10 +20,8 @@ typedef struct FrontierParticleSystem {
 void ov80_02239A98(ParticleSystem *ps);
 int sub_02015420(void);
 int sub_0201543C(void);
-int sub_02015460(void);
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
-s32 sub_020154B0(ParticleSystem *particleSystem);
+
+BOOL sub_020154B0(ParticleSystem *particleSystem);
 void sub_02014EBC(ParticleSystem *particleSystem);
 void *sub_020154D0(ParticleSystem *particleSystem);
 void sub_02015354(NNSGfdTexKey key);

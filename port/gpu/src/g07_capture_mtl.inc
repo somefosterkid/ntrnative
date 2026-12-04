@@ -136,7 +136,7 @@ unsigned gpu_mtl_capsrc(GpuMtlC *c, const uint32_t *stage, const uint32_t *src, 
     c_upload(c, stage, src, serial); /* (pass C reused for this frame did not) */
     if (c->stage[c->cur].buf == nil) return 0;
     if (c->cap == nil) {
-      c->cap = target(MTLPixelFormatRGBA8Unorm, c->w, VC_H * c->scale, 0);
+      c->cap = target(MTLPixelFormatRGBA8Unorm, VC_W * c->scale, VC_H * c->scale, 0); /* (the DS's 256: no widescreen sides) */
       c->n_cap = name_new(c->cap);
     }
     id<MTLTexture> t3 = (__bridge id<MTLTexture>)gpu_mtl_texture(tex3d), ts = (__bridge id<MTLTexture>)gpu_mtl_texture(smaa);
@@ -152,6 +152,7 @@ unsigned gpu_mtl_capsrc(GpuMtlC *c, const uint32_t *stage, const uint32_t *src, 
     ftex(e, c->pipe, "cSmaa", t3 != nil && ts != nil ? ts : c->none);
     id<MTLTexture> tk = (__bridge id<MTLTexture>)gpu_mtl_texture(capbank);
     ftex(e, c->pipe, "cCapBank", tk != nil ? tk : c->src[c->cur].tex);
+    ftex(e, c->pipe, "cFill", c->plan); /* (no sides: unread) */
     pass_end(e);
     c->last[c->cur] = cb();
     return c->n_cap;

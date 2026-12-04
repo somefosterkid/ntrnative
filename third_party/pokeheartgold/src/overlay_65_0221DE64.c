@@ -8,6 +8,8 @@
 #include "player_data.h"
 #include "save_palpad.h"
 #include "sav_chatot.h"
+#include "unk_proto_wide.h"
+#include "unk_02035900.h"
 
 struct SOUND_CHATOT;
 struct PlayerProfile;
@@ -21,10 +23,8 @@ enum TradeRoomCommCmd {
     TRADE_CMD_STAGGER_DELAY = 31,
     TRADE_CMD_SEND_RIBBONS = 32,
 };
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 BOOL sub_020373B4(u16 netId);
 void *ov65_0221DE58(Party *party, int index);
-BOOL sub_02037030(int cmd, const void *data, int size);
 u8 *Save_SpecialRibbons_Get(SaveData *saveData);
 typedef u16 charcode_t;
 charcode_t *CopyU16StringArray(charcode_t *dst, const charcode_t *src);

@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 #include "gf_gfx_planes.h"
 #include "bg_window.h"
+#include "systask_environment.h"
 
 struct BgConfig;
 
@@ -41,7 +42,7 @@ typedef struct {
 
 void *SysTask_GetData(SysTask *task);
 
-SysTask *CreateSysTaskAndEnvironment(SysTaskFunc callback, int paramSize, u32 priority, enum HeapID heapID);
+
 
 typedef struct {
     UnkStruct_ov22_022597BC *unk_00;

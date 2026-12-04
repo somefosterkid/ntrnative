@@ -20,7 +20,12 @@
 enum { GPU_FAST_V = 12 };
 enum { GPU_FAST_ALLEDGE = 1, GPU_FAST_COV0 = 2, GPU_FAST_SLIVER = 4 }; /* every pixel an edge pixel (lines, dots); coverage 0 (dots); a
                                                                         * sliver (g10_fast.c: its pixels grown ones); flags >> 4 & 15:
-                                                                        * a filled polygon's vertices, flags >> 8: the fan triangle's i */
+                                                                        * a filled polygon's vertices, flags >> 8 & 15: the fan
+                                                                        * triangle's i */
+/* 4 samples, the rules before 2026-11-28 (BWPORT_FAST4_FIX's A/B, g10_fast.c): shade at sample 0 even outside the triangle; a top or
+ * left edge by A > 0 || (A == 0 && B > 0) (shaders/g10_fast4.vert/.frag); an X-major top edge grown by 7/8 of a row, not to the DS's
+ * run (1 +- s / 2, g10_fast4.frag, and its ties, g10_fast.c; vertex flags, 0x4000-0x10000 are g10_fast4.vert's) */
+enum { GPU_FAST_SHADE0 = 0x1000, GPU_FAST_TL0 = 0x2000, GPU_FAST_GROW0 = 0x20000 };
 
 typedef struct GpuFast {
   float *tri;  /* triangles: ntri vertices */

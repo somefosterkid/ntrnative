@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "billboard_state.h"
+
 #include "map_object.h"
 #include "overlay_01_021F72DC.h"
 #include "overlay_01_021F944C.h"
@@ -11,26 +13,12 @@ void ov01_021F8C88(LocalMapObject *, Billboard *);
 
 s32 ov01_02205808(s32, LocalMapObject *, Billboard *);
 
-struct MapObject;
-typedef struct MapObject MapObject;
 void sub_02023EE0(Billboard *billboard, int animNum);
 int sub_02023F04(Billboard *billboard, fx32 numFrames);
 void sub_02023F40(Billboard *billboard, fx32 animFrameNum);
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    fx32 unk_04;
-} UnkStruct_ov5_021ED01C;
 int ov01_021FA44C(int param0);
-typedef struct {
-    s16 unk_00;
-    s8 unk_02;
-    s8 unk_03;
-    Billboard *unk_04;
-    UnkStruct_ov5_021ED01C unk_08;
-} UnkStruct_ov5_021EB2EC;
 void ov01_021F8C30(Billboard *param0);
-void ov01_021F796C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EB2EC *param2, int param3);
+void ov01_021F796C(LocalMapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EB2EC *param2, int param3);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov01_021F7918(LocalMapObject *obj) {
@@ -78,7 +66,7 @@ void ov01_021F7918(LocalMapObject *obj) {
 }
 #endif
 
-void ov01_021F796C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EB2EC *param2, int param3) {
+void ov01_021F796C(LocalMapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EB2EC *param2, int param3) {
     if (param3 != param2->unk_02) {
         int v0 = ov01_021FA44C(param3);
 

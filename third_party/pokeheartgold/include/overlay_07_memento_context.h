@@ -5,6 +5,7 @@
 // src/overlay_07_0222EF58_0222F600_0222F600.c) and 29 accesses; fields at every accessed offset, pads elsewhere.
 
 #include "overlay_07_alpha_fade_context.h"
+#include "overlay_07_battle_anim_common.h"
 
 struct BattleAnimSystem;
 struct ManagedSprite;
@@ -22,9 +23,9 @@ typedef struct MementoContext {
     struct ManagedSprite *defenderSprite;
     struct ManagedSprite *attackerPartnerSprite;
     struct ManagedSprite *defenderPartnerSprite;
-    struct { s16 x; s16 y; s32 data[8]; } scale;
-    struct { s16 x; s16 y; s32 data[8]; } scaleX;
-    struct { s16 x; s16 y; s32 data[8]; } defenderPos;
+    XYTransformContext scale;
+    XYTransformContext scaleX;
+    XYTransformContext defenderPos;
     int spriteState;
     int spriteDelay;
     AlphaFadeContext alpha;

@@ -14,7 +14,7 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
 s32 ov07_022220FC(void *, u16, u16, u16, u16, s32, s32, s32);
-void ov07_02222A44(void *arg0, s32 arg1, s32 arg2);
+void ov07_02222A44(XYTransformContext *arg0, s32 arg1, s32 arg2);
 s32 ov07_022222B4(XYTransformContext *);
 void ov07_02222A7C(SysTask *arg0, void *arg1);
 
@@ -151,9 +151,9 @@ BOOL ov07_02222914(AfterimageContext *ctx) {
     return 0;
 }
 
-void ov07_02222A44(void *arg0, s32 arg1, s32 arg2) {
+void ov07_02222A44(XYTransformContext *arg0, s32 arg1, s32 arg2) {
     ov07_022220FC(arg0, 0, 0xFFFF, 0, 0xFFFF, 0x20000, 0xFFFF8000, arg2);
-    *(s32 *)((u8 *)arg0 + 4) = (s32)(*(s32 *)((u8 *)arg0 + 4) * arg1);
+    arg0->data[0] = arg0->data[0] * arg1;
 }
 
 void ov07_02222A7C(SysTask *task, void *arg1) {

@@ -1317,6 +1317,9 @@ void func_ov021_021897dc(Field *field) {
 void func_ov021_021c7fb4(u32 *param_1);
 void func_ov021_021c64e0(FieldG3DObjSystem *sys);
 void func_ov021_021be4f8(FieldExpObjSystem *expObjSystem);
+#ifdef SDK_PORT
+void FieldG3DMapper_PortDrawRing(void *mapper, void *camera, void *lights, const MtxFx44 *saved);
+#endif
 // pokebw2's FieldRenderPhase2_Fieldmap: the map, then the actors and effects with their depth offsets
 void func_ov021_02189810(Field *field) {
     MtxFx44 saved;
@@ -1353,6 +1356,10 @@ void func_ov021_02189810(Field *field) {
     func_ov021_021be4f8(field->expObjSystem);
     func_ov021_021c1aec();
     func_ov021_021c1c4c(field->g3dCi);
+#ifdef SDK_PORT
+    // widescreen: field_g3d_mapper.c's side blocks, last (a full polygon RAM drops them, nothing else)
+    FieldG3DMapper_PortDrawRing(field->g3DMapper, field->g3dCamera, field->g3dLights, &saved);
+#endif
 }
 
 
@@ -1378,8 +1385,17 @@ u32 Field_GetRenderMode(Field *field)
 
 
 
+#ifdef SDK_PORT
+void SIM_SetWideMirror(int on);
+#endif
+
 void Field_SetRenderMode(Field *field, u32 mode) {
     field->renderMode = mode;
+#ifdef SDK_PORT
+    // bw-port (widescreen, docs/widescreen.md): render mode 2 is the encounter effects' (the captured 4:3 picture drawn on
+    // models): the top screen's sides mirror the DS's 256 for them instead of staying black
+    SIM_SetWideMirror(mode == 2);
+#endif
 }
 
 void *Field_Get3DCi(Field *field) {

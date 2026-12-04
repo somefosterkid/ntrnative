@@ -1,13 +1,12 @@
 #include "global.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-void sub_0205F9A0(MapObject *mapObj, const VecFx32 *vec);
-void ov01_021F9140(MapObject *param0);
+typedef struct LocalMapObject LocalMapObject;
+void sub_0205F9A0(LocalMapObject *mapObj, const VecFx32 *vec);
+void ov01_021F9140(LocalMapObject *param0);
 
-void ov01_021F9058(MapObject *param0);
+void ov01_021F9058(LocalMapObject *param0);
 
-void ov01_021F9058(MapObject *param0) {
+void ov01_021F9058(LocalMapObject *param0) {
     VecFx32 v0;
 
     ov01_021F9140(param0);

@@ -13,25 +13,6 @@ void ov07_0222600C(BattleAnimSystem *system, EmitterAnimationContext *ctx);
 
 struct SPLEmitter;
 struct SPLResource;
-enum SPLUpdateCallbackType {
-    SPL_CALLBACK_PRE_UPDATE = 0,
-    SPL_CALLBACK_POST_UPDATE = 1,
-};
-typedef void (*SPLEmitterUpdateCallback)(struct SPLEmitter *emitter, enum SPLUpdateCallbackType type);
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 BOOL ov07_022260DC(SPLEmitter *emitter);
 
 void ov07_0222600C(BattleAnimSystem *system, EmitterAnimationContext *ctx) {

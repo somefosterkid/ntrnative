@@ -55,14 +55,6 @@ void ov85_021E7AC8(UnkStruct_ov109_021D0F70 *param0, UnkStruct_ov109_021D2D78 *p
 BOOL sub_020698E8(Simple3DAnimation *anim, fx32 frameDelta, BOOL loop);
 void ov85_021E7B04(UnkStruct_ov109_021D0F70 *param0, UnkStruct_ov109_021D2FA4 *param1);
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    UnkStruct_ov109_021D2D78 *unk_10;
-    UnkStruct_ov109_021D0F70 *unk_14;
-} UnkStruct_ov109_021D2FE0;
 void ov85_021E7B8C(SysTask *param0, void *param1);
 SysTask *ov85_021E7B40(UnkStruct_ov109_021D0F70 *param0, int param1, int param2, int param3, int param4, int param5, UnkStruct_ov109_021D2D78 *param6);
 

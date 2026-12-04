@@ -28,6 +28,10 @@
 #include "sav_chatot.h"
 #include "mail_message_types.h"
 #include "save_palpad.h"
+#include "overlay_55.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_items.h"
+#include "list_menu_2d.h"
 
 extern s32 ov05_0221EA60;
 
@@ -106,8 +110,6 @@ struct FieldBattleDTO;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct GameStats;
@@ -172,19 +174,14 @@ struct GF_2DGfxRawResObj;
 
 struct GF_2DGfxRawResMan;
 
-struct SPLAlphaAnim;
 
-struct SPLBehavior;
 
-struct SPLChildResource;
 
-struct SPLColorAnim;
 
 struct SPLEmitter;
 
 struct SPLEmitterList;
 
-struct SPLEmitterState;
 
 struct SPLManager;
 
@@ -194,11 +191,8 @@ struct SPLParticleList;
 
 struct SPLResource;
 
-struct SPLResourceHeader;
 
-struct SPLScaleAnim;
 
-struct SPLTexAnim;
 
 struct SPLTexture;
 
@@ -212,15 +206,7 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -244,7 +230,7 @@ struct StringTemplateArgHeader;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
 struct PlayerProfile;
 
@@ -282,19 +268,7 @@ enum BattleBackground {
     BACKGROUND_BATTLE_HALL,
 };
 
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
 typedef u16 charcode_t;
-
 
 typedef struct WiFiHistory {
     u32 unused_00;
@@ -377,28 +351,10 @@ typedef struct BallSeal {
     u8 y;
 } BallSeal;
 
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
-
-
-
-
-
-
-
-
-
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -503,8 +459,6 @@ typedef struct G3DPipelineBuffers {
     void *textureBuffer;
 } G3DPipelineBuffers;
 
-typedef u32 TextColor;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
@@ -522,52 +476,6 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-typedef struct MsgData {
-    u16 mode;
-    u16 heapID;
-    u16 narcID;
-    u16 bankID;
-
-    union {
-        MessageBank *bank;
-        NARC *narc;
-    };
-} MsgData;
-
-typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} ListMenuItem;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
-
 typedef struct CameraPositionHistory {
     int historySize;
     int currentHistoryIndex;
@@ -580,244 +488,6 @@ typedef struct CameraPositionHistory {
     VecFx32 *positions;
 } CameraPositionHistory;
 
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
-
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-
-enum SPLUpdateCallbackType {
-    SPL_CALLBACK_PRE_UPDATE = 0,
-    SPL_CALLBACK_POST_UPDATE = 1,
-};
-
-typedef void (*SPLEmitterUpdateCallback)(struct SPLEmitter *emitter, enum SPLUpdateCallbackType type);
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
-
-typedef union SPLTextureParam {
-    u32 all;
-    struct {
-        u32 format : 4;
-        u32 s : 4;
-        u32 t : 4;
-        u32 repeat : 2;
-        u32 flip : 2;
-        u32 palColor0 : 1;
-        u32 useSharedTexture : 1;
-        u32 sharedTexID : 8;
-        u32 : 6;
-    };
-} SPLTextureParam;
-
-typedef void *(*SPLAllocFunc)(u32);
-
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
     u8 unused_01;
@@ -829,13 +499,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct MessageFormat {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} MessageFormat;
 
 void ov05_0221DDEC(UnkStruct_ov10_0221FB28 *param0, u16 *param1, u8 param2);
 

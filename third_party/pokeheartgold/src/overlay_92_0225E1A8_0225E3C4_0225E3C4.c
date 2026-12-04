@@ -17,6 +17,7 @@
 #include "overlay_92_unk_struct_ov116_022649e4.h"
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -42,7 +43,7 @@ BOOL SpriteSystem_LoadCellResObjFromOpenNarc(SpriteSystem *spriteSys, SpriteMana
 
 BOOL SpriteSystem_LoadAnimResObjFromOpenNarc(SpriteSystem *spriteSys, SpriteManager *spriteMan, NARC *narc, int memberIdx, BOOL compressed, int resourceID);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 

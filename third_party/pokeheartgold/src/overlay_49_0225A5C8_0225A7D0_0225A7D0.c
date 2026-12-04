@@ -12,7 +12,7 @@ struct G3DPipelineBuffers;
 
 struct SpriteList;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
@@ -63,9 +63,9 @@ struct SpriteList {
 
 BOOL SpriteList_Delete(SpriteList *collection);
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
-void Destroy2DGfxResObjMan(SpriteResourceCollection *spriteResources);
+void Destroy2DGfxResObjMan(GF_2DGfxResMan *spriteResources);
 
 extern const u32 ov49_02269734[4];
 

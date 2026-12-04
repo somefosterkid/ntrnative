@@ -5,6 +5,7 @@
 #include "filesystem_files_def.h"
 #include "filesystem.h"
 #include "field/overlay_01_021FB878.h"
+#include "unk_02018000.h"
 
 struct Field3DModelAnimation;
 
@@ -19,7 +20,7 @@ struct SysTaskQueue;
 void ov01_021FBD8C(SysTask *task, void *param);
 
 
-void sub_020180BC(Field3DModelAnimation *anim, const Field3dModel *model, NARC *narc, u32 memberIndex, enum HeapID heapID, NNSFndAllocator *allocator);
+
 
 void ov01_021FBD38(Field3dModel *model, void *data);
 

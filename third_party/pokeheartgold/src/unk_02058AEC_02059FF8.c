@@ -17,6 +17,7 @@
 #include "unk_0200A090.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "unk_02035900.h"
 
 struct TrainerCase;
 struct PlayerProfile;
@@ -48,7 +49,6 @@ enum UnionRoomPendingConnection {
     UR_PENDING_CONNECTION_UNION,
     UR_PENDING_CONNECTION_DRAW,
 };
-BOOL sub_020376F8(void);
 typedef void (*UnionRoomTask)(UnionRoomManager *);
 void sub_0205A904(enum UnionRoomStatus status);
 enum MapHeaderID {

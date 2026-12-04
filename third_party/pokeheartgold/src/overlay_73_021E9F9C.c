@@ -4,8 +4,9 @@
 #include "render_window.h"
 #include "text.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "overlay_73.h"
+#include "overlay_00_thumb.h"
 
-s32 ov73_021E6A70(s32, s32);
 
 s32 ov73_021EA218(WifiBattleTowerAppState *, s32, s32);
 
@@ -16,7 +17,7 @@ void ov73_021E9FF8(WifiBattleTowerAppState *arg0, MsgData *arg1, s32 arg2, u32 a
 
 s32 ov73_021E9F9C(WifiBattleTowerAppState *arg0) {
     s32 tmp;
-    tmp = ov73_021E6A70(0 - arg0->dwcErrorDetail, arg0->dwcErrorType);
+    tmp = ov00_021E6A70(0 - arg0->dwcErrorDetail, arg0->dwcErrorType);
     ov73_021EA218(arg0, tmp, 0 - arg0->dwcErrorDetail);
     arg0->state = NINTENDO_WFC_STATE_WAIT_ERROR_DISMISS;
     return 3;

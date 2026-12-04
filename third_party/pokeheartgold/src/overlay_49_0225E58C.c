@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 
 #include "constants/heap.h"
 #include "overlay_49_unk_struct_ov70_02261_e10_t.h"
@@ -18,11 +19,8 @@ typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
 
 typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
 
-typedef struct UnkStruct_ov70_02260BB8_t UnkStruct_ov70_02260BB8;
 
-typedef struct UnkStruct_ov70_022610B8_t UnkStruct_ov70_022610B8;
 
-typedef struct UnkStruct_ov70_02260E8C_t UnkStruct_ov70_02260E8C;
 
 u16 ov49_0225D1C0(const UnkStruct_ov70_022610B8 *param0);
 
@@ -79,8 +77,6 @@ void ov49_0225E58C(UnkStruct_ov70_02261E10 *param0, u8 param1, u8 param2) {
         }
     }
 }
-
-void ov49_0225D214(UnkStruct_ov70_02260BB8 *param0, UnkStruct_ov70_022610B8 *param1, u8 param2, int param3);
 
 void ov49_0225D328(UnkStruct_ov70_02260BB8 *param0, UnkStruct_ov70_022610B8 *param1, int param2);
 

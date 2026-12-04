@@ -25,8 +25,6 @@ struct BgConfig;
 
 struct ColoredArrow;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct ListMenuTemplate;
@@ -42,14 +40,6 @@ struct NamingScreenArgs;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -318,7 +308,6 @@ void ov64_0222FA70(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2
 BOOL ov64_0222FBA4(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2, enum HeapID heapID);
 
 void ov64_0222FC1C(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2, enum HeapID heapID);
-
 
 void ov43_0222C550(PalPadRoster *param0, PalPadGfx *param1, u32 param2, enum HeapID heapID);
 

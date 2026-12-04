@@ -419,6 +419,42 @@ reproduces it (Mac, llvmpipe, Simulator are right), so the self-check now decide
   - What the Mac cannot show: the worker builds the mid's records (~4.2 ms on the phone with 4 samples) before the mid is due,
     as at 8597aa725; the phone's bench row with this build is the check.
 
+### (2026-11-28): the self-check in the background
+
+The self-check (gpu_bridge.c, the 30th, 300th and 1800th frame each core draws with 3D) did all its work in one render call: the
+CPU's records (10.5 ms at Resolution 3, 4 samples, 38401 records), the frame drawn once more and waited for (6.3 ms), the compare
+(4.2 ms). Black 2 Aspertia at the phone's settings, real time on the M2: a 21-48 ms Stage2 at f326 (the 300th), a 25 ms jump and
+1-2 dropped presents every run; the bug hunt's Castelia stall (a 40 ms renderer frame at f441, Exact 4 samples only) was the same
+check (its 300th 3D frame came late after the fast forward; 4 samples quadruple the records). Now the frame checked is drawn as any
+other: right after its 3D layer, gpu_spans_grab copies pass S's records off the GPU without a wait (Metal: a blit in the frame's
+command buffer; GL: ReadPixels into a pixel-pack buffer, mapped two render calls later), the bridge copies what the CPU's builder
+reads of the frame's state (gpu_spans_state: the geometry engine's output and the 3D registers, ~330 KB, in a zeroed state with no
+pointer into the slot), and once the copy is there a vcore task thread builds the CPU's records and compares (gpu_spans_check_cpu).
+Only a check that finds a difference, or whose copy failed (a command buffer's error, a failed map, a GL error the copy raised: a
+GPU whose pass S faults), runs the old way on the next frame (gpu_spans_check: drawn again, each way tried until one is right),
+which decides as before. The copy's buffer (7.4 MB here) is dropped once read. `BWPORT_GPU_SPANCHECK=sync`: every check the old
+way (A/B); `=failcopy`: every copy taken as failed (a test of that path). On Apple the task runs at a utility QoS, below the
+game's threads (a pool thread inherits the render thread's QoS, default here; the test phone has two performance cores), and back
+at its own after; `=keepqos`: at its thread's QoS, as before (A/B). Elsewhere the task keeps its thread's priority (vcore's tasks
+have none of their own). The log gives each verdict's time: Aspertia, real time, phone settings on the M2, 3 runs each: the task
+16.7-18.8 ms, the verdict 48-51 ms after its frame (`keepqos`: 16.4-18.1 ms, 34-48 ms), no drop or late tick at either check.
+- Aspertia, 3 runs each, phone settings (scratch/hitch/rt): max Stage2 2.8-4.4 ms (sync: 24.9), no jump or drop at the check
+  (sync: a 25 ms jump at f327, a drop at f326). Castelia from f71: max Stage2 3.6 ms, no drop at f371 (sync: 41.5 ms, 2 drops).
+- The same records and verdicts: 38401 records, 0 integer fields differ, both ways; `gpu_render --spans-check` (now also the
+  background way) on Metal and GL at 1x, 2x AA off, 3x 4 samples. A pass S made wrong on purpose (Metal: the kernel's xs + 7; GL:
+  BWPORT_GPU_SHADERS) is found by the background check, checked again the old way on the next frame, and turned off (GL: the
+  cascade tf, chunk, range, frag, cpu with its diagnostics), as before.
+- Windows, Linux and Android get the same (the GL half); a GPU whose pass S is wrong draws with it a few frames longer than before
+  (the copy, the task's ~15 ms, then the old check's frame).
+- The review's fixes (2026-11-28, scratch/hitch/rt): the Metal copy buffer leaked at each core release (gpu_mtl_release freed the
+  struct with it still set): Aspertia with Resolution 2 <-> 3 every 150 frames (17 cores), the process's IOAccelerator memory
+  44 -> 147 MB, now flat at 28-41. A failed copy took the check with no verdict; now it goes the old way: failcopy alone checks
+  the old way and keeps pass S (0 differ), failcopy with a wrong pass S (Metal: the old way's readback + 7; GL: BWPORT_GPU_SHADERS)
+  turns it off at the first check, a GL error forced in the copy fails it with no frame's 3D lost. A GL error raised before the
+  copy is held for the next gpu_render_prepared (as it found it before). On the render thread (M2, Metal and GL): the state copy
+  0.1-0.8 ms (was 4 MB), the records' copy 0.4-3.8 ms (malloc + memcpy of 7.4 MB, the map on GL); left there: 3 reruns, drops
+  1/0/0 none at the checks, max Stage2 at the checks 1.1-3.8 ms.
+
 ###
 
 Done, all five steps (commits 24d139edf, b38315510 and the one after them, one fragment per record): pass S builds the records on the GPU by default, `BWPORT_GPU_SPANS=cpu`

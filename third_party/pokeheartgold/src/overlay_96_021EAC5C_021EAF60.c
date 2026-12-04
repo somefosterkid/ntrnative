@@ -45,6 +45,8 @@
 #include "touchscreen.h"
 #include "constants/heap.h"
 #include "overlay_41_unk_struct_ov22_022597BC.h"
+#include "software_sprite.h"
+#include "overlay_80_battle_tower.h"
 
 void ov96_021EAF60(Ov96SpriteSet *set, s32 index, s32 screens, void *pltt) {
     ov96_021E8BF4(set->man, index, screens, pltt);
@@ -82,8 +84,6 @@ typedef struct PhotoPokemon PhotoPokemon;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
-
-typedef struct SoftwareSprite SoftwareSprite;
 
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 
@@ -939,13 +939,8 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;

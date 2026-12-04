@@ -7,6 +7,7 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "overlay_40_unk_struct_0208_b878.h"
 
 struct ManagedSprite;
 
@@ -28,48 +29,10 @@ struct SysTask;
 
 struct SysTaskQueue;
 
-typedef struct {
-    int unk_00;
-    enum HeapID heapID;
-    int unk_08;
-    int unk_0C;
-    fx32 unk_10;
-} UnkStruct_0208B284;
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
-typedef struct {
-    NARC *unk_00;
-    SpriteSystem *unk_04;
-    SpriteManager *unk_08;
-    PaletteData *unk_0C;
-} UnkStruct_0208B878_sub1;
-
-typedef struct {
-    ManagedSprite *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    int unk_08;
-    int unk_0C;
-} UnkStruct_0208B878_sub2;
-
-typedef struct {
-    UnkStruct_0208B878_sub1 unk_00;
-    UnkStruct_0208B284 unk_10;
-    UnkStruct_0208B878_sub2 unk_24[12];
-    int unk_E4;
-    int unk_E8;
-    int unk_EC;
-    BOOL unk_F0;
-    SysTask *unk_F4;
-    int unk_F8;
-    int unk_FC;
-    int unk_100;
-    int unk_104;
-} UnkStruct_0208B878;
 
 extern const int _02102814[7];
 

@@ -8,13 +8,11 @@
 #include "overlay_01_021FC4C4.h"
 #include "gf_3d_loader.h"
 
-struct MapObject;
 struct GF_2DGfxRawResMan;
 struct ResourceHeap;
 struct TextureResourceManager;
 struct UnkStruct_ov5_021ED0A4_t;
 struct UnkStruct_ov5_021ED110;
-typedef struct MapObject MapObject;
 typedef struct TextureResourceManager TextureResourceManager;
 extern const int ov01_02206CF0[];
 extern const int ov01_02207260[];

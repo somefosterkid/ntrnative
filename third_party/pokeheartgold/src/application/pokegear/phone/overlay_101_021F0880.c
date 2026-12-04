@@ -188,7 +188,7 @@ int PokegearPhone_HandleTouchInput(PokegearPhoneAppData *phoneApp) {
 }
 
 // return value is a state for PokegearPhone_HandleMoveContactsInput
-int PokegearPhone_HandleInput_MovingContacts(PokegearPhoneAppData *phoneApp) {
+BOOL PokegearPhone_HandleInput_MovingContacts(PokegearPhoneAppData *phoneApp) {
     int isTouch;
     int result;
 

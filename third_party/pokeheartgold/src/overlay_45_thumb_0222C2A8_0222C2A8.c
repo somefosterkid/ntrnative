@@ -21,7 +21,6 @@ struct SavePageInfo;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
@@ -134,7 +133,6 @@ typedef struct SaveDataState {
 
 void ov45_0222A844(const WiFiPlazaProfile *profile, PlayerProfile *param1, enum HeapID heapID);
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct {
     enum PlazaMinigame unk_00;

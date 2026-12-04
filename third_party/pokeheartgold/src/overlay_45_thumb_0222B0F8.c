@@ -9,12 +9,10 @@
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 BOOL ov45_0222A3A0(const WiFiPlazaSystem *param0);
 void ov45_0222B118(WiFiPlazaSystem *param0, int param1);

@@ -4,8 +4,6 @@
 #include "heap.h"
 #include "overlay_07_bg_scroll_context.h"
 
-s32 ov07_02222B70(void *);
-
 void sub_02014BD8(ScreenScrollManager *screenScrollMgr);
 
 void *ov07_02222D90(int bgID);
@@ -14,7 +12,7 @@ void ov07_02222D3C(BgScrollContext *ctx) {
     if (ctx == NULL) {
         GF_AssertFail();
     }
-    ov07_02222B70(ctx);
+    ov07_02222B70(&ctx->dmaController);
     if (ctx->screenScrollMgr != NULL) {
         sub_02014BD8(ctx->screenScrollMgr);
     }

@@ -99,17 +99,18 @@ BOOL ScrCmd_442(ScriptContext *ctx) {
 
 BOOL ScrCmd_443(ScriptContext *ctx) {
     u8 index = ScriptReadByte(ctx);
-    FrontierFieldSystem *frontierFsys = ctx->fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = ctx->fieldSystem->frontierFsys;
     if (frontierFsys == NULL) {
         return FALSE;
     }
-    MailMessage *intro = &frontierFsys->unk78[index].introMessage;
-    if (intro->msg_bank == 0xFFFF) {
+    // introMsg is MailMessage-shaped {bank, msgNo, fields[2]}; bank 0xFFFF selects the tower trainer message bank.
+    u16 *intro = frontierFsys->opponents[index].trainer.introMsg;
+    if (intro[0] == 0xFFFF) {
         MsgData *messageData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 723, HEAP_ID_FIELD3);
-        ov01_021EF4DC(ctx, messageData, intro->msg_no, TRUE, NULL);
+        ov01_021EF4DC(ctx, messageData, intro[1], TRUE, NULL);
         DestroyMsgData(messageData);
     } else {
-        ov01_021EF564(ctx, intro->msg_bank, intro->msg_no, intro->fields[0], intro->fields[1], TRUE);
+        ov01_021EF564(ctx, intro[0], intro[1], intro[2], intro[3], TRUE);
     }
     SetupNativeScript(ctx, ov01_021EF348);
     return TRUE;

@@ -23,7 +23,7 @@ u32 ov01_021F6CFC(u8 *param_1);
 
 s32 ov01_021F71C4(void *, s32);
 s32 sub_0202C2DC(WiFiList *, s32);
-s32 ov01_021F6D78(void *arg0);
+s32 ov01_021F6D78(struct UnkStruct_ov5_021EAE78 *arg0);
 s32 ov01_021F6E44(struct UnkStruct_ov5_021EAE78 *arg0);
 
 u32 ov01_021F6CFC(u8 *param_1) {
@@ -47,7 +47,7 @@ u32 ov01_021F6CFC(u8 *param_1) {
     return 0;
 }
 
-s32 ov01_021F6D78(void *arg0) {
+s32 ov01_021F6D78(struct UnkStruct_ov5_021EAE78 *arg0) {
     WiFiList *wiFiList;
     s32 v0;
     s32 v2;
@@ -60,7 +60,7 @@ s32 ov01_021F6D78(void *arg0) {
 loop_2:
         if (*(s32 *)((u8 *)v1 + offsetof(UnkStruct_ov5_021EAE78, unk_48)) == 2) {
             *((s32 *)&((UnkStruct_ov5_021EAE78 *)arg0)->unk_6C[7]) = v0;
-            *(s32 *)((u8 *)(arg0 + (v0 * 4)) + 0x48) = 0;
+            (&arg0->unk_48)[v0] = 0;
         } else {
             v1 += 1;
             v0 += 1;

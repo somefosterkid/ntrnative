@@ -1,8 +1,8 @@
 #include "global.h"
 
 #include "unk_02035900.h"
+#include "unk_proto_wide.h"
 
-BOOL sub_02036FD8(int arg0, void *arg1, int arg2);
 
 void sub_020376D4(s32 arg0, SafariZoneAreaSet *areaSet) {
     sub_02036FD8(arg0, areaSet, 0);

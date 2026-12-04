@@ -5,6 +5,7 @@
 #include "system.h"
 #include "touchscreen.h"
 
+#include "overlay_96_ov96_rd_banner.h"
 #include "overlay_96_ov96_rd_work.h"
 
 void ov96_02216200(PokeathlonCourseData *arg0);
@@ -26,11 +27,13 @@ s32 ov96_02216234(PokeathlonCourseData *arg0) {
     u8 *temp_r0;
     u8 *temp_r5;
     Ov96RdWork *temp_r4;
+    Ov96RdBanner *banner;
 
     temp_r4 = PokeathlonCourse_GetHeapAllocPtr4(arg0);
     temp_r0 = PokeathlonCourse_GetDataCopyArea(arg0);
     temp_r5 = ov96_021E8A20(temp_r0);
-    if (((u32) * (u32 *)((u8 *)(ov96_021E8A20(temp_r0 + 0xF0)) + 0x20) >> 0x1F) == 1) {
+    banner = ov96_021E8A20(temp_r0 + 0xF0);
+    if ((banner->unk_20 >> 0x1F) == 1) {
         ov96_02217820(&temp_r4->sprites);
         ov96_021EB144(temp_r4->spriteSet, 1);
         ov96_0221964C(temp_r4->unk_180);

@@ -15,6 +15,9 @@
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "field_types_def.h"
 #include "screen_fade.h"
+#include "gf_gfx_loader.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct OverlayManager;
 
@@ -123,7 +126,7 @@ void sub_020397C8(void);
 
 BOOL sub_020397FC(void);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 
@@ -760,38 +763,10 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-typedef u32 TextColor;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
 } ListMenuCursor;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

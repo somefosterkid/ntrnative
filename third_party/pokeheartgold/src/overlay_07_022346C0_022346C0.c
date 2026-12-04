@@ -4,7 +4,7 @@
 #include "overlay_07_particle_effect.h"
 
 // the particle system calls (unk_02014DA0.h declares their first parameter as SPLEmitter *; they take the ParticleSystem)
-s32 sub_020154B0(ParticleSystem *particleSystem);
+BOOL sub_020154B0(ParticleSystem *particleSystem);
 SPLEmitter *sub_02015494(ParticleSystem *particleSystem, s32 resourceID, void (*callback)(SPLEmitter *), void *param);
 void sub_02015528(ParticleSystem *particleSystem, int projection);
 

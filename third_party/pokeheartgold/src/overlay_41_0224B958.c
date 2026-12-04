@@ -18,7 +18,6 @@ struct PokemonSpriteTransforms;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
 typedef struct PhotoAccessory {
     u8 unk_00;
     u8 xPos;
@@ -158,46 +157,6 @@ typedef struct PokemonSpriteManager {
     u8 excludeIdentity;
     u32 hideShadows;
 } PokemonSpriteManager;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
 u32 sub_0202BEFC(const PhotoAccessory *accessory);
 typedef struct {
     const PhotoPokemon *photoMon;

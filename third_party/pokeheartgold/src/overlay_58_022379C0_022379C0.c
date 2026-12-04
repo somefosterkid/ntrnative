@@ -2,12 +2,13 @@
 
 #include "party.h"
 #include "pokemon_mood.h"
+#include "unk_02031B0C.h"
 
 s32 sub_02031DA0(void *, void *);
 
-void ov58_022379C0(void *arg0, Party *party, s32 slot);
+void ov58_022379C0(ApricornJuice *arg0, Party *party, s32 slot);
 
-void ov58_022379C0(void *arg0, Party *party, s32 slot) {
+void ov58_022379C0(ApricornJuice *arg0, Party *party, s32 slot) {
     u16 data[7];
     s8 mods[5];
     PartyExtraSub cur;
@@ -27,7 +28,7 @@ void ov58_022379C0(void *arg0, Party *party, s32 slot) {
 
     MI_CpuFill8(mods, 0, 5);
     sub_02031DA0(arg0, data);
-    friendship = ((u8 *)arg0)[2];
+    friendship = arg0->mildness;
     t = (u32)(data[0] << 28) >> 28;
     if (t >= 5) {
         idx1 = ((u8 *)data)[6];

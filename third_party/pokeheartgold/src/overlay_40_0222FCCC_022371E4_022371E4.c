@@ -9,13 +9,13 @@ struct CharTransferAllocation;
 
 struct EasyChatSentence;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -25,7 +25,7 @@ struct PaletteData;
 
 struct PokemonSprite;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct PokemonSpriteShadow;
 
@@ -43,7 +43,7 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -864,7 +864,7 @@ struct UnkStruct_020F3DCC_t {
     const UnkStruct_020F3DCC *unk_20;
 };
 
-typedef struct FontOAM FontOAM;
+struct TextOBJ;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
@@ -897,7 +897,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchScreenRect *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     CharTransferAllocation unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -1295,7 +1295,7 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void GetSpeciesNameIntoArray(u16 species, u32 heapID, charcode_t *dst);
@@ -1408,11 +1408,11 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
 typedef struct PCBoxes PCBoxes;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 typedef struct {
     SaveData *saveData;
@@ -1440,8 +1440,8 @@ typedef struct {
     int unk_3E8;
     int unk_3EC;
     int unk_3F0;
-    MessageLoader *unk_3F4;
-    StringTemplate *unk_3F8;
+    struct MsgData *unk_3F4;
+    struct MessageFormat *unk_3F8;
     String *unk_3FC;
     UnkStruct_ov61_0222B920 unk_400;
     u8 unk_40D;
@@ -1516,7 +1516,7 @@ typedef struct {
     Window unk_18;
     const UnkStruct_ov62_02248CDC *unk_28;
     ManagedSprite *unk_2C[2];
-    MessageLoader *unk_34;
+    struct MsgData *unk_34;
     UnkStruct_ov62_02233310_sub1 unk_38;
     BOOL unk_48;
     u8 padding_4C[4];
@@ -1547,15 +1547,15 @@ typedef struct {
     TouchScreenActions *unk_18;
     TouchScreenRect unk_1C[5];
     BOOL unk_30;
-    MessageLoader *unk_34;
-    MessageLoader *unk_38;
+    struct MsgData *unk_34;
+    struct MsgData *unk_38;
     UnkStruct_02012744 *unk_3C;
     int unk_40;
     int unk_44;
     u8 unk_48;
     u8 padding_49[3];
     G3DPipelineBuffers *unk_4C;
-    PokemonSpriteManager *unk_50;
+    struct PokepicManager *unk_50;
     UnkStruct_ov62_022349A8 unk_54;
     UnkStruct_ov62_0223359C unk_46C;
     UnkStruct_ov62_02233310 unk_48C;
@@ -1635,7 +1635,7 @@ typedef struct {
 typedef struct {
     u8 padding_00[4];
     ManagedSprite *unk_08;
-    FontOAM *unk_0C;
+    struct TextOBJ *unk_0C;
     UnkStruct_02012B20 *unk_10;
     CharTransferAllocation unk_14;
 } UnkStruct_ov62_022312B0;

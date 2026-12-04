@@ -8,6 +8,7 @@
 #include "sprite.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "systask_environment.h"
 
 struct PaletteAnimator;
 typedef struct PaletteAnimator PaletteAnimator;
@@ -25,22 +26,8 @@ struct PaletteAnimator {
 };
 
 void sub_0201649C(PaletteAnimator *param0, u8 param1);
+void sub_020164C4(PaletteAnimator *palAnim);
 
-void DestroySysTaskAndEnvironment(Sprite *gfxElem);
-typedef struct ChooseStarterRotation {
-    fx32 verticalOffset;
-    fx32 verticalOffsetMultiplier;
-    int frameCountMax;
-    int frameCount;
-} ChooseStarterRotation;
-typedef struct ChooseStarterCursor {
-    Sprite *sprite;
-    SpriteResource *resources[6];
-    VecFx32 position;
-    SysTask *movementTask;
-    ChooseStarterRotation starterRotation;
-} ChooseStarterCursor;
-void sub_020164C4(ChooseStarterCursor *cursor);
 
 void sub_0201649C(PaletteAnimator *param0, u8 param1) {
 
@@ -56,6 +43,6 @@ void sub_0201649C(PaletteAnimator *param0, u8 param1) {
     }
 }
 
-void sub_020164C4(ChooseStarterCursor *cursor) {
-    DestroySysTaskAndEnvironment(cursor->sprite);
+void sub_020164C4(PaletteAnimator *palAnim) {
+    DestroySysTaskAndEnvironment(palAnim->unk_00);
 }

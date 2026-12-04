@@ -1,10 +1,12 @@
 #include "global.h"
 
-s32 sub_02032588(void *, u8 *, u16);
+#include "unk_02031B0C.h"
 
-void sub_02031DA0(u8 *arg0, void *arg1);
+s32 sub_02032588(u16 *, u8 *, u16);
 
-void sub_02031DA0(u8 *arg0, void *arg1) {
+void sub_02031DA0(u8 *arg0, ApricornJuiceRanks *arg1);
+
+void sub_02031DA0(u8 *arg0, ApricornJuiceRanks *arg1) {
     u8 sp4[12];
     u8 sp0;
     void *var_r3;
@@ -21,7 +23,7 @@ void sub_02031DA0(u8 *arg0, void *arg1) {
     void *var_r1;
     void *var_r1_2;
 
-    MI_CpuFill8(arg1, 0U, 0xEU);
+    MI_CpuFill8(arg1, 0U, sizeof(ApricornJuiceRanks));
     MI_CpuFill8(&sp4[2], 0U, 0xAU);
     var_r0 = 0;
     sp0 = 0;
@@ -67,65 +69,65 @@ void sub_02031DA0(u8 *arg0, void *arg1) {
     var_r3 = &sp4[2];
     var_r5 = sp4[11];
     do {
-        *(u8 *)((u8 *)(arg1 + var_r4) + 6) = (u8) * (u8 *)var_r3;
+        arg1->order[var_r4] = (u8) * (u8 *)var_r3;
         if (var_r5 == *(u8 *)((u8 *)var_r3 + 1)) {
-            ((u8 *)arg1)[0xB]++;
+            arg1->topCount++;
         }
         var_r4 += 1;
         var_r3 += 2;
     } while (var_r4 < 5);
-    ((u8 *)arg1)[0xC] = sp0;
+    arg1->rankCount = sp0;
     switch (sp0) {
     case 0:
-        *(u16 *)arg1 = (6 | (*(u16 *)arg1 & ~0xF));
+        arg1->ranks[0].flavor = 6;
         return;
     case 1:
-        sub_02032588(arg1, &sp4[2], 0);
-        *(u16 *)((u8 *)arg1 + 2) = (6 | (*(u16 *)((u8 *)arg1 + 2) & ~0xF));
+        sub_02032588(&arg1->ranks[0].raw, &sp4[2], 0);
+        arg1->ranks[1].flavor = 6;
         break;
     case 2:
-        sub_02032588(arg1, &sp4[2], 0);
-        sub_02032588(arg1 + 2, &sp4[4], 1);
-        *(u16 *)((u8 *)arg1 + 4) = (6 | (*(u16 *)((u8 *)arg1 + 4) & ~0xF));
+        sub_02032588(&arg1->ranks[0].raw, &sp4[2], 0);
+        sub_02032588(&arg1->ranks[1].raw, &sp4[4], 1);
+        arg1->ranks[2].flavor = 6;
         break;
     case 3:
-        sub_02032588(arg1, &sp4[2], 0);
-        sub_02032588(arg1 + 2, &sp4[4], 1);
-        sub_02032588(arg1 + 4, &sp4[6], 2);
+        sub_02032588(&arg1->ranks[0].raw, &sp4[2], 0);
+        sub_02032588(&arg1->ranks[1].raw, &sp4[4], 1);
+        sub_02032588(&arg1->ranks[2].raw, &sp4[6], 2);
         break;
     case 4:
     case 5:
-        if ((s32)(*(u8 *)((u8 *)(sp4) + 3) - *(u8 *)((u8 *)(sp4) + 9)) <= 0xC) {
-            *(u16 *)arg1 = (5 | (*(u16 *)arg1 & ~0xF));
-            *(u16 *)arg1 = ((*(u16 *)arg1 & 0xFFFF00FF) | ((u32)(sp4[3] << 24) >> 16));
-            *(u16 *)((u8 *)arg1 + 2) = ((*(u16 *)((u8 *)arg1 + 2) & ~0xF) | 6);
-            *(u16 *)((u8 *)arg1 + 2) = ((*(u16 *)((u8 *)arg1 + 2) & 0xFFFF00FF) | ((u32)(sp4[5] << 24) >> 16));
-            *(u16 *)((u8 *)arg1 + 4) = ((*(u16 *)((u8 *)arg1 + 4) & ~0xF) | 6);
-            *(u16 *)((u8 *)arg1 + 4) = ((*(u16 *)((u8 *)arg1 + 4) & 0xFFFF00FF) | ((u32)(sp4[7] << 24) >> 16));
-            *(s8 *)((u8 *)arg1 + 0xC) = 1;
-            temp_r0 = *(u8 *)((u8 *)(sp4) + 3);
+        if ((s32)(sp4[3] - sp4[9]) <= 0xC) {
+            arg1->ranks[0].flavor = 5;
+            arg1->ranks[0].value = sp4[3];
+            arg1->ranks[1].flavor = 6;
+            arg1->ranks[1].value = sp4[5];
+            arg1->ranks[2].flavor = 6;
+            arg1->ranks[2].value = sp4[7];
+            arg1->rankCount = 1;
+            temp_r0 = sp4[3];
             if ((u32)temp_r0 > 0x14U) {
-                *(u16 *)arg1 = (0x30 | (*(u16 *)arg1 & ~0xF0));
+                arg1->ranks[0].tier = 3;
             } else {
                 if ((u32)temp_r0 > 7U) {
-                    *(u16 *)arg1 = (0x20 | ((*(u16 *)arg1) & ~0xF0));
+                    arg1->ranks[0].tier = 2;
                 } else {
-                    *(u16 *)arg1 = (0x10 | ((*(u16 *)arg1) & ~0xF0));
+                    arg1->ranks[0].tier = 1;
                 }
             }
         } else {
-            sub_02032588(arg1, &sp4[2], 0);
-            sub_02032588(arg1 + 2, &sp4[4], 1);
+            sub_02032588(&arg1->ranks[0].raw, &sp4[2], 0);
+            sub_02032588(&arg1->ranks[1].raw, &sp4[4], 1);
             if (sp0 == 4) {
-                sub_02032588(arg1 + 4, &sp4[10], 2);
+                sub_02032588(&arg1->ranks[2].raw, &sp4[10], 2);
             } else {
-                *(u16 *)((u8 *)arg1 + 4) = (5 | (*(u16 *)((u8 *)arg1 + 4) & ~0xF));
-                *(u16 *)((u8 *)arg1 + 4) = (0x10 | (*(u16 *)((u8 *)arg1 + 4) & ~0xF0));
-                *(u16 *)((u8 *)arg1 + 4) = ((*(u16 *)((u8 *)arg1 + 4) & 0xFFFF00FF) | ((u32)(sp4[7] << 24) >> 16));
+                arg1->ranks[2].flavor = 5;
+                arg1->ranks[2].tier = 1;
+                arg1->ranks[2].value = sp4[7];
             }
         }
         break;
     }
-    ((u8 *)arg1)[0xC] = sp0;
+    arg1->rankCount = sp0;
     return;
 }

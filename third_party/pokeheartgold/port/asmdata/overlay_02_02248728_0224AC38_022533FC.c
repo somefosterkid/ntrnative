@@ -2,7 +2,7 @@
 #include "global.h"
 #include "overlay_02_fly_landing.h"
 
-/* type copied from src/overlay_02_02248728_0224B45C_0224B45C.c:657 (defined in a .c file) */
+/* type copied from src/overlay_02_02248728_0224B45C_0224B45C.c:655 (defined in a .c file) */
 typedef int (*FlyLandingTaskFunc)(FlyLandingEnv *);
 
 extern char ov02_022495B8[];

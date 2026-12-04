@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_112.h"
 
 #include "overlay_112_ir_state.h"
 
@@ -6,7 +7,6 @@
 
 s32 ov112_021E59A8(void);
 
-s32 ov112_021E7668(void);
 
 u8 ov112_021E7670(void);
 u8 ov112_021E768C(void);

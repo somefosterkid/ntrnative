@@ -4,10 +4,8 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
-u32 sub_02060FA8(MapObject *mapObj, int dir);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+u32 sub_02060FA8(LocalMapObject *mapObj, int dir);
 int PlayerAvatar_GetXCoord(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetZCoord(PlayerAvatar *const playerAvatar);
 int GetDeltaXByFacingDirection(int dir);
@@ -17,7 +15,7 @@ u32 sub_0205DFEC(PlayerAvatar *playerAvatar, int dir);
 void sub_0205DFFC(PlayerAvatar *playerAvatar, int dir, int *x, int *z);
 
 u32 sub_0205DFEC(PlayerAvatar *playerAvatar, int dir) {
-    MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     return sub_02060FA8(mapObj, dir);
 }
 

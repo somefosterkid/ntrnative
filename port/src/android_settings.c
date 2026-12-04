@@ -18,6 +18,13 @@ extern void SIM_UISettingSet(const char *key, int v);
 extern const char *SIM_UIStatus(void);
 extern int SIM_Renderer3DFastState(const char **how); // libntr-ios-fastgl.patch: 1 drawn, 0 cannot, -1 not tried; how or why
 extern void SIM_PerfTestStart(void) __attribute__((weak));
+// the controller mapper (libntr sim_main.cpp; docs/settings-layout.md "Controller buttons")
+extern int SIM_PadCapture(int op);
+extern int SIM_PadMapGet(int slot);
+extern const char *SIM_PadMapName(int code, char *buf, int n);
+extern int SIM_PadMapSet(int slot, int code);
+extern void SIM_PadMapReset(void);
+extern void SIM_PadVirtual(const char *op, int arg);
 
 static volatile int sOpen;       // present() was called and the dialog has not ended
 static volatile int sShown;      // the dialog is on screen
@@ -189,6 +196,47 @@ JNIEXPORT __attribute__((visibility("default"))) jstring JNICALL Java_com_bwport
 JNIEXPORT __attribute__((visibility("default"))) jstring JNICALL Java_com_bwport_app_SettingsScreen_nativeFast3DWhyNot(JNIEnv *env, jclass c) {
     const char *how = "";
     return SIM_Renderer3DFastState(&how) == 0 ? (*env)->NewStringUTF(env, how) : NULL;
+}
+
+// ---- the controller mapper: SettingsScreen's Controls > Controller buttons, on the UI thread (the game thread is parked in
+// SimTouchSettingsWait while the dialog is up: sOpen). SIM_PadCapture: 1 listen, 0 poll (a code, -1 none yet, -2 no controller), -1 stop.
+JNIEXPORT __attribute__((visibility("default"))) jint JNICALL Java_com_bwport_app_SettingsScreen_nativePadCapture(JNIEnv *env, jclass c, jint op) {
+    if (!sOpen && op != -1) {   // (a dialog that showed after the game's 10 s wait ran out: the game is running, leave its pad alone)
+        return -1;
+    }
+    return SIM_PadCapture(op);
+}
+
+JNIEXPORT __attribute__((visibility("default"))) jint JNICALL Java_com_bwport_app_SettingsScreen_nativePadMapGet(JNIEnv *env, jclass c, jint slot) {
+    return SIM_PadMapGet(slot);
+}
+
+JNIEXPORT __attribute__((visibility("default"))) jstring JNICALL Java_com_bwport_app_SettingsScreen_nativePadMapName(JNIEnv *env, jclass c, jint code) {
+    char b[64];
+    return (*env)->NewStringUTF(env, SIM_PadMapName(code, b, sizeof b));
+}
+
+JNIEXPORT __attribute__((visibility("default"))) jint JNICALL Java_com_bwport_app_SettingsScreen_nativePadMapSet(JNIEnv *env, jclass c, jint slot, jint code) {
+    return sOpen ? SIM_PadMapSet(slot, code) : -1;
+}
+
+JNIEXPORT __attribute__((visibility("default"))) void JNICALL Java_com_bwport_app_SettingsScreen_nativePadMapReset(JNIEnv *env, jclass c) {
+    if (sOpen) {
+        SIM_PadMapReset();
+    }
+}
+
+// the test's controller (BWPORT_VPAD set: the virtual joystick of sim_main.cpp's PadVirtualOp: attach, down N, up N): the dialog turns an
+// injected KEYCODE_BUTTON_x (`adb shell input keyevent`, which no real controller sends) into a press of it while it listens
+JNIEXPORT __attribute__((visibility("default"))) void JNICALL Java_com_bwport_app_SettingsScreen_nativePadTest(JNIEnv *env, jclass c, jstring op, jint arg) {
+    const char *o;
+
+    if (!sOpen || getenv("BWPORT_VPAD") == NULL) {
+        return;
+    }
+    o = (*env)->GetStringUTFChars(env, op, NULL);
+    SIM_PadVirtual(o, arg);
+    (*env)->ReleaseStringUTFChars(env, op, o);
 }
 
 JNIEXPORT __attribute__((visibility("default"))) void JNICALL Java_com_bwport_app_SettingsScreen_nativeShown(JNIEnv *env, jclass c) {

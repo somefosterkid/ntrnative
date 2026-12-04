@@ -17,6 +17,7 @@
 #include "overlay_90_unk_struct_ov114_0225c76c.h"
 #include "overlay_90_unk_struct_ov114_0225c9a8.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
+#include "unk_02034354.h"
 
 // ov91-93 view of the Wi-Fi Plaza launch record: 0x34 here (embedded by value), the header copy is 0x3c
 typedef struct UnkStruct_ov66_02230DBC {
@@ -394,7 +395,7 @@ void *OverlayManager_GetArgs(ApplicationManager *appMan);
 
 void ov90_02258800(UnkStruct_ov114_0225C76C *param0, BOOL param1, SaveData *saveData, BOOL param3, UnkStruct_ov66_02230DBC *param4);
 
-PlayerProfile *sub_02034818(int netId);
+
 
 int ov92_0225CAB4(ApplicationManager *appMan, int *param1);
 

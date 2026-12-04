@@ -24,7 +24,7 @@ BOOL FadeFunc_25(void *ptr) {
     return sub_0201169C(screen);
 }
 
-void sub_02011D60(ScreenFade *screen, const WipeRectParam *param);
+void sub_02011D60(ScreenFade *screen, const UnkStruct_0200FD34 *param);
 
 BOOL sub_02011D98(ScreenFade *screen);
 
@@ -33,7 +33,7 @@ BOOL FadeFunc_26(void *screen);
 BOOL FadeFunc_26(void *ptr) {
     ScreenFade *screen = ptr;
     if (screen->state == FADE_IDLE) {
-        extern const WipeRectParam _020F5DA8;
+        extern const UnkStruct_0200FD34 _020F5DA8;
 
         sub_0200FCDC(screen->color);
         sub_02011D60(screen, &_020F5DA8);

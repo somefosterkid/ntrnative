@@ -7,9 +7,7 @@
 #include "camera.h"
 #include "particle_system.h"
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 #include "particle_system_globals.h"
 

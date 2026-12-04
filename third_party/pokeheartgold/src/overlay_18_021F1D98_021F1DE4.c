@@ -9,9 +9,7 @@
 #include "wild_encounter.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
 #else
-s32 ov18_021F111C(PokedexAppData *, s32, u32, s32, s32);
 #endif
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -35,11 +33,11 @@ void ov18_021F1DE4(PokedexAppData *pokedexApp, u32 species, int a2, int a3) {
     ManagedSprite_SetDrawFlag(var_r5->unk_0670[var_r6], 1);
 #if defined(SDK_PORT) || defined(NONMATCHING)
     void *buf = ov18_021F9694(var_r4, 37);
-    ov18_021F111C(var_r5, var_r6, buf, 0x80, 2);
+    ov18_021F111C(var_r5, var_r6, buf, 0x80, NNS_G2D_VRAM_TYPE_2DSUB);
     Heap_Free(buf);
 #else
     var_r4 = ov18_021F9694(var_r4, 37);
-    ov18_021F111C(var_r5, var_r6, var_r4, 0x80, 2);
+    ov18_021F111C(var_r5, var_r6, (void *)var_r4, 0x80, NNS_G2D_VRAM_TYPE_2DSUB);
     Heap_Free((void *)var_r4);
 #endif
 }

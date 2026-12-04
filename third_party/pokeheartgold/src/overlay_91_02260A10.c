@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite.h"
 #include "error_handling.h"
 #include "field/overlay_01_021FB878.h"
@@ -10,6 +12,7 @@
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_91_unk_struct_ov115_02264_fa0.h"
+#include "overlay_91_unk_struct_ov115_subs.h"
 
 void ov91_02260A10(void);
 
@@ -62,7 +65,6 @@ BOOL ov91_02260A88(UnkStruct_ov115_022647A0 *param0, const UnkStruct_ov115_02262
 struct TextOBJ;
 struct G3DPipelineBuffers;
 struct MsgData;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct UnkStruct_02012744_t;
 struct UnkStruct_02012B20_t;
@@ -85,17 +87,6 @@ typedef struct {
     Window unk_0C;
 } UnkStruct_ov115_022617E8;
 typedef struct {
-    Field3dObject unk_00[3];
-    Field3dModel unk_168[3];
-    Field3DModelAnimation unk_198[6];
-    u16 unk_210;
-    u16 unk_212;
-    Field3DModelAnimation unk_214[1];
-    fx32 unk_228;
-    u16 unk_22C;
-    u16 unk_22E;
-} UnkStruct_ov115_02263DF8;
-typedef struct {
     Field3dModel unk_00[5];
     Field3dModel unk_50;
     SpriteResource *unk_60[4];
@@ -105,25 +96,6 @@ typedef struct {
     BOOL unk_00;
     Sprite *unk_04;
 } UnkStruct_ov115_02264BA0;
-typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-    VecFx32 unk_08;
-    s32 unk_14;
-    BOOL unk_18;
-} UnkStruct_ov115_02264D80;
-typedef struct {
-    UnkStruct_ov115_02264D80 unk_00[8];
-} UnkStruct_ov115_02264C90;
-typedef struct {
-    Sprite *unk_00[3];
-    u32 unk_0C[3];
-    VecFx32 unk_18[3];
-    BOOL unk_3C;
-} UnkStruct_ov115_022615B0;
-typedef struct {
-    UnkStruct_ov115_022615B0 unk_00[4];
-} UnkStruct_ov115_02261574;
 typedef struct {
     u32 unk_00;
     u32 unk_04;
@@ -165,7 +137,7 @@ typedef struct {
     G3DPipelineBuffers *unk_18;
     SpriteList *unk_1C;
     G2dRenderer unk_20;
-    SpriteResourceCollection *unk_1AC[4];
+    GF_2DGfxResMan *unk_1AC[4];
     SpriteResourcesHeader unk_1BC;
     SpriteResource *unk_1E0[4];
     UnkStruct_02012744 *unk_1F0;

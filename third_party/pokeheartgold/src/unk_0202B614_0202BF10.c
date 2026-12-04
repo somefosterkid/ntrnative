@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "dress_up_photo.h"
+
 #include "constants/heap.h"
 
 #include "filesystem.h"
@@ -12,45 +14,11 @@
 #include "save.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-struct ImageClips;
-
-typedef struct PhotoAccessory {
-    u8 unk_00;
-    u8 xPos;
-    u8 yPos;
-    s8 priority;
-} PhotoAccessory;
-
-typedef struct PhotoPokemon {
-    u32 personality;
-    u32 otID;
-    u16 species;
-    u16 nickname[10 + 1];
-    u16 trainerName[7 + 1];
-    s8 priority;
-    u8 xPos;
-    u8 yPos;
-    u8 form;
-    u8 trainerGender;
-} PhotoPokemon;
-
-typedef struct DressUpPhoto {
-    u32 integrity;
-    PhotoPokemon photoMon;
-    u32 unk_3C;
-    MailMessage title;
-    PhotoAccessory accessories[10];
-    u8 unk_70;
-    u8 language;
-} DressUpPhoto;
-
-typedef struct ImageClips ImageClips;
-
-DressUpPhoto *sub_0202B9B8(ImageClips *imageClips, int slot);
+DressUpPhoto *sub_0202B9B8(SaveFashionData *imageClips, int slot);
 
 BOOL sub_0202BC10(const DressUpPhoto *photo);
 
-BOOL sub_0202BF10(ImageClips *imageClips, const DressUpPhoto *photo);
+BOOL sub_0202BF10(SaveFashionData *imageClips, const DressUpPhoto *photo);
 
 struct Underground;
 enum SaveTableEntryID {
@@ -98,7 +66,7 @@ enum SaveTableEntryID {
 typedef struct Underground Underground;
 Underground *Save_FashionData_Get(SaveData *saveData);
 
-BOOL sub_0202BF10(ImageClips *imageClips, const DressUpPhoto *photo) {
+BOOL sub_0202BF10(SaveFashionData *imageClips, const DressUpPhoto *photo) {
     int i;
     const void *v1;
     u32 v2, v3;
@@ -209,9 +177,9 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-void sub_0202BF80(u8 param0, int param1, ImageClips *imageClips, const void **param3);
+void sub_0202BF80(u8 param0, int param1, SaveFashionData *imageClips, const void **param3);
 
-void sub_0202BF80(u8 param0, int param1, ImageClips *imageClips, const void **param3) {
+void sub_0202BF80(u8 param0, int param1, SaveFashionData *imageClips, const void **param3) {
     int v0;
     DressUpPhoto *v1;
     const DressUpPhoto *v2;

@@ -2,24 +2,22 @@
 #include "field_types_def.h"
 #include "unk_02061284.h"
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
 
-void *sub_0205F394(MapObject *mapObj);
+void *sub_0205F394(LocalMapObject *mapObj);
 
 typedef struct {
     int unk_00;
     int unk_04;
 } UnkStruct_020648F4;
 
-void sub_0206166C(MapObject *mapObj);
+void sub_0206166C(LocalMapObject *mapObj);
 
 void sub_02061648(LocalMapObject *param_1, u32 param_2);
 
-void sub_0206166C(MapObject *mapObj) {
+void sub_0206166C(LocalMapObject *mapObj) {
     UnkStruct_020648F4 *v0 = sub_0205F394(mapObj);
 
     switch (v0->unk_04) {

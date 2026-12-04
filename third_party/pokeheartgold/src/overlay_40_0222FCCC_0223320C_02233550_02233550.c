@@ -928,7 +928,7 @@ ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *sp
 
 void ManagedSprite_TickFrame(ManagedSprite *managedSprite);
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 
 void ManagedSprite_SetPaletteOverride(ManagedSprite *managedSprite, int palette);
 

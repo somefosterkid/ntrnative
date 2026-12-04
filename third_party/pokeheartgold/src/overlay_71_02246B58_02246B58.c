@@ -11,9 +11,9 @@
 #include "unk_0203A3B0.h"
 #include "overlay_71_trade_sequence_data.h"
 
-s32 TradeSequence_Exit(OverlayManager *man, s32 *state);
+BOOL TradeSequence_Exit(OverlayManager *man, s32 *state);
 
-s32 TradeSequence_Exit(OverlayManager *man, s32 *state) {
+BOOL TradeSequence_Exit(OverlayManager *man, s32 *state) {
     u32 v1;
     TradeSequenceData *v0;
 

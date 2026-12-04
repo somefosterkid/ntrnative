@@ -9,7 +9,6 @@ struct SaveData;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
@@ -37,7 +36,6 @@ enum PlazaMinigame {
     UnkEnum_ov66_022324D0_12 = UnkEnum_ov66_022324D0_02 + 1,
 };
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct {
     s32 unk_00[4];

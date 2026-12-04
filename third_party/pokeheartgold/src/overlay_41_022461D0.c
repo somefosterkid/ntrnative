@@ -31,8 +31,6 @@ struct GF_2DGfxRawResMan;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;

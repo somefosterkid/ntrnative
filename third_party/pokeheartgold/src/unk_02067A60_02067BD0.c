@@ -42,6 +42,7 @@
 #include "save_palpad.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "save_vars_flags.h"
+#include "sys_vars.h"
 
 struct ApplicationManager;
 struct AreaDataManager;
@@ -67,8 +68,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -693,7 +692,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -842,7 +840,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
 }
 SaveVarsFlags *Save_VarsFlags_Get(SaveData *saveData);
 void Save_VarsFlags_ClearHaveFollowerFlag(SaveVarsFlags *varsFlags);
-BOOL Save_VarsFlags_SetFollowerTrainerNum(SaveVarsFlags *varsFlags, u16 trainerID);
 
 void FieldSystem_ClearFollowingTrainer(FieldSystem *fieldSystem);
 

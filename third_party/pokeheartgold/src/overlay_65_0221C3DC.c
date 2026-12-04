@@ -6,6 +6,7 @@
 #include "bg_window.h"
 #include "msgdata.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct BoxPokemon;
 struct MessageBank;
@@ -34,7 +35,7 @@ struct SysTaskManager {
     SysTask *nextTask;
 };
 typedef struct StringTemplateArg StringTemplateArg;
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 void Heap_Free(void *ptr);
 void ov65_0221FB4C(Window *window, String *str, int unused, u32 textSpeed, int xOrCenter, int yOffset);
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);

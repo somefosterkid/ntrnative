@@ -1,4 +1,5 @@
 #include "global.h"
+#include "frontier_pokemon.h"
 
 #include "frontier/overlay_80_02229EE0.h"
 #include "constants/heap.h"
@@ -486,15 +487,6 @@ enum PokemonStat {
     STAT_SPECIAL_DEFENSE = 5,
     STAT_MAX = 6,
 };
-
-typedef struct FrontierPokemonBase {
-    u16 species;
-    u16 moves[4];
-    u8 evFlags;
-    u8 nature;
-    u16 item;
-    u16 form;
-} FrontierPokemonBase;
 
 typedef u16 charcode_t;
 

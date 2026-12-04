@@ -2,6 +2,10 @@
 #define POKEHEARTGOLD_OVERLAY_91_H
 
 #include "global.h"
+
+struct UnkStruct_ov115_02260BE4_t;
+struct UnkStruct_ov115_02260D78_t;
+struct UnkStruct_ov115_02262F50;
 #include "overlay_manager.h"
 #include "constants/heap.h"
 
@@ -10,16 +14,17 @@ s32 ov91_0225C540(OverlayManager *arg0, int *);
 void ov91_0225CAE0(void *param0, u32 param1);
 void ov91_0225CB58(void *param0);
 
-void *ov91_0225CCC4(enum HeapID arg0, s32 arg1, s32 arg2, s32 arg3);
+struct UnkStruct_ov115_02260BE4_t *ov91_0225CCC4(enum HeapID heapID, u32 arg1, u32 arg2, const struct UnkStruct_ov115_02262F50 *arg3);
 
 u8 ov91_0225CD5C(void *arg0);
 
 u8 ov91_0225CD6C(void *arg0);
 s32 ov91_0225CDAC(void *arg0);
 
-void *ov91_0225CDF4(enum HeapID arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+struct UnkStruct_ov115_02260D78_t *ov91_0225CDF4(enum HeapID heapID, s32 arg1, u32 arg2, u32 arg3, const struct UnkStruct_ov115_02262F50 *arg4);
 
-void ov91_0225E62C(s32 arg0);
+struct UnkStruct_ov115_02260D78_t;
+void ov91_0225E62C(struct UnkStruct_ov115_02260D78_t *arg0);
 
 s32 ov91_0225ED6C(void *arg0);
 
@@ -58,5 +63,6 @@ s32 ov91_02261BD8(void);
 s32 ov91_02261BDC(void);
 s32 ov91_02261BE0(void);
 s32 ov91_02261BE4(void);
+
 
 #endif // POKEHEARTGOLD_OVERLAY_91_H

@@ -18,7 +18,7 @@ void ov109_021E685C(void *param_1_) {
     NNS_GfdDoVramTransfer();
     DoScheduledBgGpuUpdates(app->bgConfig);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-    *(u32 *)HW_INTR_CHECK_BUF |= 1;
+    OS_SetIrqCheckFlag(1);
 #else
     base = (u8 *)0x027E0000;
     *((u32 *)(base + 0x3ff8)) = 1 | *((u32 *)(base + 0x3ff8));

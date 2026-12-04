@@ -14,7 +14,7 @@ void ov02_0224B45C(SysTask *task, void *data);
 void *ov02_0224B690(s32, s32);
 SysTask *ov02_0224B418(FieldSystem *fieldSystem, s32 gender);
 
-s32 ov02_0224B43C(SysTask *unk);
+BOOL ov02_0224B43C(SysTask *unk);
 
 void ov02_0224B3FC(void *arg0, s32 *arg1) {
     s32 v0;
@@ -39,7 +39,7 @@ SysTask *ov02_0224B418(FieldSystem *fieldSystem, s32 gender) {
     return SysTask_CreateOnMainQueue(ov02_0224B45C, v0, 0x86U);
 }
 
-s32 ov02_0224B43C(SysTask *unk) {
+BOOL ov02_0224B43C(SysTask *unk) {
     FlyLandingEnv *env = SysTask_GetData(unk);
 
     return env->animationFinished;

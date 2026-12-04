@@ -4,8 +4,8 @@
 #include "gf_gfx_loader.h"
 #include "palette.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
-s32 ov07_0221BFC0(void *);
 
 s32 ov07_0221DDB0(void *, void *, s32);
 

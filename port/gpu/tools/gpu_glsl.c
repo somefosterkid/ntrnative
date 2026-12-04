@@ -35,6 +35,9 @@ static const Prog kProgs[] = {
   {"g00_full.vert", "g06_post.frag#2+P_FAST", 0, 3},
   {"g00_full.vert", "g06_edgemap.frag", 0, 3},
   {"g00_full.vert", "g06_edgemap.frag#2", 0, 3},
+  /* widescreen's fill bounds, pass F (src/g00_frame.c) */
+  {"g00_full.vert", "g06_fill.frag", 0, 3},
+  {"g00_full.vert", "g06_fill.frag#2", 0, 3},
   /* pass S (src/g02_setup.c): transform feedback, and the fragment form */
   {"g02_setup.vert", "(transform feedback)", 1, 3},
   {"g00_full.vert", "g02_setup.vert", 0, 3},

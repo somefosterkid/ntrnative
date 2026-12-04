@@ -21,7 +21,7 @@ struct SpriteSystem;
 struct String;
 struct SysTask;
 struct NARC;
-struct UnkStruct_02013534;
+struct UnkStruct_02012744_t;
 struct TextOBJ;
 struct UnkStruct_0201956C;
 struct YesNoPrompt;
@@ -99,7 +99,7 @@ typedef struct UnkStruct_ov14_boxsys {
     struct SpriteSystem *unk_2F4;
     struct SpriteManager *unk_2F8;
     struct ManagedSprite *sprites[0x45];
-    struct UnkStruct_02013534 *unk_410;
+    struct UnkStruct_02012744_t *unk_410;
     UnkStruct_ov14_textobj textObjs[2];
     struct YesNoPrompt *unk_434;
     u16 unk_438;

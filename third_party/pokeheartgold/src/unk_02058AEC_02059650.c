@@ -1,4 +1,7 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
+#include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -21,6 +24,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 #include "union_room_manager.h"
+#include "unk_proto_wide.h"
 
 struct ApplicationManager;
 struct AreaDataManager;
@@ -51,8 +55,6 @@ struct PokedexMemory;
 struct Pokemon;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct StringList;
 struct StringTemplate;
 struct TerrainAttributes;
@@ -716,52 +718,6 @@ typedef struct PokemonSpriteTemplate {
 
     u32 personality;
 } PokemonSpriteTemplate;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 typedef struct TrainerInfo TrainerInfo;
 typedef struct ColoredArrow ColoredArrow;
 void DestroyListMenuCursorObj(ColoredArrow *arrow);
@@ -789,22 +745,14 @@ typedef struct PalPad {
     u8 associatedTrainerLanguages[16];
     u8 associatedTrainerGenders[16];
 } PalPad;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
@@ -909,7 +857,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -1126,9 +1074,8 @@ typedef struct {
     u32 unk_00;
 } UnkStruct_0205AD20;
 int sub_02059B08(void);
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 BOOL sub_02037088(int cmd, const void *data, int size);
-BOOL sub_02037030(int cmd, const void *data, int size);
+BOOL sub_02037030(int cmd, void *data, int size);
 BOOL sub_02037108(int cmd, const void *data, int size);
 void Party_InitWithMaxSize(Party *party, int capacity);
 BOOL Party_AddMon(Party *party, Pokemon *mon);

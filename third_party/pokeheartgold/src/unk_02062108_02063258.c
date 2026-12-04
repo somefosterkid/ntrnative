@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -160,24 +160,23 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-void sub_0205F328(MapObject *mapObj, u32 param1);
-void *sub_0205F3C0(MapObject *mapObj, int size);
-void MapObject_IncrementMovementStep(MapObject *mapObj);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
+void *sub_0205F3C0(LocalMapObject *mapObj, int size);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
 typedef struct PlayerGiveReceiveMovementData {
     u32 timer;
 } PlayerGiveReceiveMovementData;
-BOOL MapObjectMovementCmd104_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd102_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd102_Step0(MapObject *mapObj);
-void *sub_0205F3E4(MapObject *mapObj);
+BOOL MapObjectMovementCmd104_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd102_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd102_Step0(LocalMapObject *mapObj);
+void *sub_0205F3E4(LocalMapObject *mapObj);
 
-BOOL MapObjectMovementCmd102_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd104_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd102_Step1(MapObject *mapObj);
+BOOL MapObjectMovementCmd102_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd104_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd102_Step1(LocalMapObject *mapObj);
 
-BOOL MapObjectMovementCmd102_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd102_Step0(LocalMapObject *mapObj) {
     PlayerGiveReceiveMovementData *data = sub_0205F3C0(mapObj, sizeof(PlayerGiveReceiveMovementData));
 
     sub_0205F328(mapObj, 0);
@@ -186,7 +185,7 @@ BOOL MapObjectMovementCmd102_Step0(MapObject *mapObj) {
     return 0;
 }
 
-BOOL MapObjectMovementCmd104_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd104_Step0(LocalMapObject *mapObj) {
     PlayerGiveReceiveMovementData *data = sub_0205F3C0(mapObj, sizeof(PlayerGiveReceiveMovementData));
 
     sub_0205F328(mapObj, 1);
@@ -195,7 +194,7 @@ BOOL MapObjectMovementCmd104_Step0(MapObject *mapObj) {
     return 0;
 }
 
-BOOL MapObjectMovementCmd102_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd102_Step1(LocalMapObject *mapObj) {
     PlayerGiveReceiveMovementData *data = sub_0205F3E4(mapObj);
 
     if (++(data->timer) < 21) {

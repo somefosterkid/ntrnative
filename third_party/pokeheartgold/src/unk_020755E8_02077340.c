@@ -23,7 +23,7 @@ BOOL sub_02077340(void *param_1, u32 param_2);
 
 struct G3DPipelineBuffers;
 struct GameRecords;
-struct MessageLoader;
+struct MsgData;
 struct PaletteAnimator;
 struct ParticleSystem;
 struct Party;
@@ -31,11 +31,11 @@ struct Pokedex;
 struct Pokemon;
 struct PokemonAnimManager;
 struct PokemonSprite;
-struct PokemonSpriteManager;
+struct PokepicManager;
 struct PokemonSpriteTransforms;
 struct PokemonSummary;
 struct Poketch;
-struct StringTemplate;
+struct MessageFormat;
 typedef struct {
     enum HeapID heapID;
     int unk_04;
@@ -51,7 +51,7 @@ typedef struct SpriteAnimFrame {
     s8 xOffset;
     s8 yOffset;
 } SpriteAnimFrame;
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 typedef struct PokemonSprite PokemonSprite;
 typedef struct PokemonSpriteTransforms PokemonSpriteTransforms;
 typedef void(PokemonSpriteCallback)(PokemonSprite *, PokemonSpriteTransforms *);
@@ -132,9 +132,9 @@ struct PokemonSprite {
     PokemonSpriteShadow shadowBackup;
     SpriteAnimFrame animFrames[10];
 };
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 typedef struct PokemonAnimManager PokemonAnimManager;
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 typedef struct GameRecords GameRecords;
 typedef struct Poketch Poketch;

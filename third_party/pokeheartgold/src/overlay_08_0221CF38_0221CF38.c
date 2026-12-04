@@ -22,13 +22,12 @@ void ov08_0221CF38(BattleParty *battleParty) {
     NNSG2dScreenData *sp10;
     NARC *temp_r0;
     u16 *temp_r0_4;
-    u16 *temp_r1;
-    u16 *temp_r1_2;
     u16 *temp_r6;
     u32 temp_r4;
     void *temp_r0_2;
     void *temp_r0_3;
-    void *temp_r2;
+    u8 *dst;
+    u8 *src;
 
     temp_r0 = NARC_New(NARC_a_0_7_1, battleParty->context->heapID);
     GfGfxLoader_LoadCharDataFromOpenNarc(temp_r0, 0x16, battleParty->background, GF_BG_LYR_SUB_3, 0U, 0U, 0, battleParty->context->heapID);
@@ -51,17 +50,18 @@ void ov08_0221CF38(BattleParty *battleParty) {
     temp_r6 = PaletteData_GetUnfadedBuf(battleParty->palette, PLTTBUF_SUB_BG);
     temp_r0_4 = Heap_Alloc(battleParty->context->heapID, 0x20U);
     memcpy(temp_r0_4, temp_r6 + 208, 0x20U);
-    temp_r2 = temp_r0_4 + 7;
-    temp_r1 = temp_r6 + 154;
-    *(u8 *)((u8 *)temp_r0_4 + 14) = (u8) * (u8 *)((u8 *)temp_r6 + 0x134);
-    *(u8 *)((u8 *)temp_r2 + 1) = (u8) * (u8 *)((u8 *)temp_r1 + 1);
-    *(u8 *)((u8 *)temp_r2 + 2) = (u8) * (u8 *)((u8 *)temp_r1 + 2);
-    *(u8 *)((u8 *)temp_r2 + 3) = (u8) * (u8 *)((u8 *)temp_r1 + 3);
-    temp_r1_2 = temp_r6 + 156;
-    *(u8 *)((u8 *)temp_r0_4 + 6) = (u8) * (u8 *)((u8 *)temp_r6 + 0x138);
-    *(u8 *)((u8 *)temp_r0_4 + 7) = (u8) * (u8 *)((u8 *)temp_r1_2 + 1);
-    *(u8 *)((u8 *)temp_r0_4 + 8) = (u8) * (u8 *)((u8 *)temp_r1_2 + 2);
-    *(u8 *)((u8 *)temp_r0_4 + 9) = (u8) * (u8 *)((u8 *)temp_r1_2 + 3);
+    dst = (u8 *)temp_r0_4 + 14;
+    src = (u8 *)temp_r6 + 0x134;
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    src = (u8 *)temp_r6 + 0x138;
+    dst = (u8 *)temp_r0_4;
+    dst[6] = src[0];
+    dst[7] = src[1];
+    dst[8] = src[2];
+    dst[9] = src[3];
     PaletteData_LoadPalette(battleParty->palette, temp_r0_4, PLTTBUF_SUB_BG, 0xD0U, 0x20U);
     Heap_Free(temp_r0_4);
 }

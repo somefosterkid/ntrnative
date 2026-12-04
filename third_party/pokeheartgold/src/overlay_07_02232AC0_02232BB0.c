@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_07.h"
 
 enum CameraProjection {
     CAMERA_PROJECTION_PERSPECTIVE = 0,
@@ -6,7 +7,6 @@ enum CameraProjection {
     CAMERA_PROJECTION_COUNT
 };
 
-void ov07_02231DE0(int battlerType, VecFx32 *pos, BOOL isContest, enum CameraProjection projection);
 
 void ov07_02232BB0(int param0, VecFx32 *param1);
 

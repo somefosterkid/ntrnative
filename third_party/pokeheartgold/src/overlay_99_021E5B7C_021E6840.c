@@ -14,9 +14,9 @@ void ov99_021E7060(PokeathlonCourseSummary *summary);
 
 FS_EXTERN_OVERLAY(OVY_98);
 
-s32 ov99_021E6840(OverlayManager *man, s32 *state);
+BOOL ov99_021E6840(OverlayManager *man, s32 *state);
 
-s32 ov99_021E6840(OverlayManager *man, s32 *state) {
+BOOL ov99_021E6840(OverlayManager *man, s32 *state) {
     Obj99 *v0;
 
     v0 = OverlayManager_GetData(man);

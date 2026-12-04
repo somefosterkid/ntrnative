@@ -13,9 +13,9 @@ s32 ov73_021E8164(void *);
 
 s32 ov73_021E847C(void *);
 
-s32 ov73_021E808C(OverlayManager *man, s32 *state);
+BOOL ov73_021E808C(OverlayManager *man, s32 *state);
 
-s32 ov73_021E808C(OverlayManager *man, s32 *state) {
+BOOL ov73_021E808C(OverlayManager *man, s32 *state) {
     WifiBattleTowerAppState *v0;
 
     v0 = OverlayManager_GetData(man);

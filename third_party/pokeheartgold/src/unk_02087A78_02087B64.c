@@ -58,6 +58,7 @@
 #include "overlay_40_unk_struct_ov62_02241204.h"
 #include "field/terrain_collision_manager.h"
 #include "unk_0205C22C.h"
+#include "overlay_80_battle_tower.h"
 
 struct OverlayManager;
 
@@ -74,8 +75,6 @@ struct FieldBattleDTO;
 struct FieldEffectManager;
 
 struct FieldProcessManager;
-
-
 
 struct FieldTask;
 
@@ -117,11 +116,7 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResourceCollection;
 
 struct SpriteSystem;
 
@@ -1310,7 +1305,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-
 typedef struct JournalEntry JournalEntry;
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
@@ -1320,10 +1314,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -1419,9 +1409,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 typedef struct {
     u16 unk_00;

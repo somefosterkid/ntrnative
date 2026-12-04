@@ -44,8 +44,6 @@ struct CommQueueMan;
 #include "save_palpad.h"
 #include "field/terrain_collision_manager.h"
 
-s32 sub_02033D28(void *, void *, void *, s32);
-
 s32 sub_02033EA8(void *);
 
 s32 sub_02033ECC(struct CommQueueMan *arg0, void *arg1, s32 arg2);
@@ -75,8 +73,6 @@ struct PokedexMemory;
 struct RadarChain;
 struct ResourceHeap;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -713,7 +709,6 @@ typedef u16 charcode_t;
 typedef struct TextureResourceManager TextureResourceManager;
 typedef struct JournalEntry JournalEntry;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -778,6 +773,8 @@ void sub_02033F44(CommQueueMan *param0, int param1, CommRing *param2);
 void sub_02033F70(CommQueueMan *param0);
 BOOL sub_02033F9C(CommQueueMan *param0, int param1);
 
+BOOL sub_02033D28(UnkStruct_020322D8 *, UnkStruct_0203233C *, CommRing *, BOOL);
+
 s32 sub_02033ECC(CommQueueMan *arg0, void *arg1, s32 arg2) {
     s32 v0;
     s32 new_var;
@@ -801,7 +798,7 @@ loop_1:
                 *((void * *)&arg0->unk_10) = dest;
                 return 0;
             }
-            MI_CpuFill8(dest, 0U, 0x10U);
+            MI_CpuFill8(dest, 0U, sizeof(UnkStruct_020322D8));
             v2 = v0;
             if (((s32)(*((s32 *)&((UnkStruct_0203233C *)arg1)->unk_04))) <= 0) {
                 goto block_7;

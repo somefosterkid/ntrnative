@@ -12,6 +12,7 @@
 #include "game_stats.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_0205C22C.h"
 
 void ov85_021E943C(void *);
 
@@ -73,8 +74,6 @@ struct ListMenu2D;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;
@@ -83,11 +82,7 @@ struct UnkStruct_0205C22C_t;
 
 struct UnkStruct_ov109_021D0F70_t;
 
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
 typedef struct JournalEntry JournalEntry;
-
-typedef struct ListMenu2D ListMenu2D;
 
 int ov85_021E97B8(UnkStruct_ov109_021D5140 *param0, int param1);
 

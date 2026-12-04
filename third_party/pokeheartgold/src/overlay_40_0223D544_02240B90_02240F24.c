@@ -33,8 +33,6 @@ struct MailMessage;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -79,17 +77,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -158,7 +148,6 @@ typedef struct {
 } UnkStruct_0202F298_sub1;
 
 typedef u16 charcode_t;
-
 
 void String_Delete(String *string);
 
@@ -778,8 +767,6 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-
-
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
     u8 frameDelay;
@@ -848,8 +835,6 @@ typedef struct StringTemplateArg {
 } StringTemplateArg;
 
 void MessageFormat_Delete(MessageFormat *template);
-
-
 
 typedef struct {
     SaveData *saveData;

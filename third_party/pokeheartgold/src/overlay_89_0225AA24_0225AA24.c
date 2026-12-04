@@ -1,6 +1,7 @@
 #include "global.h"
 #include "constants/heap.h"
 #include "filesystem.h"
+#include "gf_gfx_loader.h"
 
 struct NARC;
 
@@ -16,7 +17,7 @@ typedef struct {
 
 BOOL ov89_0225C88C(int param0, int param1, BOOL param2);
 
-void *GfGfxLoader_LoadFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd);
+
 
 void Heap_Free(void *ptr);
 

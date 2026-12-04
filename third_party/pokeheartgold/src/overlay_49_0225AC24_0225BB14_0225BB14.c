@@ -11,6 +11,7 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_49_unk_struct_ov70_0225f208.h"
 #include "overlay_49_unk_struct_ov70_0225f350.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -58,7 +59,7 @@ void LoadRectToBgTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8
 
 void ScheduleBgTilemapBufferTransfer(BgConfig *bgConfig, u8 bgLayer);
 
-void *GfGfxLoader_GetScrnDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData, enum HeapID heapID);
+
 
 typedef u32 TextColor;
 

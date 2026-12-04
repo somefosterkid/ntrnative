@@ -27,8 +27,6 @@ enum TextAlignment {
 
 typedef struct ListMenuCursor ListMenuCursor;
 
-typedef struct ListMenu2D ListMenu2D;
-
 enum BattleCastleAppState {
     STATE_FADE_IN = 0,
     STATE_MAIN_FLOW,
@@ -38,8 +36,6 @@ enum BattleCastleAppState {
 };
 
 void LoadMainBackground(BattleCastleSelfApp *app, enum GFBgLayer bgLayer);
-
-void ov83_02244704(BattleCastleSelfApp *app, enum GFBgLayer bgLayer);
 
 void LoadMovesListBackground(BattleCastleSelfApp *app, enum GFBgLayer bgLayer);
 

@@ -36,7 +36,7 @@ typedef struct {
     TouchscreenHitbox unk_18[28];
     BOOL unk_88;
     UnkStruct_02012744 *unk_8C;
-    FontOAM *unk_90[2];
+    struct TextOBJ *unk_90[2];
     UnkStruct_02021AC8 unk_98[2];
     Window unk_B0;
 } UnkStruct_02089688_sub1;

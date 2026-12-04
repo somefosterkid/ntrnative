@@ -20,6 +20,7 @@
 #include "pokemon_summary_app.h"
 #include "unk_0208C3E4.h"
 #include "unk_02088288.h"
+#include "unk_0208B1AC.h"
 
 void sub_020897C0(PokemonSummary *arg0);
 
@@ -43,8 +44,8 @@ void sub_0208E4B4(PokemonSummary *arg0);
 
 void sub_02089F98(PokemonSummary *);
 s32 sub_0208B400(PokemonSummary *);
-s32 sub_0208B448(PokemonSummary *);
-s32 sub_0208B48C(PokemonSummary *);
+
+
 s32 sub_0208B89C(PokemonSummary *);
 s32 sub_0208BD38(PokemonSummary *);
 s32 sub_0208BFD0(PokemonSummary *);

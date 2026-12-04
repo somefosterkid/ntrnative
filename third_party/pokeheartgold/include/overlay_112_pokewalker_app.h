@@ -12,6 +12,15 @@
 #include "overlay_112_sub_screen.h"
 #include "pokemon_types_def.h"
 #include "save_trainer_house.h"
+#include "overlay_112_sprite_app.h"
+#include "unk_020932E0.h"
+
+typedef struct UnkStruct_ov112_021ED7DC_Bits {
+    u16 val;
+    u8 b : 5;
+    u8 c : 2;
+    u8 d : 1;
+} UnkStruct_ov112_021ED7DC_Bits;
 
 struct Bag;
 struct BgConfig;
@@ -37,14 +46,13 @@ typedef struct Ov112PokewalkerLink {
     s32 active;                      // 0x00
     void *unk_4;                     // 0x04: sub_020932E0
     Ov112SubScreen *subScreen;       // 0x08: ov112_021F039C
-    u32 unk_C;                       // 0x0C
-    u32 unk_10;                      // 0x10
+    UnkStruct_020932E0_Pair sel;     // 0x0C: box, slot (sub_02093440 argA)
     u32 unk_14;                      // 0x14
     u16 unk_18;                      // 0x18: species (ov112_021EF31C)
     u16 nickname[11];                // 0x1A
-    s8 unk_30;                       // 0x30: level
-    u8 unk_31;                       // 0x31: shiny
-    s8 unk_32;                       // 0x32
+    s8 form;                         // 0x30
+    u8 shiny;                        // 0x31
+    s8 gender;                       // 0x32
     u8 pad_33;
 } Ov112PokewalkerLink; // 0x34
 
@@ -86,7 +94,7 @@ typedef struct Ov112PokewalkerItemRec {
 // ov112_021E74A8/ov112_021E7594), filled by ov112_021E8CB8. mons[2] is the mon whose gender picks the big sprite.
 typedef struct Ov112ProfileMon {
     u16 species;
-    u8 pad_02[2];
+    u16 unk_02;
     u16 moves[4];
     u8 unk_0C; // level
     u8 form : 5;
@@ -97,6 +105,33 @@ typedef struct Ov112ProfileMon {
     u8 pad_0E_2 : 6;
     u8 pad_0F;
 } Ov112ProfileMon; // 0x10
+
+// One Pokewalker profile card candidate mon (ov112_021F4138 table, 0x14 bytes).
+typedef struct Ov112CardMon {
+    u16 species;
+    u16 level;
+    u16 unk_04;
+    u8 form;
+    u8 gender;
+    u16 moves[4];
+    u16 unk_10;
+    u16 unk_12;
+} Ov112CardMon; // 0x14
+
+typedef struct Ov112CardSub {
+    u16 a;
+    u16 b;
+    u16 c;
+} Ov112CardSub;
+
+// One entry of the card table ov112_021F4138 (0xC0 bytes each).
+typedef struct Ov112CardEntry {
+    u32 unk_00;
+    u32 unk_04; // index into ov112_021FF528
+    Ov112CardMon mons[6];
+    Ov112CardSub unk_80[10];
+    u8 unk_BC[4];
+} Ov112CardEntry; // 0xC0
 
 typedef struct Ov112Profile {
     Ov112ProfileMon mon;
@@ -169,8 +204,7 @@ typedef struct Ov112PokewalkerApp {
     Ov112PokewalkerItemRec unk_9DAC[3]; // 0x9DAC
     Ov112PokewalkerItemRec unk_9DB8[10]; // 0x9DB8
     u8 pad_9DE0[0x1C];
-    u8 unk_9DFC[0xC38];
-    u8 unk_AA34[0x88];
+    Ov112Record unk_9DFC[24]; // 0x9DFC: 24 records of 0x88, the last one is at 0xAA34
     u8 unk_AABC; // 0xAABC
     u8 pad_AABD[0x243];
     Ov112PokewalkerMonRec unk_AD00; // 0xAD00
@@ -261,7 +295,7 @@ typedef struct Ov112PokewalkerApp {
     s32 unk_1EC78; // 0x1EC78
     s32 unk_1EC7C; // 0x1EC7C
     Ov112PokewalkerRec unk_1EC80[100]; // 0x1EC80
-    u8 unk_1F2C0[0x10];
+    Ov112PokewalkerRec unk_1F2C0; // 0x1F2C0
     s32 unk_1F2D0; // 0x1F2D0
     u16 unk_1F2D4; // 0x1F2D4
     u16 unk_1F2D6; // 0x1F2D6
@@ -292,9 +326,9 @@ void ov112_021E7C6C(Ov112PokewalkerApp *arg0);
 void ov112_021E7D7C(Ov112PokewalkerApp *arg0);
 void ov112_021E7DA4(Ov112PokewalkerApp *arg0);
 void ov112_021E7DC0(Ov112PokewalkerApp *param_1);
-void ov112_021E7DFC(Ov112PokewalkerApp *arg0, void *dest);
+void ov112_021E7DFC(Ov112PokewalkerApp *arg0, u8 *dest);
 void ov112_021E90FC(Window *window, Ov112PokewalkerApp *arg1);
-void ov112_021E9148(Window *param_1, Ov112PokewalkerApp *param_2, const u8 *param_3, u8 *param_4);
+void ov112_021E9148(Window *param_1, Ov112PokewalkerApp *param_2, const Ov112CardEntry *param_3, u8 *param_4);
 s32 ov112_021E9338(Ov112PokewalkerApp *arg0);
 void ov112_021E95A0(Ov112PokewalkerApp *arg0);
 s32 ov112_021E9610(Ov112PokewalkerApp *arg0, u32 arg1);
@@ -329,8 +363,8 @@ void ov112_021EA6A0(Ov112PokewalkerApp *arg0, s32 arg1, s32 seqno);
 void ov112_021EA6B8(Ov112PokewalkerApp *app, s32 idx, u16 x, u16 y);
 s32 ov112_021EA838(Ov112PokewalkerApp *arg0);
 void ov112_021EA984(Ov112PokewalkerApp *arg0);
-void ov112_021EAA98(Ov112PokewalkerApp *param_1, u8 *param_2, s32 param_3);
-s32 ov112_021EAAE4(Ov112PokewalkerApp *arg0, void *arg1);
+void ov112_021EAA98(Ov112PokewalkerApp *param_1, Ov112PokewalkerRec *param_2, s32 param_3);
+s32 ov112_021EAAE4(Ov112PokewalkerApp *arg0, Ov112PokewalkerRec *arg1);
 void ov112_021EAB78(Ov112PokewalkerApp *arg0, s32 arg1, u32 species, u32 form);
 int ov112_021EAC5C(Ov112PokewalkerApp *work);
 void ov112_021EADD0(Ov112PokewalkerApp *param_1, s32 param_2);
@@ -499,7 +533,7 @@ s32 ov112_021EEF68(Ov112PokewalkerApp *arg0, s32 arg1);
 u32 ov112_021EF03C(Ov112PokewalkerApp *param_1, s32 arg1);
 s32 ov112_021EF100(Ov112PokewalkerApp *arg0);
 void ov112_021EF31C(Ov112PokewalkerLink *arg0, Ov112PokewalkerApp *arg1);
-void ov112_021EF3F8(int box, int slot, Ov112PokewalkerApp *work);
+void ov112_021EF3F8(s32 box, s32 slot, void *arg);
 s32 ov112_021EF568(Ov112PokewalkerApp *arg0);
 u32 ov112_021EF5AC(Ov112PokewalkerApp *param_1);
 s32 ov112_021EF62C(Ov112PokewalkerApp *arg0);

@@ -45,7 +45,7 @@ void ov01_021F7810(LocalMapObject *arg0) {
 }
 #else
 
-void ov01_021F8D80(void *, s32, void *, s32, s32);
+void ov01_021F8D80(LocalMapObject *, s32, void *, s32, s32);
 
 #if !(defined(SDK_PORT) || defined(NONMATCHING))
 void ov01_021F8C88(LocalMapObject *, s32);
@@ -81,7 +81,7 @@ void ov01_021F7810(LocalMapObject *arg0) {
             }
         }
         temp_r0 = (s32)MapObject_GetFacingDirection(arg0);
-        ov01_021F8D80((u8 *)arg0, temp_r6, temp_r4, temp_r0, 1);
+        ov01_021F8D80(arg0, temp_r6, temp_r4, temp_r0, 1);
         *((s8 *)(((u8 *)temp_r4) + 0x10)) = (s8)temp_r0;
         ov01_021FA3E8(arg0, (Sprite *)temp_r6);
         ov01_021F8C88(arg0, temp_r6);

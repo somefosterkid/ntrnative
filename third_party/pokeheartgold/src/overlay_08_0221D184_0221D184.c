@@ -37,7 +37,6 @@ struct BgConfig;
 
 struct BoxPokemon;
 
-
 struct MailMessage;
 
 struct MessagePrinter;
@@ -80,15 +79,7 @@ struct GF_2DGfxRawResObj;
 
 struct GF_2DGfxRawResMan;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -127,7 +118,6 @@ enum MoveAttribute {
     MOVEATTRIBUTE_CONTEST_TYPE = 11,
 };
 
-
 typedef struct BattleSystem BattleSystem;
 
 typedef struct SpriteResourcesHeaderList {
@@ -139,9 +129,6 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-
-
 
 typedef struct GridMenuCursorPosition {
     u8 xCoord1;
@@ -177,7 +164,6 @@ typedef struct BallSeal {
 int Party_GetCount(const Party *party);
 
 Pokemon *Party_GetMonByIndex(const Party *party, int slot);
-
 
 u32 GetMonData(Pokemon *mon, int param, void *dest);
 

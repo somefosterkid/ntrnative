@@ -53,7 +53,7 @@ struct Signpost;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteResourcesHeader;
 struct String;
 struct StringList;
@@ -805,7 +805,7 @@ typedef struct SpriteResourcesHeader {
     u8 priority;
 } SpriteResourcesHeader;
 typedef struct SpriteResource SpriteResource;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -826,24 +826,9 @@ typedef struct PalPad {
     u8 associatedTrainerLanguages[16];
     u8 associatedTrainerGenders[16];
 } PalPad;
-typedef struct StringTemplate StringTemplate;
-void MessageFormat_Delete(StringTemplate *template);
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
-    location->warpId = warpId;
-    location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
-}
+typedef struct MessageFormat MessageFormat;
+void MessageFormat_Delete(MessageFormat *messageFormat);
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
@@ -957,7 +942,7 @@ struct TradeRoom {
     u32 unk_154[3][2];
     int unk_16C;
     int unk_170;
-    StringTemplate *bgConfig;
+    MessageFormat *bgConfig;
     MessageLoader *strTemplate;
     String *strTemplate2;
     String *unread_180;
@@ -967,7 +952,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } mainSpriteResourcesHeader;
     struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } subSpriteResourcesHeader;
@@ -1118,7 +1103,7 @@ void EasyChat_FreeArgs(EasyChatArgs *args);
 typedef struct MiscSaveBlock MiscSaveBlock;
 typedef struct {
     FieldSystem *fieldSystem;
-    StringTemplate *unk_04;
+    MessageFormat *unk_04;
     EasyChatSentence unk_08;
     EasyChatArgs *unk_10;
     MiscSaveBlock *unk_14;

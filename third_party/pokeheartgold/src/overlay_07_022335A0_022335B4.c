@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "battle/battle.h"
+
 #include "math_util.h"
 #include "sprite_system.h"
 #include "unk_02005D10.h"

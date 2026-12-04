@@ -3,7 +3,7 @@
 #include "math_util.h"
 #include "overlay_112_pokewalker_app.h"
 
-s32 ov112_021EA9A0(void *);
+s32 ov112_021EA9A0(Ov112PokewalkerRec *);
 
 void ov112_021EA76C(Ov112PokewalkerApp *arg0);
 
@@ -46,18 +46,18 @@ void ov112_021EA7D0(Ov112PokewalkerApp *arg0) {
 s32 ov112_021EA838(Ov112PokewalkerApp *arg0) {
     s32 v0;
     s32 v1;
-    void *v2;
+    Ov112PokewalkerRec *v2;
 
     v1 = 0;
     v2 = arg0->unk_1EC80;
     v0 = 0;
     do {
-        if (*(u8 *)v2 != 0) {
+        if (v2->unk_0[0] != 0) {
             v1 += 1;
-            *(s16 *)((u8 *)v2 + 0xE) = (s16)(*(s16 *)((u8 *)v2 + 0xE) - 0x14);
+            v2->unk_E = (s16)(v2->unk_E - 0x14);
         }
         v0 += 1;
-        v2 += 0x10;
+        v2++;
     } while (v0 < 0x64);
     return v1;
 }

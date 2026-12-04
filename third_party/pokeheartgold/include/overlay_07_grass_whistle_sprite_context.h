@@ -4,6 +4,8 @@
 // GrassWhistleSpriteContext: merged by tools/hg/promote.py from 2 m2c local copies (1 variants, base
 // src/overlay_07_0222EF58_0222FEB0_0222FFD0.c) and 2 accesses; fields at every accessed offset, pads elsewhere.
 
+#include "overlay_07_battle_anim_common.h"
+
 struct BattleAnimSystem;
 struct ManagedSprite;
 struct SpriteManager;
@@ -17,7 +19,7 @@ typedef struct GrassWhistleSpriteContext {
     int dirX;
     int dirY;
     struct ManagedSprite *sprites[15];
-    struct { s16 x; s16 y; s32 data[8]; } notePos[15];
+    XYTransformContext notePos[15];
     int noteDelay;
     int noteIndex;
 } GrassWhistleSpriteContext;

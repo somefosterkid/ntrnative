@@ -34,7 +34,7 @@ HEADER = ("#version 310 es\n#define GPU_SPIRV 1\n#define GPU_SPAN_BUF 1\nprecisi
           "precision highp usampler2D;\nprecision highp sampler2D;\nprecision highp isampler2D;\n")
 # (program name as gpu_gl_program's fs, stage, file of the main, G_K or None)
 PROGRAMS = [("g00_full.vert", "vert", "g00_full.vert", None)]
-for fs in ("g00_raster.frag", "g06_edgemap.frag", "g06_post.frag"):
+for fs in ("g00_raster.frag", "g06_edgemap.frag", "g06_post.frag", "g06_fill.frag"):
     PROGRAMS += [(fs, "frag", fs, None), (fs + "#2", "frag", fs, 2)]
 PROGRAMS += [("g00_raster.frag#1f", "frag", "g00_raster.frag", 1), ("g00_raster.frag#2f", "frag", "g00_raster.frag", 2)]  # G_FILTER
 # Antialiasing=4 samples (lite): pass R without the DS's coverage windows (shaders/g03_pixel.glsl's R_LITE)

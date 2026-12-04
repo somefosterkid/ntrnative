@@ -39,7 +39,7 @@ void ov49_0225A5EC(void *arg0, SaveData *arg1, enum HeapID arg2) {
     s32 *var_r4;
     s32 temp_r0;
     u8 temp_r4;
-    struct SpriteResourceCollection **var_r4_2;
+    struct GF_2DGfxResMan **var_r4_2;
 
     sp14 = arg1;
     *(s16 *)REG_BLDCNT_ADDR = 0;
@@ -82,7 +82,7 @@ void ov49_0225A5EC(void *arg0, SaveData *arg1, enum HeapID arg2) {
     ((UnkStruct_ov70_0225E4EC *)arg0)->unk_04 = G2dRenderer_Init(0x18, &((UnkStruct_ov70_0225E4EC *)arg0)->unk_08, arg2);
     G2dRenderer_SetSubSurfaceCoords(&((UnkStruct_ov70_0225E4EC *)arg0)->unk_08, 0, FX32_CONST(256));
     var_r7_2 = GF_GFX_RES_TYPE_CHAR;
-    var_r4_2 = (struct SpriteResourceCollection **)arg0;
+    var_r4_2 = (struct GF_2DGfxResMan **)arg0;
     do {
         *(GF_2DGfxResMan **)((u8 *)var_r4_2 + offsetof(UnkStruct_ov70_0225E4EC, unk_194)) = Create2DGfxResObjMan(0x18, var_r7_2, arg2);
         var_r4_2 += 1;

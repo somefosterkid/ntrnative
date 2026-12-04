@@ -58,7 +58,7 @@ struct RadarChain;
 struct Signpost;
 struct SpriteList;
 struct SpriteManager;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteSystem;
 struct StringList;
 struct StringTemplate;
@@ -135,7 +135,6 @@ struct SpriteList {
     BOOL active;
 };
 typedef struct ManagedSprite ManagedSprite;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -1389,22 +1388,7 @@ typedef struct PalPad {
     u8 associatedTrainerGenders[16];
 } PalPad;
 typedef struct FieldBattleDTO FieldBattleDTO;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
-    location->warpId = warpId;
-    location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
-}
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
@@ -1469,7 +1453,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;

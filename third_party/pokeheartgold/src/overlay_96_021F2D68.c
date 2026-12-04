@@ -30,13 +30,12 @@ void ov96_021F2D68(SysTask *task, void *arg1) {
 }
 
 void ov96_021F2D98(Ov96ArenaFx *param_1) {
-    u8 *puVar1;
+    PokeathlonTouchRecord *touch;
 
     param_1->unk_03 = 0;
     if (param_1->unk_04 != NULL) {
-        puVar1 = PokeathlonCourse_GetDataCopyArea(param_1->unk_30);
-        puVar1 = ov96_021E8A20(puVar1);
-        puVar1[8] = 1;
+        touch = ov96_021E8A20(PokeathlonCourse_GetDataCopyArea(param_1->unk_30));
+        touch->unk_08 = 1;
         SysTask_Destroy(param_1->unk_04);
         param_1->unk_04 = NULL;
     }

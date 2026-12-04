@@ -5,6 +5,7 @@
 #include "constants/heap.h"
 #include "gf_gfx_planes.h"
 #include "sprite.h"
+#include "sprite_system.h"
 
 struct Background;
 
@@ -71,7 +72,7 @@ typedef struct SpriteResourcesHeaderList {
 
 u32 ManagedSprite_GetNumFrames(ManagedSprite *managedSprite);
 
-void ManagedSprite_SetAnim(ManagedSprite *managedSprite, u32 animID);
+
 
 BOOL ManagedSprite_IsAnimated(ManagedSprite *managedSprite);
 

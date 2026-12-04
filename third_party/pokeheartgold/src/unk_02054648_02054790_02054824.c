@@ -49,8 +49,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -83,10 +81,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -114,7 +108,6 @@ struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 
 struct WiFiList;
-
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
@@ -731,8 +724,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -815,9 +806,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 BOOL sub_02054824(const FieldSystem *fieldSystem, const int tileX, const int tileZ, u16 *attributes);
 

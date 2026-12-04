@@ -8,6 +8,7 @@
 #include "sys_task.h"
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_render_pokemon_sprites.h"
+#include "overlay_07.h"
 
 SysTask *ov07_0221C410(BattleAnimSystem *system, SysTaskFunc func, void *param);
 
@@ -21,7 +22,6 @@ ManagedSprite *ov07_0221C4E8(BattleAnimSystem *system, int index);
 
 int ov07_0221FB04(BattleAnimSystem *system, int bg);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_02231FE4(BattleAnimSystem *system, BattleAnimScriptFuncCommon *common);
 

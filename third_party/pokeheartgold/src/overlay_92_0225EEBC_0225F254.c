@@ -11,6 +11,7 @@
 #include "sprite_system.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "overlay_92_unk_struct_ov116_02262cb8.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -79,7 +80,7 @@ BOOL ov92_02260870(UnkStruct_ov116_0226469C *param0);
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

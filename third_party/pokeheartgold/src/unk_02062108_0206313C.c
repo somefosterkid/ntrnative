@@ -2,13 +2,14 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 
-s32 sub_02062FEC(void *, s32 *);
+typedef struct LocalMapObject LocalMapObject;
+
+s32 sub_02062FEC(LocalMapObject *, s32 *);
 
 extern s32 _020FDA68;
 
 s32 MapObjectMovementCmd098_Step1(void *arg0);
 
-struct MapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -168,30 +169,29 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-void sub_0205F328(MapObject *mapObj, u32 param1);
-void *sub_0205F3C0(MapObject *mapObj, int size);
-void MapObject_IncrementMovementStep(MapObject *mapObj);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
+void *sub_0205F3C0(LocalMapObject *mapObj, int size);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
 typedef struct PokecenterNurseBowMovementData {
     int timer;
 } PokecenterNurseBowMovementData;
-BOOL MapObjectMovementCmd100_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd101_Step0(MapObject *mapObj);
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
-void *sub_0205F3E4(MapObject *mapObj);
-BOOL MapObjectMovementCmd100_Step0(MapObject *mapObj);
-void ov01_022000DC(MapObject *param0);
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
-void MapObject_ClearFlagsBits(MapObject *mapObj, u32 flag);
-void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
-OverworldAnimManager *sub_0206642C(MapObject *param0);
+BOOL MapObjectMovementCmd100_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd101_Step0(LocalMapObject *mapObj);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
+void *sub_0205F3E4(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd100_Step0(LocalMapObject *mapObj);
+void ov01_022000DC(LocalMapObject *param0);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
+void MapObject_ClearFlagsBits(LocalMapObject *mapObj, u32 flag);
+void MapObject_SetFacingVector(LocalMapObject *mapObj, const VecFx32 *vec);
+OverworldAnimManager *sub_0206642C(LocalMapObject *param0);
 typedef struct RevealTrainerMovementData {
     u32 jumpHeightIndex;
 } RevealTrainerMovementData;
-BOOL MapObjectMovementCmd100_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd100_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd101_Step0(MapObject *mapObj);
+BOOL MapObjectMovementCmd100_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd100_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd101_Step0(LocalMapObject *mapObj);
 
 s32 MapObjectMovementCmd098_Step1(void *arg0) {
     if (sub_02062FEC(arg0, &_020FDA68) == 1) {
@@ -200,7 +200,7 @@ s32 MapObjectMovementCmd098_Step1(void *arg0) {
     return 0;
 }
 
-BOOL MapObjectMovementCmd100_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd100_Step0(LocalMapObject *mapObj) {
     PokecenterNurseBowMovementData *data = sub_0205F3C0(mapObj, sizeof(PokecenterNurseBowMovementData));
 
     sub_0205F328(mapObj, 9);
@@ -209,7 +209,7 @@ BOOL MapObjectMovementCmd100_Step0(MapObject *mapObj) {
     return 0;
 }
 
-BOOL MapObjectMovementCmd100_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd100_Step1(LocalMapObject *mapObj) {
     PokecenterNurseBowMovementData *data = sub_0205F3E4(mapObj);
 
     if (++(data->timer) >= 8) {
@@ -221,7 +221,7 @@ BOOL MapObjectMovementCmd100_Step1(MapObject *mapObj) {
     return 0;
 }
 
-BOOL MapObjectMovementCmd101_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd101_Step0(LocalMapObject *mapObj) {
     RevealTrainerMovementData *data = sub_0205F3C0(mapObj, sizeof(RevealTrainerMovementData));
 
     OverworldAnimManager *v1 = sub_0206642C(mapObj);

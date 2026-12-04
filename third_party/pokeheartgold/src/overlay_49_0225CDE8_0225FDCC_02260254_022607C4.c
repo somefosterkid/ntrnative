@@ -18,42 +18,45 @@ void ov45_0222A4C8(WiFiPlazaSystem *param0, int param1);
 
 void ov45_0222B118(WiFiPlazaSystem *param0, int param1);
 
-u32 ov49_02258DAC(u32 arg0);
+struct UnkStruct_ov70_0225CA20_t;
+struct UnkStruct_ov70_0225CC54_t;
+
+struct UnkStruct_ov70_0225CC54_t *ov49_02258DAC(struct UnkStruct_ov70_0225CA20_t *arg0);
 
 typedef struct {
     s16 x;
     s16 y;
 } UnkStruct_ov49_022607C4;
 
-UnkStruct_ov49_022607C4 ov49_02258E34(u32);
+UnkStruct_ov49_022607C4 ov49_02258E34(struct UnkStruct_ov70_0225CC54_t *);
 
-s32 ov49_02258E60(u32, u32);
+s32 ov49_02258E60(struct UnkStruct_ov70_0225CC54_t *, u32);
 
-void ov49_02258EAC(u32, u32, u32, int);
+void ov49_02258EAC(struct UnkStruct_ov70_0225CA20_t *, struct UnkStruct_ov70_0225CC54_t *, u32, int);
 
-void ov49_02258EEC(u32, u32, u32);
+void ov49_02258EEC(struct UnkStruct_ov70_0225CA20_t *, struct UnkStruct_ov70_0225CC54_t *, u32);
 
 WiFiPlazaSystem *ov49_02259FE8(void *);
 
 u16 *ov49_02259FEC(void *);
 
-u32 ov49_02259FF0(void *);
+struct UnkStruct_ov70_0225CA20_t *ov49_02259FF0(void *);
 
 UnkStruct_ov70_022630A4 *ov49_0225A010(void *);
 
-void ov49_0225A034(void *, u32);
+void ov49_0225A034(struct UnkStruct_ov70_0225DEE8_t *, u32);
 
-void ov49_0225A038(void *, u32);
+void ov49_0225A038(struct UnkStruct_ov70_0225DEE8_t *, u32);
 
-s32 ov49_0225A040(void *);
+s32 ov49_0225A040(struct UnkStruct_ov70_0225DEE8_t *);
 
-void ov49_0225A08C(void *, u32);
+void ov49_0225A08C(void *, const String *);
 
 s32 ov49_0225A0AC(void *);
 
 void ov49_0225A0EC(void *);
 
-u32 ov49_0225A30C(void *, u32, u32);
+String *ov49_0225A30C(void *, u32, u32);
 
 void ov49_0225A37C(void *, int, u32);
 
@@ -85,15 +88,15 @@ const UnkStruct_ov70_0226DA18 ov49_02269B88 = { ov49_02262028, NULL };
 #endif
 
 
-u32 ov49_022607C4(void *param_1, void *param_2, u32 param_3);
+u32 ov49_022607C4(void *param_1, struct UnkStruct_ov70_0225DEE8_t *param_2, u32 param_3);
 
-u32 ov49_022607C4(void *param_1, void *param_2, u32 param_3) {
+u32 ov49_022607C4(void *param_1, struct UnkStruct_ov70_0225DEE8_t *param_2, u32 param_3) {
     UnkStruct_ov49_022607C4 sp24;
     u8 bVar2;
-    u32 uVar6;
+    struct UnkStruct_ov70_0225CA20_t *uVar6;
     UnkStruct_ov70_022630A4 *pUnk;
-    u32 uVar5;
-    u32 uVar7;
+    String *uVar5;
+    struct UnkStruct_ov70_0225CC54_t *uVar7;
     WiFiPlazaSystem *uVar8;
     u32 uStack_38;
     BOOL bVar1;

@@ -1,25 +1,24 @@
 #include "global.h"
 #include "unk_struct_02069_ca8.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-void MapObject_SetSingleMovement(MapObject *mapObj);
+void MapObject_SetSingleMovement(LocalMapObject *mapObj);
 
-void MapObject_ClearSingleMovement(MapObject *mapObj);
+void MapObject_ClearSingleMovement(LocalMapObject *mapObj);
 
-void MapObject_ClearEndMovement(MapObject *mapObj);
+void MapObject_ClearEndMovement(LocalMapObject *mapObj);
 
-int sub_02065D24(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+int sub_02065D24(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-void sub_02065D58(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+void sub_02065D58(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-int sub_02065FBC(MapObject *mapObj);
+int sub_02065FBC(LocalMapObject *mapObj);
 
-int sub_02065BE8(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+int sub_02065BE8(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-int sub_02065BE8(MapObject *mapObj, UnkStruct_02069CA8 *param1) {
+int sub_02065BE8(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1) {
     MapObject_ClearSingleMovement(mapObj);
     MapObject_ClearEndMovement(mapObj);
 

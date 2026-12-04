@@ -19,8 +19,8 @@ void ov80_0223B468(SysTask *param0, void *param1);
 void ov80_0223B484(SysTask *param0, void *param1);
 
 struct UnkStruct_ov104_0223F174_t;
-void ov80_0223B528(struct UnkStruct_ov104_0223F174_t *arg0);
+void ov80_0223B528(void *param);
 
-SysTask *ov80_0223B53C(SysTaskFunc callback, void *param, int priority);
+void ov80_0223B53C(void *param);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_0223AC24_H

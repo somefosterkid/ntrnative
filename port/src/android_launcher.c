@@ -61,19 +61,22 @@ static const LC_Game *ByCode(JNIEnv *env, jstring code) {
 
 // The core's folders: the root is the app's external files directory (adb push reaches it); the extracted files go in the game's
 // own folder there too (the desktop's and the old APK's layout). Then the one-time migration of the old flat layout (docs/launcher.md,
-// section 6): "" = nothing to do or done, else why it failed (the flat layout stays; the game runs from it as before)
+// section 6): "" = nothing to do or done, else the note: why not (nothing is moved or deleted: the old save.bin waits for Black's
+// ROM, and Add Game with it carries the save into Black's folder; launcher_core.c, LC_OldSaveWaits), or what a migration that ran
+// left where it was (another game's save.bin)
 jstring JFN(nativeInit)(JNIEnv *env, jclass cls, jstring root) {
     char r[1100], err[600] = "";
 
     (void)cls;
     Str(env, root, r, sizeof(r));
     LC_Init(r, r);
-    if (LC_IsFlat()) {
+    if (LC_IsFlat() || LC_OldSaveWaits()) {    // (the old save also waits after other games were added: launcher_core.c)
         int m = LC_Migrate(err, sizeof(err));
         Log("launcher: migration of the flat layout: %d %s", m, err);
         if (m < 0) {
             return JStr(env, err[0] ? err : "The files could not be moved into the game's folder.");
         }
+        return JStr(env, err);
     }
     return JStr(env, "");
 }
@@ -146,6 +149,22 @@ jstring JFN(nativeImportRom)(JNIEnv *env, jclass cls, jstring path, jobjectArray
     }
     if (g != NULL && out != NULL) {
         (*env)->SetObjectArrayElement(env, out, 0, JStr(env, g->code));
+        if ((*env)->GetArrayLength(env, out) > 1) {    // (Black's ROM whose old save couldn't be carried in: the note)
+            (*env)->SetObjectArrayElement(env, out, 1, JStr(env, err));
+        }
+    }
+    return JStr(env, "");
+}
+
+// "" = Play may start the game, else the note why not (LC_ReadyToPlay: Black waits for its old save)
+jstring JFN(nativeReadyToPlay)(JNIEnv *env, jclass cls, jstring code) {
+    const LC_Game *g = ByCode(env, code);
+    char err[600] = "";
+
+    (void)cls;
+    if (g != NULL && LC_ReadyToPlay(g, err, sizeof(err)) != 0) {
+        Log("launcher: %s waits: %s", g->title, err);
+        return JStr(env, err);
     }
     return JStr(env, "");
 }

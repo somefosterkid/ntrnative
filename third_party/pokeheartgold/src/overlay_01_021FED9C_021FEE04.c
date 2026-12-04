@@ -13,7 +13,6 @@ struct FieldEffectManager;
 
 struct LocalMapObject;
 
-typedef struct LocalMapObject MapObject;
 
 void *ov01_021F1450(FieldEffectManager *fieldEffMan, u32 id);
 
@@ -32,7 +31,7 @@ void ov01_021FEED0(void *a0, UnkStruct_ov5_021F2C98 *arg1);
 const OverworldAnimManagerFuncs ov01_02209124 = OVERWORLD_ANIM_MANAGER_FUNCS(UnkStruct_ov5_021F2C98, ov01_021FEE64, ov01_021FEE9C, ov01_021FEEA8, ov01_021FEED0);
 #endif
 
-void ov01_021FEE04(MapObject *param0, int param1, int param2, int param3);
+void ov01_021FEE04(LocalMapObject *param0, int param1, int param2, int param3);
 
 void sub_02069998(Simple3DRenderObj *renderObj, Simple3DModel *model, Simple3DAnimation *anim);
 void ov01_021F1A34(FieldEffectManager *fieldEffMan, Simple3DAnimation *destAnim, const Simple3DModel *model, Simple3DAnimation *srcAnim, u32 unused);
@@ -264,7 +263,7 @@ extern int (*const *const Unk_ov101_021D8774[13])(UnkStruct_ov101_021D4764 *);
 void sub_020698D0(UnkStruct_ov101_021D5388 *param0);
 void ov01_021FEE9C(OverworldAnimManager *param0, void *param1);
 
-void ov01_021FEE04(MapObject *param0, int param1, int param2, int param3) {
+void ov01_021FEE04(LocalMapObject *param0, int param1, int param2, int param3) {
     int v0, v1;
     UnkStruct_ov5_021F2C38 v2;
     VecFx32 v3;

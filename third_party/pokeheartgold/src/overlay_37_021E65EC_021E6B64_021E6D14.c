@@ -7,6 +7,7 @@
 #include "pm_string.h"
 #include "render_window.h"
 #include "unk_0200A090.h"
+#include "unk_proto_wide.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void sub_02038C1C(s8 maxNumConnection);
@@ -16,7 +17,6 @@ void sub_02038C1C(int maxNumConnection);
 
 PlayerProfile *sub_02034818(int netId);
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 int sub_02037454(void);
 

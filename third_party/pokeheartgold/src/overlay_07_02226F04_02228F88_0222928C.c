@@ -11,6 +11,7 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_value_lerp_context.h"
 #include "overlay_07_battle_anim_common.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -256,7 +257,6 @@ static void ov07_02229480(SysTask *task, void *param) {
     SpriteSystem_DrawSprites(ctx->common.primarySpriteManager);
 }
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 ManagedSprite *ov07_0221C4C0(BattleAnimSystem *system, int index);
 

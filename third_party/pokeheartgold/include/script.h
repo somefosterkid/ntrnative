@@ -138,7 +138,7 @@ typedef enum ScriptEnvField {
     SCRIPTENV_SPECIAL_VAR_LAST_INTERACTED
 } ScriptEnvField;
 
-struct MapLoadMode {
+typedef struct MapLoadMode {
     u32 fieldBottomScreen : 4;
     u32 skipMapAttributes : 4;
     u32 useSimpleTerrainCollisions : 4;
@@ -154,7 +154,7 @@ struct MapLoadMode {
             u8 unk6;
         };
     };
-};
+} MapLoadMode;
 
 struct UnionRoomManager;
 struct UnkStruct_0205AC88;

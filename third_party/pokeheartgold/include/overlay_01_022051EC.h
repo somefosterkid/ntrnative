@@ -38,7 +38,7 @@ void ov01_022052A4(UnkOv01_022051EC *ctx);
 
 OverworldAnimManager *ov01_022052C4(FieldEffectManager *fieldEffMan, VecFx32 *pos);
 
-s32 ov01_022052F4(OverworldAnimManager *manager);
+BOOL ov01_022052F4(OverworldAnimManager *manager);
 
 BOOL ov01_02205300(void *param0, UnkOv01_022051EC_Work *work);
 

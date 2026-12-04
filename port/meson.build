@@ -243,7 +243,12 @@ entry = static_library('entry', entry_c,
 # __DATA,__ovldata / __ovlbss, behind a marker object per overlay (tools/port_overlays.py --macho-layout; port/src/ovl.c)
 macho_ovl_libs = []
 if is_mac
-  ovl_layout = run_command(python, repo / 'tools/port_overlays.py', '--macho-layout', game_sources, check: true).stdout().strip().split('\n')
+  # (the sources go to --macho-layout in a file, @FILE, here and for White, Black 2 / White 2 and Platinum below: meson makes
+  # every argument of run_command that names a file an input of its configure step, so as arguments an edit to any game file
+  # re-ran meson, about 20 s on the M2, before the file compiled. The layout reads only their names.)
+  configure_file(input: 'machine/lines.in', output: 'ovl_src_b.txt', configuration: {'LINES': '\n'.join(game_sources)})
+  ovl_layout = run_command(python, repo / 'tools/port_overlays.py', '--macho-layout', '@' + meson.current_build_dir() / 'ovl_src_b.txt',
+                           check: true).stdout().strip().split('\n')
   # written at configure time (meson puts generated sources first in an archive; plain files keep their order)
   ovl_gen_dir = meson.current_build_dir() / 'ovlgen'
   run_command(python, repo / 'tools/port_overlays.py', '--macho-files', ovl_gen_dir, check: true)
@@ -268,7 +273,9 @@ if is_mac
   if build_white   # White's overlays: the same files in White's layout (its DS addresses and sizes); macOS only
     w_ovl_gen_dir = meson.current_build_dir() / 'ovlgen_w'
     run_command(python, repo / 'tools/port_overlays.py', '--version', 'w_us', '--macho-files', w_ovl_gen_dir, check: true)
-    foreach l : run_command(python, repo / 'tools/port_overlays.py', '--version', 'w_us', '--macho-layout', ovl_files, check: true).stdout().strip().split('\n')
+    configure_file(input: 'machine/lines.in', output: 'ovl_src_w.txt', configuration: {'LINES': '\n'.join(ovl_files)})
+    foreach l : run_command(python, repo / 'tools/port_overlays.py', '--version', 'w_us', '--macho-layout',
+                            '@' + meson.current_build_dir() / 'ovl_src_w.txt', check: true).stdout().strip().split('\n')
       w_ovl_members += l.startswith('mark ') ? w_ovl_gen_dir / ('ovlmark' + l.substring(5).to_int().to_string(fill: 3) + '.c') : l
     endforeach
     w_ovl_members = asset_gen.process(w_ovl_members, preserve_path_from: repo)
@@ -303,7 +310,9 @@ if true
   endforeach
   game_sources = mach_sources
   host_libs += static_library('porthost', host_sources, asset_rows_c,
-    c_args: game_args,   # (with BWPORT_WHITE, BWPORT_B2, BWPORT_W2: games.c, launcher_core.c, the games in the exe)
+    # (with BWPORT_WHITE, BWPORT_B2, BWPORT_W2: games.c, launcher_core.c, the games in the exe); BWPORT_HOST: their exit()
+    # ends the process (port_prefix.h: PORT_HostExit), the game's is MSL's, which returns
+    c_args: game_args + ['-DBWPORT_HOST'],
     dependencies: [nitrosdk_dep.partial_dependency(compile_args: true, includes: true, sources: true),
                    nitrosystem_dep.partial_dependency(compile_args: true, includes: true)] + asset_deps,
     override_options: ['c_std=gnu99'],
@@ -502,13 +511,15 @@ if b2w2_games.length() > 0 or build_plat or build_hg   # (Platinum's and HeartGo
     endif
     relink += ['--objcopy', b2_objcopy.full_path()]
   endif
+  configure_file(input: 'machine/lines.in', output: 'ovl_src_b2w2.txt', configuration: {'LINES': '\n'.join(b2_sources)})   # (@FILE: above)
   foreach g : b2w2_games
     tag = g[0]
     gen_dir = meson.current_build_dir() / 'ovlgen_' + tag
     run_command([python, repo / 'tools/port_overlays.py', '--version', g[2], '--root', b2_root, '--macho-files', gen_dir] + (is_mac ? [] : ['--gnu-tag', tag]), check: true)
     ovl_members = []
     ovl_files = []
-    foreach l : run_command(python, repo / 'tools/port_overlays.py', '--version', g[2], '--root', b2_root, '--macho-layout', b2_sources, check: true).stdout().strip().split('\n')
+    foreach l : run_command(python, repo / 'tools/port_overlays.py', '--version', g[2], '--root', b2_root, '--macho-layout',
+                            '@' + meson.current_build_dir() / 'ovl_src_b2w2.txt', check: true).stdout().strip().split('\n')
       if l.startswith('mark ')
         ovl_members += gen_dir / ('ovlmark' + l.substring(5).to_int().to_string(fill: 3) + '.c')
       else
@@ -612,7 +623,8 @@ if build_plat
   pl_args += ['-I' + gen_dir]   # port_ovids.h (port_plat.h's FS_OVERLAY_ID)
   ovl_members = []
   ovl_files = []
-  foreach l : run_command(pl_ovl + ['--macho-layout'] + pl_sources, check: true).stdout().strip().split('\n')
+  configure_file(input: 'machine/lines.in', output: 'ovl_src_pl.txt', configuration: {'LINES': '\n'.join(pl_sources)})   # (@FILE: above)
+  foreach l : run_command(pl_ovl + ['--macho-layout', '@' + meson.current_build_dir() / 'ovl_src_pl.txt'], check: true).stdout().strip().split('\n')
     if l.startswith('mark ')
       ovl_members += gen_dir / ('ovlmark' + l.substring(5).to_int().to_string(fill: 3) + '.c')
     else
@@ -625,6 +637,7 @@ if build_plat
                 gen_dir / 'ovltab.c']
   main_files += meson.current_source_dir() / 'game/speed_gen4_spd3.c'   # Save speed, battle intro (spd3)
   main_files += meson.current_source_dir() / 'game/save_gen4.c'   # Save first (docs/save-first.md)
+  main_files += meson.current_source_dir() / 'game/wide_pt.c'   # Widescreen's battle background (pokeplatinum-widescreen.patch)
   foreach s : pl_sources
     if s not in ovl_files
       main_files += s
@@ -756,6 +769,7 @@ if build_hg
                 meson.current_source_dir() / 'game/speed_gen4.c', gen_dir / 'ovltab.c']
   main_files += meson.current_source_dir() / 'game/speed_gen4_spd3.c'   # Save speed, battle intro (spd3)
   main_files += meson.current_source_dir() / 'game/save_gen4.c'   # Save first (docs/save-first.md)
+  main_files += meson.current_source_dir() / 'game/wide_hg.c'   # Widescreen's battle background (pokeheartgold-widescreen.patch)
   foreach s : run_command(python, repo / 'tools/pokehg_cc.py', '--nonmatching', check: true).stdout().strip().split('\n')
     if s not in hg_skip
       main_files += s
@@ -907,10 +921,13 @@ foreach f : run_command(python, repo / 'port/vcore/list_sources.py', gpu_dir / '
 endforeach
 gpu_glsl = run_command(python, gpu_dir / 'tools/embed_glsl.py', '--list', gpu_dir / 'shaders', check: true).stdout().strip().split('
 ')
+# (the shaders are listed at build time: the depfile names the folder, so an existing build directory picks up an added or
+# removed shader without a reconfigure; gpu_glsl, read here, is the Metal step's staleness input only)
 gpu_shaders_c = custom_target('gpu_shaders',
-  input: gpu_glsl,
   output: 'gpu_shaders.c',
-  command: [python, gpu_dir / 'tools/embed_glsl.py', '@OUTPUT@', '@INPUT@'])
+  depfile: 'gpu_shaders.c.d',
+  depend_files: gpu_dir / 'tools/embed_glsl.py',
+  command: [python, gpu_dir / 'tools/embed_glsl.py', '@OUTPUT@', '--dir', gpu_dir / 'shaders', '--depfile', '@DEPFILE@'])
 gpu_inc = include_directories('gpu/include', 'gpu/src', 'bridge/glinc', 'vcore/include', 'vcore/src')
 # macOS / iOS: the Metal core too (port/gpu/src/gpu_mtl.m, its MSL generated from the GLSL into port/gpu/msl and committed;
 # gpu_msl.py embed fails the build when a GLSL input changed since: docs/gpu-backends.md M1) and the bridge's Metal half

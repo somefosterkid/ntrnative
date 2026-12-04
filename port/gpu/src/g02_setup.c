@@ -65,6 +65,7 @@ void gpu_g02_release(GpuPassS *ps) {
     if (fbo[i]) GL(DeleteFramebuffers)(1, &fbo[i]);
   if (ps->query) GL(DeleteQueries)(1, &ps->query);
   if (ps->tfb) GL(DeleteBuffers)(1, &ps->tfb);
+  if (ps->grab) GL(DeleteBuffers)(1, &ps->grab);
   if (ps->cpu) gpu_spans_free(ps->cpu);
   free(ps->cpu);
   free(ps->tmp);
@@ -271,6 +272,46 @@ void gpu_g02_read(GpuPassS *ps, int n, uint32_t *out) {
   GL(ReadPixels)(0, 0, GPU_DATA_W, rows, GL_RGBA_INTEGER, GL_UNSIGNED_INT, t);
   memcpy(out, t, (size_t)n * GPU_SPAN_TEXELS * 16);
   GL(BindFramebuffer)(GL_FRAMEBUFFER, 0);
+}
+
+/* the self-check's copy without a wait: the read goes into a pixel-pack buffer (it returns before the GPU has done it); the map,
+ * a frame or two later, finds it done */
+int gpu_g02_grab(GpuPassS *ps, int n) {
+  int rows = (n * GPU_SPAN_TEXELS + GPU_DATA_W - 1) / GPU_DATA_W;
+  size_t bytes = (size_t)rows * GPU_DATA_W * 16;
+  if (rows < 1 || ps->t_span[ps->sring] == 0) return 0;  if (ps->grab == 0) GL(GenBuffers)(1, &ps->grab);
+  GL(BindBuffer)(GL_PIXEL_PACK_BUFFER, ps->grab);
+  if (bytes > ps->grabcap) GL(BufferData)(GL_PIXEL_PACK_BUFFER, (GLsizeiptr)bytes, NULL, GL_STREAM_READ), ps->grabcap = bytes;
+  if (ps->fbo_read == 0) GL(GenFramebuffers)(1, &ps->fbo_read);
+  GL(PixelStorei)(GL_PACK_ALIGNMENT, 4);
+  GL(BindFramebuffer)(GL_FRAMEBUFFER, ps->fbo_read);
+  GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, ps->t_span[ps->sring], 0);
+  GL(ReadBuffer)(GL_COLOR_ATTACHMENT0);
+  GL(ReadPixels)(0, 0, GPU_DATA_W, rows, GL_RGBA_INTEGER, GL_UNSIGNED_INT, (void *)0);
+  GL(BindFramebuffer)(GL_FRAMEBUFFER, 0);
+  GL(BindBuffer)(GL_PIXEL_PACK_BUFFER, 0);
+  ps->grabn = n;
+  return 1;
+}
+
+uint32_t *gpu_g02_grabbed(GpuPassS *ps, int *n) {
+  size_t bytes = (size_t)ps->grabn * GPU_SPAN_TEXELS * 16;
+  uint32_t *out = ps->grabn > 0 ? malloc(bytes) : NULL;
+  *n = -1;
+  if (out != NULL) {
+    GL(BindBuffer)(GL_PIXEL_PACK_BUFFER, ps->grab);
+    const void *m = GL(MapBufferRange)(GL_PIXEL_PACK_BUFFER, 0, (GLsizeiptr)bytes, GL_MAP_READ_BIT);
+    if (m != NULL) memcpy(out, m, bytes), GL(UnmapBuffer)(GL_PIXEL_PACK_BUFFER), *n = ps->grabn;
+    GL(BindBuffer)(GL_PIXEL_PACK_BUFFER, 0);
+    if (m == NULL) free(out), out = NULL;
+  }
+  gpu_g02_grab_free(ps); /* (7.4 MB at Resolution 3 with 4 samples: not kept between checks) */
+  return out;
+}
+
+void gpu_g02_grab_free(GpuPassS *ps) {
+  if (ps->grab != 0) GL(DeleteBuffers)(1, &ps->grab);
+  ps->grab = 0, ps->grabcap = 0, ps->grabn = 0;
 }
 
 /* the fields: 0 integer, 1 an attribute (hi exact), 2 an attribute's low part (within an ulp) */

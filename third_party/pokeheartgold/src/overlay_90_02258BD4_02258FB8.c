@@ -5,11 +5,6 @@
 #include "overlay_90_unk_struct_ov114_0225cdb4.h"
 #include "overlay_90_unk_struct_ov114_0225ccd0.h"
 
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
-
 void SpriteTransfer_DeleteCharTransferTask(SpriteResource *resource);
 
 void SpriteTransfer_DeletePlttTransferTask(SpriteResource *resource);

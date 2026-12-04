@@ -8,9 +8,9 @@ struct FieldSystem;
 
 extern u32 ov02_022537B8;
 
-u32 ov02_0224C8D0(u32 param_1, struct FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
+u32 ov02_0224C8D0(TaskManager *param_1, struct FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
 
-u32 ov02_0224C8D0(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
+u32 ov02_0224C8D0(TaskManager *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
     BOOL BVar1;
     EventObjectMovementMan *pEVar2;
     s32 sVar3;

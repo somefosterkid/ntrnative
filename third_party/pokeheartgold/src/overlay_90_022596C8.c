@@ -52,8 +52,6 @@ s32 ov90_0225A65C(NARC *, s32, enum HeapID);
 
 struct BufferManager;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_ov114_0225D678_t;

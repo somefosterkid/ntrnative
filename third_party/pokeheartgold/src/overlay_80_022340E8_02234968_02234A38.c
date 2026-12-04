@@ -4,6 +4,7 @@
 
 #include "frontier/frontier_map.h"
 #include "frontier/overlay_80_022340E8.h"
+#include "overlay_80_battle_arcade.h"
 
 #include "bg_window.h"
 #include "filesystem.h"
@@ -11,7 +12,7 @@
 #include "gf_gfx_loader.h"
 #include "gf_gfx_planes.h"
 
-void ov80_02234A38(ArcadeContext *ctx, FrontierMap *map) {
+void ov80_02234A38(BattleArcade *ctx, FrontierGraphics *map) {
     NARC *narc;
 
     narc = NARC_New(NARC_a_1_8_3, HEAP_ID_101);

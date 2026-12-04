@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_02_0224D0C8.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -67,8 +68,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -739,7 +738,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -844,13 +842,11 @@ typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
 typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 typedef struct BerryPatchManager BerryPatchManager;
 typedef struct UnkStruct_ov5_021D1BEC_t UnkStruct_ov5_021D1BEC;
-typedef struct DecorateCursor DecorateCursor;
-void ov02_0224D1DC(DecorateCursor *cursor);
 
-void ov02_0224D2BC(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
+void ov02_0224D2BC(Field3dObjectTask *param0, FieldSystem *fieldSystem, void *param2);
 
-void ov02_0224D2BC(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2)
+void ov02_0224D2BC(Field3dObjectTask *param0, FieldSystem *fieldSystem, void *param2)
 {
-    DecorateCursor *cursor = (DecorateCursor *)(param2);
-    ov02_0224D1DC(cursor);
+    Field3dEffectData *effect = param2;
+    ov02_0224D1DC(&effect->model.object);
 }

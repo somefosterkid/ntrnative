@@ -3,8 +3,9 @@
 #include "bg_window.h"
 #include "gf_gfx_loader.h"
 #include "gf_gfx_planes.h"
+#include "unk_020932E0.h"
 
-s32 sub_02094DF8(BgConfig *param0);
+
 
 void sub_02094D9C(BgConfig *arg0, enum HeapID arg1);
 

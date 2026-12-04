@@ -4,9 +4,6 @@ win64 (LLP64) build of HG/SS (hwin1): what Linux's LP64 build hides.
   copies failed to compile (a truncated address is no constant). Now `__LP64__ || _WIN64`.
 - ov44's three overlay functions were declared to return int (two take int *) where overlay_44_02232E9C.h says s32 (long on
   win64's libntr types).
-- unk_0200FA24.h declared IsPaletteFadeFinished() as s32 where screen_fade.h and every definition/user say BOOL: int and
-  long are two types on win64 (libntr's s32 is long), so a file with both headers (the ov96 objects, once typed) stopped with
-  "conflicting types". Now BOOL as the other declarations. (Decomp: wbf1's note, one declaration in screen_fade.h.)
 - ov12_02238A68.c's own `typedef long time_t` (and time()'s prototype, unused) clash with MinGW's 64-bit time_t.
 - (The narrow-prototype fixes that were here, sub_0200FF88's screen and sub_0200EA24's sizes, are in the decomp itself since
   hgss-port f60356cfd: declarations equal definitions, which tools/hg_abi_scan.py lists the rest of.)
@@ -120,17 +117,6 @@ win64 (LLP64) build of HG/SS (hwin1): what Linux's LP64 build hides.
  #define PORT_OVYID(sym, n) (n)
  #else
  #define PORT_OVYID(sym, n) ((u32)&sym)
---- a/include/unk_0200FA24.h
-+++ b/include/unk_0200FA24.h
-@@ -4,7 +4,7 @@
- #include "global.h"
- #include "constants/heap.h"
- 
--s32 IsPaletteFadeFinished(void);
-+BOOL IsPaletteFadeFinished(void);
- 
- void sub_0200FC20(u16 arg0);
- 
 --- a/port/asmdata/unk_02097024.c
 +++ b/port/asmdata/unk_02097024.c
 @@ -2,7 +2,7 @@

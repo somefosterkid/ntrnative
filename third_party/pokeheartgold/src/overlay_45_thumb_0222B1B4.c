@@ -16,17 +16,14 @@ u32 ov45_0222C900(const UnkStruct_ov66_022307D4 *param0);
 u32 ov45_0222B1B4(const WiFiPlazaSystem *arg0);
 
 struct PasswordWordBank;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 int ov45_0222CB40(const UnkStruct_ov66_022309A4 *param0);
 int ov45_0222CB3C(const UnkStruct_ov66_022309A4 *param0);
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
-UnkStruct_0207E060 *sub_02078DD8(const PlayerProfile *info, enum HeapID heapID);
 int ov45_0222B1DC(const WiFiPlazaSystem *param0);
 int ov45_0222B1EC(const WiFiPlazaSystem *param0);
 void ov45_0222B1FC(WiFiPlazaSystem *param0, const UnkStruct_ov68_0225DC74 *param1);
@@ -74,12 +71,12 @@ void ov45_0222B244(WiFiPlazaSystem *param0) {
     ((param0->unk_4B8 == 0L) ? (void)0 : GF_AssertFail());
 
     info = Save_PlayerData_GetProfile(param0->saveData);
-    param0->unk_4B8 = sub_02078DD8(info, param0->heapID);
+    param0->unk_4B8 = WifiStatusData_New(info, param0->heapID);
 }
 
 void ov45_0222B270(WiFiPlazaSystem *param0) {
     if (param0->unk_4B8 != 0L) {
-        sub_02078E28(param0->unk_4B8);
+        WifiStatusData_Free(param0->unk_4B8);
         param0->unk_4B8 = 0L;
     }
 }

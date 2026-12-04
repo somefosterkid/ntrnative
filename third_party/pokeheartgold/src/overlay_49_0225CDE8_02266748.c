@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "overlay_49.h"
+#include "unk_02018000.h"
 
 s32 ov49_02267AF0(void *, void *, s32);
 
@@ -20,7 +21,7 @@ s32 ov49_02265B14(void *, void *, s32, s32);
 
 s32 ov49_02265B28(void *, void *, s32, s32);
 
-s32 sub_020182A0(void *, s32);
+
 
 s32 sub_020182A4(void *);
 

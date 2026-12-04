@@ -8,7 +8,7 @@ struct Pokemon;
 
 struct PokemonSprite;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct PokemonSpriteTransforms;
 
@@ -334,7 +334,7 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
 typedef union {
     struct {
@@ -396,7 +396,7 @@ typedef struct {
     SoftwareSpriteChars **unk_04;
     SoftwareSpritePalette **unk_08;
     u8 *unk_0C;
-    PokemonSpriteManager *unk_10;
+    struct PokepicManager *unk_10;
     BgConfig *unk_14;
     UnkStruct_ov22_02254DE0 *unk_18;
     UnkStruct_ov22_022597BC unk_1C;

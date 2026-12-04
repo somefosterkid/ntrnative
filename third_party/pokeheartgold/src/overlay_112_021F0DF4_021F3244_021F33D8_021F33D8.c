@@ -6,9 +6,9 @@
 #include "save_trainer_house.h"
 #include "string_util.h"
 
-void ov112_021F33D8(void *arg0, Party *arg1);
+void ov112_021F33D8(TrainerHouseMon *arg0, Party *arg1);
 
-void ov112_021F33D8(void *arg0, Party *arg1) {
+void ov112_021F33D8(TrainerHouseMon *arg0, Party *arg1) {
     u16 sp20[11];
     s32 sp1C;
     s32 sp18;

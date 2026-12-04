@@ -8,12 +8,12 @@
 
 void ov108_021E59E4(SafariAreaCustomizer *arg0, SafariAreaCustomizerArgs *arg1);
 
-s32 SafariAreaCustomizer_Init(OverlayManager *man, s32 *state);
+BOOL SafariAreaCustomizer_Init(OverlayManager *man, s32 *state);
 
 void ov108_021E5A48(SafariAreaCustomizer *arg0);
-s32 SafariAreaCustomizer_Exit(OverlayManager *man, s32 *state);
+BOOL SafariAreaCustomizer_Exit(OverlayManager *man, s32 *state);
 
-s32 SafariAreaCustomizer_Init(OverlayManager *man, s32 *state) {
+BOOL SafariAreaCustomizer_Init(OverlayManager *man, s32 *state) {
     SafariAreaCustomizer *dest;
     SafariAreaCustomizerArgs *v0;
 
@@ -27,7 +27,7 @@ s32 SafariAreaCustomizer_Init(OverlayManager *man, s32 *state) {
     return 1;
 }
 
-s32 SafariAreaCustomizer_Exit(OverlayManager *man, s32 *state) {
+BOOL SafariAreaCustomizer_Exit(OverlayManager *man, s32 *state) {
     SafariAreaCustomizer *dest;
     enum HeapID heapID;
 

@@ -8,8 +8,6 @@
 void ov10_0221BE20();
 #endif
 
-struct BattleSubscreen;
-
 struct BattleSystem;
 
 struct PaletteAnimator;
@@ -28,11 +26,10 @@ u16 PaletteData_GetSelectedBuffersBitmask(PaletteData *paletteData);
 
 void SysTask_Destroy(SysTask *task);
 
-typedef struct BattleSubscreen BattleSubscreen;
 
-int BattleInput_GetKeyPressed(BattleSubscreen *btlSubscreen);
+int BattleInput_GetKeyPressed(BattleInput *btlSubscreen);
 
-void BattleInput_SetKeyPressed(BattleSubscreen *btlSubscreen, int isCursorEnabled);
+void BattleInput_SetKeyPressed(BattleInput *btlSubscreen, int isCursorEnabled);
 
 Party *SaveArray_Party_Alloc(enum HeapID heapID);
 
@@ -84,7 +81,7 @@ int BattleSystem_GetPartySize(BattleSystem *battleSys, int battler);
 
 Pokemon *BattleSystem_GetPartyMon(BattleSystem *battleSys, int battler, int slot);
 
-BattleSubscreen *BattleSystem_GetBattleInput(BattleSystem *battleSys);
+BattleInput *BattleSystem_GetBattleInput(BattleSystem *battleSys);
 
 PaletteData *BattleSystem_GetPaletteData(BattleSystem *battleSys);
 

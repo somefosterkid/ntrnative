@@ -11,9 +11,9 @@
 #include "unk_02055BF0.h"
 #include "unk_02062108.h"
 
-s32 ov01_021EA128(TaskManager *taskMan);
+BOOL ov01_021EA128(TaskManager *taskMan);
 
-s32 ov01_021EA128(TaskManager *taskMan) {
+BOOL ov01_021EA128(TaskManager *taskMan) {
     FieldSystem *fieldSystem;
     LocalMapObject *localMapObject;
     LocalMapObject *v1;

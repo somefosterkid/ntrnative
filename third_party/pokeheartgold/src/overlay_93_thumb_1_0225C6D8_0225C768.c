@@ -2,6 +2,7 @@
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "bg_window.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "unk_020210A0.h"
 
 struct OverlayManager;
 
@@ -919,7 +920,7 @@ SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
 
 void EnableTouchPad(void);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
+
 
 UnkStruct_02012744 *FontSystem_NewInit(int param0, enum HeapID heapID);
 

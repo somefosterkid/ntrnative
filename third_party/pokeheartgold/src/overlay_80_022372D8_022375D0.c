@@ -13,6 +13,8 @@
 #include "save_frontier.h"
 #include "overlay_80_battle_hall.h"
 #include "overlay_80_field_frontier_dto.h"
+#include "unk_02034354.h"
+#include "game_stats.h"
 
 struct Bag;
 
@@ -57,7 +59,7 @@ struct FrontierTrainer;
 
 struct FrontierTrainerBase;
 
-struct GameRecords;
+struct GameStats;
 
 struct JournalEntry;
 
@@ -1089,13 +1091,6 @@ typedef struct EncodingSeed {
     u16 modifier;
 } EncodingSeed;
 
-typedef struct GameRecords {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameRecords;
-
 typedef struct JournalEntryTitle {
     u32 year : 7;
     u32 month : 4;
@@ -1213,7 +1208,7 @@ u8 ov80_0223787C(u8 challengeType);
 
 u8 BattleHall_GetOpponentPartySize(u8 challengeType);
 
-PlayerProfile *sub_02034818(int netId);
+
 
 u16 sub_0203769C(void);
 

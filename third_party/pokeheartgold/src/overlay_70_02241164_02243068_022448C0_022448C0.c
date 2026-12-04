@@ -12,6 +12,7 @@
 #include "sav_chatot.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "gts_player_data.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -30,8 +31,6 @@ struct DWCstApInfo;
 struct DWCstInetControl;
 
 struct EvolutionData;
-
-struct G2dRenderer;
 
 struct GTSApplicationState;
 
@@ -67,14 +66,6 @@ struct Pokemon;
 
 struct PokemonSummary;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -101,37 +92,16 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void Heap_Free(void *ptr);
 
 typedef u16 charcode_t;
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
-
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
 enum TradeType {
     TRADE_TYPE_NORMAL = 1,
@@ -145,7 +115,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_NIGHT,
     TRADE_BACKGROUND_WIFI,
 };
-
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
@@ -166,14 +135,7 @@ enum GTSApplicationLoopState {
     GTS_LOOP_STATE_EXIT
 };
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
 
 enum GTSWFCInitScreenStates {
     GTSWFCINIT_ASK_TO_SETUP_CONNECTION,
@@ -344,7 +306,6 @@ int ov70_022448C0(GTSApplicationState *appState) {
     return GTS_LOOP_STATE_MAIN;
 }
 
-
 int ov70_02244944(GTSApplicationState *appState);
 
 int ov70_02244944(GTSApplicationState *appState) {
@@ -353,10 +314,6 @@ int ov70_02244944(GTSApplicationState *appState) {
 
     return GTS_LOOP_STATE_MAIN;
 }
-
-
-
-
 
 void sub_020399EC(void);
 

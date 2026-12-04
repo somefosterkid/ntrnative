@@ -10,6 +10,7 @@
 #include "filesystem_files_def.h"
 #include "palette.h"
 #include "sprite_system.h"
+#include "overlay_07_odor_sleuth_context.h"
 
 struct BattleAnimSystem;
 
@@ -57,14 +58,6 @@ u16 ov07_0221C468(BattleAnimSystem *system);
 s32 ov07_0221C4A8(BattleAnimSystem *system, int index);
 
 int ov07_0221FB7C(int bgID, enum BgNarcMemberType type);
-
-typedef struct SpriteShakeInfo {
-    s16 extentX;
-    s16 extentY;
-    s16 interval;
-    s16 amount;
-    int targets;
-} SpriteShakeInfo;
 
 enum Battler {
     BTLSCR_ALL_BATTLERS = 0,

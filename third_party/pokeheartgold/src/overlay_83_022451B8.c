@@ -14,22 +14,25 @@ void ov83_02245220(u32 param_1, u32 param_2, void *param_3, struct BattleCastleO
 void ov83_02245248(struct BattleCastleOpponentApp *arg0);
 
 void ov83_022451B8(s32 netID, s32 unused, void *data, void *context) {
-    *(u8 *)((u8 *)context + 0x17) = (u8)(*(u8 *)((u8 *)context + 0x17) + 1);
+    BattleCastleOpponentApp *app = context;
+    u16 *payload = data;
+
+    app->msgsReceived = (u8)(app->msgsReceived + 1);
     if (netID != sub_0203769C()) {
-        *(u8 *)((u8 *)context + 0x5B5) = (u8) * (u16 *)((u8 *)data + 2);
+        app->partnerSlot = (u8)payload[1];
         if (sub_0203769C() == 0) {
-            if (*(u8 *)((u8 *)context + 0x11) != 0xFF) {
-                *(u8 *)((u8 *)context + 0x5B5) = 0U;
+            if (app->slotID != 0xFF) {
+                app->partnerSlot = 0U;
                 return;
             }
-            *(u8 *)((u8 *)context + 0x11) = (u8)(*(u8 *)((u8 *)context + 0x5B5) + *(u8 *)((u8 *)context + 0x15));
-            *(s8 *)((u8 *)context + 0x12) = (s8) * (u16 *)((u8 *)data + 8);
-            *(s8 *)((u8 *)context + 0x13) = (s8) * (u16 *)((u8 *)data + 0xA);
+            app->slotID = (u8)(app->partnerSlot + app->exitSlot);
+            app->selectedLevelAdjustment = payload[4];
+            app->selectedMenuEntry = payload[5];
             return;
         }
-        *(u8 *)((u8 *)context + 0x11) = (u8) * (u16 *)((u8 *)data + 4);
-        *(s8 *)((u8 *)context + 0x12) = (s8) * (u16 *)((u8 *)data + 8);
-        *(s8 *)((u8 *)context + 0x13) = (s8) * (u16 *)((u8 *)data + 0xA);
+        app->slotID = (u8)payload[2];
+        app->selectedLevelAdjustment = payload[4];
+        app->selectedMenuEntry = payload[5];
     }
 }
 

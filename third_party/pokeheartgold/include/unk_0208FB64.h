@@ -6,9 +6,9 @@ struct UnkStruct_020961E8_t;
 
 void sub_0208FB64(void *param0);
 
-void sub_0208FB78(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void sub_0208FB78(s32 arg0, s32 arg1, s32 arg2, struct UnkStruct_020961E8_t *arg3);
 
-void sub_0208FB88(s32 param_1, u32 param_2, u8 *param_3, void *param_4);
+void sub_0208FB88(s32 param_1, u32 param_2, u8 *param_3, struct UnkStruct_020961E8_t *param_4);
 
 struct UnkStruct_020961E8_t;
 void sub_0208FB98(s32 param0, s32 param1, void *param2, struct UnkStruct_020961E8_t *param3);

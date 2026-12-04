@@ -4,6 +4,7 @@
 #include "filesystem.h"
 #include "bg_window.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -25,7 +26,7 @@ void BG_ClearCharDataRange(u8 bgLayer, u32 size, u32 offset, enum HeapID heapID)
 
 void BgClearTilemapBufferAndCommit(BgConfig *bgConfig, u8 bgLayer);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

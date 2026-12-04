@@ -11,6 +11,8 @@
 #include "msgdata.h"
 #include "list_menu_items.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BgConfig;
 
@@ -115,8 +117,6 @@ void GfGfxLoader_GXLoadPalFromOpenNarc(NARC *narc, u32 narcMemberIdx, enum GFPal
 
 extern void *GfGfxLoader_GetCharDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID);
 
-typedef u32 TextColor;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
@@ -133,32 +133,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;

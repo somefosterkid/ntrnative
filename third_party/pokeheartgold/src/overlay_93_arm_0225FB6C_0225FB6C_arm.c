@@ -3,6 +3,7 @@
 #include "sprite_system.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct ManagedSprite;
 
@@ -16,7 +17,7 @@ struct SysTaskQueue;
 
 struct UnkStruct_ov117_022626B0_t;
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,

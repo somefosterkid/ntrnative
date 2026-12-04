@@ -8,6 +8,7 @@
 #include "overlay_07_battle_anim_system.h"
 #include "bg_window.h"
 #include "overlay_07_battle_anim_common.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -226,7 +227,6 @@ CustomBgScrollContext *ov07_02222BE4(void *offsetReg, u32 initValue, enum HeapID
 
 void *ov07_02222D90(int bgID);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_022303A4(BattleAnimSystem *system);
 

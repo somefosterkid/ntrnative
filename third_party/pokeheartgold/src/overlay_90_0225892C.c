@@ -28,8 +28,6 @@
 
 struct BufferManager;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_ov114_0225D678_t;

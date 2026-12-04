@@ -3,12 +3,31 @@
 
 #include "field/area_data.h"
 #include "field/model_attributes.h"
+#include "field/overlay_01_02204004.h"
 
 #include "field_types_def.h"
 #include "safari_zone.h"
 
+#define MAP_PROP_MAX 32
+
 typedef struct MapPropManager MapPropManager;
 typedef struct MapProp MapProp;
+
+struct MapProp {
+    int buildModel;
+    BOOL active;
+    BOOL culled;
+    BOOL overrideRotation;
+    Field3dRenderObj *render;
+    VecFx32 translation;
+    VecFx32 rotation;
+    VecFx32 scale;
+}; // size: 0x38
+
+struct MapPropManager {
+    MapProp mapProps[MAP_PROP_MAX];
+    Field3dRenderObjManager *field3dRenderObjMgr;
+}; // size: 0x704
 
 MapPropManager *MapPropManager_New(enum HeapID heapID, Field3dRenderObjManager *unkC0);
 void MapPropManager_Free(MapPropManager *mapPropManager);

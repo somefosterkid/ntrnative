@@ -1,9 +1,10 @@
 #include "global.h"
 
 #include "sprite_system.h"
+#include "managed_sprite_template.h"
 #include "overlay_99_pokeathlon_event_record.h"
 
-ManagedSprite *ov98_0221E6E0(void *, s32 *);
+ManagedSprite *ov98_0221E6E0(struct PokeathlonSpriteContext *, ManagedSpriteTemplate *);
 
 s32 ov99_021E8518(void *, u32, s32);
 
@@ -25,7 +26,7 @@ extern s32 ov99_021EA394;
 void ov99_021E8D88(PokeathlonEventRecord *arg0);
 
 void ov99_021E8D88(PokeathlonEventRecord *arg0) {
-    s32 sp2C[13] = { 0 };
+    ManagedSpriteTemplate sp2C = { 0 };
     u32 i;
     u32 j;
     u8 idx;
@@ -33,17 +34,17 @@ void ov99_021E8D88(PokeathlonEventRecord *arg0) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
             idx = j + i * 5;
-            MI_CpuCopy8(&ov99_021EA394, &sp2C[5], 0x18);
-            sp2C[4] = 1;
-            *(u16 *)&sp2C[0] = j * 0x30 + 0x20;
-            *(s16 *)((u8 *)sp2C + 2) = i * 0x40 + 0x48;
-            sp2C[2] = 0;
-            *(u16 *)((u8 *)sp2C + 6) = 0x10;
-            OV99_SPRITE(arg0, idx + 0xC) = ov98_0221E6E0(arg0->spriteContext, sp2C);
+            MI_CpuCopy8(&ov99_021EA394, sp2C.resIdList, 0x18);
+            sp2C.vram = NNS_G2D_VRAM_TYPE_2DMAIN;
+            sp2C.x = j * 0x30 + 0x20;
+            sp2C.y = i * 0x40 + 0x48;
+            sp2C.drawPriority = 0;
+            sp2C.animation = 0x10;
+            OV99_SPRITE(arg0, idx + 0xC) = ov98_0221E6E0(arg0->spriteContext, &sp2C);
             ManagedSprite_SetDrawFlag(OV99_SPRITE(arg0, idx + 0xC), arg0->noRecord[idx] == 0);
-            sp2C[2] = 1;
-            *(u16 *)((u8 *)sp2C + 6) = 4;
-            OV99_SPRITE(arg0, idx + 2) = ov98_0221E6E0(arg0->spriteContext, sp2C);
+            sp2C.drawPriority = 1;
+            sp2C.animation = 4;
+            OV99_SPRITE(arg0, idx + 2) = ov98_0221E6E0(arg0->spriteContext, &sp2C);
             ManagedSprite_SetDrawFlag(OV99_SPRITE(arg0, idx + 2), ov99_021E8518(arg0, (s8)idx, 1));
             ManagedSprite_SetAnimateFlag(OV99_SPRITE(arg0, idx + 2), 1);
             ov99_021E86D4(arg0, idx, (u16)(j * 6 + 1), (u16)(i * 8 + 6), arg0->noRecord[idx] == 0, 0);
@@ -54,7 +55,7 @@ void ov99_021E8D88(PokeathlonEventRecord *arg0) {
 void ov99_021E8EBC(PokeathlonEventRecord *arg0);
 
 void ov99_021E8EBC(PokeathlonEventRecord *arg0) {
-    s32 sp14[13] = { 0 };
+    ManagedSpriteTemplate sp14 = { 0 };
     u32 i;
     u32 j;
     s32 idx;
@@ -62,15 +63,15 @@ void ov99_021E8EBC(PokeathlonEventRecord *arg0) {
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 3; j++) {
             idx = j + i * 3;
-            sp14[5] = idx + 2;
-            sp14[6] = 2;
-            sp14[7] = 2;
-            sp14[8] = 2;
-            sp14[4] = 2;
-            *(u16 *)&sp14[0] = j * 0x18 + 0x3C + i * 8;
-            *(s16 *)((u8 *)sp14 + 2) = i * 0x20 + 0x2C;
-            sp14[2] = 3 - j;
-            OV99_SPRITE(arg0, idx + 0x16) = ov98_0221E6E0(arg0->spriteContext, sp14);
+            sp14.resIdList[0] = idx + 2;
+            sp14.resIdList[1] = 2;
+            sp14.resIdList[2] = 2;
+            sp14.resIdList[3] = 2;
+            sp14.vram = NNS_G2D_VRAM_TYPE_2DSUB;
+            sp14.x = j * 0x18 + 0x3C + i * 8;
+            sp14.y = i * 0x20 + 0x2C;
+            sp14.drawPriority = 3 - j;
+            OV99_SPRITE(arg0, idx + 0x16) = ov98_0221E6E0(arg0->spriteContext, &sp14);
             ManagedSprite_SetAnimateFlag(OV99_SPRITE(arg0, idx + 0x16), 1);
         }
     }

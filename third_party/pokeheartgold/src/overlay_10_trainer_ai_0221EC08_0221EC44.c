@@ -1,7 +1,7 @@
 #include "global.h"
 #include "battle/battle.h"
 
-s32 ov10_0221EE60(BattleSystem *, void *);
+BOOL ov10_0221EE60(BattleSystem *, void *);
 
 s32 ov10_0221EF24(void *, s32);
 

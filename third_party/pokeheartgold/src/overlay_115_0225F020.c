@@ -7,17 +7,7 @@
 #include "overlay_01_unk_struct_ov5_021e5128.h"
 #include "overlay_115.h"
 
-struct G2dRenderer;
-
 struct LinearInterpolationTaskFX32;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -27,11 +17,9 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
 
-
 void LinearInterpolationTaskFX32_Init(LinearInterpolationTaskFX32 *task, fx32 startValue, fx32 endValue, int numSteps);
 
 Sprite *ov01_021F0718(UnkStruct_ov5_021DE47C *param0, UnkStruct_ov5_021DE5A4 *param1, fx32 param2, fx32 param3, fx32 param4, int param5);
-
 
 void ov01_021EFE70(LinearInterpolationTaskFX32 *task, fx32 startValue, fx32 endValue, int numSteps);
 

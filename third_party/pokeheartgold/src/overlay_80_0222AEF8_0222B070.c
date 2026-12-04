@@ -6,6 +6,8 @@
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "pokemon.h"
+#include "unk_proto_wide.h"
 
 struct BattleHallSave;
 
@@ -26,7 +28,7 @@ Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 
 Party *SaveArray_Party_Get(SaveData *saveData);
 
-int SizeOfStructPokemon(void);
+
 
 typedef struct BattleHallSave BattleHallSave;
 
@@ -66,7 +68,6 @@ typedef struct BattleHall {
     u32 unk_D94;
 } BattleHall;
 
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 
 BOOL ov80_0222B070(BattleHall *battleHall);
 

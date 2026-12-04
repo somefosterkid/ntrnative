@@ -9,6 +9,7 @@
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "screen_fade_internal.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 typedef struct System System;
 
@@ -81,7 +82,7 @@ typedef struct CharTransferAllocation {
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 BOOL ov93_0225FEC4(UnkStruct_ov117_02261280_t *param0, const UnkStruct_ov117_02264E84 *param1);
 

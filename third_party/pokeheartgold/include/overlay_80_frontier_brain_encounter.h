@@ -14,6 +14,14 @@
 #include "unk_02013534.h"
 #include "unk_02013534_font_system.h"
 
+typedef u32 TextColor;
+
+typedef struct FrontierBrainEncounterEffectTextWindow {
+    Window window;
+    u16 widthTiles;
+    u16 width;
+} FrontierBrainEncounterEffectTextWindow;
+
 // State of the Frontier Brain encounter effect (ov80_0223A144 and friends): the one definition.
 typedef struct FrontierBrainNameObject {
     TextOBJ *fontOAM;
@@ -69,7 +77,7 @@ typedef struct FrontierBrainEncounterEffect {
     s16 xAnchor;
     s16 yAnchor;
     u8 facility;
-    UnkStruct_02012744 *unk_30;
+    UnkStruct_02013534 *unk_30;
     SysTask *vBlankCallback;
     int bannerPaletteTimer;
     int bannerPaletteIdx;

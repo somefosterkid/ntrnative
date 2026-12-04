@@ -32,5 +32,5 @@ void ov112_021E5E48(void) {
     c = (u8)(v >> 24);
     d = (v >> 8) & (mask >> 16);
     v = (a & mask) | ((c | d) | b);
-    *(u32 *)(ov112_021FFAA4.unk_20 + 0x60) = v;
+    ov112_021FFAA4.unk_20->unk_60 = v;
 }

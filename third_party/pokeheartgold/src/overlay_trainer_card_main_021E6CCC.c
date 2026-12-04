@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 
 #include "pm_string.h"
 #include "unk_0200A090.h"
@@ -11,8 +12,6 @@
 #include "trainer_card_main.h"
 
 struct BgConfig;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct TrainerCase;
 enum Badge {
     BADGE_ID_COAL = 0,
@@ -47,13 +46,10 @@ typedef struct BadgePolishingState {
     s8 currentYDirection;
     u8 soundEffectIndex;
 } BadgePolishingState;
-typedef struct BadgeChimeState {
-    u8 badgeChimePlayers[6 - 3 + 1][2];
-} BadgeChimeState;
 typedef struct TrainerCaseSpriteData {
     SpriteList *spriteList;
     G2dRenderer g2dRenderer;
-    SpriteResourceCollection *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
+    GF_2DGfxResMan *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResource *spriteResources[(GF_GFX_RES_TYPE_ANIM + 1)];
     u8 padding[16];
     Sprite *sprites[MAX_BADGES * 3 + 1];

@@ -17,9 +17,9 @@ fx32 ov96_021FF67C(VecFx32 *, VecFx32 *, VecFx32 *, s32);
 
 s32 ov96_021FF574(VecFx32 *, Ov96ObstacleShape *);
 
-u16 ov96_021FF5A8(void *arg0, s32 arg1, s32 arg2, VecFx32 *arg3, VecFx32 *arg4, void *arg5);
+u16 ov96_021FF5A8(void *arg0, s32 arg1, s32 arg2, VecFx32 *arg3, VecFx32 *arg4, VecFx32 *arg5);
 
-u16 ov96_021FF5A8(void *arg0, s32 arg1, s32 arg2, VecFx32 *arg3, VecFx32 *arg4, void *arg5) {
+u16 ov96_021FF5A8(void *arg0, s32 arg1, s32 arg2, VecFx32 *arg3, VecFx32 *arg4, VecFx32 *arg5) {
     void *sp164[30];
     void *spEC[30];
     Ov96ObstacleShape sp88;
@@ -62,13 +62,13 @@ loop_2:
             temp_r0 = ov96_021FF2A0(arg3, arg4, arg2, &sp24, &sp18);
             if (temp_r0 != 0) {
                 if (temp_r0 >= 0xA) {
-                    *(s32 *)arg5 = sp18.x;
-                    *(s32 *)((u8 *)arg5 + 4) = sp18.y;
-                    *(s32 *)((u8 *)arg5 + 8) = 0;
+                    arg5->x = sp18.x;
+                    arg5->y = sp18.y;
+                    arg5->z = 0;
                 } else if (temp_r0 != sp8) {
-                    *(s32 *)arg5 = sp18.x;
-                    *(s32 *)((u8 *)arg5 + 4) = sp18.y;
-                    *(s32 *)((u8 *)arg5 + 8) = 0;
+                    arg5->x = sp18.x;
+                    arg5->y = sp18.y;
+                    arg5->z = 0;
                 }
                 spC = temp_r0;
                 break;

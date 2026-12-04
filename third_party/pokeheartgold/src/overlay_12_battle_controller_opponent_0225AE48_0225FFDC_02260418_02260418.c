@@ -27,7 +27,7 @@
 #include "battle/battle.h"
 #include "battle/battle_message_structs.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleAnimSystem;
 

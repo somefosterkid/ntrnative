@@ -1,5 +1,7 @@
 #ifndef POKEHEARTGOLD_OVERLAY_91_UNK_STRUCT_OV115_02261_ADC_H
 #define POKEHEARTGOLD_OVERLAY_91_UNK_STRUCT_OV115_02261_ADC_H
+#include "bg_window.h"
+#include "obj_char_transfer_types.h"
 #include "sprite_resources_header.h"
 
 #include "g2d_renderer.h"
@@ -34,14 +36,24 @@ struct NNSG3dResTex_;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct StringTemplate;
-struct UnkStruct_02013534;
+struct UnkStruct_02012744_t;
 struct GF_2DGfxResMan;
 struct UnkStruct_02012B20_t;
 struct UnkStruct_ov114_02025CAD4_t;
 
+
+typedef struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; fx32 unk_0C; int unk_10; int unk_14; } UnkStruct_ov115_02261304;
+
+typedef struct { u32 unk_00; s32 unk_04; s32 unk_08; Window unk_0C; } UnkStruct_ov115_022617E8;
+
+typedef struct { BOOL unk_00; struct Sprite *unk_04; } UnkStruct_ov115_02264BA0;
+
+typedef struct { u16 unk_00; s16 unk_02; s16 unk_04; u8 unk_06; u8 unk_07; } UnkStruct_ov115_022653CC;
+
+typedef struct { struct SpriteResource *unk_00[4]; SpriteResourcesHeader unk_10; struct Sprite *unk_34; Window unk_38; struct TextOBJ *unk_48; struct UnkStruct_02013910 *unk_4C; UnkStruct_02021AC8 unk_50; struct String *unk_5C; struct SpriteResource *unk_60; UnkStruct_ov115_02261304 unk_64; UnkStruct_ov115_02261304 unk_7C; s16 unk_94; s16 unk_96; u16 unk_98; s16 unk_9A; u32 heapID; } UnkStruct_ov115_02265788;
 
 typedef struct UnkStruct_ov115_02261ADC {
     struct BgConfig *unk_00;
@@ -57,22 +69,22 @@ typedef struct UnkStruct_ov115_02261ADC {
     struct GF_2DGfxResMan *unk_1AC[4];
     SpriteResourcesHeader unk_1BC;
     struct SpriteResource *unk_1E0[4];
-    struct UnkStruct_02013534 *unk_1F0;
+    struct UnkStruct_02012744_t *unk_1F0;
     struct Camera *camera;
     struct { fx32 x; fx32 y; fx32 z; } unk_1F8;
     UnkStruct_ov115_02264FA0 unk_204;
     UnkStruct_ov115_02261574 unk_3E8;
-    struct { u32 unk_00; s32 unk_04; s32 unk_08; struct { struct BgConfig *bgConfig; u8 bgId; u8 tilemapLeft; u8 tilemapTop; u8 width; u8 height; u8 paletteNum; u16 baseTile : 15; u16 colorMode : 1; void *pixelBuffer; } unk_0C; } unk_4E8;
-    struct { u32 unk_00; u32 unk_04; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; fx32 unk_0C; int unk_10; int unk_14; } unk_08; } unk_504;
+    UnkStruct_ov115_022617E8 unk_4E8;
+    struct { u32 unk_00; u32 unk_04; UnkStruct_ov115_02261304 unk_08; } unk_504;
     UnkStruct_ov115_02263DF8 unk_524;
     struct UnkStruct_ov114_02025CAD4_t *unk_754;
-    struct { u16 unk_00; s16 unk_02; s16 unk_04; u8 unk_06; u8 unk_07; } unk_758;
+    UnkStruct_ov115_022653CC unk_758;
     struct { struct { void *dataRaw; struct NNSG3dResMdlSet_ *modelSet; struct NNSG3dResMdl_ *model; struct NNSG3dResTex_ *texture; } unk_00[5]; struct { void *dataRaw; struct NNSG3dResMdlSet_ *modelSet; struct NNSG3dResMdl_ *model; struct NNSG3dResTex_ *texture; } unk_50; struct SpriteResource *unk_60[4]; SpriteResourcesHeader unk_70; } unk_760;
     struct { struct Sprite *unk_00; struct { NNSG3dRenderObj renderObj; struct { fx32 x; fx32 y; fx32 z; } position; struct { fx32 x; fx32 y; fx32 z; } scale; BOOL visible; u16 rotation[3]; u8 padding_76[2]; } unk_04; struct { NNSG3dRenderObj renderObj; struct { fx32 x; fx32 y; fx32 z; } position; struct { fx32 x; fx32 y; fx32 z; } scale; BOOL visible; u16 rotation[3]; u8 padding_76[2]; } unk_7C; BOOL unk_F4; void *unk_F8; u16 unk_FC; u16 unk_FE; u16 unk_100; u16 unk_102; s16 unk_104; u8 unk_106_tail[0x2]; } unk_7F4[96];
-    struct { BOOL unk_00; struct Sprite *unk_04; } unk_6A34;
+    UnkStruct_ov115_02264BA0 unk_6A34;
     UnkStruct_ov115_02264C90 unk_6A3C;
-    struct { struct SpriteResource *unk_00[4]; SpriteResourcesHeader unk_10; struct Sprite *unk_34; struct { struct BgConfig *bgConfig; u8 bgId; u8 tilemapLeft; u8 tilemapTop; u8 width; u8 height; u8 paletteNum; u16 baseTile : 15; u16 colorMode : 1; void *pixelBuffer; } unk_38; struct FontOAM *unk_48; struct UnkStruct_02012B20_t *unk_4C; struct { u32 size; u32 offset; u16 vram; u16 isAtEnd; } unk_50; struct String *unk_5C; struct SpriteResource *unk_60; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; fx32 unk_0C; int unk_10; int unk_14; } unk_64; struct { fx32 unk_00; fx32 unk_04; fx32 unk_08; fx32 unk_0C; int unk_10; int unk_14; } unk_7C; s16 unk_94; s16 unk_96; u16 unk_98; s16 unk_9A; u32 heapID; } unk_6B1C;
-    struct { struct NNSFndAllocatorFunc *pFunc; void *pHeap; u32 heapParam1; u32 heapParam2; } unk_6BBC;
+    UnkStruct_ov115_02265788 unk_6B1C;
+    NNSFndAllocator unk_6BBC;
 } UnkStruct_ov115_02261ADC;
 
 // sizeof(UnkStruct_ov115_02261ADC) == 0x6c28

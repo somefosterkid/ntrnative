@@ -9,13 +9,9 @@
 #include "string_util.h"
 #include "unk_02031B0C.h"
 
-s32 sub_02031D6C(ApricornJuice *a0);
-
 s32 sub_02032158(ApricornRecord *arg0, ApricornRecord *arg1);
 
-void sub_020321A0(SaveApricornBox *box, void *slotData, int count, int startIdx);
-
-void sub_020321A0(SaveApricornBox *box, void *slotData, int count, int startIdx) {
+void sub_020321A0(SaveApricornBox *box, ApricornRecord *records, int count, int startIdx) {
     u8 foundMatch;
     s32 validSlotCount = 0;
     u32 outerCount = 0;
@@ -28,7 +24,7 @@ void sub_020321A0(SaveApricornBox *box, void *slotData, int count, int startIdx)
     }
 
     int loopI = 0;
-    ApricornRecord *inSlot = (ApricornRecord *)slotData;
+    ApricornRecord *inSlot = records;
     while (loopI < count) {
         if (loopI != startIdx) {
             if (sub_02031D6C(&inSlot->data)) {
@@ -60,19 +56,15 @@ void sub_020321A0(SaveApricornBox *box, void *slotData, int count, int startIdx)
                 if (foundMatch && matchPos < ip) {
                     s32 shiftEnd = validSlotCount - 1;
                     if ((s32)matchPos < shiftEnd) {
-                        u8 *shiftPtr = (u8 *)box + matchPos * 0x20;
                         s32 shiftPos = matchPos;
                         do {
-                            ApricornRecord *dst2 = (ApricornRecord *)(shiftPtr + 0x20);
-                            ApricornRecord *src2 = (ApricornRecord *)(shiftPtr + 0x40);
-                            *dst2 = *src2;
-                            shiftPtr += 0x20;
+                            box->juiceRecords[shiftPos] = box->juiceRecords[shiftPos + 1];
                             shiftPos++;
                         } while (shiftPos < shiftEnd);
                     }
                 }
 
-                ApricornRecord *ipSlot = (ApricornRecord *)((u8 *)box + 0x20 + ip * 0x20);
+                ApricornRecord *ipSlot = &box->juiceRecords[ip];
                 *ipSlot = *inSlot;
             }
         }

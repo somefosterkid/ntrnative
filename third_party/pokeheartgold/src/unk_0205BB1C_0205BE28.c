@@ -64,8 +64,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -80,7 +78,6 @@ struct UnkStruct_0205C22C_t;
 struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
-typedef struct LocalMapObject MapObject;
 typedef BOOL (*FieldTaskFunc)(TaskManager *);
 FieldSystem *TaskManager_GetFieldSystem(TaskManager *task);
 void *TaskManager_GetEnvironment(TaskManager *task);
@@ -693,7 +690,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -743,7 +739,7 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 typedef struct MapObjectShakeData {
-    MapObject *mapObj;
+    LocalMapObject *mapObj;
     fx32 xOffset;
     fx32 zOffset;
     u16 times;
@@ -752,7 +748,7 @@ typedef struct MapObjectShakeData {
 } MapObjectShakeData;
 static BOOL sub_0205BE28(TaskManager *task);
 typedef struct MapObjectFlickerData {
-    MapObject *mapObj;
+    LocalMapObject *mapObj;
     u16 times;
     u16 delay;
     u8 timer;
@@ -761,9 +757,9 @@ typedef struct MapObjectFlickerData {
 static BOOL sub_0205BF6C(TaskManager *task);
 
 static BOOL sub_0205BE28(TaskManager *task);
-void sub_0205BED8(TaskManager *task, MapObject *mapObj, u16 times, u16 speed, u16 xOffset, u16 zOffset);
+void sub_0205BED8(TaskManager *task, LocalMapObject *mapObj, u16 times, u16 speed, u16 xOffset, u16 zOffset);
 static BOOL sub_0205BF6C(TaskManager *task);
-void sub_0205BFB4(TaskManager *task, MapObject *mapObj, u16 times, u16 delay);
+void sub_0205BFB4(TaskManager *task, LocalMapObject *mapObj, u16 times, u16 delay);
 
 static BOOL sub_0205BE28(TaskManager *task) {
     VecFx32 pos;
@@ -795,7 +791,7 @@ static BOOL sub_0205BE28(TaskManager *task) {
     return 0;
 }
 
-void sub_0205BED8(TaskManager *task, MapObject *mapObj, u16 times, u16 speed, u16 xOffset, u16 zOffset) {
+void sub_0205BED8(TaskManager *task, LocalMapObject *mapObj, u16 times, u16 speed, u16 xOffset, u16 zOffset) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(task);
     MapObjectShakeData *shakeData = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(MapObjectShakeData));
 
@@ -829,7 +825,7 @@ static BOOL sub_0205BF6C(TaskManager *task) {
     return 0;
 }
 
-void sub_0205BFB4(TaskManager *task, MapObject *mapObj, u16 times, u16 delay) {
+void sub_0205BFB4(TaskManager *task, LocalMapObject *mapObj, u16 times, u16 delay) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(task);
     MapObjectFlickerData *flickerData = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(MapObjectFlickerData));
 

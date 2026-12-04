@@ -6,7 +6,7 @@ typedef struct BallSeal BallSeal;
 
 int ov07_02234510(BallSeal *param0);
 
-int CapsuleMenu_IsAlphabetSeal(u32 index);
+BOOL CapsuleMenu_IsAlphabetSeal(u32 index);
 
 u32 SealOnCapsuleGetID(const BallSeal *seal);
 

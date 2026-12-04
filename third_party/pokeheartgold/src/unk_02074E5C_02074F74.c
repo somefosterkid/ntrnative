@@ -8,34 +8,35 @@
 #include "palette.h"
 #include "overlay_12_field_battle_dto.h"
 
-s32 sub_02074F74(u32 param_1, s32 *param_2);
-
 struct FieldBattleDTO;
 struct SavePalPad;
 u8 *sub_02074F94(int param0, void *commState, int param2);
 void sub_02074F9C(BattleSystem *battleSys, int param1, int param2, void *param3, u8 param4);
 void sub_02075028(int param0, int param1, void *param2, void *param3);
 
-s32 sub_02074F74(u32 param_1, s32 *param_2) {
-    return *param_2 + 0x5c;
+void *sub_02074F74(int param0, void *commState, int param2);
+void *sub_02074F7C(int param0, void *commState, int param2);
+void *sub_02074F84(int param0, void *commState, int param2);
+void *sub_02074F8C(int param0, void *commState, int param2);
+
+void *sub_02074F74(int param0, void *commState, int param2) {
+    LinkBattleCommState *state = commState;
+    return &state->dto->trainer[1];
 }
 
-s32 sub_02074F7C(u32 param_1, s32 *param_2);
-
-s32 sub_02074F7C(u32 param_1, s32 *param_2) {
-    return *param_2 + 0xc4;
+void *sub_02074F7C(int param0, void *commState, int param2) {
+    LinkBattleCommState *state = commState;
+    return &state->dto->trainer[3];
 }
 
-u32 sub_02074F84(u32 param_1, u8 **param_2);
-
-u32 sub_02074F84(u32 param_1, u8 **param_2) {
-    return *(u32 *)(*param_2 + 8);
+void *sub_02074F84(int param0, void *commState, int param2) {
+    LinkBattleCommState *state = commState;
+    return state->dto->parties[1];
 }
 
-u32 sub_02074F8C(u32 param_1, u8 **param_2);
-
-u32 sub_02074F8C(u32 param_1, u8 **param_2) {
-    return *(u32 *)(*param_2 + 0x10);
+void *sub_02074F8C(int param0, void *commState, int param2) {
+    LinkBattleCommState *state = commState;
+    return state->dto->parties[3];
 }
 
 u8 *sub_02074F94(int param0, void *commState, int param2) {

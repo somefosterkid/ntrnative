@@ -4,6 +4,7 @@
 #include "font.h"
 #include "gf_gfx_planes.h"
 #include "heap.h"
+#include "pokemon_storage_system.h"
 #include "sprite.h"
 #include "sprite_transfer.h"
 #include "unk_0200A090.h"
@@ -43,7 +44,7 @@ void sub_02093354(UnkStruct_020932E0 *ptr) {
     Heap_Free(ptr);
 }
 
-void sub_02093440(UnkStruct_020932E0 *arg0, BgConfig *bgConfig, struct PCStorage *pcStorage, Party *party, s32 arg4, s32 arg5, s32 arg6, s32 arg7, UnkStruct_020932E0_GetInfoFunc arg8, UnkStruct_020932E0_BoxNameFunc arg9, UnkStruct_020932E0_Pair *argA, UnkStruct_020932E0_SelectFunc argB, void *argC) {
+void sub_02093440(UnkStruct_020932E0 *arg0, BgConfig *bgConfig, PCStorage *pcStorage, Party *party, s32 arg4, s32 arg5, s32 arg6, s32 arg7, UnkStruct_020932E0_GetInfoFunc arg8, UnkStruct_020932E0_BoxNameFunc arg9, UnkStruct_020932E0_Pair *argA, UnkStruct_020932E0_SelectFunc argB, void *argC) {
     arg0->unk_8 = YesNoPrompt_Create(arg0->unk_4);
     arg0->unk_463C = pcStorage;
     arg0->unk_4640 = party;

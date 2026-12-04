@@ -185,15 +185,15 @@ struct UnkStruct_ov70_0225CC54_t {
 void ov41_02248400(UnkStruct_ov22_02259560 *param0, int *param1, int *param2);
 
 void ov41_022482A8(UnkStruct_ov22_02257964 *param0);
-UnkStruct_ov70_0225CC54 *ov41_022482B4(UnkStruct_ov70_0225CA20 *param0);
+int ov41_022482B4(UnkStruct_ov22_02257964 *param0);
 void ov41_022482B8(UnkStruct_ov22_02257964 *param0, int *param1, int *param2);
 
 void ov41_022482A8(UnkStruct_ov22_02257964 *param0) {
     ov41_02249CC4(&param0->unk_2C.unk_1C);
 }
 
-UnkStruct_ov70_0225CC54 *ov41_022482B4(UnkStruct_ov70_0225CA20 *param0) {
-    return param0->unk_24;
+int ov41_022482B4(UnkStruct_ov22_02257964 *param0) {
+    return param0->unk_00.unk_24;
 }
 
 void ov41_022482B8(UnkStruct_ov22_02257964 *param0, int *param1, int *param2) {

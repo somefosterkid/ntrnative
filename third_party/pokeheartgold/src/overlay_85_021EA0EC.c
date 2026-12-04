@@ -15,7 +15,7 @@
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
 
-u32 ov85_021EA398(void *);
+BOOL ov85_021EA398(UnkStruct_ov109_021D5140 *param0);
 
 void ov85_021EA0EC(UnkStruct_ov109_021D5140 *arg0, s32 arg1, s32 arg2);
 
@@ -24,8 +24,6 @@ struct GameStats;
 struct JournalEntry;
 struct ListMenu2D;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_0205C22C_t;

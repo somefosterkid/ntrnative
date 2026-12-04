@@ -1,10 +1,11 @@
 #include "global.h"
 #include "bg_window.h"
+#include "overlay_07_battle_bg_switch.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_90_unk_struct_ov70_0225_ca20_t.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
 
-s32 ov07_0221EB84(void *arg0);
+s32 ov07_0221EB84(BattleBgSwitch *arg0);
 
 struct UnkStruct_ov63_0222BE18_t;
 struct UnkStruct_ov63_0222BEC0_t;
@@ -65,8 +66,8 @@ struct UnkStruct_ov70_0225CC54_t {
 void ov07_0221EBA4(BattleAnimSystem *system, GFBgLayer layer, u16 colorMode);
 void ov07_0221EB98(BattleAnimSystem *system, GFBgLayer layer);
 
-s32 ov07_0221EB84(void *arg0) {
-    *(u16 *)((u8 *)arg0 + 0x44) = (u16)(4 | *(u16 *)((u8 *)arg0 + 0x44));
+s32 ov07_0221EB84(BattleBgSwitch *arg0) {
+    arg0->bgExtraAnimActive = TRUE;
     return 0;
 }
 

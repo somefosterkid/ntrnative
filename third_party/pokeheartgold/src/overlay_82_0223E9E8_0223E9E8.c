@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 
 #include "constants/heap.h"
 
@@ -27,7 +28,6 @@ typedef struct MessageBankEntry MessageBankEntry;
 
 typedef struct MessageBank MessageBank;
 
-
 typedef struct ApplicationManager ApplicationManager;
 
 typedef struct ApplicationManagerTemplate ApplicationManagerTemplate;
@@ -49,8 +49,6 @@ typedef struct StringTemplate StringTemplate;
 typedef struct Resource Resource;
 
 typedef struct ResourceCollection ResourceCollection;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 
 typedef struct ChatotCry ChatotCry;
 
@@ -77,7 +75,6 @@ struct MessageBank {
 
     MessageBankEntry entries[];
 };
-
 
 typedef BOOL (*OverlayFunc)(ApplicationManager *appMan, int *state);
 
@@ -179,14 +176,6 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MAX,
 };
 
-struct SpriteResourceCollection {
-    ResourceCollection *collection;
-    SpriteResource *resources;
-    int capacity;
-    int count;
-    enum SpriteResourceType type;
-};
-
 struct ChatotCry {
     BOOL valid;
     s8 audioData[1000];
@@ -204,7 +193,7 @@ struct PokemonSummary;
 struct BattleHallAppSpriteManager {
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
+    GF_2DGfxResMan *resourceCollection[4];
     SpriteResource *resources[2][4];
 };
 

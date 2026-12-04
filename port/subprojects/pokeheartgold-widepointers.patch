@@ -12,7 +12,7 @@ edited by hand: on a working copy with the earlier patches applied, `python3 too
   struct fields: no single holder. The pointer casts clang still reports: pokeheartgold-widepointers2.patch.
 
 diff --git a/src/overlay_43_0222A520_0222AC18_0222AC28.c b/src/overlay_43_0222A520_0222AC18_0222AC28.c
-index f454a0dfbfd4..35c35e8e49cd 100644
+index f454a0dfbf..35c35e8e49 100644
 --- a/src/overlay_43_0222A520_0222AC18_0222AC28.c
 +++ b/src/overlay_43_0222A520_0222AC18_0222AC28.c
 @@ -43,10 +43,10 @@ extern u8 ov43_0222F160;

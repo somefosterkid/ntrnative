@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_41_unk_struct_ov22_02259d2c.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
@@ -58,15 +59,7 @@ struct SoftwareSpriteManager;
 
 struct SoftwareSpritePalette;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -88,7 +81,6 @@ struct UnkStruct_02029C88_t;
 
 struct UnkStruct_ov22_02258A48_t;
 
-struct UnkStruct_ov22_02259C58_tag;
 
 struct Window;
 
@@ -118,10 +110,6 @@ struct OverlayManager {
 void *OverlayManager_GetData(OverlayManager *appMan, int *);
 
 void *OverlayManager_GetArgs(OverlayManager *appMan);
-
-typedef struct DressUpPhoto DressUpPhoto;
-
-typedef struct UnkStruct_02029C88_t UnkStruct_02029C88;
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -267,27 +255,12 @@ typedef struct SoftwareSprite SoftwareSprite;
 
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 
-
-
 typedef struct BgConfig BgConfig;
 
 typedef struct Window Window;
 
-
-
-
-
 void ov41_02248E44(UnkStruct_ov22_02258A48 *param0);
 
-
-
-
-typedef struct UnkStruct_ov22_02259C58_tag {
-    Sprite *unk_00;
-    int unk_04;
-    void *unk_08;
-    void (*unk_0C)(struct UnkStruct_ov22_02259C58_tag *param0, void *param1);
-} UnkStruct_ov22_02259C58;
 
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 
@@ -295,14 +268,6 @@ typedef struct TextOBJ TextOBJ;
 
 typedef struct TouchHitboxController TouchHitboxController;
 
-typedef struct {
-    UnkStruct_ov22_02259C58 unk_00[4];
-    UnkStruct_ov22_0225A154 unk_40;
-    BOOL unk_60;
-    UnkStruct_02012744 *unk_64;
-    TouchHitboxController *unk_68;
-    TouchscreenHitbox unk_6C[5];
-} UnkStruct_ov22_02259D2C;
 
 void ov41_0224ABF0(UnkStruct_ov22_0225A428 *param0);
 
@@ -319,7 +284,6 @@ s32 ov41_0224AC40(UnkStruct_ov22_0225A428 *param0, int param1, u8 param2, int pa
 #endif
 
 void ov41_0224AC80(UnkStruct_ov22_0225A428 *param0);
-
 
 void ov41_0224B4E8(UnkStruct_ov22_0225AF68 *param0, const UnkStruct_ov22_02257964 *param1, int param2);
 
@@ -437,71 +401,43 @@ u8 TextPrinterCheckActive(u8 printerID);
 
 typedef struct YesNoPrompt YesNoPrompt;
 
-typedef struct {
-    u8 unk_00[0x35C]; /* HGSS layout: 0x64 smaller than Platinum's unk_00 + unk_1E8 */
-    UnkStruct_ov22_02259484 unk_3C0;
-    UnkStruct_ov22_02254DE0 *unk_3C8;
-    UnkStruct_ov22_02257F50 unk_3CC;
-    UnkStruct_ov22_02257964 unk_458;
-    UnkStruct_ov22_0225AF68 unk_4E0;
-    UnkStruct_ov22_02258A48 unk_4FC;
-    UnkStruct_ov22_022597BC unk_518;
-    UnkStruct_ov22_02259D2C unk_544;
-    u8 unk_5BC[8]; /* HGSS layout */
-    UnkStruct_ov22_0225A428 unk_5C4;
-    int unk_70C;
-    int unk_710;
-    YesNoPrompt *unk_714;
-    Window *unk_718;
-    BOOL unk_71C;
-    int unk_720;
-    enum PokemonContestRank contestRank;
-    int unk_728;
-    enum PokemonContestType contestType;
-    int unk_730;
-    UnkStruct_02095C60 *unk_734;
-    const Options *options;
-    u32 unk_73C;
-    String *unk_740;
-    MessageFormat *unk_744;
-} UnkStruct_ov22_02255D44;
 
-void ov22_022566EC(UnkStruct_ov22_02255D44 *param0);
+void ov22_022566EC(UnkStruct_ov22_0225A0E4 *param0);
 
-void ov41_02247578(UnkStruct_ov22_02255D44 *param0);
+void ov41_02247578(UnkStruct_ov22_0225A0E4 *param0);
 
-void ov41_022476B8(UnkStruct_ov22_02255D44 *param0, BOOL *param1);
+void ov41_022476B8(UnkStruct_ov22_0225A0E4 *param0, BOOL *param1);
 
-void ov22_02256DB8(UnkStruct_ov22_02255D44 *param0, BOOL *param1);
+void ov22_02256DB8(UnkStruct_ov22_0225A0E4 *param0, BOOL *param1);
 
-u32 ov22_02257278(UnkStruct_ov22_02255D44 *param0);
+u32 ov22_02257278(UnkStruct_ov22_0225A0E4 *param0);
 
-void ov22_022575B4(UnkStruct_ov22_02255D44 *param0);
+void ov22_022575B4(UnkStruct_ov22_0225A0E4 *param0);
 
-u32 ov22_02257624(UnkStruct_ov22_02255D44 *param0);
+u32 ov22_02257624(UnkStruct_ov22_0225A0E4 *param0);
 
-void ov22_02257564(UnkStruct_ov22_02255D44 *param0);
+void ov22_02257564(UnkStruct_ov22_0225A0E4 *param0);
 
 void ov22_02256FD8(UnkStruct_02029C88 *param0, UnkStruct_ov22_02257964 *param1, enum PokemonContestRank contestRank, const PlayerProfile *trainerInfo);
 
-int ov41_02246F08(OverlayManager *appMan, int *param1);
+BOOL ov41_02246F08(OverlayManager *appMan, int *param1);
 
-void ov41_02247D44(UnkStruct_ov22_02255D44 *param0);
+void ov41_02247D44(UnkStruct_ov22_0225A0E4 *param0);
 
-void ov41_02247828(UnkStruct_ov22_02255D44 *param0, BOOL *param1);
+void ov41_02247828(UnkStruct_ov22_0225A0E4 *param0, BOOL *param1);
 
-void ov41_02247D64(UnkStruct_ov22_02255D44 *param0);
+void ov41_02247D64(UnkStruct_ov22_0225A0E4 *param0);
 
-u32 ov41_02247B7C(UnkStruct_ov22_02255D44 *param0);
+u32 ov41_02247B7C(UnkStruct_ov22_0225A0E4 *param0);
 
-u32 ov41_02247DF8(UnkStruct_ov22_02255D44 *param0);
+u32 ov41_02247DF8(UnkStruct_ov22_0225A0E4 *param0);
 
 void ov41_0224B518(UnkStruct_ov22_0225AF68 *param0);
 
-void ov41_0224726C(UnkStruct_ov22_02255D44 *param0);
+void ov41_0224726C(UnkStruct_ov22_0225A0E4 *param0);
 
-int ov41_02246F08(OverlayManager *appMan, int *param1) {
-    UnkStruct_ov22_02255D44 *v0 = OverlayManager_GetData(appMan, param1);
+BOOL ov41_02246F08(OverlayManager *appMan, int *param1) {
+    UnkStruct_ov22_0225A0E4 *v0 = OverlayManager_GetData(appMan, param1);
     int v1 = 0;
     UnkStruct_0203DA00 *v2 = OverlayManager_GetArgs(appMan);
 
@@ -520,86 +456,86 @@ int ov41_02246F08(OverlayManager *appMan, int *param1) {
         if (v2->unk_1C == 1) {
             TextFlags_SetCanTouchSpeedUpPrint(1);
 
-            v0->unk_73C = ov41_0224AC40(&v0->unk_5C4, 27, 471, 47);
+            v0->unk_6E0 = ov41_0224AC40(&v0->unk_568, 27, 471, 47);
             (*param1)++;
         } else {
             (*param1) = 6;
         }
         break;
     case 4:
-        if (TextPrinterCheckActive(v0->unk_73C) == 0) {
-            ov41_0224AC80(&v0->unk_5C4);
+        if (TextPrinterCheckActive(v0->unk_6E0) == 0) {
+            ov41_0224AC80(&v0->unk_568);
             (*param1)++;
         }
         break;
     case 5:
         if ((gSystem.newKeys & (0x0001 | 0x0002)) | (gSystem.touchNew)) {
-            ov41_0224AC08(&v0->unk_5C4, 27, 471, 48);
+            ov41_0224AC08(&v0->unk_568, 27, 471, 48);
             TextFlags_SetCanTouchSpeedUpPrint(0);
             (*param1)++;
         }
         break;
     case 6:
-        if (v0->unk_70C == 3) {
-            ov41_022476B8(v0, &v0->unk_710);
+        if (v0->unk_6B0 == 3) {
+            ov41_022476B8(v0, &v0->unk_6B4);
 
             (*param1) = 7;
         }
 
-        ov41_02248E44(&v0->unk_4FC);
+        ov41_02248E44(&v0->unk_498);
         ov41_02247D44(v0);
-        ov41_0224ABF0(&v0->unk_5C4);
+        ov41_0224ABF0(&v0->unk_568);
         ov41_02247578(v0);
         break;
     case 7:
-        if (v0->unk_710) {
-            v0->unk_710 = 0;
+        if (v0->unk_6B4) {
+            v0->unk_6B4 = 0;
             (*param1) = 8;
-            v0->unk_70C = 4;
-            ov41_0224B4E8(&v0->unk_4E0, &v0->unk_458, 14);
+            v0->unk_6B0 = 4;
+            ov41_0224B4E8(&v0->unk_47C, &v0->unk_3F4, 14);
         }
         break;
     case 8:
-        if (v0->unk_70C == 9) {
-            ov41_02247828(v0, &v0->unk_710);
+        if (v0->unk_6B0 == 9) {
+            ov41_02247828(v0, &v0->unk_6B4);
             (*param1) = 10;
             break;
         }
 
-        if (v0->unk_70C == 8) {
+        if (v0->unk_6B0 == 8) {
             (*param1) = 9;
-            v0->unk_70C = 5;
+            v0->unk_6B0 = 5;
             ov41_02247D64(v0);
             break;
         }
 
-        v0->unk_70C = ov41_02247B7C(v0);
-        ov41_0224B50C(&v0->unk_4E0);
+        v0->unk_6B0 = ov41_02247B7C(v0);
+        ov41_0224B50C(&v0->unk_47C);
 
         break;
     case 9:
-        if (v0->unk_70C == 6) {
-            v0->unk_71C = 1;
+        if (v0->unk_6B0 == 6) {
+            v0->unk_6C0 = 1;
             (*param1) = 11;
             break;
         }
 
-        if (v0->unk_70C == 7) {
-            v0->unk_71C = 0;
+        if (v0->unk_6B0 == 7) {
+            v0->unk_6C0 = 0;
             (*param1) = 11;
             break;
         }
 
-        v0->unk_70C = ov41_02247DF8(v0);
-        ov41_0224B50C(&v0->unk_4E0);
+        v0->unk_6B0 = ov41_02247DF8(v0);
+        ov41_0224B50C(&v0->unk_47C);
         break;
     case 10:
-        if (v0->unk_710) {
-            v0->unk_710 = 0;
+        if (v0->unk_6B4) {
+            v0->unk_6B4 = 0;
             (*param1) = 6;
-            v0->unk_70C = 0;
+            v0->unk_6B0 = 0;
 
-            ov41_0224B518(&v0->unk_4E0);
+            ov41_0224B518(&v0->unk_47C);
         }
         break;
     case 11:
@@ -609,9 +545,9 @@ int ov41_02246F08(OverlayManager *appMan, int *param1) {
     case 12:
         if (IsPaletteFadeFinished()) {
             (*param1) = 0;
-            v0->unk_70C = 10;
+            v0->unk_6B0 = 10;
             v1 = 1;
-            ov41_0224B518(&v0->unk_4E0);
+            ov41_0224B518(&v0->unk_47C);
         }
         break;
     }

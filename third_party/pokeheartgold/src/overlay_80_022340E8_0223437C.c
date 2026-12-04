@@ -3,7 +3,7 @@
 #include "frontier/overlay_80_022340E8.h"
 #include "overlay_80_battle_arcade.h"
 
-s32 ov80_02234390(ArcadeContext *ctx);
+s32 ov80_02234390(BattleArcade *ctx);
 
 void ov80_02234424(BattleArcade *arcade);
 

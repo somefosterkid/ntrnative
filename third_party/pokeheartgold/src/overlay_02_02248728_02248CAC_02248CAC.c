@@ -6,8 +6,6 @@
 
 struct FlyResources;
 
-struct Sprite;
-
 enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_NONE = 0,
     AFFINE_OVERWRITE_MODE_NORMAL,

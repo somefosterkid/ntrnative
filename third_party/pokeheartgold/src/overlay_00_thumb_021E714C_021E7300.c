@@ -17,9 +17,9 @@ void ov00_021E7300(void) {
 
 extern NintendoWFCManager *_0221A680;
 
-s32 ov00_021E7314(void);
+BOOL ov00_021E7314(void);
 
-s32 ov00_021E7314(void) {
+BOOL ov00_021E7314(void) {
     return (s32) _0221A680->needsGameSave;
 }
 

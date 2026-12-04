@@ -11,11 +11,11 @@ void ov80_022344D4(struct BattleArcade *arg0);
 
 SysTask *BattleArcade_SetPartyBeforeBattle(SysTaskFunc callback);
 
-void ov80_022352C8(void *arg0);
-void ov80_022352D0(void *arg0);
-void ov80_022352D8(void *arg0);
-void ov80_022352E0(void *arg0);
-void ov80_0223530C(void *arg0);
+void ov80_022352C8(struct BattleArcade *arg0);
+void ov80_022352D0(struct BattleArcade *arg0);
+void ov80_022352D8(struct BattleArcade *arg0);
+void ov80_022352E0(struct BattleArcade *arg0);
+void ov80_0223530C(struct BattleArcade *arg0);
 void ov80_02235314(void);
 void ov80_02235318(void);
 void ov80_0223531C(void);

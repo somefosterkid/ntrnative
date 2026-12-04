@@ -47,7 +47,7 @@ typedef struct CommStateWork {
     u8 unk5D;
     u8 unk5E;
     u8 unk5F;
-    s32 unk60;
+    const struct WiFiPlazaProfile *unk60; // lobby user profile (sub_0203976C), passed to ov45_0222E804
     u8 unk64;
 } CommStateWork;
 

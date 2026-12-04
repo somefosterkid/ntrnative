@@ -6,7 +6,7 @@
 #include "overlay_81.h"
 #include "overlay_81_battle_factory_app.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 u32 ov81_0223E318(void *param_1);
 

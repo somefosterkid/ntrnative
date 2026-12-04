@@ -635,7 +635,7 @@ void ov01_021EFFB0(BrightnessFadeTask *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     ov01_021EFE34(&arg0->interpolationTask, arg1, arg2, arg4);
 }
 
-s32 ov01_021EFE44(LinearInterpolationTaskS32 *task);
+BOOL ov01_021EFE44(LinearInterpolationTaskS32 *task);
 
 s32 ov01_021EFFBC(void *arg0);
 

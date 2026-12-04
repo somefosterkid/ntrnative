@@ -98,6 +98,7 @@ typedef struct MapObjectBillboardWorkD { // sub_02063E50, sub_02063E70, sub_0206
 int ov01_021F94C0(LocalMapObject *obj, Billboard **billboard, int spriteId);
 int ov01_021F9510(LocalMapObject *obj, Billboard **billboard);
 void ov01_021F9574(LocalMapObject *obj, Billboard **billboard, int spriteId);
+void ov01_021F9688(LocalMapObject *obj);
 void ov01_021F95A8(LocalMapObject *obj, Billboard **billboard);
 void ov01_021F9610(Billboard *billboard, BillboardAnimState *state);
 void ov01_021F9630(Billboard *billboard, const BillboardAnimState *state);

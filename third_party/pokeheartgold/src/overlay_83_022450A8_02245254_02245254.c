@@ -4,14 +4,14 @@ struct BattleCastleOpponentApp;
 #include "unk_02035900.h"
 #include "overlay_83_battle_castle_opponent_app.h"
 
-void ov83_02245254(u32 param_1, u32 param_2, u16 *param_3, u8 *param_4);
+void ov83_02245254(u32 param_1, u32 param_2, u16 *param_3, BattleCastleOpponentApp *param_4);
 
-void ov83_02245254(u32 param_1, u32 param_2, u16 *param_3, u8 *param_4) {
+void ov83_02245254(u32 param_1, u32 param_2, u16 *param_3, BattleCastleOpponentApp *param_4) {
     u16 uVar1;
 
     uVar1 = sub_0203769C();
     if (param_1 != uVar1) {
-        *(s8 *)(param_4 + 0x5b6) = (s8)*param_3;
+        param_4->partnerIsExiting = *param_3;
     }
     return;
 }

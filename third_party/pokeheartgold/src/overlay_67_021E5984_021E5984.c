@@ -5,8 +5,6 @@
 #include "overlay_67_app.h"
 #include "screen_fade.h"
 
-s32 ov67_021E6A40(void);
-
 BOOL ov67_021E5984(OverlayManager *man, s32 *state);
 
 BOOL ov67_021E5984(OverlayManager *man, s32 *state) {
@@ -45,7 +43,7 @@ BOOL ov67_021E5984(OverlayManager *man, s32 *state) {
         *state = iVar2;
         break;
     case 5:
-        iVar2 = ov67_021E6A40();
+        iVar2 = ov67_021E6A40(app);
         if (iVar2 == 0) {
             *state = app->unk_49C;
         }

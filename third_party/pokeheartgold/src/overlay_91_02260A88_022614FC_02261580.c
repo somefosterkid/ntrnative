@@ -9,7 +9,9 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "field/field_3d_model.h"
 #include "unk_02013534.h"
+#include "obj_char_transfer.h"
 #include "camera.h"
+#include "sprite.h"
 
 struct Background;
 
@@ -25,7 +27,6 @@ struct CameraPerspective;
 
 struct CameraPositionHistory;
 
-struct CharTransferAllocation;
 
 struct TextOBJ;
 
@@ -83,7 +84,6 @@ void RemoveWindow(Window *window);
 
 Sprite *Sprite_Create(const SimpleSpriteTemplate *template);
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -97,14 +97,7 @@ typedef struct CameraPositionHistory {
     VecFx32 *positions;
 } CameraPositionHistory;
 
-typedef struct CharTransferAllocation {
-    u32 size;
-    u32 offset;
-    u16 vramType;
-    u16 atEnd;
-} CharTransferAllocation;
 
-BOOL sub_02021AC8(int size, BOOL atEnd, NNS_G2D_VRAM_TYPE vramType, CharTransferAllocation *allocation);
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;
@@ -151,33 +144,7 @@ void TextOBJ_SetSpritesDrawFlag(TextOBJ *param0, BOOL param1);
 
 
 
-typedef struct {
-    fx32 unk_00;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 unk_0C;
-    int unk_10;
-    int unk_14;
-} UnkStruct_ov115_02261304;
 
-typedef struct {
-    SpriteResource *unk_00[4];
-    SpriteResourcesHeader unk_10;
-    Sprite *unk_34;
-    Window unk_38;
-    TextOBJ *unk_48;
-    UnkStruct_02013910 *unk_4C;
-    CharTransferAllocation unk_50;
-    String *unk_5C;
-    SpriteResource *unk_60;
-    UnkStruct_ov115_02261304 unk_64;
-    UnkStruct_ov115_02261304 unk_7C;
-    s16 unk_94;
-    s16 unk_96;
-    u16 unk_98;
-    s16 unk_9A;
-    enum HeapID heapID;
-} UnkStruct_ov115_02265788;
 
 void ov91_0225D40C(UnkStruct_ov115_02261304 *param0, fx32 param1, fx32 param2, fx32 param3, int param4);
 

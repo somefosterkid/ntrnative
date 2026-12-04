@@ -269,10 +269,12 @@ s32 ov49_02265858(void *);
 void ov49_0226535C(void *arg0);
 s32 ov49_022658E4(void *, void *);
 void ov49_02265378(u8 *arg0);
-void *ov49_02258DAC(void *);
+struct UnkStruct_ov70_0225CA20_t;
+struct UnkStruct_ov70_0225CC54_t;
+struct UnkStruct_ov70_0225CC54_t *ov49_02258DAC(struct UnkStruct_ov70_0225CA20_t *);
 s32 ov49_02265920(void *, void *);
 void ov49_02265398(void *arg0);
-void *ov49_02258D70(void *, u32);
+struct UnkStruct_ov70_0225CC54_t *ov49_02258D70(struct UnkStruct_ov70_0225CA20_t *, u32);
 s32 ov49_02265890(void *, void *, void *, s32);
 void ov49_022653C0(void *arg0, u32 arg1, s32 arg2);
 s32 ov49_02265958(void *);
@@ -384,7 +386,7 @@ void ov49_02265398(void *arg0) {
 }
 
 void ov49_022653C0(void *arg0, u32 arg1, s32 arg2) {
-    void *v0;
+    struct UnkStruct_ov70_0225CC54_t *v0;
 
     if (arg1 >= 0x14U) {
         GF_AssertFail();

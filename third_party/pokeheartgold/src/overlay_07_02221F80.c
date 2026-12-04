@@ -7,10 +7,10 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_battle_anim_funcs.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 enum BattleAnimPositionType {
     BATTLE_ANIM_POSITION_MON_X = 0,
@@ -19,7 +19,6 @@ enum BattleAnimPositionType {
     BATTLE_ANIM_POSITION_PARTICLE_Y,
 };
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 extern const Point2D ov07_02236468[2][6];
 

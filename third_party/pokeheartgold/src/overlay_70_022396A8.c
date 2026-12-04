@@ -47,8 +47,6 @@ struct DWCstInetControl;
 
 struct EvolutionData;
 
-struct G2dRenderer;
-
 struct GTSApplicationState;
 
 struct GTSBoxPokemonCriteria;
@@ -79,15 +77,6 @@ struct Options;
 
 struct Pokemon;
 
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -114,16 +103,12 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
 typedef u16 charcode_t;
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
 
 enum TradeType {
     TRADE_TYPE_NORMAL = 1,
@@ -137,7 +122,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_NIGHT,
     TRADE_BACKGROUND_WIFI,
 };
-
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
@@ -158,15 +142,7 @@ enum GTSApplicationLoopState {
     GTS_LOOP_STATE_EXIT
 };
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
-
 
 enum GTSMainMenuScreenStates {
     GTS_MAINMENU_WAIT_UNTIL_FINISHED_MOVING,

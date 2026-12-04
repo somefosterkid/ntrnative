@@ -27,8 +27,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct PhotoAccessory PhotoAccessory;
 typedef struct PhotoPokemon PhotoPokemon;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
@@ -48,7 +46,7 @@ typedef struct {
     int unk_20;
 } UnkStruct_ov22_0225B388;
 void ov41_02247F3C(UnkStruct_ov22_02257964 *param0, UnkStruct_ov22_0225B388 *param1);
-void ov41_02247FAC(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, int param3, int param4, int param5, int param6);
+void ov41_02247FAC(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, int param3, int param4, int param5, enum HeapID param6);
 BOOL ov41_02248044(UnkStruct_ov22_02257964 *param0, int param1, int param2, int param3, int param4);
 s8 sub_0202BEDC(const PhotoPokemon *photoMon);
 u8 sub_0202BEE4(const PhotoPokemon *photoMon);

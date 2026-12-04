@@ -7,7 +7,7 @@ struct PokeathlonMedals;
 #include "gf_gfx_loader.h"
 #include "overlay_99_pokeathlon_medals.h"
 
-s32 ov99_021E714C(void *);
+BOOL ov99_021E714C(PokeathlonMedals *medals);
 
 extern const u32 ov99_021E9F4C[];
 

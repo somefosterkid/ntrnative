@@ -2,9 +2,9 @@
 
 #include "unk_02034354.h"
 
-void ov85_021E9FCC(s32 unused0);
+void ov85_021E9FCC(void *unused0);
 
-void ov85_021E9FCC(s32 unused0) {
+void ov85_021E9FCC(void *unused0) {
 }
 
 int ov85_021E9FD0(void);

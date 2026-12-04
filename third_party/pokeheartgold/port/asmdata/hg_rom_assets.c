@@ -1104,7 +1104,6 @@ extern char hgasset_asm_overlay_32_s_ov32_0225E1C0[];
 extern char hgasset_asm_overlay_32_s_ov32_0225E1DC[];
 extern char hgasset_asm_overlay_32_s_ov32_0225E204[];
 extern char hgasset_asm_overlay_32_s_ov32_0225E24C[];
-extern char hgasset_asm_overlay_33_s_ov33_0225DA50[];
 extern char hgasset_asm_overlay_33_s_ov33_0225DA68[];
 extern char hgasset_asm_overlay_33_s_ov33_0225DA84[];
 extern char hgasset_asm_overlay_33_s_ov33_0225DAA0[];
@@ -4798,10 +4797,6 @@ __attribute__((constructor)) static void hgasset_register_asm_(void) {
     PORT_AssetAdd("IPGE", "asm/overlay_32.s:ov32_0225E204", (void *)(hgasset_asm_overlay_32_s_ov32_0225E204 + 0), 72, "u8");
     PORT_AssetAdd("IPKE", "asm/overlay_32.s:ov32_0225E24C", (void *)(hgasset_asm_overlay_32_s_ov32_0225E24C + 0), 144, "u8");
     PORT_AssetAdd("IPGE", "asm/overlay_32.s:ov32_0225E24C", (void *)(hgasset_asm_overlay_32_s_ov32_0225E24C + 0), 144, "u8");
-    PORT_AssetAdd("IPKE", "asm/overlay_33.s:ov33_0225DA50+8", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA50 + 16), 4, "u8");
-    PORT_AssetAdd("IPGE", "asm/overlay_33.s:ov33_0225DA50+8", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA50 + 16), 4, "u8");
-    PORT_AssetAdd("IPKE", "asm/overlay_33.s:ov33_0225DA50+20", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA50 + 40), 4, "u8");
-    PORT_AssetAdd("IPGE", "asm/overlay_33.s:ov33_0225DA50+20", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA50 + 40), 4, "u8");
     PORT_AssetAdd("IPKE", "asm/overlay_33.s:ov33_0225DA68", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA68 + 0), 28, "u8");
     PORT_AssetAdd("IPGE", "asm/overlay_33.s:ov33_0225DA68", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA68 + 0), 28, "u8");
     PORT_AssetAdd("IPKE", "asm/overlay_33.s:ov33_0225DA84", (void *)(hgasset_asm_overlay_33_s_ov33_0225DA84 + 0), 28, "u8");

@@ -17,15 +17,15 @@ String *sub_02032308(SaveApricornBox *apricornBox, u16 a1, u32 a2) {
     return string;
 }
 
-void sub_02032340(void *arg0, s32 arg1);
+void sub_02032340(SaveApricornBox *arg0, s32 arg1);
 
-void sub_02032340(void *arg0, s32 arg1) {
+void sub_02032340(SaveApricornBox *arg0, s32 arg1) {
     s32 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0xE) + arg1;
+    v0 = arg0->juice.mildness + arg1;
     if (v0 > 0xFF) {
-        *(u8 *)((u8 *)arg0 + 0xE) = 0xFFU;
+        arg0->juice.mildness = 0xFFU;
         return;
     }
-    *(u8 *)((u8 *)arg0 + 0xE) = (u8)v0;
+    arg0->juice.mildness = (u8)v0;
 }

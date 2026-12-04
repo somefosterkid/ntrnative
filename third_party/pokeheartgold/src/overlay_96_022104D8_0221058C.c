@@ -4,7 +4,7 @@
 #include "overlay_96_app_0221040c.h"
 
 void ov96_0221058C(Ov96App_0221040C *arg0, s32 arg1) {
-    u8 sp1C[5];
+    u8 sp1C[6];
     u8 temp_r4;
     u8 temp_r4_2;
     u8 temp_r4_3;

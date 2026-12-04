@@ -5,6 +5,7 @@
 #include "filesystem.h"
 #include "sys_task.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct NARC;
 
@@ -14,7 +15,7 @@ struct SysTaskQueue;
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 

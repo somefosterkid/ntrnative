@@ -13,10 +13,6 @@
 
 struct G3DPipelineBuffers;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
 typedef struct {

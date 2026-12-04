@@ -12,7 +12,7 @@
 #include "unk_02096910.h"
 #include "overlay_81_battle_factory_app.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 s32 ov81_02240D2C(void);
 

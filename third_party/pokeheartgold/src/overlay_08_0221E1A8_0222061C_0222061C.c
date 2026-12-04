@@ -21,8 +21,6 @@ struct BattleCursor;
 
 struct MessagePrinter;
 
-struct G2dRenderer;
-
 struct GridMenuCursorPosition;
 
 struct ManagedSprite;
@@ -33,11 +31,7 @@ struct MessageBankEntry;
 
 struct SelectedPaletteData;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 

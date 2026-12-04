@@ -2,14 +2,12 @@
 
 #include "overlay_80_02229EE0.h"
 #include "player_data.h"
+#include "save_wifi_history.h"
 #include "constants/player_avatar.h"
 #include "field_types_def.h"
 
 
-struct MapObject;
-typedef struct MapObject MapObject;
-MapObject *Save_WiFiHistory_Get(PlayerAvatar *playerAvatar);
-BOOL sub_02039F68(const MapObject *mapObj);
+BOOL sub_02039F68(const SaveWiFiHistory *history);
 
 s32 ov80_0222A7EC(PlayerProfile *profile) {
     s32 v0;
@@ -38,7 +36,7 @@ s32 ov80_0222A7EC(PlayerProfile *profile) {
     }
 }
 
-BOOL ov80_0222A840(PlayerAvatar *playerAvatar) {
-    MapObject *mapObj = Save_WiFiHistory_Get(playerAvatar);
-    return sub_02039F68(mapObj);
+BOOL ov80_0222A840(SaveData *saveData) {
+    SaveWiFiHistory *history = Save_WiFiHistory_Get(saveData);
+    return sub_02039F68(history);
 }

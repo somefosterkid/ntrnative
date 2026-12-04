@@ -3,9 +3,9 @@
 #include "map_object.h"
 #include "metatile_behavior.h"
 
-s32 sub_02060E54(LocalMapObject *object, s32 tile);
+BOOL sub_02060E54(LocalMapObject *object, s32 tile);
 
-s32 sub_02060E54(LocalMapObject *object, s32 tile) {
+BOOL sub_02060E54(LocalMapObject *object, s32 tile) {
     if (sub_0205BA54((u8)tile) != 0) {
         if (MapObject_CheckFlag28(object) == 0) {
             return 1;

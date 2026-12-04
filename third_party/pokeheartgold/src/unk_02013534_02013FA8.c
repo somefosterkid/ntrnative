@@ -9,7 +9,6 @@ void sub_02013FA8(void *arg0);
 
 void sub_02013FC0(struct UnkStruct_02013034 *arg0, void *arg1);
 void sub_02013728(TextOBJ *param0);
-void sub_02013FD0(TextOBJ *textObj, const Sprite *sprite);
 
 // the list links are UnkStruct_02013034's unk_0C / unk_10 (DS offsets 0xC / 0x10; 0x10 / 0x18 on the host)
 void sub_02013FA8(void *arg0) {

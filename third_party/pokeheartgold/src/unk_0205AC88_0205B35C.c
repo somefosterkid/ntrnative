@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0205C22C.h"
+#include "unk_0205C924.h"
 
 #include "constants/heap.h"
 
@@ -6,21 +8,6 @@
 #include "pm_string.h"
 #include "pokemon_types_def.h"
 
-struct UnkStruct_0205C95C_t;
-typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
-typedef struct {
-    String *unk_00;
-    String *unk_04;
-    String *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    MailMessage unk_14;
-} UnkStruct_0205C924;
-struct UnkStruct_0205C95C_t {
-    UnkStruct_0205C924 unk_00[30];
-    int unk_348;
-    int unk_34C;
-};
 void sub_0205B338(UnkStruct_0205C924 *param0);
 
 void sub_0205B35C(UnkStruct_0205C95C *param0);

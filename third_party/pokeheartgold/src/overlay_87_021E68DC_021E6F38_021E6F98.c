@@ -13,6 +13,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
 #include "message_format.h"
+#include "msgdata.h"
 
 struct BgConfig;
 
@@ -222,7 +223,7 @@ u8 ov87_021E6F98(ScratchOffCardApp *app, Window *window, int entryID, u32 xOffse
 
 struct MsgData;
 struct MessageFormat;
-void ReadMsgDataIntoString(struct MsgData *loader, u32 entryID, String *string);
+
 void StringExpandPlaceholders(struct MessageFormat *template, String *dst, String *fmtString);
 
 u8 ov87_021E6F98(ScratchOffCardApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 fontID) {

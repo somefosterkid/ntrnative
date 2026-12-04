@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 #include "sprite_resources_header.h"
 
 #include "constants/heap.h"
@@ -35,8 +36,6 @@ struct DressUpPhoto;
 struct EasyChatSentence;
 
 struct FontOAM;
-
-struct G2dRenderer;
 
 struct G3DPipelineBuffers;
 
@@ -86,17 +85,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourceList;
 
@@ -1819,7 +1810,6 @@ enum MessageLoaderMode {
 
 MessageLoader *NewMsgDataFromNarc(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID);
 
-
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
     u8 frameDelay;
@@ -2077,7 +2067,6 @@ typedef struct {
     MessageLoader *unk_0C;
     BOOL unk_10;
 } UnkStruct_ov62_0223E01C_sub1;
-
 
 void Heap_Free(void *ptr);
 

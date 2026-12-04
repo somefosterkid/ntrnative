@@ -3,12 +3,12 @@
 #include "comm_player_manager.h"
 #include "field_system_def.h"
 #include "player_avatar.h"
+#include "unk_proto_wide.h"
 
 s32 sub_02056FD0(s32, u32, u32);
 
 void sub_0205701C(s32 arg0);
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 void sub_0205701C(s32 arg0) {
     u32 v0;

@@ -37,7 +37,7 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -156,17 +156,10 @@ void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 void Sprite_SetAnimCtrlSeq(Sprite *sprite, u32 animID);
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
-SpriteResource *AddCharResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, enum HeapID heapID);
 
-SpriteResource *AddPlttResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, int paletteIdx, enum HeapID heapID);
 
-SpriteResource *AddCellOrAnimResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
+SpriteResource *AddCellOrAnimResObjFromOpenNarc(GF_2DGfxResMan *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
 
 void sub_0200A740(SpriteResource *spriteRes);
 
@@ -179,12 +172,12 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 
 BOOL SpriteTransfer_CreateCharTransferTask_AllocAtEnd(const SpriteResource *resource);
 
@@ -259,20 +252,20 @@ void ov49_0225BFF0(UnkStruct_ov70_0225FA84 *param0, UnkStruct_ov70_0225E4EC *par
     {
         BOOL v2;
 
-        param0->unk_58[0] = AddCharResObjFromOpenNarc((struct SpriteResourceCollection *)((struct NARC *)(param1->unk_194[0])), (struct NARC *)(param2), 61 + (v0 * 3), 0, 100, NNS_G2D_VRAM_TYPE_2DSUB, (enum HeapID)(heapID));
+        param0->unk_58[0] = AddCharResObjFromOpenNarc((struct GF_2DGfxResMan *)((struct NARC *)(param1->unk_194[0])), (struct NARC *)(param2), 61 + (v0 * 3), 0, 100, NNS_G2D_VRAM_TYPE_2DSUB, (enum HeapID)(heapID));
 
         v2 = SpriteTransfer_CreateCharTransferTask_AllocAtEnd(param0->unk_58[0]);
         ((v2) ? (void)0 : GF_AssertFail());
         sub_0200A740(param0->unk_58[0]);
 
-        param0->unk_58[1] = AddPlttResObjFromOpenNarc((struct SpriteResourceCollection *)((struct NARC *)(param1->unk_194[1])), (struct NARC *)(param2), 89, 0, 100, NNS_G2D_VRAM_TYPE_2DSUB, 3, (enum HeapID)(heapID));
+        param0->unk_58[1] = AddPlttResObjFromOpenNarc((struct GF_2DGfxResMan *)((struct NARC *)(param1->unk_194[1])), (struct NARC *)(param2), 89, 0, 100, NNS_G2D_VRAM_TYPE_2DSUB, 3, (enum HeapID)(heapID));
 
         v2 = SpriteTransfer_CreatePlttTransferTask(param0->unk_58[1]);
         ((v2) ? (void)0 : GF_AssertFail());
         sub_0200A740(param0->unk_58[1]);
 
-        param0->unk_58[2] = AddCellOrAnimResObjFromOpenNarc((struct SpriteResourceCollection *)((struct NARC *)(param1->unk_194[2])), (struct NARC *)(param2), 60 + (v0 * 3), 0, 100, (GfGfxResType)(2), (enum HeapID)(heapID));
-        param0->unk_58[3] = AddCellOrAnimResObjFromOpenNarc((struct SpriteResourceCollection *)((struct NARC *)(param1->unk_194[3])), (struct NARC *)(param2), 59 + (v0 * 3), 0, 100, (GfGfxResType)(3), (enum HeapID)(heapID));
+        param0->unk_58[2] = AddCellOrAnimResObjFromOpenNarc((struct GF_2DGfxResMan *)((struct NARC *)(param1->unk_194[2])), (struct NARC *)(param2), 60 + (v0 * 3), 0, 100, (GfGfxResType)(2), (enum HeapID)(heapID));
+        param0->unk_58[3] = AddCellOrAnimResObjFromOpenNarc((struct GF_2DGfxResMan *)((struct NARC *)(param1->unk_194[3])), (struct NARC *)(param2), 59 + (v0 * 3), 0, 100, (GfGfxResType)(3), (enum HeapID)(heapID));
     }
 
     {

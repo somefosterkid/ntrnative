@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 struct UnkStruct_ov14_boxapp;
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
@@ -32,7 +33,7 @@ int ov14_021ED38C(void *arg0, s32 arg1, s32 arg2) {
     s32 v2;
     u8 v1;
     s32 v0;
-    if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 3) {
+    if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
         v2 = 6;
         v1 = 0x22;
         v0 = 0x75;

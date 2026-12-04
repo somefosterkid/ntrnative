@@ -52,9 +52,9 @@ void main() {
   int D = e1.x * e2.y - e1.y * e2.x; // twice the area, positive: clockwise on screen (y down)
   float sg = D < 0 ? -1.0 : 1.0;
   // the edges, positive inside; grown by 1.5 (|A| + |B|): three quarters of a 2N pixel either way; a filled polygon's top and left
-  // edges by 3 (|A| + |B|), so that g10_fast4.frag's grown samples (up to 63/64 of a 2N pixel out) get their fragments
+  // edges by 3 (|A| + |B|), so that g10_fast4.frag's grown samples (up to 1.5 2N pixels out along the minor axis) get their fragments
   vec2 q = vec2(G[c]);
-  int fnv = (int(b[0].z) >> 4) & 15, fti = int(b[0].z) >> 8;
+  int fl = int(b[0].z), fnv = (fl >> 4) & 15, fti = (fl >> 8) & 15;
   bool sl = (int(b[0].z) & 4) != 0; // a sliver (src/g10_fast.c): no grown samples, so no polygon edge grown by 3
   ivec3 A, B, C;
   vec3 gA, gB, gC;
@@ -67,7 +67,9 @@ void main() {
     gA[j] = float(A[j]);
     gB[j] = float(B[j]);
     bool pe = !sl && fnv > 0 && (j == 1 || (j == 0 && fti == 1) || (j == 2 && fti + 2 == fnv)); // a polygon edge, not the fan's inner one
-    bool tle = A[j] > 0 || (A[j] == 0 && B[j] > 0);
+    // top or left as g10_fast4.frag's grown samples (src/g10_fast.c grow_poly: an X-major edge by B, a Y-major one by A; by
+    // A > 0 || (A == 0 && B > 0) with GPU_FAST_TL0, the rule until 2026-11-28)
+    bool tle = ((fl & 0x2000) != 0 ? A[j] == 0 : abs(B[j]) > abs(A[j])) ? B[j] > 0 : A[j] > 0;
     gC[j] = float(C[j]) + (pe && tle ? 3.0 : 1.5) * (abs(gA[j]) + abs(gB[j]));
   }
   if (D != 0) { // vertex c: where its two edges' grown lines meet (edge c - 1 into c, edge c out of it)
@@ -104,12 +106,21 @@ void main() {
 #else // (GL's row 0 is DS row 0: not flipped)
   gl_Position = vec4(g.x / hu.x * 2.0 - 1.0, g.y / hu.y * 2.0 - 1.0, 0.0, 1.0);
 #endif
-  int nv = (vF >> 4) & 15, ti = vF >> 8;
+  int nv = (vF >> 4) & 15, ti = (vF >> 8) & 15;
   vE0 = vE1 = vE2 = vec3(0.0, 0.0, 1e9);
   if (nv > 0) {
     int k10 = vK * 10;
     vE0 = HE(k10 + (ti + nv - 1) % nv).xyz;
     vE1 = HE(k10 + ti).xyz;
     vE2 = HE(k10 + (ti + 1) % nv).xyz;
+    // which of the three grow in g10_fast4.frag (its grown samples, vF bits 14-16; once a triangle here, not in each fragment): the
+    // top and left ones by grow_poly's rule (src/g10_fast.c), an X-major edge by B (a top edge), a Y-major one by A (a left edge). By
+    // A > 0 || (A == 0 && B > 0) until 2026-11-28 (src/g10_fast.h GPU_FAST_TL0, BWPORT_FAST4_FIX bit 1 off): on an X-major edge A's
+    // sign is only its slope's, so a top edge sloping down to the right did not grow (the samples above its line, which the DS's run
+    // takes, left out: the Nimbasa coaster's rails) and a bottom edge sloping the same way did (AA off's grow_poly was fixed so on
+    // 2026-11-22, ib3)
+    vec3 ex = vec3(vE0.x, vE1.x, vE2.x), ey = vec3(vE0.y, vE1.y, vE2.y);
+    bvec3 ptl = greaterThan(mix(ex, ey, (vF & 0x2000) != 0 ? equal(ex, vec3(0.0)) : greaterThan(abs(ey), abs(ex))), vec3(0.0));
+    vF |= (ptl.x ? 0x4000 : 0) | (ptl.y ? 0x8000 : 0) | (ptl.z ? 0x10000 : 0);
   }
 }

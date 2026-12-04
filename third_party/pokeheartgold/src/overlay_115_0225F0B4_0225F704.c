@@ -5,8 +5,9 @@
 #include "field_system.h"
 #include "overlay_01_encounter_effect.h"
 #include "sys_task.h"
+#include "overlay_120.h"
 
-s32 ov01_021EFCDC(EncounterEffect *, SysTask *);
+
 
 extern GymLeaderEncounterParam ov115_022603B0;
 
@@ -144,6 +145,6 @@ void ov115_0225F944(SysTask *arg0, EncounterEffect *arg1) {
     }
 }
 
-void ov115_0225F968(void *arg0) {
-    PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(((FieldSystem *)arg0)->saveData));
+u32 ov115_0225F968(void *arg0) {
+    return PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(((FieldSystem *)arg0)->saveData));
 }

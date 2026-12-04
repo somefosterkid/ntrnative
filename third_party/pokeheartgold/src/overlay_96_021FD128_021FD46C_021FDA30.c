@@ -2,19 +2,6 @@
 
 #include "overlay_96_ov96_rower_work.h"
 
-typedef struct Ov96RowerPacket {
-    s16 x[4];    // 0x00
-    u8 y[4];     // 0x08
-    u8 a[4];     // 0x0C
-    u8 b[4];     // 0x10
-    u32 bits;    // 0x14
-    u16 unk18;   // 0x18
-    u16 unk1A;   // 0x1A
-    u8 unk1C;    // 0x1C
-    u8 unk1D;    // 0x1D
-    u8 unk1E[4]; // 0x1E
-} Ov96RowerPacket;
-
 void ov96_021FDA30(Ov96RowerWork *work, Ov96RowerPacket *pkt);
 
 void ov96_021FDA30(Ov96RowerWork *work, Ov96RowerPacket *pkt) {

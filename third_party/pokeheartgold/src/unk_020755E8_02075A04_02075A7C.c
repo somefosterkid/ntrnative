@@ -33,6 +33,7 @@
 #include "unk_0203A3B0.h"
 #include "unk_020755E8.h"
 #include "wild_encounter.h"
+#include "unk_020773AC.h"
 
 void sub_02075630(EvolutionData *);
 
@@ -42,13 +43,13 @@ s32 sub_02076E64(EvolutionData *, BgConfig *);
 
 s32 sub_020771E8(EvolutionData *);
 
-s32 sub_020773AC(void);
 
-s32 sub_020773D4(void);
+
+
 
 GF3DVramMan *sub_02077400(enum HeapID);
 
-s32 sub_020774A0(void);
+
 
 EvolutionTaskData *sub_02075A7C(Party *party, Pokemon *mon, int species, Options *options, u32 a4, Pokedex *dex, Bag *bag, GameStats *stats, u32 evolutionCondition, u32 a9, enum HeapID heapID) {
     s32 sp20;

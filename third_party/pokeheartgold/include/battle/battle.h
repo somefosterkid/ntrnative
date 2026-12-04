@@ -472,7 +472,7 @@ typedef struct BattleHpBar {
     u8 unk4B;
     u8 unk4C;
     u8 unk4D;
-    u8 unk4E;
+    u8 expSoundTimer;
     u8 unk_4F_0 : 1;
     u8 unk_4F_1 : 1;
     u8 unk_4F_2 : 1;
@@ -585,7 +585,7 @@ struct BattleSystem {
     MessagePrinter *levelNumPrinter;
     void *msgIcon;
     Options *options;
-    struct PalPad *unk1B8;
+    struct SavePalPad *unk1B8;
     void *unk1BC;
     u8 *unk1C0;
     struct TrainerIntroData *unk1C4; // the link intro block (ov12_0223A0D4 / ov12_0223A260 / ov12_0223A3F0)
@@ -725,33 +725,48 @@ typedef struct UnkStruct_50C {
     enum HeapID heapID;
 } UnkStruct_50C;
 
-struct UnkBallData { // TODO: Give a better name.
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    u8 unk20;
-    u8 unk21;
-    s8 unk22;
-    u8 unk23;
-    BOOL unk24;
-    int unk28;
-    SpriteManager *spriteManager;
-    ManagedSprite *managedSprite;
-    u8 unk34[0x5C];
-    BallThrow unk90;
-    u8 unkB8[0xC];
-    int unkC4;
-    int unkC8;
-    SysTask *unkCC;
-    int unkD0;
-    int unkD4;
-    int unkD8;
-    int unkDC;
-}; // Size: 0xe0
+#include "overlay_07_value_lerp_context.h"
+#include "overlay_07_battle_anim_common.h"
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    int unk_08;
+    int unk_0C;
+    int unk_10;
+} UnkStruct_ov12_02237C54_sub1;
+
+struct BallParticleEffect;
+
+// the ball throw/rotation animation object (ov07_02233DB8)
+struct UnkBallData {
+    int unk_00;
+    int unk_04;
+    int unk_08;
+    int unk_0C;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    BOOL unk_1C;
+    u8 unk_20;
+    u8 unk_21;
+    s8 unk_22;
+    u8 pad_23[1];
+    BOOL unk_24;
+    BOOL unk_28;
+    SpriteManager *unk_2C;
+    ManagedSprite *unk_30;
+    ValueLerpContext unk_34;
+    XYTransformContext unk_48[2];
+    BallThrow unk_90;
+    UnkStruct_ov12_02237C54_sub1 unk_B8;
+    SysTask *unk_CC;
+    struct BallParticleEffect *unk_D0;
+    struct PaletteFadeContext *unk_D4;
+    struct BattleMonOBJData *unk_D8;
+    int unk_DC;
+}; // sizeof == 0xe0
 
 #endif

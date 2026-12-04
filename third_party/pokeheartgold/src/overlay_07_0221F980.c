@@ -11,6 +11,7 @@
 #include "overlay_07_battle_anim_tracking.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct BattleAnimContext;
 struct BattleAnimSystem;
@@ -60,7 +61,7 @@ typedef struct PokemonSpriteDrawContext {
 } PokemonSpriteDrawContext;
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 void Heap_Free(void *ptr);
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {

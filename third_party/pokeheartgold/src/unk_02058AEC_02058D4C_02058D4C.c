@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "field_system_def.h"
 #include "union_room_manager.h"
@@ -63,7 +64,7 @@ struct MapLoadMode;
 
 struct MapMatrix;
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
@@ -111,7 +112,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -925,7 +926,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-typedef struct MapObject MapObject;
 
 typedef struct ApplicationManager ApplicationManager;
 
@@ -1072,7 +1072,7 @@ typedef struct SpriteResourcesHeader {
 
 typedef struct SpriteResource SpriteResource;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -1132,25 +1132,17 @@ typedef struct PalPad {
     u8 associatedTrainerGenders[16];
 } PalPad;
 
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct WiFiList WiFiList;
 
@@ -1266,7 +1258,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } mainSpriteResourcesHeader;
     struct { struct NNSG2dImageProxy *imageProxy; struct NNSG2dCharacterData *charData; struct NNSG2dImagePaletteProxy *paletteProxy; struct NNSG2dCellDataBank *cellBank; struct NNSG2dAnimBankData *cellAnimBank; struct NNSG2dMultiCellDataBank *multiCellBank; struct NNSG2dAnimBankData *multiCellAnimBank; BOOL isVRamTransfer; u8 priority; u8 padding_21[3]; } subSpriteResourcesHeader;
@@ -1375,7 +1367,7 @@ typedef struct MapMatrix MapMatrix;
 
 typedef struct PlayerAvatar PlayerAvatar;
 
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 
 typedef struct PokedexMemory PokedexMemory;
 
@@ -1531,7 +1523,7 @@ void sub_02037AC0(u8 syncNo);
 
 BOOL sub_02037B38(u8 syncState);
 
-BOOL MapObject_IsMovementPaused(const MapObject *mapObj);
+BOOL MapObject_IsMovementPaused(const LocalMapObject *mapObj);
 
 typedef struct {
     PokemonSummary *unk_00;

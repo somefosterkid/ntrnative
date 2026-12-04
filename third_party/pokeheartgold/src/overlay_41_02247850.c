@@ -26,7 +26,7 @@ struct Sprite;
 struct SpriteAnimFrame;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct MessageFormat;
 struct SysTask;
@@ -199,7 +199,7 @@ struct SpriteList {
 };
 typedef struct GF_2DGfxRawResMan GF_2DGfxRawResMan;
 typedef struct SpriteResource SpriteResource;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -268,7 +268,7 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;
@@ -545,7 +545,7 @@ typedef struct {
     UnkStruct_ov22_022597BC unk_00;
     Window *unk_2C;
     SpriteList *unk_30;
-    SpriteResourceCollection **unk_34;
+    GF_2DGfxResMan **unk_34;
     UnkStruct_ov22_0225A914 unk_38;
     UnkStruct_ov22_0225AB54 unk_A0;
     Window *unk_134;

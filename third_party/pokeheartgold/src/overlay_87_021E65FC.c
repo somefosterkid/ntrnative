@@ -25,8 +25,6 @@ struct MessagePrinter;
 struct MsgData;
 struct PaletteAnimator;
 struct ScratchOffCardsAppSprite;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct YesNoPrompt;
 ScratchOffCardsAppSprite *ov87_021E7F6C(ScratchOffCardsAppSpriteManager *spriteMan, u32 resourceID, u32 animID, u16 x, u16 y, u8 onSubScreen, u32 resourcePriority, u32 priority);

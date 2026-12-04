@@ -31,13 +31,10 @@
 #include "save_palpad.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_0205C924.h"
+#include "unk_0205C22C.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
-typedef struct UnkStruct_sub_02096DBC_param3 {
-    void *unk_0;
-    u8 unk_4[0x1C];
-    s32 unk_20;
-    s32 unk_24;
-} UnkStruct_sub_02096DBC_param3;
 
 typedef struct MessageBankEntry MessageBankEntry;
 
@@ -48,10 +45,6 @@ typedef struct ListMenuCursor ListMenuCursor;
 typedef struct StringTemplateArgHeader StringTemplateArgHeader;
 
 typedef struct StringTemplateArg StringTemplateArg;
-
-typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 typedef struct JournalEntryTitle JournalEntryTitle;
 
@@ -75,8 +68,6 @@ struct MessageBank {
     MessageBankEntry entries[];
 };
 
-typedef u32 TextColor;
-
 struct ListMenuCursor {
     TextColor color;
     String *string;
@@ -94,22 +85,6 @@ struct StringTemplateArg {
     String *string;
 };
 
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 padding_0A[2];
-    u32 unk_0C;
-    OverworldAnimManager *unk_10;
-    OverworldAnimManager *unk_14;
-} UnkStruct_0205C680;
-
 struct UnkStruct_0205C22C_t {
     UnionRoomManager *unionRoomMan;
     SysTask *unk_04;
@@ -121,15 +96,6 @@ struct UnkStruct_0205C22C_t {
     int unk_47C;
     int unk_480;
 };
-
-typedef struct {
-    String *unk_00;
-    String *unk_04;
-    String *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    MailMessage unk_14;
-} UnkStruct_0205C924;
 
 struct UnkStruct_0205C95C_t {
     UnkStruct_0205C924 unk_00[30];
@@ -172,27 +138,21 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
 
 void ov85_021E9C84(UnkStruct_ov109_021D5140 *param0, int param1, u8 param2);
 
-void sub_02096DBC(s32 param0, s32 param1, void *param2, UnkStruct_sub_02096DBC_param3 *param3);
+void sub_02096DBC(s32 param0, s32 param1, void *param2, UnkStruct_0209BDF8 *param3);
 
-void sub_02096DE4(s32 arg0, s32 arg1, s32 arg2, void **arg3);
+void sub_02096DE4(s32 arg0, s32 arg1, s32 arg2, UnkStruct_0209BDF8 *arg3);
 
-void sub_02096DBC(s32 param0, s32 param1, void *param2, UnkStruct_sub_02096DBC_param3 *param3) {
+void sub_02096DBC(s32 param0, s32 param1, void *param2, UnkStruct_0209BDF8 *param3) {
     if (sub_0203769C() != 0) {
         param3->unk_20 = 0;
         param3->unk_24 = 1;
-        ov85_021E9C84(*(UnkStruct_ov109_021D5140 **)((u8 *)(param3->unk_0) + 0x38), 0x1F, (u8)param0);
+        ov85_021E9C84(param3->unk_00->unk_38, 0x1F, (u8)param0);
     }
 }
 
-void sub_02096DE4(s32 arg0, s32 arg1, s32 arg2, void **arg3) {
-    ov85_021E9C84(*(UnkStruct_ov109_021D5140 **)((u8 *)(*arg3) + 0x38), 2, 0U);
+void sub_02096DE4(s32 arg0, s32 arg1, s32 arg2, UnkStruct_0209BDF8 *arg3) {
+    ov85_021E9C84(arg3->unk_00->unk_38, 2, 0U);
 }

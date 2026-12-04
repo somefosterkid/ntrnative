@@ -2,9 +2,6 @@
 #include "global.h"
 #include "library/spl_emitter.h"
 
-/* type copied from src/overlay_07_0221FF18.c:14 (defined in a .c file) */
-typedef void (*SPLEmitterCallback)(SPLEmitter *emtr);
-
 extern char ov07_0221FE84[];
 extern char ov07_0221FF74[];
 extern char ov07_0221FF78[];

@@ -11,6 +11,7 @@
 #include "gf_gfx_loader.h"
 #include "gf_gfx_planes.h"
 #include "heap.h"
+#include "overlay_98_sprite_ctx.h"
 #include "message_format.h"
 #include "msgdata.h"
 #include "overlay_98.h"
@@ -105,14 +106,6 @@ struct WindowTemplate;
 struct _MAT;
 
 struct _MAT_ENTRY;
-
-typedef struct Ov98MonInfo {
-    u32 species : 9;
-    u32 form : 5;
-    u32 gender : 2;
-    u32 shiny : 1;
-    u32 personality;
-} Ov98MonInfo;
 
 typedef struct Ov98Rodata {
     u32 vramTypes[2];

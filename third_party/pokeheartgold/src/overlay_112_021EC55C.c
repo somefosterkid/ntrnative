@@ -8,7 +8,7 @@ struct Ov112PokewalkerApp;
 
 s32 ov112_021E7CA4(void *, s32, s32);
 s32 ov112_021EC69C(void);
-s32 ov112_021EC6C0(void *arg0);
+s32 ov112_021EC6C0(Ov112PokewalkerApp *arg0);
 s32 ov112_021EC6D8(void);
 s32 ov112_021EC6F8(void);
 s32 ov112_021E9C10(Ov112PokewalkerApp *, s32);
@@ -64,9 +64,9 @@ s32 ov112_021EC69C(void) {
     return 4;
 }
 
-s32 ov112_021EC6C0(void *arg0) {
+s32 ov112_021EC6C0(Ov112PokewalkerApp *arg0) {
     if (IsPaletteFadeFinished() == 1) {
-        *(s32 *)((u8 *)arg0 + 4) = 7;
+        arg0->unk_4 = 7;
         return 0x42;
     }
     return 4;

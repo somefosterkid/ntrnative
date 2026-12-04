@@ -14,17 +14,12 @@
 struct OverlayManager;
 struct OverlayManagerTemplate;
 struct BgConfig;
-struct G2dRenderer;
 struct MainMenuSpriteManager;
 struct MainMenuUtilManager;
 struct MainMenuWindow;
 struct Pokemon;
 struct PokepicTemplate;
 struct SaveData;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct SpriteResourcesHeader;
 struct Window;
 struct WonderCard;

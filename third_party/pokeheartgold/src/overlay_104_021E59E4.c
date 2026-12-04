@@ -12,7 +12,7 @@
 #include "unk_0208805C.h"
 #include "overlay_104_ov104_app.h"
 
-s32 ov104_021E5BEC(void *);
+void ov104_021E5BEC(ov104_App *);
 
 s32 ov104_021E5E78(ov104_Slot *, s32);
 
@@ -22,9 +22,9 @@ extern VecFx32 ov104_021E5EFC;
 
 extern MtxFx33 ov104_021E5F3C;
 
-s32 ov104_021E59E4(OverlayManager *man, s32 *state);
+BOOL ov104_021E59E4(OverlayManager *man, s32 *state);
 
-s32 ov104_021E59E4(OverlayManager *man, s32 *state) {
+BOOL ov104_021E59E4(OverlayManager *man, s32 *state) {
     MtxFx33 sp18;
     VecFx32 spC;
     VecFx32 sp0;

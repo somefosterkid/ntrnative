@@ -10,7 +10,7 @@
 
 
 
-int ov01_021FA2D4(LocalMapObject *param0);
+BOOL ov01_021FA2D4(LocalMapObject *param0);
 
 
 

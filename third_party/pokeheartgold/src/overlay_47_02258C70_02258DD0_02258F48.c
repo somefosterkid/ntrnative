@@ -22,10 +22,6 @@ struct Menu;
 
 struct MessageLoader;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct StringTemplate;
 
 struct SysTaskQueue;

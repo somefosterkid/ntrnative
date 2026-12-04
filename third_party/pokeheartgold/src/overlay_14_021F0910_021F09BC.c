@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "overlay_14_box_funcs.h"
@@ -17,7 +18,7 @@ s32 ov14_021E94A8(UnkStruct_ov14_boxapp *app);
 
 int ov14_021F09BC(void *arg0) {
     s32 temp_r1;
-    temp_r1 = *((s32 *)(((u8 *)(*((void **)arg0))) + 8));
+    temp_r1 = ((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8;
     switch (temp_r1) {
     case 0:
         ov14_021F6AC0(arg0, 0, 9);
@@ -47,7 +48,7 @@ int ov14_021F09BC(void *arg0) {
     }
     ov14_021F3488(arg0, 2, 0);
     ov14_021E7E64(((u8 *)((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0));
-    if (((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 2) && (((u32)(((UnkStruct_ov14_boxapp *)arg0)->unk21)) < 0x1EU)) {
+    if (((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 2) && (((u32)(((UnkStruct_ov14_boxapp *)arg0)->unk21)) < 0x1EU)) {
         return ov14_021F0234(arg0, ov14_021E94A8, 0x17);
     }
     return ov14_021F0234(arg0, ov14_021E94A8, 0xE);

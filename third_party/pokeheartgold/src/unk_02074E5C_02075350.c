@@ -13,12 +13,12 @@
 #include "unk_02035900.h"
 #include "battle/battle_controller.h"
 #include "overlay_12_field_battle_dto.h"
+#include "unk_proto_wide.h"
 
 struct FieldBattleDTO;
 
 struct SavePalPad;
 
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 
 int sub_02037190(void);
 
@@ -63,16 +63,16 @@ void sub_02075398(int param0, int param1, void *param2, void *commState) {
     linkBattleCommState->recvCount++;
 }
 
-u32 sub_020753A8(u8 **param_1, s32 param_2);
+u32 sub_020753A8(LinkBattleCommState *param_1, s32 param_2);
 
-u32 sub_020753A8(u8 **param_1, s32 param_2) {
+u32 sub_020753A8(LinkBattleCommState *param_1, s32 param_2) {
     s32 iVar1;
 
     iVar1 = sub_02037190();
     if (iVar1 != 0x108) {
         return 0;
     }
-    Party_Copy(*(Party **)(*param_1 + param_2 * 4 + 4), (Party *)(param_1 + 8));
+    Party_Copy(param_1->dto->parties[param_2], (Party *)param_1->sendBuffer);
     return 1;
 }
 

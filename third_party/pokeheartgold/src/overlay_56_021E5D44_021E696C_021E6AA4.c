@@ -9,14 +9,14 @@
 #include "overlay_56_mail_viewer_app.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "list_menu_items.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BgConfig;
 
 struct ListMenuCursor;
 
 struct MailMessage;
-
-struct G2dRenderer;
 
 struct ManagedSprite;
 
@@ -42,15 +42,7 @@ struct GF_2DGfxRawResObj;
 
 struct GF_2DGfxRawResMan;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -74,15 +66,12 @@ void String_SetEmpty(String *string);
 
 String *MailMsg_GetExpandedString(const MailMessage *sentence, enum HeapID heapID);
 
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
 
 void CopyWindowToVram(Window *window);
-
-typedef u32 TextColor;
 
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
 
@@ -102,32 +91,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
 
 void ov56_021E6AA4(MailViewerApp *mailViewerApp);
 

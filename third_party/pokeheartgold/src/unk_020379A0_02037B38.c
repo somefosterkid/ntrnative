@@ -2,9 +2,9 @@
 #include "comm_tool.h"
 
 
-s32 sub_02037B38(u8 a0);
+BOOL sub_02037B38(u8 a0);
 
-s32 sub_02037B38(u8 a0) {
+BOOL sub_02037B38(u8 a0) {
     if (_021D414C == NULL) {
         return 1;
     }

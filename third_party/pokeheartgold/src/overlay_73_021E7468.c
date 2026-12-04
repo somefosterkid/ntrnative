@@ -1,10 +1,11 @@
 #include "global.h"
 #include "player_data.h"
+#include "unk_02034354.h"
 
 void ov73_021E7468(void);
 
 struct PlayerProfile;
-PlayerProfile *sub_02034818(int netId);
+
 int ov73_021E746C(void);
 
 void ov73_021E7468(void) {

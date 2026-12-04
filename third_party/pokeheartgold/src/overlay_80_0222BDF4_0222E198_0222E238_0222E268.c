@@ -18,7 +18,7 @@ void ov80_0222E268(FrontierScriptManager *param_1, void *param_2, u32 param_3, u
 void ov80_0222E268(FrontierScriptManager *param_1, void *param_2, u32 param_3, u8 param_4, u8 *param_5) {
     u8 uVar1;
     u8 uVar2;
-    FrontierMap *pFVar3;
+    FrontierGraphics *pFVar3;
     FrontierLaunchArgs *pFVar4;
     u8 uVar5;
     u32 uVar6;
@@ -28,7 +28,7 @@ void ov80_0222E268(FrontierScriptManager *param_1, void *param_2, u32 param_3, u
     ov80_0222E328(param_1, param_2, param_3);
     if (param_5 == NULL) {
         pFVar3 = FrontierSystem_GetFrontierMap(param_1);
-        pFVar4 = Frontier_GetLaunchArgs(pFVar3->unk8);
+        pFVar4 = Frontier_GetLaunchArgs(pFVar3->frontier);
         uVar1 = Options_GetTextFrameDelay(pFVar4->options);
         uVar2 = 0;
         uVar5 = 1;

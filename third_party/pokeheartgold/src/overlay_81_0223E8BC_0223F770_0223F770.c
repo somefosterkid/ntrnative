@@ -10,7 +10,7 @@
 #include "unk_02019BA4.h"
 #include "yes_no_prompt.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 void ov81_02242D88(BattleFactoryAppPanelSprite *panelSprite, BOOL draw);
 

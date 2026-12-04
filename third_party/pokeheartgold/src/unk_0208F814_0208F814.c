@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02091564.h"
 
 struct CommCmdTable;
 
@@ -44,7 +45,7 @@ int CommPacketSizeOf_NetId(void);
 
 void sub_02099510(int param0, int param1, void *param2, void *param3);
 
-int sub_02091598(void);
+
 
 int ov96_021ED748(void);
 

@@ -108,11 +108,11 @@ struct FollowMon;
 
 struct FrontierData;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct FrontierMon;
 
-struct FrontierMultiBattleAllyData;
+struct BattleTowerPartnerData;
 
 struct FrontierTrainer;
 

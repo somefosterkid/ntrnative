@@ -38,7 +38,7 @@ void *ov96_021EA854(enum HeapID, s32, s32, void *, SpriteList *);
 
 SysTask *ov96_021EA8A8(void *, s32, s32 *, s32 *, s32, s32);
 
-s32 ov96_021EAA00(void *);
+BOOL ov96_021EAA00(void *);
 
 void *ov96_021EAA04(void *, s32);
 
@@ -289,9 +289,9 @@ loop_14:
         var_r7_3 = &sp40[63];
         do {
             ov96_021E6168(arg0, ov96_021E5F24(arg0), var_r5_5, sp1C);
-            *(s32 *)((u8 *)var_r7_3 + 0x14) = ov96_021E6108(ov96_021E60C0(arg0, ov96_021E5F24(arg0), var_r5_5));
+            var_r7_3[5] = ov96_021E6108(ov96_021E60C0(arg0, ov96_021E5F24(arg0), var_r5_5));
             var_r5_5 += 1;
-            var_r7_3 = (void *)((u8 *)var_r7_3 + (4));
+            var_r7_3++;
             sp1C = (void *)((u8 *)sp1C + (0x10));
         } while (var_r5_5 < 3);
         sp40[63] = 0;

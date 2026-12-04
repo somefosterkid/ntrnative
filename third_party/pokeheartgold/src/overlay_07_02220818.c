@@ -1,8 +1,8 @@
 #include "global.h"
 
 #include "library/spl_emitter.h"
+#include "overlay_07.h"
 
-void ov07_022207D0(SPLEmitter *emitter, int behaviorMode, int targetMode);
 
 void ov07_02220818(SPLEmitter *emitter);
 void ov07_02220824(SPLEmitter *emitter);

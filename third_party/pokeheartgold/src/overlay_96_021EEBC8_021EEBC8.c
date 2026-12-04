@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "sprite_system.h"
 
 extern s32 ov96_0221B1BC;
 
@@ -49,10 +50,10 @@ struct NetHandle {
     u8 unk4F;
 };
 
-void ov96_021EEC0C(int netId, void *size, const void *data, void *work, NetHandle *handle, int mode);
+void ov96_021EEC0C(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4, s32 arg5);
 
-void ov96_021EEBE4(int netId, void *size, const void *data, void *work, NetHandle *handle);
+void ov96_021EEBE4(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4);
 
-void ov96_021EEBE4(int netId, void *size, const void *data, void *work, NetHandle *handle) {
-    ov96_021EEC0C(netId, size, data, work, handle, 1);
+void ov96_021EEBE4(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4) {
+    ov96_021EEC0C(arg0, arg1, arg2, arg3, arg4, 1);
 }

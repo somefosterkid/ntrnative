@@ -1,6 +1,8 @@
 #include <dwc.h>
 
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 
 #include "unk_0203A3B0.h"
@@ -19,6 +21,7 @@
 #include "sav_system_info.h"
 #include "overlay_70_gtsapplication_state.h"
 #include "msgdata.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -32,8 +35,6 @@ struct DWCstInetControl;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -43,14 +44,6 @@ struct NARC;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -83,8 +76,6 @@ struct WorldExchangeTrainer;
 struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
-
-
 
 typedef u16 charcode_t;
 
@@ -146,8 +137,6 @@ typedef struct {
     s8 unk_32A;
     u8 unk_32B;
 } UnkStruct_ov61_0222C3B0;
-
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
 typedef struct Menu Menu;
 
@@ -249,7 +238,7 @@ typedef struct WifiBattleTowerAppState {
     int textPrinterID;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
+    GF_2DGfxResMan *resourceCollection[4];
     SpriteResource *spriteResource[3][4];
     SpriteResourcesHeader arrowSpriteHeader;
     SpriteResourcesHeader unk_DE8;
@@ -392,7 +381,6 @@ int WifiBattleTower_State_ErrorCleanup(WifiBattleTowerAppState *appState);
 int WifiBattleTower_State_WaitInfo(WifiBattleTowerAppState *appState);
 
 int WifiBattleTower_State_ConnectedPrompt(WifiBattleTowerAppState *appState);
-
 
 int ov73_021E9FC8(WifiBattleTowerAppState *appState);
 

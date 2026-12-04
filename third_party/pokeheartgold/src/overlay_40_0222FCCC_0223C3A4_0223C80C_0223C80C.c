@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "save_layout.h"
 #include "sprite_resources_header.h"
 
@@ -32,8 +34,6 @@ struct EasyChatSentence;
 
 struct FontOAM;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -41,7 +41,6 @@ struct ManagedSprite;
 struct MessageBank;
 
 struct MessageBankEntry;
-
 
 struct NARC;
 
@@ -75,17 +74,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourceList;
 
@@ -282,7 +273,7 @@ typedef struct SpriteManager {
     SpriteList *sprites;
     SpriteResourcesHeaderList *resourceHeaders;
     SpriteResourceTable *resourcePaths;
-    SpriteResourceCollection *ownedResources[SPRITE_RESOURCE_MAX];
+    GF_2DGfxResMan *ownedResources[SPRITE_RESOURCE_MAX];
     SpriteResourceList *unownedResources[SPRITE_RESOURCE_MAX];
     int loadedResourceCount[SPRITE_RESOURCE_MAX];
     int numResourceTypes;
@@ -894,7 +885,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;

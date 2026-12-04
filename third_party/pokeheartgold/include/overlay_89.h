@@ -33,10 +33,11 @@ u16 ov89_0225C830(int param0, u32 param1);
 
 void ov89_0225C8DC(void *arg0);
 
-s32 ov89_0225C91C(s32 arg0);
+s32 ov89_0225C91C(const void *arg0);
 
 void ov89_0225C93C(s32 param_1, const void *param_2, u32 param_3, void *param_4);
 void ov89_0225C960(s32 param_1, const void *param_2, u32 param_3, void *param_4);
 void ov89_0225C988(s32 param_1, const void *param_2, u32 param_3, void *param_4);
+
 
 #endif // POKEHEARTGOLD_OVERLAY_89_H

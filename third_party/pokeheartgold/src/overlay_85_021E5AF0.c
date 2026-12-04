@@ -15,6 +15,7 @@
 #include "overlay_85_ov109_021D0F70.h"
 #include "game_stats.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_proto_wide.h"
 
 struct GameStats;
 
@@ -246,7 +247,6 @@ int ov85_021E5CFC(UnkStruct_ov109_021D0F70 *param0) {
     return 0;
 }
 
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 
 int ov85_021E5D20(UnkStruct_ov109_021D0F70 *param0);
 

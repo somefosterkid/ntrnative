@@ -29,8 +29,6 @@ struct ListMenuCursor;
 
 struct DWCstInetControl;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct ListMenuTemplate;
@@ -57,16 +55,7 @@ struct Pokemon;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
-
 
 struct String;
 
@@ -84,9 +73,7 @@ typedef struct ListMenuCursor ListMenuCursor;
 
 void DestroyMsgData(MsgData *loader);
 
-
 void ListMenuItems_Delete(ListMenuItem *list);
-
 
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 

@@ -63,15 +63,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -129,14 +125,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -176,7 +164,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
 
 struct Window;
-
 
 enum EncounterFishingRodType {
     FISHING_TYPE_OLD_ROD = 0,
@@ -809,7 +796,6 @@ struct FieldTask {
     int *dummy1C;
 };
 
-typedef struct LocalMapObject MapObject;
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
@@ -822,8 +808,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -871,7 +855,6 @@ typedef struct BattleRegulation BattleRegulation;
 
 typedef struct MapHeaderData MapHeaderData;
 
-
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
@@ -900,9 +883,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 enum FishingActions {
     FUNC_FishingTask_Start,
     FUNC_FishingTask_PreparePlayerAvatar,
@@ -924,61 +904,60 @@ enum FishingActions {
     FUNC_FishingTask_FinishFishing
 };
 
-extern BOOL (*const ov01_02208DC4[])(FishingTask *, PlayerAvatar *, MapObject *);
+extern BOOL (*const ov01_02208DC4[])(FishingTask *, PlayerAvatar *, LocalMapObject *);
 
 SysTask *ov01_021FC748(FieldSystem *fieldSystem, enum EncounterFishingRodType rodType, BOOL isFishEncountered);
 
-BOOL FishingTask_Start(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL FishingTask_Start(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC7DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC7DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC814(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC814(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC84C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC84C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC88C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC88C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC8E8(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC8E8(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC934(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC934(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC968(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC968(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL FishingTask_ReeledInEarly(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL FishingTask_ReeledInEarly(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL FishingTask_FishGotAway(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL FishingTask_FishGotAway(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
 
-BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FCA94(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCA94(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FCAA8(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCAA8(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
 void ov01_021FC798(SysTask *task, void *fishingTaskParam);
 
 void ov01_021FC798(SysTask *task, void *fishingTaskParam) {
     FishingTask *fishingTask = fishingTaskParam;
     PlayerAvatar *playerAvatar = fishingTask->fieldSystem->playerAvatar;
-    MapObject *playerMapObject = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *playerMapObject = PlayerAvatar_GetMapObject(playerAvatar);
 
     while (ov01_02208DC4[fishingTask->fishingTask](fishingTask, playerAvatar, playerMapObject)) {}
 }
 
-
 void ov01_021FCB14(FishingTask *fishingTask);
 
-BOOL ov01_021FC7C4(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC7C4(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC7C4(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject) {
+BOOL ov01_021FC7C4(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject) {
     ov01_021FCB14(fishingTask);
     MapObject_UnpauseMovement(playerMapObject);
     fishingTask->fishingTask = FUNC_FishingTask_PreparePlayerAvatar;

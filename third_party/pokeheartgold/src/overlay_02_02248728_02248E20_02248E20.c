@@ -92,7 +92,7 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 
@@ -153,8 +153,6 @@ struct SaveData;
 struct SavePokegear;
 
 struct Signpost;
-
-struct Sprite;
 
 struct String;
 
@@ -233,7 +231,6 @@ int ov02_0224939C(void *work);
 
 int ov02_02249774(void *work);
 
-
 u32 ov02_0224C87C(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3, u32 param_4);
 
 void ov02_0224AAC8(void *a0, void *work);
@@ -242,7 +239,6 @@ void ov02_0224ABF8(void *a0, void *work);
 
 BOOL ov02_0224B0E0(void *work);
 
-int ov02_0224C338(void *a0, void *a1, void *work);
 
 int ov02_0224B938(void *work);
 
@@ -260,8 +256,6 @@ int ov02_0224C7D4(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveT
 
 int ov02_02249858(void *work);
 
-
-
 int ov02_02249C74(void *work);
 
 int ov02_02249A5C(void *work);
@@ -277,9 +271,6 @@ int ov02_0224B664(void *work);
 int ov02_02249658(void *work);
 
 int ov02_0224C75C(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
-
-
-
 
 int ov02_022498BC(void *work);
 
@@ -321,12 +312,10 @@ int ov02_02249BD8(void *work);
 
 void ov02_0224D310(void *a0, void *a1, void *data);
 
-
 void ov02_0224D880(void *a0, FieldSystem *fieldSystem, void *work);
 
 int ov02_0224C6DC(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
-int ov02_0224C2A8(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
 u32 ov02_0224C698(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3, u32 param_4);
 
@@ -336,7 +325,6 @@ int ov02_0224B5F0(void *work);
 
 void ov02_0224D1E4(void *a0, void *a1, void *data);
 
-int ov02_0224C2EC(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
 void ov02_0224D22C(void *a0, void *a1, void *data);
 
@@ -447,7 +435,6 @@ Field3dObjectTask *ov02_0224D408(FieldSystem *fieldSystem);
 void ov02_0224D41C(Field3dObjectTask *task);
 
 BOOL ov02_0224D424(Field3dObjectTask *task);
-
 
 void ov02_0224D468(Field3dObjectTask *task, FieldSystem *fieldSystem, void *data);
 

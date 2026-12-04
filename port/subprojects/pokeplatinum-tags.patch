@@ -1,12 +1,19 @@
 pokeplatinum-tags.patch (tools/pokeplat_gen.py applies the patches in name order): Smooth motion's tags, the pseudo-command
 that names the game object each 3D list belongs to (libntr's simulator/sim_g3tag.h), so the in-betweens can pair sprites,
-shadows, effects and particles by identity. Sites: billboard.c BillboardList_Draw (a field sprite: its list, the billboard,
-the texture and palette indexes its animation shows), overworld_anim_manager.c OverworldAnimManagerList_Render (a field
+shadows, effects and particles by identity. Sites: billboard.c BillboardList_Draw (a field sprite: its list, its actor, the
+texture and palette indexes its animation shows), overworld_anim_manager.c OverworldAnimManagerList_Render (a field
 effect: its render function, the anim manager), the two shadow render functions of overlay005/ov5_021F134C.c (inst = the
-map object's sprite's, the anchor), lib/spl's two particle draw loops (the emitter, the particle, its age); each loop ends
-with the empty tag. The places that make a billboard, an anim manager, an emitter or a particle again drop its old id
-(SIM_G3TagDrop). Off (the default) each site is one flag test and the command stream is unchanged; BWPORT_VCAPTURE_TAGS=1
-or SIM_G3TagEnable(1) turns them on. The DS build never sees the patch.
+map object's sprite's), lib/spl's two particle draw loops (the emitter, the particle, its age); each loop ends with the
+empty tag. A sprite's actor: overlay005/ov5_021ECE40.c's ov5_021ECF1C, which makes every map object's sprite, and
+ov5_021EE454, the stand-in that shows the old one while the new one loads, name the map object (billboard.c
+PortG3Tag_SetBillboardActor), so the sprite the game makes again when the map object's graphics
+change (a door, the bike, a berry growing) keeps the map object's id and the in-betweens pair it through the change;
+another billboard is its own actor. The places that make a billboard, a map object (map_object.c's free slot), an anim
+manager, an emitter or a particle again drop its old id (SIM_G3TagDrop); the free slot also forgets the old map object as
+an actor (PortG3Tag_ForgetActor), so a stand-in that outlives it falls back to its own id. Off (the default) each site is
+one flag test and the command stream is unchanged; BWPORT_VCAPTURE_TAGS=1 or SIM_G3TagEnable(1) turns them on.
+BWPORT_INTERP_TAGID=0 (port/src/g3tag_identity.c): every billboard its own actor, as before. The DS build never sees the
+patch.
 diff --git a/lib/spl/src/spl_emit.c b/lib/spl/src/spl_emit.c
 index ed8fcf26f..a46b6aaae 100644
 --- a/lib/spl/src/spl_emit.c
@@ -75,7 +82,7 @@ index 705c3264c..7114ab183 100644
  }
  
 diff --git a/src/billboard.c b/src/billboard.c
-index 8cdadfd67..abe8bf2d8 100644
+index 8cdadfd..c854ed4 100644
 --- a/src/billboard.c
 +++ b/src/billboard.c
 @@ -1,4 +1,6 @@
@@ -85,10 +92,81 @@ index 8cdadfd67..abe8bf2d8 100644
 +
  #include "billboard_vram_transfer.h"
  #include "easy3d.h"
-@@ -237,4 +239,18 @@ static BillboardList *FindFirstFreeBillboardList(void)
+@@ -237,4 +239,89 @@ static BillboardList *FindFirstFreeBillboardList(void)
  }
  
-+// bw-port: Smooth motion's tag for a sprite (simulator/sim_g3tag.h): its list, itself, and the image its animation shows
++// bw-port: the actor each sprite shows (PortG3Tag_SetBillboardActor: a map object's sprite shows the map object), so a sprite
++// the game makes again for the same actor (a graphics change: a door, the bike, a berry growing) keeps its tag id and the
++// in-betweens pair it through the change; a billboard with no actor is its own. A slot for each live billboard with an actor;
++// with all taken a sprite is its own (a new id at each re-make, as without the table)
++#define PORT_G3TAG_ACTORS 128
++
++static struct {
++    const Billboard *billboard;
++    const void *actor;
++} portG3TagActors[PORT_G3TAG_ACTORS];
++
++int PortG3Tag_Identity(void); // port/src/g3tag_identity.c: BWPORT_INTERP_TAGID=0 = every billboard its own actor
++
++static int PortG3Tag_FindActor(const Billboard *billboard)
++{
++    for (int i = 0; i < PORT_G3TAG_ACTORS; i++) {
++        if (portG3TagActors[i].billboard == billboard) {
++            return i;
++        }
++    }
++
++    return -1;
++}
++
++void PortG3Tag_SetBillboardActor(Billboard *billboard, const void *actor)
++{
++    if (!PortG3Tag_Identity()) {
++        return;
++    }
++
++    int i = PortG3Tag_FindActor(billboard);
++
++    if (i < 0) {
++        i = PortG3Tag_FindActor(NULL);
++    }
++
++    if (i >= 0) {
++        portG3TagActors[i].billboard = billboard;
++        portG3TagActors[i].actor = actor;
++    }
++}
++
++static void PortG3Tag_ForgetBillboard(const Billboard *billboard)
++{
++    int i = PortG3Tag_FindActor(billboard);
++
++    if (i >= 0) {
++        portG3TagActors[i].billboard = NULL;
++        portG3TagActors[i].actor = NULL;
++    }
++}
++
++// bw-port: an actor gone (its map object slot claimed for a new object): a billboard still naming it (the stand-in of a map
++// object deleted while its new sprite loaded) is its own again, so it never carries the new object's id
++void PortG3Tag_ForgetActor(const void *actor)
++{
++    for (int i = 0; i < PORT_G3TAG_ACTORS; i++) {
++        if (portG3TagActors[i].actor == actor) {
++            portG3TagActors[i].billboard = NULL;
++            portG3TagActors[i].actor = NULL;
++        }
++    }
++}
++
++u32 PortG3Tag_BillboardId(const Billboard *billboard)
++{
++    int i = PortG3Tag_FindActor(billboard);
++
++    return SIM_G3TagId(i >= 0 ? portG3TagActors[i].actor : (const void *)billboard);
++}
++
++// bw-port: Smooth motion's tag for a sprite (simulator/sim_g3tag.h): its list, its actor, and the image its animation shows
 +// now (the texture and palette indexes UpdateTexPlttAddressesForCurrentFrame or the VRAM transfer use)
 +static void PortG3Tag_Billboard(BillboardList *list, Billboard *billboard)
 +{
@@ -99,12 +177,12 @@ index 8cdadfd67..abe8bf2d8 100644
 +        state = indexes.textureIdx | indexes.plttIdx << 8;
 +    }
 +
-+    SIM_G3Tag(SIM_G3TAG_OWNER(SIM_G3TAG_SPRITE, list), SIM_G3TagId(billboard), state);
++    SIM_G3Tag(SIM_G3TAG_OWNER(SIM_G3TAG_SPRITE, list), PortG3Tag_BillboardId(billboard), state);
 +}
 +
  static void BillboardList_Draw(BillboardList *list)
  {
-@@ -267,4 +283,8 @@ static void BillboardList_Draw(BillboardList *list)
+@@ -267,4 +354,8 @@ static void BillboardList_Draw(BillboardList *list)
              }
  
 +            if (SIM_G3TagOn) { // bw-port
@@ -113,7 +191,7 @@ index 8cdadfd67..abe8bf2d8 100644
 +
              Easy3D_DrawRenderObj(&billboard->renderObj, &billboard->pos, rotMatrix, &billboard->scale);
              ReleaseVRAMKeysAndModelSet(billboard);
-@@ -273,4 +293,8 @@ static void BillboardList_Draw(BillboardList *list)
+@@ -273,4 +364,8 @@ static void BillboardList_Draw(BillboardList *list)
          billboard = billboard->next;
      }
 +
@@ -122,14 +200,21 @@ index 8cdadfd67..abe8bf2d8 100644
 +    }
  }
  
-@@ -740,4 +764,5 @@ static Billboard *BillboardList_AllocBillboard(BillboardList *list)
+@@ -740,4 +835,6 @@ static Billboard *BillboardList_AllocBillboard(BillboardList *list)
      Billboard *billboard = list->freeBillboards[list->freeBillboardHead];
      list->freeBillboardHead++;
-+    SIM_G3TagDrop(billboard); // bw-port: a new sprite, a new tag id
++    SIM_G3TagDrop(billboard); // bw-port: a new sprite, a new tag id, no actor yet
++    PortG3Tag_ForgetBillboard(billboard);
  
      return billboard;
+@@ -751,4 +848,5 @@ static BOOL BillboardList_FreeBillboard(BillboardList *list, Billboard *billboar
+ 
+     Billboard_Reset(billboard);
++    PortG3Tag_ForgetBillboard(billboard); // bw-port
+ 
+     list->freeBillboardHead--;
 diff --git a/src/overlay005/ov5_021F134C.c b/src/overlay005/ov5_021F134C.c
-index 9b067e0c9..fef3aad67 100644
+index 9b067e0..2b99975 100644
 --- a/src/overlay005/ov5_021F134C.c
 +++ b/src/overlay005/ov5_021F134C.c
 @@ -1,4 +1,6 @@
@@ -139,28 +224,30 @@ index 9b067e0c9..fef3aad67 100644
 +
  #include <nitro.h>
  #include <string.h>
-@@ -8,4 +10,5 @@
+@@ -8,5 +10,7 @@
  #include "field/field_system.h"
  #include "overlay005/field_effect_manager.h"
 +#include "overlay005/ov5_021EB1A0.h"
  
++#include "billboard.h"
  #include "map_object.h"
-@@ -271,4 +274,14 @@ static void ov5_021F1604(OverworldAnimManager *param0, void *param1)
+ #include "overworld_anim_manager.h"
+@@ -271,4 +275,14 @@ static void ov5_021F1604(OverworldAnimManager *param0, void *param1)
  }
  
 +// bw-port: Smooth motion's tag for a shadow (simulator/sim_g3tag.h): anchored to its map object's sprite, whose inst it
-+// carries (the map object's own id when it has no sprite); state: which of the shadow models
++// carries (the map object's id, which its sprite carries too, also when it has no sprite); state: which of the shadow models
 +static void PortG3Tag_Shadow(OverworldAnimManager *manager, MapObject *mapObj, u32 state)
 +{
 +    Billboard *billboard = ov5_021EB1A0(mapObj);
-+    const void *anchor = billboard != NULL ? (const void *)billboard : (const void *)mapObj;
++    u32 inst = billboard != NULL ? PortG3Tag_BillboardId(billboard) : SIM_G3TagId(mapObj);
 +
-+    SIM_G3Tag(SIM_G3TAG_OWNER(SIM_G3TAG_SHADOW, (const void *)manager->renderFunc), SIM_G3TagId(anchor), state);
++    SIM_G3Tag(SIM_G3TAG_OWNER(SIM_G3TAG_SHADOW, (const void *)manager->renderFunc), inst, state);
 +}
 +
  static void ov5_021F1670(OverworldAnimManager *param0, void *param1)
  {
-@@ -287,4 +300,8 @@ static void ov5_021F1670(OverworldAnimManager *param0, void *param1)
+@@ -287,4 +301,8 @@ static void ov5_021F1670(OverworldAnimManager *param0, void *param1)
          v1.z += (FX32_ONE * 1);
  
 +        if (SIM_G3TagOn) { // bw-port
@@ -169,7 +256,7 @@ index 9b067e0c9..fef3aad67 100644
 +
          Simple3D_DrawRenderObj(v4, &v1, &v2, &v3);
      }
-@@ -360,4 +377,9 @@ static void ov5_021F176C(OverworldAnimManager *param0, void *param1)
+@@ -360,4 +378,9 @@ static void ov5_021F176C(OverworldAnimManager *param0, void *param1)
          v2.y += (FX32_ONE * -4);
          v2.z += (FX32_ONE * 1);
 +
@@ -214,3 +301,55 @@ index 3b8d9c39c..9bc5ad459 100644
 +    }
  }
  
+diff --git a/include/billboard.h b/include/billboard.h
+index ed51afa..a8a1538 100644
+--- a/include/billboard.h
++++ b/include/billboard.h
+@@ -136,3 +136,8 @@ NNSG3dRenderObj *Billboard_GetRenderObj(Billboard *billboard);
+ void Billboard_SetCallback(Billboard *billboard, BillboardCallback callback, void *callbackParam);
+ 
++// bw-port: Smooth motion's identity of a sprite (pokeplatinum-tags.patch, simulator/sim_g3tag.h): the actor it shows, and its tag id
++// (the actor's, else the billboard's own)
++void PortG3Tag_SetBillboardActor(Billboard *billboard, const void *actor);
++u32 PortG3Tag_BillboardId(const Billboard *billboard);
++
+ #endif // POKEPLATINUM_BILLBOARD_H
+diff --git a/src/overlay005/ov5_021ECE40.c b/src/overlay005/ov5_021ECE40.c
+index b104859..4363d5d 100644
+--- a/src/overlay005/ov5_021ECE40.c
++++ b/src/overlay005/ov5_021ECE40.c
+@@ -227,4 +227,5 @@ Billboard *ov5_021ECF1C(MapObject *param0, int param1)
+ 
+     GF_ASSERT(v2 != NULL);
++    PortG3Tag_SetBillboardActor(v2, param0); // bw-port: Smooth motion's tag: a map object's sprite is the map object (its re-makes too)
+ 
+     return v2;
+@@ -1937,4 +1938,5 @@ static Billboard *ov5_021EE454(MapObject *param0, int param1, UnkFuncPtr_ov5_021
+         v11->unk_24 = ov5_021EDDDC(v9, &v11->unk_28, &v0, ov5_021EDD50(v2));
+         GF_ASSERT(v11->unk_24 != NULL);
++        PortG3Tag_SetBillboardActor(v11->unk_24, param0); // bw-port: the stand-in showing the map object while its new sprite loads is it
+         v6 = v11->unk_24;
+     }
+diff --git a/src/map_object.c b/src/map_object.c
+index a7dec96..c6fe272 100644
+--- a/src/map_object.c
++++ b/src/map_object.c
+@@ -30,4 +30,9 @@
+ #include "unk_020EDBAC.h"
+ 
++#include <simulator/sim_g3tag.h> // bw-port: Smooth motion's tags
++
++int PortG3Tag_Identity(void); // bw-port: port/src/g3tag_identity.c
++void PortG3Tag_ForgetActor(const void *actor); // bw-port: billboard.c
++
+ typedef struct MapObjectManager {
+     u32 status;
+@@ -636,4 +641,8 @@ static MapObject *sub_02062120(const MapObjectManager *mapObjMan)
+     do {
+         if (!MapObject_CheckStatus(mapObj, MAP_OBJ_STATUS_0)) {
++            if (PortG3Tag_Identity()) {
++                SIM_G3TagDrop(mapObj); // bw-port: a new map object in this slot, a new tag id (its sprite's and shadow's)
++                PortG3Tag_ForgetActor(mapObj); // and a stand-in that outlived the old object is its own
++            }
+             return mapObj;
+         }

@@ -4,8 +4,9 @@
 
 #include "sprite.h"
 #include "sprite_system.h"
+#include "overlay_98_sprite_ctx.h"
 
-void ov98_0221E970(void *, void *, u32 *, u32, u32);
+void ov98_0221E970(PokeathlonSpriteContext *, ManagedSprite *, u32 *, u32, u32);
 
 void ov99_021E9464(void *, u32 *, u16, u32, s32, u32);
 
@@ -39,7 +40,7 @@ void ov99_021E8F50(u32 *param_1) {
                 iVar2 = iVar1 + iStack_28 + 0x16;
                 ov99_021E9464(((PokeathlonEventRecord *)param_1)->data, auStack_24, (s32)((PokeathlonEventRecord *)param_1)->cursor, uVar3, iVar1, *(u32 *)&((PokeathlonEventRecord *)param_1)->linkMode);
                 if ((u32)(auStack_24[0] << 23) >> 23 != 0) {
-                    ov98_0221E970(*(void **)&((PokeathlonEventRecord *)param_1)->spriteContext, (u8 *)((PokeathlonEventRecord *)param_1)->sprites[iVar2], auStack_24, 0, 1);
+                    ov98_0221E970(((PokeathlonEventRecord *)param_1)->spriteContext, ((PokeathlonEventRecord *)param_1)->sprites[iVar2], auStack_24, 0, 1);
                     ManagedSprite_SetDrawFlag(((PokeathlonEventRecord *)param_1)->sprites[iVar2], 1);
                     if (uVar3 == 0) {
                         ManagedSprite_SetAnimSpeed(((PokeathlonEventRecord *)param_1)->sprites[iVar2], FX32_CONST(1.5));

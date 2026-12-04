@@ -31,6 +31,7 @@
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "script.h"
+#include "frontier/frontier_script_context.h"
 #include "unk_0202C034.h"
 #include "pokemon_summary_app.h"
 #include "overlay_65_trade_room.h"
@@ -71,8 +72,6 @@ struct PokedexMemory;
 struct RadarChain;
 struct ScriptContext;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -696,7 +695,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -770,7 +768,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 typedef BOOL (*ShouldResumeScriptFunc)(ScriptContext *);
-u16 FrontierScriptContext_ReadHalfWord(ScriptContext *ctx);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
@@ -850,9 +847,9 @@ static inline u16 Sound_GetCurrentBGM(void) {
     return GF_GetCurrentPlayingBGM();
 }
 
-BOOL FrtCmd_091(ScriptContext *ctx);
+BOOL FrtCmd_091(FrontierScriptContext *ctx);
 
-BOOL FrtCmd_091(ScriptContext *ctx) {
+BOOL FrtCmd_091(FrontierScriptContext *ctx) {
     u16 unused = FrontierScriptContext_ReadHalfWord(ctx);
 
     StopBGM(Sound_GetCurrentBGM(), 0);

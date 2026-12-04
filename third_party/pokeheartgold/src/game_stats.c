@@ -4,14 +4,6 @@
 
 #include "math_util.h"
 
-struct GameStats {
-    u32 statsWords[NUM_GAME_STATS_WORD];
-    u16 statsHalf[77];
-    u16 dummy;
-    u16 unk_1BC;
-    u16 unk_1BE;
-};
-
 static void GameStats_Release(GameStats *gameStats, int statIdx);
 static void GameStats_Acquire(GameStats *gameStats, int statIdx);
 static u32 GameStats_GetValue(GameStats *gameStats, int statIdx);

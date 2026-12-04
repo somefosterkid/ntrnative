@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "pm_string.h"
 #include "save.h"
@@ -27,8 +29,6 @@ struct DWCstInetControl;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -36,14 +36,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -76,7 +68,6 @@ struct WorldExchangeTrainer;
 struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
-
 
 typedef u16 charcode_t;
 
@@ -241,7 +232,7 @@ typedef struct WifiBattleTowerAppState {
     int textPrinterID;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
+    GF_2DGfxResMan *resourceCollection[4];
     SpriteResource *spriteResource[3][4];
     SpriteResourcesHeader arrowSpriteHeader;
     SpriteResourcesHeader unk_DE8;

@@ -7,7 +7,7 @@
 // src/overlay_80_0222AEF8_0222B7E4.c) and 52 accesses; fields at every accessed offset, pads elsewhere.
 
 struct BattleArcadeSave;
-struct FieldBattleDTO;
+struct BattleSetup;
 struct ManagedSprite;
 struct Party;
 struct SaveData;
@@ -16,7 +16,7 @@ typedef struct BattleArcade {
     int unused;
     struct SaveData *saveData;
     struct BattleArcadeSave *arcadeSave;
-    struct FieldBattleDTO *dto;
+    struct BattleSetup *battleSetup;
     u8 challengeType;
     u8 currentBattle;
     u8 cursorRandomized;

@@ -49,13 +49,11 @@ struct SysTask;
 
 struct SysTaskQueue;
 
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 
 struct Window;
 
 typedef struct BattleFrontier BattleFrontier;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
@@ -81,7 +79,6 @@ extern const OverlayManagerTemplate gOverlayTemplate_NamingScreen;
 
 NamingScreenArgs *NamingScreen_CreateArgs(enum HeapID heapID, int, int param, int maxLen, Options *options, void *);
 
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 
 typedef struct JournalEntry JournalEntry;
 
@@ -93,7 +90,7 @@ void Frontier_LaunchApplication(BattleFrontier *frontier, const OverlayManagerTe
 
 void ov80_0222CB94(void *namingScreenArgs);
 
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 
 BOOL FrtCmd_052(FrontierScriptContext *ctx, s32 arg1);
 

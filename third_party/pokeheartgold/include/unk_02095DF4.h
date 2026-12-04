@@ -2,21 +2,11 @@
 #define POKEHEARTGOLD_UNK_02095DF4_H
 
 #include "script.h"
-
-typedef struct UnkStruct_02095E30 {
-    SaveData *saveData;
-    u32 mode;
-    u16 unk08;
-    u16 unk0A;
-    u8 unk0C;
-    u8 unk0D;
-    u8 unk0E;
-    u8 unk0F;
-} UnkStruct_02095E30;
+#include "pokeathlon/pokeathlon.h"
 
 typedef struct UnkStruct_02095DF4 {
     u32 unk00;
-    UnkStruct_02095E30 *unk04;
+    PokeathlonCourseArgs *unk04;
     u32 unk08;
     u16 unk0C;
     u16 unk0E;

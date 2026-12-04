@@ -3,10 +3,11 @@
 #include "map_object.h"
 #include "metatile_behavior.h"
 #include "unk_0205FD20.h"
+#include "overlay_01_021FD41C.h"
 
-s32 ov01_021FD640(LocalMapObject *);
 
-s32 ov01_021FD684(LocalMapObject *);
+
+
 
 void sub_020603F8(LocalMapObject *arg0, u8 arg1, u8 arg2, u16 *arg3);
 

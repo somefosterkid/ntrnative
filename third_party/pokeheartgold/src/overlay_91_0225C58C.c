@@ -1,9 +1,11 @@
 #include "global.h"
+#include "overlay_91_unk_struct_ov115_02260be4.h"
 
 #include "constants/heap.h"
 #include "player_data.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "sys_task.h"
+#include "system.h"
 #include "overlay_manager.h"
 #include "overlay_90_unk_struct_ov114_0225c9a8.h"
 #include "overlay_90_unk_struct_ov114_0225c76c.h"
@@ -12,6 +14,7 @@
 #include "save_wifi_history.h"
 #include "overlay_91_unk_struct_ov66_02230dbc.h"
 #include "overlay_91_unk_struct_ov115_02260440.h"
+#include "overlay_91_unk_struct_ov115_02260d78.h"
 
 // ov91-93 view of the Wi-Fi Plaza launch record: 0x34 here (embedded by value), the header copy is 0x3c
 
@@ -51,9 +54,6 @@ struct UnkStruct_ov66_0222DFF8_t;
 
 typedef struct UnkStruct_ov115_0226095C_t UnkStruct_ov115_0226095C;
 
-typedef struct {
-    u32 unk_00[4];
-} UnkStruct_ov115_02265AD4;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
@@ -177,23 +177,8 @@ BOOL ov90_02258B54(UnkStruct_ov114_0225C76C *param0);
 
 BOOL ov90_02258B98(const UnkStruct_ov114_0225C76C *param0);
 
-typedef struct UnkStruct_ov115_02260BE4_t UnkStruct_ov115_02260BE4;
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-} UnkStruct_ov115_02262DC4;
 
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov115_02262DC4 *unk_04;
-    const PlayerProfile *unk_08[4];
-    u32 unk_18[4];
-} UnkStruct_ov115_02262F50;
 
 UnkStruct_ov115_02260BE4 *ov91_0225CCC4(enum HeapID heapID, u32 param1, u32 param2, const UnkStruct_ov115_02262F50 *param3);
 
@@ -211,15 +196,7 @@ BOOL ov115_02260CA4(const UnkStruct_ov115_02260BE4 *param0);
 
 void ov91_0225CDC4(UnkStruct_ov115_02260BE4 *param0, UnkStruct_ov115_02265AD4 *param1);
 
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 padding_02[2];
-} UnkStruct_ov115_022612BC;
-
-UnkStruct_ov115_02260D78 *ov91_0225CDF4(u32 heapID, u32 param1, u32 param2, u32 param3, UnkStruct_ov115_02262F50 *param4);
+UnkStruct_ov115_02260D78 *ov91_0225CDF4(enum HeapID heapID, s32 param1, u32 param2, u32 param3, const UnkStruct_ov115_02262F50 *param4);
 
 void ov115_02260D78(UnkStruct_ov115_02260D78 *param0);
 
@@ -237,7 +214,7 @@ void sub_020971F8(UnkStruct_ov115_0226095C *param0);
 
 int sub_020347A0(void);
 
-BOOL sub_02037030(int cmd, const void *data, int size);
+BOOL sub_02037030(int cmd, void *data, int size);
 
 u16 sub_0203769C(void);
 
@@ -257,45 +234,7 @@ enum ButtonMode {
     BUTTON_MODE_L_IS_A = 3,
 };
 
-typedef struct System {
-    Callback vBlankIntr;
-    void *vBlankIntrArg;
-    Callback hBlankIntr;
-    void *hBlankIntrArg;
-    UnkCallback unk10;
-    UnkCallback unk14;
-    SysTaskQueue *mainTaskQueue;
-    SysTaskQueue *vblankTaskQueue;
-    SysTaskQueue *vwaitTaskQueue;
-    SysTaskQueue *printTaskQueue;
-    u32 *unk28;
-    u32 vblankCounter;
-    u32 frameCounter;
-    int buttonMode;
-    int heldKeysRaw;
-    int newKeysRaw;
-    int newAndRepeatedKeysRaw;
-    int heldKeys;
-    int newKeys;
-    int newAndRepeatedKeys;
-    int keyRepeatCounter;
-    int keyRepeatContinueDelay;
-    int keyRepeatStartDelay;
-    int simulatedInputs;
-    u16 touchX;
-    u16 touchY;
-    u16 touchNew;
-    u16 touchHeld;
-    u8 touchpadReadAuto;
-    u8 screensFlipped;
-    u8 unk6A;
-    u8 lidClosedPauseDisabled;
-    u8 softResetDisabled;
-    BOOL unk70;
-    u32 *unk74;
-} System;
 
-extern System gSystem;
 
 void Main_SetVBlankIntrCB(Callback cb, void *data);
 

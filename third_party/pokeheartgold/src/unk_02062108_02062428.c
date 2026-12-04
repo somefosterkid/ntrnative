@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -160,26 +160,25 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-void sub_02062400(MapObject *mapObj);
-void MapObject_ClearFlagsBits(MapObject *mapObj, u32 flag);
-BOOL MapObject_TestFlagsBits(const MapObject *mapObj, u32 flag);
-void MapObject_SetMovementCommand(MapObject *mapObj, enum MovementAction movementAction);
-void MapObject_SetMovementStep(MapObject *mapObj, int movementStep);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
-BOOL MapObjectMovementCmd098_Step2(MapObject *mapObj);
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
-void sub_0205F328(MapObject *mapObj, u32 param1);
-void MapObject_IncrementMovementStep(MapObject *mapObj);
-void sub_02060F78(MapObject *mapObj);
+void sub_02062400(LocalMapObject *mapObj);
+void MapObject_ClearFlagsBits(LocalMapObject *mapObj, u32 flag);
+BOOL MapObject_TestFlagsBits(const LocalMapObject *mapObj, u32 flag);
+void MapObject_SetMovementCommand(LocalMapObject *mapObj, enum MovementAction movementAction);
+void MapObject_SetMovementStep(LocalMapObject *mapObj, int movementStep);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
+BOOL MapObjectMovementCmd098_Step2(LocalMapObject *mapObj);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
+void sub_02060F78(LocalMapObject *mapObj);
 
-BOOL sub_02062428(MapObject *mapObj);
-BOOL MapObject_RunMovementCommand(MapObject *mapObj, enum MovementAction movementAction, int movementStep);
-BOOL MapObjectMovementCmd098_Step2(MapObject *mapObj);
-void sub_0206247C(MapObject *mapObj, int dir);
+BOOL sub_02062428(LocalMapObject *mapObj);
+BOOL MapObject_RunMovementCommand(LocalMapObject *mapObj, enum MovementAction movementAction, int movementStep);
+BOOL MapObjectMovementCmd098_Step2(LocalMapObject *mapObj);
+void sub_0206247C(LocalMapObject *mapObj, int dir);
 
-BOOL sub_02062428(MapObject *mapObj) {
+BOOL sub_02062428(LocalMapObject *mapObj) {
     sub_02062400(mapObj);
 
     if (!MapObject_TestFlagsBits(mapObj, (1 << 5))) {
@@ -193,16 +192,16 @@ BOOL sub_02062428(MapObject *mapObj) {
     return 1;
 }
 
-BOOL MapObject_RunMovementCommand(MapObject *mapObj, enum MovementAction movementAction, int movementStep) {
+BOOL MapObject_RunMovementCommand(LocalMapObject *mapObj, enum MovementAction movementAction, int movementStep) {
     return gMovementCmdTable[movementAction][movementStep](mapObj);
 }
 
-BOOL MapObjectMovementCmd098_Step2(MapObject *mapObj) {
+BOOL MapObjectMovementCmd098_Step2(LocalMapObject *mapObj) {
     MapObject_SetFlagsBits(mapObj, (1 << 5));
     return 0;
 }
 
-void sub_0206247C(MapObject *mapObj, int dir) {
+void sub_0206247C(LocalMapObject *mapObj, int dir) {
     MapObject_SetFacingDirection(mapObj, dir);
     sub_0205F328(mapObj, 0);
     sub_02060F78(mapObj);

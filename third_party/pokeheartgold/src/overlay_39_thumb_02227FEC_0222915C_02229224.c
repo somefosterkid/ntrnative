@@ -3,6 +3,7 @@
 #include "pokemon_types_def.h"
 #include "sys_task.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct DressUpPhoto;
 
@@ -610,7 +611,7 @@ enum CharCode {
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

@@ -22,10 +22,6 @@ struct Menu;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;
@@ -36,12 +32,7 @@ struct UnkStruct_020961E8_t;
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
-
 typedef struct JournalEntry JournalEntry;
-
-
-
-
 
 typedef struct Menu Menu;
 

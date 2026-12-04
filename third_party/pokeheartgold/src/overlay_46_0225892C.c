@@ -16,7 +16,7 @@
 #include "overlay_46_unk_struct_ov67_0225d154.h"
 #include "message_format.h"
 
-s32 ov45_0222A5C0(u32);
+WiFiPlazaProfile *ov45_0222A5C0(WiFiPlazaSystem *);
 
 void ov45_0222B244(void *);
 
@@ -48,7 +48,7 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
     u8 uVar1;
     UnkStruct_ov67_0225D154 *puVar2;
     void *pvVar3;
-    s32 arg1;
+    WiFiPlazaProfile *profile;
     GameStats *gameStats;
     u32 *puVar4;
     s32 iVar5;
@@ -94,8 +94,8 @@ u32 ov46_0225892C(OverlayManager *param_1, s32 *param_2) {
         }
         break;
     case 4:
-        arg1 = ov45_0222A5C0(*(u32 *)((u8 *)pvVar3 + 4));
-        sub_0203976C(puVar2->saveData, arg1);
+        profile = ov45_0222A5C0(*(WiFiPlazaSystem **)((u8 *)pvVar3 + 4));
+        sub_0203976C(puVar2->saveData, profile);
         ov46_02259374(&puVar2->unk_70, 0x17);
         ov46_02259450(&puVar2->unk_70);
         *param_2 = *param_2 + 1;

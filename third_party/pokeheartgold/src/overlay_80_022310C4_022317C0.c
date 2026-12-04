@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "overlay_80_022310C4.h"
+#include "overlay_80_battle_hall.h"
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "gf_gfx_loader.h"
@@ -26,11 +27,11 @@ typedef struct TVWifiEpisode {
 } TVWifiEpisode;
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
-int ov80_022317CC(const TVWifiEpisode *param0);
+int ov80_022317CC(BattleHall *battleHall);
 
-u8 ov80_022317C0(void *arg0) {
-    *(u8 *)((u8 *)arg0 + 5) = (u8)(*(u8 *)((u8 *)arg0 + 5) + 1);
-    return *(u8 *)((u8 *)arg0 + 5);
+u8 ov80_022317C0(BattleHall *arg0) {
+    arg0->currentBattle = (u8)(arg0->currentBattle + 1);
+    return arg0->currentBattle;
 }
 
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
@@ -110,6 +111,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-int ov80_022317CC(const TVWifiEpisode *param0) {
-    return param0->gameVersion;
+int ov80_022317CC(BattleHall *battleHall) {
+    return battleHall->currentBattle;
 }

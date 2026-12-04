@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 BOOL ov81_02242704(u16 arg0);
 

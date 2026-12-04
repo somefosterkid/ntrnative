@@ -4,6 +4,7 @@
 #include "global.h"
 
 #include "overlay_42_unk_struct_ov44_02232914.h"
+#include "overlay_42_unk_struct_ov44_02232031.h"
 #include "bg_window.h"
 #include "palette.h"
 #include "sprite.h"
@@ -41,12 +42,6 @@ typedef struct UnkStruct_ov42_022293B8 {
     u16 unk1A;
 } UnkStruct_ov42_022293B8;
 
-typedef struct UnkStruct_ov44_02232031 {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-} UnkStruct_ov44_02232031;
 
 typedef struct UnkStruct_ov42_022299C0 {
     UnkStruct_ov44_02232031 *unk0;

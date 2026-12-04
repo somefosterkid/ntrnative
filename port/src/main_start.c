@@ -153,12 +153,15 @@ static char sWorkDir[1100];
 static char sRoot[1100];            // the launcher's root (iOS: Documents)
 static BOOL sWantLauncher;          // iOS: the launcher runs before the game boots (machine.c's SIM_RunGame asks)
 static const LC_Game *sAutoPlay;    // iOS: the last game's ROM is there but not its files: the launcher extracts them and plays
+static char sNote[1800];            // why the launcher is up again (PORT_GameDataRefused), or the old save's note, for it to say first
+static char sNoteTitle[64];         // its title: "The game can't start", or the old save's own
 
 // Into a game (the start, or the launcher's Play): its folders made, a tiered backup of its save as the last session left it
 // (launcher_core.c says why at start), LastGame, then its working directory; iOS: the links there to its save and to the
 // settings in Documents. FALSE: the working directory stays where it was.
 void PORT_SkipMenuArm(void);   // skip_menu.c
 void PORT_AssetSetRom(const char *code, const char *path);   // asset_load.c
+void PORT_AssetSetRomDir(const char *dir);                   // asset_load.c
 
 int PORT_EnterGame(const LC_Game *g) {
     char gameDir[1200], gameWork[1200];
@@ -237,8 +240,92 @@ const LC_Game *PORT_LauncherAutoPlay(void) {
     return g;
 }
 
+int PORT_AssetsErrorIsBuild(void);    // asset_load.c
 #ifdef __ANDROID__
-// Android has no launcher screen yet: the game is always chosen at the start (iOS: ios_launcher.m; the desktop: launcher_gui.cpp)
+int bwport_android_leave(int play);   // android_main.c
+#endif
+
+// machine.c: the game's data tables couldn't be read from its ROM (asset_load.c's reason: no ROM copy, one cut short, corrupt or
+// of another revision; a flat layout's ROM not found), or this build can't fill them (PORT_AssetsErrorIsBuild). The words fit the
+// cause: add the ROM again only when the ROM is the problem, and the flat layout's save waiting for Black's ROM is named. With a
+// launcher on screen (iOS, the desktop) it comes up again and says it first (PORT_LauncherTakeNote), where the ROM can be added,
+// and the game Play picks loads then. Android (the launcher is LauncherActivity, in the app's main process; the game runs in
+// ":game"): the message, then back to the library as Games goes (bwport_android_leave). Without a launcher (BWPORT_DIR's flat
+// folder: the test tools): the message, and the process ends.
+void PORT_GameDataRefused(const char *why) {
+    const LC_Game *g = LC_GameByCode(PORT_Game->code);
+    const char *title = g != NULL ? g->title : PORT_Game->code;
+    char text[900];
+    int n;
+
+    if (PORT_AssetsErrorIsBuild()) {
+        snprintf(text, sizeof(text), "%s can't start: this build of the app doesn't have its game data, so adding the ROM again "
+                 "won't help. It needs a build made with this game's ROM.", title);
+    } else if (sRoot[0] != 0 && g == LC_Games(&n) && LC_OldSaveWaits()) {
+        snprintf(text, sizeof(text), "%s can't start: its ROM isn't there, or isn't the supported dump. Your save from before the "
+                 "game library (save.bin in the app's folder) is kept: add %s's ROM and the save moves into its folder with it.",
+                 title, title);
+    } else {
+        snprintf(text, sizeof(text), "%s can't start: its data is read from its ROM at every start, and that failed. Add the "
+                 "game's ROM again.", title);
+    }
+    fprintf(stderr, "bwport: %s can't start: %s\n", title, why);
+#ifndef __ANDROID__
+    if (sRoot[0] != 0) {
+        snprintf(sNoteTitle, sizeof(sNoteTitle), "The game can't start");
+        snprintf(sNote, sizeof(sNote), "%s\n\n(%s)", text, why);
+        fprintf(stderr, "bwport: launcher: %s's data couldn't be read from its ROM: the launcher again\n", title);
+        PORT_SetLauncherWanted(1);
+        return;
+    }
+#endif
+    fflush(stdout);
+    fflush(stderr);
+    if (getenv("BWPORT_HIDDEN") == NULL) {    // (a hidden test run: no one to read it)
+#ifdef __ANDROID__
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "bwport", text, NULL);    // (the reason is in the log)
+#else
+        char box[sizeof(text) + 1400];
+        snprintf(box, sizeof(box), "%s\n\n(%s)", text, why);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "bwport", box, NULL);
+#endif
+    }
+#ifdef __ANDROID__
+    if (bwport_android_leave(0)) {    // started by the launcher: the library again (BwportActivity.leaveGame ends this process)
+        for (;;) {
+            SDL_Delay(1000);
+        }
+    }
+#endif
+    exit(1);    // (the host's exit: it ends the process, port_prefix.h)
+}
+
+// the launcher, as it comes up: the note PORT_GameDataRefused or the start left (NULL: none), once, and its title
+const char *PORT_LauncherTakeNote(const char **title) {
+    static char shown[sizeof(sNote)], shownTitle[sizeof(sNoteTitle)];
+
+    if (sNote[0] == 0) {
+        return NULL;
+    }
+    memcpy(shown, sNote, sizeof(shown));
+    memcpy(shownTitle, sNoteTitle, sizeof(shownTitle));
+    sNote[0] = 0;
+    if (title != NULL) {
+        *title = shownTitle;
+    }
+    return shown;
+}
+
+// the old layout's save (launcher_core.c, section 6): a note of its own, not "The game can't start" (the game may start fine)
+static void OldSaveNote(const char *text) {
+    snprintf(sNoteTitle, sizeof(sNoteTitle), "Your old save");
+    snprintf(sNote, sizeof(sNote), "%s", text);
+}
+
+#ifdef __ANDROID__
+// Android's launcher is its own activity (LauncherActivity, the app's main process): the game's process is started with its game
+// chosen (BWPORT_GAME) and never shows one; Games and a refused game go back to it through bwport_android_leave (iOS:
+// ios_launcher.m; the desktop: launcher_gui.cpp)
 void PORT_RunLauncher(void) {
     sWantLauncher = FALSE;
 }
@@ -279,10 +366,19 @@ static BOOL LauncherStart(void) {
     if (getenv("BWPORT_LCTEST") != NULL) {    // the core's test hook: its steps, then the exit
         int fails = LC_TestScript(getenv("BWPORT_LCTEST"));
         fprintf(stderr, "lctest: %d failed\n", fails);
-        _Exit(fails != 0);    // the host's: exit is MSL's here (port_prefix.h), which returns
+        _Exit(fails != 0);
     }
-    if (LC_IsFlat() && LC_Migrate(err, sizeof(err)) < 0) {
-        return FALSE;
+    if (LC_IsFlat() || LC_OldSaveWaits()) {
+        char name[1100];
+
+        // the migration, and the old layout's save.bin waiting for Black's ROM (launcher_core.c, LC_StartOld): the flat layout
+        // runs only Black on it; else the launcher comes up and says where the save is (Black's ROM added there carries it in)
+        if (LC_StartOld(FindRom(name, sizeof(name)), err, sizeof(err))) {
+            return FALSE;
+        }
+        if (err[0] != 0) {
+            OldSaveNote(err);
+        }
     }
     n = LC_Scan(found, LC_MAX_GAMES);
     g = LC_LastGame();
@@ -314,7 +410,9 @@ static BOOL LauncherStart(void) {
         if (rom != NULL) {
             LC_GameDir(g, gameDir, sizeof(gameDir));
             PORT_MKDIR(gameDir);
-            LC_ImportRom(rom, NULL, err, sizeof(err));
+            if (LC_ImportRom(rom, NULL, err, sizeof(err)) == 0 && err[0] != 0) {
+                OldSaveNote(err);    // (Black's ROM, its old save not carried in: LC_ReadyToPlay below keeps Black waiting)
+            }
         }
     }
 #ifndef __ANDROID__
@@ -338,6 +436,24 @@ static BOOL LauncherStart(void) {
     }
 #endif
 #endif
+    // Black while its old save waits and can't be carried in: not without it (LC_ReadyToPlay). The launcher says why; Android's
+    // LauncherActivity asked before Play (nativeReadyToPlay), so here it is the second line: the message, back to the library
+    if (LC_ReadyToPlay(g, err, sizeof(err)) != 0) {
+#ifdef __ANDROID__
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Your old save", err, NULL);
+        if (bwport_android_leave(0)) {
+            for (;;) {
+                SDL_Delay(1000);
+            }
+        }
+        _Exit(1);
+#else
+        fprintf(stderr, "bwport: launcher: %s waits for its old save: the launcher first\n", g->title);
+        OldSaveNote(err);
+        sWantLauncher = TRUE;
+        return TRUE;
+#endif
+    }
     return PORT_EnterGame(g);
 }
 
@@ -442,6 +558,7 @@ __attribute__((constructor)) static void PortStart(void) {
     if (!sWantLauncher) {
         PORT_ExtractRomIfMissing();    // (iOS: the launcher's game has its files; this is the flat layout's, BWPORT_DIR or a failed migration)
         GameFromHeader();
+        PORT_AssetSetRomDir(ROM_DIR);    // asset_load.c reads the game's data from the ROM extracted here (iOS: in Documents)
     }
     CARD_Enable(TRUE);
     PORT_RuntimeInit();

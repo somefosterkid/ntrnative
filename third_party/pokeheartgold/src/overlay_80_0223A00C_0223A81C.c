@@ -2,21 +2,10 @@
 
 #include "sprite.h"
 #include "unk_02009D48.h"
+#include "linear_interpolation_task.h"
+#include "overlay_01_unk_struct_ov5_021e5128.h"
 
 void Sprite_DeleteAndFreeResources(Sprite *gfxElem);
-typedef struct LinearInterpolationTaskFX32 {
-    fx32 currentValue;
-    fx32 startValue;
-    fx32 delta;
-    int currentStep;
-    int numSteps;
-} LinearInterpolationTaskFX32;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    Sprite *unk_04[4];
-    LinearInterpolationTaskFX32 unk_14[4];
-} UnkStruct_ov5_021E5128;
 
 void ov80_0223A81C(UnkStruct_ov5_021E5128 *param0);
 

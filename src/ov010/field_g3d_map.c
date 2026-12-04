@@ -94,6 +94,7 @@ void PortMapLoad_LogLoad5(unsigned frame, unsigned id, unsigned size, int calls,
                           unsigned long long t0);
 void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, unsigned id, int x, int z, int kind);
 void FieldPropSystem_PortLinkHeldProps(FieldChunk *chunk);
+BOOL FieldG3DMapper_PortIsRingChunk(FieldChunk *chunk);
 
 // The block a request is loading at once (FieldChunk_LoadFullSync below), the loader calls that load has made, the one
 // that set terrainLoadDone and the one that linked props: the DS's read makes the same calls, so a prop linked n calls
@@ -104,6 +105,9 @@ static u16 sPortSyncCall, sPortTerrainCall, sPortPropCall;
 // field_buildmodel.c's FieldPropSystem_LinkPropToChunk: TRUE when a prop of the block is to be drawn now and linked in
 // the DS's call (BWPORT_MAPLOAD_SYNC=1); it notes the call either way (SYNC=2, the A/B's control, links it now)
 BOOL FieldChunk_PortHoldsProps(FieldChunk *chunk) {
+    if (FieldG3DMapper_PortIsRingChunk(chunk)) {
+        return TRUE;   // a widescreen block of field_g3d_mapper.c's ring: its props are drawn, never linked
+    }
     if (chunk != sPortSyncChunk) {
         return FALSE;
     }

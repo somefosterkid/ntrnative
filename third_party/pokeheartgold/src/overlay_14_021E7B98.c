@@ -1,14 +1,13 @@
 #include "global.h"
+#include "overlay_14.h"
 #include "unk_0201956C.h"
 #include "overlay_14_unk_struct_ov14_boxapp.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
 #include "map_object.h"
 
-struct MapObject;
 
 struct ObjectEventGfxRenderDetailsEntry;
 
-typedef struct MapObject MapObject;
 
 BOOL ov14_021E7B04(UnkStruct_ov14_boxapp *app, BOOL hand);
 
@@ -45,7 +44,7 @@ void ov14_021E7BA4(void *arg0) {
     ov14_021F62E4(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys));
     ov14_021F62FC(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys));
     ov14_021F6314(arg0);
-    if (*(u32 *)((u8 *)(*(void **)arg0) + 8) == 0) {
+    if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 0) {
         sub_020195F4(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0, 0, 0x20, 7);
         ov14_021E7D8C(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0, 0xC);
     } else {
@@ -54,13 +53,13 @@ void ov14_021E7BA4(void *arg0) {
     }
     ov14_021E7D8C(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0xD, 0xD);
     v0 = ((void *)((UnkStruct_ov14_boxapp *)arg0)->sys);
-    if ((u32) * (u32 *)((u8 *)(*(void **)arg0) + 8) <= 1U) {
+    if ((u32)((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 <= 1U) {
         ov14_021E7D8C(((UnkStruct_ov14_boxsys *)v0)->unk_2F0, 1, 9);
     } else {
         ov14_021E81A8(((UnkStruct_ov14_boxsys *)v0)->unk_2F0, 1);
         ov14_021F63F0(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys));
     }
-    if (*(u32 *)((u8 *)(*(void **)arg0) + 8) == 3) {
+    if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 3) {
         sub_020195F4(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0x10, 6, 0x20, 9);
         sub_020196E8(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0x10, 0, 0x18);
         ov14_021E7D8C(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0, 0x10, 0x55);

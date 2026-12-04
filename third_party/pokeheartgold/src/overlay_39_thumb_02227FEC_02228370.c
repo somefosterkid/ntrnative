@@ -15,6 +15,7 @@
 #include "unk_0203A3B0.h"
 #include "vram_transfer_manager.h"
 #include "overlay_39_unk_struct_ov61_0222_c664.h"
+#include "gf_gfx_loader.h"
 
 s32 ov39_022285A8(void *);
 
@@ -74,7 +75,7 @@ struct ListMenuTemplate;
 
 struct Menu;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -86,7 +87,7 @@ struct String;
 
 struct StringList;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -163,11 +164,9 @@ struct SysTaskManager {
     SysTask *nextTask;
 };
 
-typedef struct MessageLoader MessageLoader;
 
-typedef struct StringTemplate StringTemplate;
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct {
     SysTask *unk_00;
@@ -338,12 +337,12 @@ typedef struct {
     int unk_14;
     int unk_18;
     int unk_1C;
-    StringTemplate *unk_20;
-    MessageLoader *unk_24;
-    MessageLoader *unk_28;
-    MessageLoader *unk_2C;
-    MessageLoader *unk_30;
-    MessageLoader *unk_34;
+    MessageFormat *unk_20;
+    MsgData *unk_24;
+    MsgData *unk_28;
+    MsgData *unk_2C;
+    MsgData *unk_30;
+    MsgData *unk_34;
     String *unk_38;
     String *unk_3C;
     String *unk_40;

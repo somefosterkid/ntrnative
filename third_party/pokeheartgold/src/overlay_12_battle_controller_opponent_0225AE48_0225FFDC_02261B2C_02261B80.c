@@ -3,6 +3,7 @@
 #include "battle/battler_sprite_context.h"
 #include "battle/battle.h"
 #include "battle/battle_message_structs.h"
+#include "overlay_07_battle_anim_battler_context.h"
 #include "overlay_07_battle_anim_system.h"
 
 struct UnkBallData;
@@ -292,36 +293,6 @@ enum BattleBackground {
     BACKGROUND_BATTLE_CASTLE,
     BACKGROUND_BATTLE_HALL,
 };
-
-typedef struct BattleBackgroundReference {
-    int narcID;
-    int tilesNarcMemberIdx;
-    int paletteNarcMemberIdx;
-    int tilemapNarcMemberIdx;
-    int paletteDestStart;
-    int paletteSrcSize;
-} BattleBackgroundReference;
-
-typedef struct BattleAnimBattlerContext {
-    SpriteSystem *spriteSystem;
-    BgConfig *bgConfig;
-    PaletteData *paletteData;
-    PokemonSpriteData *pokemonSpriteData[4];
-    u8 battlerTypes[4];
-    Pokepic *pokemonSprites[4];
-    u32 battleType;
-    u16 battlerSpecies[4];
-    u8 battlerGenders[4];
-    u8 battlerShinyFlags[4];
-    u8 battlerForms[4];
-    u32 battlerPersonalities[4];
-    u32 battlerMoveEffects[4];
-    int moveArcID;
-    BattleBackgroundReference battleBgRef;
-    SOUND_CHATOT *chatotCry;
-    u8 *bgTiles;
-    u16 *bgPaletteBuffer;
-} BattleAnimBattlerContext;
 
 enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_BATT_BG = 0,

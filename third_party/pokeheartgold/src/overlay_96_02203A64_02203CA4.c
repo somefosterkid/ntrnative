@@ -2,28 +2,29 @@
 
 #include "error_handling.h"
 #include "overlay_96_ov96_sprite_mgr.h"
+#include "overlay_96_ov96_pic_panel.h"
 
 
-void ov96_02203CA4(void *arg0, u32 arg1, s32 arg2);
+void ov96_02203CA4(Ov96PicPanel *arg0, u32 arg1, s32 arg2);
 
-void ov96_02203CA4(void *arg0, u32 arg1, s32 arg2) {
+void ov96_02203CA4(Ov96PicPanel *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 3U) {
         GF_AssertFail();
     }
-    ov96_021EB570(*(void **)((u8 *)(arg0 + (arg1 * 4)) + 0x54), arg2 + arg1);
+    ov96_021EB570(arg0->picObjs[arg1], arg2 + arg1);
 }
 
 
-int ov96_02203CC4(void *param_1, s32 param_2);
+int ov96_02203CC4(Ov96PicPanel *param_1, s32 param_2);
 
-int ov96_02203CC4(void *param_1, s32 param_2) {
-    return ov96_021EB57C(*(void **)(param_1 + param_2 * 4 + 0x54));
+int ov96_02203CC4(Ov96PicPanel *param_1, s32 param_2) {
+    return ov96_021EB57C(param_1->picObjs[param_2]);
 }
 
-void ov96_02203CD4(void *param_1);
+void ov96_02203CD4(Ov96PicPanel *param_1);
 
-void ov96_02203CD4(void *param_1) {
-    *(u8 *)(param_1 + 0x70) = 1;
-    *(u8 *)(param_1 + 0x71) = 0;
+void ov96_02203CD4(Ov96PicPanel *param_1) {
+    param_1->unk_6C[4] = 1;
+    param_1->unk_6C[5] = 0;
     return;
 }

@@ -25,8 +25,6 @@ struct BoxPokemon;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -34,14 +32,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -73,7 +63,6 @@ struct WorldExchangeTrainer;
 
 struct WorldExchangeTrainerError;
 
-
 typedef u16 charcode_t;
 
 enum TaskState {
@@ -83,9 +72,7 @@ enum TaskState {
 
 typedef struct Menu Menu;
 
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
 
 void ov73_021E844C(WifiBattleTowerAppState *appState, int exitMode, int unused);
 

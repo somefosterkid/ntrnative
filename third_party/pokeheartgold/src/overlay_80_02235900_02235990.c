@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "frontier/frontier.h"
+#include "overlay_80_wfcfacility_selector.h"
 #include "constants/heap.h"
 #include "bg_window.h"
 #include "pm_string.h"
@@ -25,11 +26,11 @@ BOOL ov80_022359D4(FrontierScriptContext *ctx);
 BOOL FrtCmd_202(FrontierScriptContext *ctx);
 
 s32 ov80_02235990(void ***arg0) {
-    void *v0;
+    WFCFacilitySelector *v0;
 
     v0 = Frontier_GetData(**arg0);
-    if ((u32) * (u8 *)((u8 *)v0 + 0x6F) >= 2U) {
-        *(u8 *)((u8 *)v0 + 0x6F) = 0U;
+    if ((u32)v0->msgsReceived >= 2U) {
+        v0->msgsReceived = 0U;
         return 1;
     }
     return 0;

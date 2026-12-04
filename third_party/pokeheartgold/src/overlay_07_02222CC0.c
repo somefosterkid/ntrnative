@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 
 #include "constants/heap.h"
 
@@ -15,8 +16,6 @@
 struct AccessoryShopItem;
 struct Menu;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 typedef struct Menu Menu;
 BOOL sub_02014C40(SpriteList *collection);
@@ -79,7 +78,7 @@ typedef struct AccessoryShopItemList {
     u16 unused;
     void *unk_130;
     AccessoryShopUpdateFunc updateFunc;
-    SpriteResourceCollection *spriteResCollections[ACCESSORY_SHOP_RES_IDX_COUNT];
+    GF_2DGfxResMan *spriteResCollections[ACCESSORY_SHOP_RES_IDX_COUNT];
     SpriteResource *spriteResources[ACCESSORY_SHOP_RES_IDX_COUNT];
     Sprite *sprites[ACCESSORY_SHOP_SPRITE_COUNT];
 } AccessoryShopItemList;

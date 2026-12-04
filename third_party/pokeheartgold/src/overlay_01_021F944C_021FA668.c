@@ -9,7 +9,6 @@
 #include "sys_task.h"
 #include "overlay_01_021FC4C4.h"
 
-struct MapObject;
 
 struct GF_2DGfxRawResMan;
 
@@ -21,7 +20,6 @@ struct UnkStruct_ov5_021ED0A4_t;
 
 struct UnkStruct_ov5_021ED110;
 
-typedef struct MapObject MapObject;
 
 
 typedef struct TextureResourceManager TextureResourceManager;

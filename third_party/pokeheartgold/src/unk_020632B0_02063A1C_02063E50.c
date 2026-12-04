@@ -18,7 +18,7 @@ void sub_02063E50(LocalMapObject *object) {
 
 s32 ov01_021F9344(LocalMapObject *);
 
-void ov01_021F95CC(const LocalMapObject *, Billboard **, int);
+void ov01_021F95CC(LocalMapObject *, Billboard **, int);
 
 s32 ov01_021FA40C(LocalMapObject *, Billboard *);
 

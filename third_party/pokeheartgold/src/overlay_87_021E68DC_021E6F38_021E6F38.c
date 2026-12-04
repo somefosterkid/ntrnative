@@ -11,6 +11,7 @@
 #include "overlay_manager.h"
 #include "message_printer.h"
 #include "yes_no_prompt.h"
+#include "msgdata.h"
 
 struct OverlayManager;
 
@@ -19,8 +20,6 @@ struct OverlayManagerTemplate;
 struct BgConfig;
 
 struct MessagePrinter;
-
-struct G2dRenderer;
 
 struct MessageLoader;
 
@@ -40,14 +39,6 @@ struct ScratchOffCardsAppSprite;
 
 struct ScratchOffCardsAppSpriteManager;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct String;
 
 struct StringTemplate;
@@ -66,13 +57,11 @@ struct YesNoPrompt;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-
 void FillWindowPixelBuffer(Window *window, u8 val);
 
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 
 typedef struct MessageLoader MessageLoader;
-
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
@@ -80,7 +69,6 @@ enum TaskState {
 };
 
 typedef struct StringTemplate StringTemplate;
-
 
 typedef u32 TextColor;
 
@@ -106,7 +94,7 @@ u8 ov87_021E6F38(ScratchOffCardApp *app, Window *window, int entryID, u32 xOffse
 
 struct MsgData;
 struct MessageFormat;
-void ReadMsgDataIntoString(struct MsgData *loader, u32 entryID, String *string);
+
 void StringExpandPlaceholders(struct MessageFormat *template, String *dst, String *fmtString);
 
 u8 ov87_021E6F38(ScratchOffCardApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 fontID) {

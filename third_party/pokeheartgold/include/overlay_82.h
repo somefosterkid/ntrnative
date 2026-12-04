@@ -12,7 +12,7 @@ struct BattleHallApp;
 
 s32 ov82_0223DF74(OverlayManager *arg0);
 
-void ov82_0223E070(u8 *arg0);
+void ov82_0223E070(struct BattleHallApp *arg0);
 
 void ov82_0223E8C4(struct BattleHallApp *arg0);
 

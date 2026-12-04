@@ -1,13 +1,14 @@
 #include "global.h"
+#include "frontier_graphics.h"
 
 #include "overworld_anim_manager.h"
+#include "sprite_system.h"
 #include "struct_defs/resdat_narc_structs.h"
 
 struct BattleFrontier;
 struct BgConfig;
 struct FrontierParticleSystem;
 struct G3DPipelineBuffers;
-struct ManagedSprite;
 struct MsgData;
 struct NARC;
 struct PaletteData;
@@ -27,12 +28,11 @@ struct UnkStruct_ov63_0222BCE8_t;
 struct UnkStruct_ov63_0222BE18_t;
 struct UnkStruct_ov63_0222BEC0_t;
 struct UnkStruct_ov63_0222D1C0_t;
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 struct UnkStruct_ov63_0222D848_t;
 typedef struct UnkStruct_ov63_0222BEC0_t UnkStruct_ov63_0222BEC0;
 typedef struct BattleFrontier BattleFrontier;
 typedef struct BgConfig BgConfig;
-typedef struct PaletteData PaletteData;
 typedef struct SysTask SysTask;
 typedef struct SysTaskManager SysTaskManager;
 typedef void (*SysTaskFunc)(SysTask *, void *);
@@ -59,13 +59,6 @@ struct SysTaskManager {
     SysTask *currentTask;
     SysTask *nextTask;
 };
-typedef struct ManagedSprite ManagedSprite;
-typedef struct SpriteSystem SpriteSystem;
-typedef struct SpriteManager SpriteManager;
-BOOL SpriteManager_UnloadCharObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadPlttObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadCellObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadAnimObjById(SpriteManager *spriteMan, int resourceID);
 typedef struct UnkStruct_ov63_0222BCE8_t UnkStruct_ov63_0222BCE8;
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 typedef struct UnkStruct_ov63_0222AE60_t UnkStruct_ov63_0222AE60;
@@ -93,90 +86,10 @@ typedef struct {
     s16 unk_02;
 } UnkStruct_ov63_0222D160;
 typedef struct UnkStruct_ov63_0222D1C0_t UnkStruct_ov63_0222D1C0;
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 typedef struct FrontierParticleSystem FrontierParticleSystem;
-typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
-typedef struct {
-    ManagedSprite *unk_00[8];
-    u16 unk_20[8];
-    u32 unk_30;
-    u16 unk_34[8];
-} UnkStruct_ov104_0223D3B0_1;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-typedef struct FrontierGraphics {
-    BgConfig *bgConfig;
-    PaletteData *plttData;
-    BattleFrontier *frontier;
-    G3DPipelineBuffers *g3dPipeline;
-    FrontierParticleSystem *particleSys;
-    UnkStruct_ov63_0222BE18 *unk_14;
-    UnkStruct_ov63_0222BCE8 *unk_18;
-    UnkStruct_ov63_0222D160 unk_1C;
-    UnkStruct_ov63_0222CD2C *unk_20;
-    UnkStruct_ov63_0222D1C0 *unk_24;
-    UnkStruct_ov63_0222D1C0 *unk_28;
-    UnkStruct_ov63_0222D848 *unk_2C;
-    UnkStruct_ov63_0222D77C *unk_30;
-    SpriteSystem *spriteSystem;
-    SpriteManager *spriteMan;
-    UnkStruct_ov104_0223D3B0_1 unk_3C;
-    ManagedSprite *unk_80[4];
-    void *unk_90;
-    SysTask *unk_94;
-    SysTask *unk_98;
-    SysTask *unk_9C;
-    SysTask *dummyExecuteOnVBlank;
-    UnkStruct_ov104_0223319C unk_A4;
-    UnkStruct_ov104_022331E8 unk_B0;
-    u16 unk_BC;
-    u16 unk_BE;
-    u8 unk_C0;
-    u8 sceneID;
-    u8 unk_C2;
-    u8 pad_C3[1];
-} FrontierGraphics;
-typedef struct Sprite Sprite;
-typedef struct SpriteResourcesHeader SpriteResourcesHeader;
 typedef struct SpriteResourcesHeaderList SpriteResourcesHeaderList;
-struct ManagedSprite {
-    Sprite *sprite;
-    SpriteResourcesHeader *resourceHeader;
-    SpriteResourcesHeaderList *resourceHeaderList;
-    BOOL vramTransfer;
-};
-typedef struct ManagedSpriteTemplate {
-    s16 x;
-    s16 y;
-    s16 z;
-    u16 animIdx;
-    int priority;
-    int plttIdx;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    int resources[GF_GFX_RES_TYPE_MAX];
-    int bgPriority;
-    BOOL vramTransfer;
-} ManagedSpriteTemplate;
-ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const ManagedSpriteTemplate *template);
-void ManagedSprite_TickFrame(ManagedSprite *managedSprite);
 extern const ManagedSpriteTemplate ov80_0223BD4C;
 typedef struct UnkStruct_ov101_021D13C8_t UnkStruct_ov101_021D13C8;
 typedef enum {
@@ -254,7 +167,6 @@ typedef struct Window {
     u16 colorMode : 1;
     void *pixels;
 } Window;
-typedef struct NARC NARC;
 typedef struct MsgData MsgData;
 typedef struct MessageFormat MessageFormat;
 typedef struct {
@@ -412,11 +324,10 @@ typedef struct {
     UnkStruct_ov101_021D4F58 *unk_2C;
 } UnkStruct_ov101_021D5388;
 extern int (*const *const Unk_ov101_021D8774[13])(UnkStruct_ov101_021D4764 *);
-void Sprite_DeleteAndFreeResources(UnkStruct_ov101_021D5388 *param0);
 
 void ov80_0222F3CC(FrontierGraphics *graphics);
 ManagedSprite *ov80_0222F3FC(FrontierGraphics *graphics, int x, int y);
-void ov80_0222F440(OverworldAnimManager *param0, void *param1);
+void ov80_0222F440(FrontierGraphics *graphics, ManagedSprite *sprite);
 
 void ov80_0222F3CC(FrontierGraphics *graphics) {
     SpriteManager_UnloadCharObjById(graphics->spriteMan, 2009);
@@ -433,7 +344,7 @@ ManagedSprite *ov80_0222F3FC(FrontierGraphics *graphics, int x, int y) {
 
     template.x = x;
     template.y = y;
-    template.priority = 300;
+    template.drawPriority = 300;
 
     sprite = SpriteSystem_NewSprite(graphics->spriteSystem, graphics->spriteMan, &template);
     ManagedSprite_TickFrame(sprite);
@@ -441,7 +352,6 @@ ManagedSprite *ov80_0222F3FC(FrontierGraphics *graphics, int x, int y) {
     return sprite;
 }
 
-void ov80_0222F440(OverworldAnimManager *param0, void *param1) {
-    UnkStruct_ov101_021D5388 *v0 = param1;
-    Sprite_DeleteAndFreeResources(v0);
+void ov80_0222F440(FrontierGraphics *graphics, ManagedSprite *sprite) {
+    Sprite_DeleteAndFreeResources(sprite);
 }

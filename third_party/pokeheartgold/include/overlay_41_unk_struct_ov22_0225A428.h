@@ -9,7 +9,7 @@
 struct BgConfig;
 struct Window;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteResource;
 struct Sprite;
 struct String;
@@ -25,7 +25,7 @@ typedef struct UnkStruct_ov22_0225A428 {
     UnkStruct_ov22_022597BC unk_00;
     struct Window *unk_2C;
     struct SpriteList *unk_30;
-    struct SpriteResourceCollection **unk_34;
+    struct GF_2DGfxResMan **unk_34;
     UnkStruct_ov22_0225A914 unk_38;
     UnkStruct_ov22_0225AB54 unk_A0;
     struct Window *unk_134;

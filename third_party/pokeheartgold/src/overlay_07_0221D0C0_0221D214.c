@@ -8,6 +8,8 @@
 #include "sprite.h"
 #include "sprite_system.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
+#include "overlay_07.h"
 
 struct BattleAnimContext;
 
@@ -33,13 +35,12 @@ typedef struct SpriteTrackingTask SpriteTrackingTask;
 
 typedef struct BgTrackingTask BgTrackingTask;
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0205C22C.h"
+#include "unk_0205C924.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 
@@ -57,8 +59,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -91,10 +91,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -115,20 +111,11 @@ struct UndergroundTopScreenContext_t;
 
 struct UnionRoomManager;
 
-struct UnkStruct_0205C22C_t;
-
-struct UnkStruct_0205C95C_t;
-
 struct UnkStruct_ov56_02256468_t;
 
 struct UnkStruct_ov5_021EB0E0;
 
 struct WiFiList;
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
-typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
-
 
 typedef u16 charcode_t;
 
@@ -148,22 +135,6 @@ enum UnionRoomPendingConnection {
 typedef void (*UnionRoomTask)(UnionRoomManager *);
 
 void sub_0205B3CC(UnkStruct_0205C95C *param0);
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 padding_0A[2];
-    u32 unk_0C;
-    OverworldAnimManager *unk_10;
-    OverworldAnimManager *unk_14;
-} UnkStruct_0205C680;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -772,38 +743,9 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-struct UnkStruct_0205C22C_t {
-    UnionRoomManager *unionRoomMan;
-    SysTask *unk_04;
-    PlayerAvatar *playerAvatar;
-    UnkStruct_0205C680 unk_0C[50 + 1];
-    FieldSystem *fieldSystem;
-    SavePalPad *unk_474;
-    UnkStruct_0205C95C *unk_478;
-    int unk_47C;
-    int unk_480;
-};
-
-typedef struct {
-    String *unk_00;
-    String *unk_04;
-    String *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    MailMessage unk_14;
-} UnkStruct_0205C924;
-
-struct UnkStruct_0205C95C_t {
-    UnkStruct_0205C924 unk_00[30];
-    int unk_348;
-    int unk_34C;
-};
-
 typedef struct JournalEntry JournalEntry;
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -870,9 +812,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 void sub_0205AD3C(UnkStruct_0205C22C *param0);
 

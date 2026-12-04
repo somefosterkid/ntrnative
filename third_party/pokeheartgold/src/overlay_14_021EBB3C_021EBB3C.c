@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 
 #include "constants/heap.h"
 
@@ -51,16 +52,16 @@ int ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
         ov14_021F43F4(((void *)arg0->sys), 0);
         ov14_021F3488(arg0, 1, 1);
     }
-    if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) != 3) {
+    if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) != 3) {
         ov14_021F3F6C(arg0);
     }
-    if (((u32)((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) - 2)) <= 1U) {
+    if (((u32)((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) - 2)) <= 1U) {
         ov14_021E87F4(arg0);
         ov14_021E82FC(arg0->sys->unk_2F0);
     }
     temp_r0 = arg0->unk_1C;
     if (temp_r0 == 0) {
-        if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 3) {
+        if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
             ov14_021F5FBC(arg0, 0);
             if (((u32)(arg0->unk21)) < 0x1EU) {
                 ov14_021F3488(arg0, 0x81, 1);
@@ -96,18 +97,18 @@ int ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
         temp_r2_2 = arg0->unk21;
         temp_r0_2 = *((void **)arg0);
         if (((u32)temp_r2_2) >= 0x1EU) {
-            if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 3) {
+            if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
                 ov14_021F6AC0(arg0, 7, temp_r2_2 - 0x1E);
             } else {
                 ov14_021F6AC0(arg0, 5, 0xA);
             }
-        } else if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 3) {
+        } else if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
             GridInputHandler_SetNextInput(arg0->sys->unk_2C, (s32)temp_r2_2);
             DpadMenuBox_GetPosition(GridInputHandler_GetDpadBox(arg0->sys->unk_2C, (s32)(arg0->unk21)), &sp0[1], &sp0[0]);
             ManagedSprite_SetPositionXY(arg0->sys->sprites[9], (s16)(sp0[1]), (s16)(sp0[0]));
         }
         ov14_021F2A18(((void *)arg0->sys), 9, 0);
-        if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) == 3) {
+        if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) == 3) {
             if (var_r4_2 == 0) {
                 arg0->sys->unk_88C8 = (u16)(arg0->unk_1C);
                 temp_r0_3 = arg0->sys;
@@ -139,7 +140,7 @@ int ov14_021EBB3C(UnkStruct_ov14_boxapp *arg0) {
         }
     }
     ov14_021E7588(arg0, arg0->unk21);
-    if ((*((s32 *)(((u8 *)(*((void **)arg0))) + 8))) != 3) {
+    if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8) != 3) {
         ov14_021E8874(((void *)arg0->sys));
     } else if ((arg0->unk_1C) != 0) {
         ov14_021E892C(arg0->sys->unk_2F0);

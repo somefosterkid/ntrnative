@@ -50,18 +50,9 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
-typedef struct GF_2DGfxRawResObj {
-    int id;
-    void *data;
-} GF_2DGfxRawResObj;
 
-typedef struct GF_2DGfxRawResMan {
-    GF_2DGfxRawResObj *resources;
-    int capacity;
-    int count;
-} GF_2DGfxRawResMan;
 
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
@@ -112,12 +103,6 @@ typedef struct BgConfig {
     Background bgs[8];
 } BgConfig;
 
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -288,13 +273,8 @@ struct SpriteList {
     BOOL active;
 };
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
-SpriteResourceCollection *Create2DGfxResObjMan(int capacity, GfGfxResType type, enum HeapID heapID);
+GF_2DGfxResMan *Create2DGfxResObjMan(int capacity, GfGfxResType type, enum HeapID heapID);
 
 SpriteList *G2dRenderer_Init(int maxElements, G2dRenderer *g2dRenderer, enum HeapID heapID);
 

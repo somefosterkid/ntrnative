@@ -8,8 +8,8 @@
 #include "pokepic.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "overlay_07.h"
 
-BOOL ov07_0221FB78(BattleAnimSystem *system, int battlerRole);
 
 s32 ov07_02231E08(BattleAnimSystem *system, s32 spriteAlpha, s32 bgAlpha);
 

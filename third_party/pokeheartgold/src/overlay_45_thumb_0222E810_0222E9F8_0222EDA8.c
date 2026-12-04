@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_45.h"
 
 #include "error_handling.h"
 #include "overlay_45_unk_struct_ov66_022336_c4.h"
@@ -80,11 +81,9 @@ void ov45_0222EEB8(void) {
 
 BOOL ov45_0222F74C(PPW_LOBBY_RESULT param0);
 
-PPW_LOBBY_RESULT ov45_0223247C(s32, u32, s32, s32);
+PPW_LOBBY_RESULT ov45_0223247C(s32, u32, const void *, s32);
 
-void ov45_0222EEF0(u32 arg0, s32 arg1, s32 arg2);
-
-void ov45_0222EEF0(u32 arg0, s32 arg1, s32 arg2) {
+void ov45_0222EEF0(u32 arg0, const void *arg1, s32 arg2) {
     if (_022577C0 == NULL) {
         GF_AssertFail();
     }
@@ -120,9 +119,7 @@ void ov45_0222EF4C(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
 
 s32 ov45_0222F7B0(s32);
 
-void ov45_0222EFAC(u32 arg0, s32 arg1, s32 arg2);
-
-void ov45_0222EFAC(u32 arg0, s32 arg1, s32 arg2) {
+void ov45_0222EFAC(u32 arg0, const void *arg1, s32 arg2) {
     if (_022577C0 == NULL) {
         GF_AssertFail();
     }

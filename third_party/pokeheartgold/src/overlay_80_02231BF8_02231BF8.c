@@ -83,8 +83,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -729,7 +727,6 @@ struct FieldTask {
     FieldSystem *fieldSys;
     int *dummy1C;
 };
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

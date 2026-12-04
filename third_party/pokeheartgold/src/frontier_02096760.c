@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sprite.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -100,8 +101,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -134,22 +133,6 @@ typedef struct {
     u8 unk_12;
     u8 unk_13;
 } UnkStruct_ov63_0222CE44;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
 typedef struct {
     u16 unk_00;
     u8 unk_02;
@@ -928,7 +911,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

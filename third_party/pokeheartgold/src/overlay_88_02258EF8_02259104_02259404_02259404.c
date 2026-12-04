@@ -71,7 +71,7 @@ s32 ov88_02259560(void *, void *, s32, s32 *, void *);
 
 s32 ov88_022595DC(void *);
 
-s32 ov88_022595E4(void *);
+BOOL ov88_022595E4(void *);
 
 extern s32 ov88_02259910;
 

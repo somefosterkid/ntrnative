@@ -28,7 +28,7 @@ s32 ov73_021E795C(void);
 void ov73_021EA25C(SaveData *arg0);
 void *ov73_021E7960(SAV_FRIEND_GRP *);
 void *ov73_021EA268(SaveData *arg0, enum HeapID arg1, u32 arg2);
-s32 ov73_021E79F4(s32, s32, SAV_FRIEND_GRP *, const void **);
+void ov73_021E79F4(int, int, SAV_FRIEND_GRP *, const void **);
 void ov73_021EA290(void *arg0);
 s32 sub_0202B994(void);
 void ov73_021EA2A8(SaveData *arg0);

@@ -9,6 +9,7 @@ ELF reader and the ROM search with a mask.
 import os
 import struct
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hg_assets as H  # noqa: E402
@@ -85,6 +86,13 @@ def tests():
     ok &= check("C: const dropped from a table's other declarations",
                 'extern u8 sOther[4];' in H.unconst_decls(C, 'sOther') and
                 'const u8 sOther[4] = {' in H.unconst_decls(C, 'sOther'))
+    with tempfile.TemporaryDirectory() as d:
+        hp = os.path.join(d, 'x.h')
+        open(hp, 'w').write('extern const s8 gMods[25][5];\n')
+        with H.unconst_headers(d, ['gMods'], ['x.h', 'missing.h']):
+            inside = open(hp).read()
+        ok &= check("C: the build's header loses the const for the blanked compile only, restored after",
+                    inside == 'extern s8 gMods[25][5];\n' and open(hp).read() == 'extern const s8 gMods[25][5];\n')
     reg = H.c_register('src/x.c', ['sTable'], 'hgasset_register_')
     ok &= check("C: the constructor registers each table for both games, its name unique",
                 'hgasset_register_src_x_c_1(void)' in reg and reg.count('PORT_AssetAdd(') == 3)

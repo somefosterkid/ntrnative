@@ -14,7 +14,6 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_NORMAL,
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 void Sprite_SetAnimationFrame(Sprite *sprite, u16 frame);
 void Sprite_SetDrawPriority(Sprite *sprite, u32 priority);
 Sprite *ov74_0222B0C8(MysteryGiftAnimationManager *animMan, int vramType);

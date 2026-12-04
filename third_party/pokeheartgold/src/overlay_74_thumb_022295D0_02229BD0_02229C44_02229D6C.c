@@ -25,8 +25,6 @@ struct ListMenuCursor;
 
 struct DWCstInetControl;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct MsgData;
@@ -50,14 +48,6 @@ struct PGT;
 struct Pokemon;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -729,9 +719,9 @@ int ov74_02229D6C(MysteryGiftAppData *param0) {
 
 extern UnkStruct_ov97_0223F1A4 *ov74_0223D0A4;
 
-void ov74_02229DA0(s32 arg0);
+void ov74_02229DA0(int arg0, int arg1, void *arg2, void *arg3);
 
-void ov74_02229DA0(s32 arg0) {
+void ov74_02229DA0(int arg0, int arg1, void *arg2, void *arg3) {
     if (ov74_0223D0A4->unk_27 == arg0) {
         ov74_0223D0A4->unk_3C0 = 1;
     }

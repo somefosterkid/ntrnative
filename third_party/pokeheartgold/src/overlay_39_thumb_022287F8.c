@@ -60,7 +60,7 @@ struct Signpost;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteResourcesHeader;
 struct String;
 struct StringList;
@@ -795,7 +795,7 @@ struct SpriteList {
     BOOL active;
 };
 typedef struct SpriteResource SpriteResource;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -825,7 +825,6 @@ typedef struct Location {
     int faceDirection;
 } Location;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -936,7 +935,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;

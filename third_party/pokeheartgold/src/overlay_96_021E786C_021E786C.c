@@ -2,6 +2,8 @@
 
 #include "pokeathlon/pokeathlon.h"
 
+#include "overlay_96.h"
+
 void ov96_021E786C(PokeathlonCourseData *param_1, u8 *param_2);
 
 void ov96_021E786C(PokeathlonCourseData *param_1, u8 *param_2) {
@@ -61,7 +63,6 @@ void ov96_021E786C(PokeathlonCourseData *param_1, u8 *param_2) {
     return;
 }
 
-void ov96_021E7C04(u32 param_1, u32 *param_2, u8 *param_3);
 
 void ov96_021E7C94(PokeathlonCourseData *param_1, u16 *param_2, u16 *param_3);
 
@@ -110,7 +111,7 @@ void ov96_021E7938(PokeathlonCourseData *param_1, Pokeathlon_RecordsSolo *param_
             sub[k + 1] = (pp[k].unk_2 << 10) + pp[k].species;
             k++;
         } while (k < 3);
-        ov96_021E7C04(bVar1, (u32 *)sub, (u8 *)buf);
+        ov96_021E7C04(bVar1, (UnkStruct_ov96_021E7C04 *)sub, (UnkStruct_ov96_021E7C04_List *)buf);
         ov96_021E7C94(param_1, &e->entries[0].unk_0, buf[0]);
         i++;
     } while (i < 3);

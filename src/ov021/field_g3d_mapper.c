@@ -46,6 +46,556 @@ const FieldChunkVTable FIELD_CHUNK_VTABLES[5] = {
 // The terrain animations of the next mapper that FieldG3DMapper_CreateTerrainAnimator makes
 FieldTerrainAnimatorSetup GND_ANIME_WK = {0, 0, 0, 0x45, 0, 0x46, 0};
 
+#ifdef SDK_PORT
+// bw-port, widescreen (docs/widescreen.md, "Gen 5's wide ring"): with the top screen wider than the DS's, the blocks of
+// the 3x3 around the player's block that the game's 2x2 window does not hold are drawn too, so the wide sides show the
+// map that is there (the 2x2 ends 16 tiles from the player at its flip, and a tilted camera, Aspertia's lookout, sees
+// past it at any width). They are the port's own blocks and are only drawn: chunks outside chunkHandles (what the
+// terrain queries, the prop searches, map_load.c's holds and the draw split walk), loaded by the map-entry path
+// (FieldChunk_LoadFullSync), with no terrain animation slot (their SRT animations stand still), and props that are
+// drawn but never get a holder (field_g3d_map.c's FieldChunk_PortHoldsProps), so the logic sees what it sees on the DS.
+// The ring keeps all of the 3x3 loaded, the 2x2's blocks too, and draws the blocks the game's handles do not hold
+// loaded: a block the 2x2 lets go, or one it is still streaming (BWPORT_MAPLOAD_SYNC=0), is drawn from the ring in the
+// same frame. So it loads only the blocks that enter the 3x3 (32 tiles or more from the player, out of view up to
+// 32:9), one a frame, the nearest first, none in a frame the 2x2 loads in (map entry: all at once, the screen black).
+// Not RD blocks (the resort's, which read its state); a WRAP window's places past the matrix's edge as the game places
+// them (the other side's blocks); only with the map's shared textures. Their memory is a heap of their own
+// (GFL_HeapPortID, made at the game's start only with Widescreen on) on a host block map_load.c keeps for the process,
+// made the first time a block is wanted and deleted with the map, so the game's heaps keep their sizes. Drawn last in
+// the frame (fieldmap.c), so a frame that fills the DS's polygon RAM loses these first. BWPORT_WIDE_RING=0: off.
+#include "nitro/fs.h"
+void FieldChunkLocator_SetChunkID(FieldChunkLocator *locator, u32 chunkId);
+u32 FieldChunkLocator_GetChunkID(FieldChunkLocator *locator);
+void FieldChunkLocator_SetPos(FieldChunkLocator *locator, fx32 x, fx32 y, fx32 z);
+void FieldChunkLocator_GetPos(FieldChunkLocator *locator, VecFx32 *position);
+int PortMapLoad_WideRing(void);
+int PortMapLoad_RingLoads(void);
+void *PortMapLoad_RingMemory(u32 *size);
+void PortMapLoad_RingCover(int covers);
+unsigned long long PortMapLoad_Clock(void);
+void PortMapLoad_LogRing(unsigned frame, unsigned id, int x, int z, unsigned kind, unsigned size,
+                         unsigned long long t0);
+void PortMapLoad_LogRingHeap(unsigned size, unsigned left, unsigned blockSize, int made);
+void PortMapLoad_LogRingMap(unsigned type, unsigned dx, unsigned dz, int sharedTex, unsigned w, unsigned h,
+                            int covers);
+void PortMapLoad_LogRingFrame(unsigned frame, int loads, int waiting, unsigned long long t0);
+void PortMapLoad_LogRingDraw(int drawn, unsigned long long t0);
+int PortMapLoad_CheckOn(void);
+void PortMapLoad_LogRingTwice(unsigned frame, unsigned id, int x, int z);
+void PortMapLoad_LogRingCheck(int drawn, int twice, int moved, int streams);
+int PortMapLoad_RingDraws(void);
+int PortMapLoad_RingRestore(void);
+BOOL GFL_HeapPortID(HeapID *heapId);
+BOOL GFL_HeapAddRoot(void *memory, u32 size, HeapID heapId);
+
+// The 3x3
+#define PORT_RING_BLOCKS 9
+// The places the game's handles drew in a frame that the double-draw check keeps (4 for a 2x2 window)
+#define PORT_RING_GAME_DRAWN 16
+// A block's allocations (FieldChunk_Create's 5, FieldChunk_BindArc's ArcTool), each with room for GFL's header, the
+// ExpHeap's and the host's alignment
+#define PORT_RING_BLOCK_ALLOCS 6
+#define PORT_RING_ALLOC_SLACK 0x80
+
+static struct {
+    FieldG3DMapper *mapper;   // the map's (func_ov021_0218cee4), NULL between maps
+    FieldChunkConfig config;  // its chunk setup
+    void *memory;             // the ring's heap, NULL until a block is wanted
+    BOOL failed;              // no heap for it: none until the next map
+    u32 game;                 // the game's handles at the last update (IDs, places): a change is a load of the 2x2's
+    FieldChunkHandle blocks[PORT_RING_BLOCKS];   // the locator: the block placed, or none
+    BOOL moved;               // BWPORT_MAPLOAD_CHECK: the 2x2 moved since the last draw
+    int gameDrawnCount;       // and the places the game's handles drew in this field frame, in pass 0 and pass 1 (the
+                              // double-draw check; emptied at pass 0)
+    VecFx32 gameDrawn[PORT_RING_GAME_DRAWN];
+} sPortRing;
+
+// field_g3d_map.c's FieldChunk_PortHoldsProps: TRUE for a ring block, whose props are only drawn
+BOOL FieldG3DMapper_PortIsRingChunk(FieldChunk *chunk) {
+    int i;
+
+    if (sPortRing.memory == NULL) {
+        return FALSE;
+    }
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        if (sPortRing.blocks[i].chunk == chunk) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// The map's window is one the ring works with: 2x2, around the player (or wrapping), the map's textures shared
+static BOOL PortRing_Works(FieldG3DMapper *mapper) {
+    return mapper->mapTextures != NULL && mapper->chunkLoadDiameterX == 2 && mapper->chunkLoadDiameterZ == 2 &&
+           (mapper->locatorGenType == 1 ||
+            mapper->locatorGenType == 2);
+}
+
+// What a block takes of the heap at most
+static u32 PortRing_BlockSize(const FieldChunkConfig *config) {
+    return sizeof(FieldChunk) + config->propCapacity1 * sizeof(FieldPropInstance) + config->bufferSize +
+           2 * GFL_G3DResGetAllocSize() + sizeof(FSFile) + 8 + PORT_RING_BLOCK_ALLOCS * PORT_RING_ALLOC_SLACK;
+}
+
+static void PortRing_FreeBlocks(int count) {
+    HeapID heapId;
+    int i;
+
+    for (i = 0; i < count; i++) {
+        FieldChunk *chunk = sPortRing.blocks[i].chunk;
+
+        func_ov010_021693cc(chunk);
+        func_ov010_021693bc(chunk);
+        FieldChunk_UnbindArc(chunk);
+        FieldChunk_Free(chunk);
+        sPortRing.blocks[i].chunk = NULL;
+        FieldChunkLocator_Disable(&sPortRing.blocks[i].locator);
+    }
+    GFL_HeapPortID(&heapId);
+    GFL_HeapDelete(heapId);
+    sPortRing.memory = NULL;   // (map_load.c keeps the host block for the next map)
+}
+
+static BOOL PortRing_Create(FieldG3DMapper *mapper) {
+    HeapID heapId;
+    FieldChunkConfig config = sPortRing.config;
+    u32 blockSize = PortRing_BlockSize(&config);
+    u32 size = PORT_RING_BLOCKS * blockSize + 0x400;   // and the heap's own header
+    u32 need = blockSize;
+    int made = 0;
+    int i;
+
+    sPortRing.failed = TRUE;
+    if (!GFL_HeapPortID(&heapId)) {
+        return FALSE;   // no heap slot: Widescreen was off when the game started
+    }
+    sPortRing.memory = PortMapLoad_RingMemory(&size);
+    if (sPortRing.memory == NULL || !GFL_HeapAddRoot(sPortRing.memory, size, heapId)) {
+        sPortRing.memory = NULL;
+        PortMapLoad_LogRingHeap(size, 0, blockSize, 0);
+        PortMapLoad_RingCover(FALSE);
+        return FALSE;
+    }
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        FieldChunkHandle *block = &sPortRing.blocks[i];
+        u32 left = GFL_HeapGetFreeSize(heapId);
+
+        if (left < need) {
+            break;   // short: no ring on this map rather than a block made of failed allocations
+        }
+        FieldChunkLocator_Disable(&block->locator);
+        block->context.srtAnimatorState = NULL;
+        block->context.propSystem = mapper->propSystem;
+        block->context.wfbc = mapper->wfbc;
+        block->context.chunkIndex = mapper->chunkCapacity + i;
+        block->context.heapId = heapId;
+        config.context = &block->context;
+        block->chunk = FieldChunk_Create(&config, heapId);
+        FieldChunk_BindArc(block->chunk, mapper->chunkArcId, heapId);
+        func_ov010_021693b4(block->chunk, mapper->mapTextures);
+        func_ov010_021693c4(block->chunk, FieldPropSystem_GetResBank(mapper->propSystem));
+        made++;
+        if (i == 0) {
+            need = left - GFL_HeapGetFreeSize(heapId);   // what a block takes here: the others take the same
+        }
+    }
+    PortMapLoad_LogRingHeap(size, GFL_HeapGetFreeSize(heapId), need, made);
+    if (made < PORT_RING_BLOCKS) {
+        PortRing_FreeBlocks(made);
+        PortMapLoad_RingCover(FALSE);
+        return FALSE;
+    }
+    sPortRing.failed = FALSE;
+    return TRUE;
+}
+
+// A map's end (func_ov021_0218d05c, pokebw2's FieldG3DMapper_FreeMap: the field closes, for a map change, a battle or
+// a menu; and PortRing_SetMap): the blocks freed, and the cap back to 2.13 (map_load.c: from the next dark frames,
+// which the field's close has), so a battle or a menu started from a covered map is as wide as without the ring. The
+// next map's SetMap asks for its own cap
+static void PortRing_Free(void) {
+    if (sPortRing.memory != NULL) {
+        PortRing_FreeBlocks(PORT_RING_BLOCKS);
+    }
+    sPortRing.mapper = NULL;
+    sPortRing.failed = FALSE;
+    PortMapLoad_RingCover(FALSE);
+    PortMapLoad_LogRingCheck(-1, 0, 0, 0);   // BWPORT_MAPLOAD_CHECK: the tally at a map's end
+}
+
+// func_ov021_0218cee4 (pokebw2's FieldG3DMapper_CreateMap): the new map's ring, empty. It covers the map (map_load.c: the picture may then be wider
+// than 2.13) when the ring works with its window and can add blocks beside the 2x2: a matrix wider than 2 blocks, or
+// a wrapping one
+static void PortRing_SetMap(FieldG3DMapper *mapper, const FieldChunkConfig *config) {
+    HeapID heapId;
+    BOOL covers;
+
+    PortRing_Free();
+    sPortRing.mapper = mapper;
+    sPortRing.config = *config;
+    sPortRing.config.context = NULL;
+    sPortRing.game = 0;
+    covers = PortRing_Works(mapper) && GFL_HeapPortID(&heapId) &&
+             (mapper->matrixWidth > 2 || mapper->locatorGenType == 2);
+    PortMapLoad_RingCover(covers);
+    PortMapLoad_LogRingMap(mapper->locatorGenType, mapper->chunkLoadDiameterX, mapper->chunkLoadDiameterZ,
+                           mapper->mapTextures != NULL, mapper->matrixWidth, mapper->matrixHeight, covers);
+}
+
+// The game's handle holding the block at x, z (its ID there), or NULL
+static FieldChunk *PortRing_GameChunk(FieldG3DMapper *mapper, u32 chunkId, fx32 x, fx32 z) {
+    VecFx32 pos;
+    int i;
+
+    for (i = 0; i < mapper->chunkCapacity; i++) {
+        if (FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator) &&
+            FieldChunkLocator_GetChunkID(&mapper->chunkHandles[i].locator) == chunkId) {
+            FieldChunk_GetWorldPos(mapper->chunkHandles[i].chunk, &pos);
+            if (pos.x == x && pos.z == z) {
+                return mapper->chunkHandles[i].chunk;
+            }
+        }
+    }
+    return NULL;
+}
+
+// TRUE when the chunk is loaded and drawn (FieldChunk_RenderMap's test, its load done)
+static BOOL PortRing_Loaded(FieldChunk *chunk) {
+    return chunk != NULL && chunk->loader.state == 0 && FieldChunk_IsActive(chunk) && chunk->model->resMdl != NULL;
+}
+
+// TRUE when a ring block draws the block at x, z (the game's handles do not draw it): FieldG3DMapper_PortDrawRing's test,
+// and the view check's (PortG3DMapper_CheckView)
+static BOOL PortRing_Draws(FieldG3DMapper *mapper, FieldChunkHandle *block) {
+    VecFx32 pos;
+
+    if (!FieldChunkLocator_IsActive(&block->locator) || !PortRing_Loaded(block->chunk)) {
+        return FALSE;
+    }
+    FieldChunk_GetWorldPos(block->chunk, &pos);
+    return !PortRing_Loaded(PortRing_GameChunk(mapper, FieldChunkLocator_GetChunkID(&block->locator), pos.x, pos.z));
+}
+
+static BOOL PortRing_DrawsAt(FieldG3DMapper *mapper, u32 chunkId, fx32 x, fx32 z) {
+    VecFx32 pos;
+    int i;
+
+    if (sPortRing.mapper != mapper || sPortRing.memory == NULL || !PortMapLoad_WideRing()) {
+        return FALSE;
+    }
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        FieldChunkHandle *block = &sPortRing.blocks[i];
+
+        if (FieldChunkLocator_IsActive(&block->locator) && FieldChunkLocator_GetChunkID(&block->locator) == chunkId) {
+            FieldChunk_GetWorldPos(block->chunk, &pos);
+            if (pos.x == x && pos.z == z) {
+                return PortRing_Draws(mapper, block);
+            }
+        }
+    }
+    return FALSE;
+}
+
+// After the game's window moved (func_ov021_0218cb34; func_ov021_0218ca78 at map entry: sync): the 3x3 around
+// the player's block, the ring's blocks still in it kept, the others dropped, the new ones loaded: at map entry all,
+// else one a frame, the ones the game does not hold first, then the nearest, and none in a frame the game's 2x2 loads.
+// None while the picture is 256 wide and would stay so after a turn (PortMapLoad_RingLoads, each frame: Widescreen off,
+// or off in both of a phone's orientations): the blocks loaded stay, not drawn, until the map ends; turned on again (the
+// setting) they draw at once and the missing ones load one a frame. A phone upright whose landscape setting is wide (or
+// the reverse) loads them as when wide, not drawn (FieldG3DMapper_PortDrawRing asks PortMapLoad_WideRing), so a turn
+// shows them at once
+static void PortRing_Update(FieldG3DMapper *mapper, BOOL sync) {
+    FieldChunkLocator want[PORT_RING_BLOCKS];
+    u32 order[PORT_RING_BLOCKS];
+    u32 count = 0;
+    u32 game = 0;
+    BOOL gameLoads = FALSE;
+    int loads = 0;
+    int waiting = 0;
+    int i;
+    int j;
+    unsigned long long t0 = PortMapLoad_Clock();
+
+    if (sPortRing.mapper != mapper || sPortRing.failed) {
+        return;
+    }
+    for (i = 0; i < mapper->chunkCapacity; i++) {
+        FieldChunkHandle *handle = &mapper->chunkHandles[i];
+        VecFx32 pos;
+
+        if (FieldChunkLocator_IsActive(&handle->locator)) {
+            FieldChunk_GetWorldPos(handle->chunk, &pos);
+            game = (game * 31 + FieldChunkLocator_GetChunkID(&handle->locator)) * 31 + (u32)pos.x;
+            game = game * 31 + (u32)pos.z;
+            if (handle->chunk->loader.state != 0) {
+                gameLoads = TRUE;   // streaming (BWPORT_MAPLOAD_SYNC=0)
+            }
+        }
+    }
+    if (game != sPortRing.game) {
+        gameLoads = TRUE;   // the 2x2 moved: its blocks were loaded in this update
+        sPortRing.game = game;
+        sPortRing.moved = TRUE;
+    }
+    if (!PortMapLoad_RingLoads()) {
+        return;   // a picture 256 wide (Widescreen off, or off in both orientations): no loads; the blocks stay, not drawn
+    }
+    if (PortRing_Works(mapper)) {
+        fx32 span = mapper->chunkSpan;
+        fx32 halfSpan = FX_Div(span, FX32_CONST(2));
+        s32 px = FX_Div(mapper->playerPos.x, span) >> FX32_SHIFT;
+        s32 pz = FX_Div(mapper->playerPos.z, span) >> FX32_SHIFT;
+        s32 x;
+        s32 z;
+
+        for (z = pz - 1; z <= pz + 1; z++) {
+            for (x = px - 1; x <= px + 1; x++) {
+                s32 mx = x;
+                s32 mz = z;
+                u32 chunkId;
+                fx32 wx;
+                fx32 wz;
+                fx32 dx;
+                fx32 dz;
+
+                if (mapper->locatorGenType == 2) {
+                    // pokebw2's FieldG3DMapper_GenLocators2: the matrix's other side, placed here
+                    mx = x % mapper->matrixWidth;
+                    mx += mx < 0 ? mapper->matrixWidth : 0;
+                    mz = z % mapper->matrixHeight;
+                    mz += mz < 0 ? mapper->matrixHeight : 0;
+                } else if (x < 0 || x >= mapper->matrixWidth || z < 0 || z >= mapper->matrixHeight) {
+                    continue;
+                }
+                chunkId = mx + mz * mapper->matrixWidth;
+                if (chunkId >= mapper->chunkIdCount || mapper->chunkDatIds[chunkId] == 0xffffffff) {
+                    continue;
+                }
+                wx = halfSpan + FX_Mul(x << FX32_SHIFT, span);
+                wz = halfSpan + FX_Mul(z << FX32_SHIFT, span);
+                FieldChunkLocator_SetChunkID(&want[count], chunkId);
+                FieldChunkLocator_SetPos(&want[count], wx, 0, wz);
+                // the load order: the blocks the game does not hold, then by the distance from the player to the
+                // block's nearest edge, in units (16 a tile)
+                dx = mapper->playerPos.x - wx;
+                dz = mapper->playerPos.z - wz;
+                dx = (dx < 0 ? -dx : dx) - halfSpan;
+                dz = (dz < 0 ? -dz : dz) - halfSpan;
+                dx = dx > 0 ? dx >> FX32_SHIFT : 0;
+                dz = dz > 0 ? dz >> FX32_SHIFT : 0;
+                order[count] = (u32)(dx * dx + dz * dz) + (PortRing_GameChunk(mapper, chunkId, wx, wz) ? 1u << 30 : 0);
+                count++;
+            }
+        }
+    }
+    for (i = 0; i < PORT_RING_BLOCKS && sPortRing.memory != NULL; i++) {
+        FieldChunkHandle *block = &sPortRing.blocks[i];
+        BOOL kept = FALSE;
+        VecFx32 pos;
+        VecFx32 at;
+
+        if (!FieldChunkLocator_IsActive(&block->locator)) {
+            continue;
+        }
+        FieldChunkLocator_GetPos(&block->locator, &at);
+        for (j = 0; j < count && !kept; j++) {
+            FieldChunkLocator_GetPos(&want[j], &pos);
+            if (FieldChunkLocator_IsActive(&want[j]) &&
+                FieldChunkLocator_GetChunkID(&want[j]) == FieldChunkLocator_GetChunkID(&block->locator) &&
+                pos.x == at.x && pos.z == at.z) {
+                FieldChunkLocator_Disable(&want[j]);
+                kept = TRUE;
+            }
+        }
+        if (!kept) {
+            FieldChunkLocator_Disable(&block->locator);
+            FieldChunk_SetActive(block->chunk, FALSE);
+            FieldChunk_Disable(block->chunk);
+        }
+    }
+    for (;;) {
+        FieldChunkHandle *block;
+        u32 chunkId;
+        u32 magic;
+        VecFx32 pos;
+        unsigned long long t1;
+        int best = -1;
+
+        for (j = 0; j < count; j++) {
+            if (FieldChunkLocator_IsActive(&want[j]) && (best < 0 || order[j] < order[best])) {
+                best = j;
+            }
+        }
+        if (best < 0) {
+            break;
+        }
+        if (!sync && (gameLoads || loads == 1)) {
+            for (j = 0; j < count; j++) {
+                waiting += FieldChunkLocator_IsActive(&want[j]);
+            }
+            break;
+        }
+        if (sPortRing.memory == NULL && !PortRing_Create(mapper)) {
+            return;
+        }
+        for (i = 0; i < PORT_RING_BLOCKS && FieldChunkLocator_IsActive(&sPortRing.blocks[i].locator); i++) {
+        }
+        if (i == PORT_RING_BLOCKS) {
+            break;
+        }
+        t1 = PortMapLoad_Clock();
+        block = &sPortRing.blocks[i];
+        block->locator = want[best];
+        FieldChunkLocator_Disable(&want[best]);
+        chunkId = FieldChunkLocator_GetChunkID(&block->locator);
+        FieldChunk_ChangeDatID(block->chunk, mapper->chunkDatIds[chunkId]);
+        magic = block->chunk->vtable[block->chunk->vtableIndex].magic;
+        if (magic == 0x4452) {
+            FieldChunk_Disable(block->chunk);   // RD: placed (not asked for again) but not loaded
+            PortMapLoad_LogRing(OS_GetVBlankCount(), chunkId, chunkId % mapper->matrixWidth,
+                                chunkId / mapper->matrixWidth, magic, 0, t1);
+            continue;
+        }
+        FieldChunkLocator_GetPos(&block->locator, &pos);
+        FieldChunk_SetWorldPos(block->chunk, &pos);
+        FieldChunk_SetActive(block->chunk, TRUE);
+        FieldChunk_LoadFullSync(block->chunk);
+        loads++;
+        PortMapLoad_LogRing(OS_GetVBlankCount(), chunkId, chunkId % mapper->matrixWidth, chunkId / mapper->matrixWidth,
+                            magic, block->chunk->loader.totalRawLength, t1);
+    }
+    PortMapLoad_LogRingFrame(OS_GetVBlankCount(), loads, waiting, t0);
+}
+
+// BWPORT_MAPLOAD_CHECK (func_ov021_0218cc64, pokebw2's FieldG3D_RenderFieldmap, at pass 0, which Phase1 runs each field
+// frame, a V-blank before Phase2's pass 1 and the ring): a field frame's game draws start
+static void PortRing_GameDrawsBegin(void) {
+    sPortRing.gameDrawnCount = 0;
+}
+
+// BWPORT_MAPLOAD_CHECK (func_ov021_0218cc64, both passes): a place a game handle draws in this field frame
+// (FieldChunk_RenderMap's test, before its box check)
+static void PortRing_NoteGameDraw(FieldChunk *chunk, const VecFx32 *pos) {
+    if (!PortMapLoad_CheckOn() || !FieldChunk_IsActive(chunk) || chunk->model->resMdl == NULL) {
+        return;
+    }
+    if (sPortRing.gameDrawnCount < PORT_RING_GAME_DRAWN) {
+        sPortRing.gameDrawn[sPortRing.gameDrawnCount++] = *pos;
+    }
+}
+
+// BWPORT_MAPLOAD_CHECK (FieldG3DMapper_PortDrawRing): no ring block is drawn at a place a game handle drew in this field
+// frame, in pass 0 or pass 1 (no block drawn twice). The tally tells apart the frames the 2x2 moved in and those a game block streams in
+// (BWPORT_MAPLOAD_SYNC=0)
+static void PortRing_CheckDraws(FieldG3DMapper *mapper, const BOOL *draws) {
+    u32 frame = OS_GetVBlankCount();
+    BOOL streams = FALSE;
+    int drawn = 0;
+    int twice = 0;
+    int i;
+    int j;
+    VecFx32 pos;
+
+    for (i = 0; i < mapper->chunkCapacity; i++) {
+        if (FieldChunkLocator_IsActive(&mapper->chunkHandles[i].locator) &&
+            mapper->chunkHandles[i].chunk->loader.state != 0) {
+            streams = TRUE;
+        }
+    }
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        if (!draws[i]) {
+            continue;
+        }
+        drawn++;
+        FieldChunk_GetWorldPos(sPortRing.blocks[i].chunk, &pos);
+        for (j = 0; j < sPortRing.gameDrawnCount; j++) {
+            if (sPortRing.gameDrawn[j].x == pos.x && sPortRing.gameDrawn[j].z == pos.z) {
+                twice++;
+                PortMapLoad_LogRingTwice(frame, FieldChunkLocator_GetChunkID(&sPortRing.blocks[i].locator),
+                                         pos.x >> FX32_SHIFT, pos.z >> FX32_SHIFT);
+            }
+        }
+    }
+    PortMapLoad_LogRingCheck(drawn, twice, sPortRing.moved, streams);
+    sPortRing.moved = FALSE;
+    sPortRing.gameDrawnCount = 0;
+}
+
+// Draws the ring's blocks the game's handles do not draw: called by fieldmap.c's func_ov021_02189810 (pokebw2's
+// FieldRenderPhase2_Fieldmap) last, after the weather, the event models, the particles and the cut-ins, so a wide frame
+// that fills the DS's polygon RAM (2048 polygons, 6144 vertices) loses these side blocks and nothing else.
+// Only when there is a block to draw: the field's camera, lights and projection (saved: the one the map was drawn with) are
+// set for the blocks, and after them the 3D state the game can read is put back as the frame had it (the DS ends the frame
+// with the cut-in camera (pokebw2's Fld3DCi_Draw), which the next frame's weather update reads before Phase1 sets the field's again:
+// weather_task.c's WeatherTask_GetCameraScroll, projMtx): the GFL system's camera, as Particle_DrawSystem does
+// (particle.c), with the geometry engine given it again, then NNS_G3dGlb whole (the camera and projection matrices, the
+// lights, the base transformation the blocks set to identity, the material and polygon parameters, the flags and the
+// inverses made from them). Nothing else the ring changes is read: the GFL system's copy of the lights (GFL_G3DLightFlush;
+// no code reads it back), GFL_G3DSysDispatchDraw's polygon and vertex counts (no code reads them), and the geometry
+// engine's matrices, stack, polygon attributes and box test, which are written only or read right after the command that
+// set them (Phase1's GFL_G3DSysReset and flushes start the next frame's). The ring sets no fog, edge marking, toon table,
+// clear color or 2D state. BWPORT_WIDE_RING_RESTORE=0 (tests): nothing put back. None while the picture is 256 wide
+void FieldG3DMapper_PortDrawRing(void *arg, void *camera, void *lights, const MtxFx44 *saved) {
+    FieldG3DMapper *mapper = arg;
+    G3DCameraProjection projection;
+    FxLookAt lookAt;
+    NNSG3dGlb glb;
+    VecFx32 savedPos;
+    VecFx32 pos;
+    BOOL draws[PORT_RING_BLOCKS];
+    int i, n;
+    int any = 0;
+    int drawn = 0;
+    unsigned long long t0;
+
+    if (sPortRing.mapper != mapper || sPortRing.memory == NULL || !PortMapLoad_WideRing()) {
+        return;
+    }
+    t0 = PortMapLoad_Clock();
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        draws[i] = PortRing_Draws(mapper, &sPortRing.blocks[i]);
+        any |= draws[i];
+    }
+    if (PortMapLoad_CheckOn()) {
+        PortRing_CheckDraws(mapper, draws);
+    }
+    if (any) {
+        GFL_G3DSysMtxGetProjection(&projection);
+        GFL_G3DSysMtxGetViewLookAt(&lookAt);
+        glb = NNS_G3dGlb;
+        GFL_G3DCameraFlush(camera);
+        GFL_G3DLightFlush(lights);
+        NNS_G3dGlbSetProjectionMtx(saved);
+        NNS_G3dGlbFlushP();
+    }
+    for (i = 0; i < PORT_RING_BLOCKS; i++) {
+        FieldChunk *chunk = sPortRing.blocks[i].chunk;
+
+        if (!draws[i]) {
+            continue;
+        }
+        FieldChunk_GetWorldPos(chunk, &savedPos);
+        pos.x = savedPos.x + mapper->chunkBasePos.x;
+        pos.y = savedPos.y + mapper->chunkBasePos.y;
+        pos.z = savedPos.z + mapper->chunkBasePos.z;
+        FieldChunk_SetWorldPos(chunk, &pos);
+        for (n = PortMapLoad_RingDraws(); n > 0; n--) {   // 1 (BWPORT_WIDE_RING_DRAWS=N, tests: a full polygon RAM)
+            drawn += FieldChunk_Draw(chunk, camera);
+        }
+        FieldChunk_SetWorldPos(chunk, &savedPos);
+    }
+    if (any && PortMapLoad_RingRestore()) {
+        GFL_G3DSysMtxSetProjection(&projection);
+        GFL_G3DSysMtxSetViewLookAt(&lookAt);
+        GFL_G3DSysMtxViewFlush();
+        NNS_G3dGeFlushBuffer();
+        NNS_G3dGlb = glb;
+    }
+    PortMapLoad_LogRingDraw(drawn, t0);
+}
+#endif
+
 void FieldG3DMapper_FreeMapTextures(FieldG3DMapper *mapper) {
     if (mapper->mapTextures != NULL) {
         GFL_G3DResFreeTexData(mapper->mapTextures);
@@ -579,6 +1129,9 @@ void func_ov021_0218ca78(FieldG3DMapper *mapper) {
             fx32 z = FX_Div(mapper->playerPos.z, mapper->chunkSpan);
             mapper->chunkIdOfPlayer = (x >> 12) + (z >> 12) * mapper->matrixWidth;
         }
+#ifdef SDK_PORT
+        PortRing_Update(mapper, TRUE);
+#endif
     }
 }
 
@@ -629,6 +1182,9 @@ BOOL func_ov021_0218cb34(FieldG3DMapper *mapper) {
     if (mapper->terrainAnimator != NULL) {
         FieldTerrainAnimator_Update(mapper->terrainAnimator);
     }
+#ifdef SDK_PORT
+    PortRing_Update(mapper, FALSE);
+#endif
     return found;
 }
 
@@ -696,6 +1252,9 @@ static void PortG3DMapper_CheckView(FieldG3DMapper *mapper, const char *game) {
                     break;
                 }
             }
+            if (state != 0 && PortRing_DrawsAt(mapper, id, bx * span + half, bz * span + half)) {
+                state = 0;   // a widescreen ring block draws it
+            }
             PortMapLoad_CheckBlock(bx, bz, x0, z0, x0 + span, z0 + span, state);
         }
     }
@@ -718,6 +1277,11 @@ static void PortG3DMapper_CheckView(FieldG3DMapper *mapper, const char *game) {
 
 #endif
 void func_ov021_0218cc64(FieldG3DMapper *mapper, void *camera, s32 pass) {
+#ifdef SDK_PORT
+    if (pass == 0) {
+        PortRing_GameDrawsBegin();
+    }
+#endif
     if (pass != 0 || mapper->phase1MaxChunkCount != 0) {
         s32 i;
 
@@ -735,6 +1299,9 @@ void func_ov021_0218cc64(FieldG3DMapper *mapper, void *camera, s32 pass) {
                 drawPos.z = pos.z + mapper->chunkBasePos.z;
                 FieldChunk_SetWorldPos(mapper->chunkHandles[chunkIdx].chunk, &drawPos);
                 drawn = FieldChunk_Draw(mapper->chunkHandles[chunkIdx].chunk, camera);
+#ifdef SDK_PORT
+                PortRing_NoteGameDraw(mapper->chunkHandles[chunkIdx].chunk, &pos);
+#endif
                 FieldChunk_SetWorldPos(mapper->chunkHandles[chunkIdx].chunk, &pos);
                 if (drawn && mapper->nowDrawnCount < mapper->chunkCapacity) {
                     mapper->nowDrawnCount++;
@@ -895,10 +1462,18 @@ void func_ov021_0218cee4(FieldG3DMapper *mapper, const FieldG3DMapperConfig *con
         }
         func_ov010_021693c4(chunk, FieldPropSystem_GetResBank(mapper->propSystem));
     }
+#ifdef SDK_PORT
+    PortRing_SetMap(mapper, &chunkConfig);
+#endif
 }
 
 
 void func_ov021_0218d05c(FieldG3DMapper *mapper) {
+#ifdef SDK_PORT
+    if (sPortRing.mapper == mapper) {
+        PortRing_Free();
+    }
+#endif
     if (mapper->chunkHandles != NULL) {
         s32 i;
 

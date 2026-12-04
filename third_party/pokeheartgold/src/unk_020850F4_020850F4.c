@@ -4,6 +4,11 @@
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
 #include "palette.h"
+#include "options.h"
+#include "pm_string.h"
+#include "unk_02013534.h"
+#include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "screen_fade_internal.h"
 
 struct OverlayManager;
 
@@ -29,10 +34,6 @@ struct TouchHitboxController;
 
 struct UnkStruct_02012744_t;
 
-typedef struct Options Options;
-
-typedef struct String String;
-
 typedef struct {
     int unk_00;
     int unk_04[5];
@@ -44,25 +45,6 @@ typedef struct {
     u32 unk_2C;
     u32 unk_30;
 } UnkStruct_02089438;
-
-typedef struct TextOBJ TextOBJ;
-
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
-
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
 
 BgConfig *BgConfig_Alloc(enum HeapID heapID);
 
@@ -80,12 +62,6 @@ PaletteData *PaletteData_Init(enum HeapID heapID);
 void PaletteData_AllocBuffers(PaletteData *paletteData, enum PaletteBufferId bufferID, u32 size, enum HeapID heapID);
 
 void PaletteData_SetAutoTransparent(PaletteData *paletteData, BOOL val);
-
-typedef struct ManagedSprite ManagedSprite;
-
-typedef struct SpriteSystem SpriteSystem;
-
-typedef struct SpriteManager SpriteManager;
 
 typedef union {
     struct {
@@ -178,32 +154,11 @@ void sub_0203A880(void);
 
 void sub_0203A948(BOOL isUpperScreen, u32 heapID);
 
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int exec_state;
-    int proc_state;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
 
 void *OverlayManager_CreateAndGetData(OverlayManager *appMan, u32 size, enum HeapID heapID);
 
 void *OverlayManager_GetArgs(OverlayManager *appMan);
-
-typedef void (*Callback)(void *);
 
 void Main_SetVBlankIntrCB(Callback cb, void *data);
 

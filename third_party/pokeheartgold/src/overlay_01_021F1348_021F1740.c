@@ -6,9 +6,10 @@
 #include "error_handling.h"
 #include "gf_3d_loader.h"
 #include "sprite.h"
+#include "overlay_01_021FC4C4.h"
 
 Billboard *ov01_021F16EC(FieldEffectManager *param0, const BillboardResources *param1, const VecFx32 *param2);
-u32 *ov01_021FC5A4(struct ResourceHeap *resHeap, u32 id);
+
 void *ov01_021F141C(const FieldEffectManager *, s32, s32);
 void ov01_021F1448(void *a0);
 

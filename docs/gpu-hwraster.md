@@ -814,3 +814,71 @@ drawn: edge marking is off there) edges changes only a few pixels. Mean absolute
 over three channels): Black exact ds 3.000 -> 2.909, fine 2.992 -> 2.829; fast ds 2.980 -> 2.858, fine 2.827 -> 2.686; HG exact
 4.525 -> 4.344 / 4.517 -> 4.256, fast 4.497 -> 4.290 / 4.460 -> 4.171; Pt 4.60 -> 4.56 / 4.62 -> 4.55, fast 4.50 -> 4.46 / 4.53 -> 4.46.
 Fast AA off shows its own thicker, rougher rim on a slanted ridge (the top/left grow), which Smooth edges does not touch.
+
+### Dashed lines and lost top edges with 4 samples (2026-11-28, fastfix)
+
+The bug hunt (scratch agents/bhrender TRIAGE.md) found two Fast-only faults with 4 samples, none with Exact or AA off: dashed black
+lines along the ceiling creases of SoulSilver's Whitney gym (ss-whitney f32301, f14206: 461 and 76 samples Fast leaves empty where
+Exact covers them), and sloped top edges thinned or broken on the Nimbasa coaster's rails and gym (b2/w2-coaster f412, bw-nim-gym f483).
+1. **The shading sample.** g10_fast4.frag took the colour and texture coordinates at sample 0 even when sample 0 lies outside the
+   triangle: below a top edge only samples 2 and 3 are covered (right of a left edge 1 and 3), and sample 0's texture coordinates ran
+   past the edge; on an alpha-0 texel there (a texture repeated across the edge) the pixel drew none of its samples and what lay behind
+   showed, in the texture's period. Now it shades at the first sample covered in i + 2j order (Exact's point: g_shade on the first
+   covered row, clamped to the span), and a grown sample's point moves 1/64 inside its nearest edge as AA off's grown pixel does: with
+   the top edges growing (2) the grown samples above a textured edge sampled the texel beyond it too (gpu_t10 "both": 395 holes).
+2. **The top-left rule.** g10_fast4.frag's grown samples and g10_fast4.vert's wider triangles still took a top or left edge by
+   `A > 0 || (A == 0 && B > 0)`, the rule ib3 replaced in grow_poly (above): a top edge sloping down to the right did not grow (the
+   samples above its line, which the DS's run takes, left out) and a bottom edge sloping that way did. Now grow_poly's: X-major by B,
+   Y-major by A, decided once a triangle in g10_fast4.vert (vF bits 14-16) rather than in each fragment.
+3. **The X-major grow** (the same day, a second pass). The DS's run of an X-major edge on a row ends where the line crosses the next
+   row, rounded half up (vcore p16 xmajor_q), so on a row's left end it takes samples up to 1 + s/2 rows past the line (s the slope,
+   rows a column) and on a right end, whose last pixel is left out, up to 1 - s/2. The grow was AA off's 7/8 of a row: a flat top
+   edge lost a sample row at every run's end (gpu_t10 "persp": 24 holes; the coaster's and Nimbasa gym's last visible pixels), and a
+   steep right end grew too far. Now 1 + ex/2 rows (ex the edge's signed slope, > 0 on a left end). Not taken: 1 + s/2 on every end
+   (the same gaps, extras 55261 -> 95762 over the 60 captures instead of 45621). A polygon drawn whole (edge marking, AA,
+   translucent) ends these rows at the same pixel (vcore p16 edge_run); it draws more only past right edges that do not grow (an
+   X-major one sloping down to the left, to its previous row's run end; a Y-major one, its own pixel), which Fast leaves out. The
+   fragment's triangles already reach 1.5 (1 + s) rows past a top edge (g10_fast4.vert), and the polygon's box takes exactly the
+   samples from the vertices' lowest to their highest row and column (lo = 2 min, hi = 2 max + 2 in G, the samples at odd G): the
+   DS's X-major runs never pass a vertex. **Ties** (a sample exactly on a run's end, 2 (k + 1) |dx| / dy odd): the DS's slope,
+   |dx| floor(2^18 / dy), is exact only where dy is a power of two, and there its run, rounded half up, takes the tie; elsewhere
+   the truncation leaves it out (GBATEK says nothing; vcore's rule, measured). g10_fast.c's `e[2] -= 1/1024` (the GPU's top-left
+   partition of a shared edge) left every right end's tie out, and float rounding decided a left end's. Now, with 4 samples and bit 2 on, g10_fast.c
+   moves an X-major top edge's e by 1/2048 instead (out where dy is a power of two, in elsewhere; e3's float error at 3x is under
+   that, and the next sample lies 1/(2 |dx|) past the end), at no cost in the fragment (gpu_t10 "tie": 192 samples left out -> 0;
+   every other scene's counts unchanged but persp's extras, 438 -> 439).
+Checked, nothing else to change: Exact's g_shade clamps to the span (never an uncovered point); AA off's grown pixels already shade
+just inside (g10_fast.frag); g10_fast4.frag's own sample test (`tl`) and g10_fast.c's `e[2] -= 1/1024` are the GPU's top-left
+partition of a shared edge, not the DS's grow. Switch: `BWPORT_FAST4_FIX` (bit 0 the shading sample, bit 1 the rule, bit 2 the
+X-major grow and its ties, which assumes bit 1; default 7, 0 = before: GPU_FAST_SHADE0 / GPU_FAST_TL0 / GPU_FAST_GROW0 on the
+triangles, lines and dots; FIX=0 gave the old build's fcov lines exactly on 4 captures; 3 is d67bbc588's). AA off untouched. Lines and dots shade at their first covered sample
+too; no measurable change there (their attributes vary along the line only). A grown sample at a corner moved inside its other edge
+too (a review's case, tried the same day): no change on 192 corner placements or anywhere else, not kept.
+Test: build/gpu/gpu_t10 (tests/t10_fast4.c, meson "g10 fast4"): hand-made polygons at 3x, 4 samples, holes = pixels where Fast leaves
+out half or more of the samples Exact covers with a 4-neighbour losing samples too. Before (or FIX=0) / after: shade (a textured
+rectangle at half-pixel corners) 418 / 0, slope (X-major edges sloping down to the right) 394 / 0, rise (up to the right: the control,
+both rules alike) 0 / 0, both (slope, textured, t = 0 along its top edge) 431 / 0. Since the second pass also turn (both from another
+vertex: vF bit 15), corner, pent (a pentagon: fan triangles 1 to 3), persp (3D, w 1.2 to 2.4), line and dot, each with limits on the
+dropped pixels, the pixels losing 2 or more samples, Fast's extra samples and the colour (today's counts and a margin); each of FIX=6,
+5 and 3 fails, and so does each of four broken shaders (every edge grown, bit 15 mistyped, the vertex shader's edge 1 never grown, w
+taken at sample 0). The textures keep their alpha-0 texels outside the polygons: inside one, any difference in the attributes (Fast's
+fan of planes against the DS's edge walk on a quad whose t is not planar on its 1/16 grid, or a clipped vertex's rounding) turns an
+alpha-0 texel boundary into a row of dropped pixels (pent's and persp's first form: 238 and 143, from that alone). Exact draws no
+X-major line in an opaque polygon without edge marking or AA, as the DS (vcore, measured): Fast does; left out of "line".
+Hunt evidence (the 60 kept captures, fcov at 3x with 4 samples, BWPORT_FAST4=keep; vis = visible Fast-only empty pixels): 769 -> 48:
+Whitney 230 / 230 / 39 / 38 -> 0, coaster f412 / f436 17 -> 0 (b2 and w2), f500 7 -> 1, f2103 / f2263 2 -> 0, Nimbasa gym f483 17 -> 0,
+f555 19 -> 2, f563 24 -> 2, f611 3 -> 0, f627 3 -> 2, the Platinum title fade (12 scenarios) 1 -> 0; left: Route 202's battle-intro
+grass 39 + 1 (alpha-tested blades, unchanged: the texel boundary). Gaps 122833 -> 52074, extras 117473 -> 55261 (bottom edges no longer
+grown). The second pass (FIX=3 -> 7, item 3) on the same 60: gaps 52074 -> 29252, extras 55261 -> 45621, Fast-only samples 818 -> 308,
+vis 48 -> 42 (coaster f500 1 -> 0, Nimbasa gym f555 2 -> 0, f627 2 -> 0; left f563's 2 and the grass). gpu_fastdiff on the same 60: differing pixels 942175 -> 882188, 8+ steps 216769 -> 170916, specks 31918 -> 20202, none
+worse. AA off: all 60 identical (fcov). Cost (gpu_render --time 100, pass R min, M2 Metal, 3x, 4 captures, base = the build before): keep
+(iOS) 1.01-1.39 -> 1.02-1.41 ms, +1.0 to +1.7 %; direct (Mac) 0.85-1.24 -> 0.89-1.25, +0.8 to +4.7 %. A first form (the clamp in a
+block after the depth test, the rule in each fragment) cost +9-12 %: register pressure, the same binary with FIX=0 was within 3 %.
+The hunt's C pass again on all 87 scenarios it checks Fast in (bughunt.py, this build's fcov): FAST_HOLE rows 14 -> 3, the 3 Route
+202's grass (as before); FAST_GAP 21 -> 6 (the Platinum title fade's in 15 scenarios gone, coaster 2088 -> 1388 samples, Nimbasa gym
+1867 -> 1097). The second pass on the 5 scenarios with FAST rows left: 9 -> 6 (the coasters' and Nimbasa gym's FAST_GAP gone;
+Route 202's grass, 3 FAST_HOLE and 2 FAST_GAP, and the Platinum party menu's FAST_GAP, 1.35 -> 1.31, left).
+Left (not holes): an X-major bottom edge keeps a sample row the DS's run leaves out (about one a pixel along it: gpu_t10's extras);
+single samples on a long Y-major left edge where the DS's floored x is more than 63/64 left of the line (gpu_t10 corner 15, persp 8);
+one pixel at the fan's first vertex, whose two edges no triangle has both of (persp: a grown sample there moved inside one only; a
+fourth edge in the fragment would fix it).

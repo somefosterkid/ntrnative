@@ -12,11 +12,11 @@
 
 void ov97_0221E898(PCStorage *, s32, u32, u32 *);
 
-void ov97_0221EA88(Party *param_1, s32 param_2, u8 *param_3);
-
-void ov97_0221EB38(BoxPokemon *param_1, u8 *param_2);
-
 #if defined(SDK_PORT) || defined(NONMATCHING)
+void ov97_0221EA88(Party *param_1, s32 param_2, PokeathlonStatRecord *param_3);
+
+void ov97_0221EB38(BoxPokemon *param_1, PokeathlonStatRecord *param_2);
+
 void ov97_0221E98C(Ov97Reception *param_1, PokeathlonReceptionLink *param_2);
 
 void ov97_0221E98C(Ov97Reception *param_1, PokeathlonReceptionLink *param_2) {
@@ -55,7 +55,7 @@ void ov97_0221E98C(Ov97Reception *param_1, PokeathlonReceptionLink *param_2) {
                 uVar3 = GetMonData(mon, 0x6f, (void *)0x0);
                 entry->unk_11 = (s8)uVar3;
                 pPVar2 = SaveArray_Party_Get(param_2->args->saveData);
-                ov97_0221EA88(pPVar2, sel->slot & 0xff, entry->perf);
+                ov97_0221EA88(pPVar2, sel->slot & 0xff, &entry->perf);
             } else {
                 pPVar4 = SaveArray_PCStorage_Get(param_2->args->saveData);
                 ov97_0221E898(pPVar4, iVar7, sel->slot, auStack_0c);
@@ -67,7 +67,7 @@ void ov97_0221E98C(Ov97Reception *param_1, PokeathlonReceptionLink *param_2) {
                 entry->unk_11 = (s8)((u16 *)auStack_0c)[9];
                 pPVar4 = SaveArray_PCStorage_Get(param_2->args->saveData);
                 pBVar5 = PCStorage_GetMonByIndexPair(pPVar4, sel->box, sel->slot);
-                ov97_0221EB38(pBVar5, entry->perf);
+                ov97_0221EB38(pBVar5, &entry->perf);
             }
             sel++;
             entry++;
@@ -77,6 +77,10 @@ void ov97_0221E98C(Ov97Reception *param_1, PokeathlonReceptionLink *param_2) {
     return;
 }
 #else
+void ov97_0221EA88(Party *param_1, s32 param_2, u8 *param_3);
+
+void ov97_0221EB38(BoxPokemon *param_1, u8 *param_2);
+
 // DS form: the same walk over raw offsets (matching codegen); the typed form above is
 // the pointer-width-correct equivalent (Ov97Reception / PokeathlonReceptionLink).
 void ov97_0221E98C(u8 *param_1, u32 *param_2);

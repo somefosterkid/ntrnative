@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "dress_up_photo.h"
+
 #include "pokemon_types_def.h"
 #include "constants/heap.h"
 #include "filesystem.h"
@@ -9,68 +11,23 @@
 #include "sys_task.h"
 #include "unk_0202B614.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "fashion_case_types.h"
 
-typedef struct PhotoAccessory {
-    u8 unk_00;
-    u8 xPos;
-    u8 yPos;
-    s8 priority;
-} PhotoAccessory;
 
-typedef struct PhotoPokemon {
-    u32 personality;
-    u32 otID;
-    u16 species;
-    u16 nickname[10 + 1];
-    u16 trainerName[7 + 1];
-    s8 priority;
-    u8 xPos;
-    u8 yPos;
-    u8 form;
-    u8 trainerGender;
-} PhotoPokemon;
 
-typedef struct DressUpPhoto {
-    u32 integrity;
-    PhotoPokemon photoMon;
-    u32 unk_3C;
-    MailMessage title;
-    PhotoAccessory accessories[10];
-    u8 unk_70;
-    u8 language;
-} DressUpPhoto;
 
-typedef struct FashionCase {
-    u32 nonUniqueAccessoryFlags[8];
-    u32 uniqueAccessoryFlags[2];
-    u32 backdropFlags[6];
-} FashionCase;
 
-typedef struct UnkStruct_02029C88_t {
-    u32 integrity;
-    u32 unk_04;
-    PhotoPokemon photoMon;
-    u32 unk_40;
-    PhotoAccessory accessories[20];
-    u8 unk_94;
-} UnkStruct_02029C88;
-
-typedef struct ImageClips {
-    DressUpPhoto savedPhotos[11];
-    UnkStruct_02029C88 unk_4C8[5];
-    FashionCase fashionCase;
-} ImageClips;
 
 BOOL sub_0202BC10(const DressUpPhoto *photo);
 
-BOOL sub_0202B9EC(const ImageClips *imageClips, int slot);
+BOOL sub_0202B9EC(const SaveFashionData *imageClips, int slot);
 
 BOOL sub_0202BEA4(const UnkStruct_02029C88 *param0);
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
-BOOL sub_0202BA08(const ImageClips *imageClips, int param1);
+BOOL sub_0202BA08(const SaveFashionData *imageClips, int param1);
 
-BOOL sub_0202B9EC(const ImageClips *imageClips, int slot) {
+BOOL sub_0202B9EC(const SaveFashionData *imageClips, int slot) {
     ((slot < 11) ? (void)0 : GF_AssertFail());
     return sub_0202BC10(&imageClips->savedPhotos[slot]);
 }
@@ -152,7 +109,7 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL sub_0202BA08(const ImageClips *imageClips, int param1) {
+BOOL sub_0202BA08(const SaveFashionData *imageClips, int param1) {
     ((param1 < 5) ? (void)0 : GF_AssertFail());
-    return sub_0202BEA4(&imageClips->unk_4C8[param1]);
+    return sub_0202BEA4(&imageClips->unk_4FC[param1]);
 }

@@ -17,7 +17,7 @@ s32 ov71_02247C34(void *arg0, s32 *arg1);
 
 struct MessageBank;
 struct PokemonSprite;
-struct PokemonSpriteManager;
+struct PokepicManager;
 struct PokemonSpriteTransforms;
 struct StringTemplateArg;
 struct Trade3DModel;
@@ -404,7 +404,7 @@ struct PokemonSprite {
     PokemonSpriteShadow shadowBackup;
     SpriteAnimFrame animFrames[10];
 };
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 void Pokepic_StartAnim(PokemonSprite *monSprite, int dummy);
 u32 GetBoxMonData(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest);
 void sub_020729A4(NARC *narc, u8 *cryDelay, u16 species, u16 clientType);
@@ -435,7 +435,7 @@ typedef struct TradeSendPhase {
     TradeSequenceData *sequenceData;
     int subStepCounter;
     int timer;
-    PokemonSpriteManager *spriteManager;
+    struct PokepicManager *spriteManager;
     PokemonSprite *pokemonSprite;
     SpriteAnimFrame animFrames[10];
     Sprite *sprites[2];

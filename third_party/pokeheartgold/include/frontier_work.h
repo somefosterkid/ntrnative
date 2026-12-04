@@ -5,7 +5,7 @@
 // src/frontier_02096608.c) and 2 accesses; fields at every accessed offset, pads elsewhere.
 
 struct FieldFrontierDTO;
-struct FrontierMap;
+struct FrontierGraphics;
 struct FrontierScriptManager;
 struct OverlayManager;
 
@@ -17,7 +17,7 @@ typedef struct FrontierWork {
     u8 freeChildArg;
     u8 padding_011[3];
     struct FrontierScriptManager *system;
-    struct FrontierMap *map;
+    struct FrontierGraphics *map;
     u8 padding_01C;
     u8 mapCreated;
     u8 unk1E;

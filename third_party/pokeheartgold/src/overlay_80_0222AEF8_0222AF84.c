@@ -5,6 +5,9 @@
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "unk_02035900.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_hall.h"
 
 struct BattleHallSave;
 
@@ -14,44 +17,6 @@ struct Party;
 
 struct Pokemon;
 
-
-typedef struct BattleHallSave BattleHallSave;
-
-typedef struct BattleHall {
-    int unused;
-    u8 challengeType;
-    u8 currentBattle;
-    u8 saveStreak;
-    u8 opponentsLevel;
-    u16 currentStreak;
-    u16 currentRound;
-    fx32 playerLevelSqrt;
-    u32 unk_10;
-    int wonBattle;
-    u16 trainerIDs[10 * 2];
-    FrontierOpponent opponents[2];
-    u8 partySlots[2];
-    Party *party;
-    u16 monIndices[10 * 2];
-    FrontierPokemon opponentMons[10 * 2];
-    u16 unk_6F0;
-    u16 selectedTypeIdx2;
-    u8 selectedType;
-    u8 selectedTypeIdx;
-    BattleHallSave *hallSave;
-    SaveData *saveData;
-    FieldBattleDTO *dto;
-    u8 typeRanks[4][9];
-    u16 heldItems[2];
-    u16 commBuffer[44];
-    u8 commHugeBuffer[512];
-    u8 unk_984[2][512];
-    u16 unk_D84[2];
-    u8 unk_D88;
-    Pokemon *partnersMon;
-    u8 msgsReceived;
-    u32 unk_D94;
-} BattleHall;
 
 u16 sub_0203769C(void);
 
@@ -76,7 +41,6 @@ void ov80_0222AF84(int netID, int unused, void *trainerIDs, void *battleHall) {
     dummy += (10 * 2);
 }
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 BOOL ov80_0222AFB8(BattleHall *battleHall);
 

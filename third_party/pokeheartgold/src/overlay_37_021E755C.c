@@ -9,8 +9,8 @@
 #include "render_window.h"
 #include "text.h"
 #include "unk_02034354.h"
+#include "unk_proto_wide.h"
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 BOOL sub_0203783C(void);
 

@@ -26,7 +26,7 @@ void ov108_021E979C(void *data) {
     GF_RunVramTransferTasks();
     DoScheduledBgGpuUpdates(app->bgConfig);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-    *(u32 *)HW_INTR_CHECK_BUF |= 1;
+    OS_SetIrqCheckFlag(1);
 #else
     {
         u8 *base = (u8 *)0x027E0000;

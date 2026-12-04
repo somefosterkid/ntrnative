@@ -18,6 +18,8 @@
 #include "unk_02091564.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "unk_02037C94.h"
+#include "unk_02034354.h"
 
 struct TrainerCase;
 struct PlayerProfile;
@@ -640,10 +642,10 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-BOOL sub_02038070(void);
+
 void sub_02059EBC(UnionRoomManager *manager);
 void sub_0205A034(UnionRoomManager *manager, UnionRoomTask task, int timer);
-PlayerProfile *sub_02034818(int netId);
+
 
 void sub_02059F30(UnionRoomManager *manager);
 int sub_02059F54(void);

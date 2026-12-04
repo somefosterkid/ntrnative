@@ -25,6 +25,7 @@
 #include "overlay_87_scratch_off_card_app.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_02034354.h"
 
 
 struct GameStats;
@@ -62,7 +63,7 @@ void ov85_021E7350(UnkStruct_ov109_021D0F70 *param0);
 
 void ov85_021E7148(UnkStruct_ov109_021D0F70 *param0);
 
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 void BufferPlayersName(MessageFormat *template, u32 idx, const PlayerProfile *playerInfo);
 void StringExpandPlaceholders(const MessageFormat *template, String *dst, const String *fmtString);

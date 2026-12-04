@@ -4,33 +4,32 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct SysTask;
 
 struct SysTaskQueue;
 
-typedef struct MapObject MapObject;
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
 
-void sub_0205F328(MapObject *mapObj, u32 param1);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
 
-void *sub_0205F370(MapObject *mapObj, int size);
+void *sub_0205F370(LocalMapObject *mapObj, int size);
 
-void MapObject_ClearSingleMovement(MapObject *mapObj);
+void MapObject_ClearSingleMovement(LocalMapObject *mapObj);
 
-void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
+void MapObject_SetFacingVector(LocalMapObject *mapObj, const VecFx32 *vec);
 
 
-void sub_020662C4(MapObject *mapObj, int param1);
+void sub_020662C4(LocalMapObject *mapObj, int param1);
 
-void sub_020662C4(MapObject *mapObj, int param1) {
+void sub_020662C4(LocalMapObject *mapObj, int param1) {
     UnkStruct_0206A0BC *v0 = sub_0205F370(mapObj, (sizeof(UnkStruct_0206A0BC)));
 
     v0->unk_01 = param1;

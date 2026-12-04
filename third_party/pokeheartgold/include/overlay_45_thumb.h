@@ -12,6 +12,8 @@ int ov45_0222F464(void);
 void ov45_0222F350(int arg0);
 void ov45_0222F028(int arg0, int arg1);
 int ov45_0222F274(int arg0);
-int ov45_0222E804(int arg0);
+struct WiFiPlazaProfile;
+BOOL ov45_0222E804(const struct WiFiPlazaProfile *profile);
+BOOL ov45_0222E810(const void *userProfile, u32 channelPrefix);
 
 #endif // POKEHEARTGOLD_OVERLAY_45_THUMB_H

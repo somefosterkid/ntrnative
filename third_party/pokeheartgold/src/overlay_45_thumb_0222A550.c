@@ -10,12 +10,10 @@
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 void ov45_0222EC10(UnkStruct_ov66_02232B20 *param0);
 typedef struct PasswordWordBank PasswordWordBank;
 s32 ov45_0222E9E0(void);

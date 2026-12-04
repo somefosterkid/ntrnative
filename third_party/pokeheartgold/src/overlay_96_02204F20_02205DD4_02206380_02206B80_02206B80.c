@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "pokeathlon/pokeathlon.h"
+
 #include "overlay_96_ov96hurdle_hud.h"
 #include "overlay_96_ov96hurdle_work.h"
 #include "overlay_96_ov96_sprite_mgr.h"
@@ -86,12 +88,12 @@ u32 ov96_02208448(Ov96HurdleHud *, u32, s32);
 
 s32 ov96_02208608(Ov96HurdleHud *, u32);
 
-void ov96_02206C90(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6);
+void ov96_02206C90(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, s32 arg2, s32 arg3, PokeathlonTally *arg4, s32 arg5, s32 arg6);
 
-void ov96_02206C90(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6) {
+void ov96_02206C90(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, s32 arg2, s32 arg3, PokeathlonTally *arg4, s32 arg5, s32 arg6) {
     Ov96HurdleRunner *var_r4 = arg1;
     u8 temp_r1;
-    u8 *var_r5;
+    PokeathlonTally *var_r5;
     temp_r1 = arg1->unk_9F;
     var_r5 = arg4;
     switch (temp_r1) {
@@ -116,12 +118,12 @@ void ov96_02206C90(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, s32 arg2, s32 ar
     case 2:
         if (arg6 != 0) {
             if (ov96_02208448(arg0, arg3, arg2) != 0) {
-                var_r5[8] = 1;
+                var_r5->u8s[8] = 1;
                 var_r4->unk_9F++;
             }
         } else if (arg5 != 0) {
             if (ov96_02208608(arg0, arg2) != 0) {
-                var_r5[8] = 1;
+                var_r5->u8s[8] = 1;
                 var_r4->unk_9F++;
             }
         } else {

@@ -6,6 +6,7 @@
 #include "unk_0208FB64.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "game_stats.h"
+#include "unk_proto_wide.h"
 
 void ov73_021E7120(void *, u32, u8);
 
@@ -36,8 +37,6 @@ struct Menu;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;
@@ -50,15 +49,7 @@ typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 typedef struct JournalEntry JournalEntry;
 
-
-
-
-
-
 typedef struct Menu Menu;
-
-
-
 
 void ov73_021E705C(UnkStruct_020961E8 *param0, int param1, u32 param2);
 
@@ -78,8 +69,6 @@ void sub_0208FD1C(int param0, int param1, void *param2, void *param3) {
         sub_02037030(110, &v0, 1);
     }
 }
-
-void sub_02036FD8(u32, void *, u32);
 
 void sub_0208FD3C(UnkStruct_020961E8 *param_1, u16);
 

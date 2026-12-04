@@ -10,6 +10,9 @@
 #include "player_data.h"
 #include "msgdata.h"
 #include "list_menu_items.h"
+#include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct ListMenuCursor;
 
@@ -108,13 +111,6 @@ typedef struct EncodingSeed {
     u16 modifier;
 } EncodingSeed;
 
-typedef struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameStats;
-
 typedef struct JournalEntryTitle {
     u32 year : 7;
     u32 month : 4;
@@ -149,8 +145,6 @@ void CopyWindowToVram(Window *window);
 
 void FillWindowPixelBuffer(Window *window, u8 val);
 
-typedef u32 TextColor;
-
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
 
 typedef struct ListMenuCursor {
@@ -169,32 +163,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;

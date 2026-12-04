@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_45_thumb.h"
 #include "save.h"
 #include "unk_0202C034.h"
 #include "ppw_lobby.h"
@@ -259,8 +260,6 @@ extern void ov45_022300DC(PPW_LOBBY_STATS_RESULT lobbyStatsResult, const PPW_Lob
 void ov45_02230108(PPW_LOBBY_STATS_RESULT lobbyStatsResult);
 
 void ov45_02230130(u32 unused);
-
-BOOL ov45_0222E810(const void *param0, u32 param1);
 
 extern const char ov45_02254F04[];
 

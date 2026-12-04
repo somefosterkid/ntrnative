@@ -4198,6 +4198,7 @@ Overlay OVY_7
     Object src/overlay_07_0221BEA4_0221BEDC.c
     Object src/overlay_07_0221BEA4_0221BFC0.c
     Object asm/overlay_07_0221BEA4_0221C01C.s
+    Object src/overlay_07_0221BEA4_0221C01C_port.c
     Object src/overlay_07_0221C394.c
     Object asm/overlay_07_0221C468.s
     Object src/overlay_07_0221C468.c
@@ -8939,7 +8940,7 @@ Overlay OVY_67
     Object src/overlay_67_021E6A00.c
     Object asm/overlay_67_021E6A08.s
     Object src/overlay_67_021E6A08.c
-    Object asm/overlay_67_021E6A08_021E6A40.s
+    Object src/overlay_67_021E6A40.c
     Object src/overlay_67_021E6A08_021E6A40_021E6B6C.c
     Object src/overlay_67_021E6BB8.c
     Object asm/overlay_67_021E6BC4.s
@@ -9899,6 +9900,7 @@ Overlay OVY_74
     Object src/overlay_74_thumb_02228C84.c
     Object asm/overlay_74_thumb_02228D20.s
     Object src/overlay_74_asmonly_port.c
+    Object src/overlay_83_asmonly_port.c
     Object src/overlay_74_thumb_02228D20_02228D64.c
     Object src/overlay_74_thumb_02228D20_02228E98.c
     Object asm/overlay_74_thumb_02228D20_02228F14.s
@@ -14119,6 +14121,7 @@ Overlay OVY_102
     Object src/overlay_102_021E77F8_021E8294_021E848C_021E8580.c
     Object src/overlay_102_021E77F8_021E8294_021E848C_021E85E8.c
     Object asm/overlay_102_021E77F8_021E8294_021E848C.s
+    Object src/overlay_102_021E77F8_021E8294_021E848C_021E8600_port.c
     Object src/overlay_102_021E77F8_021E8294_021E848C_021E86B8.c
     Object asm/overlay_102_021E77F8_021E8294_021E848C_021E874C.s
     Object src/overlay_102_021E77F8_021E8294_021E848C_021E874C_021E874C.c
@@ -14833,6 +14836,7 @@ Overlay OVY_112
     Object asm/overlay_112_021E5A68_021E74A8.s
     Object src/overlay_112_021E5A68_021E74A8_021E7548.c
     Object asm/overlay_112_021E5A68_021E74A8_021E7594.s
+    Object src/overlay_112_021E5A68_021E74A8_port.c
     Object src/overlay_112_021E5A68_021E74A8_021E7620.c
     Object src/overlay_112_021E7668.c
     Object asm/overlay_112_021E7670.s
@@ -15253,6 +15257,7 @@ Overlay OVY_115
     Object src/overlay_115_0225F0B4_0225F220_0225F220.c
     Object src/overlay_115_0225F0B4_0225F704.c
     Object asm/overlay_115_0225F0B4_0225F978.s
+    Object src/overlay_115_0225F978_port.c
     Object src/overlay_115_02260254.c
 }
 

@@ -11,7 +11,7 @@
 struct Ov96RowerPacket;
 
 void ov96_021E8228(PokeathlonCourseData *, u32, u32, s32, s32);
-void ov96_021FDA30(Ov96RowerWork *work, struct Ov96RowerPacket *pkt);
+void ov96_021FDA30(Ov96RowerWork *work, Ov96RowerPacket *pkt);
 u32 ov96_021FDE08(Ov96RowerWork *work, s32 param_2, s32 param_3, s32 param_4);
 u32 ov96_021FDE6C(void *param_1, u32 param_2, u32 param_3);
 void ov96_021FDE7C(PokeathlonCourseData *course);

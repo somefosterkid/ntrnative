@@ -1,9 +1,16 @@
 #include "global.h"
+#include "overlay_42_unk_struct_ov44_02232031.h"
 #include "overlay_80_unk_struct_ov104_0223_c634.h"
 #include "overlay_80_frontier_anim.h"
 #include "sys_task.h"
 #include "constants/heap.h"
 #include "font.h"
+#include "frontier/frontier_script_manager.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
+#include "list_menu_2d.h"
+#include "frontier/frontier_menu_manager.h"
+#include "overlay_45_unk_struct_ov66_02234798.h"
 
 struct BattleFrontier;
 struct ListMenuCursor;
@@ -15,194 +22,20 @@ struct MsgData;
 struct String;
 struct MessageFormat;
 struct SysTask;
-struct SysTaskManager;
+struct SysTaskQueue;
 struct UnkStruct_ov63_0222BB38_t;
 struct UnkStruct_ov63_0222BEC0_t;
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 void String_Delete(String *string);
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 void FillWindowPixelBuffer(Window *window, u8 val);
 u8 AddTextPrinterParameterized(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, PrinterCallback_t callback);
 typedef struct ListMenuCursor ListMenuCursor;
-typedef struct MsgData MsgData;
-void ReadMsgDataIntoString(const MsgData *loader, u32 entryID, String *string);
-typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} ListMenuItem;
-typedef struct ListMenu ListMenu;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-typedef struct ListMenuTemplate {
-    const ListMenuItem *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-typedef struct ListMenu2D ListMenu2D;
-typedef struct SysTaskManager SysTaskManager;
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-typedef struct MessageFormat MessageFormat;
-void StringExpandPlaceholders(const MessageFormat *template, String *dst, const String *fmtString);
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-typedef struct FrontierMenuManager {
-    FrontierScriptManager *scriptMan;
-    SysTask *sysTask;
-    Window window;
-    Window *parent;
-    String *choiceStringBuffers[28];
-    MsgData *msgLoader;
-    MessageFormat *strTemplate;
-    u8 sysTaskDelay;
-    u8 unused;
-    u8 initialCursorPos;
-    u8 canExitWithB : 1;
-    u8 freeMsgLoaderOnDelete : 1;
-    u8 unused2 : 4;
-    u8 anchorRight : 1;
-    u8 anchorBottom : 1;
-    u8 anchorX;
-    u8 anchorY;
-    u8 unused3;
-    u8 optionCount;
-    u16 *unused4;
-    u16 *selectedOptionPtr;
-    ListMenu2DTemplate menuTemplate;
-    ListMenu2D *menu;
-    ListMenuItem menuChoiceStrings[28];
-    ListMenuTemplate listMenuTemplate;
-    ListMenu *listMenu;
-    u16 unused5;
-    u16 listMenuAltTextIndex;
-    ListMenuItem listMenuChoiceStrings[28];
-    u16 choicesAltTextEntryIDs[28];
-    u16 cursorPos;
-} FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    u8 unk_39;
-    MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    ListMenu2D *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 void ListMenuGetCurrentItemArrayId(ListMenu *menu, u16 *outPos);
 void ov80_0222EE14(FrontierMenuManager *menuManager, u16 entryID, u32 printerDelay);
 void ov80_0222EDA0(FrontierMenuManager *menuManager, s32 playSound);
-typedef struct UnkStruct_ov63_0222BEC0_t UnkStruct_ov63_0222BEC0;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-} UnkStruct_ov63_0222CC3C;
-typedef struct {
-    UnkStruct_ov63_0222CC3C unk_00;
-    u16 unk_04;
-    u8 unk_06;
-    u8 unk_07;
-} UnkStruct_ov63_0222CCB8;
 typedef struct UnkStruct_ov63_0222BB38_t UnkStruct_ov63_0222BB38;
 typedef struct {
     const UnkStruct_ov63_0222BEC0 *unk_00;
@@ -215,11 +48,10 @@ typedef struct {
     u8 unk_12;
     u8 unk_13;
 } UnkStruct_ov63_0222CE44;
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
-void ov80_0222EFD0(UnkStruct_ov63_0222CCB8 *param0, UnkStruct_ov63_0222BEC0 *param1, int param2, int action);
+void ov80_0222EFD0(UnkStruct_ov44_02232031 *param0, UnkStruct_ov63_0222BEC0 *param1, int param2, int action);
 s32 ov42_02228188(const UnkStruct_ov63_0222BEC0 *param0, int param1);
 void ov42_02229200(UnkStruct_ov63_0222CE44 *param0, u16 param1);
-void ov42_022299C0(UnkStruct_ov63_0222D77C *param0, const UnkStruct_ov63_0222CCB8 *param1);
+void ov42_022299C0(struct UnkStruct_ov42_022299C0 *param0, UnkStruct_ov44_02232031 *param1);
 void Heap_Free(void *ptr);
 void SysTask_Destroy(SysTask *task);
 extern const u8 ov80_0223BD44[7];
@@ -229,8 +61,8 @@ void ov80_0222EE7C(FrontierMenuManager *menuManager);
 void ov80_0222EEAC(FrontierMenuManager *menuManager);
 void ov80_0222EEC8(SysTask *task, void *data);
 
-UnkStruct_ov63_0222CC3C ov42_022282DC(const UnkStruct_ov63_0222BEC0 *param0);
-UnkStruct_ov63_0222CC3C ov42_022282E8(const UnkStruct_ov63_0222BEC0 *param0);
+UnkStruct_ov44_02232914 ov42_022282DC(const UnkStruct_ov63_0222BEC0 *param0);
+UnkStruct_ov44_02232914 ov42_022282E8(const UnkStruct_ov63_0222BEC0 *param0);
 typedef struct {
     u16 unk_00;
     u16 unk_02;
@@ -271,7 +103,7 @@ void ov80_0222EEAC(FrontierMenuManager *menuManager) {
 
 void ov80_0222EEC8(SysTask *task, void *data) {
     FrontierAnimData *animData = data;
-    UnkStruct_ov63_0222CCB8 v1;
+    UnkStruct_ov44_02232031 v1;
     u16 action = animData->animCmd->action;
     u16 count = animData->animCmd->count;
 
@@ -333,14 +165,14 @@ void ov80_0222EEC8(SysTask *task, void *data) {
     }
 }
 
-void ov80_0222EFD0(UnkStruct_ov63_0222CCB8 *param0, UnkStruct_ov63_0222BEC0 *param1, int param2, int action) {
-    param0->unk_07 = param2;
-    param0->unk_06 = _0223DC20[action].unk_02;
-    param0->unk_04 = _0223DC20[action].unk_00;
+void ov80_0222EFD0(UnkStruct_ov44_02232031 *param0, UnkStruct_ov63_0222BEC0 *param1, int param2, int action) {
+    param0->unk7 = param2;
+    param0->unk6 = _0223DC20[action].unk_02;
+    param0->unk4 = _0223DC20[action].unk_00;
 
-    if ((param0->unk_04 == 2) || (param0->unk_04 == 3) || (param0->unk_04 == 6)) {
-        param0->unk_00 = ov42_022282E8(param1);
+    if ((param0->unk4 == 2) || (param0->unk4 == 3) || (param0->unk4 == 6)) {
+        param0->unk0 = ov42_022282E8(param1);
     } else {
-        param0->unk_00 = ov42_022282DC(param1);
+        param0->unk0 = ov42_022282DC(param1);
     }
 }

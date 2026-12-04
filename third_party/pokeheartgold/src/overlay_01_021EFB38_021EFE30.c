@@ -21,7 +21,7 @@
 #include "save.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
-#include "overlay_01_unk_struct_ov83_0223_d9_ec.h"
+#include "linear_interpolation_task.h"
 #include "field/hblank_system_priv.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
@@ -74,8 +74,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -732,7 +730,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -852,7 +849,7 @@ typedef struct BerryPatchManager BerryPatchManager;
 BOOL ov01_021EFE30(EncounterEffect *encEffect);
 void ov01_021EFE34(LinearInterpolationTaskS32 *task, fx32 start, fx32 end, int numSteps);
 BOOL ov01_021EFE44(LinearInterpolationTaskS32 *task);
-void ov01_021EFE70(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3);
+void ov01_021EFE70(LinearInterpolationTaskFX32 *param0, fx32 param1, fx32 param2, int param3);
 
 BOOL ov01_021EFE30(EncounterEffect *encEffect) {
     return encEffect->hBlankFlag;
@@ -880,10 +877,10 @@ BOOL ov01_021EFE44(LinearInterpolationTaskS32 *task) {
     return 1;
 }
 
-void ov01_021EFE70(UnkStruct_ov83_0223D9EC *param0, fx32 param1, fx32 param2, int param3) {
-    param0->unk_00 = param1;
-    param0->unk_04 = param1;
-    param0->unk_08 = param2 - param1;
-    param0->unk_10 = param3;
-    param0->unk_0C = 0;
+void ov01_021EFE70(LinearInterpolationTaskFX32 *param0, fx32 param1, fx32 param2, int param3) {
+    param0->currentValue = param1;
+    param0->startValue = param1;
+    param0->delta = param2 - param1;
+    param0->numSteps = param3;
+    param0->currentStep = 0;
 }

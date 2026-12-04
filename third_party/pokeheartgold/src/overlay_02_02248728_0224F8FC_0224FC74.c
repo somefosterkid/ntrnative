@@ -17,7 +17,7 @@ s32 ov02_0224FC74(FieldSystemUnkSub120 *arg0, FieldSystemUnkSub120_Sub7E4 *arg1)
     return v0;
 }
 
-s32 FollowMon_PlaceholdersSet(void *, MessageFormat *);
+void FollowMon_PlaceholdersSet(FieldSystem *, MessageFormat *);
 
 void FollowMon_ExpandInteractionMessage(void *arg0, String *arg1, enum HeapID arg2, s32 arg3);
 

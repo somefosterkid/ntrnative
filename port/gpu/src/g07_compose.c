@@ -22,12 +22,13 @@ typedef struct G07Key {
 } G07Key;
 
 struct G07 {
-  int scale, w, h; /* scale: the grid pass C draws on (N); w, h: the output (256 N x 384 N) */
+  int scale, w, h; /* scale: the grid pass C draws on (N); w, h: the output (256 N x 384 N; widescreen (256 + 2 e) N x 384 N) */
+  int e, pw;       /* widescreen (g07_create_wide): DS pixels added on each side; the plan's width (256, or 258: the sides') */
   GLuint prog, vao, fbo, t_out, t_stage, t_src, t_3d, t_none; /* t_none: 1 x 1 RGBA8, cSmaa's when unused */
   GLuint prog_plan, fbo_plan, t_plan; /* the plan (g07_compose.frag's C_PLAN), 256 x 192 RG32UI */
   GLuint fbo_cap, t_cap; /* g07_compose_capsrc's: engine A without master brightness, 256 N x 192 N RGBA8 (made on first use) */
   unsigned plan_serial;               /* the pack the plan is made from (0: none) and the uniforms it read */
-  uint32_t plan_key[9];
+  uint32_t plan_key[10];
   int sc3d;
   VC_Line *own;    /* g07_stage_build's lines when the caller gives none */
   G07Pack *pack;   /* g07_compose's */
@@ -38,6 +39,7 @@ struct G07 {
    * first use, failed = drawn Off), the info texture and what it was made from */
   int up2d;
   int hiprec; /* g07_set_hiprec */
+  unsigned sidebg; /* g07_set_sidebg */
   struct { unsigned tex, ser; uint32_t bg; int ox, oy, y0, y1; } cap; /* g07_set_capbg */
   GLuint up_prog[G07_UP_N][3], fbo_info, t_info; /* [2]: a second analysis stage (MMPX at N >= 3: into t_info from t_info1) */
   GLuint fbo_info1, t_info1;                     /* the first stage's info when there are two */
@@ -48,6 +50,7 @@ struct G07 {
    * bottom), the 3D layer's number for the next compose (g07_set_3d_id), the check mode's readbacks and the counts */
   int reuse; /* 0 off (the default), 1 on, 2 check */
   unsigned id3d;
+  unsigned fill; /* g07_set_fill's: widescreen's fill bounds of the next compose's 3D layer (gpu_fill_tex), 0 none */
   int key_ok[2];
   G07Key key[2];
   uint8_t *chk[2];
@@ -122,9 +125,11 @@ static GLuint make_tex(GLenum ifmt, int w, int h) {
   return t;
 }
 
-G07 *g07_create(int scale, char *err, size_t errlen) {
-  if (scale < 1 || scale > GPU_MAX_SCALE) {
-    snprintf(err, errlen, "scale %d: 1..%d", scale, GPU_MAX_SCALE);
+G07 *g07_create(int scale, char *err, size_t errlen) { return g07_create_wide(scale, 0, err, errlen); }
+
+G07 *g07_create_wide(int scale, int e, char *err, size_t errlen) {
+  if (scale < 1 || scale > GPU_MAX_SCALE || e < 0 || e > GPU_WIDE_MAX) {
+    snprintf(err, errlen, "scale %d, wide %d: 1..%d, 0..%d", scale, e, GPU_MAX_SCALE, GPU_WIDE_MAX);
     return NULL;
   }
   G07 *c = calloc(1, sizeof *c);
@@ -133,7 +138,9 @@ G07 *g07_create(int scale, char *err, size_t errlen) {
     return NULL;
   }
   c->scale = scale;
-  c->w = VC_W * scale;
+  c->e = e;
+  c->pw = VC_W + (e > 0 ? 2 : 0);
+  c->w = (VC_W + 2 * e) * scale;
   c->h = VC_H * 2 * scale;
   c->rb = malloc((size_t)c->w * c->h * 4);
   c->prog = gpu_gl_program("g00_full.vert", "g07_compose.frag", err, errlen);
@@ -151,8 +158,8 @@ G07 *g07_create(int scale, char *err, size_t errlen) {
   GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_R32UI, VC_W, VC_H * 2, 0, GL_RED_INTEGER, GL_UNSIGNED_INT, NULL);
   c->t_none = make_tex(GL_RGBA8, 1, 1);
   GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-  c->t_plan = make_tex(GL_RG32UI, VC_W, VC_H);
-  GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_RG32UI, VC_W, VC_H, 0, GL_RG_INTEGER, GL_UNSIGNED_INT, NULL);
+  c->t_plan = make_tex(GL_RG32UI, c->pw, VC_H);
+  GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_RG32UI, c->pw, VC_H, 0, GL_RG_INTEGER, GL_UNSIGNED_INT, NULL);
   GL(GenFramebuffers)(1, &c->fbo);
   GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo);
   GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, c->t_out, 0);
@@ -170,18 +177,22 @@ G07 *g07_create(int scale, char *err, size_t errlen) {
   return c;
 }
 
-G07 *g07_create_metal(int scale, char *err, size_t errlen) {
-  if (scale < 1 || scale > GPU_MAX_SCALE) {
-    snprintf(err, errlen, "scale %d: 1..%d", scale, GPU_MAX_SCALE);
+G07 *g07_create_metal(int scale, char *err, size_t errlen) { return g07_create_metal_wide(scale, 0, err, errlen); }
+
+G07 *g07_create_metal_wide(int scale, int e, char *err, size_t errlen) {
+  if (scale < 1 || scale > GPU_MAX_SCALE || e < 0 || e > GPU_WIDE_MAX) {
+    snprintf(err, errlen, "scale %d, wide %d: 1..%d, 0..%d", scale, e, GPU_MAX_SCALE, GPU_WIDE_MAX);
     return NULL;
   }
   G07 *c = calloc(1, sizeof *c);
-  if (c == NULL || (c->mtl = gpu_mtl_c_create(scale, err, errlen)) == NULL) {
+  if (c == NULL || (c->mtl = gpu_mtl_c_create(scale, e, err, errlen)) == NULL) {
     free(c);
     return NULL;
   }
   c->scale = scale;
-  c->w = VC_W * scale;
+  c->e = e;
+  c->pw = VC_W + (e > 0 ? 2 : 0);
+  c->w = (VC_W + 2 * e) * scale;
   c->h = VC_H * 2 * scale;
   return c;
 }
@@ -285,6 +296,9 @@ static void uni_compose(GpuU *u, const G07 *c, VCoreState *s, int sc, int have3d
   u->cBackdrop = vc_555_to_rgb6(vc_pal(s, VC_ENG_A, 0, 0));
   u->cHofs = vc_eng16(s, VC_ENG_A, VC_REG_BG0HOFS) & 0x1FF;
   u->cBright = vc_eng16(s, VC_ENG_A, VC_REG_MASTER_BRIGHT);
+  u->uWide = (uint32_t)c->e | (uint32_t)c->e << 16; /* widescreen: the 3D layer's sides and the output's */
+  if (c->e > 0) u->uWide |= (uint32_t)(c->sidebg & 15u) << 28; /* (bits 16-27 the output's; 28-31 the BGs the sides continue) */
+  u->cWideFill = c->e > 0 && have3d && c->fill != 0 ? (uint32_t)vcore_get_wide_fill(s) : 0u; /* (vcore's setting: the same picture) */
   if (c->cap.bg != 0) {
     u->cCapBg = c->cap.bg, u->cCapOx = c->cap.ox, u->cCapOy = c->cap.oy, u->cCapY0 = c->cap.y0, u->cCapY1 = c->cap.y1;
     u->cCapSer = c->cap.ser;
@@ -307,8 +321,8 @@ int g07_compose(G07 *c, VCoreState *s, const VC_Line *stage, unsigned tex3d, int
  * composed only */
 static int plan_stale(G07 *c, const GpuU *u, unsigned serial) {
   if (!u->cCompose) return 0;
-  uint32_t key[9] = {u->cObjOn, u->cPrios, u->cBld, (uint32_t)u->cEva, (uint32_t)u->cEvb, (uint32_t)u->cEvy, u->cBackdrop,
-                     u->cBright, u->cCapBg};
+  uint32_t key[10] = {u->cObjOn, u->cPrios, u->cBld, (uint32_t)u->cEva, (uint32_t)u->cEvb, (uint32_t)u->cEvy, u->cBackdrop,
+                      u->cBright, u->cCapBg, u->uWide >> 28};
   if (serial == c->plan_serial && !memcmp(key, c->plan_key, sizeof key)) return 0;
   c->plan_serial = serial;
   memcpy(c->plan_key, key, sizeof key);
@@ -316,6 +330,7 @@ static int plan_stale(G07 *c, const GpuU *u, unsigned serial) {
 }
 
 void g07_set_hiprec(G07 *c, int on) { c->hiprec = on != 0; }
+void g07_set_sidebg(G07 *c, unsigned mask) { c->sidebg = mask & 15u; }
 void g07_set_capbg(G07 *c, unsigned tex, int bg, int ox, int oy, int y0, int y1, unsigned ser) {
   c->cap.bg = tex != 0 && y1 > y0 && (bg == 2 || bg == 3) ? (uint32_t)bg : 0;
   c->cap.tex = c->cap.bg ? tex : 0;
@@ -423,6 +438,7 @@ void g07_set_reuse(G07 *c, int mode) {
   c->key_ok[0] = c->key_ok[1] = 0;
 }
 void g07_set_3d_id(G07 *c, unsigned id) { c->id3d = id; }
+void g07_set_fill(G07 *c, unsigned tex) { c->fill = tex; }
 /* (g07_out_gen: one count for every G07, so that no number is given to two contents) */
 static unsigned long long sOutGen;
 unsigned long long g07_out_gen(const G07 *c) { return c->out_gen; }
@@ -510,7 +526,8 @@ static void pack_up(G07 *c, const G07Pack *k) {
 static int compose_draw(G07 *c, const G07Pack *k, unsigned tex3d, unsigned smaa, GpuU *u0, int rows) {
   GpuU u = *u0;
   int plan = plan_stale(c, &u, k->aserial);
-  if (c->mtl != NULL) return gpu_mtl_compose(c->mtl, k->stage, k->src, k->serial, plan, tex3d, smaa, c->cap.tex, &u, rows);
+  if (c->mtl != NULL)
+    return gpu_mtl_compose(c->mtl, k->stage, k->src, k->serial, plan, tex3d, smaa, c->cap.tex, u.cWideFill ? c->fill : 0, &u, rows);
   pack_up(c, k);
 
   GLenum buf = GL_COLOR_ATTACHMENT0;
@@ -522,7 +539,7 @@ static int compose_draw(G07 *c, const G07Pack *k, unsigned tex3d, unsigned smaa,
     GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo_plan);
     GL(DrawBuffers)(1, &buf);
     gpu_gl_invalidate(1);
-    GL(Viewport)(0, 0, VC_W, VC_H);
+    GL(Viewport)(0, 0, c->pw, VC_H);
     GL(UseProgram)(c->prog_plan);
     tex_unit(c->prog_plan, 0, "cStage", c->t_stage);
     gpu_gl_uniforms(&u);
@@ -532,10 +549,10 @@ static int compose_draw(G07 *c, const G07Pack *k, unsigned tex3d, unsigned smaa,
   GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo);
   GL(DrawBuffers)(1, &buf);
   if (rows == 3) gpu_gl_invalidate(1); /* overwritten whole */
-  GL(Viewport)(0, 0, VC_W * c->scale, VC_H * 2 * c->scale);
+  GL(Viewport)(0, 0, c->w, VC_H * 2 * c->scale);
   if (rows != 3) { /* one screen: the other keeps its pixels */
     GL(Enable)(GL_SCISSOR_TEST);
-    GL(Scissor)(0, rows == 1 ? 0 : VC_H * c->scale, VC_W * c->scale, VC_H * c->scale);
+    GL(Scissor)(0, rows == 1 ? 0 : VC_H * c->scale, c->w, VC_H * c->scale);
   }
   GL(UseProgram)(prog);
   tex_unit(prog, 0, "cPlan", c->t_plan);
@@ -544,6 +561,7 @@ static int compose_draw(G07 *c, const G07Pack *k, unsigned tex3d, unsigned smaa,
   tex_unit(prog, 3, "cSmaa", tex3d && smaa ? smaa : c->t_none);
   if (prog != c->prog) tex_unit(prog, 4, "cUpInfo", c->t_info);
   tex_unit(prog, 5, "cCapBank", c->cap.tex ? c->cap.tex : c->t_src); /* (bound when unread, as c3d) */
+  tex_unit(prog, 6, "cFill", u.cWideFill ? c->fill : c->t_plan);    /* (the same) */
   gpu_gl_uniforms(&u);
   GL(DrawArrays)(GL_TRIANGLES, 0, 3);
   if (rows != 3) GL(Disable)(GL_SCISSOR_TEST);
@@ -554,17 +572,17 @@ static int compose_draw(G07 *c, const G07Pack *k, unsigned tex3d, unsigned smaa,
 }
 
 unsigned g07_compose_capsrc(G07 *c, VCoreState *s, const G07Pack *k, unsigned tex3d, int sc, unsigned smaa) {
-  const int h = VC_H * c->scale;
+  const int h = VC_H * c->scale, cw = VC_W * c->scale; /* (the DS's 256 columns: a capture has no sides) */
   if (c->mtl != NULL) { /* (gpu_mtl_capsrc uploads pack k when pass C was reused: g07_compose_packed drew nothing) */
     GpuU u;
     uni_compose(&u, c, s, sc, tex3d != 0, smaa != 0);
-    u.cCompose = 1, u.cATop = 1, u.cBright = 0; /* (as below) */
+    u.cCompose = 1, u.cATop = 1, u.cBright = 0, u.uWide &= 0xFFFFu, u.cWideFill = 0; /* (as below) */
     return gpu_mtl_capsrc(c->mtl, k->stage, k->src, k->serial, plan_stale(c, &u, k->aserial), tex3d, smaa, c->cap.tex, &u);
   }
   pack_up(c, k); /* (pass C reused for this frame left its textures at an older pack) */
   if (c->t_cap == 0) {
-    c->t_cap = make_tex(GL_RGBA8, c->w, h);
-    GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_RGBA8, c->w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    c->t_cap = make_tex(GL_RGBA8, cw, h);
+    GL(TexImage2D)(GL_TEXTURE_2D, 0, GL_RGBA8, cw, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     GL(GenFramebuffers)(1, &c->fbo_cap);
     GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo_cap);
     GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, c->t_cap, 0);
@@ -577,6 +595,8 @@ unsigned g07_compose_capsrc(G07 *c, VCoreState *s, const G07Pack *k, unsigned te
   u.cCompose = 1; /* the compositor's picture whatever engine A displays, on top (the output's first 192 N rows) */
   u.cATop = 1;
   u.cBright = 0; /* a capture is taken before master brightness */
+  u.uWide &= 0xFFFFu; /* the DS's 256 columns only (the 3D layer's offset stays) */
+  u.cWideFill = 0;     /* (no sides: nothing to fill) */
   int plan = plan_stale(c, &u, k->aserial); /* (the next frame's pass C plans again when its master brightness is not 0) */
   GLenum buf = GL_COLOR_ATTACHMENT0;
   GL(Disable)(GL_DEPTH_TEST);
@@ -586,7 +606,7 @@ unsigned g07_compose_capsrc(G07 *c, VCoreState *s, const G07Pack *k, unsigned te
     GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo_plan);
     GL(DrawBuffers)(1, &buf);
     gpu_gl_invalidate(1);
-    GL(Viewport)(0, 0, VC_W, VC_H);
+    GL(Viewport)(0, 0, c->pw, VC_H);
     GL(UseProgram)(c->prog_plan);
     tex_unit(c->prog_plan, 0, "cStage", c->t_stage);
     gpu_gl_uniforms(&u);
@@ -596,7 +616,7 @@ unsigned g07_compose_capsrc(G07 *c, VCoreState *s, const G07Pack *k, unsigned te
   GL(BindFramebuffer)(GL_FRAMEBUFFER, c->fbo_cap);
   GL(DrawBuffers)(1, &buf);
   gpu_gl_invalidate(1);
-  GL(Viewport)(0, 0, c->w, h);
+  GL(Viewport)(0, 0, cw, h);
   GL(UseProgram)(prog);
   tex_unit(prog, 0, "cPlan", c->t_plan);
   tex_unit(prog, 1, "cSrc1x", c->t_src);
@@ -604,6 +624,7 @@ unsigned g07_compose_capsrc(G07 *c, VCoreState *s, const G07Pack *k, unsigned te
   tex_unit(prog, 3, "cSmaa", tex3d && smaa ? smaa : c->t_none);
   if (prog != c->prog) tex_unit(prog, 4, "cUpInfo", c->t_info);
   tex_unit(prog, 5, "cCapBank", c->cap.tex ? c->cap.tex : c->t_src);
+  tex_unit(prog, 6, "cFill", c->t_plan); /* (no sides: unread) */
   gpu_gl_uniforms(&u);
   GL(DrawArrays)(GL_TRIANGLES, 0, 3);
   GL(BindFramebuffer)(GL_FRAMEBUFFER, 0);

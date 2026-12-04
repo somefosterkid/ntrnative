@@ -36,7 +36,7 @@ void ov112_021E6004(void) {
         return;
     case 0x3C:
         ov112_021FFB24.unk1D = 0x3EU;
-        MI_CpuCopy8(ov112_021FFAA4.unk_24 + 0x10, ov112_021FFAA4.unk_30 + 8, 0x28U);
+        MI_CpuCopy8(ov112_021FFAA4.unk_24->unk_10, ov112_021FFAA4.unk_30 + 8, 0x28U);
         ov112_021E5EC4(ov112_021FFAA4.unk_30, (u8 *)0xD480, 0x224);
         ov112_021E5EEC();
         return;

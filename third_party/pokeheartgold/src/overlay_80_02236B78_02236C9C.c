@@ -1,17 +1,9 @@
 #include "global.h"
+#include "frontier_pokemon.h"
 
 #include "math_util.h"
 #include "overlay_80_02236B78.h"
 #include "filesystem_files_def.h"
-
-typedef struct FrontierPokemonBase {
-    u16 species;
-    u16 moves[4];
-    u8 evFlags;
-    u8 nature;
-    u16 item;
-    u16 form;
-} FrontierPokemonBase;
 
 void ov80_02229EF4(FrontierPokemonBase *monData, int narcIdx, enum NarcId narcID);
 

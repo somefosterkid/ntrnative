@@ -32,6 +32,8 @@
 #include "terrain_attributes.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "overlay_80_battle_tower.h"
+#include "field/terrain_collision_manager.h"
 
 struct BattleRegulation;
 
@@ -829,8 +831,6 @@ enum TextBank {
 
 void DestroyMsgData(MsgData *loader);
 
-typedef struct ListMenu2D ListMenu2D;
-
 void MessageFormat_Delete(MessageFormat *template);
 
 enum MapHeaderID {
@@ -1442,9 +1442,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -1470,8 +1467,6 @@ typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 

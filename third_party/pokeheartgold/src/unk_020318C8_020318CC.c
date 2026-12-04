@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 
 #include "constants/heap.h"
 
@@ -24,8 +26,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct WiFiPlazaQuestion {
     u32 questionNumber;
     u32 selectedAnswer;
@@ -175,52 +175,6 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 typedef struct PokemonSpriteManager PokemonSpriteManager;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSprite SoftwareSprite;
@@ -336,7 +290,7 @@ typedef struct ChooseStarterApp {
     Menu *confirmationMenu;
     G2dRenderer g2dRenderer;
     SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
+    GF_2DGfxResMan *spriteResourceCollection[6];
     PokemonSpriteManager *spriteManager;
     PokemonSprite *sprites[3];
     StarterPreviewGraphics previewGraphics;
@@ -1096,8 +1050,8 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
 
 void sub_020318CC(void *wiFiPlazaQuestion);
 MigratedPokemon *sub_020318E8(UnkStruct_unk_020318C8_020318CC_2FC1 *saveData);
-enum ChoiceStep sub_020318F4(ChooseStarterApp *app);
-BOOL sub_020318F8(const UnkStruct_unk_020318C8_020318CC_2FC1 *saveData);
+u32 sub_020318F4(const WiFiPlazaQuestion *wiFiPlazaQuestion);
+u32 sub_020318F8(const WiFiPlazaQuestion *wiFiPlazaQuestion);
 void sub_020318FC(WiFiPlazaQuestion *wiFiPlazaQuestion, u32 questionNumber);
 void sub_02031900(WiFiPlazaQuestion *wiFiPlazaQuestion, u32 selectedAnswer);
 
@@ -1111,12 +1065,12 @@ MigratedPokemon *sub_020318E8(UnkStruct_unk_020318C8_020318CC_2FC1 *saveData) {
     return SaveArray_Get(saveData, SAVE_TABLE_ENTRY_PAL_PARK_TRANSFER);
 }
 
-enum ChoiceStep sub_020318F4(ChooseStarterApp *app) {
-    return app->choiceStep;
+u32 sub_020318F4(const WiFiPlazaQuestion *wiFiPlazaQuestion) {
+    return wiFiPlazaQuestion->questionNumber;
 }
 
-BOOL sub_020318F8(const UnkStruct_unk_020318C8_020318CC_2FC1 *saveData) {
-    return saveData->dataExists;
+u32 sub_020318F8(const WiFiPlazaQuestion *wiFiPlazaQuestion) {
+    return wiFiPlazaQuestion->selectedAnswer;
 }
 
 void sub_020318FC(WiFiPlazaQuestion *wiFiPlazaQuestion, u32 questionNumber) {

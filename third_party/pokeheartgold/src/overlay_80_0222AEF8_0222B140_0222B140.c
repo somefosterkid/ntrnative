@@ -6,6 +6,8 @@
 #include "overlay_80_battle_factory.h"
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
+#include "unk_02035900.h"
+#include "save_frontier.h"
 
 struct BattleFactorySave;
 
@@ -13,8 +15,6 @@ struct FieldBattleDTO;
 
 struct Party;
 
-
-typedef struct BattleFactorySave BattleFactorySave;
 
 u16 sub_0203769C(void);
 
@@ -38,7 +38,6 @@ void ov80_0222B140(int netID, int sLotoId, void *param2, void *battleFactory) {
     dummy += (7 + 1);
 }
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 BOOL ov80_0222B174(BattleFactory *battleFactory);
 

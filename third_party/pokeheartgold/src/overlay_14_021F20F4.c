@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 
 #include "bag.h"
 #include "unk_02005D10.h"
@@ -65,7 +66,7 @@ s32 ov14_021F21D0(void *arg0) {
 
     ov14_021F6654(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys), 0x25);
     GridInputHandler_SetButtonInputMode(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2C, 1);
-    v0 = *(u32 *)((u8 *)(*(void **)arg0) + 8);
+    v0 = ((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8;
     switch (v0) {
     case 0:
         ov14_021F685C(arg0, 0, 0, 0x27);

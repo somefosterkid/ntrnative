@@ -173,7 +173,7 @@ void main() {
     for (int dy = -1; dy <= 1; dy++)
       for (int dx = -1; dx <= 1; dx++) {
         ivec2 c = b + ivec2(dx, dy);
-        if (c.x >= 0 && c.y >= 0 && c.x < 256 && c.y < 192) v |= texelFetch(uEm, c, 0).x;
+        if (c.x >= 0 && c.y >= 0 && c.x < 256 + 2 * int(uWide & 0xFFFFu) && c.y < 192) v |= texelFetch(uEm, c, 0).x;
       }
   }
   oOut = uvec4(v, 0u, 0u, 0u);

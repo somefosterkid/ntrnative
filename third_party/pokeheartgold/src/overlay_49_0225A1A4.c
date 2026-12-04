@@ -23,11 +23,8 @@
 #include "overlay_49_unk_struct_ov70_0226_c6f8.h"
 #include "overlay_49_plaza_api.h"
 
-
 struct G3DPipelineBuffers;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TouchHitboxController;

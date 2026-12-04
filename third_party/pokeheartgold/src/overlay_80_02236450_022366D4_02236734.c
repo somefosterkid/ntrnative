@@ -8,19 +8,21 @@
 #include "pokemon.h"
 #include "scrcmd_9.h"
 #include "unk_0204A3F4.h"
+#include "overlay_80_02236450.h"
+#include "overlay_80_battle_tower.h"
 
 typedef enum HeapID HeapID;
 
-u32 ov80_02236AF0(u8);
+
 
 extern const u16 ov80_0223C048[];
 
-void ov80_02229EF4(void *param_1, s32 param_2, NarcId param_3);
+void ov80_02229EF4(FrontierPokemonBase *param_1, s32 param_2, NarcId param_3);
 
-u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID);
+u32 ov80_02236734(BattleTower *battleTower, FrontierPokemon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID);
 
-u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID) {
-    u16 monData[8];
+u32 ov80_02236734(BattleTower *battleTower, FrontierPokemon *dto, u16 setID, u32 otID, u32 givenPersonality, u8 ivs, u8 partyIndex, int giveReservedItem, u32 heapID) {
+    FrontierPokemonBase monData;
     u32 friendship;
     u32 personality;
     u32 value;
@@ -29,50 +31,50 @@ u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32
     int count;
     int ability;
 
-    MI_CpuFill8(dto, 0, sizeof(BattleTowerMon));
-    ov80_02229EF4(monData, setID, (NarcId)(ov80_02236AF0(battleTower[0xf])));
+    MI_CpuFill8(dto, 0, sizeof(FrontierPokemon));
+    ov80_02229EF4(&monData, setID, (NarcId)(ov80_02236AF0(battleTower->challengeMode)));
 
-    dto->species = monData[0];
-    dto->form = monData[7];
+    dto->species = monData.species;
+    dto->form = monData.form;
     if (giveReservedItem != 0) {
         dto->item = ov80_0223C048[partyIndex];
     } else {
-        dto->item = monData[6];
+        dto->item = monData.item;
     }
 
     friendship = 0xff;
     for (i = 0; i < 4; i++) {
-        dto->moves[i] = monData[1 + i];
-        if (monData[1 + i] == 0xda) {
+        dto->moves[i] = monData.moves[i];
+        if (monData.moves[i] == 0xda) {
             friendship = 0;
         }
     }
 
-    dto->otId = otID;
+    dto->otID = otID;
 
     if (givenPersonality == 0) {
         do {
-            u32 lo = FrontierFieldSystem_0204B510((FrontierFieldSystem *)(battleTower));
-            u32 hi = FrontierFieldSystem_0204B510((FrontierFieldSystem *)(battleTower));
+            u32 lo = FrontierFieldSystem_0204B510(battleTower);
+            u32 hi = FrontierFieldSystem_0204B510(battleTower);
             personality = lo | (hi << 16);
-        } while (((u8 *)monData)[0xb] != GetNatureFromPersonality(personality) || CalcShininessByOtIdAndPersonality(otID, personality) == 1);
-        dto->pid = personality;
+        } while (monData.nature != GetNatureFromPersonality(personality) || CalcShininessByOtIdAndPersonality(otID, personality) == 1);
+        dto->personality = personality;
     } else {
         personality = givenPersonality;
-        dto->pid = personality;
+        dto->personality = personality;
     }
 
-    dto->hpIv = ivs;
-    dto->atkIv = ivs;
-    dto->defIv = ivs;
-    dto->spdIv = ivs;
-    dto->spAtkIv = ivs;
-    dto->spDefIv = ivs;
+    dto->hpIV = ivs;
+    dto->atkIV = ivs;
+    dto->defIV = ivs;
+    dto->speedIV = ivs;
+    dto->spAtkIV = ivs;
+    dto->spDefIV = ivs;
 
     count = 0;
     for (i = 0; i < 6; i++) {
         value = MaskOfFlagNo(i);
-        if (value & ((u8 *)monData)[0xa]) {
+        if (value & monData.evFlags) {
             count++;
         }
     }
@@ -82,17 +84,17 @@ u32 ov80_02236734(u8 *battleTower, BattleTowerMon *dto, u16 setID, u32 otID, u32
     }
     for (i = 0; i < 6; i++) {
         value = MaskOfFlagNo(i);
-        if (value & ((u8 *)monData)[0xa]) {
-            dto->evs[i] = evs;
+        if (value & monData.evFlags) {
+            dto->evList[i] = evs;
         }
     }
 
-    dto->ppUp = 0;
+    dto->combinedPPUps = 0;
     dto->language = gGameLanguage;
 
     ability = GetMonBaseStat(dto->species, 0x19);
     if (ability != 0) {
-        if (dto->pid & 1) {
+        if (dto->personality & 1) {
             dto->ability = ability;
         } else {
             dto->ability = GetMonBaseStat(dto->species, 0x18);

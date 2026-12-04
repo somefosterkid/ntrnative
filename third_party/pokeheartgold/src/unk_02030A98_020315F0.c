@@ -5,38 +5,9 @@
 #include "pm_string.h"
 #include "pokemon_types_def.h"
 #include "geonet_locations.h"
+#include "unk_02030A80.h"
 
-struct UnkStruct_02030A80_t;
 
-typedef struct UnkStruct_02030A80_t UnkStruct_02030A80;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_0202F298_sub1;
-
-struct UnkStruct_02030A80_t {
-    u16 unk_00[8];
-    u32 id;
-    u8 gender;
-    u8 month;
-    u8 appearance;
-    u8 country;
-    u8 region;
-    u8 version;
-    u8 language;
-    u8 isEgg : 1;
-    u8 form : 7;
-    u16 species;
-    u8 unk_1E;
-    u8 unk_1F;
-    union {
-        MailMessage unk_20_val1;
-        u16 unk_20_val2[40];
-    };
-    u8 unk_70[12];
-    UnkStruct_0202F298_sub1 unk_7C;
-};
 
 enum Species {
     SPECIES_NONE = 0,
@@ -541,8 +512,8 @@ u8 sub_02070438(u16 monSpecies, u8 monForm);
 
 int sub_020315F0(const UnkStruct_02030A80 *param0);
 
-u32 sub_02031610(void *arg0);
-u8 sub_02031620(void *arg0);
+u32 sub_02031610(const UnkStruct_02030A80 *arg0);
+u8 sub_02031620(const UnkStruct_02030A80 *arg0);
 u8 sub_0203162C(struct UnkStruct_02030A80_t *arg0);
 
 int sub_020315F0(const UnkStruct_02030A80 *param0) {
@@ -553,20 +524,20 @@ int sub_020315F0(const UnkStruct_02030A80 *param0) {
     return sub_02070438(param0->species, param0->form);
 }
 
-u32 sub_02031610(void *arg0) {
+u32 sub_02031610(const UnkStruct_02030A80 *arg0) {
     u32 v0;
 
-    v0 = (u32)(*(u8 *)((u8 *)arg0 + 0x1B) << 0x1F) >> 0x1F;
+    v0 = arg0->isEgg;
     if (v0 > 1U) {
         v0 = 1;
     }
     return v0;
 }
 
-u8 sub_02031620(void *arg0) {
+u8 sub_02031620(const UnkStruct_02030A80 *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0x17);
+    v0 = arg0->country;
     if ((u32)v0 >= 0xEAU) {
         v0 = 0;
     }

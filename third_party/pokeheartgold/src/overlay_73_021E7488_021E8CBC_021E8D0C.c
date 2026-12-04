@@ -15,8 +15,6 @@ struct BoxPokemon;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -24,14 +22,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -65,9 +55,7 @@ struct WorldExchangeTrainerError;
 
 extern void DWC_InitInetEx(DWCInetControl *inetCntl, u16 dmaNo, u16 powerMode, u16 ssl_priority);
 
-
 extern void DWC_ConnectInetAsync(void);
-
 
 typedef u16 charcode_t;
 
@@ -107,9 +95,7 @@ extern BOOL DWC_CheckInet(void);
 
 extern void DWC_ProcessInet(void);
 
-
 extern void DWC_CleanupInet(void);
-
 
 extern void DWC_ClearError(void);
 
@@ -180,7 +166,6 @@ int ov73_021E8DB8(WifiBattleTowerAppState *appState) {
     return BT_LOOP_STATE_MAIN;
 }
 
-
 DWCNasLoginState DWC_NASLoginProcess(void);
 
 BOOL DWC_ShutdownGHTTP(void);
@@ -245,9 +230,6 @@ int ov73_021E8DC8(WifiBattleTowerAppState *appState) {
 
     return BT_LOOP_STATE_MAIN;
 }
-
-
-
 
 void ov72_022378C0(s32 profileId, u64 friendKey);
 

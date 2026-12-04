@@ -2,29 +2,7 @@
 
 #include "sprite.h"
 #include "sprite_system.h"
-
-struct BattleAnimSystem;
-
-typedef struct BattleAnimSystem BattleAnimSystem;
-
-typedef struct XYTransformContext {
-    s16 x;
-    s16 y;
-    s32 data[8];
-} XYTransformContext;
-
-typedef struct GrassWhistleSpriteContext {
-    BattleAnimSystem *battleAnimSys;
-    SpriteSystem *spriteSys;
-    SpriteManager *spriteMan;
-    int unused;
-    int dirX;
-    int dirY;
-    ManagedSprite *sprites[15];
-    XYTransformContext notePos[15];
-    int noteDelay;
-    int noteIndex;
-} GrassWhistleSpriteContext;
+#include "overlay_07_grass_whistle_sprite_context.h"
 
 void ov07_0222FEB0(ManagedSprite *sprite, XYTransformContext *pos, int dirX, int dirY);
 

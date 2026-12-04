@@ -68,8 +68,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -84,7 +82,6 @@ struct UnkStruct_0205C22C_t;
 struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
-typedef struct LocalMapObject MapObject;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -700,7 +697,6 @@ typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef u16 charcode_t;
 typedef struct JournalEntry JournalEntry;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -847,15 +843,15 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
         }
     }
 }
-int sub_02060BFC(const MapObject *mapObj, int x, int y, int z);
-int sub_02060D94(const MapObject *mapObj, int x, int y, int z);
-int sub_02060DEC(const MapObject *mapObj, int x, int z, int dir);
+BOOL sub_02060BFC(const LocalMapObject *mapObj, int x, int y, int z);
+int sub_02060D94(const LocalMapObject *mapObj, int x, int y, int z);
+int sub_02060DEC(const LocalMapObject *mapObj, int x, int z, int dir);
 int GetDeltaXByFacingDirection(int dir);
 int GetDeltaYByFacingDirection(int dir);
 
-u32 sub_0205DAA8(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
+u32 sub_0205DAA8(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, int dir);
 
-u32 sub_0205DAA8(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir) {
+u32 sub_0205DAA8(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, int dir) {
     int x = MapObject_GetXCoord(mapObj) + GetDeltaXByFacingDirection(dir);
     int y = MapObject_GetYCoord(mapObj);
     int z = MapObject_GetZCoord(mapObj) + GetDeltaYByFacingDirection(dir);

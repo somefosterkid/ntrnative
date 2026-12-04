@@ -1,12 +1,11 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
 struct ObjectEventGfxRenderDetailsEntry;
 
-typedef struct MapObject MapObject;
 
 typedef struct MapObjectManager MapObjectManager;
 
@@ -292,9 +291,9 @@ enum ObjectEventGfx {
     OBJ_EVENT_GFX_SENTINEL_ID = 65535,
 };
 
-BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, MapObject **mapObj, int *startIdx, u32 status);
+BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, LocalMapObject **mapObj, int *startIdx, u32 status);
 
-u32 MapObject_GetSpriteID(void *);
+u32 MapObject_GetSpriteID(LocalMapObject *);
 
 typedef struct ObjectEventGfxRenderDetailsEntry {
     u16 modelType : 4;
@@ -304,22 +303,22 @@ typedef struct ObjectEventGfxRenderDetailsEntry {
     u16 padding : 4;
 } ObjectEventGfxRenderDetailsEntry;
 
-const ObjectEventGfxRenderDetailsEntry *ov5_021ECD04(const MapObject *param0);
+const ObjectEventGfxRenderDetailsEntry *ov5_021ECD04(const LocalMapObject *param0);
 
-int BerryPatchGraphics_GetCurrentGraphicsResourceID(const MapObject *mapObject);
+int BerryPatchGraphics_GetCurrentGraphicsResourceID(const LocalMapObject *mapObject);
 
 int ov5_021EDD2C(int param0);
 
-int ov01_021FA01C(const MapObjectManager *param0, int param1, const MapObject *param2);
+int ov01_021FA01C(const MapObjectManager *param0, int param1, const LocalMapObject *param2);
 
-const ObjectEventGfxRenderDetailsEntry *ov01_021F9318(const MapObject *param0);
+const ObjectEventGfxRenderDetailsEntry *ov01_021F9318(const LocalMapObject *param0);
 
 u8 ov01_021FA28C(s32 id);
 
-int ov01_021FA01C(const MapObjectManager *param0, int param1, const MapObject *param2) {
+int ov01_021FA01C(const MapObjectManager *param0, int param1, const LocalMapObject *param2) {
     int spriteID;
     int index = 0;
-    MapObject *obj = 0L;
+    LocalMapObject *obj = 0L;
 
     while (MapObjectManager_GetNextObjectWithFlagFromIndex(param0, &obj, &index, 1 << 0) == 1) {
         if (param2 != 0L && param2 == obj) {

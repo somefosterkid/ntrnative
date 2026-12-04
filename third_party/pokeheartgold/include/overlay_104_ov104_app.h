@@ -21,7 +21,7 @@ typedef struct ov104_App {
     struct Camera *camera;
     ov104_Slot slots[3];
     struct NNSFndAllocator allocator;
-    u8 pad_b[0x164 - 0x158];
+    VecFx32 target;
     u8 flagA;
     u8 flagB;
     u8 flagC;

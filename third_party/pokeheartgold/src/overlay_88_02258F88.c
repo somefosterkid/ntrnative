@@ -1,12 +1,11 @@
 #include "global.h"
+#include "sprite.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "bg_window.h"
 #include "filesystem.h"
 #include "gf_gfx_planes.h"
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 typedef struct {
     union {
@@ -19,57 +18,6 @@ typedef struct {
         };
     };
 } UnkStruct_ov66_02231428;
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 
 typedef struct WiFiPlazaNewsBlinkStage {
     u32 tileIndex;
@@ -92,7 +40,7 @@ typedef struct WiFiPlazaNewsGraphics {
     BgConfig *bgConfig;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *spriteResources[4];
+    GF_2DGfxResMan *spriteResources[4];
     NARC *narc;
 } WiFiPlazaNewsGraphics;
 

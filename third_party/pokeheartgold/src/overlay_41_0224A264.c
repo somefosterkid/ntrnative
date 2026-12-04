@@ -34,7 +34,7 @@ s32 ov41_0224A7F8(void *);
 s32 ov41_0224A888(void *);
 void *ov41_0224A928(void *, s32, s32, s32, s32, s32);
 s32 ov41_0224A9B0(void *);
-void ov41_0224A27C(UnkStruct_ov22_02259D2C *work, void *arg1, u8 *arg2);
+void ov41_0224A27C(UnkStruct_ov22_02259D2C *work, void *arg1, enum MenuInputState *arg2);
 
 void ov41_0224A264(UnkStruct_ov21_021DDEC8 *param0) {
     Sprite_SetAnimationFrame(param0->unk_00, GX_OAM_MODE_NORMAL);
@@ -44,7 +44,7 @@ void ov41_0224A270(UnkStruct_ov21_021DDEC8 *param0) {
     Sprite_SetAnimationFrame(param0->unk_00, GX_OAM_MODE_XLU);
 }
 
-void ov41_0224A27C(UnkStruct_ov22_02259D2C *work, void *arg1, u8 *arg2) {
+void ov41_0224A27C(UnkStruct_ov22_02259D2C *work, void *arg1, enum MenuInputState *arg2) {
     void *v0;
 
     work->unk_80 = arg2;

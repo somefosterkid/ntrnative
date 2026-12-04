@@ -6,7 +6,6 @@
 #include "map_object.h"
 #include "gf_3d_loader.h"
 
-struct MapObject;
 struct MapObjectManager;
 struct GF_2DGfxRawResMan;
 struct ResourceHeap;
@@ -15,7 +14,6 @@ struct SysTaskQueue;
 struct TextureResourceManager;
 struct UnkStruct_ov5_021ED0A4_t;
 struct UnkStruct_ov5_021ED110;
-typedef struct MapObject MapObject;
 typedef struct TextureResourceManager TextureResourceManager;
 enum TaskState {
     TASK_STATE_ACTIVE = 0,

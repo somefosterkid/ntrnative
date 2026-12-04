@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_07.h"
 
 #include "constants/heap.h"
 #include "error_handling.h"
@@ -7,7 +8,6 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_battle_anim_funcs.h"
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 BOOL ov07_0221BFC0(BattleAnimSystem *system) {
     if (system == NULL) {

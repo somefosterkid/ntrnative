@@ -15,9 +15,8 @@
 #include "overlay_40_unk_struct_ov62_02233310.h"
 #include "overlay_40_unk_struct_ov62_0223118c.h"
 
-struct StringTemplate;
+struct MessageFormat;
 
-typedef struct StringTemplate StringTemplate;
 
 typedef struct {
     int unk_00;
@@ -37,13 +36,13 @@ void ov40_0222F9C0(UnkStruct_ov62_0223359C *param0) {
     Sprite_DeleteAndFreeResources(param0->unk_18[1]);
 }
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
-struct MessageLoader;
+struct MsgData;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct TouchScreenActions;
 
@@ -139,7 +138,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchscreenHitbox *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     UnkStruct_02021AC8 unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -540,9 +539,8 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
 typedef struct {
     int unk_00;

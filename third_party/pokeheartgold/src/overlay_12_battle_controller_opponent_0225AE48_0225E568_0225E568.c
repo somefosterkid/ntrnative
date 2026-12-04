@@ -27,7 +27,6 @@ struct ActionSelectData;
 
 struct BattleMonOBJData;
 
-struct BattleSubscreen;
 
 struct BattleSystem;
 
@@ -343,72 +342,17 @@ typedef struct MoveDisplayData {
     TextWindowLayout ppLabelWindows[4];
 } MoveDisplayData;
 
-typedef struct BattleSubscreen {
-    BattleSystem *battleSys;
-    u8 *suppressActivationSfxPtr;
-    SysTask *animatePartyBallsTask;
-    SysTask *menuTransitionTask;
-    SysTask *unused_10;
-    UnusedStruct_ov16_02268A14_sub1 unused_14;
-    ActiveMenuData activeMenuData;
-    u16 *tilemapBuffers[7];
-    u16 *subscreenPaletteBuf;
-    u16 *normalMovePalBuf;
-    u16 *speedUpMovePalBuf;
-    SysTask *speedUpPaletteTask;
-    MoveDisplayData moveDisplayData[4];
-    UnkStruct_02012744 *fontOAMManager;
-    FontOAMEntry fontOAMEntry[13];
-    UnkStruct_02012B20 *unused_5B8;
-    ManagedSprite *playerPartyBallSprites[6];
-    ManagedSprite *opponentPartyBallSprites[6];
-    ManagedSprite *moveSelectSprites[4];
-    ManagedSprite *categoryIconSprites[4];
-    ManagedSprite *targetSelectPokeIconSprites[4];
-    SysTask *pokeIconAnimTasks[4];
-    PartyBallAnimState partyBallAnimState[6];
-    SysTask *unused_664;
-    u8 unused_668;
-    u8 unused_669;
-    u8 battlerType;
-    s8 activeMenuConfigIndex;
-    u8 targetingLayout;
-    u8 trainerGender;
-    u8 isPanelSliding;
-    u8 hasCancelButton;
-    u8 unused_670;
-    s16 unused_672;
-    u8 pulseCursorDirection;
-    s16 pulseCursorBlendValue;
-    SysTask *pulseCursorTask;
-    MenuButtonPressAnimState menuButtonPressAnimState;
-    UnusedStruct_ov16_02268A14_sub4 unused_6A0;
-    s32 panelScrollPos;
-    s32 slideSpeed;
-    s32 targetOffset;
-    BattleCursor *cursorRenderer;
-    MenuCursor cursor;
-    u8 suppressActivationSfx;
-    u8 isWaitingForPartner;
-    struct {
-        Indicator *indicator;
-        u8 step;
-        u8 phase;
-        u8 delay;
-    } catchTutorialState;
-} BattleSubscreen;
+void BattleInput_ChangeMenu(NARC *unused, NARC *spriteNarc, BattleInput *btlSubscreen, int menuConfigIndex, int forceRedraw, void *battleDisplayData);
 
-void BattleInput_ChangeMenu(NARC *unused, NARC *spriteNarc, BattleSubscreen *btlSubscreen, int menuConfigIndex, int forceRedraw, void *battleDisplayData);
+int BattleInput_CheckTouch(BattleInput *btlSubscreen);
 
-int BattleInput_CheckTouch(BattleSubscreen *btlSubscreen);
-
-BOOL BattleInput_CheckFeedbackDone(BattleSubscreen *btlSubscreen);
+BOOL BattleInput_CheckFeedbackDone(BattleInput *btlSubscreen);
 
 int ov12_02266C84(int range, int battlerType);
 
-void BattleInput_Deadstriped_022698AC(BattleSubscreen *btlSubscreen, int param1);
+void BattleInput_Deadstriped_022698AC(BattleInput *btlSubscreen, int param1);
 
-BOOL ov12_022698B0(BattleSubscreen *btlSubscreen);
+BOOL ov12_022698B0(BattleInput *btlSubscreen);
 
 BgConfig *BattleSystem_GetBgConfig(BattleSystem *battleSys);
 
@@ -416,7 +360,7 @@ u32 BattleSystem_GetBattleType(BattleSystem *battleSys);
 
 OpponentData *BattleSystem_GetOpponentData(BattleSystem *battleSys, int battler);
 
-BattleSubscreen *BattleSystem_GetBattleInput(BattleSystem *battleSys);
+BattleInput *BattleSystem_GetBattleInput(BattleSystem *battleSys);
 
 int BattleSystem_GetBattlerIdPartner(BattleSystem *battleSys, int battler);
 
@@ -449,7 +393,7 @@ void ov12_0225E568(SysTask *task, void *data) {
     BgConfig *bgConfig = BattleSystem_GetBgConfig(targetSelectMenuData->battleSys);
     BattleHpBar *healthbox;
     OpponentData *battlerData = BattleSystem_GetOpponentData(targetSelectMenuData->battleSys, targetSelectMenuData->battler);
-    BattleSubscreen *btlSubscreen = BattleSystem_GetBattleInput(targetSelectMenuData->battleSys);
+    BattleInput *btlSubscreen = BattleSystem_GetBattleInput(targetSelectMenuData->battleSys);
     int partner = BattleSystem_GetBattlerIdPartner(targetSelectMenuData->battleSys, targetSelectMenuData->battler);
 
     if (partner != targetSelectMenuData->battler) {

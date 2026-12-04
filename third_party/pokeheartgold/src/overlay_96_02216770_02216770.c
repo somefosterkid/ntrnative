@@ -15,12 +15,6 @@ u32 ov96_02219794(Ov96DigitWork *work, u32 param_2, u8 param_3);
 
 u32 ov96_02219940(Ov96DigitWork *work, u32 param_2, u8 param_3);
 
-typedef struct {
-    u32 unk0_0 : 17;
-    u32 unk0_17 : 2;
-    u32 unk0_19 : 13;
-} UnkStruct_ov96_02216770;
-
 
 void ov96_02216770(Ov96RdSlot *slot, s16 *pos, Ov96DigitWork *param_3, u32 param_4, UnkStruct_ov96_02216770 *param_5, s32 param_6, s32 param_7);
 

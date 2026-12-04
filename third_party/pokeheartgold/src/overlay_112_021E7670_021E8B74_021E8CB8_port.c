@@ -15,28 +15,14 @@
 
 // ov112_021E8CB8 (asm-only on DS): PC form only. Fills the Pokewalker profile card buffer (Ov112Profile).
 #if defined(SDK_PORT) || defined(NONMATCHING)
-typedef struct Ov112CardSub {
-    u16 a;
-    u16 b;
-    u16 c;
-} Ov112CardSub;
-
-typedef struct Ov112CardEntry {
-    u32 unk_00;
-    u32 unk_04; // index into ov112_021FF528
-    u8 unk_08[0x78];
-    Ov112CardSub unk_80[10];
-    u8 unk_BC[4];
-} Ov112CardEntry; // 0xC0
-
 extern const u8 ov112_021F5578[];
 extern const Ov112CardEntry ov112_021F4138[];
 extern void *const ov112_021FF528[];
 extern const u8 ov112_021FE498[];
 
-void ov112_021E8B74(void *arg0, u16 *arg1, u8 *arg2, s32 arg3, u8 *arg4);
+void ov112_021E8B74(Ov112ProfileMon *arg0, u16 *arg1, u8 *arg2, s32 arg3, u8 *arg4);
 void ov112_021E8C5C(const u8 *arg0, BoxPokemon *boxMon, u16 *arg2);
-void ov112_021E9148(Window *windows, Ov112PokewalkerApp *app, const u8 *entry, u8 *arg3);
+void ov112_021E9148(Window *windows, Ov112PokewalkerApp *app, const Ov112CardEntry *entry, u8 *arg3);
 s32 ov112_021E93BC(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 ov112_021E9464(BoxPokemon *boxMon);
 s32 ov112_021E9470(u32 species);
@@ -86,7 +72,7 @@ void ov112_021E8CB8(Ov112Profile *out, Ov112PokewalkerApp *data) {
     String_Delete(str);
     ov112_021E8B74(out->mons, out->unk_82, out->unk_88, idx, tmp);
     ov112_021E8C5C(ov112_021F4138[idx].unk_BC, data->unk_1E430, out->unk_82);
-    ov112_021E9148(windows, data, (const u8 *)&ov112_021F4138[idx], tmp);
+    ov112_021E9148(windows, data, &ov112_021F4138[idx], tmp);
 
     for (j = 0; j < 3; j++) {
         file = GfGfxLoader_LoadFromNarc(NARC_a_2_4_8, ov112_021E9470(out->mons[j].species), 1, HEAP_ID_154, 1);
@@ -119,7 +105,7 @@ void ov112_021E8CB8(Ov112Profile *out, Ov112PokewalkerApp *data) {
     if (data->link.unk_18 == 0) {
         GF_AssertFail();
     }
-    file = GfGfxLoader_LoadFromNarc(NARC_a_2_5_6, ov112_021E9480(data->link.unk_18, data->link.unk_32, data->link.unk_30), 1, HEAP_ID_154, 1);
+    file = GfGfxLoader_LoadFromNarc(NARC_a_2_5_6, ov112_021E9480(data->link.unk_18, data->link.gender, data->link.form), 1, HEAP_ID_154, 1);
     if (data->link.unk_18 == SPECIES_SPINDA) {
         ov112_021E9A30(file, ov112_021FE498, GetBoxMonData(data->unk_1E430, MON_DATA_PERSONALITY, NULL));
     }

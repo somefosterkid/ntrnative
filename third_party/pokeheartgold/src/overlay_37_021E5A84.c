@@ -2,6 +2,8 @@
 
 #include "unk_02095EAC.h"
 #include "overlay_manager.h"
+#include "unk_02035900.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct BgConfig;
 
@@ -11,13 +13,10 @@ struct SpriteResource;
 
 struct String;
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 u16 sub_0203769C(void);
 
 BOOL IsPaletteFadeFinished(void);
-
-typedef u32 TextColor;
 
 u16 sub_02033250(void);
 
@@ -84,9 +83,9 @@ u32 ov37_021E75C4(void);
 
 void ov37_021E741C(u16 *arg0);
 
-int ov37_021E5A84(OverlayManager *appMan, int *param1);
+BOOL ov37_021E5A84(OverlayManager *appMan, int *param1);
 
-int ov37_021E5A84(OverlayManager *appMan, int *param1) {
+BOOL ov37_021E5A84(OverlayManager *appMan, int *param1) {
     UnkStruct_02095EAC *v0 = OverlayManager_GetData(appMan);
     int new_var;
     if ((sub_0203769C() == 0) && (v0->unk_9418 != 0)) {

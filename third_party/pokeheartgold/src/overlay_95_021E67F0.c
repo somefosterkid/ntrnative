@@ -48,7 +48,7 @@ u16 PaletteData_GetSelectedBuffersBitmask(PaletteData *paletteData);
 void Pokepic_StartPaletteFade(Pokepic *monSprite, int initAlpha, int targetAlpha, int delay, int color);
 BOOL Pokepic_ResumePaletteFade(Pokepic *monSprite);
 NNSG2dImagePaletteProxy *Sprite_GetPaletteProxy(Sprite *paletteProxy);
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 void ManagedSprite_GetPositionXY(ManagedSprite *managedSprite, s16 *outX, s16 *outY);
 void ManagedSprite_OffsetPositionXY(ManagedSprite *managedSprite, s16 x, s16 y);
 void ov95_021E62F0(EggHatchCutscene *eggHatch, BOOL hide);

@@ -33,9 +33,9 @@ void sub_02019548(DWCAllocType param0, void *param1, u32 param2);
 
 extern const OverlayManagerTemplate _020F6288;
 
-int sub_0201935C(OverlayManager *appMan, int *param1);
+BOOL sub_0201935C(OverlayManager *appMan, int *param1);
 
-int sub_0201935C(OverlayManager *appMan, int *param1) {
+BOOL sub_0201935C(OverlayManager *appMan, int *param1) {
     UnkStruct_02017498 *v0 = OverlayManager_GetData(appMan);
 
     switch (*param1) {

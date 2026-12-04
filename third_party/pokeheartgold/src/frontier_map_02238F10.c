@@ -16,18 +16,18 @@
 #include "frontier_map_internal.h"
 
 
-void FrontierMap_LoadPaletteData(void **param_1) {
+void FrontierMap_LoadPaletteData(FrontierMapInternal *map) {
     FieldFrontierDTO *pFVar1;
     u32 uVar2;
 
-    PaletteData_LoadNarc((PaletteData *)param_1[1], NARC_graphic_font, 7, HEAP_ID_101, PLTTBUF_MAIN_BG, 0x20, 0xe0);
-    PaletteData_LoadNarc((PaletteData *)param_1[1], NARC_graphic_font, 8, HEAP_ID_101, PLTTBUF_MAIN_BG, 0x20, 0xd0);
-    pFVar1 = Frontier_GetLaunchArgs((void *)param_1[2]);
+    PaletteData_LoadNarc(map->paletteData, NARC_graphic_font, 7, HEAP_ID_101, PLTTBUF_MAIN_BG, 0x20, 0xe0);
+    PaletteData_LoadNarc(map->paletteData, NARC_graphic_font, 8, HEAP_ID_101, PLTTBUF_MAIN_BG, 0x20, 0xd0);
+    pFVar1 = Frontier_GetLaunchArgs(map->work);
     uVar2 = Options_GetFrame(pFVar1->options);
-    LoadUserFrameGfx2((BgConfig *)*param_1, GF_BG_LYR_MAIN_1, 0x3e2, 0xb, (u8)uVar2, HEAP_ID_101);
-    PaletteData_LoadPaletteSlotFromHardware((PaletteData *)param_1[1], PLTTBUF_MAIN_BG, 0xb0, 0x20);
-    LoadUserFrameGfx1((BgConfig *)*param_1, GF_BG_LYR_MAIN_1, 0x3d9, 0xc, 0, HEAP_ID_101);
-    PaletteData_LoadPaletteSlotFromHardware((PaletteData *)param_1[1], PLTTBUF_MAIN_BG, 0xc0, 0x20);
+    LoadUserFrameGfx2(map->bgConfig, GF_BG_LYR_MAIN_1, 0x3e2, 0xb, (u8)uVar2, HEAP_ID_101);
+    PaletteData_LoadPaletteSlotFromHardware(map->paletteData, PLTTBUF_MAIN_BG, 0xb0, 0x20);
+    LoadUserFrameGfx1(map->bgConfig, GF_BG_LYR_MAIN_1, 0x3d9, 0xc, 0, HEAP_ID_101);
+    PaletteData_LoadPaletteSlotFromHardware(map->paletteData, PLTTBUF_MAIN_BG, 0xc0, 0x20);
     return;
 }
 

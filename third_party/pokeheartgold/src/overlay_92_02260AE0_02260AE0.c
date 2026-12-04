@@ -15,6 +15,7 @@
 #include "overlay_92_unk_struct_ov116_022649e4.h"
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
 #include "overlay_92_unk_struct_ov116_02264fec.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -62,7 +63,7 @@ void ov92_0225DF0C(UnkStruct_ov116_02262A8C *param0, BOOL param1, int param2);
 
 void ov92_0225DF28(UnkStruct_ov116_02262A8C *param0);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

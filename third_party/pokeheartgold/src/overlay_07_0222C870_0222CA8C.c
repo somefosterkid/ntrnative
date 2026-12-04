@@ -8,6 +8,7 @@
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_alpha_fade_context.h"
 #include "overlay_07_bg_scroll_context.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -117,7 +118,6 @@ BgScrollContext *ov07_02222CCC(u8 startY, u8 endY, u16 angleIncrement, fx32 ampl
 
 u32 ov07_02222D88(s32 x, s32 y);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_0222C918(SysTask *task, void *param);
 

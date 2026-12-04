@@ -1,13 +1,12 @@
 #include "global.h"
 #include "metatile_behavior.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
 struct ObjectEventGfxRenderDetailsEntry;
 
-typedef struct MapObject MapObject;
 
 typedef struct MapObjectManager MapObjectManager;
 
@@ -293,9 +292,9 @@ enum ObjectEventGfx {
     OBJ_EVENT_GFX_SENTINEL_ID = 65535,
 };
 
-BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, MapObject **mapObj, int *startIdx, u32 status);
+BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, LocalMapObject **mapObj, int *startIdx, u32 status);
 
-u32 MapObject_GetSpriteID(const MapObject *mapObj);
+u32 MapObject_GetSpriteID(const LocalMapObject *mapObj);
 
 typedef struct ObjectEventGfxRenderDetailsEntry {
     u16 modelType : 4;
@@ -305,18 +304,18 @@ typedef struct ObjectEventGfxRenderDetailsEntry {
     u16 padding : 4;
 } ObjectEventGfxRenderDetailsEntry;
 
-const ObjectEventGfxRenderDetailsEntry *ov01_021F9318(const MapObject *param0);
+const ObjectEventGfxRenderDetailsEntry *ov01_021F9318(const LocalMapObject *param0);
 
 
-int BerryPatchGraphics_GetCurrentGraphicsResourceID(const MapObject *mapObject);
+int BerryPatchGraphics_GetCurrentGraphicsResourceID(const LocalMapObject *mapObject);
 
 u8 ov01_021FA2A0(s32 id);
 
-int ov01_021FA094(const MapObjectManager *param0, int param1, const MapObject *param2);
+int ov01_021FA094(const MapObjectManager *param0, int param1, const LocalMapObject *param2);
 
-int ov01_021FA094(const MapObjectManager *param0, int param1, const MapObject *param2) {
+int ov01_021FA094(const MapObjectManager *param0, int param1, const LocalMapObject *param2) {
     int v0, v1 = 0;
-    MapObject *v2 = 0L;
+    LocalMapObject *v2 = 0L;
 
     while (MapObjectManager_GetNextObjectWithFlagFromIndex(param0, &v2, &v1, (1 << 0)) == 1) {
         if ((param2 != 0L) && (v2 == param2)) {

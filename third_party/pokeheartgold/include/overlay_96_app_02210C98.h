@@ -111,7 +111,7 @@ struct Ov96App_02210C98;
 
 typedef struct Ov96App_02210C98_Task {
     u8 unk_0;
-    s8 unk_1;
+    u8 unk_1;
     u8 unk_2;
     s8 unk_3;
     struct SysTask *unk_4;

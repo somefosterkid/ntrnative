@@ -117,7 +117,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchscreenHitbox *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     UnkStruct_02021AC8 unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -695,9 +695,9 @@ typedef struct {
 
 void ov40_0222D3E8(UnkStruct_0208C06C *param0, UnkStruct_ov62_022307C0_sub1 *param1, int param2, const UnkStruct_020F3DCC *param3);
 
-void sub_020136B4(FontOAM *fontOAM, int x, int y);
+void sub_020136B4(struct TextOBJ *fontOAM, int x, int y);
 
-void TextOBJ_SetSpritesDrawFlag(FontOAM *param0, BOOL param1);
+void TextOBJ_SetSpritesDrawFlag(struct TextOBJ *param0, BOOL param1);
 
 void ov40_0222CF10(UnkStruct_0208C06C *param0);
 

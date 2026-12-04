@@ -26,6 +26,9 @@
 #include "g2d_renderer.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "sprite.h"
+#include "software_sprite.h"
+#include "overlay_01_choose_starter_app.h"
 
 struct Menu;
 struct Pokepic;
@@ -35,51 +38,9 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct TrainerCase;
 struct PlayerProfile;
 struct UnionRoomManager;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -733,7 +694,6 @@ static void sub_0205A1AC(UnionRoomManager *manager);
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
-typedef struct SoftwareSprite SoftwareSprite;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 enum ChoiceStep {
     CHOICE_STEP_BLEND_BGS = 0,
@@ -828,41 +788,6 @@ typedef struct StarterPreviewGraphics {
     StarterPreviewAnimation previewAnimation;
     SysTask *movementTask;
 } StarterPreviewGraphics;
-typedef struct ChooseStarterApp {
-    enum ChoiceStep choiceStep;
-    enum ChooseStarterStep chooseStarterStep;
-    BOOL disableCursorMovement;
-    int delayFrameCount;
-    ChooseStarterCameraMovement cameraMovement;
-    enum CursorPosition cursorPosition;
-    int selectionMatrix[3][3];
-    int otherSelectionMatrix[3][2];
-    BgConfig *bgConfig;
-    Window *messageWindow;
-    Window *subplaneWindows[3];
-    int subplaneWindowIndex;
-    String *string;
-    WindowTemplate confirmationMenuWindowTemplate;
-    Menu *confirmationMenu;
-    G2dRenderer g2dRenderer;
-    SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
-    PokepicManager *spriteManager;
-    Pokepic *sprites[3];
-    StarterPreviewGraphics previewGraphics;
-    NNSFndAllocator allocator;
-    struct { NNSG3dRenderObj renderObj; void *modelRes; struct NNSG3dResMdlSet_ *modelSet; struct NNSG3dResMdl_ *model; struct NNSG3dResTex_ *texture; void *animationRes; void *animation; struct NNSG3dAnmObj_ *animationObj; fx32 animationFrame; BOOL isVisible; VecFx32 position; VecFx32 scale; u16 xRotation; u16 yRotation; u16 zRotation; u8 unk_96_tail[2]; } starter3DGraphics[6];
-    Camera *camera;
-    VecFx32 cameraTarget;
-    ChooseStarterCursor cursor;
-    GXRgb edgeMarkings[8];
-    SoftwareSpriteManager *spriteDisplay;
-    StarterPreviewWindow previewWindow;
-    int messageFrame;
-    u32 textFrameDelay;
-    u8 messagePrinterID;
-    u8 unk_709[3];
-} ChooseStarterApp;
 
 void sub_0205A0B4(UnionRoomManager *manager);
 static void sub_0205A114(UnionRoomManager *manager);

@@ -15,7 +15,7 @@ struct BgConfig;
 
 struct CharTransferAllocation;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct ManagedSprite;
 

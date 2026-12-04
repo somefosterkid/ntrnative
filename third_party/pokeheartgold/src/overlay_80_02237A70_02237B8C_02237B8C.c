@@ -79,6 +79,12 @@ BattleSetup *ov80_02237B8C(struct BattleCastle *castle, FieldFrontierDTO *arg1) 
     Heap_Free(ov80_02229F04(sp18, castle->trainerIDs[castle->currentBattle], 0xB, 0xCC));
     ov80_0222A480(temp_r0, sp18, spC, 1, 0xB);
     Party_InitWithMaxSize(temp_r0->party[1], ov80_02237B58(castle->challengeType, 0));
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    (void)var_r6_2;
+    for (var_r7 = 0; var_r7 < 4; var_r7++) {
+        temp_r0->trainer[var_r7].data.aiFlags = ov80_02237E88(castle);
+    }
+#else
     var_r7 = 0;
     var_r6_2 = temp_r0;
     do {
@@ -86,6 +92,7 @@ BattleSetup *ov80_02237B8C(struct BattleCastle *castle, FieldFrontierDTO *arg1) 
         var_r7 += 1;
         var_r6_2 = (void *)((u8 *)var_r6_2 + (0x34));
     } while (var_r7 < 4);
+#endif
     temp_r7_2 = AllocMonZeroed(HEAP_ID_FIELD2);
     var_r6_3 = 0;
     if (spC > 0) {

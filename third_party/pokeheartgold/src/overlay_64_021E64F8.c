@@ -4,7 +4,7 @@ struct HallOfFameShowcase;
 #include "sprite_system.h"
 #include "overlay_64_hall_of_fame_showcase.h"
 
-s32 ov64_021E6010(void *, u32);
+void ov64_021E6010(HallOfFameShowcase *, int);
 
 void ov64_021E64F8(struct HallOfFameShowcase *arg0);
 

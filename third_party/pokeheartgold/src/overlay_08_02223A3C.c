@@ -238,13 +238,13 @@ typedef struct SpriteResource {
     enum SpriteResourceType type;
     void *data;
 } SpriteResource;
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     ResourceCollection *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     enum SpriteResourceType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 typedef struct SpriteResourceTable {
     void *entries;
     int count;
@@ -260,7 +260,7 @@ typedef struct SpriteManager {
     SpriteList *sprites;
     SpriteResourcesHeaderList *resourceHeaders;
     SpriteResourceTable *resourcePaths;
-    SpriteResourceCollection *ownedResources[SPRITE_RESOURCE_MAX];
+    GF_2DGfxResMan *ownedResources[SPRITE_RESOURCE_MAX];
     SpriteResourceList *unownedResources[SPRITE_RESOURCE_MAX];
     int loadedResourceCount[SPRITE_RESOURCE_MAX];
     int numResourceTypes;

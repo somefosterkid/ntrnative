@@ -121,7 +121,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchscreenHitbox *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     UnkStruct_02021AC8 unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -703,7 +703,7 @@ void ov40_0222CBC0(void *arg0);
 
 void ov40_0222D288(ManagedSprite *param0, s16 param1, s16 param2);
 void ov40_0222D294(ManagedSprite *param0, s16 *param1, s16 *param2);
-void sub_020136B4(FontOAM *fontOAM, int x, int y);
+void sub_020136B4(struct TextOBJ *fontOAM, int x, int y);
 void ov40_0222CBE0(UnkStruct_0208C06C *param0);
 
 void ov40_0222CAD8(UnkStruct_0208C06C *param0) {

@@ -7,14 +7,14 @@ struct BgConfig;
 struct NARC;
 struct Options;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 // UnkStruct_ov22_02256BAC: the 0x28-byte argument block of ov41_0224AA08 (built by ov41_02247598).
 // unk_20 is the caller's UnkStruct_02095C60 (an anonymous local type, passed on to ov41_0224B118).
 typedef struct UnkStruct_ov22_02256BAC {
     struct BgConfig *unk_00;
     struct SpriteList *unk_04;
-    struct SpriteResourceCollection **unk_08;
+    struct GF_2DGfxResMan **unk_08;
     const struct Options *options;
     int unk_10;
     int unk_14;

@@ -40,7 +40,7 @@ void ov112_021E6A6C(u32 arg0) {
     switch (ov112_021FFB24.unk1C) {
     case 0xF0:
         ov112_021E5E28();
-        MI_CpuCopy8(ov112_021FFAA4.unk_20 + 0x10, ov112_021FFB64, 0x28);
+        MI_CpuCopy8(ov112_021FFAA4.unk_20->unk_10, ov112_021FFB64, 0x28);
         ov112_021E5A68(ov112_021FFB64, 0x74, ov112_021FFB24.unk1C, 1);
         break;
     case 0xFE:
@@ -57,11 +57,11 @@ void ov112_021E6A6C(u32 arg0) {
         break;
     case 0xE0:
         ov112_021E5E28();
-        ov112_021E5A68(ov112_021FFAA4.unk_20 + 0x10, 0x28, ov112_021FFB24.unk1C, 1);
+        ov112_021E5A68(ov112_021FFAA4.unk_20->unk_10, 0x28, ov112_021FFB24.unk1C, 1);
         break;
     case 0x2A:
         ov112_021E5E28();
-        ov112_021E5A68(ov112_021FFAA4.unk_20 + 0x10, 0x28, ov112_021FFB24.unk1D, 1);
+        ov112_021E5A68(ov112_021FFAA4.unk_20->unk_10, 0x28, ov112_021FFB24.unk1D, 1);
         ov112_021E5E18(0xF);
         ov112_021E5A5C();
         break;
@@ -80,7 +80,7 @@ void ov112_021E6A6C(u32 arg0) {
     case 0xBA:
     case 0xBC:
     case 0xBE:
-        *(s32 *)(ov112_021FFAA4.unk_20 + 0x60) = 0;
+        ov112_021FFAA4.unk_20->unk_60 = 0;
         ov112_021E5A68(NULL, 0, 0x20, 1);
         break;
     }

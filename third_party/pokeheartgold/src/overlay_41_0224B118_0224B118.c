@@ -22,7 +22,7 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -170,13 +170,13 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     GfGfxResType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
 typedef struct {
     fx32 unk_00;
@@ -255,17 +255,17 @@ s32 ov22_0225A860(Window *param0, enum NarcId narcID, int param2, int param3, in
 
 void ov22_0225ACE4(UnkStruct_ov22_0225AB54 *param0);
 
-void ov22_0225AA34(SpriteResource **param0, SpriteResourceCollection **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
+void ov22_0225AA34(SpriteResource **param0, GF_2DGfxResMan **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
 
-void ov22_0225AAF4(SpriteResource **param0, SpriteResourceCollection **param1, SpriteResourcesHeader *param2, int param3);
+void ov22_0225AAF4(SpriteResource **param0, GF_2DGfxResMan **param1, SpriteResourcesHeader *param2, int param3);
 
 u8 ov41_0224AE78(Window *param0, enum NarcId narcID, int bankID, int param3, int param4, int param5, u32 param6, u32 param7, String **param8);
 
-void ov41_0224B118(UnkStruct_ov22_0225AB54 *param0, SpriteList *param1, SpriteResourceCollection **param2, int param3, BgConfig *param4, UnkStruct_02095C60 *param5, NARC *param6);
+void ov41_0224B118(UnkStruct_ov22_0225AB54 *param0, SpriteList *param1, GF_2DGfxResMan **param2, int param3, BgConfig *param4, UnkStruct_02095C60 *param5, NARC *param6);
 
-void ov41_0224AFF8(SpriteResource **param0, SpriteResourceCollection **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
+void ov41_0224AFF8(SpriteResource **param0, GF_2DGfxResMan **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
 
-void ov41_0224B0B8(SpriteResource **param0, SpriteResourceCollection **param1, SpriteResourcesHeader *param2, int param3);
+void ov41_0224B0B8(SpriteResource **param0, GF_2DGfxResMan **param1, SpriteResourcesHeader *param2, int param3);
 
 void ov41_0224B298(UnkStruct_ov22_0225AB54 *param0);
 
@@ -273,7 +273,7 @@ void ov41_0224AD0C(Window **param0, BgConfig *param1, int param2, int param3, in
 
 u8 ov41_0224AE24(Window *param0, enum NarcId narcID, int param2, int param3, int param4, int param5, TextColor param6, u32 param7);
 
-void ov41_0224B118(UnkStruct_ov22_0225AB54 *param0, SpriteList *param1, SpriteResourceCollection **param2, int param3, BgConfig *param4, UnkStruct_02095C60 *param5, NARC *param6) {
+void ov41_0224B118(UnkStruct_ov22_0225AB54 *param0, SpriteList *param1, GF_2DGfxResMan **param2, int param3, BgConfig *param4, UnkStruct_02095C60 *param5, NARC *param6) {
     SpriteResourcesHeader v0;
     SpriteListTemplate v1;
     unsigned char new_var;

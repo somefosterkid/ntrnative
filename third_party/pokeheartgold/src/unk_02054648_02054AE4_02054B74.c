@@ -5,6 +5,7 @@
 
 #include "field_types_def.h"
 #include "map_matrix.h"
+#include "overlay_01_021F4704.h"
 
 typedef struct TerrainCollisionHitbox TerrainCollisionHitbox;
 
@@ -15,7 +16,7 @@ struct TerrainCollisionHitbox {
     fx32 endZ;
 };
 
-u32 ov01_021F652C(MapLoadManager *, u32);
+
 
 s32 sub_02054A9C(MapProp *, TerrainCollisionHitbox *, u8 *);
 

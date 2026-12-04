@@ -24,7 +24,6 @@
 struct SpriteList;
 
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 void ov02_0224AB54(void);
 

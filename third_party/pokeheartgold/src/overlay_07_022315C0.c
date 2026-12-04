@@ -10,6 +10,7 @@
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_stat_change_context.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -40,13 +41,11 @@ void ov07_022315C0(SysTask *task, void *param);
 
 void ov07_0223172C(BattleAnimSystem *system, StatChangeConfig *config);
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 SysTask *ov07_0221C410(BattleAnimSystem *system, SysTaskFunc func, void *param);
 u16 ov07_0221C468(BattleAnimSystem *system);
 u16 ov07_0221C470(BattleAnimSystem *system);
 ManagedSprite *ov07_0221C4E8(BattleAnimSystem *system, int index);
 int ov07_0221FB04(BattleAnimSystem *system, int bg);
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 void ov07_02231FE4(BattleAnimSystem *system, BattleAnimScriptFuncCommon *common);
 void ov07_0223174C(BattleAnimSystem *system, StatChangeConfig *config);
 

@@ -24,6 +24,18 @@ enum {
     MART_SUBSCREEN_WIN_COUNT,
 };
 
+// One tilemap command of the Pokeathlon mart subscreen (ov31_0225EF48: 4 per layout).
+typedef struct MartSubScreenTilemapCmd {
+    u8 kind; // 1 = copy a rect from the source tilemap, 2 = fill with 0
+    u8 srcX;
+    u8 srcY;
+    u8 x;
+    u8 y;
+    u8 w;
+    u8 h;
+    u8 pad_7;
+} MartSubScreenTilemapCmd;
+
 // Touch-screen half of the Pokeathlon mart; lives in the SysTask environment.
 typedef struct MartSubScreen {
     u32 unk_0;

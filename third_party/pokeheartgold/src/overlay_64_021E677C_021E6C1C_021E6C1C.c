@@ -53,24 +53,13 @@ struct SpriteResourcesHeader;
 
 struct SpriteSystem;
 
-struct UnkStruct_ov64_021E6C1C_Tmpl;
 
 extern const s16 ov64_021E6ECC[];
 
 extern const s16 ov64_021E6ECE[];
 
-typedef struct UnkStruct_ov64_021E6C1C_Tmpl {
-    s16 x;
-    s16 y;
-    u8 filler_04[0x10];
-    int resId;
-    int unk_18;
-    int unk_1C;
-    int unk_20;
-    u8 filler_24[0x10];
-} UnkStruct_ov64_021E6C1C_Tmpl;
 
-extern const UnkStruct_ov64_021E6C1C_Tmpl ov64_021E6FD4;
+extern const ManagedSpriteTemplate ov64_021E6FD4;
 
 s32 ov64_021E6E30(s32 species, s32 arg1, s32 arg2);
 
@@ -82,7 +71,7 @@ void ov64_021E6C1C(HallOfFameShowcase *work, int slot, int pos, int resId, int p
 
 void ov64_021E6C1C(HallOfFameShowcase *work, int slot, int pos, int resId, int param5) {
     u8 hdr[4];
-    UnkStruct_ov64_021E6C1C_Tmpl tmpl;
+    ManagedSpriteTemplate tmpl;
     NARC *narc;
     int fileId;
     int vramRes;
@@ -113,14 +102,14 @@ void ov64_021E6C1C(HallOfFameShowcase *work, int slot, int pos, int resId, int p
     NARC_Delete(narc);
 
     tmpl = ov64_021E6FD4;
-    tmpl.resId = resId;
-    tmpl.unk_18 = param5;
-    tmpl.unk_1C = vramRes;
-    tmpl.unk_20 = vramRes;
+    tmpl.resIdList[GF_GFX_RES_TYPE_CHAR] = resId;
+    tmpl.resIdList[GF_GFX_RES_TYPE_PLTT] = param5;
+    tmpl.resIdList[GF_GFX_RES_TYPE_CELL] = vramRes;
+    tmpl.resIdList[GF_GFX_RES_TYPE_ANIM] = vramRes;
     tmpl.x = ov64_021E6ECC[pos * 2];
     tmpl.y = ov64_021E6ECE[pos * 2];
 
-    work->sprites[slot] = SpriteSystem_NewSprite(work->spriteSystem, work->spriteManager, (const ManagedSpriteTemplate *)&tmpl);
+    work->sprites[slot] = SpriteSystem_NewSprite(work->spriteSystem, work->spriteManager, &tmpl);
     loc = NNS_G2dGetImageLocation(Sprite_GetImageProxy(work->sprites[slot]->sprite), (NNS_G2D_VRAM_TYPE)(1));
 
     size = n * (n * 0x20);

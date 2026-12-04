@@ -6,18 +6,15 @@
 #include "pokemon_types_def.h"
 #include "player_data.h"
 #include "sav_system_info.h"
+#include "save_misc_data.h"
 
-struct BerryPatch;
 
 struct MailMessage;
 
-struct ExtraSaveKey;
 
 struct GameTime;
 
-struct MiscSaveBlock;
 
-struct PersistedMapFeatures;
 
 struct SaveBlockInfo;
 
@@ -143,52 +140,12 @@ charcode_t *CopyU16StringArray(charcode_t *dst, const charcode_t *src);
 
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);
 
-typedef struct BerryPatch {
-    u8 berryID;
-    u8 growthStage;
-    u16 stageMinutesRemaining;
-    u16 moistureMinutesRemaining;
-    u8 replantCount;
-    u16 yield;
-    u8 moistureRating;
-    u8 yieldRating;
-    u8 mulchType;
-    u8 isGrowing;
-} BerryPatch;
 
-typedef struct PersistedMapFeatures {
-    int id;
-    u8 buffer[32];
-} PersistedMapFeatures;
 
-typedef struct ExtraSaveKey {
-    u32 keys[EXTRA_SAVE_TABLE_ENTRY_MAX - 1];
-    u32 oldKeys[EXTRA_SAVE_TABLE_ENTRY_MAX - 1];
-    u8 keyFlags[EXTRA_SAVE_TABLE_ENTRY_MAX - 1];
-    u8 padding[3];
-} ExtraSaveKey;
 
-typedef struct MiscSaveBlock {
-    BerryPatch berryPatches[128];
-    PersistedMapFeatures persistedMapFeatures;
-    u16 rivalName[7 + 1];
-    u16 tabletName[10 + 1];
-    u16 favoriteMon;
-    u8 favoriteMonForm : 7;
-    u8 favoriteMonIsEgg : 1;
-    u8 extraSaveInitalized : 1;
-    u8 vsRecorderColor : 4;
-    u8 padding : 3;
-    u32 unused;
-    MailMessage introMsg;
-    ExtraSaveKey extraKey;
-} MiscSaveBlock;
 
-const MiscSaveBlock *Save_Misc_Const_Get(const SaveData *saveData);
 
-void SaveMisc_GetFavoriteMon(const MiscSaveBlock *miscSave, int *species, int *form, int *isEgg);
 
-void SaveMisc_GetBattleGreeting(const MiscSaveBlock *miscSave, MailMessage *message);
 
 typedef struct GameTime {
     BOOL canary;
@@ -218,7 +175,7 @@ void sub_020314C4(UnkStruct_02030A80 *param0, SaveData *saveData) {
     PlayerProfile *v0 = Save_PlayerData_GetProfile(saveData);
     WiFiHistory *wiFiHistory = Save_WiFiHistory_Get(saveData);
     SysInfo *systemData = Save_SysInfo_Get(saveData);
-    const MiscSaveBlock *miscSaveBlock = Save_Misc_Const_Get(saveData);
+    const SAVE_MISC_DATA *miscSaveBlock = Save_Misc_Const_Get(saveData);
     int species, form, isEgg;
     int v7;
     OSOwnerInfo ownerInfo;

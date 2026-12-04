@@ -13,6 +13,7 @@
 #include "pokemon_summary_app.h"
 #include "list_menu_items.h"
 #include "gf_gfx_planes.h"
+#include "list_menu_2d.h"
 
 struct BattleFactoryApp;
 
@@ -54,19 +55,6 @@ int ov81_02242F8C(BattleFactoryAppPokeballSprite *ballSprite);
 int ov81_02242F90(BattleFactoryAppPokeballSprite *ballSprite);
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleFactoryAppState {
     STATE_FADE_IN_APP = 0,

@@ -90,7 +90,7 @@ struct UnkStruct_020961E8_t {
     u8 unk_3B8[8][2];
     struct PlayerProfile *unk_3C8[5][2];
     int unk_3F0[5];
-    int unk_404;
+    u32 unk_404; // the save-sync state (sub_02039EAC / sub_02039EB4)
     u16 unk_408;
     u16 *unk_40C;
     u8 unk_410;

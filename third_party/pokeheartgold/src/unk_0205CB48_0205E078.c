@@ -4,7 +4,6 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
 enum PlayerAvatarState {
     PLAYER_AVATAR_WALKING = 0,
     PLAYER_AVATAR_CYCLING,
@@ -26,11 +25,10 @@ enum PlayerAvatarState {
     PLAYER_AVATAR_29,
     PLAYER_AVATAR_30,
 };
-typedef struct MapObject MapObject;
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 int PlayerAvatar_GetState(PlayerAvatar *playerAvatar);
 BOOL PlayerAvatar_CheckBikeStateLocked(PlayerAvatar *playerAvatar);
-int sub_02060EEC(MapObject *mapObj, u32 tileBehavior);
+int sub_02060EEC(LocalMapObject *mapObj, u32 tileBehavior);
 
 BOOL sub_0205E078(PlayerAvatar *playerAvatar, u32 tileBehavior, int dir);
 
@@ -47,7 +45,7 @@ BOOL sub_0205E078(PlayerAvatar *playerAvatar, u32 tileBehavior, int dir) {
         return 0;
     }
 
-    MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     if (sub_02060EEC(mapObj, tileBehavior) == 1) {
         return 1;

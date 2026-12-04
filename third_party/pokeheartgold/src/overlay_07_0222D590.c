@@ -110,7 +110,7 @@ enum ConstrictSpriteState {
     CONSTRICT_SPRITE_STATE_SCALE,
     CONSTRICT_SPRITE_STATE_CLEANUP,
 };
-void ov07_0222D56C(ConstrictVine *vine);
+void ov07_0222D56C(ManagedSprite **sprite);
 void ov07_0222D578(ConstrictVine *vine);
 void ov07_0222D60C(SysTask *task, void *param);
 ManagedSpriteTemplate ov07_0221F9E8(BattleAnimSystem *system);
@@ -231,7 +231,7 @@ void ov07_0222D60C(SysTask *task, void *param) {
         Pokepic_SetAttr(ctx->defenderSprite, MON_SPRITE_Y_CENTER, ctx->defenderY);
 
         for (i = 0; i < 4; i++) {
-            ov07_0222D56C(ctx->vines + i);
+            ov07_0222D56C(&ctx->vines[i].sprite);
         }
 
         ov07_0221C448(ctx->battleAnimSys, task);

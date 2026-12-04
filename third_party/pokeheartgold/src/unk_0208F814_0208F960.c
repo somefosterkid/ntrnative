@@ -8,6 +8,7 @@
 #include "unk_0200A090.h"
 #include "unk_02032844.h"
 #include "unk_0208F814.h"
+#include "unk_proto_wide.h"
 
 typedef struct {
     u8 unk_00;
@@ -26,7 +27,6 @@ void sub_02038C1C(s8 maxNumConnection);
 void sub_02038C1C(int maxNumConnection);
 #endif
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 int sub_02037454(void);
 

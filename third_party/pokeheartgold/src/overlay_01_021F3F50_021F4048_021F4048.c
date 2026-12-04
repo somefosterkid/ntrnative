@@ -34,6 +34,7 @@
 #include "union_room_manager.h"
 #include "overlay_01_save_info.h"
 #include "field/terrain_collision_manager.h"
+#include "overlay_80_battle_tower.h"
 
 struct BattleRegulation;
 
@@ -690,9 +691,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 enum FontAttribute {
     FONTATTR_MAX_LETTER_WIDTH = 0,
@@ -710,8 +708,6 @@ u8 GetFontAttribute(u8 font, u8 attribute);
 u8 AddTextPrinterParameterized(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, PrinterCallback_t callback);
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;

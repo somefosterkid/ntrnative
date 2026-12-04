@@ -31,8 +31,6 @@ struct BgConfig;
 
 struct MessagePrinter;
 
-struct G2dRenderer;
-
 struct ListMenu2D;
 
 struct ListMenu2DTemplate;
@@ -51,14 +49,6 @@ struct PokemonSummary;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct String;
 
 struct ListMenuItem;
@@ -72,7 +62,6 @@ typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 typedef struct BattleHallAppSprite BattleHallAppSprite;
 
 void ov82_0223FCB0(BattleHallAppSprite *sprite, BOOL draw);
-
 
 typedef struct ListMenu2DTemplate {
     ListMenuItem *choices;

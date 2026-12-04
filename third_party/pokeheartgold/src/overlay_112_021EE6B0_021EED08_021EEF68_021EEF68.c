@@ -10,6 +10,7 @@
 #include "save.h"
 #include "save_arrays.h"
 #include "system.h"
+#include "unk_020932E0.h"
 
 void ov112_021EF15C(void);
 
@@ -32,13 +33,9 @@ Ov112SubScreen *ov112_021F039C(enum HeapID heapID);
 
 void ov112_021F03BC(Ov112SubScreen *subScreen, BgConfig *bgConfig);
 
-void *sub_020932E0(s32, u8, s8);
-
-s32 ov112_021EF298(PCStorage *storage, u32 boxno, u32 slotno, void *arg3);
+s32 ov112_021EF298(PCStorage *storage, u32 boxno, u32 slotno, UnkStruct_020932E0_Info *arg3);
 
 void ov112_021EF300(String *dest, PCStorage *pcStorage, u32 boxno);
-
-s32 sub_02093440(void *, BgConfig *, PCStorage *, Party *, s32, s32, s32, s32, void *, void *, void *, void *, void *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov112_021EEF68(Ov112PokewalkerApp *app, s32 arg1) {
@@ -53,14 +50,14 @@ s32 ov112_021EEF68(Ov112PokewalkerApp *app, s32 arg1) {
     case 1:
         app->bgConfig = BgConfig_Alloc(HEAP_ID_154);
         ov112_021EF15C();
-        app->link.unk_4 = sub_020932E0(0x9A, 1, 0x12);
+        app->link.unk_4 = sub_020932E0(HEAP_ID_154, 1, 0x12);
         app->link.subScreen = ov112_021F039C(HEAP_ID_154);
         ov112_021EF17C(app->bgConfig);
         ov112_021EF19C();
         ov112_021EF1CC(&app->link);
         app->link.active = 0;
         pcStorage = SaveArray_PCStorage_Get(app->saveData);
-        sub_02093440(app->link.unk_4, app->bgConfig, pcStorage, SaveArray_Party_Get(app->saveData), 0, 0, 1, 0, ov112_021EF298, ov112_021EF300, &app->link.unk_C, ov112_021EF3F8, app);
+        sub_02093440(app->link.unk_4, app->bgConfig, pcStorage, SaveArray_Party_Get(app->saveData), 0, 0, 1, 0, ov112_021EF298, ov112_021EF300, &app->link.sel, ov112_021EF3F8, app);
         ov112_021F03BC(app->link.subScreen, app->bgConfig);
         Main_SetVBlankIntrCB(ov112_021EF310, &app->link);
         app->link.active = 0;
@@ -85,7 +82,7 @@ s32 ov112_021EEF68(Ov112PokewalkerApp *arg0, s32 arg1) {
     case 1:
         arg0->bgConfig = BgConfig_Alloc(HEAP_ID_154);
         ov112_021EF15C();
-        arg0->link.unk_4 = sub_020932E0(0x9A, 1, 0x12);
+        arg0->link.unk_4 = sub_020932E0(HEAP_ID_154, 1, 0x12);
         new_var = &arg0->link.subScreen;
         *new_var = ov112_021F039C(HEAP_ID_154);
         ov112_021EF17C(arg0->bgConfig);
@@ -94,7 +91,7 @@ s32 ov112_021EEF68(Ov112PokewalkerApp *arg0, s32 arg1) {
         ov112_021EF1CC(&arg0->link);
         new_var2->link.active = 0;
         temp_r4 = SaveArray_PCStorage_Get(new_var2->saveData);
-        sub_02093440(new_var2->link.unk_4, new_var2->bgConfig, temp_r4, SaveArray_Party_Get(new_var2->saveData), 0, 0, 1, 0, ov112_021EF298, ov112_021EF300, &arg0->link.unk_C, ov112_021EF3F8, arg0);
+        sub_02093440(new_var2->link.unk_4, new_var2->bgConfig, temp_r4, SaveArray_Party_Get(new_var2->saveData), 0, 0, 1, 0, ov112_021EF298, ov112_021EF300, &arg0->link.sel, ov112_021EF3F8, arg0);
         ov112_021F03BC(*new_var, new_var2->bgConfig);
         Main_SetVBlankIntrCB(ov112_021EF310, &arg0->link);
         *((s32 *)(((u8 *)arg0) + 0x1D764)) = 0;

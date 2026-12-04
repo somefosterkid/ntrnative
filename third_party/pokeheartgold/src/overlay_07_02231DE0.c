@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
-void ov07_02231AD0(int key, VecFx32 *numEntry, BOOL a2, int a3);
 
 void ov07_02231DE0(int key, VecFx32 *numEntry, BOOL a2, int a3);
 

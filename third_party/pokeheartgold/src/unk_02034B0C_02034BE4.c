@@ -2,11 +2,11 @@
 
 #include "comm_server_client.h"
 
-s32 sub_02034BE4(void);
+BOOL sub_02034BE4(void);
 
 BOOL sub_02034BF8(const u8 *param0, const u8 *param1, int param2);
 
-s32 sub_02034BE4(void) {
+BOOL sub_02034BE4(void) {
     if (_021D4134.sCommServerClient != NULL) {
         return 1;
     }

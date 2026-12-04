@@ -35,6 +35,16 @@
 #include "player_avatar.h"
 #include "field/terrain_collision_manager.h"
 #include "trainer_case.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "overlay_80_battle_tower.h"
+#include "overlay_01_021EA6C4.h"
+#include "list_menu_2d.h"
+#include "game_stats.h"
+#include "script.h"
+#include "overlay_01_021F1348.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
+#include "tv_broadcast.h"
 
 struct OverlayManager;
 
@@ -130,9 +140,7 @@ struct FrontierPokemon;
 
 struct FrontierTrainer;
 
-struct G2dRenderer;
-
-struct GameRecords;
+struct GameStats;
 
 struct GrassEncounter;
 
@@ -196,9 +204,9 @@ struct MapPropOneShotAnimationList;
 
 struct MapPropOneShotAnimationManager;
 
-struct Menu;
+struct ListMenu2D;
 
-struct MenuTemplate;
+struct ListMenu2DTemplate;
 
 struct MsgData;
 
@@ -263,14 +271,6 @@ struct SaveDataState;
 struct SavePageInfo;
 
 struct Signpost;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -343,7 +343,6 @@ struct WifiBattleTowerRecord;
 struct WildEncounters;
 
 struct Window;
-
 
 typedef struct BallSeal {
     u8 type;
@@ -438,124 +437,6 @@ typedef struct SaveDataState {
 Party *SaveArray_Party_Get(SaveData *saveData);
 
 typedef void(UnkFuncPtr_0205AB10)(BOOL, const Party *);
-
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-    u8 nature;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 padding_21;
-    u16 unk_22;
-} UnkStruct_0202E7E4;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} UnkStruct_0202E7F0;
-
-typedef struct {
-    u8 unk_00;
-    u8 win;
-    u16 winStreak;
-} UnkStruct_0202E7FC;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 numPokemonCaught;
-} UnkStruct_0202E808;
-
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-} UnkStruct_0202E810;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 gender;
-    u8 language;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06[8];
-} UnkStruct_0202E81C;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01[3];
-    u32 battlePoints;
-} TVBroadcast_BattlePointData;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 tradedCount;
-} TVBroadcast_GTSData;
-
-typedef struct TVSegment_ContestHall_ShowcasedPokemon {
-    u8 unk_00;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 contestRank;
-    u8 contestType;
-    u8 contestPlacement;
-} TVSegment_ContestHall_ShowcasedPokemon;
-
-typedef struct TVSegmentInstance {
-    u8 segmentID;
-    u8 timesPlayed;
-    u32 timestamp;
-    u8 segment[40];
-} TVSegmentInstance;
-
-typedef struct TVWifiEpisode {
-    u32 trainerID;
-    u8 gender;
-    u8 gameVersion;
-    u8 language;
-    u16 name[8];
-    TVSegmentInstance details;
-} TVWifiEpisode;
-
-typedef struct TVBroadcast {
-    u8 playedSegments[4];
-    int timeSlotMinutesRemaining;
-    u8 programFinished;
-    TVSegmentInstance unk_0C[4];
-    TVSegmentInstance unk_C4[4];
-    TVSegmentInstance unk_17C[4];
-    TVWifiEpisode unk_234[16];
-    TVWifiEpisode unk_684[8];
-    TVWifiEpisode unk_8AC[8];
-    TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
-    UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
-    UnkStruct_0202E7FC unk_B04;
-    UnkStruct_0202E808 safariGame;
-    UnkStruct_0202E810 unk_B10;
-    UnkStruct_0202E81C unk_B2E;
-    TVBroadcast_BattlePointData battlePointData;
-    TVBroadcast_GTSData gtsData;
-} TVBroadcast;
 
 enum ItemBattleCategory {
     ITEM_BATTLE_CATEGORY_RECOVER_HP = 0,
@@ -1248,7 +1129,6 @@ struct FieldTask {
     int *dummy1C;
 };
 
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
@@ -1271,38 +1151,10 @@ typedef struct FieldMoveContext {
     u16 usableMoves;
 } FieldMoveContext;
 
-typedef u32 TextColor;
-
 typedef struct ColoredArrow {
     TextColor color;
     String *string;
 } ColoredArrow;
-
-typedef struct MenuTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} MenuTemplate;
-
-typedef struct Menu {
-    MenuTemplate template;
-    ColoredArrow *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} Menu;
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -1435,18 +1287,10 @@ typedef struct WiFiHistory {
     u8 geonetCommunicationMap[4080];
 } WiFiHistory;
 
-
 typedef struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
 } EncodingSeed;
-
-typedef struct GameRecords {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameRecords;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -1553,63 +1397,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-
-typedef struct MapLoadMode {
-    u32 fieldBottomScreen : 4;
-    u32 skipMapAttributes : 4;
-    u32 useSimpleTerrainCollisions : 4;
-    u32 unk_00_12 : 4;
-    u32 useSeparateTerrainAttributes : 4;
-    u32 loadExtOverlay : 4;
-    u32 separateTerrainAttributesBlockCount : 8;
-    u32 unk_04;
-} MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -1643,7 +1430,7 @@ typedef struct TradeRoomArgs {
     WiFiHistory *wiFiHistory;
     Options *options;
     JournalEntry *journalEntry;
-    GameRecords *records;
+    GameStats *records;
     Pokedex *pokedex;
     int tradeCompleted;
     int receivingPartySlot;
@@ -1653,18 +1440,6 @@ typedef struct TradeRoomArgs {
     Pokemon *sendingMon;
     Pokemon *receivingMon;
 } TradeRoomArgs;
-
-typedef struct MapPropAnimationManager MapPropAnimationManager;
-
-typedef struct MapPropMaterialShapeIDsLocator {
-    u16 idsCount;
-    u16 idsIndex;
-} MapPropMaterialShapeIDsLocator;
-
-typedef struct MapPropMaterialShapeIDs {
-    u16 materialID;
-    u16 shapeID;
-} MapPropMaterialShapeIDs;
 
 typedef struct MapPropMaterialShape {
     MapPropMaterialShapeIDsLocator *idsLocators;
@@ -1686,38 +1461,7 @@ typedef struct AreaDataFile {
     u16 areaLightArchiveID;
 } AreaDataFile;
 
-typedef struct AreaDataManager {
-    int dummy00;
-    NNSG3dResFileHeader *mapPropModelFiles[768];
-    void *mapTextureFile;
-    void *mapPropTextureFile;
-    NNSG3dResTex *mapTexture;
-    NNSG3dResTex *mapPropTexture;
-    MapPropMaterialShape *mapPropMatShp;
-    AreaDataFile areaData;
-    AreaDataManagerLoadData *loadData;
-
-    u16 *mapPropModelIDs;
-} AreaDataManager;
-
 typedef struct UnkStruct_ov5_021DF8FC_t UnkStruct_ov5_021DF8FC;
-
-typedef struct FieldEffectRenderer {
-    u32 id;
-    void *context;
-} FieldEffectRenderer;
-
-typedef struct FieldEffectManager {
-    enum HeapID heapID;
-    u32 rendererCount;
-    u32 animManCount;
-    u32 dummy0C;
-    FieldSystem *fieldSystem;
-    FieldEffectRenderer *renderers;
-    NARC *fldEffNARC;
-    OverworldAnimManagerList *animManList;
-    UnkStruct_ov5_021DF8FC *unk_20;
-} FieldEffectManager;
 
 typedef struct FogManager {
     BOOL enabled;
@@ -1755,14 +1499,6 @@ typedef struct UnkStruct_ov5_021EB0E0 {
     Camera *camera;
     VecFx32 unk_54;
 } UnkStruct_ov5_021EB0E0;
-
-typedef struct Signpost {
-    Window window;
-    u16 NARCMemberIdx;
-    u8 type;
-    u8 command : 7;
-    u8 active : 1;
-} Signpost;
 
 typedef struct UnkStruct_ov56_02256468_t UnkStruct_ov56_02256468;
 
@@ -1841,11 +1577,6 @@ typedef struct PokedexMemory {
 } PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainAttributes {
-    u8 mapMatrixIndexToBlockIndex[225];
-    u16 terrainAttributes[(0x800 / sizeof(u16)) * 16];
-} TerrainAttributes;
 
 enum Badge {
     BADGE_ID_COAL = 0,

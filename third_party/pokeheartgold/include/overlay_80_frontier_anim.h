@@ -1,7 +1,7 @@
 #ifndef POKEHEARTGOLD_OVERLAY_80_FRONTIER_ANIM_H
 #define POKEHEARTGOLD_OVERLAY_80_FRONTIER_ANIM_H
 
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 struct UnkStruct_ov104_0223C634;
 
 typedef struct FrontierAnimCmd {
@@ -18,7 +18,7 @@ typedef struct FrontierAnimData {
     u16 localID;
     u8 *totalMovementCount;
     const FrontierAnimCmd *animCmd;
-    struct UnkStruct_ov63_0222D77C_t *unk_10;
+    struct UnkStruct_ov42_022299C0 *unk_10;
     struct UnkStruct_ov104_0223C634 *frontierObj;
 } FrontierAnimData;
 

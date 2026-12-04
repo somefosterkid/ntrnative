@@ -6,7 +6,7 @@
 #include "bg_window.h"
 #include "overlay_83_battle_castle_self_app.h"
 
-u8 ov83_0223FCB4(void *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font);
+u8 ov83_0223FCB4(BattleCastleSelfApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font);
 
 void ov83_02240C48(BattleCastleSelfApp *, u32, u32, u32, u32);
 

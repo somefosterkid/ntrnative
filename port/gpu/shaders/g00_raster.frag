@@ -111,6 +111,8 @@ void main() {
       ((uDisp3d & 0x80u) == 0u || (fl.x & F_FOG) == 0u || all(equal(sD >> 9, uvec4(sD.x >> 9)))))
     oS[0].x |= 1u << 31;
   oS[1] = r_out(sC.y, sD.y, sF.y, sI.y);
+  // sample 1's bit 30 of .x: some sample of the pixel has F_SOLID (widescreen's fill, shaders/g06_fill.frag; no room in r_out)
+  if (any(notEqual(sF & F_SOLID, uvec4(0u)))) oS[1].x |= 1u << 30;
   oS[2] = r_out(sC.z, sD.z, sF.z, sI.z);
   oS[3] = r_out(sC.w, sD.w, sF.w, sI.w);
 #else

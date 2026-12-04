@@ -7,6 +7,7 @@
 #include "vc_shared.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 /* ======== the N x frame ======== */
 
@@ -23,6 +24,8 @@ typedef struct VC_NPoly {
 typedef struct VC_NFrame {
   int n, w, h;     /* the N x grid the 3D is drawn on (n = scale x aa) */
   int aa, on, ow, oh; /* supersampling k (1, 2, 4); the picture's scale n / k and size (256 on) x (192 on) per screen */
+  int e;           /* widescreen: DS pixels added on each side (p21.wide when made); the grid is (256 + 2e) n wide, the
+                      picture (256 + 2e) on, the DS's 256 at e n / e on; 0 = the DS's width */
   size_t npx;
   u32 *color, *depth, *out, *src;
   u8 *oid, *tid, *flags, *cov, *mark, *thick; /* thick: Edge=ds thickening (post phase 1) */
@@ -57,7 +60,7 @@ int vc_p21_active(const VCoreState *s) {
     const char *e = getenv("BWPORT_VCORE_NPATH");
     env = e != NULL && e[0] == '1';
   }
-  return s->p21.scale > 1 || s->p21.force_n || env;
+  return s->p21.scale > 1 || s->p21.force_n || env || s->p21.wide > 0;
 }
 
 void vc_n_picture_done(VCoreState *s) { if (s->p21.f) s->p21.f->pic_valid = 1; }
@@ -66,7 +69,8 @@ int vc_n_begin(VCoreState *s) {
   int n = s->p21.scale < 1 ? 1 : s->p21.scale > VC_MAX_SCALE ? VC_MAX_SCALE : s->p21.scale;
   int aa = s->p21.aa < 1 || n % s->p21.aa != 0 ? 1 : s->p21.aa;
   VC_NFrame *F = s->p21.f;
-  if (F != NULL && F->n == n && F->aa == aa) {
+  const int e = s->p21.wide < 0 ? 0 : s->p21.wide > VC_WIDE_MAX ? VC_WIDE_MAX : s->p21.wide;
+  if (F != NULL && F->n == n && F->aa == aa && F->e == e) {
     F->pic_valid = F->layer_valid = 0;
     return 1;
   }
@@ -77,9 +81,10 @@ int vc_n_begin(VCoreState *s) {
   F->n = n;
   F->aa = aa;
   F->on = n / aa;
-  F->ow = VC_W * F->on;
+  F->e = e;
+  F->ow = (VC_W + 2 * e) * F->on;
   F->oh = VC_H * F->on;
-  F->w = VC_W * n;
+  F->w = (VC_W + 2 * e) * n;
   F->h = VC_H * n;
   F->npx = (size_t)F->w * F->h;
   F->color = (u32 *)calloc(F->npx, 4);
@@ -111,9 +116,9 @@ void vc_n_none(VCoreState *s) {
 /* ======== the polygons' walks ======== */
 
 /* GBATEK 44 at N times the polygon's viewport (docs/gpu.md "Positions at N x"; port/gpu's gpu_vertex_pos) */
-static void vertex_pos(const VC_Poly *poly, const VC_Vertex *v, int n, int *x, int *y) {
+static void vertex_pos(const VC_Poly *poly, const VC_Vertex *v, int n, int e, int *x, int *y) {
   if (n <= 1) {
-    *x = v->sx;
+    *x = v->sx + e;
     *y = v->sy;
     return;
   }
@@ -122,7 +127,7 @@ static void vertex_pos(const VC_Poly *poly, const VC_Vertex *v, int n, int *x, i
   s64 w = v->clip[3] > 0 ? v->clip[3] : 1;
   s64 vw = (s64)((x2 - x1 + 1) & 0x1FF) * n;
   s64 vh = (s64)((y2 - y1 + 1) & 0xFF) * n;
-  *x = (int)(((s64)(v->clip[0] + w) * vw) / (2 * w)) + x1 * n;
+  *x = (int)(((s64)(v->clip[0] + w) * vw) / (2 * w)) + (x1 + e) * n;
   *y = (int)(((s64)(w - v->clip[1]) * vh) / (2 * w)) + (191 - y2) * n;
 }
 
@@ -158,18 +163,22 @@ static void plan_poly(VCoreState *s, VC_NFrame *F, u32 k) {
   u32 alpha = (p->attr >> 16) & 31;
   np->palpha = alpha == 0 ? 31 : (int)alpha;
   VC_SpanPoly *P = &np->sp;
-  int k1 = vc_span_poly(P, s, p, NULL, NULL, VC_W, VC_H); /* the DS grid */
+  const int e = F->e, WD = VC_W + 2 * e; /* the DS grid, widescreen's sides included */
+  int ex[VC_POLY_MAXV], ey[VC_POLY_MAXV];
+  if (e > 0)
+    for (int i = 0; i < p->nv; i++) { ex[i] = s->geo.vtx[p->v[i]].sx + e; ey[i] = s->geo.vtx[p->v[i]].sy; }
+  int k1 = vc_span_poly(P, s, p, e > 0 ? ex : NULL, e > 0 ? ey : NULL, WD, VC_H); /* the DS grid */
   if (k1 == 0) return;
   if (k1 == 2) { /* all vertices on one DS pixel: an N x N block (or one N x pixel) */
     if (!vc_span_dot_visible(s, p)) return;
     if (n > 1 && s->p21.dot_fine) { /* Dot=fine: one pixel of the picture's grid (k x k samples under antialiasing) */
       int x, y;
       const int kk = F->aa;
-      vertex_pos(p, &s->geo.vtx[p->v[0]], n / kk, &x, &y);
+      vertex_pos(p, &s->geo.vtx[p->v[0]], n / kk, e, &x, &y);
       set_dot(np, x * kk, y * kk, kk, W, H);
       if (np->kind == 3 && kk > 1 && (np->dx + kk > W || np->dy + kk > H)) np->kind = 0;
     } else {
-      set_dot(np, P->px[0], P->py[0], n, VC_W, VC_H);
+      set_dot(np, P->px[0], P->py[0], n, WD, VC_H);
       if (np->kind == 3) { np->dx *= n; np->dy *= n; }
     }
   } else if (n > 1 && !s->p21.line_thin && (P->wire || all_collinear(P))) { /* DS-grid lines, N wide */
@@ -181,7 +190,7 @@ static void plan_poly(VCoreState *s, VC_NFrame *F, u32 k) {
     int px[VC_POLY_MAXV], py[VC_POLY_MAXV];
     const int kk = (P->wire || all_collinear(P)) ? F->aa : 1; /* Line=thin: a line is one pixel of the picture's grid wide */
     const int g = n / kk;
-    for (int i = 0; i < p->nv; i++) vertex_pos(p, &s->geo.vtx[p->v[i]], g, &px[i], &py[i]);
+    for (int i = 0; i < p->nv; i++) vertex_pos(p, &s->geo.vtx[p->v[i]], g, e, &px[i], &py[i]);
     VC_SpanPoly PN;
     int kn = vc_span_poly(&PN, s, p, px, py, W / kk, H / kk);
     if (kk > 1 && kn == 1) {
@@ -294,7 +303,7 @@ void vc_n_clear_rows(VCoreState *s, int y0, int y1) {
   for (int y = y0; y < y1; y++) {
     u32 by = ((u32)(y / n) + ((off >> 8) & 0xFF)) & 0xFF;
     for (int x = 0; x < W; x++) {
-      u32 bx = ((u32)(x / n) + (off & 0xFF)) & 0xFF;
+      u32 bx = ((u32)(x / n - F->e) + (off & 0xFF)) & 0xFF;
       u32 a = (by * 256 + bx) * 2;
       u32 pc = vc_rd16(tex, 2 * 0x20000 + a), pd = vc_rd16(tex, 3 * 0x20000 + a);
       size_t i = (size_t)y * W + x;
@@ -400,7 +409,7 @@ static void plot_n(const Ctx *c, size_t i, u32 depth, u32 rgb6a5, int edge, int 
     F->depth[i] = depth;
     F->oid[i] = (u8)id;
     F->tid[i] = 0xFF;
-    *fl = (u8)((*fl & VC_F3_STENCIL) | VC_F3_WRITTEN | (fogbit ? VC_F3_FOG : 0) | (edge ? VC_F3_EDGE : 0));
+    *fl = (u8)((*fl & VC_F3_STENCIL) | VC_F3_WRITTEN | VC_F3_SOLID | (fogbit ? VC_F3_FOG : 0) | (edge ? VC_F3_EDGE : 0));
     return;
   }
   if ((*fl & VC_F3_TRANS) && F->tid[i] == id) return;
@@ -697,7 +706,7 @@ static void raster_poly(VCoreState *s, VC_NFrame *F, const VC_NPoly *np, u32 k, 
 void vc_n_raster_rows(VCoreState *s, int y0, int y1) {
   VC_NFrame *F = s->p21.f;
   u32 np = s->geo.npoly > VC_MAX_POLYS ? VC_MAX_POLYS : s->geo.npoly;
-  u32 st[VC_W * VC_MAX_SCALE / 2 + 1] = {0}, col[VC_W * VC_MAX_SCALE / 2 + 1], gen = 0; /* the shading cache (Ctx::st) */
+  u32 st[(VC_W + 2 * VC_WIDE_MAX) * VC_MAX_SCALE / 2 + 1] = {0}, col[(VC_W + 2 * VC_WIDE_MAX) * VC_MAX_SCALE / 2 + 1], gen = 0; /* the shading cache (Ctx::st) */
   for (u32 k = 0; k < np; k++) {
     const VC_NPoly *q = &F->poly[k];
     if (q->kind == 0 || q->r1 < y0 || q->r0 >= y1) continue;
@@ -914,11 +923,139 @@ static inline u32 rgba8(u32 c) {
 static void fill_row(VC_NFrame *F, int region_row0, int y, const u32 *src) {
   const int n = F->on, W = F->ow;
   u32 *d0 = F->pic + (size_t)(region_row0 + y * n) * W;
+  if (F->e > 0) { /* widescreen: the sides black (pillarbox), the DS's 256 in the middle */
+    const int pe = F->e * n;
+    for (int x = 0; x < pe; x++) d0[x] = d0[W - 1 - x] = 0xFF000000u;
+    d0 += pe;
+  }
   for (int x = 0; x < VC_W; x++) {
     u32 v = rgba8(src[x]);
     for (int i = 0; i < n; i++) d0[x * n + i] = v;
   }
+  if (F->e > 0) d0 -= F->e * n;
   for (int j = 1; j < n; j++) memcpy(d0 + (size_t)j * W, d0, (size_t)W * 4);
+}
+
+/* widescreen (docs/widescreen.md): the sides of a 3D row of engine A's screen, columns [x0, x1) of the picture: the 3D
+ * layer over the backdrop, composed as the DS composes a pixel with no BG and no OBJ there, the window mask of the
+ * nearest DS column (side: 0 left, 1 right), then master brightness */
+/* the BGs of s->p21.sidebg go on past the edge column as its pixel (a game's 2D background, SIM_SetWideSideBg) */
+static void side_bg(const VCoreState *s, VC_Line *sl, const VC_Line *ln, int side) {
+  for (int n = 0; n < 4; n++) {
+    if (!((s->p21.sidebg >> n) & 1) || !ln->bg_on[n] || (n == 0 && ln->bg3d)) continue;
+    const u32 px = ln->bg[n][side ? VC_W - 1 : 0];
+    for (int i = 0; i < VC_W; i++) sl->bg[n][i] = px;
+  }
+}
+
+/* a line with no 3D layer: its sides are the continued BGs over the backdrop (one colour a side), else black (as fill_row left them);
+ * dst: the picture's first row of DS row y, pe: the side's width, W2: the DS's 256 at the picture's scale */
+static void wide_side_flat(VCoreState *s, int y, const VC_Line *ln, u32 *dst, int n, int W, int pe, int bright, u16 mb) {
+  for (int side = 0; side < 2; side++) {
+    VC_Line sl;
+    memset(&sl, 0, sizeof sl);
+    memcpy(sl.bg_on, ln->bg_on, sizeof sl.bg_on);
+    memset(sl.winmask, ln->winmask[side ? VC_W - 1 : 0], sizeof sl.winmask);
+    side_bg(s, &sl, ln, side);
+    vc_compose_line(s, VC_ENG_A, y, &sl);
+    u32 c = sl.out[0];
+    if (bright) c = vc_p10_bright(c, mb);
+    c = rgba8(c);
+    for (int j = 0; j < n; j++) {
+      u32 *d = dst + (size_t)j * W + (side ? W - pe : 0);
+      for (int x = 0; x < pe; x++) d[x] = c;
+    }
+  }
+}
+
+static void wide_side(VCoreState *s, int y, const VC_Line *ln, const u32 *px3, u32 *dst, int x0, int x1, int side,
+                      int bright, u16 mb) { /* px3: the 3D layer's pixels of columns x0 .. x1 - 1 */
+  VC_Line sl;
+  memset(&sl, 0, sizeof sl);
+  memcpy(sl.bg_on, ln->bg_on, sizeof sl.bg_on);
+  sl.bg3d = 1;
+  memset(sl.winmask, ln->winmask[side ? VC_W - 1 : 0], sizeof sl.winmask);
+  side_bg(s, &sl, ln, side);
+  for (int x = x0; x < x1; x += VC_W) {
+    const int cnt = x1 - x < VC_W ? x1 - x : VC_W;
+    for (int i = 0; i < cnt; i++) { u32 px = px3[x - x0 + i]; sl.l3d[i] = VC_A5(px) ? px : 0; }
+    for (int i = cnt; i < VC_W; i++) sl.l3d[i] = 0;
+    vc_compose_line(s, VC_ENG_A, y, &sl);
+    for (int i = 0; i < cnt; i++) {
+      u32 c = sl.out[i];
+      if (bright) c = vc_p10_bright(c, mb);
+      dst[x + i] = rgba8(c);
+    }
+  }
+}
+
+/* widescreen's hole fill (docs/widescreen.md, BWPORT_WIDE_FILL): where a row's polygons stop inside a side strip (a finite
+ * backdrop panel, the world's edge), the rest of the strip shows the row's own 3D pixels mirrored about where they stop, under
+ * the 2D layers as the 3D was. Where they stop: fill_hole (a solid pixel: VC_F3_SOLID, an opaque one was written;
+ * translucent polygons over the clear colour, a haze, still show it). A row whose DS edge column is not solid (the clear colour
+ * shown on purpose: a sky) keeps its sides; so does a pixel whose clear colour is transparent (alpha 0: the 2D behind the 3D
+ * shows there, as in the DS's 256).
+ * port/gpu does the same (shaders/g06_fill.frag finds the bounds, g07_compose.frag's c_side mirrors). */
+/* 1 when an opaque pixel was written at one of the samples of picture pixel X of picture row yn (k x k under supersampling) */
+static int fill_solid(const VC_NFrame *F, int yn, int X) {
+  const int k = F->aa;
+  for (int r = 0; r < k; r++) {
+    const u8 *fl = F->flags + (size_t)(yn * k + r) * F->w + (size_t)X * k;
+    for (int c = 0; c < k; c++)
+      if (fl[c] & VC_F3_SOLID) return 1;
+  }
+  return 0;
+}
+/* one side's hole in picture row yn: its width from the strip's outer end, 0 for none. side 1 counts the columns from the right
+ * (picture column W - 1 - i). The hole is the strip's outer part that the mirror replaces; pe: the strip's width (the DS's edge
+ * column is pe on both counts).
+ * - The DS's edge column not solid (the clear colour shown there on purpose: a sky): no hole, the strip stays as drawn.
+ * - Else the hole reaches the outermost solid run [x, t) of the strip that holds its own mirror image, t >= 2 a (a = x + n, the
+ *   hole's width, capped at pe): the hole's pixels then mirror solid ones only. A shorter run nearer the outer end (an opaque
+ *   particle, a leaf, drifting through the hole; a sliver of a panel past a crack) is part of the hole: the mirror goes over it,
+ *   as over the clear colour, so a particle neither moves the mirror nor leaves a clear streak beside it, and the hole looks the
+ *   same in every frame. A gap between the run and the DS stays as drawn (a speck of clear colour between two trees: HeartGold's
+ *   New Bark at night, where a run that stopped at the first gap drew stray rows over the trees).
+ * - The run's first DS pixel is a polygon's edge (edge marking, antialiasing: blended with the clear colour), so the hole takes
+ *   it too (the + n), never past the DS's edge.
+ * - No run holds its mirror (every run in the strip is cut short, a crack in the DS's 256 near its edge): the hole reaches the
+ *   outermost solid pixel, and the mirror (fill_side's ping-pong) copies what lies past it, cracks too. */
+static int fill_hole(const VC_NFrame *F, int yn, int pe, int side) {
+  const int W = F->ow, n = F->on;
+#define FILL_SOLID(i) fill_solid(F, yn, side ? W - 1 - (i) : (i))
+  if (!FILL_SOLID(pe)) return 0;
+  int s = 0;
+  while (!FILL_SOLID(s)) s++; /* (ends at pe at the latest) */
+  if (s == 0) return 0;
+  for (int x = s; x < pe;) {
+    const int a = x + n < pe ? x + n : pe;
+    int t = x;
+    while (t < 2 * a && FILL_SOLID(t)) t++;
+    if (t >= 2 * a) return a;
+    while (t < pe && !FILL_SOLID(t)) t++; /* the next run */
+    x = t;
+  }
+  return s + n < pe ? s + n : pe;
+#undef FILL_SOLID
+}
+/* the row's run [*a, *b) of picture columns that the holes mirror (fill_hole on each side). pe: the strip's width */
+static void fill_bounds(const VC_NFrame *F, int yn, int pe, int *a, int *b) {
+  *a = fill_hole(F, yn, pe, 0);
+  *b = F->ow - fill_hole(F, yn, pe, 1);
+}
+/* the distance d into a hole as a distance into the run of n pixels beside it, reflected at each end (ping-pong) */
+static inline int fill_reflect(int d, int n) {
+  int m = d % (2 * n);
+  return m < n ? m : 2 * n - 1 - m;
+}
+/* columns x0 .. x1 - 1 of the 3D row row3 with its hole filled (mode 1 mirror, 2 black), into out */
+static void fill_side(const u32 *row3, u32 *out, int x0, int x1, int a, int b, int mode) {
+  for (int x = x0; x < x1; x++) {
+    u32 px = row3[x];
+    if ((x < a || x >= b) && VC_A5(px) != 0) /* in the hole and showing the clear colour */
+      px = mode == 2 ? VC_RGB6(0, 0, 0) | (31u << 24) : row3[x < a ? a + fill_reflect(a - 1 - x, b - a) : b - 1 - fill_reflect(x - b, b - a)];
+    out[x - x0] = px;
+  }
 }
 
 void vc_n_picture_from_screens(VCoreState *s) {
@@ -959,7 +1096,9 @@ static void resolve_row(u32 *out, const u32 *rows, int W, int ow, int k) {
 void vc_n_picture_rows(VCoreState *s, int a_top, int y0, int y1) {
   VC_NFrame *F = s->p21.f;
   const int n = F->on, W = F->ow, k = F->aa, rowA = a_top ? 0 : F->oh, rowB = a_top ? F->oh : 0;
-  u32 res[VC_W * VC_MAX_SCALE]; /* the 3D layer's row at the picture's grid (ow <= 256 * 8) */
+  u32 res[(VC_W + 2 * VC_WIDE_MAX) * VC_MAX_SCALE]; /* the 3D layer's row at the picture's grid (ow <= 688 * 8) */
+  u32 fl3[VC_WIDE_MAX * VC_MAX_SCALE], fr3[VC_WIDE_MAX * VC_MAX_SCALE]; /* widescreen: the sides' 3D pixels, filled */
+  const int pe = F->e * n, W2 = VC_W * n; /* widescreen: the DS's 256 at pe; the 3D layer wraps at twice its width */
   const u16 mb = vc_eng16(s, VC_ENG_A, VC_REG_MASTER_BRIGHT);
   const int bm = (mb >> 14) & 3, bright = (bm == 1 || bm == 2) && (mb & 0x1F) != 0;
   for (int y = y0; y < y1; y++) {
@@ -968,6 +1107,8 @@ void vc_n_picture_rows(VCoreState *s, int a_top, int y0, int y1) {
     VC_Line *ln = &s->p20.stage[y];
     if (!ln->bg3d) { /* this line has no 3D layer: its 1x pixels (engine A's display line) scaled */
       fill_row(F, rowA, y, s->eng_out[VC_ENG_A][y]);
+      if (pe > 0 && a_top && s->p21.sidebg != 0)
+        wide_side_flat(s, y, ln, F->pic + (size_t)(rowA + y * n) * W, n, W, pe, bright, mb);
       continue;
     }
     for (int j = 0; j < n; j++) {
@@ -983,15 +1124,28 @@ void vc_n_picture_rows(VCoreState *s, int a_top, int y0, int y1) {
       for (int i = 0; i < n; i++) {
         /* the 3D layer's pixel under sub-pixel (i, j) of each DS pixel (BG0HOFS scrolls by N times as many pixels) */
         for (int x = 0; x < VC_W; x++) {
-          int pos = (x * n + i + hofs * n) % (2 * W);
-          u32 px = pos < W ? row3[pos] : 0;
+          int pos = (x * n + i + hofs * n) % (2 * W2);
+          u32 px = pos < W2 ? row3[pe + pos] : 0;
           ln->l3d[x] = VC_A5(px) ? px : 0;
         }
         vc_compose_line(s, VC_ENG_A, y, ln);
         for (int x = 0; x < VC_W; x++) {
           u32 c = ln->out[x];
           if (bright) c = vc_p10_bright(c, mb);
-          dst[x * n + i] = rgba8(c);
+          dst[pe + x * n + i] = rgba8(c);
+        }
+      }
+      if (pe > 0) {
+        if (!a_top) { /* the 3D on the bottom screen: its DS 256 only; the top's sides stay black (the bottom never widens) */
+          for (int x = 0; x < pe; x++) dst[x] = dst[W - 1 - x] = 0xFF000000u;
+        } else { /* (a BG0HOFS shake moves the DS's 256 only) */
+          const u32 *pl = row3, *pr = row3 + pe + W2;
+          int a = 0, b = W;
+          if (s->p21.fill != 0) fill_bounds(F, yn, pe, &a, &b);
+          if (a > 0) fill_side(row3, fl3, 0, pe, a, b, s->p21.fill), pl = fl3;
+          if (b < W) fill_side(row3, fr3, pe + W2, W, a, b, s->p21.fill), pr = fr3;
+          wide_side(s, y, ln, pl, dst, 0, pe, 0, bright, mb);
+          wide_side(s, y, ln, pr, dst, pe + W2, W, 1, bright, mb);
         }
       }
     }
@@ -1026,6 +1180,20 @@ void vcore_set_scale(VCoreState *s, int n) {
 void vcore_set_aa(VCoreState *s, int k) {
   s->p21.aa_want = k;
   apply_scale(s);
+}
+void vcore_set_wide(VCoreState *s, int e) {
+  e = e < 0 ? 0 : e > VC_WIDE_MAX ? VC_WIDE_MAX : e;
+  if (e == s->p21.wide) return;
+  s->p21.wide = e;
+  if (!vc_p21_active(s)) vc_p21_destroy(s); /* back to the 1x path, as apply_scale */
+}
+void vcore_set_wide_clip(VCoreState *s, int e) { s->p21.clip_e = e < 0 ? 0 : e > VC_WIDE_MAX ? VC_WIDE_MAX : e; }
+void vcore_set_wide_sidebg(VCoreState *s, unsigned mask) { s->p21.sidebg = mask & 15u; }
+void vcore_set_wide_fill(VCoreState *s, int mode) { s->p21.fill = mode == 1 || mode == 2 ? mode : 0; }
+int vcore_get_wide_fill(const VCoreState *s) { return s->p21.fill; }
+int vc_wide_fill_env(void) {
+  const char *e = getenv("BWPORT_WIDE_FILL");
+  return e == NULL ? 1 : !strcmp(e, "off") || !strcmp(e, "0") ? 0 : !strcmp(e, "black") ? 2 : 1;
 }
 int vcore_get_scale(const VCoreState *s) { return s->p21.scale < 1 ? 1 : s->p21.scale / (s->p21.aa < 1 ? 1 : s->p21.aa); }
 int vcore_get_aa(const VCoreState *s) { return s->p21.aa < 1 ? 1 : s->p21.aa; }

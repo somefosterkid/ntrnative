@@ -17,6 +17,7 @@
 #include "message_printer.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
+#include "list_menu_2d.h"
 
 struct BallSeal;
 
@@ -52,19 +53,6 @@ enum TextAlignment {
 };
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 BOOL ov80_02237D8C(u8 challengeType);
 

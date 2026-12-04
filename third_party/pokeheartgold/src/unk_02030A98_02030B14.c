@@ -1,14 +1,8 @@
 #include "global.h"
 #include "battle_castle_save.h"
+#include "save_frontier.h"
+#include "unk_02030A98.h"
 
-typedef struct BattleHallSave {
-    u8 challengeType : 3;
-    u8 didSave : 1;
-    u8 currentBattleNum;
-    u8 partySlots[2];
-    u16 trainerIDs[10 * 2];
-    u16 monIndices[10 * 2];
-} BattleHallSave;
 void sub_02030BF4(u8 pokemonType, u8 *typeRanks, u8 value);
 enum PokemonType {
     TYPE_NORMAL = 0,
@@ -32,20 +26,18 @@ enum PokemonType {
     NUM_POKEMON_TYPES = 18,
 };
 
-BOOL sub_02030B14(BattleCastleSave *save);
-void sub_02030B1C(BattleCastleSave *save, BOOL didSave);
 void sub_02030B30(BattleHallSave *save, u8 field, u8 index, u8 unused, void *value);
 u32 sub_02030B88(BattleHallSave *save, u8 field, u8 index, u8 unused, void *unused2);
 u8 sub_02030BD0(u8 idx, u8 *typeRanks);
 void sub_02030BF4(u8 pokemonType, u8 *typeRanks, u8 value);
 void sub_02030C34(u8 *typeRanks);
-void sub_02030C50(BattleCastlePersistentSave *save);
+void sub_02030C50(BattleHallStreakFlags *save);
 
-BOOL sub_02030B14(BattleCastleSave *save) {
+BOOL sub_02030B14(BattleHallSave *save) {
     return save->didSave;
 }
 
-void sub_02030B1C(BattleCastleSave *save, BOOL didSave) {
+void sub_02030B1C(BattleHallSave *save, BOOL didSave) {
     save->didSave = didSave;
 }
 
@@ -120,6 +112,6 @@ void sub_02030C34(u8 *typeRanks) {
     }
 }
 
-void sub_02030C50(BattleCastlePersistentSave *save) {
-    MI_CpuClear8(save, sizeof(BattleCastlePersistentSave));
+void sub_02030C50(BattleHallStreakFlags *save) {
+    MI_CpuClear8(save, sizeof(*save));
 }

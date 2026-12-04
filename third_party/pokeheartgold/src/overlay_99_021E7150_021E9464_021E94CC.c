@@ -3,8 +3,9 @@
 #include "error_handling.h"
 #include "overlay_99_pokeathlon_event_record.h"
 #include "pokeathlon/pokeathlon_save.h"
+#include "overlay_98.h"
 
-u16 ov98_0221F01C(const Pokeathlon_RecordsSolo *, u32);
+
 
 void *ov99_021E9430(PokeathlonEventRecordData *, u32, s32);
 

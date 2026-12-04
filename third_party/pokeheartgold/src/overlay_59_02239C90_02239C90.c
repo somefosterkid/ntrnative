@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02031B0C.h"
 #include "overlay_59_apricorn_app.h"
 
 #include "heap.h"
@@ -45,8 +46,6 @@ void ov59_02239C90(SysTask *task, void *data) {
     }
     return;
 }
-
-u8 sub_02031C08(void *);
 
 s32 sub_02032004(void *arg0);
 

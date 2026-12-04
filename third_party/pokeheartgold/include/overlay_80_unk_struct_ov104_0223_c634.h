@@ -7,11 +7,29 @@
 struct SysTask;
 struct UnkStruct_ov63_0222BEC0_t;
 
+typedef struct UnkStruct_ov104_0223D8F0 {
+    u8 unk_00;
+    u8 unk_01;
+    s16 unk_02[7];
+} UnkStruct_ov104_0223D8F0;
+
+typedef struct UnkStruct_ov104_0223D570 {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    u8 unk_0A;
+    u8 unk_0B;
+    u8 unk_0C;
+    UnkStruct_ov104_0223D8F0 unk_0E;
+} UnkStruct_ov104_0223D570;
+
 typedef struct UnkStruct_ov104_0223C634 {
     struct UnkStruct_ov63_0222BEC0_t *unk_00;
     void *sprite;
-    struct { u16 unk_00; u16 unk_02; u16 unk_04; s16 unk_06; s16 unk_08; u8 unk_0A; u8 unk_0B; u8 unk_0C; u8 unk_E_pad[0x1]; struct { u8 unk_00; u8 unk_01; s16 unk_02[7]; } unk_0E; } unk_08;
-    struct { u8 unk_00; u8 unk_01; s16 unk_02[7]; } unk_26;
+    UnkStruct_ov104_0223D570 unk_08;
+    UnkStruct_ov104_0223D8F0 unk_26;
     u8 pad_36[0x2];
     struct SysTask *movementTask;
 } UnkStruct_ov104_0223C634;

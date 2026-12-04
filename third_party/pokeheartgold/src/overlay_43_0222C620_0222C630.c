@@ -8,6 +8,7 @@
 #include "bg_window.h"
 #include "list_menu.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct ColoredArrow;
 
@@ -34,7 +35,7 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct ColoredArrow ColoredArrow;
 

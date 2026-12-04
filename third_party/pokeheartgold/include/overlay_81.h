@@ -76,7 +76,7 @@ void ov81_022430B4(void *arg0, MsgData *arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 
 void ov81_0224323C(void);
 
-void ov81_02243298(void *arg0, s32 arg1);
+void ov81_02243298(struct BattleFactoryApp *arg0, s32 arg1);
 
 void ov81_0224335C(void *arg0, s32 arg1);
 

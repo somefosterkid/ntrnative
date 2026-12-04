@@ -41,18 +41,11 @@ struct SoftwareSpritePalette;
 
 struct SoftwareSpritePaletteTemplate;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
-
 typedef struct PhotoAccessory PhotoAccessory;
 
 typedef struct PhotoPokemon PhotoPokemon;
 
-
 typedef struct BgConfig BgConfig;
-
 
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
@@ -72,10 +65,6 @@ typedef struct SoftwareSpriteManagerTemplate {
 typedef struct SoftwareSpriteCharsTemplate SoftwareSpriteCharsTemplate;
 
 typedef struct SoftwareSpritePaletteTemplate SoftwareSpritePaletteTemplate;
-
-
-
-
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -172,66 +161,11 @@ struct Pokepic {
 
 typedef struct PokemonSpriteManager PokepicManager;
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-
 void ov41_02246250(UnkStruct_ov22_0225A0E4_Head *param0, UnkStruct_ov22_02255CB8 *param1);
 
 void ov41_022463D4(UnkStruct_ov22_02255CB8 *param0);
 
 void ov41_02246518(UnkStruct_ov22_0225A0E4_Head *param0, const SoftwareSpriteManagerTemplate *param1, enum HeapID heapID);
-
-
-
-
-
-
-
-
-
-
-
 
 typedef struct {
     const PhotoPokemon *photoMon;

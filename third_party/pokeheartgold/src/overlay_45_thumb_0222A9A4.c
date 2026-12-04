@@ -71,8 +71,6 @@ struct RadarChain;
 struct GF_2DGfxRawResMan;
 struct ResourceHeap;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -875,7 +873,6 @@ typedef void (*UnkFuncPtr_ov5_021FB0F0_4)(LocalMapObject *);
 typedef struct UnkStruct_02061830_sub1_t UnkStruct_02061830_sub1;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

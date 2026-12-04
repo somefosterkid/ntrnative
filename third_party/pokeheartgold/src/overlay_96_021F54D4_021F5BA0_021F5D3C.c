@@ -5,7 +5,11 @@
 #include "pokeathlon/pokeathlon.h"
 #include "overlay_96_unk_struct_ov96_021_f5018.h"
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+PokeathlonMonPerf *ov96_021E60C0(PokeathlonCourseData *, s32, s32);
+#else
 void *ov96_021E60C0(PokeathlonCourseData *, s32, s32);
+#endif
 
 
 s32 ov96_021EAD08(Ov96SpriteSetElem *, s32);
@@ -51,7 +55,7 @@ void ov96_021F5D3C(PokeathlonCourseData *arg0) {
         s32 vec[3] = { 0, 0, 0 };
         vec[0] = a << 12;
         vec[1] = b << 12;
-        if (((u8 *)ov96_021E60C0(arg0, ov96_021E5F24(arg0), i))[5] != 0) {
+        if (ov96_021E60C0(arg0, ov96_021E5F24(arg0), i)->unk_5 != 0) {
             vec[1] -= 0x18000;
         } else {
             vec[1] -= 0x10000;

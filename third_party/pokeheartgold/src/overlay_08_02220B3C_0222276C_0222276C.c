@@ -44,7 +44,7 @@ enum BattleBagScreen {
     BATTLE_BAG_SCREEN_USE_ITEM,
 };
 
-void ov08_02223000(BattleParty *battleParty);
+void ov08_02223000(BattleBag *battleBag);
 
 void ov08_022230F4(void *arg0);
 
@@ -75,7 +75,7 @@ u8 ov08_0222276C(BattleBag *battleBag);
 u8 ov08_0222276C(BattleBag *battleBag) {
     *(s16 *)REG_DB_BLDCNT_ADDR = 0;
     battleBag->cursor = ov08_02224B64(battleBag->context->heapID);
-    ov08_02223000((BattleParty *)battleBag);
+    ov08_02223000(battleBag);
     ov08_022230F4(battleBag);
     ov08_022231E8(battleBag);
     FontID_Alloc(FONT_UNK_4, battleBag->context->heapID);

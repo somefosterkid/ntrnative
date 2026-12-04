@@ -2,11 +2,11 @@
 
 #include "unk_02031B0C.h"
 
-extern u32 _020F68D0;
+extern const u16 _020F68D0[7]; // Kurt's ball item per apricorn
 
 int ApricornBox_GetKurtBall(SaveApricornBox *apricornBox) {
-    if ((7) <= ((u8)((u8 *)apricornBox)[8])) {
+    if (apricornBox->kurtApricorn >= 7) {
         return 4;
     }
-    return (u32)(*((u16 *)(((u8 *)&_020F68D0) + (((u32)((u8)((u8 *)apricornBox)[8])) * 2))));
+    return _020F68D0[apricornBox->kurtApricorn];
 }

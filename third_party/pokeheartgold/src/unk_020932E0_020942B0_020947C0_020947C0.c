@@ -12,7 +12,7 @@ s32 sub_020947C0(UnkStruct_020932E0 *arg0, s32 arg1) {
     if (sprite != NULL && Sprite_GetDrawFlag(sprite) == 0) {
         return 3;
     }
-    if (arg0->unk_198[arg1].unk_4.unk_8 != 0) {
+    if (arg0->unk_198[arg1].unk_4.isEgg != 0) {
         return 3;
     }
     found = -1;

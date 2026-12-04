@@ -4,6 +4,7 @@ struct UnkStruct_ov5_021ED0A4_t;
 #include "billboard.h"
 #include "billboard_gfx_sequence.h"
 #include "gf_3d_loader.h"
+#include "map_object.h"
 #include "constants/player_avatar.h"
 #include "field_types_def.h"
 #include "overlay_01_unk_struct_ov5_021_ed0_a4_t.h"
@@ -15,11 +16,7 @@ void *ov01_021FC5A4(struct ResourceHeap *, u32);
 
 void ov01_021FA370(struct UnkStruct_ov5_021ED0A4_t *arg0, s32 arg1, BillboardResources *arg2);
 
-struct MapObject;
-typedef struct MapObject MapObject;
-MapObject *MapObject_GetManager(PlayerAvatar *playerAvatar);
-void *sub_0205F1A0(const MapObject *mapObj);
-void *ov01_021FA3DC(PlayerAvatar *playerAvatar);
+UnkStruct_ov5_021ED0A4 *ov01_021FA3DC(LocalMapObject *obj);
 
 void ov01_021FA370(UnkStruct_ov5_021ED0A4_t *arg0, s32 id, BillboardResources *arg2) {
     GF_3DGfxRawResObj *obj;
@@ -34,7 +31,7 @@ void ov01_021FA370(UnkStruct_ov5_021ED0A4_t *arg0, s32 id, BillboardResources *a
     arg2->anims = ov01_021FA2AC(id);
 }
 
-void *ov01_021FA3DC(PlayerAvatar *playerAvatar) {
-    MapObject *mapObj = MapObject_GetManager(playerAvatar);
-    return sub_0205F1A0(mapObj);
+UnkStruct_ov5_021ED0A4 *ov01_021FA3DC(LocalMapObject *obj) {
+    MapObjectManager *manager = MapObject_GetManager(obj);
+    return sub_0205F1A0(manager);
 }

@@ -12,6 +12,7 @@
 #include "overlay_92_unk_struct_ov116_022649e4.h"
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "gf_gfx_loader.h"
 
 struct G3DPipelineBuffers;
 
@@ -37,7 +38,7 @@ void ov92_0225DF58(UnkStruct_ov116_02262A8C *param0, int param1, int param2);
 
 int ov92_0226077C(UnkStruct_ov116_0226139C *param0, int param1);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 

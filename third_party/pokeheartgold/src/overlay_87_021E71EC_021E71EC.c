@@ -30,11 +30,6 @@ struct PaletteAnimator;
 
 struct ScratchOffCardsAppSprite;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
-
 struct YesNoPrompt;
 
 typedef struct PaletteAnimator PaletteAnimator;

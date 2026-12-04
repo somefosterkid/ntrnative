@@ -10,6 +10,7 @@
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_bg_scroll_context.h"
 #include "overlay_07_spite_context.h"
+#include "overlay_07.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 int ov07_0221FAE8(BattleAnimSystem *system);
@@ -27,7 +28,6 @@ s16 ov07_02222D88(u16 x, u16 y);
 
 u32 ov07_0221FAF8(BattleAnimSystem *system, int bg);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_0222D148(BattleAnimSystem *system);
 

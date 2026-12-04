@@ -21,8 +21,6 @@ u8 ov49_0225B898(const UnkStruct_ov70_0225F350 *arg0);
 
 struct G3DPipelineBuffers;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct TouchHitboxController;
 struct WiFiPlazaProfile;

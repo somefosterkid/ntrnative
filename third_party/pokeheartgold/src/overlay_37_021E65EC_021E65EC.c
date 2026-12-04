@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 
 #include "wild_encounter.h"
@@ -15,10 +17,9 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "screen_fade_internal.h"
 #include "touch_pad_data_buffer.h"
+#include "unk_0205C22C.h"
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct JournalEntry;
 
@@ -35,14 +36,6 @@ struct MessageBankEntry;
 struct MsgData;
 
 struct Options;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -79,8 +72,6 @@ struct YesNoButtonSprite;
 struct YesNoPrompt;
 
 typedef struct UnkStruct_02095EAC_t UnkStruct_02095EAC;
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -151,8 +142,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
@@ -257,7 +246,7 @@ struct UnkStruct_02095EAC_t {
     int unk_30;
     SpriteList *unk_34;
     G2dRenderer unk_38;
-    SpriteResourceCollection *unk_1C4[4];
+    GF_2DGfxResMan *unk_1C4[4];
     SpriteResource *unk_1D4[2][4];
     SpriteResourcesHeader unk_1F4;
     SpriteResourcesHeader unk_218;

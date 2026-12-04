@@ -12,15 +12,15 @@
 #include "unk_02005D10.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 
-struct FontOAM;
+struct TextOBJ;
 
 struct UnkStruct_02012B20_t;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
-void sub_02013728(FontOAM *param0);
+void sub_02013728(struct TextOBJ *param0);
 
-void TextOBJ_SetSpritesDrawFlag(FontOAM *param0, BOOL param1);
+void TextOBJ_SetSpritesDrawFlag(struct TextOBJ *param0, BOOL param1);
 
 typedef struct {
     fx32 unk_00;
@@ -36,7 +36,7 @@ typedef struct {
     SpriteResourcesHeader unk_10;
     Sprite *unk_34;
     Window unk_38;
-    FontOAM *unk_48;
+    struct TextOBJ *unk_48;
     UnkStruct_02012B20 *unk_4C;
     UnkStruct_02021AC8 unk_50;
     String *unk_5C;

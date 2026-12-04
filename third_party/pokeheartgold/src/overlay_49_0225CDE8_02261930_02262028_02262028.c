@@ -1,4 +1,6 @@
 #include "global.h"
+#include "overlay_45_wifi_plaza_api.h"
+#include "overlay_45.h"
 
 struct UnkStruct_ov70_02263344_t;
 #include "overlay_49_unk_struct_ov70_02266af0.h"
@@ -11,32 +13,11 @@ struct UnkStruct_ov70_02263344_t;
 #include "unk_020379A0.h"
 #include "unk_02037C94.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
+#include "overlay_49_plaza_api.h"
 
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
+WiFiPlazaSystem *ov49_02259FE8(UnkStruct_ov70_0225DEE8 *);
 
-SaveData *ov45_0222A2C8();
-
-s32 ov45_0222A394(s32);
-
-s32 ov45_0222A404(s32);
-
-s32 ov45_0222A414(s32);
-
-s32 ov45_0222A43C(s32);
-
-s32 ov45_0222A450(s32, s32, s32);
-
-s32 ov45_0222A480(s32, s32);
-
-s32 ov45_0222A498(s32, s32 *);
-
-s32 ov45_0222A548(s32);
-
-s32 ov45_0222A5E8(s32, int);
-
-PlayerProfile *ov45_0222AB1C(s32);
-
-s32 ov45_0222AC14(s32, u32, u32, s32, s32, s32, s32, s32);
+SaveData *ov45_0222A2C8(const WiFiPlazaSystem *param0);
 
 s32 ov45_0222EC68(s32);
 
@@ -54,7 +35,6 @@ u16 ov45_0222F3E8(s32);
 
 s32 ov45_0222F430(void);
 
-s32 ov49_02259FE8(UnkStruct_ov70_0225DEE8 *);
 
 void ov49_0225A08C(UnkStruct_ov70_0225DEE8 *, const String *);
 
@@ -62,9 +42,7 @@ void ov49_0225A09C(UnkStruct_ov70_0225DEE8 *, const String *);
 
 s32 ov49_0225A0AC(UnkStruct_ov70_0225DEE8 *);
 
-s32 ov49_0225A0BC(UnkStruct_ov70_0225DEE8 *);
 
-s32 ov49_0225A0CC(UnkStruct_ov70_0225DEE8 *);
 
 s32 ov49_0225A0EC(UnkStruct_ov70_0225DEE8 *);
 
@@ -82,21 +60,18 @@ s32 ov49_0225A2F8(UnkStruct_ov70_0225DEE8 *);
 
 String *ov49_0225A30C(UnkStruct_ov70_0225DEE8 *, int, u32);
 
-String *ov49_0225A37C(UnkStruct_ov70_0225DEE8 *, int, s32);
+void ov49_0225A37C(UnkStruct_ov70_0225DEE8 *, int, u32);
 
 void *ov49_0225EF3C();
 
-s32 ov49_0225EF40(struct UnkStruct_ov70_02263344_t *, s32);
+void *ov49_0225EF40(struct UnkStruct_ov70_02263344_t *, u32);
 
 s32 ov49_0225EF68(struct UnkStruct_ov70_02263344_t *);
 
 void *ov49_0225EF84(struct UnkStruct_ov70_02263344_t *);
 
-u32 ov49_0225EF88(struct UnkStruct_ov70_02263344_t *);
 
-s32 ov49_0225EF8C(struct UnkStruct_ov70_02263344_t *, s32);
 
-s32 ov49_0225EF90(struct UnkStruct_ov70_02263344_t *);
 
 
 
@@ -111,8 +86,8 @@ s32 ov49_0225EF90(struct UnkStruct_ov70_02263344_t *);
 BOOL ov49_02262028(struct UnkStruct_ov70_02263344_t * arg0, UnkStruct_ov70_0225DEE8 *arg1, u32 arg2);
 
 BOOL ov49_02262028(struct UnkStruct_ov70_02263344_t * arg0, UnkStruct_ov70_0225DEE8 *arg1, u32 arg2) {
-    s32 sp34;
-    s32 sp30;
+    UnkStruct_ov66_0222E294 sp34;
+    WiFiPlazaSystem *sp30;
     s32 sp2C;
     s32 sp28;
     s32 sp24;
@@ -496,7 +471,7 @@ BOOL ov49_02262028(struct UnkStruct_ov70_02263344_t * arg0, UnkStruct_ov70_0225D
         sub_020398D4(0, 1);
         if (ov45_0222F464() == 1) {
             ov45_0222A498(sp30, &sp34);
-            ov45_0222AC14(sp30, *(u8 *)((u8 *)temp_r6 + 2), ov45_0222F314(*(u8 *)((u8 *)temp_r6 + 1)), (s32) * (u8 *)(&sp34), (s32) * (u8 *)((u8 *)(&sp34) + 1), (s32) * (u8 *)((u8 *)(&sp34) + 2), (s32) * (u8 *)((u8 *)(&sp34) + 3), 1);
+            ov45_0222AC14(sp30, *(u8 *)((u8 *)temp_r6 + 2), ov45_0222F314(*(u8 *)((u8 *)temp_r6 + 1)), (s32) sp34.unk_00[0], (s32) sp34.unk_00[1], (s32) sp34.unk_00[2], (s32) sp34.unk_00[3], 1);
         }
         ov49_0225A0CC(arg1);
         ov49_02262C20(temp_r4, sp10, 0x1C, 0x12);

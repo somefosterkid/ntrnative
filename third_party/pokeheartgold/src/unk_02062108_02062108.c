@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -160,13 +160,12 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-BOOL MapObject_TestFlagsBits(const MapObject *mapObj, u32 flag);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
+BOOL MapObject_TestFlagsBits(const LocalMapObject *mapObj, u32 flag);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
 
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj);
+BOOL MapObject_AreBitsSetForMovementScriptInit(const LocalMapObject *mapObj);
 
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj) {
+BOOL MapObject_AreBitsSetForMovementScriptInit(const LocalMapObject *mapObj) {
     if (!MapObject_TestFlagsBits(mapObj, (1 << 0))) {
         return 0;
     }

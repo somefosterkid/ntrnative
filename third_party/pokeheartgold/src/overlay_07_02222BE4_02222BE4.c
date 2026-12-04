@@ -4,7 +4,6 @@
 #include "heap.h"
 #include "overlay_07_bg_scroll_context.h"
 
-void ov07_02222B30(VBlankDMAController *controller, void *param, VBlankDMAFunc dmaFunc, VBlankDMAFunc swapBufferFunc);
 
 BufferManager *sub_02014A08(enum HeapID, void *, void *);
 
@@ -35,8 +34,6 @@ CustomBgScrollContext *ov07_02222BE4(void *offsetReg, u32 data, enum HeapID heap
     return ctx;
 }
 
-s32 ov07_02222B70(void *);
-
 void sub_02014A38(BufferManager *bufferManager);
 
 void ov07_02222C60(CustomBgScrollContext *ctx);
@@ -45,7 +42,7 @@ void ov07_02222C60(CustomBgScrollContext *ctx) {
     if (ctx == NULL) {
         GF_AssertFail();
     }
-    ov07_02222B70(ctx);
+    ov07_02222B70(&ctx->dmaController);
     if (ctx->bufferManager != NULL) {
         sub_02014A38(ctx->bufferManager);
     }
@@ -78,9 +75,10 @@ s32 sub_02014C08(ScreenScrollManager *);
 
 s32 sub_02014C40(ScreenScrollManager *);
 
-void ov07_02222CAC(BgScrollContext *ctx);
+void ov07_02222CAC(void *param);
 
-void ov07_02222CAC(BgScrollContext *ctx) {
+void ov07_02222CAC(void *param) {
+    BgScrollContext *ctx = param;
     sub_02014C08(ctx->screenScrollMgr);
     sub_02014C40(ctx->screenScrollMgr);
 }

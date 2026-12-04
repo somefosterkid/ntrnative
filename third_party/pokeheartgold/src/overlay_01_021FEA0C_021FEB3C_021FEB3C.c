@@ -51,8 +51,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -67,7 +65,6 @@ struct MapHeaderData;
 
 struct MapLoadMode;
 
-struct MapObject;
 
 struct MapObjectManager;
 
@@ -86,10 +83,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -118,8 +111,6 @@ struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 
 struct WiFiList;
-
-typedef struct MapObject MapObject;
 
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
@@ -741,8 +732,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -825,9 +814,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 void ov01_021FEA30(UnkStruct_ov5_021F2874 *param0);
 

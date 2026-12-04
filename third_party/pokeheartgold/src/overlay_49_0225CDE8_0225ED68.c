@@ -1,7 +1,6 @@
 #include "global.h"
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 #include "overlay_49_unk_struct_ov70_022629_fc.h"
-
-s32 ov49_0225D214(void *, void *, u8, s32);
 
 s32 ov49_0225D494(u8 *, s32);
 

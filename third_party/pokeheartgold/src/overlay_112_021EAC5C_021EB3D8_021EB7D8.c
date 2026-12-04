@@ -25,10 +25,10 @@ s32 ov112_021EB838(Ov112PokewalkerApp *arg0) {
     return 0x15;
 }
 
-s32 ov112_021EB85C(void *arg0);
+s32 ov112_021EB85C(Ov112PokewalkerApp *arg0);
 
-s32 ov112_021EB85C(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 4) = 0xB;
+s32 ov112_021EB85C(Ov112PokewalkerApp *arg0) {
+    arg0->unk_4 = 0xB;
     return 0x1A;
 }
 

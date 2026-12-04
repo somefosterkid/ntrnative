@@ -7,8 +7,8 @@
 #include "pm_string.h"
 #include "unk_0200A090.h"
 #include "unk_0208F814.h"
+#include "unk_proto_wide.h"
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 u16 sub_0203769C(void);
 

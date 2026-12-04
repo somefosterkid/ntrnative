@@ -6,17 +6,18 @@
 #include "overlay_manager.h"
 #include "sound_02004A44.h"
 #include "unk_0202FBCC.h"
+#include "unk_02087A78.h"
 
 s32 sub_02087BAC(OverlayManager *arg0);
 
 s32 sub_02087BAC(OverlayManager *man) {
-    void *v0;
+    UnkStruct_sub_02087A8C_OverlayManager_CreateAndGetData *v0;
 
     v0 = OverlayManager_GetData(man);
     if (sub_0202FC48() == 1) {
         sub_0202FC24();
     }
-    Heap_Free(*(void **)((u8 *)v0 + 0x14));
+    Heap_Free(v0->unk_14);
     OverlayManager_FreeData(man);
     GF_SndHandleSetPlayerVolume(1U, 0x7FU);
     GF_SndHandleSetPlayerVolume(7U, 0x7FU);

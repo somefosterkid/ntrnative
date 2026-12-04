@@ -1,4 +1,5 @@
 #include "global.h"
+#include "touchscreen.h"
 #include "sprite_resources_header.h"
 #include "overlay_08_battle_party.h"
 #include "overlay_08_battle_sub_menu_cursor.h"
@@ -129,27 +130,11 @@ enum BattlePokemonPartyScreenButton {
 
 extern u8 ov08_0221D5DC(BattleParty *battleParty, s32 partySlot);
 
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
-
 extern void ov08_022217C8(BattleParty *battleParty);
 
-extern int ov08_0221D5D0(BattleParty *battleParty, const TouchScreenRect *rect);
+extern int ov08_0221D5D0(BattleParty *battleParty, const TouchscreenHitbox *rect);
 
-extern const TouchScreenRect ov08_02224F1C[8];
+extern const TouchscreenHitbox ov08_02224F1C[8];
 
 void DrawXPBar(BattleParty *battleParty, enum BattlePartyScreen screen);
 

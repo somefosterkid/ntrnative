@@ -38,4 +38,5 @@ void ov98_0221F090(void);
 
 u8 ov98_0221F150(s32 arg0);
 
+
 #endif // POKEHEARTGOLD_OVERLAY_98_H

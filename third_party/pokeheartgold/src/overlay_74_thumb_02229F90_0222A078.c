@@ -705,7 +705,7 @@ enum MysteryGiftAppState {
 
 void ov74_02235F58(MysteryGiftEventData *param0, WonderCard *param1, enum HeapID heapID);
 
-u8 *ov74_02229DD4(int param0, void *param1, int param2);
+void *ov74_02229DD4(int param0, void *param1, int param2);
 
 enum MysteryGiftReceptionMethod {
     RECEPTION_METHOD_NONE = 0,

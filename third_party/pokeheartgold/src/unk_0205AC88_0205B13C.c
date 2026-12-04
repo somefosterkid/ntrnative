@@ -1,4 +1,7 @@
 #include "global.h"
+#include "unk_02062108.h"
+#include "unk_0205C22C.h"
+#include "unk_0205C924.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 
@@ -200,39 +203,11 @@ enum MovementAction {
     MOVEMENT_ACTION_NONE = 255,
 };
 
-typedef struct LocalMapObject MapObject;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 padding_0A[2];
-    u32 unk_0C;
-    OverworldAnimManager *unk_10;
-    OverworldAnimManager *unk_14;
-} UnkStruct_0205C680;
-
-OverworldAnimManager *ov01_021FD8E8(MapObject *param0, int param1);
-
-
-
-
-
-
-
-
-
-void MapObject_SetHeldMovement(MapObject *mapObj, enum MovementAction movementAction);
+OverworldAnimManager *ov01_021FD8E8(LocalMapObject *param0, int param1);
 
 void sub_0205B0DC(UnkStruct_0205C680 *param0, int param1);
 
-void sub_0205B13C(UnkStruct_0205C680 *param0, MapObject *param1, int param2, int param3);
+void sub_0205B13C(UnkStruct_0205C680 *param0, LocalMapObject *param1, int param2, int param3);
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -258,8 +233,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -270,8 +243,6 @@ struct TrainerCase;
 struct PlayerProfile;
 struct UndergroundTopScreenContext_t;
 struct UnionRoomManager;
-struct UnkStruct_0205C22C_t;
-struct UnkStruct_0205C95C_t;
 struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
@@ -346,9 +317,7 @@ enum MovementType {
     MOVEMENT_TYPE_067 = 67,
     MAX_MOVEMENT_TYPE = 68,
 };
-OverworldAnimManager *ov01_02200730(MapObject *param0);
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
+OverworldAnimManager *ov01_02200730(LocalMapObject *param0);
 typedef u16 charcode_t;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
@@ -960,33 +929,7 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-struct UnkStruct_0205C22C_t {
-    UnionRoomManager *unionRoomMan;
-    SysTask *unk_04;
-    PlayerAvatar *playerAvatar;
-    UnkStruct_0205C680 unk_0C[50 + 1];
-    FieldSystem *fieldSystem;
-    SavePalPad *unk_474;
-    UnkStruct_0205C95C *unk_478;
-    int unk_47C;
-    int unk_480;
-};
-typedef struct {
-    String *unk_00;
-    String *unk_04;
-    String *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    MailMessage unk_14;
-} UnkStruct_0205C924;
-struct UnkStruct_0205C95C_t {
-    UnkStruct_0205C924 unk_00[30];
-    int unk_348;
-    int unk_34C;
-};
 typedef struct JournalEntry JournalEntry;
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -1037,15 +980,14 @@ typedef struct FieldWildBattleMetadata {
 } FieldWildBattleMetadata;
 int sub_02037F94(void);
 BOOL sub_02037FCC(void);
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj);
 void sub_0205B240(MapObjectManager *param0, int param1, int param2);
 void sub_0205B240(MapObjectManager *mapObjMan, int param1, int param2);
-void sub_0205B1E4(UnkStruct_0205C680 *param0, MapObject *param1);
-void sub_0205B218(UnkStruct_0205C680 *param0, MapObject *param1);
+void sub_0205B1E4(UnkStruct_0205C680 *param0, LocalMapObject *param1);
+void sub_0205B218(UnkStruct_0205C680 *param0, LocalMapObject *param1);
 void sub_0205B240(MapObjectManager *mapObjMan, int param1, int param2);
 void sub_0205B27C(MapObjectManager *mapObjMan, UnkStruct_0205C22C *param1);
 
-void sub_0205B13C(UnkStruct_0205C680 *param0, MapObject *param1, int param2, int param3) {
+void sub_0205B13C(UnkStruct_0205C680 *param0, LocalMapObject *param1, int param2, int param3) {
     int v0 = MapObject_GetInitialX(param1);
     int v1 = MapObject_GetInitialY(param1);
     int v2 = MapObject_GetInitialZ(param1);
@@ -1084,7 +1026,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-void sub_0205B1E4(UnkStruct_0205C680 *param0, MapObject *param1) {
+void sub_0205B1E4(UnkStruct_0205C680 *param0, LocalMapObject *param1) {
     MapObject_SetHeldMovement(param1, MOVEMENT_ACTION_WARP_OUT);
     MapObject_SetFlag19(param1, 1);
     sub_0205FC94(param1, MOVEMENT_TYPE_NONE);
@@ -1095,7 +1037,7 @@ void sub_0205B1E4(UnkStruct_0205C680 *param0, MapObject *param1) {
     param0->unk_01 = 3;
 }
 
-void sub_0205B218(UnkStruct_0205C680 *param0, MapObject *param1) {
+void sub_0205B218(UnkStruct_0205C680 *param0, LocalMapObject *param1) {
     if (param0->unk_03 == 1) {
         if (param0->unk_04 == 0) {
             param0->unk_10 = ov01_02200730(param1);
@@ -1108,7 +1050,7 @@ void sub_0205B218(UnkStruct_0205C680 *param0, MapObject *param1) {
 
 void sub_0205B240(MapObjectManager *mapObjMan, int param1, int param2) {
     int v0;
-    MapObject *v1;
+    LocalMapObject *v1;
 
     for (v0 = param1; v0 < param2; v0++) {
         v1 = MapObjectManager_GetFirstActiveObjectByID(mapObjMan, v0);
@@ -1124,7 +1066,7 @@ void sub_0205B240(MapObjectManager *mapObjMan, int param1, int param2) {
 }
 
 void sub_0205B27C(MapObjectManager *mapObjMan, UnkStruct_0205C22C *param1) {
-    MapObject *mapObj;
+    LocalMapObject *mapObj;
     UnkStruct_0205C680 *v1;
 
 #if defined(SDK_PORT) || defined(UBFIX)

@@ -1,14 +1,13 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-u32 MapObject_GetInitialFacingDirection(const MapObject *mapObj);
+u32 MapObject_GetInitialFacingDirection(const LocalMapObject *mapObj);
 
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
 
-int MapObject_GetFacingDirection(const MapObject *mapObj);
+int MapObject_GetFacingDirection(const LocalMapObject *mapObj);
 
 int sub_020611F4(int param0);
 
@@ -20,7 +19,7 @@ typedef struct {
     int unk_04;
 } UnkStruct_0206496C;
 
-int sub_020618C8(MapObject *mapObj, UnkStruct_0206496C *param1);
+int sub_020618C8(LocalMapObject *mapObj, UnkStruct_0206496C *param1);
 
 typedef struct {
     int a[5];
@@ -34,7 +33,7 @@ typedef struct {
 
 extern const _020FD7A4_Array _020FD7A4;
 
-int sub_020618C8(MapObject *mapObj, UnkStruct_0206496C *param1) {
+int sub_020618C8(LocalMapObject *mapObj, UnkStruct_0206496C *param1) {
     int v0, v1, *v2;
     _020FD77C_Array v3 = _020FD77C;
     _020FD7A4_Array v4 = _020FD7A4;

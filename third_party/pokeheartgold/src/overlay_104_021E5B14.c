@@ -8,9 +8,9 @@
 #include "overlay_manager.h"
 #include "overlay_104_ov104_app.h"
 
-s32 ov104_021E5B14(OverlayManager *man, s32 *state);
+BOOL ov104_021E5B14(OverlayManager *man, s32 *state);
 
-s32 ov104_021E5B14(OverlayManager *man, s32 *state) {
+BOOL ov104_021E5B14(OverlayManager *man, s32 *state) {
     s32 sp4;
     OverlayManager *sp0;
     ov104_App *temp_r7;

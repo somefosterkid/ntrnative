@@ -100,7 +100,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -296,7 +296,7 @@ struct SpriteList {
 
 typedef struct SpriteResource SpriteResource;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -460,7 +460,7 @@ struct TradeRoom {
     String *itemLabelStr;
     SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
+    GF_2DGfxResMan *spriteResourceCollections[4];
     SpriteResource *spriteResources[2][4];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -1158,7 +1158,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct MapPropAnimationManager MapPropAnimationManager;
 

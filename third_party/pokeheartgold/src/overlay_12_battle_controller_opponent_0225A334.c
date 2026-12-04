@@ -14,7 +14,7 @@
 #include "sys_task_api.h"
 #include "overlay_07_ball_rotation.h"
 
-struct BallRotation;
+struct UnkBallData;
 struct BattleMonOBJData;
 struct PokemonSprite;
 struct PokemonSpriteTransforms;

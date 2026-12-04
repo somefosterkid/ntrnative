@@ -27,7 +27,7 @@ struct FieldSystemUnkSubC8;
 struct FieldTextureManager;
 struct FieldViewPhoto;
 struct FogData;
-struct FrontierFieldSystem;
+struct BattleTower;
 struct GearPhoneRingManager;
 struct HBlankSystem;
 struct LinkBattleRuleset;
@@ -147,7 +147,7 @@ struct FieldSystem {
     struct BagCursor *bagCursor;
     struct DynamicTerrainHeightManager *dynamicTerrainHeightManager;
     struct MapPropManager *mapPropManager;
-    struct FrontierFieldSystem *frontierFsys;
+    struct BattleTower *frontierFsys;
     struct LinkBattleRuleset *linkBattleRuleset;
     struct UnkStruct_02092BB8 *unkA8;
     u32 unkAC;

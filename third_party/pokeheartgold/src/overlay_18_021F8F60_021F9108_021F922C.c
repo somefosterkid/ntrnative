@@ -25,6 +25,7 @@
 #include "text.h"
 #include "unk_02009D48.h"
 #include "unk_0200A090.h"
+#include "overlay_18_pokedex_entry_popup.h"
 
 struct GF_2DGfxResMan;
 
@@ -36,7 +37,7 @@ struct SpriteResource;
 
 void *ov18_021F9694(u32 species, enum HeapID heapId);
 
-SpriteResource *ov18_021F92AC(GF_2DGfxResMan *mgr, enum HeapID heapID, NARC *narc, s32 fileId, s32 pltt_num, s32 id);
+
 
 void ov18_021F922C(SpriteResource **res, GF_2DGfxResMan **resMan, enum HeapID heapId, NARC *narc, int charFileId, int plttFileId, int cellFileId, int animFileId, int plttNum, int charResId, int plttResId, int cellResId, int animResId);
 

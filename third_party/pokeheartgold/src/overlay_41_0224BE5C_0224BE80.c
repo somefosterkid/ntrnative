@@ -12,7 +12,8 @@
 #include "sprite.h"
 #include "text.h"
 
-void sub_0202BE60(u32 *, String *);
+struct DressUpPhoto;
+void sub_0202BE60(const struct DressUpPhoto *, String *);
 
 u16 sub_0202BE98(void *);
 

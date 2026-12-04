@@ -41,7 +41,6 @@ typedef struct CharTransferAllocation CharTransferAllocation;
 
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
@@ -60,9 +59,7 @@ struct MessageBank {
 };
 
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
@@ -163,22 +160,6 @@ struct UnkStruct_ov117_022626B0_t {
     u8 unk_274;
     u8 unk_275;
     u8 unk_276;
-};
-
-struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
 };
 
 void ov93_0225D674(UnkStruct_ov117_02261280_t *param0);

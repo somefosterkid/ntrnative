@@ -96,7 +96,7 @@ BOOL sub_02059B64(TaskManager *param_1) {
 
     case 1:
         uVar2 = DialogBox_IsPrintFinished((u8)env->printerId);
-        if ((uVar2 != 0) && ((((u32 *)(&gSystem))[0x12] & 1) != 0)) {
+        if ((uVar2 != 0) && ((gSystem.newKeys & 1) != 0)) {
             DestroyMsgData(env->msgData);
             MessageFormat_Delete(env->msgFormat);
             String_Delete(env->message);

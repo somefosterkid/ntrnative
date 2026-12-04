@@ -4,7 +4,7 @@
 #include "constants/heap.h"
 #include "save.h"
 
-s32 ov00_021E7314(void);
+BOOL ov00_021E7314(void);
 
 void ov00_021E6428(int param_1, u8 param_2);
 

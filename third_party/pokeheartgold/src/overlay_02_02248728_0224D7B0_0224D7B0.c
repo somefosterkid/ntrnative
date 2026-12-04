@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "overlay_02_field3d_effects.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -53,8 +55,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldTextureManager_t;
@@ -101,10 +101,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -138,7 +134,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct UnkStruct_ov5_021EF4F8_t;
 
 struct WiFiList;
-
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
@@ -787,8 +782,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -874,9 +867,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 typedef struct PoketchButtonManager PoketchButtonManager;
 
 typedef struct PoketchGraphics_TaskData PoketchGraphics_TaskData;
@@ -945,7 +935,6 @@ typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 
 typedef struct BerryPatchManager BerryPatchManager;
 
-
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
     ROTATION_AXIS_Y,
@@ -953,39 +942,20 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-typedef struct {
-    Field3dObject unk_00;
-    Field3DModelAnimation unk_78[4];
-    u32 unk_C8;
-} UnkStruct_ov6_022486B4;
+void ov02_0224D7B0(Ov02App_0224D880 *param0);
 
-typedef struct {
-    Field3dModel unk_00;
-    UnkStruct_ov6_022486B4 unk_10[16];
-    void *unk_CD0[4];
-    FieldSystem *fieldSystem;
-    int unk_CE4;
-    fx32 unk_CE8;
-    fx32 unk_CEC;
-    VecFx32 unk_CF0;
-    NNSFndAllocator unk_CFC;
-    u32 unk_D0C;
-} UnkStruct_ov6_022487F8;
-
-void ov02_0224D7B0(UnkStruct_ov6_022487F8 *param0);
-
-void ov02_0224D7B0(UnkStruct_ov6_022487F8 *param0) {
+void ov02_0224D7B0(Ov02App_0224D880 *param0) {
     VecFx32 v0;
 
     PlayerAvatar_CopyPositionVector(param0->fieldSystem->playerAvatar, &v0);
 
-    if (((v0.x - param0->unk_CF0.x) == 0) && (v0.y < param0->unk_CF0.y) && (v0.z > param0->unk_CF0.z)) {
-        param0->unk_CE8 = 0;
-        param0->unk_CEC = (16 * FX32_ONE) * 2;
+    if (((v0.x - param0->lastPlayerPos.x) == 0) && (v0.y < param0->lastPlayerPos.y) && (v0.z > param0->lastPlayerPos.z)) {
+        param0->offsetY = 0;
+        param0->offsetZ = (16 * FX32_ONE) * 2;
     } else {
-        param0->unk_CE8 = ((16 * FX32_ONE) * 2);
-        param0->unk_CEC = (16 * FX32_ONE);
+        param0->offsetY = ((16 * FX32_ONE) * 2);
+        param0->offsetZ = (16 * FX32_ONE);
     }
 
-    param0->unk_CF0 = v0;
+    param0->lastPlayerPos = v0;
 }

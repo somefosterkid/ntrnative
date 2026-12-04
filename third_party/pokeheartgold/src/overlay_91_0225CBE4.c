@@ -12,6 +12,8 @@
 #include "overlay_90_unk_struct_ov114_0225c76c.h"
 #include "overlay_91_unk_struct_ov66_02230dbc.h"
 #include "overlay_91_unk_struct_ov115_02260440.h"
+#include "overlay_91_unk_struct_ov115_02260be4.h"
+#include "overlay_91_unk_struct_ov115_02260d78.h"
 
 // ov91-93 view of the Wi-Fi Plaza launch record: 0x34 here (embedded by value), the header copy is 0x3c
 
@@ -31,22 +33,6 @@ struct UnkStruct_ov66_0222DFF8_t;
 typedef struct UnkStruct_ov115_0226095C_t UnkStruct_ov115_0226095C;
 typedef struct UnkStruct_ov114_0225D678_t UnkStruct_ov114_0225D678;
 typedef struct UnkStruct_ov114_0225E854_t UnkStruct_ov114_0225E854;
-typedef struct UnkStruct_ov115_02260BE4_t UnkStruct_ov115_02260BE4;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-} UnkStruct_ov115_02262DC4;
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov115_02262DC4 *unk_04;
-    const PlayerProfile *unk_08[4];
-    u32 unk_18[4];
-} UnkStruct_ov115_02262F50;
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
 struct UnkStruct_ov115_0226095C_t {
     UnkStruct_ov114_0225D678 *unk_00;
     UnkStruct_ov114_0225E854 *unk_04;

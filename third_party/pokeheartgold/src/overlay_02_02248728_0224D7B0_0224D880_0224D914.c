@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "overlay_02_field3d_effects.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "bag_cursor.h"
@@ -54,8 +56,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldTextureManager_t;
@@ -102,10 +102,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -141,7 +137,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct UnkStruct_ov5_021EF4F8_t;
 
 struct WiFiList;
-
 
 typedef struct UnkStruct_ov5_021D1BEC_t UnkStruct_ov5_021D1BEC;
 
@@ -793,8 +788,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -878,9 +871,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 typedef struct PoketchButtonManager PoketchButtonManager;
 
 typedef struct PoketchGraphics_TaskData PoketchGraphics_TaskData;
@@ -949,7 +939,6 @@ typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 
 typedef struct BerryPatchManager BerryPatchManager;
 
-
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
     ROTATION_AXIS_Y,
@@ -959,61 +948,42 @@ enum RotationAxis {
 
 void Field3dModel_Unload(Field3dModel *model);
 
-typedef struct {
-    Field3dObject unk_00;
-    Field3DModelAnimation unk_78[4];
-    u32 unk_C8;
-} UnkStruct_ov6_022486B4;
-
-typedef struct {
-    Field3dModel unk_00;
-    UnkStruct_ov6_022486B4 unk_10[16];
-    void *unk_CD0[4];
-    FieldSystem *fieldSystem;
-    int unk_CE4;
-    fx32 unk_CE8;
-    fx32 unk_CEC;
-    VecFx32 unk_CF0;
-    NNSFndAllocator unk_CFC;
-    u32 unk_D0C;
-} UnkStruct_ov6_022487F8;
-
-void ov02_0224D788(UnkStruct_ov6_022486B4 *param0, NNSFndAllocator *param1);
+void ov02_0224D788(Ov02Field3dEffectSlot *param0, NNSFndAllocator *param1);
 
 void ov02_0224D914(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
 
 void ov02_0224D914(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2)
 {
-    UnkStruct_ov6_022487F8 *v0 = param2;
+    Ov02App_0224D880 *v0 = param2;
     int v1;
 
     for (v1 = 0; v1 < 16; v1++) {
-        ov02_0224D788(&v0->unk_10[v1], &v0->unk_CFC);
+        ov02_0224D788(&v0->slots[v1], &v0->allocator);
     }
 
-    Field3dModel_Unload(&v0->unk_00);
+    Field3dModel_Unload(&v0->model);
 
     for (v1 = 0; v1 < 4; v1++) {
-        Heap_Free(v0->unk_CD0[v1]);
+        Heap_Free(v0->animFiles[v1]);
     }
 }
 
-void ov02_0224D820(UnkStruct_ov6_022487F8 *param0);
+void ov02_0224D820(Ov02App_0224D880 *param0);
 
-void ov02_0224D868(UnkStruct_ov6_022487F8 *param0);
+void ov02_0224D868(Ov02App_0224D880 *param0);
 
 void ov02_0224D950(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2);
 
 void ov02_0224D950(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2)
 {
-    UnkStruct_ov6_022487F8 *v0 = param2;
+    Ov02App_0224D880 *v0 = param2;
 
-    switch (v0->unk_D0C) {
+    switch (v0->state) {
     case 0:
-        v0->unk_CE4--;
+        v0->spawnTimer--;
 
-        if (v0->unk_CE4 < 0) {
-            v0->unk_CE4 = 4;
+        if (v0->spawnTimer < 0) {
+            v0->spawnTimer = 4;
             ov02_0224D820(v0);
         }
 

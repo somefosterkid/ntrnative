@@ -5,6 +5,7 @@
 #include "battle_tower_mode.h"
 #include "save_frontier.h"
 #include "field_types_def.h"
+#include "overlay_80_battle_tower.h"
 
 struct BattleTower;
 
@@ -914,52 +915,6 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
 
 u16 ov80_0223558C(BattleTower *battleTower, u8 param);
 

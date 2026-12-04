@@ -1,0 +1,77 @@
+#ifndef POKEHEARTGOLD_LIBRARY_SPL_BEHAVIOR_H
+#define POKEHEARTGOLD_LIBRARY_SPL_BEHAVIOR_H
+
+// SPL field behaviors (SPLField.p_obj payloads). Shared by the game code and lib/spl
+// (lib/spl/include/spl_behavior.h includes this file), so there is one definition.
+
+#include <nitro/fx/fx.h>
+#include <nitro/types.h>
+
+struct SPLParticle;
+struct SPLEmitter;
+
+#define SPL_SPIN_BEHAVIOR_AXIS_X 0
+#define SPL_SPIN_BEHAVIOR_AXIS_Y 1
+#define SPL_SPIN_BEHAVIOR_AXIS_Z 2
+
+#define SPL_COLLISION_BEHAVIOR_TYPE_KILL   0 // Kills the particle when it collides with the plane
+#define SPL_COLLISION_BEHAVIOR_TYPE_BOUNCE 1 // Bounces the particle off the plane
+
+// Selector for sub_02015550 (finds a behavior of this kind on an emitter's resource)
+enum SPLBehaviorType {
+    SPL_BEHAVIOR_GRAVITY = 0,
+    SPL_BEHAVIOR_RANDOM,
+    SPL_BEHAVIOR_MAGNET,
+    SPL_BEHAVIOR_SPIN,
+    SPL_BEHAVIOR_COLLISION_PLANE,
+    SPL_BEHAVIOR_CONVERGENCE,
+};
+
+// Applies a gravity behavior to particles
+typedef struct SPLGravityBehavior {
+    VecFx16 magnitude;
+    u16 padding;
+} SPLGravityBehavior;
+
+// Applies a random movement behavior to particles
+typedef struct SPLRandomBehavior {
+    VecFx16 magnitude;
+    u16 applyInterval; // The interval, in frames, at which the random behavior is applied
+} SPLRandomBehavior;
+
+// Applies a magnetic force to particles
+typedef struct SPLMagnetBehavior {
+    VecFx32 target;
+    fx16 force;
+    u16 padding;
+} SPLMagnetBehavior;
+
+// Applies a rotational force to particles
+typedef struct SPLSpinBehavior {
+    u16 angle; // The angle of rotation, in "index" units, where 0x10000 is a full rotation. Applied every frame
+    u16 axis;  // The axis of rotation
+} SPLSpinBehavior;
+
+// Applies a collision behavior to particles
+typedef struct SPLCollisionPlaneBehavior {
+    fx32 y;          // The Y position of the collision plane
+    fx16 elasticity; // The elasticity of the collision, 1.0 being perfectly elastic and 0.0 being perfectly inelastic
+    u16 collisionType : 2;
+} SPLCollisionPlaneBehavior;
+
+// Applies a convergence behavior to particles
+// Similar to SPLMagnetBehavior, but it acts directly on the particle's position instead of its acceleration
+typedef struct SPLConvergenceBehavior {
+    VecFx32 target;
+    fx16 force;
+    u16 padding;
+} SPLConvergenceBehavior;
+
+void SPLBehavior_ApplyGravity(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+void SPLBehavior_ApplyRandom(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+void SPLBehavior_ApplyMagnet(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+void SPLBehavior_ApplySpin(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+void SPLBehavior_ApplyCollisionPlane(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+void SPLBehavior_ApplyConvergence(const void *obj, struct SPLParticle *ptcl, VecFx32 *acc, struct SPLEmitter *emtr);
+
+#endif // POKEHEARTGOLD_LIBRARY_SPL_BEHAVIOR_H

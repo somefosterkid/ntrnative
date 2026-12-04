@@ -15,7 +15,6 @@ struct FieldSystem;
 
 extern u32 ov02_02253794;
 
-u32 ov02_0224C93C(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
 
 s32 ov02_0224CA38(TaskManager *arg0, FieldSystem *arg1, FieldMoveTaskEnvironment *arg2);
 
@@ -27,7 +26,7 @@ u32 WallpaperPasswordBank_GetCount(const PasswordWordBank *wordBank);
 s16 WallpaperPasswordBank_GetIndexOfWord(const PasswordWordBank *wordBank, s32 word);
 int ov02_0224CAB8(const PasswordWordBank *wordBank, u16 trainerID, u16 word1, u16 word2, u16 word3, u16 word4);
 
-u32 ov02_0224C93C(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
+s32 ov02_0224C93C(TaskManager *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
     BOOL BVar1;
     EventObjectMovementMan *pEVar2;
     s32 iVar3;
@@ -54,9 +53,9 @@ u32 ov02_0224C93C(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *p
     return 0;
 }
 
-u32 ov02_0224C9B8(u32 param_1, struct FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
+u32 ov02_0224C9B8(TaskManager *param_1, struct FieldSystem *param_2, FieldMoveTaskEnvironment *param_3);
 
-u32 ov02_0224C9B8(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
+u32 ov02_0224C9B8(TaskManager *param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3) {
     BOOL BVar1;
     EventObjectMovementMan *pEVar2;
     s32 sVar3;

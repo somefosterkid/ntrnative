@@ -4,22 +4,16 @@
 #include "metatile_behavior.h"
 #include "overlay_01.h"
 
-u32 sub_02060FA8(void *mapObj, u32 which);
+u32 sub_02060FA8(LocalMapObject *mapObj, u32 which);
 
-/* DS: the callers were built against the wider return type below; the PC takes the definition's (abilint RET) */
-#if defined(SDK_PORT) || defined(NONMATCHING)
-u8 ov01_022056C4(void *mapObj, u32 which);
-#else
-u32 ov01_022056C4(void *mapObj, u32 which);
-#endif
 
-void ov01_021FDF88(void *mapObj, u32 kind);
+void ov01_021FDF88(LocalMapObject *mapObj, u32 kind);
 
-void ov01_021FDA74(void *mapObj, u32 kind);
+void ov01_021FDA74(LocalMapObject *mapObj, u32 kind);
 
-void sub_020607D8(void *mapObj, u8 behavior, u32 unused, u16 *renderFlags);
+void sub_020607D8(LocalMapObject *mapObj, u8 behavior, u32 unused, u16 *renderFlags);
 
-void sub_020607D8(void *mapObj, u8 behavior, u32 unused, u16 *renderFlags) {
+void sub_020607D8(LocalMapObject *mapObj, u8 behavior, u32 unused, u16 *renderFlags) {
     u8 chosen;
     u8 t1;
     u8 t3;

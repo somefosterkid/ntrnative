@@ -26,12 +26,12 @@ s32 ov96_0220F1CC(PokeathlonCourseData *arg0) {
     u8 *temp_r0;
     u8 *temp_r4;
     UnkStruct_ov96_0220E3F0 *temp_r6;
-    void *temp_r7;
+    PokeathlonTally *temp_r7;
     temp_r6 = PokeathlonCourse_GetHeapAllocPtr4(arg0);
     temp_r0 = PokeathlonCourse_GetDataCopyArea(arg0);
     temp_r7 = ov96_021E8A20(temp_r0 + 0xF0);
     temp_r4 = ov96_021E8A20(temp_r0);
-    if ((((u32)(*((u32 *)(((u8 *)temp_r7) + 0x20)))) >> 0x1F) == 1) {
+    if (((u32)temp_r7->pairs[4].word0 >> 0x1F) == 1) {
         ov96_0220EAC4(temp_r6);
         ov96_021E65A4(arg0);
         ov96_0220E2A8(arg0);

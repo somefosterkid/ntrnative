@@ -3,22 +3,12 @@
 #include "error_handling.h"
 #include "field_types_def.h"
 #include "player_avatar.h"
+#include "unk_0205CB48.h"
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void sub_0205D3A8(PlayerAvatar *, LocalMapObject *, void *, u32, u16, u16);
-#else
-void sub_0205D3A8(PlayerAvatar *, LocalMapObject *, void *, u32, u32, u16);
-#endif
 
-#if defined(SDK_PORT) || defined(NONMATCHING)
-void sub_0205D640(PlayerAvatar *, LocalMapObject *, void *, u32, u16, u16);
-#else
-void sub_0205D640(PlayerAvatar *, LocalMapObject *, void *, u32, u32, u16);
-#endif
 
-void sub_0205D340(PlayerAvatar *param_1, void *param_2, u32 param_3, u32 param_4, u16 param_5);
 
-void sub_0205D340(PlayerAvatar *param_1, void *param_2, u32 param_3, u32 param_4, u16 param_5) {
+void sub_0205D340(PlayerAvatar *param_1, void *param_2, int param_3, u16 param_4, u16 param_5) {
     s32 sVar1;
     LocalMapObject *pLVar2;
 

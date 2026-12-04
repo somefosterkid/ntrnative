@@ -4,7 +4,6 @@
 #include "message_format.h"
 
 struct MessageFormat;
-void BufferCountryName(MessageFormat *template, u32 idx, u32 country);
 void BufferCityName(MessageFormat *template, u32 idx, u32 country, u32 city);
 u16 sub_0203769C(void);
 

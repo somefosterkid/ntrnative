@@ -70,6 +70,8 @@ typedef struct SPLEmitterList {
     SPLEmitter *p_end;
 } SPLEmitterList;
 
+typedef void (*SPLEmitterCallback)(SPLEmitter *emtr);
+
 static inline void SPL_SetEmitterPosition(SPLEmitter *p_emtr, const VecFx32 *p_pos) {
     p_emtr->emtr_pos.x = p_pos->x + p_emtr->p_res->p_base->pos.x;
     p_emtr->emtr_pos.y = p_pos->y + p_emtr->p_res->p_base->pos.y;

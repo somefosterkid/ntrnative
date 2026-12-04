@@ -8,80 +8,15 @@
 #include "palette.h"
 #include "sys_task.h"
 #include "overlay_80_frontier_opponent.h"
+#include "save_frontier.h"
+#include "overlay_73_wifi_battle_tower_app_state.h"
 
-enum PokemonStat {
-    STAT_HP = 0,
-    STAT_ATTACK = 1,
-    STAT_DEFENSE = 2,
-    STAT_SPEED = 3,
-    STAT_SPECIAL_ATTACK = 4,
-    STAT_SPECIAL_DEFENSE = 5,
-    STAT_MAX = 6,
-};
-
-typedef struct WifiTrainerRecord {
-    FrontierPokemon mons[3];
-    u16 trainerName[7 + 1];
-    u8 unk_B8;
-    u8 unk_B9;
-    u8 unk_BA;
-    u8 unk_BB;
-    u32 unk_BC;
-    u16 unk_C0[4];
-    union {
-        struct {
-            u8 isAnonymous : 1;
-            u8 anonymousNameIdx : 1;
-            u8 : 6;
-        };
-        u8 unk_C8_val2;
-    };
-    u8 trainerType;
-    u16 introMsg[4];
-    u16 winMsg[4];
-    u16 loseMsg[4];
-    u16 unk_E2;
-} WifiTrainerRecord;
-
-typedef struct WifiBattleTowerMatchCandidate {
-    u16 trainerName[8];
-    u8 padding_10[2];
-    u8 country;
-    u8 region;
-    u8 padding_14[4];
-    u16 trainerKey[4];
-    u8 isAnonymous : 1;
-    u8 anonymousNameIdx : 1;
-} WifiBattleTowerMatchCandidate;
-
-typedef struct WifiBattleTowerDownloadData {
-    u32 lastDownloadDate;
-    u8 downloadedOpponents[250];
-    u8 hasOpponentData;
-    u8 hasMatchListData;
-    u8 storedOpponentIdx;
-    u8 storedRank;
-    u8 storedMatchOpponentIdx;
-    u8 storedMatchRank;
-    WifiTrainerRecord trainerRecords[7];
-    WifiBattleTowerMatchCandidate matchCandidates[30];
-} WifiBattleTowerDownloadData;
-
-typedef struct {
-    SysTask *unk_00;
-    BOOL unk_04;
-    u16 unk_08[4][16];
-    u16 unk_88[21][16];
-    s16 unk_328;
-    s8 unk_32A;
-    u8 unk_32B;
-} UnkStruct_ov61_0222C3B0;
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 
-void sub_0202D6DC(void *arg0);
+void sub_0202D6DC(WifiBattleTowerDownloadData *downloadData);
 s32 sub_0202D6F8(RTCDate *arg0, RTCDate *arg1);
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0) {
@@ -175,9 +110,9 @@ void sub_0202D678(WifiBattleTowerDownloadData *downloadData, u8 rank, u8 opponen
     downloadData->lastDownloadDate = Date_Encode(date);
 }
 
-void sub_0202D6DC(void *dest) {
-    MI_CpuFill8(dest + 4, 0U, 0xFAU);
-    MI_CpuFill8(dest, 0U, 4U);
+void sub_0202D6DC(WifiBattleTowerDownloadData *downloadData) {
+    MI_CpuFill8(downloadData->downloadedOpponents, 0U, sizeof(downloadData->downloadedOpponents));
+    MI_CpuFill8(&downloadData->lastDownloadDate, 0U, sizeof(downloadData->lastDownloadDate));
 }
 
 s32 sub_0202D6F8(RTCDate *arg0, RTCDate *arg1) {

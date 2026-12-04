@@ -6,6 +6,10 @@
 #include "pokemon_types_def.h"
 #include "bg_window.h"
 #include "font.h"
+#include "frontier/frontier_script_manager.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
+#include "frontier/frontier_menu_manager.h"
 
 struct BattleFrontier;
 
@@ -39,24 +43,20 @@ struct Pokemon;
 
 struct String;
 
-struct StringList;
+struct ListMenuItem;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct StringTemplateArg;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct Window;
 
 
 typedef struct BattleFrontier BattleFrontier;
-
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 
 enum NarcID {
     NARC_INDEX_BATTLE__SKILL__WAZA_SEQ = 0,
@@ -993,66 +993,13 @@ enum MessageLoaderMode {
     MSG_LOADER_LOAD_ON_DEMAND,
 };
 
-struct MsgData *NewMsgDataFromNarc(enum MessageLoaderMode mode, enum NarcID narcID, s32 bankID, u32 heapID);
-
-typedef struct StringList {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} StringList;
-
-typedef struct ListMenu ListMenu;
 
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
-typedef struct ListMenuTemplate {
-    const StringList *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
-
 typedef struct MenuTemplate {
-    StringList *choices;
+    ListMenuItem *choices;
     Window *window;
     u8 fontID;
     u8 xSize;
@@ -1064,137 +1011,24 @@ typedef struct MenuTemplate {
 
 typedef struct Menu Menu;
 
-typedef struct SysTaskManager SysTaskManager;
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
 typedef struct StringTemplateArg StringTemplateArg;
-
-typedef struct StringTemplate {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} StringTemplate;
-
-typedef struct FrontierScriptManager FrontierScriptManager;
-
-typedef struct FrontierScriptContext FrontierScriptContext;
-
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    struct MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-
-typedef struct FrontierMenuManager {
-    FrontierScriptManager *scriptMan;
-    SysTask *sysTask;
-    Window window;
-    Window *parent;
-    String *choiceStringBuffers[28];
-    struct MsgData *msgLoader;
-    StringTemplate *strTemplate;
-    u8 sysTaskDelay;
-    u8 unused;
-    u8 initialCursorPos;
-    u8 canExitWithB : 1;
-    u8 freeMsgLoaderOnDelete : 1;
-    u8 unused2 : 4;
-    u8 anchorRight : 1;
-    u8 anchorBottom : 1;
-    u8 anchorX;
-    u8 anchorY;
-    u8 unused3;
-    u8 optionCount;
-    u16 *unused4;
-    u16 *selectedOptionPtr;
-    MenuTemplate menuTemplate;
-    Menu *menu;
-    StringList menuChoiceStrings[28];
-    ListMenuTemplate listMenuTemplate;
-    ListMenu *listMenu;
-    u16 unused5;
-    u16 listMenuAltTextIndex;
-    StringList listMenuChoiceStrings[28];
-    u16 choicesAltTextEntryIDs[28];
-    u16 cursorPos;
-} FrontierMenuManager;
-
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    u8 unk_39;
-    struct MsgData *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 
 void PrintMessage(FrontierScriptManager *scriptMan, enum Font font, int renderDelay, BOOL canSpeedUp, int autoScroll);
 
 void ov80_0222F030(FrontierGraphics *param0, Pokemon *param1, enum HeapID heapID, int param3, int param4, int param5, int param6, int param7, int param8, u16 param9);
 
-void ov80_0222E450(FrontierScriptManager *scriptMan, FrontierMenuManager *menuManager, u8 anchorX, u8 anchorY, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, StringTemplate *strTemplate, struct MsgData *msgLoader);
+void ov80_0222E450(FrontierScriptManager *scriptMan, FrontierMenuManager *menuManager, u8 anchorX, u8 anchorY, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, MessageFormat *strTemplate, struct MsgData *msgLoader);
 
-void ov80_0222E450(FrontierScriptManager *scriptMan, FrontierMenuManager *menuManager, u8 anchorX, u8 anchorY, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, StringTemplate *strTemplate, struct MsgData *msgLoader) {
+void ov80_0222E450(FrontierScriptManager *scriptMan, FrontierMenuManager *menuManager, u8 anchorX, u8 anchorY, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, MessageFormat *strTemplate, struct MsgData *msgLoader) {
     int i;
 
     if (msgLoader == 0L) {
-        menuManager->msgLoader = NewMsgDataFromNarc(MSG_LOADER_LOAD_ON_DEMAND, (enum NarcID)27, (u8)(enum TextBank)0xeebf, scriptMan->heapID);
+        menuManager->msgLoader = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 191, scriptMan->heapID);
         menuManager->freeMsgLoaderOnDelete = 1;
     } else {
         menuManager->msgLoader = msgLoader;
@@ -1217,13 +1051,13 @@ void ov80_0222E450(FrontierScriptManager *scriptMan, FrontierMenuManager *menuMa
     menuManager->cursorPos = initialCursorPos;
 
     for (i = 0; i < 28; i++) {
-        menuManager->menuChoiceStrings[i].entry = 0L;
-        menuManager->menuChoiceStrings[i].index = 0;
+        menuManager->menuChoiceStrings[i].text = NULL;
+        menuManager->menuChoiceStrings[i].value = 0;
     }
 
     for (i = 0; i < 28; i++) {
-        menuManager->listMenuChoiceStrings[i].entry = 0L;
-        menuManager->listMenuChoiceStrings[i].index = 0;
+        menuManager->listMenuChoiceStrings[i].text = NULL;
+        menuManager->listMenuChoiceStrings[i].value = 0;
         menuManager->choicesAltTextEntryIDs[i] = 0xFF;
     }
 

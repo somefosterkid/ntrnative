@@ -50,8 +50,6 @@ BOOL ov96_021E7514(PokeathlonCourseData *arg0, u8 *unused) {
     return 0;
 }
 
-void sub_020321A0(SaveApricornBox *, void *, int, int);
-
 BOOL ov96_021E7544(PokeathlonCourseData *param_1, u8 *unused);
 
 BOOL ov96_021E7544(PokeathlonCourseData *param_1, u8 *unused) {
@@ -106,8 +104,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldTextureManager_t;
@@ -154,8 +150,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -193,7 +187,6 @@ struct UnkStruct_ov5_021EF4F8_t;
 typedef u16 charcode_t;
 
 typedef struct TVEpisode TVEpisode;
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -840,8 +833,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -923,9 +914,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 typedef struct PoketchButtonManager PoketchButtonManager;
 
 typedef struct PoketchGraphics_TaskData PoketchGraphics_TaskData;
@@ -993,7 +981,6 @@ typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
 typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 
 typedef struct BerryPatchManager BerryPatchManager;
-
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

@@ -53,4 +53,5 @@ BOOL ov99_021E677C(OverlayManager *man, int *state);
 BOOL ov99_021E6888(OverlayManager *man, int *state);
 BOOL ov99_021E6840(OverlayManager *man, int *state);
 
+
 #endif // POKEHEARTGOLD_OVY_99_H

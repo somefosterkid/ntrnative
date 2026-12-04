@@ -17,9 +17,9 @@ extern const VecFx32 ov105_021E5DD4;
 
 extern const MtxFx33 ov105_021E5E08;
 
-s32 ov105_021E59DC(OverlayManager *man, s32 *state);
+BOOL ov105_021E59DC(OverlayManager *man, s32 *state);
 
-s32 ov105_021E59DC(OverlayManager *man, s32 *state) {
+BOOL ov105_021E59DC(OverlayManager *man, s32 *state) {
 
     UnkStruct_ov105_Model *temp_r4;
     s32 temp_r0;

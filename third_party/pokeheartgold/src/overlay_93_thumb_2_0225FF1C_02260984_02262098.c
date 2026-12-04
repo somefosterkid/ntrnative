@@ -5,7 +5,7 @@
 #include "sprite_system.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 
-struct FontOAM;
+struct TextOBJ;
 
 void ov93_02262098(UnkStruct_ov117_02265EC8 *param0, int param1);
 

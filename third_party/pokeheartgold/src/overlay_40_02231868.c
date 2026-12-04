@@ -18,7 +18,7 @@ s32 ov40_0223142C(UnkStruct_0208C06C *param0);
 
 s32 sub_020879E0(void *, s32);
 
-struct FontOAM;
+struct TextOBJ;
 typedef struct {
     int unk_00;
     enum HeapID heapID;
@@ -67,12 +67,12 @@ typedef struct {
     u8 unk_1D;
     u8 padding_1E[2];
     ManagedSprite *unk_20;
-    FontOAM *unk_24;
+    struct TextOBJ *unk_24;
     UnkStruct_0208B878 *unk_28;
     BOOL *unk_2C;
     BOOL *unk_30;
 } UnkStruct_ov62_022354A4;
-void sub_020136B4(FontOAM *fontOAM, int x, int y);
+void sub_020136B4(struct TextOBJ *fontOAM, int x, int y);
 BOOL sub_020878B8(UnkStruct_0208B878 *param0, s16 param1, s16 param2);
 
 s32 ov40_02231868(void *arg0) {

@@ -12,6 +12,7 @@
 #include "sprite_system.h"
 #include "unk_0201956C.h" // 0x0201956C
 #include "unk_02019BA4.h" // 0x02019BA4
+#include "gf_gfx_loader.h"
 
 enum {
     POKEDEXAPP_MAINSEQ_00 = 0,
@@ -553,6 +554,7 @@ s32 ov18_021F55D8(PokedexAppData_UnkSub0868_State77_Sub4 *sub);
 void ov18_021F5DC0(PokedexAppData *pokedexApp);
 void ov18_021F5DE0(PokedexAppData *pokedexApp);
 void ov18_021F5EF0(PokedexAppData *pokedexApp, int a1);
+void ov18_021F5EFC(PokedexAppData *pokedexApp, s32 arg1, s32 arg2);
 void ov18_021F6038(PokedexAppData *pokedexApp);
 void ov18_021F609C(PokedexAppData *pokedexApp, int a1);
 void ov18_021F6178(PokedexAppData *pokedexApp, int a1);
@@ -609,5 +611,7 @@ u32 ov18_021F8850(PokedexAppData_UnkSub0878 *a0, u16 a1);
 void ov18_021F8884(PokedexAppData *pokedexApp, int a1);
 u16 ov18_021F891C(PokedexAppData *pokedexApp, BOOL a1);
 u32 ov18_021F8950(PokedexAppData *pokedexApp, int a1);
+
+void ov18_021F111C(PokedexAppData *arg0, s32 arg1, void *pSrc, u32 szByte, enum NNS_G2D_VRAM_TYPE type);
 
 #endif // GUARD_POKEHEARTGOLD_APPLICATION_POKEDEX_POKEDEX_INTERNAL_H

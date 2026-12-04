@@ -73,7 +73,7 @@ struct FollowMonInteraction;
 
 struct FollowMonMood;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 

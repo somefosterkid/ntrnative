@@ -164,7 +164,7 @@ typedef struct {
     Field3dObject unk_10;
 } UnkStruct_ov113_0225DBCC_sub1;
 typedef struct {
-    FontOAM *unk_00;
+    struct TextOBJ *unk_00;
     UnkStruct_02021AC8 unk_04;
     u16 unk_10;
 } UnkStruct_ov113_0225E250;

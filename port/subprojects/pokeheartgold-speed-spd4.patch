@@ -121,7 +121,7 @@ index 0481804..d1cda13 100644
  void PlayerAvatar_UpdateMovement(PlayerAvatar *playerAvatar) {
      int avatarMoveState = PlayerAvatar_GetMoveState(playerAvatar);
      int playerMoveState = PlayerAvatar_GetPlayerMoveState(playerAvatar);
-     const MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+     const LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 +    int portStep1F = PortSpeed4_TakeStep1F();
  
      PlayerAvatar_SetPlayerMoveState(playerAvatar, PLAYER_MOVE_STATE_NONE);
@@ -199,7 +199,7 @@ diff --git a/src/unk_02062108_020626AC.c b/src/unk_02062108_020626AC.c
 index c4206bb..ce6cf37 100644
 --- a/src/unk_02062108_020626AC.c
 +++ b/src/unk_02062108_020626AC.c
-@@ -236,8 +236,38 @@ s32 MapObjectMovementCmd087_Step0(void *arg0) {
+@@ -236,8 +236,38 @@ s32 MapObjectMovementCmd087_Step0(LocalMapObject *arg0) {
  }
  
 +// bw-port: Run speed (the port's RunSpeed setting; docs/speed-options.md "Platinum and HeartGold/SoulSilver"). The run action
@@ -210,16 +210,16 @@ index c4206bb..ce6cf37 100644
 +// of the 1-frame step, which starts and ends in one update, and PlayerAvatar_GetPreviousXCoord gives the following Pokemon the tile
 +// that step left. At the default setting it is exactly the game's run.
 +int PortSpeed4_RunSteps(void);
-+void PortSpeed4_NoteRunStep(void *mapObj, u32 anim, int frames, int fromX, int fromZ, int toX, int toZ);
-+u32 MapObject_GetXCoord(MapObject *mapObj);
-+u32 MapObject_GetZCoord(MapObject *mapObj);
-+u32 MapObject_GetPreviousXCoord(MapObject *mapObj);
-+u32 MapObject_GetPreviousZCoord(MapObject *mapObj);
-+void *MapObject_GetFieldSystem(void *mapObj);
++void PortSpeed4_NoteRunStep(LocalMapObject *mapObj, u32 anim, int frames, int fromX, int fromZ, int toX, int toZ);
++u32 MapObject_GetXCoord(LocalMapObject *mapObj);
++u32 MapObject_GetZCoord(LocalMapObject *mapObj);
++u32 MapObject_GetPreviousXCoord(LocalMapObject *mapObj);
++u32 MapObject_GetPreviousZCoord(LocalMapObject *mapObj);
++void *MapObject_GetFieldSystem(LocalMapObject *mapObj);
 +void *FieldSystem_GetPlayerAvatar(void *fieldSystem);
 +void *PlayerAvatar_GetMapObject(void *avatar);
 +
-+static void PortSpeed4_InitRun(void *mapObj, s32 dir) {
++static void PortSpeed4_InitRun(LocalMapObject *mapObj, s32 dir) {
 +    int steps = PortSpeed4_RunSteps();
 +
 +    if (steps != 0 && PlayerAvatar_GetMapObject(FieldSystem_GetPlayerAvatar(MapObject_GetFieldSystem(mapObj))) == mapObj) {
@@ -232,30 +232,30 @@ index c4206bb..ce6cf37 100644
 +    }
 +}
 +
- s32 MapObjectMovementCmd088_Step0(void *arg0);
+ s32 MapObjectMovementCmd088_Step0(LocalMapObject *arg0);
  
- s32 MapObjectMovementCmd088_Step0(void *arg0) {
+ s32 MapObjectMovementCmd088_Step0(LocalMapObject *arg0) {
 -    sub_020624CC(arg0, 0, 0x4000, 4, 9);
 +    PortSpeed4_InitRun(arg0, 0);
      return 1;
  }
-@@ -246,5 +276,5 @@ s32 MapObjectMovementCmd089_Step0(void *arg0);
+@@ -246,5 +276,5 @@ s32 MapObjectMovementCmd089_Step0(LocalMapObject *arg0);
  
- s32 MapObjectMovementCmd089_Step0(void *arg0) {
+ s32 MapObjectMovementCmd089_Step0(LocalMapObject *arg0) {
 -    sub_020624CC(arg0, 1, 0x4000, 4, 9);
 +    PortSpeed4_InitRun(arg0, 1);
      return 1;
  }
-@@ -253,5 +283,5 @@ s32 MapObjectMovementCmd090_Step0(void *arg0);
+@@ -253,5 +283,5 @@ s32 MapObjectMovementCmd090_Step0(LocalMapObject *arg0);
  
- s32 MapObjectMovementCmd090_Step0(void *arg0) {
+ s32 MapObjectMovementCmd090_Step0(LocalMapObject *arg0) {
 -    sub_020624CC(arg0, 2, 0x4000, 4, 9);
 +    PortSpeed4_InitRun(arg0, 2);
      return 1;
  }
-@@ -260,5 +290,5 @@ s32 MapObjectMovementCmd091_Step0(void *arg0);
+@@ -260,5 +290,5 @@ s32 MapObjectMovementCmd091_Step0(LocalMapObject *arg0);
  
- s32 MapObjectMovementCmd091_Step0(void *arg0) {
+ s32 MapObjectMovementCmd091_Step0(LocalMapObject *arg0) {
 -    sub_020624CC(arg0, 3, 0x4000, 4, 9);
 +    PortSpeed4_InitRun(arg0, 3);
      return 1;
@@ -265,7 +265,7 @@ index 394e5c3..c8ece86 100644
 --- a/src/unk_020658D4_020659CC_02065A4C.c
 +++ b/src/unk_020658D4_020659CC_02065A4C.c
 @@ -798,4 +798,18 @@ s32 sub_020664D8(LocalMapObject *);
- s32 sub_02065A4C(LocalMapObject *arg0, void *arg1);
+ s32 sub_02065A4C(LocalMapObject *arg0, UnkStruct_02069CA8 *arg1);
  
 +// bw-port: Walk and Run speed with the following Pokemon (docs/speed-options.md "Platinum and HeartGold/SoulSilver"). The
 +// player's step pick asks for one follow step (state 0 -> 1, or 3 -> 2 while it steps); state 1 waits a frame before the step
@@ -281,9 +281,9 @@ index 394e5c3..c8ece86 100644
 +                                       MapObject_GetZCoord(mapObj) != (u32)PlayerAvatar_GetPreviousZCoord(avatar));
 +}
 +
- s32 sub_02065A4C(LocalMapObject *arg0, void *arg1) {
+ s32 sub_02065A4C(LocalMapObject *arg0, UnkStruct_02069CA8 *arg1) {
      FieldSystem *temp_r4;
-@@ -807,6 +821,12 @@ s32 sub_02065A4C(LocalMapObject *arg0, void *arg1) {
+@@ -807,6 +821,12 @@ s32 sub_02065A4C(LocalMapObject *arg0, UnkStruct_02069CA8 *arg1) {
      if (temp_r1 == 1) {
          temp_r4->followMon.unk1C = 2;
 -        return 0;

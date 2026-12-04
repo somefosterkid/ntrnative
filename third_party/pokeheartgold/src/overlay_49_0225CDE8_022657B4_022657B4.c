@@ -5,6 +5,7 @@
 #include "filesystem.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_49_unk_struct_ov70_02269204.h"
+#include "unk_02018000.h"
 
 typedef enum HeapID HeapID;
 
@@ -39,7 +40,7 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-void sub_020180BC(Field3DModelAnimation *anim, const Field3dModel *model, NARC *narc, u32 memberIndex, enum HeapID heapID, NNSFndAllocator *allocator);
+
 
 extern const UnkStruct_ov70_0226E5A4 ov49_0226A70C[39];
 

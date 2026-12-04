@@ -6,6 +6,12 @@
 #include "overlay_48_unk_struct_ov69_0225ef54.h"
 #include "constants/heap.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "pm_string.h"
+#include "bg_window.h"
+#include "camera.h"
+#include "sprite.h"
+#include "message_format.h"
+#include "overlay_48_unk_struct_ov69_0225e084.h"
 
 struct Background;
 
@@ -17,7 +23,7 @@ struct CameraAngle;
 
 struct CameraLookAt;
 
-struct CameraPerspectiveProjection;
+struct CameraPerspective;
 
 struct CameraPositionHistory;
 
@@ -41,7 +47,7 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -55,75 +61,9 @@ struct StringTemplateArgHeader;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct Window;
-
-typedef struct String {
-    u16 maxsize;
-    u16 size;
-    u32 magic;
-    u16 data[0];
-} String;
-
-typedef struct Background {
-    void *tilemapBuffer;
-    u32 bufferSize;
-    u32 baseTile;
-    int hOffset;
-    int vOffset;
-    u8 mode;
-    u8 size;
-    u8 colorMode;
-    u8 tileSize;
-    u16 rotation;
-    u16 unk22;
-    fx32 xScale;
-    fx32 yScale;
-    int centerX;
-    int centerY;
-} Background;
-
-typedef struct BgConfig {
-    enum HeapID heapID;
-    u16 scrollScheduled;
-    u16 bufferTransferScheduled;
-    struct Background bgs[8];
-} BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
-typedef struct CameraAngle {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 padding_06;
-} CameraAngle;
-
-typedef struct CameraLookAt {
-    VecFx32 position;
-    VecFx32 target;
-    VecFx32 up;
-} CameraLookAt;
-
-typedef struct CameraPerspectiveProjection {
-    fx32 sinFovY;
-    fx32 cosFovY;
-    fx32 aspectRatio;
-    fx32 nearClip;
-    fx32 farClip;
-} CameraPerspectiveProjection;
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -136,28 +76,6 @@ typedef struct CameraPositionHistory {
     BOOL delayZ;
     VecFx32 *positions;
 } CameraPositionHistory;
-
-typedef struct Camera {
-    CameraPerspectiveProjection perspective;
-    CameraLookAt lookAt;
-    fx32 distance;
-    CameraAngle angle;
-    u8 projection;
-    u16 fovY;
-    VecFx32 prevTargetPos;
-    const VecFx32 *targetPos;
-    BOOL trackTargetX;
-    BOOL trackTargetY;
-    BOOL trackTargetZ;
-    CameraPositionHistory *history;
-} Camera;
-
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;
@@ -177,99 +95,18 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-typedef struct SysTaskManager SysTaskManager;
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteListTemplate {
-    SpriteList *list;
-    const SpriteResourcesHeader *resourceData;
-    VecFx32 position;
-    u32 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    enum HeapID heapID;
-} SpriteListTemplate;
-
-Sprite *Sprite_Create(const SpriteListTemplate *template);
+Sprite *Sprite_Create(const SimpleSpriteTemplate *template);
 
 void Sprite_SetAnimActiveFlag(Sprite *sprite, BOOL animate);
 
 void Sprite_SetAnimSpeed(Sprite *sprite, fx32 speed);
 
-typedef struct GF_2DGfxRawResObj {
-    int id;
-    void *data;
-} GF_2DGfxRawResObj;
 
-typedef struct GF_2DGfxRawResMan {
-    GF_2DGfxRawResObj *resources;
-    int capacity;
-    int count;
-} GF_2DGfxRawResMan;
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
-SpriteResource *AddCharResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, enum HeapID heapID);
 
-SpriteResource *AddPlttResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, int paletteIdx, enum HeapID heapID);
 
-SpriteResource *AddCellOrAnimResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
+SpriteResource *AddCellOrAnimResObjFromOpenNarc(GF_2DGfxResMan *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
 
 void sub_0200A740(SpriteResource *spriteRes);
 
@@ -282,12 +119,12 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 
 BOOL SpriteTransfer_CreateCharTransferTask_AllocAtEnd(const SpriteResource *resource);
 
@@ -304,24 +141,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct MessageFormat {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} MessageFormat;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    u16 unk_0E;
-} UnkStruct_ov69_0225ECF0;
 
 typedef struct {
     u16 unk_00[2];
@@ -347,86 +166,6 @@ typedef struct {
     u16 unk_12;
 } UnkStruct_ov69_0225DAEC;
 
-typedef struct {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-} UnkStruct_ov69_0225E0C0;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u8 unk_04[4];
-    void *unk_08[2];
-    NNSG2dScreenData *unk_10[2];
-    u16 unk_18;
-    u16 unk_1A;
-    void *unk_1C;
-    NNSG2dPaletteData *unk_20;
-    u8 unk_24;
-    u8 unk_25;
-    u8 unk_26;
-    u8 unk_27;
-} UnkStruct_ov69_0225E7DC;
-
-typedef struct {
-    u8 unk_00;
-    s8 unk_01;
-    u8 unk_02[2];
-} UnkStruct_ov69_0225E084_sub1;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-    const UnkStruct_ov69_0225ECF0 *unk_0C;
-} UnkStruct_ov69_0225ED90;
-
-typedef struct {
-    UnkStruct_ov69_0225ED90 unk_00[3];
-    s16 unk_30;
-    s16 unk_32;
-    u8 unk_34[4];
-    u8 unk_38[4];
-    Sprite *unk_3C[12];
-    SpriteResource *unk_6C[12][4];
-} UnkStruct_ov69_0225EB60;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    SysTask *unk_0C;
-} UnkStruct_ov69_0225E478;
-
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov69_0225E0C0 unk_04[4];
-    u16 unk_34;
-    u16 unk_36;
-    u32 unk_38;
-    u16 unk_3C;
-    u16 unk_3E;
-    UnkStruct_ov69_0225E084_sub1 unk_40[18];
-    u32 unk_88[3];
-    void *unk_94;
-    NNSG2dScreenData *unk_98;
-    u16 unk_9C;
-    u16 unk_9E;
-    UnkStruct_ov69_0225E7DC unk_A0[5];
-    Window unk_168[3];
-    Window unk_198;
-    Window unk_1A8;
-    UnkStruct_ov69_0225EB60 unk_1B8;
-    UnkStruct_ov69_0225E478 unk_2E4;
-} UnkStruct_ov69_0225E084;
-
 void ov48_0225A668(UnkStruct_ov69_0225E478 *param0, s32 param1, s32 param2);
 
 void ov48_0225AD38(UnkStruct_ov69_0225EB60 *param0);
@@ -443,17 +182,17 @@ void ov48_0225AAAC(UnkStruct_ov69_0225EB60 *param0, UnkStruct_ov69_0225D35C *par
     int v0;
     SpriteResourcesHeader v1;
     BOOL v2;
-    SpriteListTemplate v3 = { 0L };
+    SimpleSpriteTemplate v3 = { 0L };
 
     memset(param0, 0, sizeof(UnkStruct_ov69_0225EB60));
 
     param0->unk_30 = 2;
     param0->unk_32 = 128;
 
-    v3.list = param1->unk_04;
-    v3.resourceData = &v1;
+    v3.spriteList = param1->unk_04;
+    v3.header = &v1;
     v3.priority = 64;
-    v3.vramType = NNS_G2D_VRAM_TYPE_2DSUB;
+    v3.whichScreen = NNS_G2D_VRAM_TYPE_2DSUB;
     v3.heapID = (enum HeapID)(param3);
 
     param0->unk_6C[0][1] = AddPlttResObjFromOpenNarc(param1->unk_194[1], param1->unk_1A8, 20, 0, 0, NNS_G2D_VRAM_TYPE_2DSUB, 12, (enum HeapID)(param3));

@@ -6,6 +6,7 @@
 #include "options.h"
 #include "pm_string.h"
 #include "unk_0200A090.h"
+#include "unk_02035900.h"
 
 typedef struct {
     u8 unk_00;
@@ -14,7 +15,6 @@ typedef struct {
     u8 unk_03;
 } UnkStruct_02095FE4;
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 int sub_02037454(void);
 

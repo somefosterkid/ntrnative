@@ -7,9 +7,9 @@
 #include "pokemon_types_def.h"
 #include "script_pokemon_util.h"
 
-s32 ov02_02250780(FieldSystem *fieldSystem, u8 a1);
+BOOL ov02_02250780(FieldSystem *fieldSystem, u8 a1);
 
-s32 ov02_02250780(FieldSystem *fieldSystem, u8 a1) {
+BOOL ov02_02250780(FieldSystem *fieldSystem, u8 a1) {
     Pokemon *mon;
     u32 v0;
     u32 v1;

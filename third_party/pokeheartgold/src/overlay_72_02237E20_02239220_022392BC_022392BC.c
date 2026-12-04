@@ -1,6 +1,8 @@
 #include <dwc.h>
 
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "pm_string.h"
 #include "save.h"
@@ -29,8 +31,6 @@ struct DWCstInetControl;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -38,14 +38,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -78,8 +70,6 @@ struct WorldExchangeTrainer;
 struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
-
-
 
 typedef u16 charcode_t;
 
@@ -231,7 +221,7 @@ typedef struct NintendoWfcConnect {
     u32 textPrinterId;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *resMan[4];
+    GF_2DGfxResMan *resMan[4];
     SpriteResource *resObjs[3][4];
     struct SpriteResourcesHeader spriteHeaders[3];
     u8 padding_0DD0[36];

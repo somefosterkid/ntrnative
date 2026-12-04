@@ -38,8 +38,14 @@ static GLuint target(GLenum ifmt, GLenum fmt, GLenum type, int w, int h) {
 }
 
 int gpu_scale(const GpuCore *g) { return g->out; }
+int gpu_wide(const GpuCore *g) { return g->e; }
 int gpu_samples(const GpuCore *g) { return g->k * g->k; }
 unsigned gpu_3d_tex(const GpuCore *g) { return g->t_out; }
+unsigned gpu_fill_tex(const GpuCore *g) { return g->fill_on ? g->t_fill : 0; }
+/* pass F runs only where pass C uses its bounds: a wide layer (t_fill), the fill on (vcore_set_wide_fill), engine A's 3D on the
+ * top screen (POWCNT1 bit 15; the bottom screen's sides are black) */
+int gpu_fill_wanted(const VCoreState *s) { return vcore_get_wide_fill(s) != 0 && (vc_io16(s, VC_REG_POWCNT1) & 0x8000) != 0; }
+static int gpu_fill_on(const GpuCore *g, const VCoreState *s) { return g->t_fill != 0 && gpu_fill_wanted(s); }
 unsigned gpu_smaa_weights(const GpuCore *g) { return g->smaa ? g08_weights(g->smaa) : g->t_weights; }
 static int sPassSOff; /* gpu_pass_s_off */
 
@@ -102,8 +108,12 @@ void gpu_prep_set_options(GpuPrep *p, const GpuOptions *o) {
 }
 
 GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, size_t errlen) {
-  if (scale < 1 || scale > GPU_MAX_SCALE || aa < 1 || aa > GPU_AA_SMAA) {
-    snprintf(err, errlen, "scale %d, aa %d: 1..%d, 1, 2 or 3", scale, aa, GPU_MAX_SCALE);
+  return gpu_create_wide(getproc, api, scale, aa, 0, err, errlen);
+}
+
+GpuCore *gpu_create_wide(GpuGetProc getproc, int api, int scale, int aa, int e, char *err, size_t errlen) {
+  if (scale < 1 || scale > GPU_MAX_SCALE || aa < 1 || aa > GPU_AA_SMAA || e < 0 || e > GPU_WIDE_MAX) {
+    snprintf(err, errlen, "scale %d, aa %d, wide %d: 1..%d, 1, 2 or 3, 0..%d", scale, aa, e, GPU_MAX_SCALE, GPU_WIDE_MAX);
     return NULL;
   }
   const int metal = api == GPU_API_METAL; /* (getproc unused) */
@@ -120,7 +130,9 @@ GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, s
   g->scale = scale * aa;
   gpu_options_from_env(&g->opt);
   g->opt.aa = aa;
-  g->w = VC_W * scale;
+  g->e = e;
+  g->dw = VC_W + 2 * e;
+  g->w = g->dw * scale;
   g->h = VC_H * scale;
   g->nband = (VC_H + BAND_DS_ROWS - 1) / BAND_DS_ROWS;
   g->rb = malloc((size_t)g->w * g->h * 16);
@@ -143,7 +155,9 @@ GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, s
   if (g->prog_r) g->prog_p = gpu_gl_program("g00_full.vert", k2 ? "g06_post.frag#2" : "g06_post.frag", err, errlen);
   if (g->prog_p) g->prog_e = gpu_gl_program("g00_full.vert", k2 ? "g06_edgemap.frag#2" : "g06_edgemap.frag", err, errlen);
   if (g->prog_e && k2) g->prog_pf = gpu_gl_program("g00_full.vert", "g06_post.frag#2+P_FAST", err, errlen);
-  if (!g->prog_r || !g->prog_p || !g->prog_e || (k2 && !g->prog_pf) || g->rb == NULL || g->own_td == NULL) {
+  if (g->prog_e && e > 0) g->prog_f = gpu_gl_program("g00_full.vert", k2 ? "g06_fill.frag#2" : "g06_fill.frag", err, errlen);
+  if (!g->prog_r || !g->prog_p || !g->prog_e || (k2 && !g->prog_pf) || (e > 0 && !g->prog_f) || g->rb == NULL ||
+      g->own_td == NULL) {
     gpu_destroy(g);
     return NULL;
   }
@@ -170,7 +184,7 @@ GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, s
   for (int i = 0; i < (k2 ? 4 : 2); i++) {
     /* k = 2: t_em[2], stage 0's, also holds the antialiasing neighbours (R16UI) */
     g->t_em[i] = i == 2 ? target(GL_R16UI, GL_RED_INTEGER, GL_UNSIGNED_SHORT, g->w, g->h)
-                        : target(GL_R8UI, GL_RED_INTEGER, GL_UNSIGNED_BYTE, i >= 2 ? g->w : VC_W, i >= 2 ? g->h : VC_H);
+                        : target(GL_R8UI, GL_RED_INTEGER, GL_UNSIGNED_BYTE, i >= 2 ? g->w : g->dw, i >= 2 ? g->h : VC_H);
     GL(GenFramebuffers)(1, &g->fbo_em[i]);
     GL(BindFramebuffer)(GL_FRAMEBUFFER, g->fbo_em[i]);
     GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, g->t_em[i], 0);
@@ -186,6 +200,13 @@ GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, s
     GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D, g->t_st, 0);
   }
   GLenum st2 = GL(CheckFramebufferStatus)(GL_FRAMEBUFFER);
+  if (e > 0) { /* pass F's bounds, one texel a row (shaders/g06_fill.frag) */
+    g->t_fill = target(GL_R32UI, GL_RED_INTEGER, GL_UNSIGNED_INT, 1, g->h);
+    GL(GenFramebuffers)(1, &g->fbo_f);
+    GL(BindFramebuffer)(GL_FRAMEBUFFER, g->fbo_f);
+    GL(FramebufferTexture2D)(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, g->t_fill, 0);
+    if (GL(CheckFramebufferStatus)(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) st3 = GL_FRAMEBUFFER_UNSUPPORTED;
+  }
   GL(BindFramebuffer)(GL_FRAMEBUFFER, 0);
   if (st != GL_FRAMEBUFFER_COMPLETE || st2 != GL_FRAMEBUFFER_COMPLETE || st3 != GL_FRAMEBUFFER_COMPLETE) {
     snprintf(err, errlen, "framebuffer incomplete (0x%x, 0x%x)", st, st2);
@@ -225,7 +246,8 @@ void gpu_destroy(GpuCore *g) {
   gpu_gl_program_done(g->prog_p);
   gpu_gl_program_done(g->prog_e);
   gpu_gl_program_done(g->prog_pf);
-  GLuint tex[] = {g->t_em[0], g->t_em[1], g->t_em[2], g->t_em[3], g->t_samp, g->t_out, g->t_st};
+  gpu_gl_program_done(g->prog_f);
+  GLuint tex[] = {g->t_em[0], g->t_em[1], g->t_em[2], g->t_em[3], g->t_samp, g->t_out, g->t_st, g->t_fill};
   for (unsigned i = 0; i < sizeof tex / sizeof tex[0]; i++)
     if (tex[i]) gpu_gl_data_forget(tex[i]), GL(DeleteTextures)(1, &tex[i]);
   for (int i = 0; i < GPU_RING; i++) {
@@ -241,6 +263,7 @@ void gpu_destroy(GpuCore *g) {
   gpu_gl_uniforms_release();
   if (g->fbo_r) GL(DeleteFramebuffers)(1, &g->fbo_r);
   if (g->fbo_p) GL(DeleteFramebuffers)(1, &g->fbo_p);
+  if (g->fbo_f) GL(DeleteFramebuffers)(1, &g->fbo_f);
   for (int i = 0; i < 4; i++)
     if (g->fbo_em[i]) GL(DeleteFramebuffers)(1, &g->fbo_em[i]);
   if (g->vao) GL(DeleteVertexArrays)(1, &g->vao);
@@ -255,8 +278,9 @@ GpuPrep *gpu_prep_create(int scale) {
   if (p == NULL) return NULL;
   p->scale = scale;
   p->nband = (VC_H + BAND_DS_ROWS - 1) / BAND_DS_ROWS;
+  p->tilesx = TILES_X;
   p->nbin = p->nband * TILES_X;
-  p->band = calloc((size_t)p->nbin * 2, sizeof *p->band);
+  p->band = calloc((size_t)p->nband * TILES_X_MAX * 2, sizeof *p->band); /* (room for widescreen's columns) */
   p->ext = calloc((size_t)VC_MAX_POLYS * p->nband, sizeof *p->ext);
   if (p->band == NULL || p->ext == NULL) {
     free(p->band);
@@ -278,6 +302,11 @@ void gpu_prep_destroy(GpuPrep *p) {
 }
 
 int gpu_prep_scale(const GpuPrep *p) { return p->scale; }
+void gpu_prep_set_wide(GpuPrep *p, int e) {
+  p->e = e < 0 ? 0 : e > GPU_WIDE_MAX ? GPU_WIDE_MAX : e;
+  p->tilesx = (VC_W + 2 * p->e + TILE_DS_COLS - 1) / TILE_DS_COLS;
+  p->nbin = p->nband * p->tilesx;
+}
 
 int gpu_geometry(VCoreState *s) {
   vc_vram_map(s);
@@ -307,7 +336,7 @@ enum { GPU_LIST_BIAS = 1 << 20 }; /* the list's first-record word (shaders/g00_h
  * a polygon draws a pixel only inside its row's run [xs, xe] (g_pixel), so the union of its runs' columns over the band's
  * rows is exact for the band, and the bins it meets are those columns' */
 static int build_bands(GpuPrep *g) {
-  int nb = g->nband, rows = BAND_DS_ROWS * g->scale, tw = TILE_DS_COLS * g->scale, total = 0;
+  int nb = g->nband, rows = BAND_DS_ROWS * g->scale, tw = TILE_DS_COLS * g->scale, total = 0, TX = g->tilesx;
   memset(g->band, 0, (size_t)g->nbin * 2 * sizeof *g->band);
   for (int k = 0, f = 0; k < g->sp.npoly; k++) {
     const GpuPolyRec *pr = &g->sp.poly[k];
@@ -315,7 +344,7 @@ static int build_bands(GpuPrep *g) {
     int r0 = (int)pr->t[1][0], r1 = (int)pr->t[1][1];
     if (r0 > r1) continue;
     int b0 = r0 / rows, b1 = r1 / rows < nb ? r1 / rows : nb - 1; /* the bands it meets: ext holds those only */
-    for (int b = b0; b <= b1; b++) ex[b][0] = TILES_X, ex[b][1] = 0;
+    for (int b = b0; b <= b1; b++) ex[b][0] = (uint8_t)TX, ex[b][1] = 0;
     GpuMemo *m = !g->sp.records && nb <= GPU_MEMO_BANDS ? g->sp.memo_of[k] : NULL; /* (gpu_spans_build's memo) */
     if (m != NULL && m->hit && m->extok && !g->sp.memo_check) {
       memcpy(ex[b0], m->ext[b0], (size_t)(b1 - b0 + 1) * sizeof *ex);
@@ -325,7 +354,7 @@ static int build_bands(GpuPrep *g) {
         int x0, x1, br0 = r0 > b * rows ? r0 : b * rows, br1 = r1 < (b + 1) * rows - 1 ? r1 : (b + 1) * rows - 1;
         gpu_setup_extent(&g->sp.su, f, br0, br1, &x0, &x1);
         int c0 = x0 < 0 ? 0 : x0 / tw, c1 = x1 < 0 ? -1 : x1 / tw;
-        if (c1 >= TILES_X) c1 = TILES_X - 1;
+        if (c1 >= TX) c1 = TX - 1;
         if (c0 <= c1) ex[b][0] = (uint8_t)c0, ex[b][1] = (uint8_t)c1;
       }
       f++;
@@ -340,12 +369,12 @@ static int build_bands(GpuPrep *g) {
       if (xs > xe) continue;
       int c0 = (int)xs / tw, c1 = (int)xe / tw;
       if (c0 < 0) c0 = 0;
-      if (c1 >= TILES_X) c1 = TILES_X - 1;
+      if (c1 >= TX) c1 = TX - 1;
       if (c0 < ex[b][0]) ex[b][0] = (uint8_t)c0;
       if (c1 > ex[b][1]) ex[b][1] = (uint8_t)c1;
     }
     for (int b = b0; b <= b1; b++)
-      for (int c = ex[b][0]; c <= ex[b][1]; c++) g->band[(b * TILES_X + c) * 2 + 1]++;
+      for (int c = ex[b][0]; c <= ex[b][1]; c++) g->band[(b * TX + c) * 2 + 1]++;
   }
   for (int i = 0; i < g->nbin; i++) {
     g->band[i * 2] = (uint32_t)total;
@@ -366,7 +395,7 @@ static int build_bands(GpuPrep *g) {
     int b1 = r1 / rows < nb ? r1 / rows : nb - 1;
     for (int b = r0 / rows; b <= b1; b++)
       for (int c = ex[b][0]; c <= ex[b][1]; c++) {
-        uint32_t *bn = &g->band[(b * TILES_X + c) * 2];
+        uint32_t *bn = &g->band[(b * TX + c) * 2];
         uint32_t *e = &g->list[(size_t)(bn[0] + bn[1]++) * 4];
         int rb0 = r0 > b * rows ? r0 : b * rows, rb1 = r1 < (b + 1) * rows - 1 ? r1 : (b + 1) * rows - 1;
         e[0] = (uint32_t)k;
@@ -392,6 +421,8 @@ void gpu_prepare(GpuPrep *p, const VCoreState *s) {
   p->sp.setup = gpu_g02_env() != 1 && !sPassSOff; /* (pass S off after a failed self-check: the worker builds the records) */
   p->sp.records = !p->sp.setup || p->check;
   p->swap_param = s->geo.swap_param;
+  if (p->e > 0) p->opt.fast = 0; /* (widescreen: the fast renderer has no wide form) */
+  p->sp.e = p->e;
   if (p->opt.fast) { /* the fast renderer: the polygon table and the triangles, no records, no band lists */
     p->nlist = gpu_fast_build(&p->fast, &p->sp, s, p->scale) != 0 ? -1 : 0;
     p->ms = now_ms() - t0;
@@ -471,7 +502,8 @@ void gpu_uni_raster(GpuU *u, const GpuCore *g, const VCoreState *s, const GpuPre
   u->uScale = g->scale;
   u->uSnap = g->k;
   u->uBandRows = BAND_DS_ROWS * g->scale;
-  u->uTilesX = TILES_X;
+  u->uTilesX = p->tilesx;
+  u->uWide = (uint32_t)g->e;
   u->uTileW = TILE_DS_COLS * g->scale;
   u->uDisp3d = gpu_disp3d(g, s);
   u->uSwap = p->swap_param;
@@ -490,11 +522,13 @@ void gpu_uni_edge(GpuU *u, const GpuCore *g, const VCoreState *s) {
   u->uSnap = g->k;
   u->uClearColor = vc_io32(s, VC_REG_CLEAR_COLOR);
   u->uEdgeFine = g->opt.edge != 0; /* stage 3's thickening (k = 2) */
+  u->uWide = (uint32_t)g->e;
   u->uDisp3d = gpu_disp3d(g, s); /* stage 0's antialiasing neighbours (k = 2) */
 }
 
 void gpu_uni_post(GpuU *u, const GpuCore *g, const VCoreState *s) {
   memset(u, 0, sizeof *u);
+  u->uWide = (uint32_t)g->e;
   u->uScale = g->scale;
   u->uSnap = g->k;
   u->uDisp3d = gpu_disp3d(g, s);
@@ -506,6 +540,7 @@ int gpu_edgemap_on(const GpuCore *g, const VCoreState *s) { return g->scale > 1 
 
 int gpu_render_3d(GpuCore *g, VCoreState *s) {
   if (g->own == NULL && (g->own = gpu_prep_create(g->scale)) == NULL) return -1;
+  gpu_prep_set_wide(g->own, g->e);
   gpu_prep_set_options(g->own, &g->opt);
   gpu_prepare(g->own, s);
   /* the texture cache from the options alone (the tools): the core's own, when no caller runs one */
@@ -529,10 +564,14 @@ int gpu_render_prepared(GpuCore *g, VCoreState *s, const GpuPrep *p) {
   const GpuTcFrame *tcf = g->tcf_use;
   g->tc_use = NULL, g->tcf_use = NULL; /* the same */
   g->tc_polys = 0;
+  g->s_gpu = 0;
   if (p->scale != g->scale || p->nlist < 0) return -1;
+  g->fill_on = gpu_fill_on(g, s);
   if (g->mtl != NULL) {
     if (td == NULL) gpu_texdata_build(g->own_td, s), td = g->own_td;
-    return gpu_mtl_render(g, s, p, td);
+    int rc = gpu_mtl_render(g, s, p, td);
+    if (rc == 0 && !p->opt.fast && p->sp.setup && gpu_mtl_pass_s(g)) g->s_gpu = p->sp.nspan; /* (its on_gpu) */
+    return rc;
   }
   const int fast = p->opt.fast; /* the fast renderer: the polygon table, the textures and the triangles (g10_fast_gl.c) */
   if (fast && !gpu_gl_fast_ok(g)) return -1;
@@ -606,7 +645,7 @@ int gpu_render_prepared(GpuCore *g, VCoreState *s, const GpuPrep *p) {
   if (edgemap) {
     GPU_PASS(GPU_PASS_E, 1);
     GL(UseProgram)(g->prog_e);
-    GL(Viewport)(0, 0, VC_W, VC_H);
+    GL(Viewport)(0, 0, g->dw, VC_H);
     gpu_uni_edge(&u, g, s);
     /* multisampling: stage 0 per output pixel into t_em[2] (at w x h: a fragment per pixel, not per DS pixel, 2026-11),
      * stage 2 its DS pixels into t_em[0]; then stage 1 as without; then stage 3, the samples' edge marks, into t_em[3] */
@@ -618,7 +657,7 @@ int gpu_render_prepared(GpuCore *g, VCoreState *s, const GpuPrep *p) {
       GL(DrawBuffers)(1, bufs);
       gpu_gl_invalidate(1);
       if (out >= 2) GL(Viewport)(0, 0, g->w, g->h);
-      else GL(Viewport)(0, 0, VC_W, VC_H);
+      else GL(Viewport)(0, 0, g->dw, VC_H);
       GL(Uniform1i)(gpu_gl_uniform(g->prog_e, "uSamp"), 7);
       tex_unit(g->prog_e, 1, "uEm", g->t_em[in >= 0 ? in : out == 1 ? 0 : 1]); /* (stage 0 reads none: any but its target) */
       if (g->k > 1) tex_unit(g->prog_e, 2, "uEdgeMap", g->t_em[st == 3 ? 1 : 3]); /* stage 3 reads it (the others: not their target) */
@@ -665,6 +704,15 @@ int gpu_render_prepared(GpuCore *g, VCoreState *s, const GpuPrep *p) {
     GL(StencilOp)(GL_KEEP, GL_KEEP, GL_KEEP);
     if (gpu_gl.InvalidateFramebuffer != NULL) gpu_gl.InvalidateFramebuffer(GL_FRAMEBUFFER, 2, ds);
   }
+  if (g->fill_on) { /* widescreen: pass F, the rows' bounds for the side strips' fill (pass C), from pass R's samples */
+    GL(BindFramebuffer)(GL_FRAMEBUFFER, g->fbo_f);
+    GL(Viewport)(0, 0, 1, g->h);
+    GL(UseProgram)(g->prog_f);
+    GL(Uniform1i)(gpu_gl_uniform(g->prog_f, "uSamp"), 7);
+    gpu_gl_uniforms(&u);
+    GL(DrawArrays)(GL_TRIANGLES, 0, 3);
+    GL(Viewport)(0, 0, g->w, g->h);
+  }
   if (g->timing) GL(Finish)();
   double t3 = now_ms();
   if (g->smaa) g08_run(g->smaa, g->t_out); /* in pass P's bracket */
@@ -680,6 +728,9 @@ int gpu_render_prepared(GpuCore *g, VCoreState *s, const GpuPrep *p) {
   g->e_ms = 0; /* (in p_ms: a glFinish after E would add its wait to the E+P readout) */
   g->a_ms = t4 - t3;
   GLenum e = GL(GetError)();
+  if (e == GL_NO_ERROR) e = g->gl_held;
+  g->gl_held = GL_NO_ERROR;
+  if (e == GL_NO_ERROR && on_gpu) g->s_gpu = p->sp.nspan;
   return e == GL_NO_ERROR ? 0 : -(int)e;
 }
 
@@ -793,4 +844,55 @@ int gpu_spans_check(GpuCore *g, VCoreState *s, void *f) {
   free(buf);
   gpu_prep_destroy(p);
   return n;
+}
+
+/* the self-check's GL copy: an error already raised is the frame's (held for the next gpu_render_prepared, as it would have
+ * found it); one the copy raises fails the copy, so it does not show up as a later frame's error */
+static void gl_hold(GpuCore *g) {
+  GLenum e = GL(GetError)();
+  if (e != GL_NO_ERROR && g->gl_held == GL_NO_ERROR) g->gl_held = e;
+}
+static int gl_raised(void) {
+  int any = 0;
+  for (int i = 0; i < 16 && GL(GetError)() != GL_NO_ERROR; i++) any = 1;
+  return any;
+}
+
+int gpu_spans_grab(GpuCore *g) {
+  if (g->s_gpu <= 0) return 0;
+  if (g->mtl != NULL) return gpu_mtl_spans_grab(g, g->s_gpu);
+  gl_hold(g);
+  int r = gpu_g02_grab(&g->ps, g->s_gpu);
+  if (gl_raised()) gpu_g02_grab_free(&g->ps), r = -1;
+  return r;
+}
+
+uint32_t *gpu_spans_grabbed(GpuCore *g, int *n) {
+  if (g->mtl != NULL) return gpu_mtl_spans_grabbed(g, n);
+  gl_hold(g);
+  uint32_t *out = gpu_g02_grabbed(&g->ps, n);
+  if (gl_raised()) free(out), out = NULL, *n = -1;
+  return out;
+}
+
+VCoreState *gpu_spans_state(const VCoreState *s) {
+  VCoreState *c = calloc(1, sizeof *c); /* (the pages it leaves zero are never touched) */
+  if (c == NULL) return NULL;
+  memcpy(c->io9, s->io9, sizeof c->io9);
+  c->geo = s->geo;
+  return c;
+}
+
+int gpu_spans_check_cpu(const VCoreState *s, const GpuOptions *opt, int scale, const uint32_t *gpu, int n, void *f) {
+  GpuPrep *p = gpu_prep_create(scale);
+  if (p == NULL) return -1;
+  gpu_prep_set_options(p, opt);
+  p->opt.fast = 0;
+  p->check = 1;
+  gpu_prepare(p, s); /* the setup and the CPU's records, as gpu_spans_check's */
+  int r = -1;
+  if (p->sp.nspan == n) r = gpu_g02_compare(&p->sp, gpu, f, 1);
+  else fprintf(f, "spans-check: %d records on the CPU, %d from the GPU\n", p->sp.nspan, n);
+  gpu_prep_destroy(p);
+  return r;
 }

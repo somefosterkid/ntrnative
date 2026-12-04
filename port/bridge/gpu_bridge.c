@@ -24,6 +24,9 @@
  * so that the constructor below registers the renderer before main.
  */
 #define _POSIX_C_SOURCE 200809L
+#if defined(__APPLE__)
+#define _DARWIN_C_SOURCE /* pthread_set_qos_class_self_np (SpanCheckTask) */
+#endif
 #include "g07_capture.h"
 #include "g07_compose.h"
 #include "gpu.h"
@@ -45,6 +48,9 @@ typedef unsigned (*SIM_FrameRendererGLFn)(int *w, int *h);
 void SIM_SetFrameRendererGL(SIM_FrameRendererGLFn fn);
 void *SIM_GLGetProc(const char *name);
 int SIM_RenderScale(void); /* libntr-onerender.patch: the Resolution, 1..8 */
+int SIM_WideTopWidth(void); /* widescreen: the top screen's width in DS pixels (256 = off; docs/widescreen.md) */
+unsigned SIM_WideSideBg(void); /* widescreen: the BGs continued past the edge columns (a game's hook) */
+int SIM_Config_WideFill(void);  /* widescreen: the side strips' holes, Wide edges (sim_config.ini WideEdges; BWPORT_WIDE_FILL over it) */
 int SIM_GpuPassesWanted(void); /* sim_main.cpp: the GPU passes' times wanted (BWPORT_GPUPASSES, cfgscript gpupasses=, Detailed metrics) */
 unsigned SIM_RendererSerial(void); /* changes with the renderer or the resolution: start afresh */
 void SIM_SetRendererIdle(int which, void (*fn)(void)); /* libntr-switchcheck.patch: fn runs when the other renderer is wanted */
@@ -233,6 +239,7 @@ typedef struct Slot {
   uint32_t gxcap;  /* s->gx's size in words (SIM_VCapGather grows it) */
   int has;         /* a frame is in this slot */
   int mode;        /* M_GPU / M_VCORE */
+  int wideE;       /* widescreen: the DS pixels on each side of the 3D layer this frame is prepared for (the core's sWideE) */
   int done2;       /* its GL half has run (the picture is in sPic) */
   int geo;         /* M_GPU: gpu_geometry found a frame to draw */
   int uses3d;      /* M_GPU: engine A shows the 3D layer */
@@ -306,6 +313,8 @@ static struct {
 } sTcN;
 static int sScale;  /* the grid the spans and samples are on: sOut * k */
 static int sOut;    /* the picture's scale (the Resolution): pass R's targets and the 3D layer are at sOut */
+static int sWideE;  /* widescreen (docs/widescreen.md): DS pixels added on each side of the top screen (0 off): the core, pass C
+                     * and the 1x pictures are (256 + 2 sWideE) wide (Setup) */
 static int sFastOk; /* the fast 3D renderer (Renderer3D=fast, docs/gpu-hwraster.md): 1 the core draws it, 0 it cannot (a GL without
                      * framebuffer fetch or fragment interlock, g10_fast_gl.c; its pipelines
                      * failed), -1 not tried: the first frame that wants it draws exact and the render thread tries (the pipelines) */
@@ -326,7 +335,7 @@ static struct {
   GLuint tex;
   int w, h;
 } sPic;
-static GLuint sTex1;                        /* 256 x 384 RGBA8: the 1x screens */
+static GLuint sTex1;                        /* 256 x 384 RGBA8: the 1x screens ((256 + 2 sWideE) x 384: Pad1x) */
 
 static const u16 kCapW[4] = {128, 256, 256, 256};
 static const u16 kCapH[4] = {128, 64, 128, 192};
@@ -453,12 +462,16 @@ static void ShotMaybe(unsigned fno, const uint8_t *rgba1x) {
   int hit = 0;
   for (int i = 0; i < nwant; i++) hit |= rel[i] ? sCapFirst != 0 && sCapFirst + want[i] == fno : want[i] == fno;
   if (!hit) return;
-  int n = sOut, w = VC_W * n, h = VC_H * 2 * n;
+  int n = sOut, E = sWideE, w = (VC_W + 2 * E) * n, h = VC_H * 2 * n;
   uint8_t *buf = malloc((size_t)w * h * 4);
   if (buf == NULL) return;
-  if (rgba1x != NULL) {
+  if (rgba1x != NULL) { /* (widescreen: black sides) */
+    static const uint8_t black[4] = {0, 0, 0, 255};
     for (int y = 0; y < h; y++)
-      for (int x = 0; x < w; x++) memcpy(&buf[((size_t)y * w + x) * 4], &rgba1x[((size_t)(y / n) * VC_W + x / n) * 4], 4);
+      for (int x = 0; x < w; x++) {
+        int dx = x / n - E;
+        memcpy(&buf[((size_t)y * w + x) * 4], dx < 0 || dx >= VC_W ? black : &rgba1x[((size_t)(y / n) * VC_W + dx) * 4], 4);
+      }
   } else {
     g07_read_frame(sC7, buf);
   }
@@ -475,6 +488,7 @@ static int Gather(Slot *sl) {
     if (sl->s == NULL) return -1;
   }
   VCoreState *s = sl->s;
+  vcore_set_wide_fill(s, SIM_Config_WideFill()); /* (pass F and pass C read it from this frame's state; vcore too, M_VCORE) */
   if (sl->stage == NULL && (sl->stage = malloc(sizeof(VC_Line) * VC_H)) == NULL) return -1;
   if (sl->td == NULL && (sl->td = gpu_texdata_create()) == NULL) return -1;
   for (int i = 0; i < 2; i++)
@@ -503,6 +517,7 @@ static int Gather(Slot *sl) {
 static void PrepareInto(Slot *sl, GpuPrep **pp) {
   if (*pp != NULL && gpu_prep_scale(*pp) != sScale) gpu_prep_destroy(*pp), *pp = NULL;
   if (*pp == NULL) *pp = gpu_prep_create(sScale);
+  if (*pp != NULL) gpu_prep_set_wide(*pp, sl->wideE);
   if (*pp != NULL) gpu_prep_set_options(*pp, &sl->opt), gpu_prepare(*pp, sl->s);
 }
 
@@ -661,8 +676,8 @@ static void TcFrame(Slot *sl) {
 /* ---- the 3D layer reused (docs/perf.md "Work whose result cannot change", 2026-11-25). A picture's 3D layer (a keyframe's or an
  * in-between's) is a function of what passes S, R, E and P read: the geometry's output (s->geo: the vertices after transform,
  * lighting and clipping, the polygons with their attributes, the drawing order, SWAP_BUFFERS' parameter), the 3D registers
- * (DISP3DCNT, the edge colours, alpha test, the clear colour, depth and image offset, fog, the toon table, 1DOT_DEPTH), the
- * texture and palette VRAM with the toon table (the slot's GpuTexData, and the texture regions' sizes), the options and the
+ * (DISP3DCNT, the edge colours, alpha test, the clear colour, depth and image offset, fog, the toon table, 1DOT_DEPTH), whether
+ * widescreen's pass F runs for it (gpu_fill_wanted: Wide edges on or off, engine A on the top screen), the texture and palette VRAM with the toon table (the slot's GpuTexData, and the texture regions' sizes), the options and the
  * grid. The worker numbers each picture as it makes it (R3Id): the number of the picture before when all of that is equal,
  * else a new one. The GL thread draws no S, R, E, P for a picture whose number the 3D layer holds already (R3Hit): the layer
  * is what they would draw. Not with the texture cache (its layers carry state from picture to picture) nor in the modes that
@@ -677,6 +692,7 @@ static struct {      /* the worker's: the last picture's inputs */
   unsigned tdSerial;
   GpuOptions opt;
   int scale, out, aa;
+  int fill; /* gpu_fill_wanted */
   u32 npages[2];
   u8 reg[4 + 0x90 + 2];
   VC_GeomOut *geo; /* its geometry (the used part) */
@@ -724,7 +740,9 @@ static unsigned R3Id(Slot *sl) {
   R3Regs(s, reg);
   u32 np[2] = {s->rgn[VC_RGN_TEX].npages, s->rgn[VC_RGN_TEXPAL].npages};
   unsigned ser = gpu_texdata_serial(sl->td);
-  int same = sR3W.have && sR3W.scale == sScale && sR3W.out == sOut && sR3W.aa == sAA && !memcmp(&sR3W.opt, &sl->opt, sizeof sl->opt) &&
+  int fill = gpu_fill_wanted(s); /* (a layer drawn without pass F has no fill bounds: Off to Mirror or Black draws it again) */
+  int same = sR3W.have && sR3W.scale == sScale && sR3W.out == sOut && sR3W.aa == sAA && sR3W.fill == fill &&
+             !memcmp(&sR3W.opt, &sl->opt, sizeof sl->opt) &&
              !memcmp(sR3W.reg, reg, sizeof reg) && !memcmp(sR3W.npages, np, sizeof np);
   if (same) same = R3GeoSame(sR3W.geo, g);
   if (same) /* the slot before's textures are as that picture had them until the worker after this one builds them again */
@@ -739,7 +757,7 @@ static unsigned R3Id(Slot *sl) {
     memcpy(sR3W.reg, reg, sizeof reg);
     memcpy(sR3W.npages, np, sizeof np);
     sR3W.opt = sl->opt;
-    sR3W.scale = sScale, sR3W.out = sOut, sR3W.aa = sAA;
+    sR3W.scale = sScale, sR3W.out = sOut, sR3W.aa = sAA, sR3W.fill = fill;
     if (++sR3W.next == 0) sR3W.next = 1;
     sR3W.id = sR3W.next;
     sR3W.have = 1;
@@ -854,6 +872,7 @@ static void Stage1(Slot *sl) {
     return;
   }
   vc_reset_work(s);
+  vcore_set_wide_clip(s, sl->wideE); /* widescreen: the x clip planes as wide as the 3D layer (docs/widescreen.md) */
   sl->uses3d = (vc_eng32(s, VC_ENG_A, VC_REG_DISPCNT) & 8) != 0;
   sl->prepared = 0;
   if (sl->ipN > 0 && sl->uses3d) {
@@ -866,6 +885,7 @@ static void Stage1(Slot *sl) {
   if (sl->geo) { /* the spans with the geometry, on this thread: the GL half then only uploads them */
     if (sl->prep != NULL && gpu_prep_scale(sl->prep) != sScale) gpu_prep_destroy(sl->prep), sl->prep = NULL;
     if (sl->prep == NULL) sl->prep = gpu_prep_create(sScale);
+    if (sl->prep != NULL) gpu_prep_set_wide(sl->prep, sl->wideE);
     if (sl->prep != NULL) gpu_prep_set_options(sl->prep, &sl->opt), gpu_prepare(sl->prep, s), sl->prepared = 1;
   }
   long long t2 = t0 != 0 ? NowNs() : 0;
@@ -912,12 +932,14 @@ static void PerfReport1(const Slot *sl) {
 /* the title snapshot (port/src/title_fork.c), before its fork: the worker running the last frame's stage 1 joined (it is not in
  * the child, which would wait for it in its next frame), as the next call would join it; that frame's GL half stays to run.
  * The task pool itself starts empty in the child (bwport_vcore_forked: vcore_task_forked) */
+static void SpanCheckFork(void);
 void bwport_gpu_fork_prepare(void) {
   if (sInflight) {
     vcore_task_join(&sThread);
     sInflight = 0;
     PerfReport1(&sSlot[sCur ^ 1]);
   }
+  SpanCheckFork();
 }
 
 static void *Worker(void *arg) {
@@ -1041,14 +1063,42 @@ static GLuint MakeTex(int w, int h) {
   return t;
 }
 
+/* widescreen: a 1x picture (vcore's 256 x 384) in the middle of a (256 + 2 sWideE) x 384 one with black sides (*w), so the
+ * frames vcore draws (captures at 1x, GL errors) keep the wide layout; off: rgba itself */
+static const uint8_t *Pad1x(const uint8_t *rgba, int *w) {
+  static uint8_t *buf;
+  static int bw;
+  const int E = sWideE, W = VC_W + 2 * E;
+  *w = VC_W;
+  if (E <= 0) return rgba;
+  if (bw != W) {
+    free(buf);
+    buf = malloc((size_t)W * VC_H * 2 * 4);
+    bw = buf != NULL ? W : 0;
+    if (buf == NULL) return rgba;
+  }
+  for (int y = 0; y < VC_H * 2; y++) {
+    uint8_t *d = buf + (size_t)y * W * 4;
+    for (int x = 0; x < E; x++) {
+      uint8_t *l = d + (size_t)x * 4, *r = d + (size_t)(W - 1 - x) * 4;
+      l[0] = l[1] = l[2] = r[0] = r[1] = r[2] = 0, l[3] = r[3] = 255;
+    }
+    memcpy(d + (size_t)E * 4, rgba + (size_t)y * VC_W * 4, VC_W * 4);
+  }
+  *w = W;
+  return buf;
+}
+
 static void Upload1x(const uint8_t *rgba) {
-  if (sTex1 == 0) sTex1 = MakeTex(VC_W, VC_H * 2);
+  int w;
+  const uint8_t *px = Pad1x(rgba, &w);
+  if (sTex1 == 0) sTex1 = MakeTex(VC_W + 2 * sWideE, VC_H * 2); /* (ReleaseAll deletes it at a Setup: sWideE's width) */
   BGL(ActiveTexture)(GL_TEXTURE0);
   BGL(BindTexture)(GL_TEXTURE_2D, sTex1);
   BGL(PixelStorei)(GL_UNPACK_ALIGNMENT, 4);
-  BGL(TexSubImage2D)(GL_TEXTURE_2D, 0, 0, 0, VC_W, VC_H * 2, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
+  BGL(TexSubImage2D)(GL_TEXTURE_2D, 0, 0, 0, w, VC_H * 2, GL_RGBA, GL_UNSIGNED_BYTE, px);
   sPic.tex = sTex1;
-  sPic.w = VC_W;
+  sPic.w = w;
   sPic.h = VC_H * 2;
 }
 
@@ -1060,7 +1110,7 @@ typedef struct Half {
   void (*restore)(const GLSave *g);
   void (*drain)(void);                            /* errors of the program's other users of the API, before ours */
   double (*finish)(void);                         /* timing mode: what was sent is done; its GPU ms, or -1 (not known) */
-  G07 *(*c_create)(int scale, char *err, size_t errlen);
+  G07 *(*c_create)(int scale, int e, char *err, size_t errlen); /* (e: widescreen's sides) */
   unsigned (*picture)(unsigned tex);              /* pass C's output tex as libntr's name for it, the frame's work sent */
   void (*upload1x)(const uint8_t *rgba);          /* a 1x picture from the CPU (vcore's), into sPic */
   void (*frame)(void);                            /* once a GpuFrame: the per-pass GPU readout */
@@ -1093,7 +1143,7 @@ static double GlFinish(void) {
 }
 static unsigned GlPicture(unsigned tex) { return tex; }
 static int GlOom(void) { return BGL(GetError)() == GL_OUT_OF_MEMORY; }
-static const Half kGL = {GPU_API_GL, SaveGL, RestoreGL, DrainGLErrors, GlFinish, g07_create, GlPicture, Upload1x, TqFrame,
+static const Half kGL = {GPU_API_GL, SaveGL, RestoreGL, DrainGLErrors, GlFinish, g07_create_wide, GlPicture, Upload1x, TqFrame,
                          TqRelease, GlOom, GlInfo};
 
 #ifdef BR_METAL
@@ -1106,9 +1156,11 @@ static unsigned MtlPicture(unsigned tex) {
   return tex != 0 ? BR_MTL_BASE + tex : 0;
 }
 static void MtlUpload1x(const uint8_t *rgba) {
-  br_mtl_upload(rgba, VC_W, VC_H * 2);
+  int w;
+  const uint8_t *px = Pad1x(rgba, &w);
+  br_mtl_upload(px, w, VC_H * 2);
   sPic.tex = BR_MTL_UPLOADED;
-  sPic.w = VC_W;
+  sPic.w = w;
   sPic.h = VC_H * 2;
 }
 static void MtlHook(int pass, int begin) {
@@ -1138,7 +1190,7 @@ static void MtlRelease(void) {
 }
 static int MtlOom(void) { return 0; }
 static void MtlInfo(void) { Log("bwport: Renderer=gpu: Metal on %s (the Metal present's device and queue)\n", br_mtl_device_name()); }
-static const Half kMetal = {GPU_API_METAL, MtlSave, MtlRestore, MtlNothing, br_mtl_finish, g07_create_metal, MtlPicture,
+static const Half kMetal = {GPU_API_METAL, MtlSave, MtlRestore, MtlNothing, br_mtl_finish, g07_create_metal_wide, MtlPicture,
                             MtlUpload1x, MtlFrame, MtlRelease, MtlOom, MtlInfo};
 #endif
 static const Half *sHalf = &kGL;
@@ -1197,7 +1249,7 @@ static int R3Hit(unsigned id) { return sR3 == 1 && id != 0 && id == sR3Layer && 
 static void R3Read(uint8_t *buf) { /* the 3D layer's bytes (Metal: as they are; GL: gpu_read_3d's words) */
 #ifdef BR_METAL
   if (sHalf == &kMetal) {
-    gpu_mtl_read_rgba(gpu_mtl_texture(gpu_3d_tex(sCore)), VC_W * sOut, VC_H * sOut, buf);
+    gpu_mtl_read_rgba(gpu_mtl_texture(gpu_3d_tex(sCore)), (VC_W + 2 * sWideE) * sOut, VC_H * sOut, buf);
     return;
   }
 #endif
@@ -1233,7 +1285,7 @@ static void R3Drawn(unsigned id, int rc) {
     return;
   }
   if (sR3 == 2) {
-    size_t n = (size_t)VC_W * VC_H * sOut * sOut * 4;
+    size_t n = (size_t)(VC_W + 2 * sWideE) * VC_H * sOut * sOut * 4;
     if (n > sR3RefN) {
       free(sR3Ref), free(sR3Tmp);
       sR3Ref = calloc(1, n), sR3Tmp = calloc(1, n);
@@ -1278,10 +1330,12 @@ static void C7Report(void) {
   Log("bwport: Renderer=gpu: pass C drew one screen in %llu of %llu composes, none in %llu%s\n", n[1], n[0], n[2], chk);
 }
 
+static int sL3Drew; /* Layer3D drew the slot's prep this call (pass S's self-check, SpanCheckGrab) */
 static unsigned Layer3D(Slot *sl, int *sc) {
   VCoreState *s = sl->s;
   sHalf->drain(); /* libntr's own, not ours */
   int rc;
+  sL3Drew = 0;
   /* the textures: uploaded by this frame's in-between pictures already, if it had any */
   if (sl->prepared && gpu_prep_scale(sl->prep) == sScale) {
     if (R3Reuse(sl->id3d, 0)) { /* the 3D layer is this picture's already */
@@ -1290,6 +1344,7 @@ static unsigned Layer3D(Slot *sl, int *sc) {
     }
     rc = RenderTc(sl, sl->prep, 0);
     R3Drawn(sl->id3d, rc);
+    sL3Drew = rc == 0;
   } else { /* no records yet (the first frame, a scale change): spans here */
     gpu_use_texdata(sCore, sl->tdOk ? sl->td : NULL);
     gpu_use_tcframe(sCore, sTc, sl->tcOk ? sl->tc : NULL); /* (always: the core runs no cache of its own then) */
@@ -1302,6 +1357,10 @@ static unsigned Layer3D(Slot *sl, int *sc) {
   }
   if (++sErrors == 1 || sErrors == 3) Log("bwport: Renderer=gpu: GL error 0x%x in a frame; vcore draws its 3D\n", -rc);
   if (sErrors >= 3) sDead = 1, sDeadTicks = 0, SIM_RendererFailed("GL errors in 3 frames in a row");
+  if (sWideE > 0) { /* widescreen: vcore's 1x 3D layer has no sides; the frame is drawn without its 3D */
+    *sc = sOut;
+    return 0;
+  }
   vc_3d_frame(s); /* vcore's CPU 3D into s->f3d.out */
   *sc = 1;
   return g07_upload_3d(sC7, (const uint32_t *)s->f3d.out, 1);
@@ -1412,11 +1471,141 @@ static const uint8_t *CheckPicture(Slot *sl) {
   return sl->rgba;
 }
 
-/* pass S's self-check (docs/gpu-cost.md P1): three frames of each core also build their span records on the CPU and compare
- * them with the GPU's, field by field (gpu_spans_check: the first differences and the counts go to the log). A core whose GPU
- * records differ in an integer field builds them on the CPU from then on (a test iPhone drew the 3D in pieces with pass S
- * while the Mac, llvmpipe and the Simulator drew it right). */
+/* pass S's self-check (docs/gpu-cost.md P1): three frames of each core (its 30th, 300th and 1800th drawn with 3D) also have their
+ * span records built on the CPU and compared with the GPU's, field by field (the counts and the first differences go to the log).
+ * A core whose GPU records differ in an integer field builds them on the CPU from then on (a test iPhone drew the 3D in pieces
+ * with pass S while the Mac, llvmpipe and the Simulator drew it right). The frame checked is drawn as any other: its records are
+ * copied off the GPU on the way (gpu_spans_grab, no wait) and its state copied; once the copy is there a task thread builds the
+ * CPU's records and compares them (SpanCheckTask). Done here as one step it took a 21-48 ms render call (M2, Black 2 at the
+ * phone's settings: the CPU's records 10 ms, waiting for the GPU 6, the compare 4): a 25-33 ms jump and 1-5 dropped presents at
+ * the 300th and 1800th 3D frame of each launch. A check that finds a difference, or whose copy failed (a command buffer's error,
+ * a GL error: a GPU whose pass S faults), is run again the old way on the next frame (SpanCheckNow: gpu_spans_check draws it
+ * once more, each way of making the records in turn until one is right), which decides.
+ * Apple: the task runs at a utility QoS, below the game's threads (pool threads inherit the render thread's QoS; the test
+ * phone has two performance cores for the game thread, the stage-1 worker and the render thread, and the task's 17 ms of
+ * work on the Mac may be 3 times that there); elsewhere at its thread's priority (vcore's tasks have no priority of their own).
+ * BWPORT_GPU_SPANCHECK=sync: every check the old way; =failcopy (a test): every copy taken as failed; =keepqos: the task at
+ * its thread's QoS, as before. */
 static int sSpanChecks, sSpanFrames;
+static struct {
+  int st;           /* 0 none, 1 armed (the next frame whose 3D is drawn with pass S is checked), 2 its records on their way,
+                     * 3 the task compares, 4 the task done (joined) */
+  int age;          /* render calls since the copy began */
+  int sync;         /* BWPORT_GPU_SPANCHECK: 1 sync, 2 failcopy, 3 keepqos (-1: not read yet) */
+  VCoreState *s;    /* what the CPU's builder reads of the frame's state as it was drawn (gpu_spans_state), NULL: the copy failed */
+  GpuOptions opt;
+  int scale, n, result;
+  uint32_t *rec;    /* the GPU's records */
+  volatile int fin; /* the task is done (vcore_task_done says nothing of a thread of its own) */
+  double t0, t1, t2; /* ms: the copy begun, the task's start and end */
+  VCTask task;
+} sChk = {.sync = -1};
+static double MonoMs(void) {
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  return t.tv_sec * 1e3 + t.tv_nsec / 1e6;
+}
+/* arg: non-NULL on a task thread (NULL: run in the render call, at its QoS) */
+static void *SpanCheckTask(void *arg) {
+#if defined(__APPLE__)
+  qos_class_t q = QOS_CLASS_UNSPECIFIED;
+  int rel = 0, low = arg != NULL && sChk.sync != 3 && pthread_get_qos_class_np(pthread_self(), &q, &rel) == 0 &&
+                     q > QOS_CLASS_UTILITY && pthread_set_qos_class_self_np(QOS_CLASS_UTILITY, 0) == 0;
+#else
+  (void)arg;
+#endif
+  sChk.t1 = MonoMs();
+  sChk.result = gpu_spans_check_cpu(sChk.s, &sChk.opt, sChk.scale, sChk.rec, sChk.n, stderr);
+  sChk.t2 = MonoMs();
+#if defined(__APPLE__)
+  if (low) pthread_set_qos_class_self_np(q, rel); /* (a pool thread: its next task at its own QoS) */
+#endif
+  __atomic_store_n(&sChk.fin, 1, __ATOMIC_RELEASE);
+  return NULL;
+}
+static void SpanCheckFree(void) {
+  free(sChk.rec), sChk.rec = NULL;
+  free(sChk.s), sChk.s = NULL;
+}
+/* before a fork: no task running (its verdict stays for the next render call) */
+static void SpanCheckFork(void) {
+  if (sChk.st == 3) vcore_task_join(&sChk.task), sChk.st = 4;
+}
+/* a new core (its copy gone with the old one) */
+static void SpanCheckDrop(void) {
+  if (sChk.st == 3) vcore_task_join(&sChk.task);
+  SpanCheckFree();
+  sChk.st = 0;
+}
+/* the old way, on this frame before its 3D layer (its records drawn once more on the way: Layer3D draws it again) */
+static void SpanCheckNow(Slot *sl) {
+  int n = gpu_spans_check(sCore, sl->s, stderr);
+  sR3Layer = 0;
+  if (n > 0) {
+    Log("bwport: Renderer=gpu: pass S's records are wrong on this GPU (%d integer fields differ): the CPU builds them from now on\n", n);
+    gpu_pass_s_off(sCore);
+    sSpanChecks = 3;
+  }
+  sHalf->drain();
+}
+/* before a frame's 3D layer: the next check armed at its frame; the copy there: the task started; the task done: its verdict */
+static void SpanCheckStep(Slot *sl) {
+  if (sChk.sync < 0) {
+    const char *e = getenv("BWPORT_GPU_SPANCHECK");
+    sChk.sync = e == NULL ? 0 : strcmp(e, "sync") == 0 ? 1 : strcmp(e, "failcopy") == 0 ? 2 : strcmp(e, "keepqos") == 0 ? 3 : 0;
+    if (sChk.sync == 1) Log("bwport: Renderer=gpu: BWPORT_GPU_SPANCHECK=sync: pass S's self-check on its frame, waited for\n");
+    if (sChk.sync == 2) Log("bwport: Renderer=gpu: BWPORT_GPU_SPANCHECK=failcopy: every copy for pass S's self-check taken as failed\n");
+    if (sChk.sync == 3) Log("bwport: Renderer=gpu: BWPORT_GPU_SPANCHECK=keepqos: pass S's self-check at its thread's QoS\n");
+  }
+  if (sChk.st == 0 && sSpanChecks < 3 && ++sSpanFrames >= (sSpanChecks == 0 ? 30 : sSpanChecks == 1 ? 300 : 1800)) {
+    sSpanChecks++;
+    Log("bwport: Renderer=gpu: pass S self-check %d (frame %d)%s\n", sSpanChecks, sSpanFrames, sChk.sync == 1 ? ":" : ", in the background");
+    if (sChk.sync == 1) SpanCheckNow(sl);
+    else sChk.st = 1;
+    return;
+  }
+  if (sChk.st == 2) {
+    int n = -1;
+    uint32_t *rec = NULL;
+    if (sChk.s != NULL) {
+      n = 0;
+      if (sHalf->api == GPU_API_METAL || ++sChk.age >= 2) rec = gpu_spans_grabbed(sCore, &n); /* (GL maps it: later) */
+      if (rec == NULL && n == 0) return;
+      if (sChk.sync == 2) free(rec), rec = NULL;
+    }
+    if (rec == NULL) { /* (a fault in the frame's passes fails its command buffer: what the records were is not known) */
+      Log("bwport: Renderer=gpu: pass S self-check %d: the copy of the GPU's records failed; this frame checked the old way\n", sSpanChecks);
+      SpanCheckFree();
+      sChk.st = 0;
+      SpanCheckNow(sl);
+      return;
+    }
+    sChk.rec = rec, sChk.n = n, sChk.fin = 0;
+    sChk.st = 3;
+    if (!vcore_task_start(&sChk.task, SpanCheckTask, &sChk)) SpanCheckTask(NULL), sChk.st = 4;
+    return;
+  }
+  if (!(sChk.st == 3 && __atomic_load_n(&sChk.fin, __ATOMIC_ACQUIRE)) && sChk.st != 4) return;
+  if (sChk.st == 3) vcore_task_join(&sChk.task);
+  SpanCheckFree();
+  sChk.st = 0;
+  Log("bwport: Renderer=gpu: pass S self-check %d: the records %s (its verdict %.0f ms after its frame, the task %.1f ms)\n",
+      sSpanChecks, sChk.result == 0 ? "agree" : "differ; this frame checked the old way", MonoMs() - sChk.t0, sChk.t2 - sChk.t1);
+  if (sChk.result == 0) return;
+  SpanCheckNow(sl);
+}
+/* after it: an armed check takes this frame if its 3D was drawn with pass S (the copy begun or failed), with what the CPU's
+ * builder reads of its state (the slot's state is gathered into again on the next call) */
+static void SpanCheckGrab(Slot *sl) {
+  int r = sChk.st == 1 && sL3Drew ? gpu_spans_grab(sCore) : 0;
+  if (r == 0) return;
+  sChk.s = r > 0 ? gpu_spans_state(sl->s) : NULL; /* (NULL: SpanCheckStep checks the next frame the old way) */
+  sChk.opt = sl->opt;
+  sChk.scale = gpu_prep_scale(sl->prep);
+  sChk.age = 0;
+  sChk.t0 = MonoMs();
+  sChk.st = 2;
+}
 
 /* the rows of bank's texture that hold what sl's frame gathered (bit r: bank row r) */
 static int CapRows(const Slot *sl, int bank, uint32_t rows[8]) {
@@ -1475,7 +1664,7 @@ static void CapHiStage2(Slot *sl, unsigned t3, int sc) {
   unsigned texA = 0;
   if (sl->capHi) texA = g07_compose_capsrc(sC7, s, sl->pack, t3, sc, sc == sOut ? gpu_smaa_weights(sCore) : 0);
   uint32_t rows[8];
-  if (show && CapRows(sl, bankD, rows)) {
+  if (show && sWideE == 0 && CapRows(sl, bankD, rows)) { /* (widescreen: pass C's 1x picture of the bank stays, in the middle) */
     g07cap_show(sCap, g07_frame_tex(sC7), (vc_io16(s, VC_REG_POWCNT1) >> 15) & 1, bankD, vc_eng16(s, VC_ENG_A, VC_REG_MASTER_BRIGHT),
                 rows);
     g07_forget(sC7); /* (pass C's output drawn into) */
@@ -1515,19 +1704,8 @@ static void Stage2Run(Slot *sl) {
   if (pass) sHalf->finish(); /* (the last frame's present and UI out of this frame's uploads) */
   int sc = 1;
   unsigned t3 = 0;
-  if (sl->uses3d && sl->geo && sSpanChecks < 3 && ++sSpanFrames == (sSpanChecks == 0 ? 30 : sSpanChecks == 1 ? 300 : 1800)) {
-    sSpanChecks++;
-    Log("bwport: Renderer=gpu: pass S self-check %d (frame %d):\n", sSpanChecks, sSpanFrames);
-    int n = gpu_spans_check(sCore, s, stderr); /* (draws the frame once more on the way; Layer3D draws it again below) */
-    sR3Layer = 0;
-    if (n > 0) {
-      Log("bwport: Renderer=gpu: pass S's records are wrong on this GPU (%d integer fields differ): the CPU builds them from now on\n", n);
-      gpu_pass_s_off(sCore);
-      sSpanChecks = 3;
-    }
-    sHalf->drain();
-  }
-  if (sl->uses3d && sl->geo) t3 = Layer3D(sl, &sc);
+  if (sl->uses3d && sl->geo) SpanCheckStep(sl);
+  if (sl->uses3d && sl->geo) t3 = Layer3D(sl, &sc), SpanCheckGrab(sl);
   long long tq1 = tq0 != 0 ? NowNs() : 0;
   long long tc0 = pass ? NowNs() : 0;
   if (sDead) { /* three GL errors: this frame is vcore's too */
@@ -1536,6 +1714,7 @@ static void Stage2Run(Slot *sl) {
     return;
   }
   g07_set_3d_id(sC7, t3 != 0 && sc == sOut ? sR3Layer : 0);
+  g07_set_fill(sC7, t3 != 0 && t3 == gpu_3d_tex(sCore) ? gpu_fill_tex(sCore) : 0); /* widescreen's fill: the core's layer only */
   CapBgSet(sl);
   int rc = g07_compose_packed(sC7, s, sl->pack, t3, sc, sc == sOut ? gpu_smaa_weights(sCore) : 0);
   C7Report();
@@ -1569,12 +1748,12 @@ static void Stage2Run(Slot *sl) {
   }
   if (sOut > 1) CapHiStage2(sl, t3, sc);
   sPic.tex = sHalf->picture(g07_frame_tex(sC7));
-  sPic.w = VC_W * sOut;
+  sPic.w = (VC_W + 2 * sWideE) * sOut;
   sPic.h = VC_H * 2 * sOut;
   SIM_InterpShows(sl->ipN > 0 ? sl->ipGame[sl->ipN] : sl->gameNs);
   if (bwport_diagrec_state == 2) bwport_diagrec_shows(sl->drId, sl->ipN, sl->id3d, sDrR3), sDrR3 = 0;
   ShotMaybe(sl->fno, NULL);
-  if (sCheckDir != NULL) {
+  if (sCheckDir != NULL && sWideE == 0) { /* (the check's vcore picture is the DS's 256 wide) */
     const uint8_t *pic = CheckPicture(sl);
     if (pic != NULL) CheckFrame(sl, pic);
   }
@@ -1654,10 +1833,10 @@ static unsigned InterpTexture(int slot, int *w, int *h, long long waitNs) {
     R3Drawn(m->id3d, rc);
     ok3 = rc == 0;
   }
-  if (ok3) g07_set_3d_id(sC7, sR3Layer), CapBgSet(sl);
+  if (ok3) g07_set_3d_id(sC7, sR3Layer), g07_set_fill(sC7, gpu_fill_tex(sCore)), CapBgSet(sl);
   if (ok3 && g07_compose_packed(sC7, sl->s, sl->pack, gpu_3d_tex(sCore), sOut, gpu_smaa_weights(sCore)) == 0) {
     tex = sHalf->picture(g07_frame_tex(sC7));
-    *w = VC_W * sOut;
+    *w = (VC_W + 2 * sWideE) * sOut;
     *h = VC_H * 2 * sOut;
     C7Report();
     sPic.tex = tex; /* the picture a skipped frame shows again */
@@ -1792,18 +1971,20 @@ static void BridgeGLLost(void) {
   sDeadTicks = 0;
 }
 
-static int Setup(int out, int aa) {
+static int Setup(int out, int aa, int e) {
   char err[2048];
   sSpanChecks = sSpanFrames = 0;
+  SpanCheckDrop();
   int scale = out * (aa == 2 ? 2 : 1);
   ReleaseAll();
-  sCore = gpu_create(GetProc, sHalf->api, out, aa, err, sizeof err);
+  sWideE = e;
+  sCore = gpu_create_wide(GetProc, sHalf->api, out, aa, e, err, sizeof err);
   if (sCore == NULL) {
     Log("bwport: Renderer=gpu: %s; vcore draws\n", err);
     SIM_RendererFailed(err);
     return -1;
   }
-  sC7 = sHalf->c_create(out, err, sizeof err);
+  sC7 = sHalf->c_create(out, e, err, sizeof err);
   if (sC7 == NULL) {
     Log("bwport: Renderer=gpu: pass C: %s; vcore draws\n", err);
     SIM_RendererFailed(err);
@@ -1911,8 +2092,10 @@ static unsigned GpuFrame(int *w, int *h) {
   if (SIM_AntialiasWanted() == 3) aa = GPU_AA_SMAA; /* libntr-ios-smaa.patch: one sample, SMAA at N > 1 (port/gpu g08_smaa.c) */
   int edgeaa = SIM_AntialiasWanted() == 4; /* Smooth edges: one sample, pass P draws the outline with its coverage at N > 1 */
   SIM_RendererAAUsed(aa == GPU_AA_SMAA && scale == 1 ? 1 : edgeaa ? (scale > 1 ? 4 : 1) : aa);
-  if (sCore == NULL || scale != sOut || aa != sAA) {
-    if (Setup(scale, aa) != 0) { /* not again until the setting changes (a retry every 5 s compiled the shaders, made the
+  int wideE = (SIM_WideTopWidth() - VC_W) / 2; /* widescreen (docs/widescreen.md): 0 off */
+  wideE = wideE < 0 ? 0 : wideE > GPU_WIDE_MAX ? GPU_WIDE_MAX : wideE;
+  if (sCore == NULL || scale != sOut || aa != sAA || wideE != sWideE) {
+    if (Setup(scale, aa, wideE) != 0) { /* not again until the setting changes (a retry every 5 s compiled the shaders, made the
                                   * targets, failed the same way and flipped the picture between the renderers) */
       sFatal = 1;
       sHalf->restore(&gs);
@@ -1929,7 +2112,8 @@ static unsigned GpuFrame(int *w, int *h) {
   sl->opt.aalite = aa == 2 && SIM_AntialiasLite(); /* 4 samples (lite): the DS's own antialiasing left out under the samples */
   sl->opt.exp = SIM_PerfExperiments() & GPU_EXP_ALL; /* PerfExperiments: Exact's pass R cuts' switches (the same picture) */
   sFastWant = SIM_GLRendererOption(4);
-  sl->opt.fast = sFastWant && sFastOk > 0;
+  sl->opt.fast = sFastWant && sFastOk > 0 && sWideE == 0; /* (widescreen: the fast renderer has no wide form, exact draws) */
+  sl->wideE = sWideE;
   if (!sTcEnvRead) {
     gpu_options_from_env(&sTcEnv), sTcEnvRead = 1; /* (ini keys: job J8) */
     const char *ab = getenv("BWPORT_GPU_TCAB");
@@ -1956,6 +2140,7 @@ static unsigned GpuFrame(int *w, int *h) {
     if (sC7 != NULL) g07_set_up2d(sC7, sl->opt.up2d);
   }
   if (sC7 != NULL) g07_set_hiprec(sC7, sl->opt.color);
+  if (sC7 != NULL) g07_set_sidebg(sC7, SIM_WideSideBg());
   if (sl->opt.texcache && sHalf->api != GPU_API_METAL) { /* (Metal: no layers yet, job J7) */
     if (sTc == NULL) sTc = gpu_texcache_create(&sl->opt);
     if (sl->tc == NULL) sl->tc = gpu_tcframe_create();

@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "sprite_system.h"
+
 struct CommPlayer;
 
 struct CommPlayerSent;
@@ -87,7 +89,7 @@ struct CommPlayerSys {
     u8 unk90;
 };
 
-u32 ov96_021EEC0C(FldCommActSys *sys, s16 a1, s32 a2, s16 a3, u32 *a4, u32 *a5);
+void ov96_021EEC0C(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4, s32 arg5);
 
 typedef struct FldCommActEntry FldCommActEntry;
 
@@ -138,8 +140,8 @@ struct GameSystem {
     u8 unk37_0 : 1;
 };
 
-u32 ov96_021EEBF8(FldCommActSys *sys, s16 a1, s32 a2, s16 a3, u32 *a4, u32 *a5);
+void ov96_021EEBF8(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4, s32 arg5);
 
-u32 ov96_021EEBF8(FldCommActSys *sys, s16 a1, s32 a2, s16 a3, u32 *a4, u32 *a5) {
-    return ov96_021EEC0C(sys, a1, a2, a3, a4, a5);
+void ov96_021EEBF8(ManagedSprite *arg0, void *arg1, u32 arg2, void *arg3, enum HeapID arg4, s32 arg5) {
+    ov96_021EEC0C(arg0, arg1, arg2, arg3, arg4, arg5);
 }

@@ -52,4 +52,14 @@ typedef struct FrontierPokemon {
     u16 nickname[10 + 1];
 } FrontierPokemon;
 
+// Battle Frontier base Pokemon record as stored in the NARC (16 bytes).
+typedef struct FrontierPokemonBase {
+    u16 species;
+    u16 moves[4];
+    u8 evFlags;
+    u8 nature;
+    u16 item;
+    u16 form;
+} FrontierPokemonBase;
+
 #endif // POKEHEARTGOLD_FRONTIER_POKEMON_H

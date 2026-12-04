@@ -3,18 +3,9 @@
 #include "error_handling.h"
 #include "constants/heap.h"
 #include "save.h"
+#include "friend_group.h"
+#include "record_mixed_rng.h"
 
-typedef u16 charcode_t;
-
-typedef struct RecordMixedRNG {
-    charcode_t groupName[7 + 1];
-    charcode_t playerName[7 + 1];
-    u8 gender;
-    u8 language;
-    u16 dummy;
-    u32 seed;
-    u32 rand;
-} RecordMixedRNG;
 
 void ov73_021E7964(RecordMixedRNG *param0, const RecordMixedRNG *param1);
 
@@ -53,13 +44,11 @@ void ov73_021E79A8(RecordMixedRNG *param0, int param1) {
     v1->playerName[0] = 0xffff;
 }
 
-BOOL sub_0202C8C4(const RecordMixedRNG *entry);
 
-BOOL sub_0202C8E4(const RecordMixedRNG *entry1, const RecordMixedRNG *entry2);
 
-void ov73_021E79F4(int param0, int param1, RecordMixedRNG *param2, const void **param3);
+void ov73_021E79F4(int param0, int param1, SAV_FRIEND_GRP *param2, const void **param3);
 
-void ov73_021E79F4(int param0, int param1, RecordMixedRNG *param2, const void **param3) {
+void ov73_021E79F4(int param0, int param1, SAV_FRIEND_GRP *param2, const void **param3) {
     int v0, v1;
     RecordMixedRNG *v2;
 
@@ -78,17 +67,17 @@ void ov73_021E79F4(int param0, int param1, RecordMixedRNG *param2, const void **
             continue;
         }
 
-        if (sub_0202C8E4(v2, &param2[0])) {
+        if (sub_0202C8E4(v2, &param2->groups[RECORD_MIXED_RNG_PLAYER_ORIGINAL])) {
             continue;
         }
 
         for (v1 = 0; v1 < 4; v1++) {
-            if (sub_0202C8E4(v2, &param2[2 + v1])) {
-                ov73_021E79A8(param2, 2 + v1);
+            if (sub_0202C8E4(v2, &param2->groups[RECORD_MIXED_RNG_QUEUE_0 + v1])) {
+                ov73_021E79A8(param2->groups, RECORD_MIXED_RNG_QUEUE_0 + v1);
             }
         }
 
-        ov73_021E7964(param2, v2);
+        ov73_021E7964(param2->groups, v2);
     }
 }
 

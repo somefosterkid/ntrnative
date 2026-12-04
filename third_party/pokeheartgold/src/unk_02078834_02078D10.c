@@ -11,6 +11,8 @@
 #include "camera.h"
 #include "field_types_def.h"
 #include "heap.h"
+#include "overlay_44_02232E9C.h"
+#include "unk_02037C94.h"
 #include "list_menu.h"
 #include "map_matrix.h"
 #include "options.h"
@@ -632,26 +634,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 FS_EXTERN_OVERLAY(OVY_90);
-typedef struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
-} UnkStruct_0207E060;
-typedef struct {
-    UnkStruct_0207E060 unk_00;
-    UnkStruct_0207E060 unk_24[32];
-} UnkStruct_0207DFAC;
-void *sub_020398C8(void);
 
 void sub_02078D10(UnkStruct_ov115_02260440 *param0);
 BOOL sub_02078D24(int param0);
@@ -666,10 +648,10 @@ void sub_02078D10(UnkStruct_ov115_02260440 *param0) {
 BOOL sub_02078D24(int param0) {
     int v0;
     int v1;
-    UnkStruct_0207DFAC *v2 = sub_020398C8();
+    UnkStruct_ov44_0223197C *v2 = sub_020398C8();
 
-    v0 = v2->unk_00.unk_1B;
-    v1 = v2->unk_24[param0].unk_1B;
+    v0 = v2->unk0.unk1B;
+    v1 = v2->unk24[param0].unk1B;
 
     if ((v0 == 12) && (v1 == 5)) {
         return 1;

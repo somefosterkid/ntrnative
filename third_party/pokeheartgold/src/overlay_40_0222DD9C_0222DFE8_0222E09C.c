@@ -509,7 +509,6 @@ typedef struct StringTemplateArg {
 
 void MessageFormat_Delete(MessageFormat *template);
 
-void BufferCountryName(MessageFormat *template, u32 idx, u32 country);
 
 void BufferCityName(MessageFormat *template, u32 idx, u32 country, u32 city);
 

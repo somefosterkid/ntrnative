@@ -62,7 +62,7 @@ extern const u16 _020FE7AC[];
 
 s32 sub_0203BB50(u32 param_1);
 
-void GetFlyWarpData(s32 arg0, void *arg1);
+void GetFlyWarpData(s32 arg0, Location *arg1);
 
 BOOL sub_02067C30(TaskManager *taskManager) {
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
@@ -122,16 +122,16 @@ BOOL sub_02067C30(TaskManager *taskManager) {
         break;
     case 6:
         if (ov02_0224953C(env->unk14)) {
-            u8 warp[0x14];
+            Location warp;
             void *localFieldData;
             u16 mapId;
             ov02_02249548(env->unk14);
             localFieldData = Save_LocalFieldData_Get(fieldSystem->saveData);
             mapId = sub_0203BB50(env->unk08);
             ((mapId) ? (void)0 : GF_AssertFail());
-            GetFlyWarpData(mapId, warp);
+            GetFlyWarpData(mapId, &warp);
             GetSpecialSpawnWarpData(mapId, LocalFieldData_GetSpecialSpawnWarpPtr(localFieldData));
-            sub_02053908(taskManager, *(u32 *)(warp + 0), -1, *(u32 *)(warp + 8), *(u32 *)(warp + 0xc), 1);
+            sub_02053908(taskManager, warp.mapId, -1, warp.x, warp.y, 1);
             Heap_Free(env);
         }
         break;

@@ -16,7 +16,7 @@ earlier patches applied, `python3 tools/pokehg_cc.py`, then `python3 tools/pokeh
 - Not done: casts inside macros (poke_overlay.c's HW_DTCM bounds, trainer_ai.c's OFFSET_OF: an offset, harmless).
 
 diff --git a/src/application/capsule_menu/manager.c b/src/application/capsule_menu/manager.c
-index e2dd09ff3841..ea7ccc07015b 100644
+index e2dd09ff38..ea7ccc0701 100644
 --- a/src/application/capsule_menu/manager.c
 +++ b/src/application/capsule_menu/manager.c
 @@ -212,5 +212,5 @@ static BOOL CapsuleManager_SelectionActions(CapsuleAppManager *appMan) {
@@ -26,25 +26,3 @@ index e2dd09ff3841..ea7ccc07015b 100644
 +        uintptr_t result = TouchscreenListMenu_HandleInput(appMan->graphicsMan.touchScreenListMenu);
  
          switch (result) {
-diff --git a/src/overlay_112_021E5A68_021E5EEC_021E5EEC.c b/src/overlay_112_021E5A68_021E5EEC_021E5EEC.c
-index 0d08489ab224..da5245c27ce5 100644
---- a/src/overlay_112_021E5A68_021E5EEC_021E5EEC.c
-+++ b/src/overlay_112_021E5A68_021E5EEC_021E5EEC.c
-@@ -19,5 +19,5 @@ void ov112_021E5EEC(void) {
-     u8 temp_r6;
- 
--    temp_r4 = (u16) ((s32)ov112_021FFB24.unk28);
-+    temp_r4 = (u16) ((intptr_t)ov112_021FFB24.unk28);
-     var_r5 = ov112_021FFB24.unk30;
-     if ((u32)var_r5 > 0x80U) {
-diff --git a/src/overlay_112_021E5A68_021E6134.c b/src/overlay_112_021E5A68_021E6134.c
-index c22a049164b7..57f5a9847ff2 100644
---- a/src/overlay_112_021E5A68_021E6134.c
-+++ b/src/overlay_112_021E5A68_021E6134.c
-@@ -17,5 +17,5 @@ void ov112_021E6134(void) {
-         v2 = 0x80;
-     }
--    v1 = (u16) ((s32)ov112_021FFB24.unk20);
-+    v1 = (u16) ((intptr_t)ov112_021FFB24.unk20);
-     *(s8 *)(&v0) = (s8)((s32)v1 >> 8);
-     *(s8 *)((u8 *)(&v0) + 1) = (s8)v1;

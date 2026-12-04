@@ -12,4 +12,9 @@ typedef struct PokeathlonFieldEntry {
     s32 unk_1C;
 } PokeathlonFieldEntry;
 
+// Same 0x20 bytes viewed as 8 summed words (ov96_021E98F4, ov96_021E7D6C).
+typedef struct PokeathlonFieldWords {
+    s32 w[8];
+} PokeathlonFieldWords;
+
 #endif // POKEHEARTGOLD_OVERLAY_96_FIELD_ENTRY_H

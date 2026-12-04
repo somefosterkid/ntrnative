@@ -15,7 +15,6 @@ void ov112_021E594C(void);
 extern u8 _021FF500;
 
 
-extern void *ov112_021FFA18;
 
 void ov112_021E5964(void);
 

@@ -2,6 +2,7 @@
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "field/overlay_01_021FB878.h"
+#include "gf_gfx_loader.h"
 
 struct Field3dModel;
 
@@ -23,7 +24,7 @@ typedef struct {
     u32 unk_1A0[5];
 } UnkStruct_ov70_02261418;
 
-void *GfGfxLoader_LoadFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd);
+
 
 typedef struct {
     Field3dModel unk_00[18];

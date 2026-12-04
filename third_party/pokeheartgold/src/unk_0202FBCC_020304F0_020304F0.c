@@ -1324,7 +1324,10 @@ typedef struct FieldBattleDTO {
     u8 recordedChatter[4];
     SaveData *saveData;
     u32 recordingStopped;
-} FieldBattleDTO;
+    Pokemon *bugContestMon;
+    u8 unk1CC[4];
+    BOOL isFishing;
+} FieldBattleDTO; // the whole 0x1d4 of include/overlay_12_field_battle_dto.h: the caller's copy has the same layout
 
 Options *Save_PlayerData_GetOptionsAddr(SaveData *saveData);
 

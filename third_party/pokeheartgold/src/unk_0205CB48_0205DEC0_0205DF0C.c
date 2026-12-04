@@ -5,6 +5,7 @@
 #include "player_avatar.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "unk_02005D10.h"
+#include "gf_gfx_loader.h"
 
 struct LocalMapObject;
 
@@ -234,7 +235,7 @@ enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

@@ -34,8 +34,6 @@ struct ColoredArrow;
 
 struct FontSpecialCharsContext;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct ListMenuTemplate;
@@ -55,14 +53,6 @@ struct PaletteData;
 struct Party;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -266,8 +256,6 @@ enum SpriteResourceType {
 
 typedef struct StringTemplate StringTemplate;
 
-
-
 typedef struct BattleFrontierSave BattleFrontierSave;
 
 u8 ov84_0223EC88(u8 exitSlot, u8 slotID);
@@ -367,7 +355,6 @@ enum BattleCastleAppState {
     STATE_FADE_OUT
 };
 
-
 u8 PrintMessageAndCopyToVRAM(BattleCastleOpponentApp *app, int entryID, u8 font);
 
 void PrintPlayersAndPartnersCastlePoints(BattleCastleOpponentApp *app, Window *window);
@@ -384,11 +371,9 @@ void LoadMovesListBackground(BattleCastleOpponentApp *app, enum BgLayer bgLayer)
 
 void LoadSubScreenBackground(BattleCastleOpponentApp *app, enum BgLayer bgLayer);
 
-
 u8 PrintMessage(BattleCastleOpponentApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font, enum TextAlignment alignment);
 
 void PrintStaticMessage(BattleCastleOpponentApp *app, Window *window, int entryID, u16 xOffset, u16 yOffset, enum TextAlignment alignment);
-
 
 void ChangeState(BattleCastleOpponentApp *app, int *state, enum BattleCastleAppState newState);
 

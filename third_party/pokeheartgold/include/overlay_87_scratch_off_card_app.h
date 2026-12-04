@@ -28,7 +28,7 @@ struct PaletteData;
 struct SaveData;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct UnkStruct_020163E0;
 struct YesNoPrompt;

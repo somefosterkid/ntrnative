@@ -18,7 +18,6 @@ struct SavePageInfo;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov66_0223177C_t;
 
@@ -123,7 +122,6 @@ extern u32 ov45_0222AA84(const WiFiPlazaProfile *profile);
 
 extern u8 ov45_0222AAA8(const WiFiPlazaProfile *profile);
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 extern void ov45_0222D500(UnkStruct_ov66_02231428 *param0, const s64 *param1);
 

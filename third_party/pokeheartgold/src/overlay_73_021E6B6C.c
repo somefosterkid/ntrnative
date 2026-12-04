@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_73.h"
 #include "overlay_73_unk_struct_020961_e8_t.h"
 
 #include "constants/heap.h"
@@ -25,29 +26,7 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "save_palpad.h"
-
-typedef struct UnkStruct_ov73_021E6C20 {
-    u8 unk_0[0x8];
-    void *unk_8;
-    u8 unk_C[0x30C];
-    s32 unk_318;
-    u8 unk_31C[0x58];
-    u8 unk_374;
-} UnkStruct_ov73_021E6C20;
-
-typedef struct UnkStruct_ov73_021E6C50 {
-    u8 unk_0[0x8];
-    SaveData **unk_8;
-    s32 unk_C;
-    u8 unk_10[0x218];
-    Sprite *unk_228;
-    u8 unk_22C[0xF8];
-    s32 unk_324;
-    u8 unk_328[0x4C];
-    u8 unk_374;
-    u8 unk_375[0x469F];
-    s8 unk_4A14;
-} UnkStruct_ov73_021E6C50;
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
@@ -80,8 +59,6 @@ struct MessageBank {
 
     MessageBankEntry entries[];
 };
-
-typedef u32 TextColor;
 
 struct ListMenuCursor {
     TextColor color;
@@ -135,25 +112,19 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
 
 s32 ov73_021E6B6C(UnkStruct_020961E8 *param0, s32 param1);
 
 void ov73_021E63BC(Window *, String *, s32);
 void ov73_021E6B98(UnkStruct_020961E8 *arg0);
-s32 ov73_021E6BC8(void *arg0, s32 arg1);
-s32 ov73_021EA3D0(SaveData *, void *);
-s32 ov73_021E6BF8(void *arg0, s32 arg1);
+s32 ov73_021E6BC8(UnkStruct_020961E8 *arg0, s32 arg1);
+void ov73_021EA3D0(SaveData *saveData, const UnkStruct_ov59_021D30E0 *param1);
+s32 ov73_021E6BF8(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6C20(UnkStruct_ov73_021E6C20 *arg0, s32 arg1);
+s32 ov73_021E6C20(UnkStruct_020961E8 *arg0, s32 arg1);
 s32 ov73_021E670C(void *, s32);
 s32 ov73_021E756C(void *, s32, s32);
-s32 ov73_021E6C50(UnkStruct_ov73_021E6C50 *arg0, s32 arg1);
+s32 ov73_021E6C50(UnkStruct_020961E8 *arg0, s32 arg1);
 
 s32 ov73_021E6B6C(UnkStruct_020961E8 *param0, s32 param1) {
     if ((param0->unk_4ABB == 0) && (sub_02037030(0x73, NULL, 0) == 1)) {
@@ -169,43 +140,43 @@ void ov73_021E6B98(UnkStruct_020961E8 *arg0) {
     arg0->unk_0C.unk_00 = 1;
 }
 
-s32 ov73_021E6BC8(void *arg0, s32 arg1) {
+s32 ov73_021E6BC8(UnkStruct_020961E8 *arg0, s32 arg1) {
     if (sub_0203769C() == 0) {
         sub_02037454();
     }
-    if (*(s32 *)((u8 *)arg0 + 0x4A08) == sub_02037454()) {
-        *(s32 *)((u8 *)arg0 + 0x318) = 0x1A;
+    if (arg0->unk_4A98 == sub_02037454()) {
+        arg0->unk_3A8 = 0x1A;
     }
     return arg1;
 }
 
-s32 ov73_021E6BF8(void *arg0, s32 arg1) {
-    ov73_021EA3D0(*(void **)((u8 *)arg0 + 0x4A0C), arg0 + 0xF48);
-    *(s32 *)((u8 *)arg0 + 0x318) = 0x1B;
+s32 ov73_021E6BF8(UnkStruct_020961E8 *arg0, s32 arg1) {
+    ov73_021EA3D0(arg0->saveData, arg0->unk_FD8);
+    arg0->unk_3A8 = 0x1B;
     return arg1;
 }
 
-s32 ov73_021E6C20(UnkStruct_ov73_021E6C20 *arg0, s32 arg1) {
+s32 ov73_021E6C20(UnkStruct_020961E8 *arg0, s32 arg1) {
     gSystem.softResetDisabled = 1;
-    GameStats_AddScore(*(GameStats **)((u8 *)(arg0->unk_8) + 0xC), 0x13);
-    sub_02039EAC((void *)&arg0->unk_374);
-    arg0->unk_318 = 0x1C;
+    GameStats_AddScore(arg0->unk_08->gameStats, 0x13);
+    sub_02039EAC(&arg0->unk_404);
+    arg0->unk_3A8 = 0x1C;
     return arg1;
 }
 
-s32 ov73_021E6C50(UnkStruct_ov73_021E6C50 *arg0, s32 arg1) {
+s32 ov73_021E6C50(UnkStruct_020961E8 *arg0, s32 arg1) {
     if (sub_0203769C() == 0) {
         sub_02037454();
     }
-    if (sub_02039EB4(*arg0->unk_8, 2, (void *)&arg0->unk_374) != 0) {
+    if (sub_02039EB4(arg0->unk_08->saveData, 2, &arg0->unk_404) != 0) {
         StopSE(0x657U, 8);
         ov73_021E756C(arg0, 0xD, 0);
         ov73_021E670C(arg0, 0x1D);
-        Sprite_SetAnimCtrlSeq(arg0->unk_228, 0);
-        arg0->unk_C = 0;
-        arg0->unk_324 = 0;
+        Sprite_SetAnimCtrlSeq(arg0->unk_28C[0], 0);
+        arg0->unk_0C.unk_00 = 0;
+        arg0->unk_3B4 = 0;
         gSystem.softResetDisabled = 0;
-        arg0->unk_4A14 = 0;
+        arg0->unk_4AA4 = 0;
     }
     return arg1;
 }

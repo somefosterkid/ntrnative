@@ -13,8 +13,8 @@ s32 ov96_021EE324(PokeathlonCourseData *arg0) {
     u8 *sp10;
     Ov96App_021ED1D0 *temp_r0;
     u8 *temp_r0_2;
-    u8 *spC;
-    u8 *sp8;
+    PokeathlonTally *spC;
+    PokeathlonTally *sp8;
     u32 var_r2;
     s32 var_r4_2;
     s32 sp4;
@@ -39,7 +39,7 @@ s32 ov96_021EE324(PokeathlonCourseData *arg0) {
     sp4 = 0;
     if (temp_r1 == 0) {
         sp0 = 1;
-        *((u8 *)(((u8 *)spC) + 0x20)) = temp_r6;
+        spC->u8s[0x20] = temp_r6;
         var_r4 = ov96_021E8A20(sp10 + 0x50);
         var_r0 = ov96_021E8A20(sp10);
         var_r2 = 0x24;
@@ -66,21 +66,19 @@ s32 ov96_021EE324(PokeathlonCourseData *arg0) {
             } while (var_r4_2 < ((s32)PokeathlonCourse_GetParticipantCount(arg0)));
         }
         if (sp0 != 0) {
-            *((u8 *)(((u8 *)spC) + 0x21)) = (u8)((*((u8 *)(((u8 *)spC) + 0x21))) | 2);
+            spC->u8s[0x21] = (u8)(spC->u8s[0x21] | 2);
         }
-        temp_r1_3 = ((*((u8 *)(((u8 *)spC) + 0x21))) & (~1)) | (1 & ((u8)sp4));
-        *((u8 *)(((u8 *)spC) + 0x21)) = temp_r1_3;
-        spC += 0x21;
+        temp_r1_3 = (spC->u8s[0x21] & (~1)) | (1 & ((u8)sp4));
+        spC->u8s[0x21] = temp_r1_3;
     }
     temp_r0_4 = ov96_021E8A20(sp10);
     *((u8 *)temp_r0_4) = temp_r6;
     *((s8 *)(((u8 *)temp_r0_4) + 1)) = ov96_021EEA80(sp14->textBox);
     *((s8 *)(((u8 *)temp_r0_4) + 2)) = (s8)sp14->unk_B8;
-    if ((((u32)((*((u8 *)(((u8 *)sp8) + 0x21))) << 0x1F)) >> 0x1F) != 0) {
-        if (((u32)temp_r6) >= ((u32)(*((u8 *)(((u8 *)sp8) + 0x20))))) {
+    if ((((u32)(sp8->u8s[0x21] << 0x1F)) >> 0x1F) != 0) {
+        if (((u32)temp_r6) >= ((u32)sp8->u8s[0x20])) {
             return 1;
         }
     }
-    sp8 += 0x20;
     return 0;
 }

@@ -17,22 +17,6 @@ typedef struct MapPropArcData {
     u8 padding[8];
 } MapPropArcData; // size: 0x30
 
-struct MapProp {
-    int buildModel;
-    BOOL active;
-    BOOL culled;
-    BOOL overrideRotation;
-    Field3dRenderObj *render;
-    VecFx32 translation;
-    VecFx32 rotation;
-    VecFx32 scale;
-}; // size: 0x38
-
-struct MapPropManager {
-    MapProp mapProps[MAP_PROP_MAX];
-    Field3dRenderObjManager *field3dRenderObjMgr;
-}; // size: 0x704
-
 static void MapPropManager_Init(MapPropManager *mapPropManager, void *unkC0);
 static void MapProp_Init(MapProp *mapProp);
 static void DrawModelShapewise(const NNSG3dResMdl *mapPropManager, const VecFx32 *baseTrans, const MtxFx33 *prmBaseRot, const VecFx32 *baseScale, AreaDataManager_Sub8AC *a4, int a5);

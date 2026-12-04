@@ -1,4 +1,7 @@
 #include "global.h"
+#include "unk_02062108.h"
+#include "unk_0205C22C.h"
+#include "unk_0205C924.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 
@@ -67,8 +70,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -79,30 +80,10 @@ struct TrainerCase;
 struct PlayerProfile;
 struct UndergroundTopScreenContext_t;
 struct UnionRoomManager;
-struct UnkStruct_0205C22C_t;
-struct UnkStruct_0205C95C_t;
 struct UnkStruct_ov56_02256468_t;
 struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    u8 padding_0A[2];
-    u32 unk_0C;
-    OverworldAnimManager *unk_10;
-    OverworldAnimManager *unk_14;
-} UnkStruct_0205C680;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
 typedef u16 charcode_t;
-typedef struct PlayerProfile TrainerInfo;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -722,33 +703,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-struct UnkStruct_0205C22C_t {
-    UnionRoomManager *unionRoomMan;
-    SysTask *unk_04;
-    PlayerAvatar *playerAvatar;
-    UnkStruct_0205C680 unk_0C[50 + 1];
-    FieldSystem *fieldSystem;
-    SavePalPad *unk_474;
-    UnkStruct_0205C95C *unk_478;
-    int unk_47C;
-    int unk_480;
-};
-typedef struct {
-    String *unk_00;
-    String *unk_04;
-    String *unk_08;
-    u32 unk_0C;
-    int unk_10;
-    MailMessage unk_14;
-} UnkStruct_0205C924;
-struct UnkStruct_0205C95C_t {
-    UnkStruct_0205C924 unk_00[30];
-    int unk_348;
-    int unk_34C;
-};
 typedef struct JournalEntry JournalEntry;
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -873,14 +828,11 @@ enum MovementType {
     MOVEMENT_TYPE_067 = 67,
     MAX_MOVEMENT_TYPE = 68,
 };
-typedef struct LocalMapObject MapObject;
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj);
-BOOL MapObject_ClearHeldMovementIfActive(MapObject *mapObj);
 void sub_0205B0DC(UnkStruct_0205C680 *param0, int param1);
 static void sub_0205B118(UnkStruct_0205C680 *param0);
-void sub_0205B13C(UnkStruct_0205C680 *param0, MapObject *param1, int param2, int param3);
-void sub_0205B1E4(UnkStruct_0205C680 *param0, MapObject *param1);
-void sub_0205B218(UnkStruct_0205C680 *param0, MapObject *param1);
+void sub_0205B13C(UnkStruct_0205C680 *param0, LocalMapObject *param1, int param2, int param3);
+void sub_0205B1E4(UnkStruct_0205C680 *param0, LocalMapObject *param1);
+void sub_0205B218(UnkStruct_0205C680 *param0, LocalMapObject *param1);
 
 extern void sub_0205AEA0(UnkStruct_0205C680 param0[], int param1, int param2);
 void sub_0205AEA8(UnkStruct_0205C22C *param0, UnionRoomManager *param1, MapObjectManager *param2, SavePalPad *param3);
@@ -896,14 +848,14 @@ void sub_0205AEA8(UnkStruct_0205C22C *param0, UnionRoomManager *param1, MapObjec
     WMBssDesc *v0;
     int v1;
     UnkStruct_0203330C *v2;
-    TrainerInfo *v3;
+    PlayerProfile *v3;
 
     for (v1 = 0; v1 < 10; v1++) {
         v0 = sub_0205A1F4(param1, v1);
 
         if (v0 != 0L) {
             v2 = (UnkStruct_0203330C *)v0->gameInfo.userGameInfo;
-            v3 = (TrainerInfo *)v2->unk_10;
+            v3 = (PlayerProfile *)v2->unk_10;
         } else {
             v2 = 0L;
             v3 = 0L;
@@ -946,7 +898,7 @@ void sub_0205AEA8(UnkStruct_0205C22C *param0, UnionRoomManager *param1, MapObjec
 }
 
 void sub_0205AF78(UnkStruct_0205C22C *param0, MapObjectManager *param1) {
-    MapObject *v0;
+    LocalMapObject *v0;
     int v1, v2, v3;
 
     ((param0->playerAvatar != 0L) ? (void)0 : GF_AssertFail());

@@ -8,6 +8,7 @@
 #include "overlay_91_unk_struct_ov115_02261_adc.h"
 #include "msgdata.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "sprite.h"
 
 typedef enum HeapID HeapID;
 
@@ -31,7 +32,6 @@ struct StringTemplateArgHeader;
 
 Sprite *Sprite_CreateAffine(const SpriteTemplate *template);
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -81,11 +81,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct {
-    BOOL unk_00;
-    Sprite *unk_04;
-} UnkStruct_ov115_02264BA0;
 
 void ov91_02260C48(UnkStruct_ov115_02261ADC *param0, UnkStruct_ov115_02264BA0 *param1, u32 param2, u32 param3);
 

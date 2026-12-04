@@ -14,6 +14,7 @@
 #include "overlay_07_ball_rotation.h"
 #include "overlay_74_main_menu_util.h"
 #include "battle/battle_message_structs.h"
+#include "overlay_12_battle_controller_opponent.h"
 
 struct UnkBallData;
 
@@ -161,7 +162,7 @@ extern const s16 ov07_02237818[][3];
 
 void ov12_0225D990(SysTask *task, void *data);
 
-ManagedSprite *ov12_02261B2C(BattleSystem *battleSys, int side, int trainerClass, int battlerType, int unk, s16 x, s16 y);
+
 
 typedef struct SlideTrainerInData {
     BattleSystem *battleSys;

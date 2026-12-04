@@ -8,10 +8,10 @@
 #include "unk_02005D10.h"
 #include "overlay_112_hitbox.h"
 #include "overlay_112_pokewalker_app.h"
+#include "overlay_112.h"
 
 void ov112_021E7464(void);
 
-s32 ov112_021E7668(void);
 
 void ov112_021E7670(void);
 
@@ -60,7 +60,7 @@ u32 ov112_021ED66C(Ov112PokewalkerApp *param_1) {
         if ((iVar1 != 0) && ((((u32) * &param_1->unk_10E7) << 29) >> 31 == 1)) {
             GetSpeciesNameIntoArray(param_1->unk_9D44, HEAP_ID_154, param_1->unk_9D54);
         }
-        ov112_021EAA98(param_1, param_1->unk_1F2C0, 1);
+        ov112_021EAA98(param_1, &param_1->unk_1F2C0, 1);
         ov112_021ED530(param_1);
         ov112_021ED590(param_1);
         ov112_021ED7DC(param_1);

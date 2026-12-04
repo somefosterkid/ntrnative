@@ -1,4 +1,5 @@
 #include "global.h"
+#include "frontier_pokemon.h"
 
 #include "frontier/overlay_80_02229EE0.h"
 #include "overlay_80_frontier_opponent.h"
@@ -6,19 +7,11 @@
 #include "player_data.h"
 #include "message_format.h"
 #include "filesystem_files_def.h"
+#include "unk_02034354.h"
 
 struct FrontierPokemon;
 
 struct FrontierTrainerBase;
-
-typedef struct FrontierPokemonBase {
-    u16 species;
-    u16 moves[4];
-    u8 evFlags;
-    u8 nature;
-    u16 item;
-    u16 form;
-} FrontierPokemonBase;
 
 typedef struct FrontierTrainerBase FrontierTrainerBase;
 
@@ -36,7 +29,7 @@ void ov80_0222A6B8(u8 numMons, u16 trainerID, u16 trainerID2, u16 *monSetIDs, Fr
 
 struct MessageFormat;
 struct PlayerProfile;
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 void ov80_0222A7CC(MessageFormat *template, u32 idx);
 

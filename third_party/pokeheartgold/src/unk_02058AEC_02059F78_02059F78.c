@@ -3,6 +3,7 @@
 #include "unk_02034354.h"
 #include "unk_02035900.h"
 #include "unk_02037C94.h"
+#include "union_room_manager.h"
 #include "unk_0205A44C.h"
 
 void *sub_02035878(void);
@@ -19,15 +20,15 @@ extern s32 sub_02059F30;
 
 extern s32 sub_02059FF8;
 
-void sub_02059F78(void *arg0);
+void sub_02059F78(UnionRoomManager *arg0);
 
-void sub_02059F78(void *arg0) {
+void sub_02059F78(UnionRoomManager *arg0) {
     s32 v0;
     void *v1;
 
-    v0 = *(s32 *)((u8 *)arg0 + 0x14);
+    v0 = arg0->timer;
     if (v0 > 0) {
-        *(s32 *)((u8 *)arg0 + 0x14) = (s32)(v0 - 1);
+        arg0->timer = (s32)(v0 - 1);
         return;
     }
     _021D41CC += 1;

@@ -304,6 +304,20 @@ VCT_TEST(p14_clip_one_plane_two_new_vertices) {
   VCT_EQ(out[1].clip[3], ONE);
 }
 
+VCT_TEST(p14_clip_wide_vertex_reaches_the_edge_column) {
+  /* widescreen, 340 wide (E = 42): a vertex made on the side plane x = w * 340 / 256 must land at the plane's pixel
+   * 128 + 170 = 298 (the viewport's), never one short by truncation (w = 4097: 5441.3 truncated gave 297, a column unfilled) */
+  const s32 W = 4097;
+  VC_Vertex in[3] = {mk(-0x800, -0x800, 0, W, 0), mk(0x3000, -0x800, 0, W, 0), mk(-0x800, 0x800, 0, W, 0)}, out[10];
+  int n = vc_p14_clip_wide(in, 3, 0, out, 340);
+  VCT_EQ(n, 4);
+  for (int i = 0; i < n; i++)
+    if (out[i].clipped) {
+      vc_p14_viewport(&out[i], 0, 0, 255, 191);
+      VCT_EQ(out[i].sx >= 298, 1);
+    }
+}
+
 VCT_TEST(p14_clip_texcoords_interpolate) {
   VC_Vertex in[3] = {mk(-0x800, -0x800, 0, ONE, 0), mk(0x1800, -0x800, 0, ONE, 0), mk(-0x800, 0x800, 0, ONE, 0)}, out[10];
   in[0].tex[0] = 0; in[1].tex[0] = 0x400; in[2].tex[0] = 0; /* s = 0, 64.0, 0 (12.4) */

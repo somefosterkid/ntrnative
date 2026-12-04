@@ -23,15 +23,7 @@ struct ListMenuCursor;
 
 struct MessagePrinter;
 
-struct G2dRenderer;
-
 struct ListMenu2D;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct Window;
 
@@ -42,8 +34,6 @@ enum TextAlignment {
 };
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleCastleAppState {
     STATE_FADE_IN = 0,
@@ -60,7 +50,6 @@ void ov83_02244704(BattleCastleOpponentApp *arg0, enum GFBgLayer bgLayer);
 void LoadMovesListBackground(BattleCastleOpponentApp *app, enum GFBgLayer bgLayer);
 
 void ov82_0223EE6C(BattleCastleOpponentApp *app, enum GFBgLayer bgLayer);
-
 
 u8 PrintMessage(BattleCastleOpponentApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font, enum TextAlignment alignment);
 

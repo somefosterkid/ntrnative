@@ -3,9 +3,9 @@
 #include "overlay_112_ir_state.h"
 
 
-void ov112_021E5EB8(u8 *arg0, u8 *arg1);
+void ov112_021E5EB8(Ov112IrPeer *arg0, Ov112IrPeer *arg1);
 
-void ov112_021E5EB8(u8 *arg0, u8 *arg1) {
+void ov112_021E5EB8(Ov112IrPeer *arg0, Ov112IrPeer *arg1) {
     ov112_021FFAA4.unk_20 = arg0;
     ov112_021FFAA4.unk_24 = arg1;
 }

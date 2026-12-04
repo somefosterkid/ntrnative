@@ -8,22 +8,15 @@
 #include "yes_no_prompt.h"
 #include "overlay_73_unk_struct_020961_e8_t.h"
 
-typedef struct UnkStruct_ov73_021E6DF8 {
-    u8 unk_0[0x24];
-    MessageFormat *unk_24;
-    u8 unk_28[0x2FC];
-    s32 unk_324;
-} UnkStruct_ov73_021E6DF8;
-
 s32 ov73_021E66F0(void *);
 
 s32 ov73_021E67A8(void *arg0);
 
-s32 ov73_021E6D38(void *arg0, s32 arg1);
+s32 ov73_021E6D38(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6D38(void *arg0, s32 arg1) {
+s32 ov73_021E6D38(UnkStruct_020961E8 *arg0, s32 arg1) {
     ov73_021E67A8(arg0);
-    *(s32 *)((u8 *)arg0 + 0x318) = 0xC;
+    arg0->unk_3A8 = 0xC;
     ov73_021E66F0(arg0);
     return arg1;
 }
@@ -69,9 +62,9 @@ s32 ov73_021E670C(void *, s32);
 
 s32 ov73_021E756C(void *, s32, s32);
 
-s32 ov73_021E6DF8(UnkStruct_ov73_021E6DF8 *arg0, s32 arg1);
+s32 ov73_021E6DF8(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6DF8(UnkStruct_ov73_021E6DF8 *arg0, s32 arg1) {
+s32 ov73_021E6DF8(UnkStruct_020961E8 *arg0, s32 arg1) {
     if (sub_0203769C() == 0) {
         ov73_021E756C(arg0, 5, 0);
     } else {
@@ -79,27 +72,27 @@ s32 ov73_021E6DF8(UnkStruct_ov73_021E6DF8 *arg0, s32 arg1) {
         ov73_021E756C(arg0, 0x10, 0);
     }
     ov73_021E670C(arg0, 0xE);
-    arg0->unk_324 = 0;
+    arg0->unk_3B4 = 0;
     ov73_021E66F0(arg0);
     return arg1;
 }
 
-s32 ov73_021E6E48(void *arg0, s32 arg1);
+s32 ov73_021E6E48(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6E48(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x324) = (s32)(*(s32 *)((u8 *)arg0 + 0x324) + 1);
-    if ((s32) * (s32 *)((u8 *)arg0 + 0x324) > 0x2D) {
-        *(s32 *)((u8 *)arg0 + 0x318) = 0xF;
+s32 ov73_021E6E48(UnkStruct_020961E8 *arg0, s32 arg1) {
+    arg0->unk_3B4++;
+    if (arg0->unk_3B4 > 45) {
+        arg0->unk_3A8 = 0xF;
     }
     ov73_021E66F0(arg0);
     return arg1;
 }
 
-s32 ov73_021E6E6C(void *arg0, s32 arg1);
+s32 ov73_021E6E6C(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6E6C(void *arg0, s32 arg1) {
+s32 ov73_021E6E6C(UnkStruct_020961E8 *arg0, s32 arg1) {
     sub_02037AC0(0xC9U);
-    *(s32 *)((u8 *)arg0 + 0x318) = 0x10;
+    arg0->unk_3A8 = 0x10;
     ov73_021E66F0(arg0);
     return arg1;
 }

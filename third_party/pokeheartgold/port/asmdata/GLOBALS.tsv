@@ -192,6 +192,10 @@ ov29_0225E2F4	overlay_29.s	rodata	0x1E0
 ov29_0225E2FC	overlay_29.s	rodata	0x1E8	
 ov31_0225EE44	overlay_31.s	rodata	0x4	
 ov31_0225EE60	overlay_31.s	rodata	0x20	
+ov33_0225DA24	overlay_33.s	rodata	0x0	
+ov33_0225DA2C	overlay_33.s	rodata	0x8	
+ov33_0225DA34	overlay_33.s	rodata	0x10	
+ov33_0225DA40	overlay_33.s	rodata	0x1C	
 ov39_0222A8B0	overlay_39_thumb.s	rodata	0x0	
 ov39_0222A8C0	overlay_39_thumb.s	rodata	0x10	
 ov40_022451DC	overlay_40_0222FCCC_0222FF64_02230424_02244FF0.s	rodata	0x1EC	

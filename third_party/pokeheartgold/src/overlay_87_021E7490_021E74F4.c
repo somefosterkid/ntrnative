@@ -18,26 +18,21 @@
 #include "msgdata.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
+#include "overlay_manager.h"
+#include "message_printer.h"
+#include "yes_no_prompt.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
 typedef struct MessageBank MessageBank;
 
-typedef struct OverlayManager OverlayManager;
-
-typedef struct OverlayManagerTemplate OverlayManagerTemplate;
-
 typedef struct StringTemplateArgHeader StringTemplateArgHeader;
 
 typedef struct StringTemplateArg StringTemplateArg;
 
-typedef struct FontSpecialCharsContext FontSpecialCharsContext;
-
 typedef struct YesNoButtonAnimData YesNoButtonAnimData;
 
 typedef struct YesNoButtonSprite YesNoButtonSprite;
-
-typedef struct YesNoPrompt YesNoPrompt;
 
 typedef struct PaletteAnimator PaletteAnimator;
 
@@ -57,23 +52,6 @@ struct MessageBank {
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-};
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
-
 struct StringTemplateArgHeader {
     u8 unused_00;
     u8 unused_01;
@@ -84,13 +62,6 @@ struct StringTemplateArgHeader {
 struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
-};
-
-struct FontSpecialCharsContext {
-    void *ncgrBuffer;
-    NNSG2dCharacterData *charData;
-    charcode_t charcodes[16];
-    u32 bgColor;
 };
 
 enum YesNoTouchButton {
@@ -115,21 +86,6 @@ struct YesNoButtonSprite {
     u8 tilemapLeft;
     u8 tilemapTop;
     u8 animFrame;
-};
-
-struct YesNoPrompt {
-    TouchHitboxController *buttonAction;
-    TouchscreenHitbox hitTable[BUTTON_COUNT];
-    YesNoButtonSprite buttonSprites[BUTTON_COUNT];
-    BgConfig *bgConfig;
-    u32 bgLayer;
-    enum HeapID heapID;
-    fx32 frameThresholds[4];
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 pressedButton;
-    u8 paramsApplied : 4;
-    u8 buttonState : 4;
 };
 
 typedef void (*UnkFuncPtr_020157E4)(PaletteAnimator *, u16 *);

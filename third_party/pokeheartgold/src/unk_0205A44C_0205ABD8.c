@@ -23,6 +23,7 @@
 #include "unk_0200A090.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "unk_proto_wide.h"
 
 struct IGT;
 struct TrainerCase;
@@ -649,7 +650,6 @@ enum Badge {
     BADGE_ID_BEACON = 7,
     MAX_BADGES      = 8,
 };
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 TrainerCase *sub_0205ABD8(UnionRoomManager *manager) {
     u32 playerGender;
 

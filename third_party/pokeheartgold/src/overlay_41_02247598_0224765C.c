@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "pm_string.h"
 #include "options.h"
@@ -27,8 +29,6 @@ struct BgConfig;
 
 struct CharTransferAllocation;
 
-struct G2dRenderer;
-
 struct NARC;
 
 struct Options;
@@ -51,15 +51,7 @@ struct SoftwareSpriteManager;
 
 struct SoftwareSpritePalette;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -159,7 +151,7 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;
@@ -307,7 +299,6 @@ typedef struct {
     TouchscreenHitbox unk_6C[5];
 } UnkStruct_ov22_02259D2C;
 
-
 void ov41_0224AA08(UnkStruct_ov22_0225A428 *param0, UnkStruct_ov22_02256BAC *param1, int param2);
 
 typedef struct {
@@ -340,7 +331,6 @@ typedef struct {
     String *unk_740;
     MessageFormat *unk_744;
 } UnkStruct_ov22_02255D44;
-
 
 void ov41_0224765C(UnkStruct_ov22_02255D44 *param0, const Options *options);
 

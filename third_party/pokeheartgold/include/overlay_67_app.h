@@ -63,7 +63,10 @@ typedef struct Ov67App {
     /* 0x480 */ struct SpriteManager *spriteMan;
     /* 0x484 */ struct ManagedSprite *sprites[4];
     /* 0x494 */ UnkStruct_ov67_021E6B6C unk_494;
-    /* 0x498 */ u8 unk_498[0x4];
+    /* 0x498 */ u8 x;
+    /* 0x499 */ u8 y;
+    /* 0x49A */ u8 width;
+    /* 0x49B */ u8 height;
     /* 0x49C */ s32 unk_49C;
     /* 0x4A0 */ u16 unk_4A0;
     /* 0x4A2 */ u8 unk_4A2;
@@ -74,6 +77,7 @@ typedef struct Ov67App {
 
 // sizeof(Ov67App) == 0x4AC
 
+s32 ov67_021E6A40(Ov67App *app);
 u32 ov67_021E5A6C(Ov67App *app);
 BOOL ov67_021E5B44(Ov67App *app);
 u32 ov67_021E5C04(Ov67App *app);

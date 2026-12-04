@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_74_gbamigrator.h"
 
 #include "overlay_manager.h"
 #include "sprite_resources_header.h"
@@ -20,6 +21,7 @@
 #include "message_format.h"
 #include "yes_no_prompt.h"
 #include "overlay_74_unk_struct_ov97_0223f434.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct OverlayManager;
 
@@ -28,8 +30,6 @@ struct OverlayManagerTemplate;
 struct Background;
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct GBABoxPokemon;
 
@@ -52,14 +52,6 @@ struct SaveDataBody;
 struct SaveDataState;
 
 struct SavePageInfo;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -91,115 +83,7 @@ struct YesNoPrompt;
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-
 typedef u16 charcode_t;
-
-typedef struct GBAPokemonSubstruct0 {
-    u16 species;
-    u16 heldItem;
-    u32 experience;
-    u8 ppBonuses;
-    u8 friendship;
-    u16 padding;
-} GBAPokemonSubstruct0;
-
-typedef struct GBAPokemonSubstruct1 {
-    u16 moves[4];
-    u8 pp[4];
-} GBAPokemonSubstruct1;
-
-typedef struct GBAPokemonSubstruct2 {
-    u8 hpEV;
-    u8 attackEV;
-    u8 defenseEV;
-    u8 speedEV;
-    u8 spAttackEV;
-    u8 spDefenseEV;
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-} GBAPokemonSubstruct2;
-
-typedef struct GBAPokemonSubstruct3 {
-    u32 pokerus : 8;
-    u32 metLocation : 8;
-    u32 metLevel : 7;
-    u32 metGame : 4;
-    u32 pokeball : 4;
-    u32 otGender : 1;
-    u32 hpIV : 5;
-    u32 attackIV : 5;
-    u32 defenseIV : 5;
-    u32 speedIV : 5;
-    u32 spAttackIV : 5;
-    u32 spDefenseIV : 5;
-    u32 isEgg : 1;
-    u32 abilityNum : 1;
-    u32 coolRibbon : 3;
-    u32 beautyRibbon : 3;
-    u32 cuteRibbon : 3;
-    u32 smartRibbon : 3;
-    u32 toughRibbon : 3;
-    u32 championRibbon : 1;
-    u32 winningRibbon : 1;
-    u32 victoryRibbon : 1;
-    u32 artistRibbon : 1;
-    u32 effortRibbon : 1;
-    u32 marineRibbon : 1;
-    u32 landRibbon : 1;
-    u32 skyRibbon : 1;
-    u32 countryRibbon : 1;
-    u32 nationalRibbon : 1;
-    u32 earthRibbon : 1;
-    u32 worldRibbon : 1;
-    u32 unusedRibbons : 4;
-
-    u32 modernFatefulEncounter : 1;
-} GBAPokemonSubstruct3;
-
-union GBAPokemonSubstruct {
-    GBAPokemonSubstruct0 type0;
-    GBAPokemonSubstruct1 type1;
-    GBAPokemonSubstruct2 type2;
-    GBAPokemonSubstruct3 type3;
-    u16 raw[(((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) > ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3))) ? ((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) : ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3)))) / sizeof(u16)];
-};
-
-typedef struct GBABoxPokemon {
-    u32 personality;
-    u32 otId;
-    u8 nickname[10];
-    u8 language;
-    u8 isBadEgg : 1;
-    u8 hasSpecies : 1;
-    u8 isEgg : 1;
-    u8 unused : 5;
-    u8 otName[7];
-    u8 markings;
-    u16 checksum;
-    u16 unknown;
-    union {
-        u32 raw[12];
-        union GBAPokemonSubstruct substructs[4];
-    } secure;
-} GBABoxPokemon;
-
-typedef struct {
-    u8 currentBox;
-    GBABoxPokemon boxes[14][(5 * 6)];
-    u8 boxNames[14][8 + 1];
-    u8 boxWallpapers[14];
-} GBAPokemonStorage;
-
-typedef struct {
-    u32 unk_00[1024];
-    u8 saveBlock2[(3968 + 128) * 1];
-    u8 saveBlock1[(3968 + 128) * 4];
-    GBAPokemonStorage pokemonStorage;
-} GBASaveSlot;
 
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
@@ -241,8 +125,6 @@ typedef struct SaveDataState {
 } SaveDataState;
 
 void Save_Cancel(SaveData *saveData);
-
-typedef u32 TextColor;
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
@@ -306,7 +188,6 @@ typedef struct YesNoButtonSprite {
     u8 animFrame;
 } YesNoButtonSprite;
 
-
 void YesNoPrompt_Reset(YesNoPrompt *menu);
 
 enum GBAMigratorState {
@@ -358,88 +239,6 @@ enum CannotMigrateMsg {
     CANNOT_MIGRATE_ALREADY_STOCKED,
     CANNOT_MIGRATE_CLOCK_ADJUSTED,
 };
-
-typedef struct {
-    Window *unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    int unk_20;
-    int bgLayer;
-    int unk_28;
-    TextColor unk_2C;
-    TextColor unk_30;
-    int messageEntryID;
-    charcode_t *unk_38;
-    String *unk_3C;
-    MessageFormat *unk_40;
-    int unk_44;
-    int unk_48;
-} UnkStruct_ov97_02233DAC;
-
-typedef struct {
-    Sprite *monIconSprite;
-    Sprite *heldItemSprite;
-    int unk_08;
-} UnkStruct_ov97_02234A2C_sub1;
-
-typedef struct {
-    Sprite *selectionSprite;
-    int boxPosition;
-    int boxId;
-} SelectedMonData;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    void *unk_08;
-} UnkStruct_ov97_02233B8C;
-
-typedef struct {
-    int gbaVersion;
-    int canMigrateStatus;
-    int messageEntryID;
-    int unk_0C;
-    SaveData *saveData;
-    PlayerProfile *trainerInfo;
-    Options *options;
-    int messageBoxFrame;
-    BgConfig *bgConfig;
-    int unk_24;
-    SpriteList *unk_28;
-    G2dRenderer unk_2C;
-    SpriteResourceCollection *unk_1B8[6];
-    SpriteResource *unk_1D0[6];
-    SpriteResourcesHeader unk_1E8;
-    UnkStruct_ov97_02234A2C_sub1 unk_20C[(5 * 6)];
-    TouchscreenHitbox pad_310[(5 * 6) + 4];
-    Sprite *unk_3FC[4];
-    Sprite *unk_40C[4];
-    Sprite *unk_41C[4];
-    SelectedMonData selectedMonData[6];
-    int selectedCount;
-    Sprite *selectedMonIcons[6];
-    UnkStruct_ov97_02233DAC unk_490;
-    Window unk_4DC;
-    Window unk_4EC;
-    Window unk_4FC;
-    int unk_50C;
-    int unk_510;
-    GBASaveSlot saveSlot;
-    GBAPokemonStorage *pokemonStorage;
-    int currentBox;
-    int fullSelectionTimer;
-    YesNoPrompt *yesNoTouchMenu;
-    UnkStruct_ov97_02233B8C unk_E8F0;
-    UnkStruct_ov97_0223F434 unk_E8FC[(5 * 6)];
-    void *unk_12664;
-    String *unk_12668;
-    String *unk_1266C;
-} GBAMigrator;
 
 void ov97_02235310(GBAMigrator *migrator);
 
@@ -580,12 +379,12 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
     switch (*state) {
     case GBA_MIGRATOR_STATE_0:
         PmAgbCartridgeUnlinkSpec();
-        migrator->unk_50C = PmAgbCartridgeGetOffsets(&migrator->saveSlot);
+        migrator->unk_4A8 = PmAgbCartridgeGetOffsets(&migrator->saveSlot);
 
-        if (migrator->unk_50C == 0) {
-            migrator->unk_510 = ov74_02233CE4();
+        if (migrator->unk_4A8 == 0) {
+            migrator->unk_4AC = ov74_02233CE4();
 
-            if (migrator->unk_510 == 0) {
+            if (migrator->unk_4AC == 0) {
                 migrator->pokemonStorage = ov74_02233F4C();
                 migrator->currentBox = migrator->pokemonStorage->currentBox;
             } else {
@@ -692,10 +491,10 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
         switch (boxPos) {
         case 1:
             YesNoPrompt_Reset(migrator->yesNoTouchMenu);
-            migrator->unk_490.unk_44 = 0;
-            migrator->unk_490.messageEntryID = 40;
-            ov74_02231A1C(migrator, &migrator->unk_490, 0);
-            migrator->unk_E8F0.unk_08 = WaitingIcon_New(&migrator->unk_4FC, 0x3F0 - (18 + 12));
+            migrator->unk_42C.unk_44 = 0;
+            migrator->unk_42C.messageEntryID = 40;
+            ov74_02231A1C(migrator, &migrator->unk_42C, 0);
+            migrator->unk_E8F0.unk_08 = WaitingIcon_New(&migrator->unk_498, 0x3F0 - (18 + 12));
             *state = GBA_MIGRATOR_STATE_10;
             break;
         case 2:
@@ -716,7 +515,7 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
         }
         break;
     case GBA_MIGRATOR_STATE_12:
-        ov74_02232DA4(&migrator->unk_4FC);
+        ov74_02232DA4(&migrator->unk_498);
         ov74_02232AC8(migrator);
         ov74_02232154(migrator);
         ov74_02231FF4(migrator);
@@ -729,7 +528,7 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
 
         break;
     case GBA_MIGRATOR_STATE_13:
-        boxPos = TouchscreenHitbox_FindRectAtTouchNew((const TouchscreenHitbox *)migrator->pad_310);
+        boxPos = TouchscreenHitbox_FindRectAtTouchNew((const TouchscreenHitbox *)migrator->touchScreenRects);
 
         if (boxPos != -1) {
             if (boxPos < (5 * 6)) {
@@ -787,7 +586,7 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
         break;
     case GBA_MIGRATOR_STATE_14:
         if (ov74_0223319C(migrator, 0)) {
-            ov74_02232DA4(&migrator->unk_4FC);
+            ov74_02232DA4(&migrator->unk_498);
             *state = GBA_MIGRATOR_STATE_13;
         }
         break;
@@ -818,9 +617,9 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
         break;
     case GBA_MIGRATOR_STATE_18: {
 
-        migrator->unk_490.messageEntryID = 11;
+        migrator->unk_42C.messageEntryID = 11;
 
-        ov74_02231A1C(migrator, &migrator->unk_490, 0);
+        ov74_02231A1C(migrator, &migrator->unk_42C, 0);
         ov74_02232F5C(migrator);
 
         PlaySE(1500);
@@ -831,11 +630,11 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
 
         switch (boxPos) {
         case 1:
-            migrator->unk_490.messageEntryID = ov74_0223C968[migrator->gbaVersion];
-            ov74_02231A1C(migrator, &migrator->unk_490, 0);
+            migrator->unk_42C.messageEntryID = ov74_0223C968[migrator->gbaVersion];
+            ov74_02231A1C(migrator, &migrator->unk_42C, 0);
             YesNoPrompt_Reset(migrator->yesNoTouchMenu);
             migrator->unk_E8F0.unk_00 = 0;
-            migrator->unk_E8F0.unk_08 = WaitingIcon_New(&migrator->unk_4FC, 0x3F0 - (18 + 12));
+            migrator->unk_E8F0.unk_08 = WaitingIcon_New(&migrator->unk_498, 0x3F0 - (18 + 12));
             *state = GBA_MIGRATOR_STATE_21;
             sub_0201A728(1 << 2);
             break;
@@ -858,15 +657,15 @@ int ov74_022332F4(OverlayManager *appMan, int *state) {
 
             if (v2 == 11) {
 #ifdef HEARTGOLD
-                migrator->unk_490.messageEntryID = 29;
+                migrator->unk_42C.messageEntryID = 29;
 #else
-                migrator->unk_490.messageEntryID = 30;
+                migrator->unk_42C.messageEntryID = 30;
 #endif
             } else {
-                migrator->unk_490.messageEntryID = 36;
+                migrator->unk_42C.messageEntryID = 36;
             }
 
-            ov74_02231A1C(migrator, &migrator->unk_490, 0);
+            ov74_02231A1C(migrator, &migrator->unk_42C, 0);
             *state = GBA_MIGRATOR_STATE_22;
             sub_0201A738(1 << 2);
         }

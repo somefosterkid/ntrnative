@@ -4,20 +4,19 @@
 #include "pokemon.h"
 #include "pokemon_types_def.h"
 #include "system.h"
+#include "overlay_74_gbamigrator.h"
 
-u32 AGB_GetBoxMonAbility(void *, BoxPokemon *);
+int AGB_GetBoxMonAbility(GBABoxPokemon *gbaBoxMon, BoxPokemon *boxMon);
 
-u32 AGB_GetBoxMonData(void *, s32, s32 *);
-
-s32 ConvertRSStringToDPStringInternational(s32 *, s32 *, s32, u32);
+BOOL ConvertRSStringToDPStringInternational(const u8 *src, u16 *dst, u32 length, u32 language);
 
 u32 TranslateAgbSpecies(int species);
 
-void MigrateBoxMon(void *arg0, BoxPokemon *arg1);
+void MigrateBoxMon(GBABoxPokemon *arg0, BoxPokemon *arg1);
 
-void MigrateBoxMon(void *arg0, BoxPokemon *arg1) {
-    s32 sp24[3];
-    s32 spC[6];
+void MigrateBoxMon(GBABoxPokemon *arg0, BoxPokemon *arg1) {
+    u8 sp24[12];
+    u16 spC[12];
     u32 sp8;
     u32 sp4;
     s32 sp0;

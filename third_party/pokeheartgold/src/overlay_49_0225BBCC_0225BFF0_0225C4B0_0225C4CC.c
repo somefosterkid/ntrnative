@@ -41,7 +41,7 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -285,19 +285,19 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     ResourceCollection *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     enum SpriteResourceType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
-SpriteResource *AddCharResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, enum HeapID heapID);
+SpriteResource *AddCharResObjFromOpenNarc(GF_2DGfxResMan *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, enum HeapID heapID);
 
-SpriteResource *AddPlttResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, int paletteIdx, enum HeapID heapID);
+SpriteResource *AddPlttResObjFromOpenNarc(GF_2DGfxResMan *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, int paletteIdx, enum HeapID heapID);
 
-SpriteResource *AddCellOrAnimResObjFromOpenNarc(SpriteResourceCollection *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, enum SpriteResourceType type, enum HeapID heapID);
+SpriteResource *AddCellOrAnimResObjFromOpenNarc(GF_2DGfxResMan *spriteResources, NARC *narc, int memberIdx, BOOL compressed, int id, enum SpriteResourceType type, enum HeapID heapID);
 
 void sub_0200A740(SpriteResource *spriteRes);
 
@@ -310,12 +310,12 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 
 BOOL SpriteTransfer_CreateCharTransferTask_AllocAtEnd(const SpriteResource *resource);
 

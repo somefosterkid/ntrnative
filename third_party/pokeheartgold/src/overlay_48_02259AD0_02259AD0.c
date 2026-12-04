@@ -1,21 +1,22 @@
 #include "global.h"
 
 #include "overlay_48.h"
+#include "overlay_48_unk_struct_ov69_0225ca7c.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 ov48_02259B10(u8 *, u16, u16);
+u32 ov48_02259B10(const UnkStruct_ov69_0225CA7C *, u16, u16);
 #else
-s32 ov48_02259B10(u8 *, s32, s32);
+u32 ov48_02259B10(const UnkStruct_ov69_0225CA7C *, s32, s32);
 #endif
 
-s32 ov48_02259B3C(u8 *, s32, s32);
+void ov48_02259B3C(const UnkStruct_ov69_0225CA7C *, VecFx32 *, int);
 
-s32 ov48_02259B68(void *, s32);
+u32 ov48_02259B68(const UnkStruct_ov69_0225CA7C *, int);
 
-s32 ov48_02259BBC(void *arg0);
+u32 ov48_02259BBC(const UnkStruct_ov69_0225CA7C *arg0);
 
-s32 ov48_02259AD0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 v1;
+u32 ov48_02259AD0(const UnkStruct_ov69_0225CA7C *arg0, s32 arg1, s32 arg2, VecFx32 *arg3) {
+    VecFx32 *v1;
     s32 v0;
     s32 v2;
     s32 v3;

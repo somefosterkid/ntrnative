@@ -8,8 +8,8 @@
 #include "overlay_07_battle_bg_switch.h"
 #include "palette.h"
 #include "sys_task_api.h"
+#include "overlay_07.h"
 
-s32 ov07_0221BFC0(void *);
 
 void ov07_0221DEC0(BattleBgSwitch *bgSwitch);
 

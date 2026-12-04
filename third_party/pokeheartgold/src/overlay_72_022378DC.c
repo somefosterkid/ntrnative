@@ -3,6 +3,7 @@
 #include "overlay_70_gtsapplication_state.h"
 #include "unk_0202D230.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "overlay_38_thumb.h"
 
 
 typedef u16 charcode_t;
@@ -44,9 +45,9 @@ int ov38_0221BF48(void);
 
 void ov38_0221BFEC(void);
 
-int ov38_0221C014(void);
 
-int ov38_0221C020(void);
+
+
 
 enum HttpRequestStatus {
     HTTP_STATUS_NONE,

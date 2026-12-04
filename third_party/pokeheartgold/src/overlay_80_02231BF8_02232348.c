@@ -39,6 +39,7 @@
 #include "field/terrain_collision_manager.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "overlay_80_battle_tower.h"
 
 struct OverlayManager;
 struct OverlayManagerTemplate;
@@ -66,7 +67,6 @@ struct FrontierMenuManager;
 struct FrontierScriptContext;
 struct FrontierScriptManager;
 struct UnkStruct_ov80_02231BF8_02232348_1C04;
-struct G2dRenderer;
 struct HoneyTreeShakeList;
 struct JournalEntry;
 struct LandDataManager;
@@ -93,10 +93,6 @@ struct PokemonSummary;
 struct RadarChain;
 struct SaveData;
 struct Signpost;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct SpriteResourcesHeader;
 struct String;
 struct ListMenuItem;
@@ -115,7 +111,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
 struct Window;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct ListMenu2D ListMenu2D;
 void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);
 u16 FrontierScriptContext_ReadHalfWord(FrontierScriptContext *ctx);
 static BOOL ov80_02232368(FrontierScriptContext *ctx);
@@ -752,9 +747,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
 typedef struct BattleRegulation BattleRegulation;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

@@ -6,13 +6,13 @@ typedef struct Ov112SubScreenCard {
     u32 personality;
     u16 species;
     u8 shiny;
-    u8 level;
-    u8 unk8;
+    u8 form;
+    u8 gender;
     u8 unk9;
     u16 nickname[11];
-    u8 flags[6];
+    u8 markings[6];
     u16 item;
-    u8 unk28;
+    u8 level;
     u8 pad[3];
 } Ov112SubScreenCard; // 0x2C
 

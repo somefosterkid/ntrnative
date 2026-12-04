@@ -15,19 +15,19 @@ struct CharTransferAllocation;
 
 struct EasyChatSentence;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
 struct PaletteData;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct SaveData;
 
@@ -37,7 +37,7 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -190,7 +190,7 @@ struct UnkStruct_020F3DCC_t {
     const UnkStruct_020F3DCC *unk_20;
 };
 
-typedef struct FontOAM FontOAM;
+struct TextOBJ;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
@@ -223,7 +223,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchScreenRect *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     CharTransferAllocation unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -636,11 +636,11 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 typedef struct {
     int unk_00;

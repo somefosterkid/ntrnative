@@ -170,13 +170,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
-
 extern s32 _0210884C;
 
 void sub_02096CE0(UnkStruct_0209BDF8 *param0);

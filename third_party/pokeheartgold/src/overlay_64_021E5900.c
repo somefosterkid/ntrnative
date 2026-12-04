@@ -25,9 +25,9 @@ s32 ov64_021E622C(void *);
 
 s32 ov64_021E652C(void *, s32);
 
-s32 HallOfFameShowcase_Init(OverlayManager *man, s32 *state);
+BOOL HallOfFameShowcase_Init(OverlayManager *man, s32 *state);
 
-s32 HallOfFameShowcase_Init(OverlayManager *man, s32 *state) {
+BOOL HallOfFameShowcase_Init(OverlayManager *man, s32 *state) {
     HallOfFame *hallOfFame;
     HallOfFameShowcase *showcase;
 
@@ -68,9 +68,9 @@ s32 ov64_021E620C(HallOfFameShowcase *);
 
 s32 ov64_021E6260(HallOfFameShowcase *);
 
-s32 HallOfFameShowcase_Exit(OverlayManager *man, s32 *state);
+BOOL HallOfFameShowcase_Exit(OverlayManager *man, s32 *state);
 
-s32 HallOfFameShowcase_Exit(OverlayManager *man, s32 *state) {
+BOOL HallOfFameShowcase_Exit(OverlayManager *man, s32 *state) {
     HallOfFameShowcase *arg;
 
     arg = OverlayManager_GetData(man);

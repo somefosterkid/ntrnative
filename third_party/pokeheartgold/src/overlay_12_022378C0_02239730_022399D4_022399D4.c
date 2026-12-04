@@ -75,7 +75,7 @@ struct Trainer;
 
 struct TrainerHeader;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct WiFiHistory;
 
@@ -439,7 +439,7 @@ void PaletteData_FillPaletteInBuffer(PaletteData *paletteData, enum PaletteBuffe
 
 typedef struct Party Party;
 
-typedef struct TrainerInfo TrainerInfo;
+struct PlayerProfile;
 
 typedef struct Pokedex Pokedex;
 

@@ -37,7 +37,7 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -262,21 +262,13 @@ typedef struct SpriteListTemplate {
 
 Sprite *Sprite_Create(const SpriteListTemplate *template);
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
-SpriteResource *AddCharResObjFromNarc(SpriteResourceCollection *spriteResources, enum NarcId narcID, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, enum HeapID heapID);
 
-SpriteResource *AddPlttResObjFromNarc(SpriteResourceCollection *spriteResources, enum NarcId narcID, int memberIdx, BOOL compressed, int id, NNS_G2D_VRAM_TYPE vramType, int paletteIdx, enum HeapID heapID);
 
-SpriteResource *AddCellOrAnimResObjFromNarc(SpriteResourceCollection *spriteResources, enum NarcId narcID, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
+SpriteResource *AddCellOrAnimResObjFromNarc(GF_2DGfxResMan *spriteResources, enum NarcId narcID, int memberIdx, BOOL compressed, int id, GfGfxResType type, enum HeapID heapID);
 
 void sub_0200A740(SpriteResource *spriteRes);
 
-NNSG2dPaletteData *GF2DGfxResObj_GetPlttDataPtr(const SpriteResource *spriteRes);
 
 void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int charResourceID,
@@ -287,12 +279,12 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 
 typedef struct TrainerClassGraphicIndex {
     enum NarcId narcID;

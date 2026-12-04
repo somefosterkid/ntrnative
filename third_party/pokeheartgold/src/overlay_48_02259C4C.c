@@ -9,6 +9,7 @@
 #include "pm_string.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "overlay_48_unk_struct_ov69_0225ca7c.h"
 
 void ov48_02259C4C(void *arg0);
 
@@ -18,24 +19,6 @@ enum RotationAxis {
     ROTATION_AXIS_Z,
     ROTATION_AXIS_COUNT
 };
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    MtxFx33 unk_04;
-    u16 unk_28;
-    u16 unk_2A;
-    u16 unk_2C;
-} UnkStruct_ov69_0225CA7C_sub1_sub1;
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov69_0225CA7C_sub1_sub1 unk_04[1024];
-} UnkStruct_ov69_0225CA7C_sub1;
-typedef struct {
-    UnkStruct_ov69_0225CA7C_sub1 unk_00;
-    VecFx32 unk_B804;
-    Field3dObject unk_B810[3];
-    Field3dModel unk_B978[3];
-} UnkStruct_ov69_0225CA7C;
 typedef struct {
     Camera *camera;
     CameraAngle unk_04;

@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "constants/heap.h"
+#include "overlay_82_battle_hall_app.h"
 
 #include "bg_window.h"
 #include "error_handling.h"
@@ -20,6 +21,7 @@
 #include "unk_02009D48.h"
 #include "unk_0200A090.h"
 #include "overlay_41_sprite_resource_collection.h"
+#include "overlay_82_battle_hall_app.h"
 #include "pokemon_summary_app.h"
 #include "msgdata.h"
 #include "unk_02088288.h"
@@ -45,11 +47,8 @@ typedef struct ChatotCry ChatotCry;
 
 typedef struct FontSpecialCharsContext FontSpecialCharsContext;
 
-typedef struct BattleHallAppSpriteManager BattleHallAppSpriteManager;
-
 typedef struct BattleHallAppSprite BattleHallAppSprite;
 
-typedef struct BattleHallApp BattleHallApp;
 
 typedef u16 charcode_t;
 
@@ -133,72 +132,10 @@ struct FontSpecialCharsContext {
 
 struct PokemonSummary;
 
-struct BattleHallAppSpriteManager {
-    SpriteList *spriteList;
-    G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
-    SpriteResource *resources[2][4];
-};
-
 struct BattleHallAppSprite {
     u32 unused[3];
     const u8 *isAlwaysNull;
     Sprite *sprite;
-};
-
-struct BattleHallApp {
-    OverlayManager *unused;
-    OverlayManager *monSummaryAppMan;
-    u8 subState;
-    u8 challengeType;
-    u8 printerID;
-    u8 summaryScreenOpened;
-    u8 prevCursorPos;
-    u8 cursorPos;
-    u8 unused2;
-    u8 yesNoMenuOpen;
-    u16 summaryScreenOpen;
-    u16 isSynced;
-    u16 openMenuDelay;
-    u8 numSelectionMsgsReceived;
-    u8 startMultiSelectionConfirm;
-    u8 selectionID;
-    u8 selectionCanceled;
-    u8 selectedCursorPos;
-    u8 fadeOutDelay;
-    u16 currentStreak;
-    u8 matronBattleAvailable;
-    u8 savedCursorPos;
-    MsgData *msgLoader;
-    MessageFormat *strTemplate;
-    String *displayStr;
-    String *fmtStr;
-    String *yesNoStrs[2];
-    u16 unused3[8];
-    BgConfig *bgConfig;
-    Window windows[4];
-    YesNoPrompt *yesNoPrompt;
-    u8 unk_yesNo[12];
-    ListMenuItem yesNoStrList[2];
-    PaletteData *plttData;
-    FontSpecialCharsContext *specialChars;
-    Options *options;
-    SaveData *saveData;
-    PokemonSummary *monSummary;
-    BattleHallAppSpriteManager spriteMan;
-    BattleHallAppSprite *cursorSprite;
-    BattleHallAppSprite *monSprite;
-    int monIndex;
-    u16 *selectedCellPtr;
-    Party *party;
-    u8 *typeRanks;
-    u16 *partnersLevel;
-    NARC *narc;
-    u16 commPayload[44];
-    u8 partnersSelectedCell;
-    u8 partnersDecision;
-    u8 unused4;
-    u32 unused5;
 };
 
 u8 ov80_02237920(u8 param0);
@@ -221,7 +158,7 @@ void ov82_0223F90C(void *arg0);
 
 void ov82_0223F948(s32 arg0);
 
-s32 ov80_0223792C(u8);
+BOOL ov80_0223792C(u8);
 
 u8 ov82_0223EF1C(BattleHallApp *, Window *, u32, u32, u32, u32, u8, u8, u8, u8);
 
@@ -248,12 +185,12 @@ s32 ov82_0223F6CC(BattleHallApp *);
 s32 ov82_0223F6E4(BattleHallApp *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov82_0223FCBC(SpriteResource *, u16, u16);
+void ov82_0223FCBC(BattleHallAppSprite *, u16, u16);
 #else
-void ov82_0223FCBC(SpriteResource *, u32, u32);
+void ov82_0223FCBC(BattleHallAppSprite *, u32, u32);
 #endif
 
-void ov82_0223FCFC(SpriteResource *, u32);
+void ov82_0223FCFC(BattleHallAppSprite *, u32);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov82_0223FD78(Window *, u8);
@@ -264,9 +201,9 @@ void ov82_0223FD78(Window *, u32);
 YesNoResponse ov82_0223FE18(YesNoPrompt *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-u8 sub_02030BD0(u8, SpriteResource *);
+u8 sub_02030BD0(u8, u8 *);
 #else
-u8 sub_02030BD0(u32, SpriteResource *);
+u8 sub_02030BD0(u32, u8 *);
 #endif
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -320,7 +257,7 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
                     }
                 } else {
                     uVar6 = ov82_0223F6C4(param_1->cursorPos);
-                    uVar3 = sub_02030BD0(uVar6, (param_1->spriteMan).resources[1][3]);
+                    uVar3 = sub_02030BD0(uVar6, param_1->typeRanks);
                     if (uVar3 >= 0xA) {
                         PlaySE(0x5f3);
                         return 0;
@@ -351,7 +288,7 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
                 ov82_0223F84C(param_1);
                 param_1->subState = 3;
             } else {
-                uVar5 = Options_GetFrame(param_1->yesNoStrList[0].entry);
+                uVar5 = Options_GetFrame(param_1->options);
                 ov82_0223FD78(param_1->windows, uVar5);
                 uVar1 = ov82_0223EF7C(param_1, 0, 1);
                 param_1->printerID = uVar1;
@@ -404,9 +341,9 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
         }
         break;
     case 5:
-        uVar5 = Options_GetFrame(param_1->yesNoStrList[0].entry);
+        uVar5 = Options_GetFrame(param_1->options);
         ov82_0223FD78(param_1->windows, uVar5);
-        options = Save_PlayerData_GetOptionsAddr(param_1->yesNoStrList[0].callbackFunction);
+        options = Save_PlayerData_GetOptionsAddr(param_1->saveData);
         uVar1 = Options_GetTextFrameDelay(options);
         uVar1 = ov82_0223EF1C(param_1, param_1->windows, 0x20, 1, 1, uVar1, 1, 2, 0xf, 1);
         param_1->printerID = uVar1;
@@ -418,13 +355,13 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
         if (uVar1 == 0) {
             param_1->matronBattleAvailable = 1;
             ov82_0223F90C(param_1);
-            ov82_0223FCFC((param_1->spriteMan).resources[0][2], 1);
+            ov82_0223FCFC(param_1->cursorSprite, 1);
             ov82_0223F5E0(param_1->bgConfig, 0x13, 0);
             ov82_0223F580(param_1, param_1->bgConfig);
             param_1->cursorPos = 0x13;
             uVar6 = ov82_0223F558(param_1);
             uVar7 = ov82_0223F570(param_1);
-            ov82_0223FCBC((param_1->spriteMan).resources[0][2], uVar6, uVar7);
+            ov82_0223FCBC(param_1->cursorSprite, uVar6, uVar7);
             param_1->subState = 4;
         }
         break;
@@ -435,7 +372,7 @@ u32 ov82_0223E2EC(BattleHallApp *param_1, s32 arg1, s32 arg2) {
             ov82_0223E8C4(param_1);
             pAVar9 = (OverlayManager *)
                 OverlayManager_New(&gOverlayTemplate_PokemonSummary,
-                    param_1->yesNoStrList[1].entry,
+                    param_1->monSummary,
                     HEAP_ID_105);
             param_1->monSummaryAppMan = pAVar9;
             param_1->summaryScreenOpened = 1;

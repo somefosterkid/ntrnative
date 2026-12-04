@@ -12,6 +12,7 @@
 #include "overlay_40_unk_struct_ov62_02233310.h"
 #include "overlay_40_unk_struct_ov62_0223118c.h"
 #include "overlay_40_unk_struct_ov62_02246bf4.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 
@@ -19,13 +20,13 @@ struct CharTransferAllocation;
 
 struct EasyChatSentence;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -33,7 +34,7 @@ struct Options;
 
 struct PaletteData;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct SaveData;
 
@@ -43,7 +44,7 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -200,7 +201,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchScreenRect *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     CharTransferAllocation unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -607,11 +608,9 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
-typedef struct StringTemplate StringTemplate;
 
 typedef struct {
     int unk_00;
@@ -743,7 +742,7 @@ int ov40_02244054(int param0, BOOL param1);
 
 void ov40_022441F8(UnkStruct_ov62_02246BF4 *param0);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

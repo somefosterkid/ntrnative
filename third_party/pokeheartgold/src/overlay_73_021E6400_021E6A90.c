@@ -10,11 +10,11 @@ s32 ov73_021E66F0(void *);
 
 s32 ov73_021E67A8(void *arg0);
 
-s32 ov73_021E6A90(void *arg0, s32 arg1);
+s32 ov73_021E6A90(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6A90(void *arg0, s32 arg1) {
+s32 ov73_021E6A90(UnkStruct_020961E8 *arg0, s32 arg1) {
     ov73_021E67A8(arg0);
-    *(s32 *)((u8 *)arg0 + 0x318) = 0x17;
+    arg0->unk_3A8 = 0x17;
     ov73_021E66F0(arg0);
     return arg1;
 }

@@ -5,6 +5,7 @@
 #include "overlay_00_nintendo_wfcmanager.h"
 #include "constants/heap.h"
 #include "save.h"
+#include "overlay_00.h"
 
 void ov00_021E63CC(DWCError error, BOOL canceled, void *userParam);
 
@@ -14,7 +15,6 @@ void ov00_021E6484(u8 aid, u8 *data, int size);
 
 void ov00_021E6554(DWCError error, BOOL selfClosed, BOOL hostClosed, u8 aid, int closingFriendIdx, void *userParam);
 
-int ov00_021E6424(int index, void *userParam);
 
 void ov00_021E6240(u8 aid);
 

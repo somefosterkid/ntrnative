@@ -26,7 +26,7 @@ struct MessageFormat;
 typedef struct BattleFrontier BattleFrontier;
 UnkStruct_ov104_0222E8C8 *ov80_0222AAD8(FrontierScriptManager *param0, enum HeapID heapID);
 u32 FrontierScriptContext_ReadWord(FrontierScriptContext *ctx);
-FrontierMap *sub_0209680C(BattleFrontier *frontier);
+FrontierGraphics *sub_0209680C(BattleFrontier *frontier);
 typedef struct ChooseStarterRotation {
     fx32 verticalOffset;
     fx32 verticalOffsetMultiplier;
@@ -105,6 +105,6 @@ u16 *ov80_0222AB2C(FrontierScriptManager *param0, int param1) {
     return &param0->unk_24.unk_00[param1];
 }
 
-FrontierMap *FrontierSystem_GetFrontierMap(FrontierScriptManager *system) {
+FrontierGraphics *FrontierSystem_GetFrontierMap(FrontierScriptManager *system) {
     return sub_0209680C(system->frontier);
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 struct UnkStruct_ov14_boxapp;
 
 #include "unk_02019BA4.h"
@@ -18,8 +19,8 @@ s32 ov14_021F5EC4(void *, s32);
 s32 ov14_021F63A8(void *);
 s32 ov14_021F63F0(UnkStruct_ov14_boxsys *);
 int ov14_021EC354(void *arg0);
-s32 ov14_021E7588(void **, s32);
-s32 ov14_021F6AC0(void **, s32, s32);
+s32 ov14_021E7588(void *, s32);
+s32 ov14_021F6AC0(void *, s32, s32);
 
 s32 ov14_021EC2EC(void *arg0) {
     ov14_021F67B0(arg0, 5, 0x25);
@@ -58,9 +59,9 @@ int ov14_021EC354(void *arg0) {
     return ov14_021F0234(arg0, ov14_021E9518, 0x23);
 }
 
-s32 ov14_021EC3A8(void **arg0) {
+s32 ov14_021EC3A8(UnkStruct_ov14_boxapp *arg0) {
     ov14_021E7588(arg0, 0x1E);
-    if (*(s32 *)((u8 *)(*arg0) + 8) == 3) {
+    if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 3) {
         ov14_021F6AC0(arg0, 7, 0);
         return 0x8B;
     }

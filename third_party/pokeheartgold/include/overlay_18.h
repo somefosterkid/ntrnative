@@ -32,4 +32,5 @@ void ov18_021F89D0(struct PokedexEntryPopup *popup);
 Pokepic *ov18_021F95F8(struct PokedexEntryPopup *popup);
 void ov18_021F95AC(struct PokedexEntryPopup *popup);
 
+
 #endif // POKEHEARTGOLD_OVY_18_H

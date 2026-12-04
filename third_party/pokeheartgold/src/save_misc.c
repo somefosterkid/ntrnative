@@ -101,7 +101,7 @@ void SaveMisc_SetFavoriteMon(SAVE_MISC_DATA *saveMiscData, int species, int form
     saveMiscData->favoriteMonIsEgg = isEgg;
 }
 
-void SaveMisc_GetFavoriteMon(SAVE_MISC_DATA *saveMiscData, int *species, int *form, int *isEgg) {
+void SaveMisc_GetFavoriteMon(const SAVE_MISC_DATA *saveMiscData, int *species, int *form, int *isEgg) {
     *species = saveMiscData->favoriteMonSpecies;
     *form = saveMiscData->favoriteMonForm;
     *isEgg = saveMiscData->favoriteMonIsEgg;
@@ -188,7 +188,7 @@ void SaveMisc_GetTogepiPersonalityGender(SAVE_MISC_DATA *saveMiscData, int *pers
     *gender = saveMiscData->togepiEggGender;
 }
 
-void SaveMisc_GetBattleGreeting(SAVE_MISC_DATA *saveMiscData, MailMessage *mailMessage) {
+void SaveMisc_GetBattleGreeting(const SAVE_MISC_DATA *saveMiscData, MailMessage *mailMessage) {
     *mailMessage = saveMiscData->battleGreetingEC;
 }
 

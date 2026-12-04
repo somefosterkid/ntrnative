@@ -42,6 +42,7 @@
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "unk_struct_0208bc3c.h"
 #include "unk_0205C22C.h"
+#include "overlay_80_battle_tower.h"
 
 struct OverlayManager;
 
@@ -77,8 +78,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
@@ -86,8 +85,6 @@ struct FieldWildBattleMetadata;
 struct FogManager;
 
 struct TextOBJ;
-
-struct G2dRenderer;
 
 struct G3DPipelineBuffers;
 
@@ -153,15 +150,7 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -1412,7 +1401,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-
 void Heap_Free(void *ptr);
 
 typedef struct JournalEntry JournalEntry;
@@ -1424,10 +1412,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -1531,9 +1515,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 typedef struct {
     u16 unk_00;

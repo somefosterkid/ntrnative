@@ -37,7 +37,6 @@ void ov45_0222B79C(UnkStruct_ov66_0222F6C4 *param0, UnkStruct_ov66_02231560 *par
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
@@ -49,7 +48,6 @@ typedef enum {
     UnkEnum_ov66_0223287C_04
 } UnkEnum_ov66_0223287C;
 u32 ov45_0222AD4C(const WiFiPlazaSystem *param0);
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 u8 ov45_0222E96C(void);
 typedef struct PasswordWordBank PasswordWordBank;
 void ov45_0222B840(WiFiPlazaSystem *param0);

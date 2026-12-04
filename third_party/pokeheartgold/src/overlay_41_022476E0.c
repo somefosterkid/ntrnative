@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "pm_string.h"
 #include "options.h"
@@ -28,7 +30,6 @@
 
 struct BgConfig;
 struct CharTransferAllocation;
-struct G2dRenderer;
 struct NARC;
 struct Options;
 struct Pokepic;
@@ -39,11 +40,7 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct Sprite;
 struct SpriteAnimFrame;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct String;
 struct MessageFormat;
 struct SysTask;
@@ -122,7 +119,7 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;

@@ -35,6 +35,9 @@ typedef struct VBlankDMAController {
     void *param;
 } VBlankDMAController;
 
+void ov07_02222B30(VBlankDMAController *controller, void *param, VBlankDMAFunc dmaFunc, VBlankDMAFunc swapBufferFunc);
+void ov07_02222B70(VBlankDMAController *controller);
+
 // sizeof == 0x20 on the DS
 typedef struct BgScrollContext {
     VBlankDMAController dmaController;

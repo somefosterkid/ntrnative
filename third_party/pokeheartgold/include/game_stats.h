@@ -6,7 +6,13 @@
 #include "pokedex.h"
 #include "save.h"
 
-typedef struct GameStats GameStats;
+typedef struct GameStats {
+    u32 statsWords[NUM_GAME_STATS_WORD];
+    u16 statsHalf[77];
+    u16 dummy;
+    u16 unk_1BC;
+    u16 unk_1BE;
+} GameStats;
 
 u32 GameStats_sizeof(void);
 void GameStats_Init(void *gameStats);

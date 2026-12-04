@@ -2,48 +2,38 @@
 
 #include "save_trainer_house.h"
 
-s32 ov112_021F35A4(TrainerHouseSet *arg0);
+s32 ov112_021F35A4(TrainerHouse *house);
 
-s32 ov112_021F35A4(TrainerHouseSet *arg0) {
-    TrainerHouseSet *var_r5;
-    s32 var_r4;
-    s32 var_r6;
+s32 ov112_021F35A4(TrainerHouse *house) {
+    TrainerHouseSet *set;
+    s32 i;
+    s32 count;
 
-    var_r4 = 0;
-    var_r5 = arg0;
-    var_r6 = 0;
-loop_1:
-    if (TrainerHouseSet_CheckHasData(var_r5) != 0) {
-        var_r4 += 1;
-        var_r5 = (void *)((u8 *)var_r5 + (0x180));
-        var_r6 += 1;
-        if (var_r4 < 0xA) {
-            goto loop_1;
+    i = 0;
+    set = house->sets;
+    count = 0;
+    do {
+        if (TrainerHouseSet_CheckHasData(set) == 0) {
+            break;
         }
-    }
-    return var_r6;
+        i++;
+        set++;
+        count++;
+    } while (i < MAX_NUM_TRAINER_HOUSE_SETS);
+    return count;
 }
 
-s32 ov112_021F35C8(TrainerHouseSet *arg0, TrainerHouseTrainer *arg1, s32 *arg2);
+s32 ov112_021F35C8(TrainerHouse *house, TrainerHouseTrainer *trainer, s32 *found);
 
-s32 ov112_021F35C8(TrainerHouseSet *arg0, TrainerHouseTrainer *arg1, s32 *arg2) {
-    s32 *sp0;
-    TrainerHouseSet *var_r5;
-    s32 var_r4;
+s32 ov112_021F35C8(TrainerHouse *house, TrainerHouseTrainer *trainer, s32 *found) {
+    s32 i;
 
-    var_r5 = arg0;
-    sp0 = arg2;
-    var_r4 = 0;
-loop_1:
-    if ((TrainerHouseSet_CheckHasData(var_r5) != 0) && (TrainerHouseTrainer_Compare(&var_r5->trainer, arg1) != 0)) {
-        *sp0 = 1;
-        return var_r4;
+    for (i = 0; i < MAX_NUM_TRAINER_HOUSE_SETS; i++) {
+        if (TrainerHouseSet_CheckHasData(&house->sets[i]) != 0 && TrainerHouseTrainer_Compare(&house->sets[i].trainer, trainer) != 0) {
+            *found = 1;
+            return i;
+        }
     }
-    var_r4 += 1;
-    var_r5 = (void *)((u8 *)var_r5 + (0x180));
-    if (var_r4 >= 0xA) {
-        *sp0 = 0;
-        return 0;
-    }
-    goto loop_1;
+    *found = 0;
+    return 0;
 }

@@ -7,12 +7,12 @@
 #include "unk_02005D10.h"
 #include "overlay_112_hitbox.h"
 #include "overlay_112_pokewalker_app.h"
+#include "overlay_112.h"
 
 void _u32_div_f(u32, u32);
 
 void ov112_021E7464(void);
 
-s32 ov112_021E7668(void);
 
 void ov112_021E7670(Ov112PokewalkerApp *);
 
@@ -43,7 +43,7 @@ u32 ov112_021ED35C(Ov112PokewalkerApp *param_1) {
     ov112_021EDAF4(param_1, uVar1);
     if (uVar1 > 0xC8) {
         if (param_1->unk_1F2D4 == 0) {
-            ov112_021EAA98(param_1, param_1->unk_1F2C0, 2);
+            ov112_021EAA98(param_1, &param_1->unk_1F2C0, 2);
             param_1->unk_1F2D4 = 1;
         }
     } else {
@@ -70,7 +70,7 @@ u32 ov112_021ED35C(Ov112PokewalkerApp *param_1) {
         ManagedSprite_SetDrawFlag(param_1->sprites[2], 0);
         sub_02032644(param_1->pokewalker);
         ov112_021EA688(param_1, 8);
-        ov112_021EAA98(param_1, param_1->unk_1F2C0, 0);
+        ov112_021EAA98(param_1, &param_1->unk_1F2C0, 0);
         return 0x23;
     }
     if (param_1->unk_14 != 0) {

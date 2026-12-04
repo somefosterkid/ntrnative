@@ -1,13 +1,14 @@
 #include "global.h"
+#include "overlay_14.h"
 #include "overlay_14_box_funcs.h"
 
-s32 ov14_021F5C94(void **, s32, s32);
-void ov14_021F5E94(void **arg0, s32);
+s32 ov14_021F5C94(UnkStruct_ov14_boxapp *, int, int);
+void ov14_021F5E94(UnkStruct_ov14_boxapp *arg0, s32);
 void ov14_021F5EB4(void *arg0, s32 arg1);
 void ov14_021F5EC4(void *arg0, s32 arg1);
 
-void ov14_021F5E94(void **arg0, s32 unused1) {
-    if (*(s32 *)((u8 *)(*arg0) + 8) == 3) {
+void ov14_021F5E94(UnkStruct_ov14_boxapp *arg0, s32 unused1) {
+    if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 3) {
         ov14_021F5C94(arg0, 0x19, 0x40);
         return;
     }

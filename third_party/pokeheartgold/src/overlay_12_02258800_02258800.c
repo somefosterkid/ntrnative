@@ -11,7 +11,7 @@ struct AIContext;
 
 struct BallCapsule;
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BallSeal;
 

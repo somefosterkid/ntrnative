@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 #include "pm_string.h"
 #include "font.h"
+#include "overlay_45_wifi_plaza_system.h"
 
 struct MsgData;
 
@@ -10,67 +11,10 @@ struct String;
 
 struct PlayerProfile;
 
-typedef struct {
-    u32 questionNumber;
-    u32 selectedAnswer;
-} UnkStruct_ov66_0222E908;
-
-typedef struct {
-    u8 pad_0[4];
-    u8 unk_4;
-    u8 unk_5;
-    u16 unk_6;
-    u32 unk_8;
-} UnkStruct_ov66_02231428;
-
 typedef u16 charcode_t;
 
 
 void String_Delete(String *string);
-
-typedef struct PlayerProfile PlayerProfile;
-
-void Save_Profile_PlayerName_Set(PlayerProfile *info, const charcode_t *name);
-
-void PlayerName_StringToFlat(PlayerProfile *info, const String *name);
-
-void PlayerName_FlatToString(const PlayerProfile *info, String *name);
-
-void PlayerProfile_SetTrainerID(PlayerProfile *info, u32 id);
-
-void PlayerProfile_SetTrainerGender(PlayerProfile *info, int gender);
-
-void PlayerProfile_SetAvatar(PlayerProfile *info, u8 appearance);
-
-void PlayerProfile_SetLanguage(PlayerProfile *info, u8 language);
-
-void PlayerProfile_SetGameClearFlag(PlayerProfile *info);
-
-typedef struct WiFiPlazaProfile {
-    s32 unk_00;
-    u32 trainerID;
-    charcode_t trainerName[7 + 1];
-    UnkStruct_ov66_02231428 unk_18;
-    UnkStruct_ov66_02231428 unk_1C;
-    u16 partySpecies[6];
-    u8 partyForms[6];
-    u8 partyIsEgg[6];
-    u8 trainerGender;
-    u8 language;
-    u16 trainerAppearanceIdx;
-    u16 country;
-    u8 region;
-    u8 isNationalDexObtained;
-    u8 isMainStoryCleared;
-    u8 unk_41;
-    u8 gameVersion;
-    u8 unk_43;
-    s64 startTimestamp;
-    u8 unk_4C[12];
-    s32 unk_58[12];
-    u16 unk_88[2];
-    UnkStruct_ov66_0222E908 unk_8C;
-} WiFiPlazaProfile;
 
 u32 ov45_0222A9A0(const WiFiPlazaProfile *profile);
 

@@ -7,6 +7,6 @@
 #include "spl_manager.h"
 
 extern SPLEmitter *SPLManager_CreateEmitter(SPLManager *p_mgr, int res_no, const VecFx32 *pos);
-extern SPLEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *p_mgr, int res_no, void (*fp_callback)(struct SPLEmitter *));
+extern SPLEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *p_mgr, int res_no, SPLEmitterCallback fp_callback);
 
 #endif // POKEHEARTGOLD_SPL_H

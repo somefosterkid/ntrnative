@@ -60,9 +60,9 @@ FS_EXTERN_OVERLAY(OVY_98);
 
 extern WindowTemplate ov99_021E9FDC[];
 
-s32 PokeathlonMedals_Init(OverlayManager *man, s32 *state);
+BOOL PokeathlonMedals_Init(OverlayManager *man, s32 *state);
 
-s32 PokeathlonMedals_Init(OverlayManager *man, s32 *state) {
+BOOL PokeathlonMedals_Init(OverlayManager *man, s32 *state) {
     PokeathlonMedals *v0;
     void *v1;
 
@@ -105,9 +105,9 @@ s32 ov99_021E7AB8(void *);
 
 s32 ov99_021E7EBC(void *);
 
-s32 PokeathlonMedals_Exit(OverlayManager *man, s32 *state);
+BOOL PokeathlonMedals_Exit(OverlayManager *man, s32 *state);
 
-s32 PokeathlonMedals_Exit(OverlayManager *man, s32 *state) {
+BOOL PokeathlonMedals_Exit(OverlayManager *man, s32 *state) {
     void *v0;
 
     v0 = OverlayManager_GetData(man);

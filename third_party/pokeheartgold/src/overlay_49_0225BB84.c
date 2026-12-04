@@ -14,8 +14,6 @@
 extern u32 ov49_022697F4;
 
 struct G3DPipelineBuffers;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 typedef struct {
     u32 unk_00;

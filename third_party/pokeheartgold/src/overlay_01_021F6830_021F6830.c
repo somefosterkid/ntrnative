@@ -3,7 +3,8 @@
 #include "field_system.h"
 #include "field_types_def.h"
 
-void ov35_02259D80(void *poketchSys, u32 cmd);
+struct PoketchSystem;
+void ov35_02259D80(struct PoketchSystem *poketchSys, u32 cmd);
 
 void ov01_021F6830(FieldSystem *fieldSystem, s32 a1, s32 a2);
 

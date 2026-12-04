@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 
 #include "filesystem.h"
 #include "options.h"
@@ -37,8 +38,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct TouchHitboxController;
 struct Window;
@@ -98,7 +97,7 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;

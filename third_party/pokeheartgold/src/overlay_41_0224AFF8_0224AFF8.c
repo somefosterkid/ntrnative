@@ -13,14 +13,14 @@ void ov41_0224AFF8(void *arg0, void *arg1, enum HeapID heapID, NARC *narc, s32 f
     SpriteResource *plttResObj;
 
     nARC = narc;
-    charResObj = AddCharResObjFromOpenNarc(*(GF_2DGfxResMan **)arg1, narc, fileId, 0, arg9 + fileId, 2, heapID);
+    charResObj = AddCharResObjFromOpenNarc(((GF_2DGfxResMan **)arg1)[0], narc, fileId, 0, arg9 + fileId, 2, heapID);
     *(SpriteResource **)arg0 = charResObj;
     SpriteTransfer_CreateCharTransferTask_AllocAtEnd(charResObj);
     sub_0200A740(*(SpriteResource **)arg0);
-    plttResObj = AddPlttResObjFromOpenNarc((((SpriteResourceCollection *)arg1)->resources), nARC, arg5, 0, arg9 + arg5, 2, pltt_num, heapID);
+    plttResObj = AddPlttResObjFromOpenNarc(((GF_2DGfxResMan **)arg1)[1], nARC, arg5, 0, arg9 + arg5, 2, pltt_num, heapID);
     ((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[1] = plttResObj;
     SpriteTransfer_CreatePlttTransferTask(plttResObj);
     sub_0200A740(((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[1]);
-    ((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[2] = AddCellOrAnimResObjFromOpenNarc(*((GF_2DGfxResMan **)&((SpriteResourceCollection *)arg1)->capacity), nARC, arg6, 0, arg9 + arg6, GF_GFX_RES_TYPE_CELL, heapID);
-    ((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[3] = AddCellOrAnimResObjFromOpenNarc(*((GF_2DGfxResMan **)&((SpriteResourceCollection *)arg1)->count), nARC, arg7, 0, arg9 + arg7, GF_GFX_RES_TYPE_ANIM, heapID);
+    ((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[2] = AddCellOrAnimResObjFromOpenNarc(((GF_2DGfxResMan **)arg1)[2], nARC, arg6, 0, arg9 + arg6, GF_GFX_RES_TYPE_CELL, heapID);
+    ((UnkStruct_ov22_0225AB54 *)arg0)->unk_00[3] = AddCellOrAnimResObjFromOpenNarc(((GF_2DGfxResMan **)arg1)[3], nARC, arg7, 0, arg9 + arg7, GF_GFX_RES_TYPE_ANIM, heapID);
 }

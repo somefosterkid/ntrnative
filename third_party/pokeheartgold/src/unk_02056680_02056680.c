@@ -14,9 +14,9 @@
 
 s32 ov01_021E971C(FieldSystem *, FieldEnvSubUnk18 *, u8);
 
-s32 sub_02056680(TaskManager *man);
+BOOL sub_02056680(TaskManager *man);
 
-s32 sub_02056680(TaskManager *man) {
+BOOL sub_02056680(TaskManager *man) {
     FieldEnvSubUnk18 *fieldEnvSubUnk18;
     FieldSystem *fieldSystem;
     u16 v1;
@@ -47,9 +47,9 @@ s32 sub_02056680(TaskManager *man) {
     return 0;
 }
 
-s32 sub_020566F8(TaskManager *man);
+BOOL sub_020566F8(TaskManager *man);
 
-s32 sub_020566F8(TaskManager *man) {
+BOOL sub_020566F8(TaskManager *man) {
     FieldSystem *fieldSystem;
     LocalMapObject *localMapObject;
     LocalMapObject *obj;

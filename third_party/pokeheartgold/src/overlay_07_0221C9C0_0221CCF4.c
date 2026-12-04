@@ -5,12 +5,12 @@
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_battle_bg_switch.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
 struct BattleBgSwitch;
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_0221DE04(BattleBgSwitch *bgSwitch, BattleAnimSystem *system, enum GFBgLayer bgLayer, int bgID);
 

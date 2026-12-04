@@ -338,7 +338,7 @@ extern s32 ov112_021FE018;
 
 extern s32 ov112_021FE198;
 
-void ov112_021E7DFC(Ov112PokewalkerApp *arg0, void *dest) {
+void ov112_021E7DFC(Ov112PokewalkerApp *arg0, u8 *dest) {
     Window window;
     void *v0;
 

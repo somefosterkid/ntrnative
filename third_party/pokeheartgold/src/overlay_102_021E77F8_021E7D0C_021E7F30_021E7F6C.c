@@ -223,7 +223,7 @@ s32 ov102_021E7F6C(EasyChatApp *arg0) {
     temp_r0 = ov102_021EA228(((Ov102App_021E937C *)arg0->unk_14));
     Sprite_GetPositionXY(temp_r0, &sp0[1], &sp0[0]);
     if (arg0->unk_66.unk_00 != 0) {
-        if (ov102_021E7F30(arg0, *(s16 *)((u8 *)(&sp0) + 2), *(s16 *)(&sp0)) == 0) {
+        if (ov102_021E7F30(arg0, sp0[1], sp0[0]) == 0) {
             arg0->unk_66.unk_00 = 0U;
             return -1;
         }
@@ -240,7 +240,7 @@ s32 ov102_021E7F6C(EasyChatApp *arg0) {
         if (var_r0_2 < 2) {
             return -1;
         }
-        Sprite_SetPositionXY(temp_r0, var_r4_2, *(s16 *)(&sp0));
+        Sprite_SetPositionXY(temp_r0, var_r4_2, sp0[0]);
         arg0->unk_6E = var_r4_2;
         temp_r4 = var_r4_2 - 0x1C;
         *((s16 *)&arg0->currentWordSlot) = 0;
@@ -252,7 +252,7 @@ s32 ov102_021E7F6C(EasyChatApp *arg0) {
     if (System_GetTouchNew() == 0) {
         return -1;
     }
-    if (ov102_021E7EEC(arg0, *(s16 *)((u8 *)(&sp0) + 2), *(s16 *)(&sp0)) != 0) {
+    if (ov102_021E7EEC(arg0, sp0[1], sp0[0]) != 0) {
         arg0->unk_6E = (s16)gSystem.touchX;
         arg0->unk_66.unk_00 = 1U;
         PlaySE(0x5DCU);

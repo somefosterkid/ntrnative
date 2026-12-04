@@ -43,14 +43,14 @@ s32 ov97_0221E700(OverlayManager *);
 s32 ov97_0221E6DC(OverlayManager *arg0);
 
 s32 ov97_0221E6DC(OverlayManager *arg0) {
-    void **temp_r4;
+    PokeathlonReceptionLink *temp_r4;
 
     temp_r4 = OverlayManager_GetArgs(arg0);
 loop_1:
     if (ov97_0221E700(arg0) != 0) {
         return 1;
     }
-    if (*(s32 *)((u8 *)(*temp_r4) + 4) != 0) {
+    if (temp_r4->args->mode != 0) {
         return 0;
     }
     goto loop_1;

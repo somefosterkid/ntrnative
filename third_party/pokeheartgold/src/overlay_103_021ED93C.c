@@ -4,6 +4,7 @@
 #include "overlay_103_mail_box_work.h"
 #include "overlay_103_mail_box_view.h"
 #include "overlay_49_unk_struct_ov70_02263344_t.h"
+#include "overlay_49_plaza_api.h"
 
 s32 ov103_021EDA70(void *, s8, s32);
 
@@ -14,14 +15,6 @@ s32 ov103_021ED93C(void *arg0);
 struct UnkStruct_ov70_0225DEE8_t;
 struct UnkStruct_ov70_022630A4_t;
 struct UnkStruct_ov70_02263344_t;
-typedef struct UnkStruct_ov70_0225DEE8_t UnkStruct_ov70_0225DEE8;
-typedef struct UnkStruct_ov70_022630A4_t UnkStruct_ov70_022630A4;
-typedef struct UnkStruct_ov70_02263344_t UnkStruct_ov70_02263344;
-typedef BOOL (*UnkFuncPtr_ov70_0226DA18)(UnkStruct_ov70_02263344 *, UnkStruct_ov70_0225DEE8 *, u32);
-typedef struct {
-    UnkFuncPtr_ov70_0226DA18 unk_00;
-    UnkFuncPtr_ov70_0226DA18 unk_04;
-} UnkStruct_ov70_0226DA18;
 typedef struct {
     const UnkStruct_ov70_0226DA18 *unk_00;
     void *unk_04;
@@ -32,7 +25,7 @@ u32 ov103_021EDA84(UnkStruct_ov70_022630A4 *param0, u32 param1);
 s32 ov103_021ED954(UnkStruct_ov70_022630A4 *param0);
 
 s32 ov103_021ED960(MailBoxWork *work);
-s32 ov103_021EDA14(void *, s32);
+s32 ov103_021EDA14(MailBoxWork *, s32);
 s32 ov103_021ED97C(MailBoxWork *work);
 s32 ov103_021EDE7C(void *);
 s32 ov103_021EE860(u8 *param_1);

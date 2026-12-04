@@ -10,6 +10,7 @@
 #include "palette.h"
 #include "sprite_system.h"
 #include "overlay_07_battle_anim_funcs.h"
+#include "overlay_07_odor_sleuth_context.h"
 
 struct BattleAnimSystem;
 
@@ -39,14 +40,6 @@ void BgSetPosTextAndCommit(BgConfig *bgConfig, u8 bgLayer, int bgOffsetUpdateOp,
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
 void ov07_0221C448(BattleAnimSystem *system, SysTask *task);
-
-typedef struct SpriteShakeInfo {
-    s16 extentX;
-    s16 extentY;
-    s16 interval;
-    s16 amount;
-    int targets;
-} SpriteShakeInfo;
 
 void Heap_Free(void *ptr);
 

@@ -9,8 +9,8 @@
 #include "heap.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "overlay_07.h"
 
-s32 ov07_0221BFC0(BattleAnimSystem *system);
 
 enum HeapID ov07_0221BFD0(BattleAnimSystem *system);
 

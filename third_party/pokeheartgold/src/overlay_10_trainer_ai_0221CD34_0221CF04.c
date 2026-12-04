@@ -1,10 +1,11 @@
 #include "global.h"
 
 #include "battle/overlay_12_0224E4FC.h"
+#include "battle/trainer_ai.h"
 
-s32 ov10_0221EEF0(BattleContext *);
 
-s32 ov10_0221EF24(BattleContext *, s32);
+
+
 
 void ov10_0221CF04(BattleSystem *arg0, BattleContext *arg1);
 

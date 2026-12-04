@@ -2,13 +2,6 @@
 
 #include "overlay_112_pokewalker_app.h"
 
-typedef struct UnkStruct_ov112_021ED7DC_Bits {
-    u16 val;
-    u8 b : 5;
-    u8 c : 2;
-    u8 d : 1;
-} UnkStruct_ov112_021ED7DC_Bits;
-
 typedef struct UnkStruct_ov112_021ED7DC_Arg {
     void *ptr;
     u32 count;
@@ -31,9 +24,9 @@ typedef struct UnkStruct_ov112_021ED7DC_Src {
 
 s32 ov112_021F30BC(void *, UnkStruct_ov112_021ED7DC_Arg *);
 
-s32 ov112_021F3140(void *, UnkStruct_ov112_021ED7DC_Bits *);
+s32 ov112_021F3140(Ov112Record *, UnkStruct_ov112_021ED7DC_Bits *);
 
-s32 ov112_021F31BC(void *);
+s32 ov112_021F31BC(Ov112Record *);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov112_021ED7DC(Ov112PokewalkerApp *arg0) {
@@ -56,7 +49,7 @@ void ov112_021ED7DC(Ov112PokewalkerApp *arg0) {
     } else {
         arg.count = cur - base;
     }
-    ov112_021F30BC(arg0->unk_AA34, &arg);
+    ov112_021F30BC(&arg0->unk_9DFC[23], &arg);
     if (ov112_021F31BC(arg0->unk_9DFC) != 0) {
 
         bits.val = arg0->unk_AD00.unk_0;
@@ -88,14 +81,14 @@ void ov112_021ED7DC(Ov112PokewalkerApp *arg0_) {
     } else {
         arg.count = cur - base;
     }
-    ov112_021F30BC(arg0 + 0xAA34, &arg);
-    if (ov112_021F31BC(arg0 + 0x9DFC) != 0) {
+    ov112_021F30BC(&arg0_->unk_9DFC[23], &arg);
+    if (ov112_021F31BC(arg0_->unk_9DFC) != 0) {
 
         bits.val = ((UnkStruct_ov112_021ED7DC_Src *)(arg0 + 0xAD00))->val;
         bits.b = ((UnkStruct_ov112_021ED7DC_Src *)(arg0 + 0xAD00))->b;
         bits.c = ((UnkStruct_ov112_021ED7DC_Src *)(arg0 + 0xAD00))->c;
         bits.d = ((UnkStruct_ov112_021ED7DC_Src *)(arg0 + 0xAD00))->d;
-        ov112_021F3140(arg0 + 0x9DFC, &bits);
+        ov112_021F3140(arg0_->unk_9DFC, &bits);
     }
 }
 #endif

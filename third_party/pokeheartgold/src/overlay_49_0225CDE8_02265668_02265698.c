@@ -5,6 +5,7 @@
 #include "filesystem.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_49_unk_struct_ov70_02269204.h"
+#include "gf_gfx_loader.h"
 
 typedef enum HeapID HeapID;
 
@@ -39,7 +40,7 @@ enum RotationAxis {
     ROTATION_AXIS_COUNT
 };
 
-void *GfGfxLoader_LoadFromOpenNarc(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd);
+
 
 UnkStruct_ov70_02269204 *ov70_02269190(WiFiPlazaSystem *param0, UnkStruct_ov70_0225C894 *param1, UnkStruct_ov70_02260AD4 *param2, UnkStruct_ov70_0225CA20 *param3, enum HeapID heapID, u32 heapID2);
 

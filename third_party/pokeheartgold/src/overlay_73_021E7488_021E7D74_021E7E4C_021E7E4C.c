@@ -31,9 +31,9 @@ void ov73_021E8148(WifiBattleTowerAppState *appState, OverlayManager *appMan);
 
 void ov73_021E8454(void *arg);
 
-s32 ov73_021E7E4C(void *ovy, s32 *state);
+BOOL ov73_021E7E4C(void *ovy, s32 *state);
 
-s32 ov73_021E7E4C(void *ovy, s32 *state) {
+BOOL ov73_021E7E4C(void *ovy, s32 *state) {
     WifiBattleTowerAppState *work;
     UnkStruct_ov73_021EA68C modes;
     void *heapBuf;

@@ -47,7 +47,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct GF_2DGfxResObjList;
 
@@ -286,30 +286,10 @@ typedef struct SpriteResourcesHeaderList {
     int length;
 } SpriteResourcesHeaderList;
 
-typedef struct GF_2DGfxRawResObj {
-    int id;
-    void *data;
-} GF_2DGfxRawResObj;
 
-typedef struct GF_2DGfxRawResMan {
-    GF_2DGfxRawResObj *resources;
-    int capacity;
-    int count;
-} GF_2DGfxRawResMan;
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
-typedef struct GF_2DGfxResObjList {
-    SpriteResource **resources;
-    int capacity;
-    int count;
-} GF_2DGfxResObjList;
 
-SpriteResource *SpriteResourceCollection_Find(const SpriteResourceCollection *spriteResources, int id);
 
 typedef struct TileRegion {
     int x;
@@ -322,7 +302,6 @@ void sub_020143E0(enum NarcId narcID, int narcIdx, enum HeapID heapID, const Til
 
 void *sub_02014450(enum NarcId narcID, int paletteIndex, enum HeapID heapID);
 
-void *Heap_Alloc(u32 heapID, u32 size);
 
 void Heap_Free(void *ptr);
 
@@ -347,7 +326,7 @@ void sub_0200F748(SpriteResourceManager *param0, PokepicTemplate *spriteTemplate
     NNSG2dImageProxy *imageProxy;
     const NNSG2dImagePaletteProxy *paletteProxy;
 
-    buf = Heap_Alloc(param0->heapID, (((8 * (8 / 2)) * (10 * 10)) * 2));
+    buf = Heap_Alloc((enum HeapID)param0->heapID, (((8 * (8 / 2)) * (10 * 10)) * 2));
 
     TileRegion frame0Region = _020F5C50;
     sub_020143E0((enum NarcId)(spriteTemplate->narcID), spriteTemplate->character, (enum HeapID)(param0->heapID), &frame0Region, buf);

@@ -9,6 +9,7 @@
 #include "list_menu_items.h"
 #include "list_menu.h"
 #include "render_window.h"
+#include "gf_gfx_loader.h"
 
 typedef struct UnkStruct_ov75_022494A4 {
     u8 unk_0[0x4];
@@ -74,7 +75,7 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct ColoredArrow ColoredArrow;
 

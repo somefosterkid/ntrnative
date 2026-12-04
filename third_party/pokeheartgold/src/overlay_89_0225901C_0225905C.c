@@ -15,7 +15,7 @@ struct Easy3DModel;
 
 struct Easy3DObject;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
@@ -25,7 +25,7 @@ struct GraphicsModes;
 
 struct ManagedSprite;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -39,7 +39,7 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -201,7 +201,7 @@ enum HeapID {
     HEAP_ID_MAX,
 };
 
-typedef struct FontOAM FontOAM;
+struct TextOBJ;
 
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 
@@ -423,7 +423,7 @@ typedef struct {
 
 typedef struct NARC NARC;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
 typedef struct PaletteData PaletteData;
 
@@ -470,7 +470,7 @@ typedef struct SpriteSystem SpriteSystem;
 
 typedef struct SpriteManager SpriteManager;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
@@ -537,7 +537,7 @@ typedef struct {
 } UnkStruct_ov113_0225DBCC_sub1;
 
 typedef struct {
-    FontOAM *unk_00;
+    struct TextOBJ *unk_00;
     CharTransferAllocation unk_04;
     u16 unk_10;
 } UnkStruct_ov113_0225E250;

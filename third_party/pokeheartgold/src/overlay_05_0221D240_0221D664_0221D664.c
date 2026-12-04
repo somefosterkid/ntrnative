@@ -28,17 +28,17 @@ struct CameraAngle;
 
 struct CameraLookAt;
 
-struct CameraPerspectiveProjection;
+struct CameraPerspective;
 
 struct CameraPositionHistory;
 
 struct CaptureAttempt;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
 struct ColoredArrow;
 
-struct EasyChatSentence;
+struct MailMessage;
 
 struct EncodingSeed;
 
@@ -46,13 +46,11 @@ struct FieldBagCursor;
 
 struct FieldBattleDTO;
 
-struct FontOAM;
-
-struct G2dRenderer;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
-struct GameRecords;
+struct GameStats;
 
 struct JournalEntry;
 
@@ -66,9 +64,9 @@ struct Mail;
 
 struct ManagedSprite;
 
-struct Menu;
+struct ListMenu2D;
 
-struct MenuTemplate;
+struct ListMenu2DTemplate;
 
 struct MessageBank;
 
@@ -82,13 +80,13 @@ struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct PaletteBuffer;
 
 struct PaletteData;
 
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 
 struct ParticleSystem;
 
@@ -110,23 +108,18 @@ struct PokemonDataBlockD;
 
 struct Poketch;
 
-struct Resource;
+struct GF_2DGfxRawResObj;
 
-struct ResourceCollection;
+struct GF_2DGfxRawResMan;
 
-struct SPLAlphaAnim;
 
-struct SPLBehavior;
 
-struct SPLChildResource;
 
-struct SPLColorAnim;
 
 struct SPLEmitter;
 
 struct SPLEmitterList;
 
-struct SPLEmitterState;
 
 struct SPLManager;
 
@@ -136,11 +129,8 @@ struct SPLParticleList;
 
 struct SPLResource;
 
-struct SPLResourceHeader;
 
-struct SPLScaleAnim;
 
-struct SPLTexAnim;
 
 struct SPLTexture;
 
@@ -154,19 +144,11 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
 
-struct SpriteResource;
+struct GF_2DGfxResObjList;
 
-struct SpriteResourceCollection;
-
-struct SpriteResourceList;
-
-struct SpriteResourceTable;
+struct GF_2DGfxResHeader;
 
 struct SpriteResourcesHeader;
 
@@ -176,9 +158,9 @@ struct SpriteSystem;
 
 struct String;
 
-struct StringList;
+struct ListMenuItem;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct StringTemplateArg;
 
@@ -186,9 +168,9 @@ struct StringTemplateArgHeader;
 
 struct Trainer;
 
-struct TrainerHeader;
+struct TrainerData;
 
-struct TrainerInfo;
+struct PlayerProfile;
 
 struct TrainerIntroData;
 
@@ -226,28 +208,7 @@ enum BattleBackground {
     BACKGROUND_BATTLE_HALL,
 };
 
-typedef struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-} ChatotCry;
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
 typedef u16 charcode_t;
-
-typedef struct EasyChatSentence {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} EasyChatSentence;
 
 typedef struct WiFiHistory {
     u32 unused_00;
@@ -872,33 +833,10 @@ typedef struct BallSeal {
     u8 y;
 } BallSeal;
 
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
-typedef struct Resource {
-    int id;
-    void *data;
-} Resource;
-
-typedef struct ResourceCollection {
-    Resource *resources;
-    int capacity;
-    int count;
-} ResourceCollection;
 
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
@@ -910,39 +848,10 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MAX,
 };
 
-typedef struct SpriteResourceTable {
-    void *entries;
-    int count;
-    enum SpriteResourceType type;
-    u8 loadFromNARC;
-} SpriteResourceTable;
-
-
-typedef struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} TrainerInfo;
-
 typedef struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
 } EncodingSeed;
-
-typedef struct GameRecords {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameRecords;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -973,21 +882,6 @@ typedef struct JournalEntry {
     JournalEntryTrainer trainer;
     u8 onlineEvents[2][42];
 } JournalEntry;
-
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
-
 
 typedef struct Poketch {
     u8 poketchEnabled : 1;
@@ -1067,14 +961,15 @@ typedef struct CaptureAttempt {
 #include "library/spl_texture.h"
 #include "library/spl_manager.h"
 #include "overlay_55.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_items.h"
+#include "list_menu_2d.h"
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;
     void *paletteBuffer;
     void *textureBuffer;
 } G3DPipelineBuffers;
-
-typedef u32 TextColor;
 
 typedef struct ColoredArrow {
     TextColor color;
@@ -1093,49 +988,6 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-
-typedef struct StringList {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} StringList;
-
-typedef struct MenuTemplate {
-    StringList *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} MenuTemplate;
-
-typedef struct Menu {
-    MenuTemplate template;
-    ColoredArrow *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} Menu;
-
-typedef struct CameraPerspectiveProjection {
-    fx32 sinFovY;
-    fx32 cosFovY;
-    fx32 aspectRatio;
-    fx32 nearClip;
-    fx32 farClip;
-} CameraPerspectiveProjection;
-
 typedef struct CameraPositionHistory {
     int historySize;
     int currentHistoryIndex;
@@ -1148,247 +1000,7 @@ typedef struct CameraPositionHistory {
     VecFx32 *positions;
 } CameraPositionHistory;
 
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
 
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-
-enum SPLUpdateCallbackType {
-    SPL_CALLBACK_PRE_UPDATE = 0,
-    SPL_CALLBACK_POST_UPDATE = 1,
-};
-
-typedef void (*SPLEmitterUpdateCallback)(struct SPLEmitter *emitter, enum SPLUpdateCallbackType type);
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
-
-typedef union SPLTextureParam {
-    u32 all;
-    struct {
-        u32 format : 4;
-        u32 s : 4;
-        u32 t : 4;
-        u32 repeat : 2;
-        u32 flip : 2;
-        u32 palColor0 : 1;
-        u32 useSharedTexture : 1;
-        u32 sharedTexID : 8;
-        u32 : 6;
-    };
-} SPLTextureParam;
-
-typedef void *(*SPLAllocFunc)(u32);
-
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
-
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
@@ -1401,13 +1013,6 @@ typedef struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
 } StringTemplateArg;
-
-typedef struct StringTemplate {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} StringTemplate;
 
 void sub_020136B4(struct TextOBJ *fontOAM, int x, int y);
 

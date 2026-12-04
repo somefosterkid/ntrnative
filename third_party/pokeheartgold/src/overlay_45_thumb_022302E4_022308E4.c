@@ -1,8 +1,9 @@
 #include "global.h"
 #include "billboard.h"
 #include "overlay_45_unk_struct_ov66_02234798.h"
+#include "unk_02018000.h"
 
-s32 sub_020182A8(void *, s32, s32, s32);
+
 
 s32 sub_02023E50(Billboard *billboard, const VecFx32 *pos);
 

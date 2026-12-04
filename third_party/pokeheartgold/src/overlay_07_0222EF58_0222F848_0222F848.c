@@ -12,6 +12,7 @@
 #include "pokepic.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -21,7 +22,6 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
 
-BOOL ov07_0221FB78(BattleAnimSystem *system, int battlerRole);
 
 void ov07_0222F764(SysTask *task, void *param);
 

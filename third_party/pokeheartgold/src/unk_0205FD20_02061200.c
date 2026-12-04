@@ -630,7 +630,7 @@ enum CalculatedHeightSource {
 const fx32 sub_02054940(const FieldSystem *fieldSystem, const fx32 objectHeight, const fx32 objectX, const fx32 objectZ, u8 *newObjectHeightSource);
 
 int sub_02061200(int xSrc, int zSrc, int xDst, int zDst);
-int sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
+BOOL sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
 int sub_02061248(FieldSystem *fieldSystem, VecFx32 *pos, int dynamicHeightCalculationEnabled);
 
 int sub_02061200(int xSrc, int zSrc, int xDst, int zDst)
@@ -650,7 +650,7 @@ int sub_02061200(int xSrc, int zSrc, int xDst, int zDst)
     return 1 ;
 }
 
-int sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos)
+BOOL sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos)
 {
     u8 newObjectHeightSource;
     fx32 objectHeight = sub_02054940(fieldSystem, pos->y, pos->x, pos->z, &newObjectHeightSource);

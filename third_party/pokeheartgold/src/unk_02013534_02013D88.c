@@ -5,14 +5,8 @@
 #include "bg_window.h"
 #include "obj_char_transfer.h"
 #include "sprite.h"
-
-typedef struct UnkStruct_02013034_t {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    struct UnkStruct_02013034_t *unk_0C;
-    struct UnkStruct_02013034_t *unk_10;
-} UnkStruct_02013034;
+#include "unk_struct_02013034.h"
+#include "unk_02013534_font_system.h"
 
 int sub_02013DE0(const Window *param0, const UnkStruct_02013034 *param1, char *param2, int param3, int param4, int param5, int param6);
 
@@ -24,8 +18,6 @@ int sub_02013E24(const UnkStruct_02013034 *param0, int param1);
 
 struct FontOAM;
 struct UnkStruct_02012744_t;
-typedef struct FontOAM FontOAM;
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 typedef struct {
     const UnkStruct_02012744 *unk_00;
     const Window *unk_04;
@@ -40,24 +32,6 @@ typedef struct {
     int unk_28;
     enum HeapID heapID;
 } UnkStruct_020127E8;
-typedef struct {
-    Sprite *unk_00;
-    int unk_04;
-    int unk_08;
-} UnkStruct_02012CE0_sub1;
-struct FontOAM {
-    UnkStruct_02012CE0_sub1 *unk_00;
-    int unk_04;
-    const Sprite *unk_08;
-    int x;
-    int y;
-};
-struct UnkStruct_02012744_t {
-    void *unk_00[12];
-    NNSG2dCellDataBank *unk_30[12];
-    FontOAM *unk_60;
-    int unk_64;
-};
 Sprite *sub_02013EF0(const UnkStruct_020127E8 *param0, const UnkStruct_02013034 *param1, const NNSG2dImageProxy *param2);
 void sub_02013E78(const UnkStruct_020127E8 *param0, const UnkStruct_02013034 *param1, const NNSG2dImageProxy *param2, FontOAM *param3);
 void sub_02013ECC(FontOAM *param0);

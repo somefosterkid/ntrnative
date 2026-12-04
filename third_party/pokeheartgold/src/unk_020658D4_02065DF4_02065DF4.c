@@ -5,6 +5,7 @@
 #include "map_object.h"
 #include "player_avatar.h"
 #include "sys_task.h"
+#include "unk_struct_02069_ca8.h"
 
 
 enum MapHeaderID {
@@ -799,9 +800,9 @@ u32 sub_020623D8(u32);
 
 u32 sub_02066444(u32);
 
-BOOL sub_02065DF4(LocalMapObject *mapObj, u8 *arg1);
+BOOL sub_02065DF4(LocalMapObject *mapObj, UnkStruct_02069CA8 *arg1);
 
-BOOL sub_02065DF4(LocalMapObject *mapObj, u8 *arg1) {
+BOOL sub_02065DF4(LocalMapObject *mapObj, UnkStruct_02069CA8 *arg1) {
     s32 dir;
     u32 action;
     u8 ret;
@@ -828,22 +829,22 @@ BOOL sub_02065DF4(LocalMapObject *mapObj, u8 *arg1) {
         if (kind != 0) {
             if (flag != 0) {
                 movement = ov01_0220542C(kind, sub_020623D8(kind));
-                *(u16 *)(arg1 + 0xA) = (u16)(((u32)((u16)sub_02066444(movement) << 0x1E) >> 0x1D) | (*(u16 *)(arg1 + 0xA) & ~6));
+                arg1->unk_0A = (u16)(((u32)((u16)sub_02066444(movement) << 0x1E) >> 0x1D) | (arg1->unk_0A & ~6));
                 sub_02069E50(mapObj, movement);
                 ret = 2;
-                arg1[2] = 0;
-                arg1[3] = 0;
+                arg1->unk_02 = 0;
+                arg1->unk_03 = 0;
                 sub_02069E28(mapObj, (u8)PlayerAvatar_GetFacingDirection(avatar));
             } else {
                 if (PlayerAvatar_CheckFlag6(avatar) == FALSE) {
                     return FALSE;
                 }
                 movement = ov01_0220542C(kind, action);
-                *(u16 *)(arg1 + 0xA) = (u16)(((u32)((u16)sub_02066444(movement) << 0x1E) >> 0x1D) | (*(u16 *)(arg1 + 0xA) & ~6));
+                arg1->unk_0A = (u16)(((u32)((u16)sub_02066444(movement) << 0x1E) >> 0x1D) | (arg1->unk_0A & ~6));
                 sub_02069E50(mapObj, movement);
                 ret = 2;
-                arg1[2] = 0;
-                arg1[3] = 0;
+                arg1->unk_02 = 0;
+                arg1->unk_03 = 0;
                 sub_02069E28(mapObj, 0);
             }
         } else if (flag != 0) {
@@ -853,7 +854,7 @@ BOOL sub_02065DF4(LocalMapObject *mapObj, u8 *arg1) {
             movement = sub_0206234C(dir, (enum MovementAction)action);
         }
         MapObject_ForceSetHeldMovement(mapObj, movement);
-        arg1[0] = ret;
+        arg1->unk_00 = ret;
         return TRUE;
     }
     return FALSE;

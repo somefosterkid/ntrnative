@@ -38,6 +38,7 @@
 #include "field/terrain_collision_manager.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "overlay_80_battle_tower.h"
 
 void ov80_0223ADB8(LinearInterpolationTaskS32 *task, s32 start, s32 end, s32 numSteps);
 
@@ -62,7 +63,6 @@ struct FieldEffectManager;
 struct TaskManager;
 struct FieldWildBattleMetadata;
 struct FogManager;
-struct G2dRenderer;
 struct HBlankSystem;
 struct HoneyTreeShakeList;
 struct JournalEntry;
@@ -97,10 +97,6 @@ struct PoketchSystem;
 struct RadarChain;
 struct SaveData;
 struct Signpost;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct SpriteResourcesHeader;
 struct String;
 struct ListMenuItem;
@@ -900,8 +896,6 @@ enum Screen {
     SCREEN_BOTTOM,
 };
 BOOL ov80_0223ADC8(LinearInterpolationTaskS32 *task);
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -913,7 +907,6 @@ typedef struct {
 typedef struct ListMenuCursor ListMenuCursor;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-typedef struct ListMenu2D ListMenu2D;
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 typedef struct TradeRoomMonDisplayData {
     u16 species;

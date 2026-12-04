@@ -7,14 +7,12 @@
 #include "sys_task.h"
 #include "overlay_01_unk_struct_ov5_021f5a34.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
 void sub_02023EA4(Billboard *billboard, u8 draw);
 typedef struct {
     int unk_00;
     FieldEffectManager *unk_04;
     UnkStruct_ov5_021F5A34 *unk_08;
-    MapObject *unk_0C;
+    LocalMapObject *unk_0C;
 } UnkStruct_ov5_021F5D8C;
 typedef struct {
     int unk_00;

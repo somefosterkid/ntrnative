@@ -98,33 +98,33 @@ static void ov08_02221BD0(u16 *buttonData, u16 *screenData, u8 xOffset, u8 yOffs
     }
 }
 
-s32 ov08_02221C20(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
+u16 *ov08_02221C20(BattleParty *battleParty, u32 button, enum BattleSubMenuButtonState buttonState, BOOL isAltButton);
 
-s32 ov08_02221C20(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
-    switch (arg1) {
+u16 *ov08_02221C20(BattleParty *battleParty, u32 button, enum BattleSubMenuButtonState buttonState, BOOL isAltButton) {
+    switch (button) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
     case 5:
-        if (arg3 == 0) {
-            return arg0 + 0x1EC + (0xC0 * arg2);
+        if (isAltButton == 0) {
+            return battleParty->partyPokemonButtonData[buttonState];
         }
-        return arg0 + 0x4EC + (0xC0 * arg2);
+        return battleParty->altPartyPokemonButtonData[buttonState];
     case 6:
-        return arg0 + 0xB84 + (0x32 * arg2);
+        return battleParty->cancelButtonData[buttonState];
     case 7:
-        return arg0 + 0xC4C + (0x3FC * arg2);
+        return battleParty->shiftPokemonButtonData[buttonState];
     case 8:
     case 9:
     case 10:
     case 11:
-        return arg0 + 0x7EC + (0x82 * arg2);
+        return battleParty->summaryCheckMovesButtonData[buttonState];
     case 12:
-        return arg0 + 0x9F4 + (0x32 * arg2);
+        return battleParty->prevPokemonButtonData[buttonState];
     case 13:
-        return arg0 + 0xABC + (0x32 * arg2);
+        return battleParty->nextPokemonButtonData[buttonState];
     case 14:
     case 15:
     case 16:
@@ -138,18 +138,18 @@ s32 ov08_02221C20(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     case 25:
     case 26:
     case 27:
-        return arg0 + 0x1840 + (0xC0 * arg2);
+        return battleParty->moveButtonData[buttonState];
     case 28:
     case 29:
-        return arg0 + 0x1B40 + (arg2 * 0x104);
+        return battleParty->learnMoveConfirmButtonData[buttonState];
     case 18:
-        return arg0 + 0x1E4C + (0x48 * arg2);
+        return battleParty->contestStatsButtonData[buttonState];
     case 30:
     case 31:
     case 32:
     case 33:
-        return arg0 + 0x1F24 + (0x14 * arg2);
+        return battleParty->moveSummaryScreenMoveButtonData[buttonState];
     default:
-        return 0;
+        return NULL;
     }
 }

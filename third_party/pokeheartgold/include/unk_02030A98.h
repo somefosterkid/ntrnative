@@ -24,6 +24,8 @@ void sub_02030AA4(struct BattleFactoryStreakFlags *flags, u8 field, u8 challenge
 u32 sub_02030AD4(struct BattleFactoryStreakFlags *flags, u8 field, u8 challengeType, void *unused);
 struct BattleFactoryStreakFlags *sub_02030AE8(SaveData *saveData);
 struct BattleHallSave *sub_02030B04(SaveData *saveData);
+BOOL sub_02030B14(struct BattleHallSave *save);
+void sub_02030B1C(struct BattleHallSave *save, BOOL didSave);
 struct BattleHallStreakFlags *sub_02030C5C(SaveData *saveData);
 void sub_02030C6C(struct BattleHallStreakFlags *flags, u8 field, u8 challengeType, u8 unused, u8 *value);
 u32 sub_02030CA0(struct BattleHallStreakFlags *flags, u8 field, u8 challengeType, u8 unused, void *unused2);
@@ -43,11 +45,7 @@ u16 sub_02031108(struct FrontierSave *, int, int, u16);
 void sub_0203126C(struct FrontierSave *a0, u32 a1, u32 a2, u16 a3);
 u32 *sub_020312C4(SaveData *saveData, u32 a1, u32 *out);
 u16 sub_020312E0(SaveData *saveData, u32 *a1, u32 a2, u32 a3);
-#if defined(SDK_PORT) || defined(NONMATCHING) // as defined (tools/hg/absorb.py)
-u32 sub_02030E98(BattleCastleSave *a0);
-#else
-u32 sub_02030E98(u32 a0);
-#endif
+u32 sub_02030E98(struct BattleArcadeSave *a0);
 void sub_02031188(struct FrontierSave *frontier);
 
 #endif // POKEHEARTGOLD_UNK_02030A98_H

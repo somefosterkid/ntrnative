@@ -6,7 +6,6 @@ struct PokedexAppData;
 #include "sprite_system.h"
 #include "application/pokedex/pokedex_internal.h"
 
-void ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
 
 s32 ov18_021F967C(s32);
 
@@ -26,7 +25,7 @@ void ov18_021F21FC(PokedexAppData *arg0, s32 arg1, s32 arg2) {
 
     v0 = arg2;
     ptr = GfGfxLoader_GetCharDataFromOpenNarc(arg0->gfxNarc, ov18_021F967C(arg2), 1, &ppCharData, HEAP_ID_POKEDEX_APP);
-    ov18_021F111C(arg0, arg1, ppCharData->pRawData, 0x180, 2);
+    ov18_021F111C(arg0, arg1, ppCharData->pRawData, 0x180, NNS_G2D_VRAM_TYPE_2DSUB);
     v1 = SpriteManager_FindPlttResourceOffset(arg0->unk_066C, 0xC558, 2);
     ManagedSprite_SetPaletteOverride(arg0->unk_0670[arg1], v1 + ov18_021F9688(v0));
     Heap_Free(ptr);

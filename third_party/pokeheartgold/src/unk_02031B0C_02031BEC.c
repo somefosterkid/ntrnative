@@ -1,13 +1,15 @@
 #include "global.h"
 
-void sub_02031BEC(void *arg0, s32 arg1);
+#include "unk_02031B0C.h"
 
-u32 sub_02031C00(void *arg0);
+void sub_02031BEC(SaveApricornBox *arg0, s32 arg1);
 
-void sub_02031BEC(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x1C) = (s32)((0x3FFFFFFF & *(s32 *)((u8 *)arg0 + 0x1C)) | (arg1 << 0x1E));
+u32 sub_02031C00(SaveApricornBox *arg0);
+
+void sub_02031BEC(SaveApricornBox *arg0, s32 arg1) {
+    arg0->mixWord = (u32)((0x3FFFFFFF & arg0->mixWord) | (arg1 << 0x1E));
 }
 
-u32 sub_02031C00(void *arg0) {
-    return (u32) * (u32 *)((u8 *)arg0 + 0x1C) >> 0x1E;
+u32 sub_02031C00(SaveApricornBox *arg0) {
+    return arg0->mixWord >> 0x1E;
 }

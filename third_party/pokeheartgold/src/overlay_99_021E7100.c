@@ -15,7 +15,7 @@ s32 ov98_0221EF64(u32 arg0);
 u16 ov99_021E70E8(const PokeathlonCourseSummary *, s32);
 
 struct OverlayManager;
-BOOL ov99_021E714C(OverlayManager *appMan);
+BOOL ov99_021E714C(PokeathlonMedals *medals);
 
 s32 ov99_021E7150(PokeathlonMedals *medals);
 
@@ -45,7 +45,7 @@ u8 ov99_021E7124(Obj99 *arg0) {
     return v1;
 }
 
-BOOL ov99_021E714C(OverlayManager *appMan) {
+BOOL ov99_021E714C(PokeathlonMedals *medals) {
     return 1;
 }
 

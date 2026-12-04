@@ -19,15 +19,13 @@ struct MessageFormat;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
-typedef struct MsgData MessageLoader;
 
 
-typedef struct MessageFormat StringTemplate;
 
 
 typedef struct {
-    MessageLoader *unk_00[9];
-    StringTemplate *unk_24;
+    MsgData *unk_00[9];
+    MessageFormat *unk_24;
     String *unk_28;
     String *unk_2C;
     WiFiPlazaSystem *unk_30;
@@ -96,16 +94,15 @@ struct PlayerProfile;
 
 struct WiFiPlazaProfile;
 
-typedef struct PlayerProfile TrainerInfo;
 
 
 WiFiPlazaProfile *ov45_0222A5C0(WiFiPlazaSystem *param0);
 
-void ov45_0222A844(const WiFiPlazaProfile *profile, TrainerInfo *param1, enum HeapID heapID);
+void ov45_0222A844(const WiFiPlazaProfile *profile, PlayerProfile *param1, enum HeapID heapID);
 
 
 void ov47_02258D78(UnkStruct_ov68_0225CB70 *param0, u32 param1, enum HeapID heapID) {
-    TrainerInfo *v0 = PlayerProfile_New(heapID);
+    PlayerProfile *v0 = PlayerProfile_New(heapID);
     const WiFiPlazaProfile *v1 = ov45_0222A5C0(param0->unk_30);
 
     ov45_0222A844(v1, v0, heapID);

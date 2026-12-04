@@ -65,7 +65,7 @@ void g_plot(inout GPixel S, int k, GPx px, uvec4 col) {
     S.depth = px.depth;
     S.opaque_id = id;
     S.trans_id = 255u;
-    S.flags = (S.flags & F_STENCIL) | F_WRITTEN | (fogbit ? F_FOG : 0u) | (px.edge ? F_EDGE : 0u);
+    S.flags = (S.flags & F_STENCIL) | F_WRITTEN | F_SOLID | (fogbit ? F_FOG : 0u) | (px.edge ? F_EDGE : 0u);
     return;
   }
   // translucent: not over a pixel the same polygon ID wrote translucently
@@ -131,7 +131,7 @@ uvec4 g_plot4(inout uvec4 C, inout uvec4 D, inout uvec4 F, inout uvec4 I, uvec4 
       g_trans4(C, D, F, I, w, dep, attr, col.rgb, a, a < 31u);
     }
   } else if (a >= 31u) { // opaque: colour, depth, ID, fog and edge flags replaced (the stencil kept)
-    uvec4 f = (F & ~uvec4(255u)) | (F & F_STENCIL) | uvec4(F_WRITTEN | ((attr & 0x8000u) != 0u ? F_FOG : 0u)) | (edge & F_EDGE);
+    uvec4 f = (F & ~uvec4(255u)) | (F & F_STENCIL) | uvec4(F_WRITTEN | F_SOLID | ((attr & 0x8000u) != 0u ? F_FOG : 0u)) | (edge & F_EDGE);
     C = g_sel(C, uvec4(col.r | (col.g << 6) | (col.b << 12) | (31u << 18)), P);
     D = g_sel(D, dep, P);
     I = g_sel(I, uvec4(id | (255u << 8)), P);

@@ -1,11 +1,9 @@
 #include "global.h"
 #include "player_avatar.h"
+#include "map_object.h"
 
 struct ApproachingTrainerTemplate;
-struct MapObject;
 struct PlayerAvatar;
-typedef struct MapObject MapObject;
-u32 MapObject_GetScriptID(const MapObject *mapObj);
 u16 ScriptNumToTrainerNum(u16 scriptID);
 BOOL TrainerNumIsDouble(u32 trainerID);
 typedef struct ApproachingTrainerTemplate {
@@ -14,9 +12,8 @@ typedef struct ApproachingTrainerTemplate {
     int script;
     int trainerID;
     BOOL isDoubleBattle;
-    MapObject *trainerMapObj;
+    LocalMapObject *trainerMapObj;
 } ApproachingTrainerTemplate;
-u32 MapObject_GetType(const MapObject *mapObj);
 enum TrainerType {
     TRAINER_TYPE_NONE = 0,
     TRAINER_TYPE_NORMAL = 1,
@@ -31,17 +28,15 @@ enum TrainerType {
     TRAINER_TYPE_UNK_010 = 10,
     TRAINER_TYPE_UNK_011 = 11,
 };
-int MapObject_GetFacingDirection(const MapObject *mapObj);
-int MapObject_GetParam(const MapObject *mapObj, int index);
-int sub_02064298(const MapObject *trainerMapObj);
-int sub_0206439C(const MapObject *mapObj, int direction, int range, int playerX, int playerZ, int unused);
-BOOL sub_02064468(const MapObject *mapObj, int direction, int distance);
+int sub_02064298(LocalMapObject *trainerMapObj);
+int sub_0206439C(LocalMapObject *mapObj, int direction, int range, int playerX, int playerZ, int unused);
+BOOL sub_02064468(LocalMapObject *mapObj, int direction, int distance);
 
-void GetEngagingTrainerParams(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, int direction);
-int sub_02064298(const MapObject *trainerMapObj);
-int sub_020642C4(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, int *direction);
+void GetEngagingTrainerParams(ApproachingTrainerTemplate *apprTrTemplate, LocalMapObject *trainerMapObj, int distance, int direction);
+int sub_02064298(LocalMapObject *trainerMapObj);
+int sub_020642C4(LocalMapObject *trainerMapObj, PlayerAvatar *playerAvatar, int *direction);
 
-void GetEngagingTrainerParams(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, int direction) {
+void GetEngagingTrainerParams(ApproachingTrainerTemplate *apprTrTemplate, LocalMapObject *trainerMapObj, int distance, int direction) {
     apprTrTemplate->distance = distance;
     apprTrTemplate->direction = direction;
     apprTrTemplate->script = MapObject_GetScriptID(trainerMapObj);
@@ -50,7 +45,7 @@ void GetEngagingTrainerParams(ApproachingTrainerTemplate *apprTrTemplate, MapObj
     apprTrTemplate->trainerMapObj = trainerMapObj;
 }
 
-int sub_02064298(const MapObject *trainerMapObj) {
+int sub_02064298(LocalMapObject *trainerMapObj) {
     int trainerType = MapObject_GetType(trainerMapObj);
 
     switch (trainerType) {
@@ -66,7 +61,7 @@ int sub_02064298(const MapObject *trainerMapObj) {
     return trainerType;
 }
 
-int sub_020642C4(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, int *direction) {
+int sub_020642C4(LocalMapObject *trainerMapObj, PlayerAvatar *playerAvatar, int *direction) {
     int trainerSightRange, trainerFaceDir, playerX, playerZ, distance;
 
     int trainerType = sub_02064298(trainerMapObj);

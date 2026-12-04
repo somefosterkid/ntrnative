@@ -1,31 +1,33 @@
 #include "global.h"
 
-s32 sub_0202DB80(void *arg0);
+#include "global_trade.h"
 
-s32 sub_0202DB80(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0xF0);
+u32 sub_0202DB80(GlobalTrade *globalTrade);
+
+u32 sub_0202DB80(GlobalTrade *globalTrade) {
+    return globalTrade->depositTradeDatestamp;
 }
 
-void sub_0202DB88(void *arg0, s32 arg1);
+void sub_0202DB88(GlobalTrade *globalTrade, u32 datestamp);
 
-void sub_0202DB88(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg1;
+void sub_0202DB88(GlobalTrade *globalTrade, u32 datestamp) {
+    globalTrade->depositTradeDatestamp = datestamp;
 }
 
-s32 sub_0202DB90(void *arg0);
+u32 sub_0202DB90(GlobalTrade *globalTrade);
 
-s32 sub_0202DB90(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0xF4);
+u32 sub_0202DB90(GlobalTrade *globalTrade) {
+    return globalTrade->searchTradeDatestamp;
 }
 
-void sub_0202DB98(void *arg0, s32 arg1);
+void sub_0202DB98(GlobalTrade *globalTrade, u32 datestamp);
 
-void sub_0202DB98(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0xF4) = arg1;
+void sub_0202DB98(GlobalTrade *globalTrade, u32 datestamp) {
+    globalTrade->searchTradeDatestamp = datestamp;
 }
 
-u16 sub_0202DBA0(void *arg0);
+u16 sub_0202DBA0(GlobalTrade *globalTrade);
 
-u16 sub_0202DBA0(void *arg0) {
-    return *(u16 *)((u8 *)arg0 + 0xEE);
+u16 sub_0202DBA0(GlobalTrade *globalTrade) {
+    return globalTrade->neverSet_EE;
 }

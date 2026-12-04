@@ -39,7 +39,7 @@ typedef struct SpriteResourcesHeaderList SpriteResourcesHeaderList;
 
 void ManagedSprite_SetAnimationFrame(ManagedSprite *managedSprite, u16 frame);
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 
 void ManagedSprite_SetPositionXY(ManagedSprite *managedSprite, s16 x, s16 y);
 

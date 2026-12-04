@@ -9,7 +9,7 @@ void ov96_02215914(s32 *arg0, s32 arg1);
 
 void ov96_02215914(s32 *param_1, s32 param_2);
 void ov96_02215944(s32 *param_1, s32 param_2, s32 param_3);
-void ov96_02215958(void *arg0, s32 arg1);
+void ov96_02215958(VecFx32 *arg0, s32 arg1);
 s32 ov96_021E637C(PokeathlonCourseData *);
 s32 ov96_02215984(PokeathlonCourseData *arg0, u8 *arg1);
 
@@ -38,27 +38,27 @@ void ov96_02215944(s32 *param_1, s32 param_2, s32 param_3) {
     return;
 }
 
-void ov96_02215958(void *arg0, s32 arg1) {
+void ov96_02215958(VecFx32 *arg0, s32 arg1) {
     s32 v0;
     s32 v1;
     s32 v2;
 
-    v0 = *(s32 *)arg0;
+    v0 = arg0->x;
     v2 = 0 - arg1;
     if (v0 > 0) {
         if (v0 > arg1) {
-            *(s32 *)arg0 = arg1;
+            arg0->x = arg1;
         }
     } else if (v0 < v2) {
-        *(s32 *)arg0 = v2;
+        arg0->x = v2;
     }
-    v1 = *(s32 *)((u8 *)arg0 + 4);
+    v1 = arg0->y;
     if (v1 > 0) {
         if (v1 > arg1) {
-            *(s32 *)((u8 *)arg0 + 4) = arg1;
+            arg0->y = arg1;
         }
     } else if (v1 < v2) {
-        *(s32 *)((u8 *)arg0 + 4) = v2;
+        arg0->y = v2;
     }
 }
 

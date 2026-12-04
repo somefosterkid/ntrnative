@@ -38,8 +38,6 @@ u8 ov08_02224B88(BattleSubMenuCursor *cursor);
 struct BufferManager;
 struct BattleCursor;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_ov114_0225E854_t;

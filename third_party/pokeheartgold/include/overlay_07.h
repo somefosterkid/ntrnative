@@ -1,6 +1,9 @@
 #ifndef POKEHEARTGOLD_OVERLAY_07_H
 #define POKEHEARTGOLD_OVERLAY_07_H
 
+struct BattleAnimSystem;
+struct SPLEmitter;
+
 #include "battle/battle.h"
 
 typedef struct {
@@ -26,5 +29,16 @@ BOOL ov07_02233E88(UnkBallData *data);
 void ov07_02232AB8(BallCapsuleSealEffect *sealEffect);
 BOOL ov07_02232A54(BallCapsuleSealEffect *sealEffect);
 s16 ov07_02234B5C(int battlerType, int a1);
+
+
+BOOL ov07_0221BFC0(struct BattleAnimSystem *system);
+void ov07_022207D0(struct SPLEmitter *emitter, int behaviorMode, int targetMode);
+BOOL ov07_0221FB78(struct BattleAnimSystem *system, int battlerRole);
+
+u8 ov07_02231924(struct BattleAnimSystem *system, s32 battler);
+
+void ov07_02231AD0(s32 param_1, VecFx32 *param_2, u32 param_3, s32 param_4);
+
+void ov07_02231DE0(int key, VecFx32 *numEntry, BOOL a2, int a3);
 
 #endif // POKEHEARTGOLD_OVERLAY_07_H

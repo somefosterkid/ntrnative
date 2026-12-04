@@ -53,7 +53,7 @@ void ov01_021EACBC(FieldCameraState *p, u8 a1) {
 
 void ov01_021EAE50(Camera *camera, u16 *from, u16 *to, s32 step, u8 total);
 
-void ov01_021EAEA4(Camera *camera, void *offset, s32 step, s32 total);
+void ov01_021EAEA4(Camera *camera, VecFx32 *offset, s32 step, s32 total);
 
 void ov01_021EAD8C(FieldCameraState *state);
 

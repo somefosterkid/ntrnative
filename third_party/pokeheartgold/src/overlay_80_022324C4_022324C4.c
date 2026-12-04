@@ -8,6 +8,7 @@
 #include "save_vars_flags.h"
 #include "battle_castle_save.h"
 #include "save_frontier.h"
+#include "player_avatar.h"
 
 struct BattleCastle;
 
@@ -538,7 +539,7 @@ enum BattleFrontierStatsIndex sub_0205C1F0(u8 challengeType);
 
 enum BattleFrontierStatsIndex sub_0205C218(u8 challengeType);
 
-int sub_0205C268(u32 statIndex);
+
 
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 

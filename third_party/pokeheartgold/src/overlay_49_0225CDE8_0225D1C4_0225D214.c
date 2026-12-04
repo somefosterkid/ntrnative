@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle/battle.h"
 #include "overlay_08_battle_party.h"
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 
 struct ActionOrderEntry;
 
@@ -853,10 +854,9 @@ struct PokeParty {
     u8 slotExists;
 };
 
-void ov49_0225D224(BattleEventItem *item, BtlServerFlow *flow, int monId, s32 *work, u8 type);
+typedef void (*UnkFuncPtr_ov70_02261C60)(UnkStruct_ov70_02260BB8 *, UnkStruct_ov70_022610B8 *);
+void ov49_0225D224(UnkStruct_ov70_02260BB8 *param0, UnkStruct_ov70_022610B8 *param1, int param2, int param3, UnkFuncPtr_ov70_02261C60 param4);
 
-void ov49_0225D214(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
-
-void ov49_0225D214(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    ov49_0225D224(item, flow, monId, work, 0);
+void ov49_0225D214(UnkStruct_ov70_02260BB8 *param0, UnkStruct_ov70_022610B8 *param1, u8 param2, int param3) {
+    ov49_0225D224(param0, param1, param2, param3, NULL);
 }

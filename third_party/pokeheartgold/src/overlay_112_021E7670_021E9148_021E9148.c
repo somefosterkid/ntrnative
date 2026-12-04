@@ -12,29 +12,23 @@
 #include "text.h"
 #include "overlay_112_pokewalker_app.h"
 
-void ov112_021E9148(Window *param_1, Ov112PokewalkerApp *param_2, const u8 *param_3, u8 *param_4) {
+void ov112_021E9148(Window *param_1, Ov112PokewalkerApp *param_2, const Ov112CardEntry *param_3, u8 *param_4) {
     MsgData *msgData;
     String *pSVar1;
-    const u8 *sVar2;
-    Window *window;
     s32 iVar3;
 
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 0xed, HEAP_ID_154);
     FontID_Alloc(FONT_UNK_5, HEAP_ID_154);
     iVar3 = 0;
-    sVar2 = param_3;
-    window = param_1;
     do {
-        pSVar1 = NewString_ReadMsgData(param_2->msgData2, (u32) * (u16 *)(sVar2 + 0x80));
-        AddTextPrinterParameterizedWithColor(window, FONT_UNK_5, pSVar1, 2, 1, 0xff, 0x30100, (PrinterCallback_t)0x0);
+        pSVar1 = NewString_ReadMsgData(param_2->msgData2, (u32)param_3->unk_80[iVar3].a);
+        AddTextPrinterParameterizedWithColor(&param_1[iVar3], FONT_UNK_5, pSVar1, 2, 1, 0xff, 0x30100, (PrinterCallback_t)0x0);
         String_Delete(pSVar1);
-        sVar2 = sVar2 + 6;
         iVar3 = iVar3 + 1;
-        window = window + 1;
     } while (iVar3 < 10);
     iVar3 = 0;
     do {
-        pSVar1 = NewString_ReadMsgData(msgData, (u32) * (u16 *)(param_3 + (u32) * (u8 *)(param_4 + iVar3) * 0x14 + 8));
+        pSVar1 = NewString_ReadMsgData(msgData, (u32)param_3->mons[param_4[iVar3]].species);
         AddTextPrinterParameterizedWithColor(&param_1[iVar3 + 10], FONT_UNK_5, pSVar1, 2, 1, 0xff, 0x30100, (PrinterCallback_t)0x0);
         String_Delete(pSVar1);
         iVar3 = iVar3 + 1;

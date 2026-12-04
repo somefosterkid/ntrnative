@@ -20,7 +20,7 @@ struct String;
 struct TextOBJ;
 struct WaitingIcon;
 struct TrainerIntroData;
-struct UnkStruct_02013534;
+struct UnkStruct_02012744_t;
 
 struct UnkStruct_ov10_0221FB28_t;
 typedef struct UnkStruct_ov10_0221FB28_t UnkStruct_ov10_0221FB28;
@@ -43,7 +43,7 @@ struct UnkStruct_ov10_0221FB28_t {
     u16 unk_424[96];
     u16 unk_4E4[48];
     u16 unk_544[2][384];
-    struct UnkStruct_02013534 *unk_B44;
+    struct UnkStruct_02012744_t *unk_B44;
     struct TextOBJ *unk_B48[4];
     struct GF3DVramMan *unk_B58;
     struct ParticleSystem *unk_B5C;

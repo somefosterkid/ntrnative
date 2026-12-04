@@ -56,7 +56,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct String;
 
@@ -142,7 +142,7 @@ typedef struct NARC NARC;
 
 typedef struct SpriteResource SpriteResource;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
 
 typedef struct SpriteAnimFrame {
@@ -370,7 +370,7 @@ typedef struct BattleFactoryApp {
     struct Options *options;
     struct SaveData *saveData;
     struct PokemonSummary *monSummary;
-    struct { struct SpriteList *spriteList; G2dRenderer g2dRenderer; struct SpriteResourceCollection *resourceCollection[4]; struct SpriteResource *resources[4][1]; } spriteMan;
+    struct { struct SpriteList *spriteList; G2dRenderer g2dRenderer; struct GF_2DGfxResMan *resourceCollection[4]; struct SpriteResource *resources[4][1]; } spriteMan;
     u8 unk_310[80];
     struct BattleFactoryAppPokeballSprite *ballSprites[6];
     struct BattleFactoryAppCursorSprite *unk_378_;

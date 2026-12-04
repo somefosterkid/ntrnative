@@ -7,6 +7,7 @@
 #include "overlay_12_field_battle_dto.h"
 #include "save_vars_flags.h"
 #include "save_frontier.h"
+#include "player_avatar.h"
 
 struct BattleFactory;
 
@@ -46,7 +47,7 @@ enum BattleFrontierStatsIndex sub_0205BFF0(u8 isOpenLevel, u8 challengeType);
 
 enum BattleFrontierStatsIndex sub_0205C048(u8 isOpenLevel, u8 challengeType);
 
-int sub_0205C268(u32 statIndex);
+
 
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 

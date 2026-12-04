@@ -1,4 +1,5 @@
 #include "global.h"
+#include "main.h"
 
 #include "overlay_112_ir_state.h"
 #include "bg_window.h"
@@ -54,7 +55,7 @@ s32 ov112_021E76CC(OverlayManager *man) {
     Heap_Create(HEAP_ID_3, HEAP_ID_154, 0x70000U);
     v0 = OverlayManager_CreateAndGetData(man, sizeof(Ov112PokewalkerApp), HEAP_ID_154);
     memset(v0, 0, sizeof(Ov112PokewalkerApp));
-    v0->saveData = *(SaveData **)((u8 *)(OverlayManager_GetArgs(man)) + 8);
+    v0->saveData = ((UnkStruct_02111868_sub *)OverlayManager_GetArgs(man))->saveData;
     ov112_021E795C(v0);
     SetKeyRepeatTimers(3, 8);
     EnableTouchPad();

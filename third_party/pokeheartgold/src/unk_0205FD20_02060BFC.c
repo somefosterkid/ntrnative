@@ -2,25 +2,23 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
 int MapObjectManager_GetObjectCount(const MapObjectManager *mapObjMan);
-const MapObject *MapObjectManager_GetObjects2(const MapObjectManager *mapObjMan);
-void MapObjectArray_NextObject(const MapObject **mapObj);
-u32 MapObject_GetFlagsBitsMask(const MapObject *mapObj, u32 flag);
-const MapObjectManager *MapObject_GetManager(const MapObject *mapObj);
-int MapObject_GetPreviousXCoord(const MapObject *mapObj);
-int MapObject_GetPreviousZCoord(const MapObject *mapObj);
-int MapObject_GetXCoord(const MapObject *mapObj);
-int MapObject_GetYCoord(const MapObject *mapObj);
-int MapObject_GetZCoord(const MapObject *mapObj);
+const LocalMapObject *MapObjectManager_GetObjects2(const MapObjectManager *mapObjMan);
+void MapObjectArray_NextObject(const LocalMapObject **mapObj);
+u32 MapObject_GetFlagsBitsMask(const LocalMapObject *mapObj, u32 flag);
+const MapObjectManager *MapObject_GetManager(const LocalMapObject *mapObj);
+int MapObject_GetPreviousXCoord(const LocalMapObject *mapObj);
+int MapObject_GetPreviousZCoord(const LocalMapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
+int MapObject_GetYCoord(const LocalMapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
 
-int sub_02060BFC(const MapObject *mapObj, int x, int y, int z);
+BOOL sub_02060BFC(const LocalMapObject *mapObj, int x, int y, int z);
 
-int sub_02060BFC(const MapObject *mapObj, int x, int y, int z) {
+BOOL sub_02060BFC(const LocalMapObject *mapObj, int x, int y, int z) {
     int maxObjects, objX, objZ;
     const MapObjectManager *mapObjMan = MapObject_GetManager(mapObj);
-    const MapObject *v4 = MapObjectManager_GetObjects2(mapObjMan);
+    const LocalMapObject *v4 = MapObjectManager_GetObjects2(mapObjMan);
 
     maxObjects = MapObjectManager_GetObjectCount(mapObjMan);
 

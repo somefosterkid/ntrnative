@@ -42,7 +42,7 @@ PlayerProfile *PlayerProfile_New(enum HeapID heapID);
 void PlayerProfile_Copy(const PlayerProfile *src, PlayerProfile *dest);
 void PlayerProfile_Init(PlayerProfile *profile);
 BOOL PlayerProfile_IsNameEmpty(PlayerProfile *profile);
-void Save_Profile_PlayerName_Set(PlayerProfile *profile, u16 *name);
+void Save_Profile_PlayerName_Set(PlayerProfile *profile, const u16 *name);
 void PlayerName_StringToFlat(PlayerProfile *profile, String *str);
 const u16 *PlayerProfile_GetNamePtr(const PlayerProfile *profile);
 void PlayerName_FlatToString(PlayerProfile *profile, String *str);

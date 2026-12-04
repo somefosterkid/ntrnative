@@ -2,29 +2,28 @@
 
 #include "unk_02005D10.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
 
-void sub_0205F328(MapObject *mapObj, u32 param1);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
 
-void *sub_0205F3E4(MapObject *mapObj);
+void *sub_0205F3E4(LocalMapObject *mapObj);
 
-void sub_0205F484(MapObject *mapObj);
+void sub_0205F484(LocalMapObject *mapObj);
 
-void MapObject_IncrementMovementStep(MapObject *mapObj);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
 
-void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
+void MapObject_SetFacingVector(LocalMapObject *mapObj, const VecFx32 *vec);
 
-void sub_02060F24(MapObject *mapObj, int dir);
+void sub_02060F24(LocalMapObject *mapObj, int dir);
 
-void sub_02060F78(MapObject *mapObj);
+void sub_02060F78(LocalMapObject *mapObj);
 
-void sub_0206101C(MapObject *mapObj, int dir, fx32 distance);
+void sub_0206101C(LocalMapObject *mapObj, int dir, fx32 distance);
 
-int sub_02061070(MapObject *mapObj);
+int sub_02061070(LocalMapObject *mapObj);
 
 typedef struct JumpMovementData {
     fx32 distance;
@@ -39,17 +38,17 @@ typedef struct JumpMovementData {
 
 extern const fx32 *_0210FACC[];
 
-BOOL MapObjectMovementCmd092_Step1(MapObject *mapObj);
+BOOL MapObjectMovementCmd092_Step1(LocalMapObject *mapObj);
 
-BOOL MapObject_CheckVisible(void *);
+BOOL MapObject_CheckVisible(LocalMapObject *);
 
-s32 sub_02062958(MapObject *, s32, s32, s16, u16, s16, u16);
-s32 MapObjectMovementCmd044_Step0(void *arg0);
-s32 MapObjectMovementCmd045_Step0(void *arg0);
-s32 MapObjectMovementCmd046_Step0(void *arg0);
-s32 MapObjectMovementCmd047_Step0(void *arg0);
+s32 sub_02062958(LocalMapObject *, s32, s32, s16, u16, s16, u16);
+s32 MapObjectMovementCmd044_Step0(LocalMapObject *arg0);
+s32 MapObjectMovementCmd045_Step0(LocalMapObject *arg0);
+s32 MapObjectMovementCmd046_Step0(LocalMapObject *arg0);
+s32 MapObjectMovementCmd047_Step0(LocalMapObject *arg0);
 
-BOOL MapObjectMovementCmd092_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd092_Step1(LocalMapObject *mapObj) {
     JumpMovementData *data = sub_0205F3E4(mapObj);
 
     if (data->distance) {
@@ -106,22 +105,22 @@ BOOL MapObjectMovementCmd092_Step1(MapObject *mapObj) {
     return 1;
 }
 
-s32 MapObjectMovementCmd044_Step0(void *arg0) {
+s32 MapObjectMovementCmd044_Step0(LocalMapObject *arg0) {
     sub_02062958(arg0, 0, 0, 0x10, 2, 0, 0x100);
     return 1;
 }
 
-s32 MapObjectMovementCmd045_Step0(void *arg0) {
+s32 MapObjectMovementCmd045_Step0(LocalMapObject *arg0) {
     sub_02062958(arg0, 1, 0, 0x10, 2, 0, 0x100);
     return 1;
 }
 
-s32 MapObjectMovementCmd046_Step0(void *arg0) {
+s32 MapObjectMovementCmd046_Step0(LocalMapObject *arg0) {
     sub_02062958(arg0, 2, 0, 0x10, 2, 0, 0x100);
     return 1;
 }
 
-s32 MapObjectMovementCmd047_Step0(void *arg0) {
+s32 MapObjectMovementCmd047_Step0(LocalMapObject *arg0) {
     sub_02062958(arg0, 3, 0, 0x10, 2, 0, 0x100);
     return 1;
 }

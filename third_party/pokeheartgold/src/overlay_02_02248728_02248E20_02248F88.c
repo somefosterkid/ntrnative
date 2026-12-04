@@ -15,6 +15,7 @@
 #include "pm_string.h"
 #include "save.h"
 #include "overlay_02_fly_landing.h"
+#include "overlay_01_021FCD2C.h"
 
 struct FlyResources;
 
@@ -617,7 +618,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-s32 ov01_021FCD8C(SysTask *, s32, s32, s32);
 s32 ov02_0224B314(void *);
 s32 ov02_02249088(FlyLandingEnvExtended *env);
 

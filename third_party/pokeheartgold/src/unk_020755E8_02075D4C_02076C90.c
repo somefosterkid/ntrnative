@@ -46,8 +46,6 @@ typedef struct SpriteAnimFrame SpriteAnimFrame;
 
 typedef struct EncodingSeed EncodingSeed;
 
-typedef struct GameRecords GameRecords;
-
 typedef struct PokemonAnimManager PokemonAnimManager;
 
 typedef struct Poketch Poketch;
@@ -69,9 +67,7 @@ struct MessageBank {
 };
 
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 struct G3DPipelineBuffers {
     enum HeapID heapID;
@@ -105,13 +101,6 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
-};
-
-struct GameRecords {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
 };
 
 struct PokemonSummary;

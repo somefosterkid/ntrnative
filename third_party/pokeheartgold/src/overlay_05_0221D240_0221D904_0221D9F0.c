@@ -15,11 +15,8 @@
 #include "overlay_05_unk_struct_ov10_0221_fb28_t.h"
 #include "battle/trainer_intro_data.h"
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
-typedef void (*SPLEmitterCallback)(SPLEmitter *emtr);
 
 void ov05_0221D9F0(UnkStruct_ov10_0221FB28 *arg0);
 

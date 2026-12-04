@@ -42,7 +42,7 @@ void ov82_0223F814(s32 netID, s32 unused, void *data, void *context) {
 void ov82_0223F834(BattleHallApp *arg0) {
     if (arg0->yesNoMenuOpen == 1) {
         arg0->yesNoMenuOpen = 0U;
-        YesNoPrompt_Reset(*((YesNoPrompt * *)&arg0->unk_8C));
+        YesNoPrompt_Reset(arg0->yesNoPrompt);
     }
 }
 
@@ -65,7 +65,7 @@ void ov82_0223F84C(BattleHallApp *arg0) {
     }
     *((s8 *)&arg0->printerID) = ov82_0223EF7C(arg0, v0, 1);
     ov82_0223FCFC(arg0->cursorSprite, 0);
-    ov82_0223FDC8(*((void **)&arg0->unk_8C), *((void **)&arg0->bgConfig), *((u8 *)&arg0->pad_90[0]));
+    ov82_0223FDC8(arg0->yesNoPrompt, *((void **)&arg0->bgConfig), *((u8 *)&arg0->pad_90[0]));
     *((s8 *)&arg0->yesNoMenuOpen) = 1;
 }
 

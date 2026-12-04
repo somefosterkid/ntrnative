@@ -4,6 +4,7 @@
 #include "sprite_system.h"
 #include "touchscreen.h"
 #include "overlay_40_unk_struct_0208_c06_c.h"
+#include "overlay_40.h"
 
 typedef struct UnkStruct_ov40_0223F3E4_temp_r4 {
     u8 unk_0[0x4];
@@ -47,7 +48,7 @@ void *ov40_0222FA24(void *);
 
 s32 ov40_0222FA88(void *);
 
-s32 ov40_0222FE68(void *);
+
 
 void ov40_0222FE98(void *);
 

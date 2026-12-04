@@ -10,6 +10,7 @@
 #include "save.h"
 #include "sprite_system.h"
 #include "sys_task.h"
+#include "gf_gfx_loader.h"
 
 struct ApplicationManager;
 
@@ -27,7 +28,7 @@ struct ListMenuTemplate;
 
 struct Menu;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -39,7 +40,7 @@ struct String;
 
 struct StringList;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -142,11 +143,11 @@ struct SysTaskManager {
 
 void OamManager_ApplyAndResetBuffers(void);
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct {
     SysTask *unk_00;
@@ -317,12 +318,12 @@ typedef struct {
     int unk_14;
     int unk_18;
     int unk_1C;
-    StringTemplate *unk_20;
-    MessageLoader *unk_24;
-    MessageLoader *unk_28;
-    MessageLoader *unk_2C;
-    MessageLoader *unk_30;
-    MessageLoader *unk_34;
+    struct MessageFormat *unk_20;
+    struct MsgData *unk_24;
+    struct MsgData *unk_28;
+    struct MsgData *unk_2C;
+    struct MsgData *unk_30;
+    struct MsgData *unk_34;
     String *unk_38;
     String *unk_3C;
     String *unk_40;

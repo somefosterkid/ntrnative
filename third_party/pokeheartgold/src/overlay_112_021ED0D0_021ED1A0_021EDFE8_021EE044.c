@@ -19,7 +19,7 @@ typedef struct {
 } UnkStruct_ov112_021EE044_AABC;
 
 s32 ov112_021EE044(Ov112PokewalkerApp *arg0) {
-    ov112_021EAAE4(arg0, arg0->unk_1F2C0);
+    ov112_021EAAE4(arg0, &arg0->unk_1F2C0);
     if ((TextPrinterCheckActive((u8)arg0->unk_1E524) == 0) && (IsFanfarePlaying() == 0)) {
         if (ov112_021ED610(arg0) == 0) {
             MIi_CpuClearFast(0U, &arg0->unk_9D44, 0x10U);

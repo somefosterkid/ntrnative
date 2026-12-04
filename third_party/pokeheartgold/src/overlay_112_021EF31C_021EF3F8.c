@@ -27,34 +27,16 @@ struct SEAL;
 
 struct SaveData;
 
-struct UnkStruct_ov112_021EF3F8_Box;
-
 typedef struct CAPSULE {
     SEAL seals[8];
 } CAPSULE;
 
-typedef struct UnkStruct_ov112_021EF3F8_Box {
-    u32 species;
-    u32 personality;
-    u16 unk8;
-    u16 level;
-    u16 item;
-    u16 unkE;
-    u16 shiny;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 nickname[12];
-} UnkStruct_ov112_021EF3F8_Box;
+s32 ov112_021EF1F0(PCStorage *storage, u32 boxno, u32 slotno, UnkStruct_020932E0_Info *arg3);
 
-
-
-
-s32 ov112_021EF1F0(PCStorage *storage, u32 boxno, u32 slotno, void *arg3);
-
-void ov112_021EF3F8(int box, int slot, Ov112PokewalkerApp *work) {
+void ov112_021EF3F8(s32 box, s32 slot, void *arg) {
+    Ov112PokewalkerApp *work = arg;
     Ov112SubScreenCard data;
-    UnkStruct_ov112_021EF3F8_Box res;
+    UnkStruct_020932E0_Info res;
     Ov112PokewalkerLink *sub = &work->link;
     u8 i;
     if ((box != (-1)) && (slot != (-1))) {
@@ -64,43 +46,43 @@ void ov112_021EF3F8(int box, int slot, Ov112PokewalkerApp *work) {
             int bits;
             data.personality = GetMonData(mon, 0, 0L);
             data.species = GetMonData(mon, 5, 0L);
-            data.level = GetMonData(mon, 0x70, 0L);
+            data.form = GetMonData(mon, 0x70, 0L);
             GetMonData(mon, 0x75, data.nickname);
             data.shiny = MonIsShiny(mon);
-            data.unk8 = GetMonData(mon, 0x6F, 0L);
+            data.gender = GetMonData(mon, 0x6F, 0L);
             bits = GetMonData(mon, 0xB, 0L);
             for (i = 0; i < 6; i++) {
                 if ((bits >> i) & 1) {
-                    data.flags[i] = 1;
+                    data.markings[i] = 1;
                 } else {
-                    data.flags[i] = 0;
+                    data.markings[i] = 0;
                 }
             }
 
             data.item = GetMonData(mon, 6, 0L);
-            data.unk28 = GetMonData(mon, 0xA1, 0L);
+            data.level = GetMonData(mon, 0xA1, 0L);
             ov112_021F04DC(sub->subScreen, &data);
             return;
         }
         ov112_021EF1F0(SaveArray_PCStorage_Get(work->saveData), box, slot, &res);
         data.personality = res.personality;
         data.species = res.species;
-        data.level = res.level;
+        data.form = res.form;
         CopyU16StringArrayN(data.nickname, res.nickname, 11);
         data.shiny = res.shiny;
-        data.unk8 = res.unk12;
+        data.gender = res.gender;
         {
-            int bits = res.unk16;
+            int bits = res.markings;
             for (i = 0; i < 6; i++) {
                 if ((bits >> i) & 1) {
-                    data.flags[i] = 1;
+                    data.markings[i] = 1;
                 } else {
-                    data.flags[i] = 0;
+                    data.markings[i] = 0;
                 }
             }
         }
-        data.item = res.item;
-        data.unk28 = res.unk14;
+        data.item = res.heldItem;
+        data.level = res.level;
         ov112_021F04DC(sub->subScreen, &data);
     } else {
         data.unk9 = 0;

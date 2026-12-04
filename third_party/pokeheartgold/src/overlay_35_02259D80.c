@@ -39,7 +39,7 @@
 #include "save_palpad.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-void ov35_02259D80(void *arg0, u32 arg1);
+void ov35_02259D80(struct PoketchSystem *arg0, u32 arg1);
 
 struct ApplicationManager;
 struct AreaDataManager;
@@ -69,8 +69,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -788,7 +786,6 @@ enum MapHeaderID {
 };
 typedef struct JournalEntry JournalEntry;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -843,18 +840,18 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 BOOL ov35_02259DB8(PoketchSystem *poketchSys);
 
-void ov35_02259D80(void *arg0, u32 arg1) {
-    s32 (*v0)(s32);
+void ov35_02259D80(PoketchSystem *arg0, u32 arg1) {
+    PoketchAppSaveFunction v0;
 
     switch (arg1) {
     case 1:
-        *(s8 *)((u8 *)arg0 + 4) = 1;
+        arg0->playerMoving = 1;
         return;
     case 4:
-        if (*(u8 *)((u8 *)arg0 + 2) == 2) {
-            v0 = *(s32(**)(s32))((u8 *)arg0 + 0x44);
+        if (arg0->appState == 2) {
+            v0 = arg0->currAppSave;
             if (v0 != NULL) {
-                v0(*(s32 *)((u8 *)arg0 + 0x48));
+                v0(arg0->appSaveData);
             }
         }
     default:

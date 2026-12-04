@@ -28,21 +28,21 @@ typedef struct UnkStruct_ov40_02238358_arg0_0x860 {
     s32 unk_2F64;
 } UnkStruct_ov40_02238358_arg0_0x860;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct G3DPipelineBuffers;
 
-struct MessageLoader;
+struct MsgData;
 
 struct PCBoxes;
 
 struct PokemonSprite;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct PokemonSpriteTransforms;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct TouchScreenActions;
 
@@ -162,7 +162,7 @@ struct UnkStruct_020F3DCC_t {
     const UnkStruct_020F3DCC *unk_20;
 };
 
-typedef struct FontOAM FontOAM;
+struct TextOBJ;
 
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
 
@@ -171,7 +171,7 @@ typedef struct {
     u8 padding_04[8];
     BOOL unk_0C;
     TouchscreenHitbox *unk_10;
-    FontOAM *unk_14;
+    struct TextOBJ *unk_14;
     UnkStruct_02012B20 *unk_18;
     UnkStruct_02021AC8 unk_1C;
 } UnkStruct_ov62_022307C0_sub1;
@@ -567,7 +567,7 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
 typedef struct PokemonSprite PokemonSprite;
 
@@ -655,11 +655,10 @@ struct PokemonSprite {
     PokepicAnimScript animFrames[10];
 };
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
 
 typedef struct PCBoxes PCBoxes;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 typedef struct {
     SaveData *saveData;
@@ -687,8 +686,8 @@ typedef struct {
     int unk_3E8;
     int unk_3EC;
     int unk_3F0;
-    MessageLoader *unk_3F4;
-    StringTemplate *unk_3F8;
+    struct MsgData *unk_3F4;
+    struct MessageFormat *unk_3F8;
     String *unk_3FC;
     UnkStruct_ov61_0222B920 unk_400;
     u8 unk_40D;
@@ -758,15 +757,15 @@ typedef struct {
     TouchScreenActions *unk_18;
     TouchscreenHitbox unk_1C[5];
     BOOL unk_30;
-    MessageLoader *unk_34;
-    MessageLoader *unk_38;
+    struct MsgData *unk_34;
+    struct MsgData *unk_38;
     UnkStruct_02012744 *unk_3C;
     int unk_40;
     int unk_44;
     u8 unk_48;
     u8 padding_49[3];
     G3DPipelineBuffers *unk_4C;
-    PokemonSpriteManager *unk_50;
+    PokepicManager *unk_50;
     UnkStruct_ov62_022349A8 unk_54;
     UnkStruct_ov62_0223359C unk_46C;
     UnkStruct_ov62_02233310 unk_48C;

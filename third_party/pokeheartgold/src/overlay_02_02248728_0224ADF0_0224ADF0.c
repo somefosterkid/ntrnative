@@ -92,7 +92,7 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 
@@ -242,7 +242,6 @@ void ov02_0224ABF8(void *a0, void *work);
 
 BOOL ov02_0224B0E0(void *work);
 
-int ov02_0224C338(void *a0, void *a1, void *work);
 
 int ov02_0224B938(void *work);
 
@@ -326,7 +325,6 @@ void ov02_0224D880(void *a0, FieldSystem *fieldSystem, void *work);
 
 int ov02_0224C6DC(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
-int ov02_0224C2A8(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
 u32 ov02_0224C698(u32 param_1, FieldSystem *param_2, FieldMoveTaskEnvironment *param_3, u32 param_4);
 
@@ -336,7 +334,6 @@ int ov02_0224B5F0(void *work);
 
 void ov02_0224D1E4(void *a0, void *a1, void *data);
 
-int ov02_0224C2EC(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *work);
 
 void ov02_0224D22C(void *a0, void *a1, void *data);
 

@@ -15,7 +15,7 @@
 #if defined(SDK_PORT) || defined(NONMATCHING)
 s32 ov112_021F0E14(s32, s32, s32);
 void ov112_021F1D70(Sprite *, void *, u32, s32);
-void ov112_021F2098(Ov112SpriteRec *param_1, u16 param_2, u8 param_3, u32 param_4, u8 param_5, enum HeapID param_6) {
+void ov112_021F2098(Ov112SpriteRec *param_1, u16 param_2, u32 param_3, u32 param_4, s32 param_5, enum HeapID param_6) {
     u8 buf[8];
     s16 posX;
     NARC *narc;

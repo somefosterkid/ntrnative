@@ -9,7 +9,7 @@ struct BattleHallApp;
 #include "overlay_82.h"
 #include "overlay_82_battle_hall_app.h"
 
-s32 ov80_0223792C(u8);
+BOOL ov80_0223792C(u8);
 
 void ov82_0223ED94(struct BattleHallApp *arg0);
 

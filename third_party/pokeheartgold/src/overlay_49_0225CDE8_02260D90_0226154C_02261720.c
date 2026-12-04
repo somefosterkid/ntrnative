@@ -18,6 +18,13 @@
 #include "gf_3d_loader.h"
 #include "overlay_49_unk_struct_ov70_0226da18.h"
 
+struct UnkStruct_ov70_022630A4_t;
+typedef struct UnkStruct_ov70_022630A4_t UnkStruct_ov70_022630A4;
+
+UnkStruct_ov70_022630A4 *ov49_0225A010(void *);
+void ov49_0225EF98(UnkStruct_ov70_022630A4 *, u32, const UnkStruct_ov70_0226DA18 *, void *);
+void ov49_0225EFC4(UnkStruct_ov70_022630A4 *, u32, const UnkStruct_ov70_0226DA18 *, void *);
+
 typedef struct UnkStruct_ov63_0222BCE8_t UnkStruct_ov63_0222BCE8;
 
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
@@ -32,7 +39,6 @@ typedef struct PasswordWordBank PasswordWordBank;
 
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
@@ -133,29 +139,13 @@ struct UnkStruct_ov70_0225CC54_t {
     void (*unk_24)(struct UnkStruct_ov70_0225CC54_t *, UnkStruct_ov70_0225CA20 *);
 };
 
-struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
-};
-
 BOOL ov49_02261DBC(UnkStruct_ov70_02265CCC *param0, WiFiPlazaSystem *param1, UnkStruct_ov70_0225DEE8 *param2, UnkStruct_ov70_0225CC54 *param3, u8 param4, int param5);
 
 s32 ov45_0222A25C(WiFiPlazaSystem *, u32);
 
 s32 ov45_0222A2A0(WiFiPlazaSystem *, u32);
 
-s32 ov45_0222A374(WiFiPlazaSystem *);
+BOOL ov45_0222A374(WiFiPlazaSystem *);
 
 const WiFiPlazaProfile *ov45_0222A578(WiFiPlazaSystem *, u32);
 
@@ -165,19 +155,20 @@ s32 ov45_0222AD58(WiFiPlazaSystem *, u32);
 
 s32 ov45_0222ADA8(WiFiPlazaSystem *, u32);
 
-UnkStruct_ov70_0225CC54 *ov49_02258D70(s32, u32);
+struct UnkStruct_ov70_0225CA20_t;
 
-UnkStruct_ov70_0225CC54 *ov49_02258DAC(s32);
+UnkStruct_ov70_0225CC54 *ov49_02258D70(struct UnkStruct_ov70_0225CA20_t *, u32);
 
-s32 ov49_02258EEC(s32, UnkStruct_ov70_0225CC54 *, s32);
+UnkStruct_ov70_0225CC54 *ov49_02258DAC(struct UnkStruct_ov70_0225CA20_t *);
+
+s32 ov49_02258EEC(struct UnkStruct_ov70_0225CA20_t *, UnkStruct_ov70_0225CC54 *, s32);
 
 s32 ov49_02259130(UnkStruct_ov70_0225CC54 *, s32);
 
 WiFiPlazaSystem *ov49_02259FE8(UnkStruct_ov70_0225DEE8 *);
 
-s32 ov49_02259FF0(UnkStruct_ov70_0225DEE8 *);
+struct UnkStruct_ov70_0225CA20_t *ov49_02259FF0(UnkStruct_ov70_0225DEE8 *);
 
-s32 ov49_0225A010(UnkStruct_ov70_0225DEE8 *);
 
 s32 ov49_0225A04C(UnkStruct_ov70_0225DEE8 *, u8, s32);
 
@@ -192,10 +183,6 @@ UnkStruct_ov70_02265CCC *ov49_0225EF84(UnkStruct_ov70_02263344 *);
 s32 ov49_0225EF88(UnkStruct_ov70_02263344 *);
 
 s32 ov49_0225EF8C(UnkStruct_ov70_02263344 *, s32);
-
-s32 ov49_0225EF98(s32, u32, const UnkStruct_ov70_0226DA18 *, UnkStruct_ov70_02265CCC *);
-
-s32 ov49_0225EFC4(s32, u32, const UnkStruct_ov70_0226DA18 *, UnkStruct_ov70_02265CCC *);
 
 extern const UnkStruct_ov70_0226DA18 ov49_02269B48;
 
@@ -219,12 +206,12 @@ s32 ov49_02261720(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *para
 
 s32 ov49_02261720(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *param1, u32 param2) {
     UnkStruct_ov70_02265CCC *sp14;
-    s32 sp10;
-    s32 temp_r0;
+    struct UnkStruct_ov70_0225CA20_t *sp10;
+    struct UnkStruct_ov70_0225CA20_t *temp_r0;
     UnkStruct_ov70_02263344 *sp8;
     UnkStruct_ov70_0225CC54 *temp_r7;
     WiFiPlazaSystem *temp_r6;
-    s32 spC;
+    UnkStruct_ov70_022630A4 *spC;
     s32 temp_r0_2;
 
     sp8 = param0;

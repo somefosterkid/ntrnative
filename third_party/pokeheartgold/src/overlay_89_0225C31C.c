@@ -18,6 +18,7 @@
 #include "overlay_89.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_45_wifi_plaza_system.h"
+#include "overlay_45_wifi_plaza_api.h"
 
 struct UnkStruct_ov113_0225E6B8_t;
 
@@ -280,12 +281,10 @@ struct UnkStruct_ov113_0225E6B8_t {
 
 BOOL ov89_0225C31C(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_0225EB20_sub1 *param1, Camera *camera);
 
-s32 ov45_0222A578(u32, s32);
-void ov45_0222A844(s32, PlayerProfile *, u32);
-s32 ov45_0222AB28(u32, s32);
+void ov45_0222A844(const void *, PlayerProfile *, u32);
 s32 ov45_0222EC68(u32);
 u32 ov45_0222EC7C(u32);
-void ov89_0225C724(MsgData *param_1, MessageFormat *param_2, u8 *param_3, u32 param_4, u32 param_5);
+void ov89_0225C724(MsgData *param_1, MessageFormat *param_2, Window *param_3, WiFiPlazaSystem *param_4, u32 param_5);
 
 extern void ov89_0225C818(Window param0[], u32 param1);
 
@@ -495,10 +494,10 @@ BOOL ov89_0225C648(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_0225EB20_su
     return 0;
 }
 
-void ov89_0225C724(MsgData *param_1, MessageFormat *param_2, u8 *param_3, u32 param_4, u32 param_5) {
+void ov89_0225C724(MsgData *param_1, MessageFormat *param_2, Window *param_3, WiFiPlazaSystem *param_4, u32 param_5) {
     u32 uVar1;
     s32 iVar2;
-    s32 iVar3;
+    const WiFiPlazaProfile *iVar3;
     PlayerProfile *profile;
     u32 uVar4;
     String *src;
@@ -520,16 +519,15 @@ void ov89_0225C724(MsgData *param_1, MessageFormat *param_2, u8 *param_3, u32 pa
             src = NewString_ReadMsgData(param_1, 0);
             dest = String_New(0x40, HEAP_ID_125);
             StringExpandPlaceholders(param_2, dest, src);
-            iVar3 = uVar1 * 0x10;
-            FillWindowPixelBuffer((Window *)(param_3 + iVar3), 0);
+            FillWindowPixelBuffer(&param_3[uVar1], 0);
             iVar2 = ov45_0222AB28(param_4, iVar2);
             if (iVar2 == 1) {
                 uVar4 = 0x70800;
             } else {
                 uVar4 = 0x10200;
             }
-            AddTextPrinterParameterizedWithColor((Window *)(param_3 + iVar3), FONT_SYSTEM, dest, 0, 0, 0, uVar4, (PrinterCallback_t)0x0);
-            CopyWindowToVram((Window *)(param_3 + iVar3));
+            AddTextPrinterParameterizedWithColor(&param_3[uVar1], FONT_SYSTEM, dest, 0, 0, 0, uVar4, (PrinterCallback_t)0x0);
+            CopyWindowToVram(&param_3[uVar1]);
             String_Delete(string);
             String_Delete(src);
             String_Delete(dest);

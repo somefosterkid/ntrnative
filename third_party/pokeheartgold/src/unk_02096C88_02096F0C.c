@@ -52,50 +52,50 @@ void sub_02096F3C(int param0, int param1, void *param2, void *param3) {
 
 void ov85_021E8680(void *, void *);
 
-void sub_02096F50(u32 param_1, u32 param_2, void *param_3, u8 **param_4) {
-    ov85_021E8680(*(void **)(*param_4 + 0x34), param_3);
+void sub_02096F50(u32 param_1, u32 param_2, void *param_3, UnkStruct_0209BDF8 *param_4) {
+    ov85_021E8680(param_4->unk_00->unk_34, param_3);
     return;
 }
 
 void ov85_021E86AC(UnkStruct_ov109_021D0F70 *, u32);
 
-void sub_02096F60(u32 param_1, u32 param_2, u32 *param_3, u8 **param_4) {
-    ov85_021E86AC(*(void **)(*param_4 + 0x34), *param_3);
+void sub_02096F60(u32 param_1, u32 param_2, u32 *param_3, UnkStruct_0209BDF8 *param_4) {
+    ov85_021E86AC(param_4->unk_00->unk_34, *param_3);
     return;
 }
 
 void ov85_021E85C4(UnkStruct_ov109_021D0F70 *, u32);
 
-void sub_02096F70(u32 param_1, u32 param_2, u8 *param_3, u8 **param_4) {
-    ov85_021E85C4(*(void **)(*param_4 + 0x34), *param_3);
+void sub_02096F70(u32 param_1, u32 param_2, u8 *param_3, UnkStruct_0209BDF8 *param_4) {
+    ov85_021E85C4(param_4->unk_00->unk_34, *param_3);
     return;
 }
 
 void ov85_021E85CC(void *, void *);
 
-void sub_02096F80(u32 param_1, u32 param_2, void *param_3, u8 **param_4);
+void sub_02096F80(u32 param_1, u32 param_2, void *param_3, UnkStruct_0209BDF8 *param_4);
 
-void sub_02096F80(u32 param_1, u32 param_2, void *param_3, u8 **param_4) {
+void sub_02096F80(u32 param_1, u32 param_2, void *param_3, UnkStruct_0209BDF8 *param_4) {
     u16 uVar1;
 
     uVar1 = sub_0203769C();
     if (uVar1 != 0) {
-        ov85_021E85CC(*(void **)(*param_4 + 0x34), param_3);
+        ov85_021E85CC(param_4->unk_00->unk_34, param_3);
     }
     return;
 }
 
 void ov85_021E8740(UnkStruct_ov109_021D0F70 *, u32, u32);
 
-void sub_02096F9C(u32 param_1, u32 param_2, u32 *param_3, u8 **param_4) {
-    ov85_021E8740(*(void **)(*param_4 + 0x34), param_1, *param_3);
+void sub_02096F9C(u32 param_1, u32 param_2, u32 *param_3, UnkStruct_0209BDF8 *param_4) {
+    ov85_021E8740(param_4->unk_00->unk_34, param_1, *param_3);
     return;
 }
 
 void ov85_021E8748(void *, void *);
 
-void sub_02096FAC(u32 param_1, u32 param_2, void *param_3, u8 **param_4) {
-    ov85_021E8748(*(void **)(*param_4 + 0x34), param_3);
+void sub_02096FAC(u32 param_1, u32 param_2, void *param_3, UnkStruct_0209BDF8 *param_4) {
+    ov85_021E8748(param_4->unk_00->unk_34, param_3);
     return;
 }
 
@@ -121,8 +121,8 @@ u32 sub_02096FE8(void) {
     return 0x590;
 }
 
-s32 sub_02096FF0(s32 param_1, u8 *param_2) {
-    return *(s32 *)(param_2 + 0x4c) + param_1 * 0x590;
+u8 *sub_02096FF0(s32 param_1, UnkStruct_0209BDF8 *param_2) {
+    return param_2->unk_4C + param_1 * 0x590;
 }
 
 s32 sub_02096FFC(void);

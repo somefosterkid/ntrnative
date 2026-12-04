@@ -16,7 +16,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct MessageFormat;
 
@@ -103,7 +103,7 @@ struct SpriteList {
 
 typedef struct SpriteResource SpriteResource;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -158,7 +158,7 @@ typedef struct SignatureApp {
     int printerID;
     SpriteList *spriteList;
     G2dRenderer g2DRenderer;
-    SpriteResourceCollection *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
+    GF_2DGfxResMan *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResource *spriteResources[2][(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResourcesHeader dummyResourcesHeader;
     SpriteResourcesHeader spriteResourcesHeader;

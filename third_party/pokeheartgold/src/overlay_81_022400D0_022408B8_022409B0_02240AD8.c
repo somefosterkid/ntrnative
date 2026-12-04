@@ -13,6 +13,8 @@
 #include "font_types_def.h"
 #include "pokemon_summary_app.h"
 #include "list_menu_items.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BattleFactoryApp;
 
@@ -69,24 +71,9 @@ enum Gender {
     GENDER_NONE = 2,
 };
 
-typedef u32 TextColor;
-
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleFactoryAppState {
     STATE_FADE_IN_APP = 0,

@@ -842,7 +842,6 @@ void ov40_0223DD68(UnkStruct_0208C06C *param0, int param1) {
 
 void MessageFormat_Delete(MessageFormat *template);
 
-void BufferCountryName(MessageFormat *template, u32 idx, u32 country);
 
 void BufferCityName(MessageFormat *template, u32 idx, u32 country, u32 city);
 

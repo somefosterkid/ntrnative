@@ -1,8 +1,9 @@
 #include "global.h"
 
 #include "overlay_96_app_02210C98.h"
+#include "overlay_96_sprite_res_man.h"
 
-s32 ov96_021EABA8(struct Ov96SpriteSetElem *, s32);
+
 
 s32 ov96_0221454C(void *elem1, void *elem2);
 

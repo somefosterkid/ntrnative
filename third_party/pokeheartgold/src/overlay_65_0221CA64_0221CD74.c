@@ -17,9 +17,9 @@ s32 ov65_0221D1C8(void *);
 
 void ov65_0221FAE0(Window *window);
 
-s32 WirelessTradeSelectMon_Exit(OverlayManager *man, s32 *state);
+BOOL WirelessTradeSelectMon_Exit(OverlayManager *man, s32 *state);
 
-s32 WirelessTradeSelectMon_Exit(OverlayManager *man, s32 *state) {
+BOOL WirelessTradeSelectMon_Exit(OverlayManager *man, s32 *state) {
     TradeRoom *v0;
 
     v0 = OverlayManager_GetData(man);

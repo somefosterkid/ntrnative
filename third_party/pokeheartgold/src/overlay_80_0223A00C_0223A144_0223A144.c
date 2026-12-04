@@ -14,7 +14,7 @@
 #include "unk_02013534_font_system.h"
 #include "overlay_80_frontier_brain_encounter.h"
 
-BOOL ov80_0223A174(FrontierBrainEncounterEffect *encEffect, u32 heapID, const FrontierBrainEncounterParams *encounterParams);
+BOOL ov80_0223A174(FrontierBrainEncounterEffect *encEffect, enum HeapID heapID, const FrontierBrainEncounterParams *encounterParams);
 
 void ov80_0223A0C0(void *, SysTask *);
 
@@ -25,7 +25,7 @@ void ov80_0223A144(SysTask *task, void *data) {
 
     FrontierBrainEncounterEffect *encEffect = data;
 
-    BVar1 = ov80_0223A174(data, 0x65, &ov80_0223DB98[encEffect->facility]);
+    BVar1 = ov80_0223A174(data, HEAP_ID_101, &ov80_0223DB98[encEffect->facility]);
     if (BVar1 == 1) {
         ov80_0223A0C0(data, task);
     }

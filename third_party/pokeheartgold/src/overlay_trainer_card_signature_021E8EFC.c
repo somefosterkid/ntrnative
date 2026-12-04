@@ -17,10 +17,6 @@ struct GameStats;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct YesNoPrompt;

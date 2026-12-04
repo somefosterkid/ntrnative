@@ -1,11 +1,10 @@
 #include "global.h"
+#include "overlay_07.h"
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_battle_anim_system.h"
 #include "particle_system.h"
 
-s32 ov07_0221BFC0(BattleAnimSystem *);
 
-u8 ov07_02231924(BattleAnimSystem *, s32);
 
 s32 ov07_02231B10(s32, VecFx32 *, s32, s32);
 

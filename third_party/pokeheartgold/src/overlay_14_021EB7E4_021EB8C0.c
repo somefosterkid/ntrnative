@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 
 #include "unk_0201956C.h"
 #include "overlay_14_unk_struct_ov14_boxsys.h"
@@ -39,7 +40,7 @@ int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     ov14_021E7588(arg0, ((UnkStruct_ov14_boxapp *)arg0)->unk21);
     if (*((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[0]) == 0) {
-        temp_r0 = *(s32 *)((u8 *)(*(void **)arg0) + 8);
+        temp_r0 = ((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8;
         if (temp_r0 == 1) {
             ov14_021F5EE4(arg0, &ov14_021F7D2C, 4);
         } else if (temp_r0 == 0) {
@@ -61,13 +62,13 @@ int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         ov14_021E83C4(((UnkStruct_ov14_boxapp *)arg0)->sys->unk_2F0);
         temp_r1 = ((UnkStruct_ov14_boxapp *)arg0)->unk21;
         if ((u32)temp_r1 < 0x1EU) {
-            if (*(s32 *)((u8 *)(*(void **)arg0) + 8) == 1) {
+            if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 1) {
                 ov14_021F685C(arg0, temp_r1, 1, 0x27);
                 var_r4 = 0x51;
             } else {
                 var_r4 = 0xC;
             }
-        } else if (*(s32 *)((u8 *)(*(void **)arg0) + 8) == 0) {
+        } else if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 0) {
             ov14_021F0BF4(arg0);
             ov14_021F685C(arg0, ((UnkStruct_ov14_boxapp *)arg0)->unk21, 1, 0x27);
             var_r4 = 0x5B;
@@ -78,7 +79,7 @@ int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             var_r4 = 0x24;
         }
         ov14_021F3F6C(arg0);
-        if (*(s32 *)((u8 *)(*(void **)arg0) + 8) != 3) {
+        if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 != 3) {
             ov14_021E8874(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys));
         }
     } else {
@@ -100,7 +101,7 @@ int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             ov14_021EA1F0(arg0);
         }
         ((UnkStruct_ov14_boxapp *)arg0)->sys->unk_43C = (s32)(((s32) ((UnkStruct_ov14_boxapp *)arg0)->unk25 % 6) + 0x25);
-        if (*(s32 *)((u8 *)(*(void **)arg0) + 8) == 3) {
+        if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 3) {
             ov14_021F3488(arg0, 0x81, 1);
             ov14_021F3488(arg0, 0x82, 1);
             var_r4 = 0x82;
@@ -109,7 +110,7 @@ int ov14_021EB8C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_r4 = 0x73;
         }
-        if ((*(s32 *)((u8 *)(*(void **)arg0) + 8) != 3) && (*((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[1]) != 0)) {
+        if ((((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 != 3) && (*((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[1]) != 0)) {
             ov14_021E8874(((void *)((UnkStruct_ov14_boxapp *)arg0)->sys));
         }
         if (*((u8 *)&((UnkStruct_ov14_boxapp *)arg0)->unk26[3]) == 1) {

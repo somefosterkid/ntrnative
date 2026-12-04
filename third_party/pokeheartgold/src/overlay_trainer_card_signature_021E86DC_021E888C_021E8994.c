@@ -23,7 +23,6 @@ typedef u16 charcode_t;
 
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 
-
 typedef u32 TextColor;
 
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, TextPrinterCallback callback);
@@ -44,10 +43,6 @@ struct OverlayManager;
 struct GameStats;
 
 struct MsgData;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct MessageFormat;
 

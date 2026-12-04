@@ -13,7 +13,7 @@
 #include "unk_struct_02089688.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 
-struct FontOAM;
+struct TextOBJ;
 
 struct TouchScreenActions;
 

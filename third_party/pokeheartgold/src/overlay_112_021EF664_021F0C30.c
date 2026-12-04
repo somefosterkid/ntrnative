@@ -38,15 +38,15 @@ void ov112_021F0C50(Ov112SubScreenSprites *arg0) {
     arg0->plttLocation = NNS_G2dGetImagePaletteLocation(pImg, NNS_G2D_VRAM_TYPE_2DSUB);
 }
 
-void ov112_021F0C8C(Ov112SubScreenSprites *arg0, void *arg1);
+void ov112_021F0C8C(Ov112SubScreenSprites *arg0, Ov112SubScreenCard *arg1);
 
-void ov112_021F0C8C(Ov112SubScreenSprites *arg0, void *arg1) {
+void ov112_021F0C8C(Ov112SubScreenSprites *arg0, Ov112SubScreenCard *arg1) {
     PokepicTemplate pokepicTemplate;
     NNSG2dPaletteData *ppPltData;
     void *v0;
 
-    GetMonSpriteCharAndPlttNarcIdsEx(&pokepicTemplate, *(u16 *)((u8 *)arg1 + 4), *(u8 *)((u8 *)arg1 + 8), 2U, (u8)(s32) * (u8 *)((u8 *)arg1 + 6), (u8)(s32) * (u8 *)((u8 *)arg1 + 7), *(u32 *)arg1);
-    sub_02014540((enum NarcId)pokepicTemplate.narcID, (s32)pokepicTemplate.charDataID, arg0->heapID, arg0->charData, *(u32 *)arg1, 0, 2, (s32) * (u16 *)((u8 *)arg1 + 4));
+    GetMonSpriteCharAndPlttNarcIdsEx(&pokepicTemplate, arg1->species, arg1->gender, 2U, (u8)(s32)arg1->shiny, (u8)(s32)arg1->form, arg1->personality);
+    sub_02014540((enum NarcId)pokepicTemplate.narcID, (s32)pokepicTemplate.charDataID, arg0->heapID, arg0->charData, arg1->personality, 0, 2, (s32)arg1->species);
     v0 = AllocAndReadWholeNarcMemberByIdPair((enum NarcId)pokepicTemplate.narcID, (s32)pokepicTemplate.palDataID, arg0->heapID);
     if (NNS_G2dGetUnpackedPaletteData(v0, &ppPltData) != 1) {
         GF_AssertFail();

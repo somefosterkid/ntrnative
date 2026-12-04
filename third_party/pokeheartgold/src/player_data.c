@@ -68,7 +68,7 @@ BOOL PlayerProfile_IsNameEmpty(PlayerProfile *profile) {
     return TRUE;
 }
 
-void Save_Profile_PlayerName_Set(PlayerProfile *profile, u16 *name) {
+void Save_Profile_PlayerName_Set(PlayerProfile *profile, const u16 *name) {
     GF_ASSERT(StringLength(name) < PLAYER_NAME_LENGTH + 1);
     CopyU16StringArray(profile->name, name);
 }

@@ -68,7 +68,10 @@ final class LauncherCore {
     static native String nativeInit(String root);
     static native String[] nativeGames();
     static native String nativeGameDir(String code);
+    // "" = added (out[0] the game's code; out[1], when there is room, a note for the player or ""), else why not
     static native String nativeImportRom(String path, String[] out);
+    // "" = Play may start the game, else the note why not (Black waits for its old save: launcher_core.c, LC_ReadyToPlay)
+    static native String nativeReadyToPlay(String code);
     static native int nativeCopyPercent();
     static native int nativeExtractPercent();
     static native int nativeExtract(String code);

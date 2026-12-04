@@ -1,4 +1,6 @@
 #include "map_matrix.h"
+#include "mail_message_types.h"
+#include "overlay_80_battle_tower.h"
 #include "global.h"
 #include "save_layout.h"
 #include "pokemon_summary_args.h"
@@ -42,11 +44,8 @@ struct BattleRecords;
 
 struct BattleRegulation;
 
-struct BattleTower;
 
-struct BattleTowerPartnerData;
 
-struct BattleTowerSave;
 
 struct BgConfig;
 
@@ -76,13 +75,11 @@ struct CoordEvent;
 
 struct DynamicTerrainHeightManager;
 
-struct MailMessage;
 
 struct EncodingSeed;
 
 struct FieldBagCursor;
 
-struct FieldBattleDTO;
 
 struct FieldEffectManager;
 
@@ -126,7 +123,6 @@ struct ListMenu;
 
 struct ListMenuTemplate;
 
-struct Location;
 
 struct Mail;
 
@@ -238,7 +234,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -292,7 +288,6 @@ struct WiFiHistory;
 
 struct WiFiList;
 
-struct WifiBattleTowerRecord;
 
 struct WildEncounters;
 
@@ -543,12 +538,6 @@ String *String_New(u32 size, u32 heapID);
 void String_Delete(String *string);
 
 void String16_FormatInteger(String *dst, int num, u32 maxDigits, enum PrintingMode paddingMode, enum CharsetMode charsetMode);
-
-typedef struct MailMessage {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} MailMessage;
 
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
@@ -1479,13 +1468,13 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     GfGfxResType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -1829,7 +1818,7 @@ struct TradeRoom {
     String *itemLabelStr;
     SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
+    GF_2DGfxResMan *spriteResourceCollections[4];
     SpriteResource *spriteResources[2][4];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -2691,108 +2680,8 @@ typedef struct CaptureAttempt {
     u16 pokeballItemID;
 } CaptureAttempt;
 
-typedef struct FieldBattleDTO {
-    u32 battleType;
-    Party *parties[4];
-    int resultMask;
-    int trainerIDs[4];
-    Trainer trainer[4];
-    PlayerProfile *trainerInfo[4];
-    Bag *bag;
-    BagCursor *bagCursor;
-    Pokedex *pokedex;
-    PCBoxes *pcBoxes;
-    ChatotCry *chatotCries[4];
-    Poketch *poketch;
-    WiFiHistory *wiFiHistory;
-    Options *options;
-    CaptureAttempt *captureAttempt;
-    BattleRecords battleRecords;
-    GameStats *records;
-    JournalEntry *palPad;
-    u32 battleBg;
-    enum BattleBackground background;
-    enum BattleTerrain terrain;
-    int mapLabelTextID;
-    int mapHeaderID;
-    enum TimeOfDay timeOfDay;
-    enum EvolutionMethod mapEvolutionMethod;
-    BOOL visitedContestHall;
-    BOOL metBebe;
-    int caughtBattlerIdx;
-    int fieldWeather;
-    int leveledUpMonsMask;
-    u32 systemVersion[4];
-    u32 battleStatusMask;
-    int countSafariBalls;
-    u32 rulesetMask;
-    void *postBattleData;
-    u32 seed;
-    int linkPlayerPositions[4];
-    u16 networkID;
-    u8 recordingType;
-    u8 dummy18B;
-    int totalTurnsElapsed;
-    u8 *subscreenCursorOn;
-    u8 recordedChatter[4];
-    SaveData *saveData;
-    u32 recordingStopped;
-} FieldBattleDTO;
 
 
-
-
-typedef struct WifiBattleTowerRecord {
-    u16 battlePoints;
-    u8 lossStreak;
-    u8 rank;
-    u32 rngState;
-    union {
-        struct {
-            u16 reward2Given : 1;
-            u16 reward3Given : 1;
-            u16 reward2FullPC : 1;
-            u16 reward3FullPC : 1;
-            u16 lossStreakInitialized : 1;
-            u16 unused : 2;
-            u16 hasRegisteredTeam : 1;
-            u16 challengeActiveFlag_1 : 1;
-            u16 challengeActiveFlag_2 : 1;
-            u16 challengeActiveFlag_3 : 1;
-            u16 challengeActiveFlag_4 : 1;
-            u16 challengeActiveFlag_5 : 1;
-            u16 reward1Given : 1;
-            u16 reward1FullPC : 1;
-        };
-        u16 flags;
-    };
-    u16 roomNums[6];
-    u16 ratingScore;
-    FrontierPokemon team1[3];
-    FrontierPokemon team0[3];
-} WifiBattleTowerRecord;
-
-typedef struct BattleTowerPartnerData {
-    u32 otID;
-    u16 monSetIDs[2];
-    u32 personalities[2];
-} BattleTowerPartnerData;
-
-typedef struct BattleTowerSave {
-    u8 unk_00_0 : 1;
-    u8 didSave : 1;
-    u8 challengeMode : 3;
-    u8 partnerID : 3;
-    u8 unused_01;
-    u8 nextOpponentNum;
-    u8 unk_03;
-    u16 unk_04;
-    u16 unk_06;
-    u8 partySlots[4];
-    u16 trainerIDs[7 * 2];
-    u32 rngSeed;
-    BattleTowerPartnerData unk_2C;
-} BattleTowerSave;
 
 typedef struct BattleRegulation {
     u16 name[12];
@@ -2818,67 +2707,13 @@ enum FaceDirection {
     FACE_RIGHT,
 };
 
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
-
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
 
 typedef struct MapLoadMode {
     u32 fieldBottomScreen : 4;

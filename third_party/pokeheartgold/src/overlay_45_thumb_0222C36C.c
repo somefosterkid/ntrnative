@@ -11,12 +11,10 @@
 void ov45_0222C36C(void);
 
 struct PasswordWordBank;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct {
     const UnkStruct_ov66_02231428 *unk_00;
     int unk_04;

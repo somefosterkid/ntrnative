@@ -110,4 +110,10 @@ u16 ov02_0224E754(FieldSystem *fieldSystem, u16 *varPointer);
 
 SafariDecorationArgs *SafariDecoration_CreateArgs(FieldSystem *fieldSystem, enum HeapID heapID);
 
+s32 ov02_0224C234(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *env);
+s32 ov02_0224C2A8(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *env);
+s32 ov02_0224C2EC(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *env);
+s32 ov02_0224C338(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *env);
+s32 ov02_0224C93C(TaskManager *taskManager, FieldSystem *fieldSystem, FieldMoveTaskEnvironment *env);
+
 #endif // POKEHEARTGOLD_OVERLAY_02_H

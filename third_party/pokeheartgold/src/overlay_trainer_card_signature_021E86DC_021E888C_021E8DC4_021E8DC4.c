@@ -17,6 +17,8 @@
 #include "msgdata.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "gf_gfx_planes.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "signature_app.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
@@ -26,21 +28,11 @@ typedef struct StringTemplateArgHeader StringTemplateArgHeader;
 
 typedef struct StringTemplateArg StringTemplateArg;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
 typedef struct YesNoButtonAnimData YesNoButtonAnimData;
 
 typedef struct YesNoButtonSprite YesNoButtonSprite;
 
 typedef struct EncodingSeed EncodingSeed;
-
-typedef struct SignatureTouchDataBuffer SignatureTouchDataBuffer;
-
-typedef struct PreviousTouchDataBuffer PreviousTouchDataBuffer;
-
-typedef struct DrawingState DrawingState;
-
-typedef struct SignatureApp SignatureApp;
 
 struct MessageBankEntry {
     u32 offset;
@@ -66,14 +58,6 @@ struct StringTemplateArg {
     String *string;
 };
 
-struct SpriteResourceCollection {
-    GF_2DGfxRawResMan *collection;
-    SpriteResource *resources;
-    int capacity;
-    int count;
-    GfGfxResType type;
-};
-
 struct YesNoButtonAnimData {
     const fx32 *frameThresholds;
     u32 frameCount;
@@ -96,79 +80,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
-
-struct SignatureTouchDataBuffer {
-    u8 x[8];
-    u8 y[8];
-    u8 brushTypeUnused : 4;
-    u8 bufferSize : 4;
-};
-
-struct PreviousTouchDataBuffer {
-    u8 lastX;
-    u8 lastY;
-    u16 bufferSize;
-};
-
-struct DrawingState {
-    s8 previousXDirection;
-    s8 previousYDirection;
-    s8 currentXDirection;
-    s8 currentYDirection;
-    u8 padding;
-};
-
-struct SignatureApp {
-    BgConfig *bgConfig;
-    u8 padding[4];
-    GameStats *records;
-    Options *options;
-    MessageFormat *template;
-    MsgData *loader;
-    String *dummyStrings[5];
-    String *buttonText;
-    String *descriptionText;
-    String *messageText;
-    int printerID;
-    SpriteList *spriteList;
-    G2dRenderer g2DRenderer;
-    SpriteResourceCollection *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
-    SpriteResource *spriteResources[2][(GF_GFX_RES_TYPE_ANIM + 1)];
-    SpriteResourcesHeader dummyResourcesHeader;
-    SpriteResourcesHeader spriteResourcesHeader;
-    u8 padding2[112];
-    Sprite *sprite[1];
-    u8 padding3[32];
-    Window dummyWindows[5];
-    Window signatureWindow;
-    Window messageWindow;
-    Window buttonWindow;
-    Window descriptionWindow;
-    u8 padding4[8];
-    int subState;
-    u8 padding5[16392];
-    u16 glowEffectDegreesUnused;
-    u8 brushTypeUnused;
-    u8 padding6;
-    SignatureTouchDataBuffer touchDataBuffer;
-    SignatureTouchDataBuffer touchDataBuffers[5];
-    PreviousTouchDataBuffer prevTouchData[5];
-    u8 padding7[6144];
-    u8 pad_5B96[2];
-    u8 *savedSignature;
-    u8 buttonPixelBuffer[256];
-    struct YesNoPrompt *yesNoMenu;
-    DrawingState drawingState;
-    u8 pad_5CA5[3];
-    int lastTouchedX;
-    int lastTouchedY;
-};
 
 s32 ov52_021E8CDC(Sprite **, s32);
 

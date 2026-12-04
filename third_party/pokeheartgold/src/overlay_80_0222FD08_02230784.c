@@ -30,11 +30,8 @@
 #include "overlay_90_unk_struct_ov114_0225f270.h"
 #include "overlay_90_unk_struct_ov114_0225f578.h"
 
-
 struct BufferManager;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_ov114_0225E854_t;

@@ -1,18 +1,17 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-u32 MapObject_GetMovement(const MapObject *mapObj);
+u32 MapObject_GetMovement(const LocalMapObject *mapObj);
 
-int MapObject_GetXRange(const MapObject *mapObj);
+int MapObject_GetXRange(const LocalMapObject *mapObj);
 
-int MapObject_GetYRange(const MapObject *mapObj);
+int MapObject_GetYRange(const LocalMapObject *mapObj);
 
-int MapObject_GetInitialX(const MapObject *mapObj);
+int MapObject_GetInitialX(const LocalMapObject *mapObj);
 
-int MapObject_GetInitialZ(const MapObject *mapObj);
+int MapObject_GetInitialZ(const LocalMapObject *mapObj);
 
 typedef struct {
     int unk_00;
@@ -21,9 +20,9 @@ typedef struct {
     int unk_0C;
 } UnkStruct_020647A0;
 
-static void sub_020614F4(MapObject *mapObj, UnkStruct_020647A0 *param1);
+static void sub_020614F4(LocalMapObject *mapObj, UnkStruct_020647A0 *param1);
 
-static void sub_020614F4(MapObject *mapObj, UnkStruct_020647A0 *param1) {
+static void sub_020614F4(LocalMapObject *mapObj, UnkStruct_020647A0 *param1) {
     int v0, v1, v2, v3, v4;
 
     v1 = MapObject_GetInitialX(mapObj);
@@ -86,17 +85,17 @@ static void sub_020614F4(MapObject *mapObj, UnkStruct_020647A0 *param1) {
     }
 }
 
-int MapObject_GetXCoord(const MapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
 
-int MapObject_GetZCoord(const MapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
 
 int GetDeltaXByFacingDirection(int dir);
 
 int GetDeltaYByFacingDirection(int dir);
 
-int sub_020615F0(MapObject *mapObj, int param1);
+int sub_020615F0(LocalMapObject *mapObj, int param1);
 
-int sub_020615F0(MapObject *mapObj, int param1) {
+int sub_020615F0(LocalMapObject *mapObj, int param1) {
     int v0, v1;
     UnkStruct_020647A0 v2;
 

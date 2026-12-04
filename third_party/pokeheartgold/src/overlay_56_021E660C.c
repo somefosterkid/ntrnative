@@ -24,8 +24,6 @@ struct ColoredArrow;
 
 struct MailMessage;
 
-struct G2dRenderer;
-
 struct ManagedSprite;
 
 struct Menu;
@@ -52,15 +50,7 @@ struct GF_2DGfxRawResObj;
 
 struct GF_2DGfxRawResMan;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -284,7 +274,6 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
 
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;

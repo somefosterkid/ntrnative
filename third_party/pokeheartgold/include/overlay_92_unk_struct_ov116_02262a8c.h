@@ -201,4 +201,19 @@ typedef struct UnkStruct_ov116_02262A8C {
     BOOL unk_2874;
 } UnkStruct_ov116_02262A8C; // 0x2BBC
 
+// The DS layout (ILP32): the checks run only under mwcc.
+#ifdef __MWERKS__
+typedef char UnkStruct_ov116_0226534C_04_check[(offsetof(UnkStruct_ov116_0226534C, unk_04) == 0x4) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_sub2_0C_check[(offsetof(UnkStruct_ov116_02262A8C_sub2, unk_0C) == 0xC) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_sub2_B4_check[(offsetof(UnkStruct_ov116_02262A8C_sub2, unk_B4) == 0xB4) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_14_check[(offsetof(UnkStruct_ov116_02262A8C, unk_14) == 0x14) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_C8_check[(offsetof(UnkStruct_ov116_02262A8C, unk_C8) == 0xE0) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_D0_check[(offsetof(UnkStruct_ov116_02262A8C, unk_D0) == 0xE8) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_1FC8_check[(offsetof(UnkStruct_ov116_02262A8C, unk_1FC8) == 0x1FE0) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_20C4_check[(offsetof(UnkStruct_ov116_02262A8C, unk_20C4) == 0x2228) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_279C_check[(offsetof(UnkStruct_ov116_02262A8C, unk_279C) == 0x2AE0) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_2874_check[(offsetof(UnkStruct_ov116_02262A8C, unk_2874) == 0x2BB8) ? 1 : -1];
+typedef char UnkStruct_ov116_02262A8C_size_check[(sizeof(UnkStruct_ov116_02262A8C) == 0x2BBC) ? 1 : -1];
+#endif
+
 #endif // POKEHEARTGOLD_OVERLAY_92_UNK_STRUCT_OV116_02262A8C_H

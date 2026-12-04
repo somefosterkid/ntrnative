@@ -15,7 +15,7 @@ u8 ov80_02237B58(u8, s32);
 
 void ov83_022448E4(BattleCastleOpponentApp *arg0, Window *window);
 
-s32 ov83_02244BA8(void *, Window *, s32, s32, s32, s32);
+s32 ov83_02244BA8(BattleCastleOpponentApp *, Window *, s32, s32, s32, s32);
 void ov83_022449D4(BattleCastleOpponentApp *arg0, Window *window);
 
 void ov83_022448E4(BattleCastleOpponentApp *arg0, Window *window) {

@@ -1,8 +1,6 @@
 #include "global.h"
 
-typedef struct BadgeChimeState {
-    u8 badgeChimePlayers[6 - 3 + 1][2];
-} BadgeChimeState;
+#include "trainer_card_main.h"
 
 void ov51_021E7DA4(BadgeChimeState *badgeChimeState);
 

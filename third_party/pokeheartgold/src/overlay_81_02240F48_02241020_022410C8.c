@@ -38,8 +38,6 @@ u8 ov80_02236DD4(u8 challengeType);
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
-typedef struct ListMenu2D ListMenu2D;
-
 enum BattleFactoryAppState {
     STATE_FADE_IN_APP = 0,
     STATE_SETUP_APP_STRINGS,

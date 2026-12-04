@@ -2,6 +2,8 @@
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "sprite_system.h"
+#include "gf_gfx_loader.h"
 
 struct CharTransferAllocation;
 
@@ -42,9 +44,9 @@ ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *sp
 
 void Sprite_TickFrame(Sprite *sprite);
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
+
 
 void Heap_Free(void *ptr);
 

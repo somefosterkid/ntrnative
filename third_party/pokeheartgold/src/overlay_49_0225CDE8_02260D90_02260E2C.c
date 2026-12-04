@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_45_wifi_plaza_api.h"
 
 #include "error_handling.h"
 #include "system.h"
@@ -6,116 +7,58 @@
 #include "list_menu_items.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "pm_string.h"
+#include "overlay_49_unk_struct_ov70_0226da18.h"
+#include "overlay_49_plaza_api.h"
+#include "overlay_49_getters.h"
+#include "overlay_49_unk_struct_ov70_02265104.h"
 
-s32 ov45_0222A330(s32);
+struct UnkStruct_ov70_02261E10_t;
+typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
 
-s32 ov45_0222A374(s32);
+void ov49_022611D4(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02260AD4 *param1);
+BOOL ov49_022611F4(const UnkStruct_ov70_02265104 *param0, const UnkStruct_ov70_02261E10 *param1);
+BOOL ov49_02261234(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E10 *param1, UnkStruct_ov70_02260AD4 *param2);
+BOOL ov49_022613AC(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E10 *param1);
+void ov49_02261434(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E10 *param1, UnkStruct_ov70_0225DEE8 *param2);
+void ov49_02261460(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E10 *param1, UnkStruct_ov70_0225DEE8 *param2);
 
-s32 ov45_0222A5E8(s32, s32);
+extern const UnkStruct_ov70_0226DA18 ov49_02269B38;
 
-s32 ov45_0222ADB8(s32, s32, int);
+s32 ov45_0222AE44(WiFiPlazaSystem *);
+void ov49_02259130(UnkStruct_ov70_0225CC54 *param0, BOOL param1);
+void ov49_02259154(UnkStruct_ov70_0225CC54 *param0, VecFx32 *param1);
+void ov49_02259160(UnkStruct_ov70_0225CC54 *param0, s32 arg1);
+void ov49_0225916C(UnkStruct_ov70_0225CC54 *param0, BOOL param1);
+void ov49_022591B4(UnkStruct_ov70_0225CC54 *param0, s32 arg1);
+UnkStruct_ov70_02261E10 *ov49_02259FF8(UnkStruct_ov70_0225DEE8 *param0);
+void ov49_0225A034(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
+void ov49_0225A038(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
+int ov49_0225A040(const UnkStruct_ov70_0225DEE8 *param0);
+void ov49_0225A09C(UnkStruct_ov70_0225DEE8 *param0, const String *param1);
+BOOL ov49_0225A0AC(const UnkStruct_ov70_0225DEE8 *param0);
+BOOL ov49_0225A0EC(const UnkStruct_ov70_0225DEE8 *param0);
+void ov49_0225A510(UnkStruct_ov70_0225DEE8 *param0);
+void *ov49_0225EF40(void *param0, u32 size);
+void *ov49_0225EF84(void *param0);
+void ov49_0225EF68(void *param0);
+void ov49_0225A044(UnkStruct_ov70_0225DEE8 *arg0);
+void ov49_0225CC44(UnkStruct_ov70_02260AD4 *arg0);
 
-s32 ov45_0222ADC8(s32, s32);
+s32 ov49_02260E2C(void *arg0, UnkStruct_ov70_0225DEE8 *arg1, s32 arg2);
 
-s32 ov45_0222AE44(s32);
-
-s32 ov49_02258D70(s32, s32);
-
-s32 ov49_02258E60(void *, s32);
-
-s32 ov49_02258EAC(s32, s32, s32, s32);
-
-s32 ov49_02258EEC(s32, s32, s32);
-
-s32 ov49_02259130(void *, s32);
-
-s32 ov49_02259154(void *, s32 *);
-
-s32 ov49_02259160(void *, s32);
-
-s32 ov49_0225916C(void *, s32);
-
-s32 ov49_022591B4(void *, s32);
-
-s32 ov49_02259FE8(void *);
-
-s32 ov49_02259FF0(void *);
-
-void *ov49_02259FF8(void *);
-
-void *ov49_0225A008(void *);
-
-s32 ov49_0225A010(void *);
-
-s32 ov49_0225A034(void *, s32);
-
-s32 ov49_0225A038(void *, s32);
-
-s32 ov49_0225A040(void *);
-
-s32 ov49_0225A044(void *);
-
-s32 ov49_0225A08C(void *, const String *);
-
-s32 ov49_0225A09C(void *, const String *);
-
-s32 ov49_0225A0AC(void *);
-
-s32 ov49_0225A0BC(void *);
-
-s32 ov49_0225A0CC(void *);
-
-s32 ov49_0225A0EC(void *);
-
-String *ov49_0225A30C(void *, s32, s32);
-
-s32 ov49_0225A510(void *);
-
-s32 ov49_0225A53C(void *, s32);
-
-s32 ov49_0225CC44(void *);
-
-void *ov49_0225EF40(void *, s32);
-
-s32 ov49_0225EF68(void *);
-
-void *ov49_0225EF84(void *);
-
-u32 ov49_0225EF88(void *);
-
-s32 ov49_0225EF8C(void *, s32);
-
-s32 ov49_0225EF98(s32, s32, s32 *, s32);
-
-s32 ov49_022611D4(void *, void *);
-
-s32 ov49_022611F4(void *, void *);
-
-s32 ov49_02261234(void *, void *, void *);
-
-s32 ov49_022613AC(void *, void *);
-
-s32 ov49_02261434(void *, void *, void *);
-
-s32 ov49_02261460(void *, void *, void *);
-
-extern s32 ov49_02269B38;
-
-s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2);
-
-s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
-    s32 sp10[3];
-    void *spC;
-    s32 sp8;
-    s32 sp4;
+s32 ov49_02260E2C(void *arg0, UnkStruct_ov70_0225DEE8 *arg1, s32 arg2) {
+    VecFx32 sp10;
+    UnkStruct_ov70_02260AD4 *spC;
+    UnkStruct_ov70_0225CA20 *sp8;
+    WiFiPlazaSystem *sp4;
     s32 sp0;
     s32 temp_r0_2;
     s32 temp_r0_3;
-    void *temp_r7;
-    s32 temp_r7_2;
+    UnkStruct_ov70_02261E10 *temp_r7;
+    UnkStruct_ov70_022630A4 *temp_r7_2;
     u32 temp_r0;
-    void *temp_r4;
-    void *temp_r4_2;
+    UnkStruct_ov70_02265104 *temp_r4;
+    UnkStruct_ov70_02265104 *temp_r4_2;
 
     sp0 = arg2;
     sp8 = ov49_02259FF0(arg1);
@@ -126,18 +69,18 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
     temp_r0 = ov49_0225EF88(arg0);
     switch (temp_r0) {
     case 0:
-        temp_r4_2 = ov49_0225EF40(arg0, 0x18);
-        *(s32 *)((u8 *)temp_r4_2 + 0xC) = ov49_02258D70(sp8, sp0);
+        temp_r4_2 = ov49_0225EF40(arg0, sizeof(UnkStruct_ov70_02265104));
+        temp_r4_2->unk_0C = ov49_02258D70(sp8, sp0);
         temp_r0_2 = ov49_0225A040(arg1);
         switch (temp_r0_2) {
         case 33:
-            *(s16 *)((u8 *)temp_r4_2 + 6) = 2;
+            temp_r4_2->unk_06 = 2;
             break;
         case 34:
-            *(s16 *)((u8 *)temp_r4_2 + 6) = 1;
+            temp_r4_2->unk_06 = 1;
             break;
         case 35:
-            *(s16 *)((u8 *)temp_r4_2 + 6) = 0;
+            temp_r4_2->unk_06 = 0;
             break;
         default:
             GF_AssertFail();
@@ -147,20 +90,20 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
         break;
     case 1:
         if (ov45_0222A374(sp4) == 0) {
-            *(u16 *)((u8 *)temp_r4 + 4) = 8U;
+            temp_r4->unk_04 = 8U;
             ov49_0225EF8C(arg0, 6U);
         } else if (ov45_0222A330(sp4) == 1) {
-            *(u16 *)((u8 *)temp_r4 + 4) = 0xAU;
+            temp_r4->unk_04 = 0xAU;
             ov49_0225EF8C(arg0, 6U);
         } else {
-            temp_r0_3 = ov45_0222ADB8(sp4, sp0, *(u16 *)((u8 *)temp_r4 + 6));
-            *(s32 *)temp_r4 = temp_r0_3;
+            temp_r0_3 = ov45_0222ADB8(sp4, sp0, temp_r4->unk_06);
+            temp_r4->unk_00 = temp_r0_3;
             if (temp_r0_3 != -1) {
                 ov49_0225EF8C(arg0, 2U);
                 ov49_0225A09C(arg1, ov49_0225A30C(arg1, 0, 0x1F));
                 ov49_0225A0BC(arg1);
             } else {
-                *(u16 *)((u8 *)temp_r4 + 4) = 9U;
+                temp_r4->unk_04 = 9U;
                 ov49_0225EF8C(arg0, 6U);
             }
         }
@@ -169,8 +112,8 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
         if ((2 & gSystem.newKeys) || (gSystem.newKeys & 0x80)) {
             ov45_0222ADC8(sp4, sp0);
             ov49_0225A0CC(arg1);
-            *(u8 *)((u8 *)temp_r4 + 0xA) = 6U;
-            *(u16 *)((u8 *)temp_r4 + 4) = 0xFU;
+            temp_r4->unk_0A = 6U;
+            temp_r4->unk_04 = 0xFU;
             ov49_0225EF8C(arg0, 0xCU);
         } else {
             if (ov49_022611F4(temp_r4, temp_r7) != 1) {
@@ -178,25 +121,25 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
             }
             ov49_0225A0CC(arg1);
             ov45_0222AE44(sp4);
-            *(s16 *)((u8 *)temp_r4 + 8) = 0;
+            temp_r4->unk_08 = 0;
             ov45_0222A5E8(ov49_02259FE8(arg1), 0xA);
             ov49_0225A044(arg1);
             ov49_0225CC44(spC);
-            ov49_02259130(*(void **)((u8 *)temp_r4 + 0xC), 0);
-            ov49_0225916C(*(void **)((u8 *)temp_r4 + 0xC), 1);
+            ov49_02259130(temp_r4->unk_0C, 0);
+            ov49_0225916C(temp_r4->unk_0C, 1);
             PlaySE(0x5C1U);
             ov49_0225A510(arg1);
-            *(u8 *)((u8 *)temp_r4 + 0xA) = 3U;
+            temp_r4->unk_0A = 3U;
             ov49_0225EF8C(arg0, 0xCU);
         }
         break;
     case 3:
         if (ov49_02261234(temp_r4, temp_r7, spC) == 1) {
-            ov49_0225916C(*(void **)((u8 *)temp_r4 + 0xC), 0);
-            ov49_02259160(*(void **)((u8 *)temp_r4 + 0xC), 2);
-            ov49_022591B4(*(void **)((u8 *)temp_r4 + 0xC), 8);
+            ov49_0225916C(temp_r4->unk_0C, 0);
+            ov49_02259160(temp_r4->unk_0C, 2);
+            ov49_022591B4(temp_r4->unk_0C, 8);
             ov49_0225EF8C(arg0, 4U);
-            *(s16 *)((u8 *)temp_r4 + 8) = 0;
+            temp_r4->unk_08 = 0;
         }
         break;
     case 4:
@@ -210,52 +153,52 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
     case 5:
         ov49_02261434(temp_r4, temp_r7, arg1);
         ov49_022611D4(temp_r4, spC);
-        ov49_02259154(*(void **)((u8 *)temp_r4 + 0xC), sp10);
+        ov49_02259154(temp_r4->unk_0C, &sp10);
         ov49_02261460(temp_r4, temp_r7, arg1);
-        if (sp10[0] < 0x60000) {
-            *(u8 *)((u8 *)temp_r4 + 0xB) = 0U;
+        if (sp10.x < 0x60000) {
+            temp_r4->unk_0B = 0U;
             ov49_0225EF8C(arg0, 0xDU);
         }
         break;
     case 6:
-        ov49_02258EAC(sp8, *(s32 *)((u8 *)temp_r4 + 0xC), 2, 1);
+        ov49_02258EAC(sp8, temp_r4->unk_0C, 2, 1);
         ov49_0225EF8C(arg0, 7U);
         break;
     case 7:
-        if (ov49_02258E60(*(void **)((u8 *)temp_r4 + 0xC), 5) != 0) {
+        if (ov49_02258E60(temp_r4->unk_0C, 5) != 0) {
             break;
         }
-        ov49_0225EF8C(arg0, *(u16 *)((u8 *)temp_r4 + 4));
+        ov49_0225EF8C(arg0, temp_r4->unk_04);
         break;
     case 8:
         ov49_0225A08C(arg1, ov49_0225A30C(arg1, 0, 0x1E));
-        *(u16 *)((u8 *)temp_r4 + 4) = 0xFU;
+        temp_r4->unk_04 = 0xFU;
         ov49_0225EF8C(arg0, 0xBU);
         break;
     case 9:
         ov49_0225A08C(arg1, ov49_0225A30C(arg1, 0, 0x20));
-        *(u16 *)((u8 *)temp_r4 + 4) = 0xFU;
+        temp_r4->unk_04 = 0xFU;
         ov49_0225EF8C(arg0, 0xBU);
         break;
     case 10:
         ov49_0225A08C(arg1, ov49_0225A30C(arg1, 0, 0x21));
-        *(u16 *)((u8 *)temp_r4 + 4) = 0xFU;
+        temp_r4->unk_04 = 0xFU;
         ov49_0225EF8C(arg0, 0xBU);
         break;
     case 11:
         if (ov49_0225A0AC(arg1) == 1) {
-            ov49_0225EF8C(arg0, *(u16 *)((u8 *)temp_r4 + 4));
+            ov49_0225EF8C(arg0, temp_r4->unk_04);
         }
         break;
     case 12:
         ov49_0225A0EC(arg1);
-        ov49_0225EF8C(arg0, (u16) * (u8 *)((u8 *)temp_r4 + 0xA));
+        ov49_0225EF8C(arg0, (u16)temp_r4->unk_0A);
         break;
     case 13:
         ov49_02261434(temp_r4, temp_r7, arg1);
         ov49_02261460(temp_r4, temp_r7, arg1);
-        *(u8 *)((u8 *)temp_r4 + 0xB) = (u8)(*(u8 *)((u8 *)temp_r4 + 0xB) + 1);
-        if ((u32) * (u8 *)((u8 *)temp_r4 + 0xB) > 0x78U) {
+        temp_r4->unk_0B = (u8)(temp_r4->unk_0B + 1);
+        if ((u32)temp_r4->unk_0B > 0x78U) {
             ov49_0225A034(arg1, 1);
             ov49_0225A038(arg1, 0);
             ov49_0225A0EC(arg1);
@@ -270,7 +213,7 @@ s32 ov49_02260E2C(void *arg0, void *arg1, s32 arg2) {
     case 15:
         temp_r7_2 = ov49_0225A010(arg1);
         ov49_0225A0EC(arg1);
-        ov49_02258EEC(sp8, *(s32 *)((u8 *)temp_r4 + 0xC), 1);
+        ov49_02258EEC(sp8, temp_r4->unk_0C, 1);
         ov49_0225EF68(arg0);
         ov49_0225EF98(temp_r7_2, sp0, &ov49_02269B38, 0);
         break;

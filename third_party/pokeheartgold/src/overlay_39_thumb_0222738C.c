@@ -9,9 +9,9 @@
 #include "screen_fade_internal.h"
 #include "igt.h"
 
-struct MessageLoader;
+struct MsgData;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTaskQueue;
 
@@ -383,9 +383,9 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 typedef struct {
     SaveData *saveData;
@@ -413,8 +413,8 @@ typedef struct {
     int unk_3E8;
     int unk_3EC;
     int unk_3F0;
-    MessageLoader *unk_3F4;
-    StringTemplate *unk_3F8;
+    struct MsgData *unk_3F4;
+    struct MessageFormat *unk_3F8;
     String *unk_3FC;
     UnkStruct_ov61_0222B920 unk_400;
     u8 unk_40D;

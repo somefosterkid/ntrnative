@@ -1,10 +1,12 @@
 #include "global.h"
+#include "overlay_46_unk_struct_ov67_0225d210.h"
 #include "constants/heap.h"
 #include "font.h"
 #include "save.h"
 #include "filesystem.h"
 #include "message_format.h"
 #include "msgdata.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 struct MsgData;
@@ -36,7 +38,7 @@ typedef struct {
     u8 unk_32B;
 } UnkStruct_ov61_0222C3B0;
 void ClearWindowTilemapAndScheduleTransfer(Window *window);
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 void Heap_Free(void *ptr);
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 u8 TextPrinterCheckActive(u8 printerID);
@@ -121,17 +123,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1)
 }
 void ClearWindowPixelBuffer(Window *window, u8 skipTransfer);
 void ClearFrameAndWindow2(Window *window, u8 skipTransfer);
-typedef struct {
-    MessageFormat *unk_00;
-    MsgData *unk_04;
-    Window unk_08;
-    String *unk_18;
-    String *unk_1C;
-    u32 unk_20;
-    void *unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-} UnkStruct_ov67_0225D210;
 void ov46_02259474(UnkStruct_ov67_0225D210 *param0);
 void ov67_0225D188(UnkStruct_ov67_0225D210 *param0, BgConfig *param1, u32 param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, SaveData *saveData, enum HeapID heapID);
 void *WaitingIcon_New(Window *window, u32 baseTile);

@@ -12,7 +12,7 @@ void ov96_02206380(PokeathlonCourseData *course, s32 playerIdx, Ov96HurdleRunner
 // Asm-only on the DS (asm/overlay_96_02204F20_02205DD4_02206380.s); this body is for the port.
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_02208374(Ov96HurdleHud *hud, s32 value);
-void ov96_02206DEC(Ov96HurdleHud *hud, Ov96HurdleRunner *runner, Ov96HurdleRace *race, s32 idx, s32 slot, void *data, s32 first, s32 isSelf, s32 flag);
+void ov96_02206DEC(Ov96HurdleHud *hud, Ov96HurdleRunner *runner, Ov96HurdleRace *race, s32 idx, s32 slot, PokeathlonTally *data, s32 first, s32 isSelf, s32 flag);
 void ov96_022076E4(Ov96HurdleWork *work);
 void ov96_02207718(Ov96HurdleRunner *runner, s32 y);
 void ov96_02207C38(s32 x, s32 y, u32 seq, s32 flag);
@@ -106,7 +106,7 @@ void ov96_02206380(PokeathlonCourseData *course, s32 playerIdx, Ov96HurdleRunner
         s32 y12;
         u8 lv;
         u8 k;
-        void *d;
+        PokeathlonTally *d;
         Ov96SpriteSetElem *sprite;
 
         x = pw & 0x1FF;

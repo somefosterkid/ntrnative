@@ -2,6 +2,7 @@
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
 #include "filesystem.h"
+#include "gf_gfx_loader.h"
 
 struct NARC;
 
@@ -13,7 +14,7 @@ void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void ov80_02234DC4(u8 fraction, u8 source);
 

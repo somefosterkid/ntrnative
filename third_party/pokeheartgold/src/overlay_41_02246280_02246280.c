@@ -48,20 +48,11 @@ struct SpriteListTemplate;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
-typedef struct GF_2DGfxRawResObj {
-    int id;
-    void *data;
-} GF_2DGfxRawResObj;
 
-typedef struct GF_2DGfxRawResMan {
-    GF_2DGfxRawResObj *resources;
-    int capacity;
-    int count;
-} GF_2DGfxRawResMan;
 
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
@@ -112,12 +103,6 @@ typedef struct BgConfig {
     struct Background bgs[8];
 } BgConfig;
 
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -299,11 +284,6 @@ typedef struct SpriteListTemplate {
 
 Sprite *Sprite_Create(const SpriteListTemplate *template);
 
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
 
 void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int charResourceID,
@@ -314,12 +294,12 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 
 void ov22_02255410(UnkStruct_ov22_02255CB8 *param0, enum HeapID heapID);
 

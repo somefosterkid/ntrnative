@@ -44,8 +44,12 @@
 #include "field/hblank_system_priv.h"
 #include "save_palpad.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "unk_0205C22C.h"
+#include "overlay_80_battle_tower.h"
+#include "field/terrain_collision_manager.h"
+#include "overlay_01_unk_struct_ov5_021ef4f8.h"
 
-struct ApplicationManager;
+struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
 struct BagCursor;
@@ -82,8 +86,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TVEpisode;
@@ -102,7 +104,6 @@ struct UnkStruct_ov5_021D5EF8_t;
 struct UnkStruct_ov5_021EB0E0;
 struct UnkStruct_ov5_021EF4F8_t;
 struct WiFiList;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 typedef u16 charcode_t;
 typedef struct TVEpisode TVEpisode;
 enum MapHeaderID {
@@ -734,7 +735,6 @@ enum PoketchAppID {
     POKETCH_APPID_NONE = -1,
 };
 typedef struct Poketch Poketch;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
     location->mapId = mapHeaderID;
     location->warpId = warpId;
@@ -742,8 +742,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -756,16 +754,6 @@ typedef struct ColoredArrow ColoredArrow;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 typedef struct Menu Menu;
-typedef struct ApplicationManager ApplicationManager;
-struct ApplicationManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    ApplicationManager *parent;
-    ApplicationManager *child;
-};
 typedef struct TradeRoomMonDisplayData {
     u16 species;
     u16 heldItemType;
@@ -801,7 +789,6 @@ struct FieldTask {
 typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
     UR_CONNECT_STATE_CONNECTED,
@@ -871,7 +858,6 @@ struct PoketchSystem {
 typedef struct MapNamePopUp MapNamePopUp;
 typedef struct UnkStruct_ov5_021D1A94_t UnkStruct_ov5_021D1A94;
 typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
-typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 typedef struct BerryPatchManager BerryPatchManager;
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);

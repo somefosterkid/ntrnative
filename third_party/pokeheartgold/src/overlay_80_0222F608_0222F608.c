@@ -51,7 +51,6 @@
 struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
-struct BattleArcade;
 struct BattleFactorySave;
 struct BattleFrontier;
 struct BattleRegulation;
@@ -82,8 +81,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -727,7 +724,6 @@ struct FieldTask {
     FieldSystem *fieldSys;
     int *dummy1C;
 };
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -775,7 +771,7 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 void *Frontier_GetData(BattleFrontier *frontier);
-void ov80_02230424(BattleArcade *arcade);
+void ov80_02230424(BattleFactory *factory);
 
 BOOL FrtCmd_092(FrontierScriptContext *ctx);
 BOOL FrtCmd_093(FrontierScriptContext *ctx);
@@ -797,15 +793,15 @@ BOOL FrtCmd_092(FrontierScriptContext *ctx) {
 BOOL FrtCmd_093(FrontierScriptContext *ctx) {
     u16 resumingFromSave = FrontierScript_ReadVar(ctx);
 
-    BattleArcade *arcade = Frontier_GetData(ctx->frontierSystem->frontier);
-    ov80_0222FEEC(arcade, resumingFromSave);
+    BattleFactory *factory = Frontier_GetData(ctx->frontierSystem->frontier);
+    ov80_0222FEEC(factory, resumingFromSave);
 
     return 0;
 }
 
 BOOL FrtCmd_094(FrontierScriptContext *ctx) {
-    BattleArcade *arcade = Frontier_GetData(ctx->frontierSystem->frontier);
-    ov80_02230424(arcade);
+    BattleFactory *factory = Frontier_GetData(ctx->frontierSystem->frontier);
+    ov80_02230424(factory);
 
     return 0;
 }

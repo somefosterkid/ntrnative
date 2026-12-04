@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "battle/battle.h"
+
 #include "constants/heap.h"
 
 #include "library/spl_emitter.h"
@@ -9,7 +11,7 @@
 #include "sys_task.h"
 #include "overlay_07_ball_rotation.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleMonOBJData;
 
@@ -23,74 +25,16 @@ struct SpriteManager;
 
 struct SpriteSystem;
 
-struct UnkStruct_ov12_02236648_t;
-
-typedef struct SpriteSystem SpriteSystem;
-
-typedef struct SpriteManager SpriteManager;
 
 void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, int flag);
 
-typedef struct UnkStruct_ov12_02236648_t UnkStruct_ov12_02236648;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    int unk_04;
-    enum HeapID heapID;
-    int unk_0C;
-    int unk_10;
-} UnkStruct_ov12_02236690;
-
-typedef struct BattleSystem BattleSystem;
-
-typedef struct BallThrow {
-    int type;
-    enum HeapID heapID;
-    int mode;
-    int target;
-    int ballID;
-    int bgPrio;
-    int surface;
-    SpriteSystem *cellActorSys;
-    PaletteData *paletteSys;
-    BattleSystem *battleSys;
-} BallThrow;
 
 typedef struct BattleMonOBJData BattleMonOBJData;
 
 typedef struct ParticleSystem ParticleSystem;
 
-typedef struct ValueLerpContext {
-    s32 value;
-    s32 data[4];
-} ValueLerpContext;
-
-typedef struct XYTransformContext {
-    s16 x;
-    s16 y;
-    s32 data[8];
-} XYTransformContext;
-
 typedef struct PaletteFadeContext PaletteFadeContext;
 
-struct UnkStruct_ov12_02236648_t {
-    UnkStruct_ov12_02236690 unk_00;
-    SPLEmitter *unk_14;
-    ParticleSystem *unk_18;
-    int unk_1C;
-    int unk_20;
-};
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-} UnkStruct_ov12_02237C54_sub1;
 
 void ov07_0223449C(BallRotation *param0, int flag);
 

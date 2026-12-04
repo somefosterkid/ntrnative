@@ -28,8 +28,6 @@ struct DWCstInetControl;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -37,14 +35,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -89,7 +79,6 @@ struct SysTaskManager {
     SysTask *nextTask;
 };
 
-
 typedef struct Menu Menu;
 
 enum WifiBattleTowerLoopState {
@@ -102,7 +91,6 @@ enum WifiBattleTowerLoopState {
 };
 
 void ov72_022378DC(void);
-
 
 int WifiBattleTower_ScreenMain(WifiBattleTowerAppState *appState, int unused);
 

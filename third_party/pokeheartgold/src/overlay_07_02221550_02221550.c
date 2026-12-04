@@ -3,8 +3,8 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_generic_emitter.h"
 #include "particle_system.h"
+#include "overlay_07.h"
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 u8 sub_02015530(ParticleSystem *particleSystem);
 

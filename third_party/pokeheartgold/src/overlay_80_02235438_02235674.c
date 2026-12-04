@@ -23,6 +23,7 @@
 #include "frontier/frontier_menu_manager.h"
 #include "pokedex.h"
 #include "game_stats.h"
+#include "overlay_80_battle_tower.h"
 
 struct Bag;
 struct BattleFrontier;
@@ -691,51 +692,6 @@ typedef struct BattleRecords {
 typedef struct CaptureAttempt CaptureAttempt;
 void BattleSetup_Delete(FieldBattleDTO *dto);
 BOOL IsBattleResultWin(u32 battleResult);
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 void *Frontier_GetData(BattleFrontier *frontier);
 void ov80_02236ABC(BattleTower *battleTower, BOOL isRetiring);

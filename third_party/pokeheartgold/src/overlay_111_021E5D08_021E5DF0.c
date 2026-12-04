@@ -25,7 +25,7 @@ void ov111_021E5DF0(void *param_1_) {
     SpriteSystem_TransferOam();
     DoScheduledBgGpuUpdates(param_1->bgConfig);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-    *(u32 *)HW_INTR_CHECK_BUF |= 1;
+    OS_SetIrqCheckFlag(1);
 #else
     new_var3 = 0x3FF8;
     *((u32 *)((u8 *)0x027E0000 + new_var3)) = 1 | *((u32 *)((u8 *)0x027E0000 + new_var3));

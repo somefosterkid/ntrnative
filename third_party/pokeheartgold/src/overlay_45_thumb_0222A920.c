@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 
 #include "constants/heap.h"
 
@@ -30,8 +31,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef u16 charcode_t;
 typedef struct Menu Menu;
 typedef struct SpriteAnimFrame {
@@ -156,7 +155,7 @@ typedef struct ChooseStarterApp {
     Menu *confirmationMenu;
     G2dRenderer g2dRenderer;
     SpriteList *spriteList;
-    SpriteResourceCollection *spriteResourceCollection[6];
+    GF_2DGfxResMan *spriteResourceCollection[6];
     PokepicManager *spriteManager;
     Pokepic *sprites[3];
     StarterPreviewGraphics previewGraphics;

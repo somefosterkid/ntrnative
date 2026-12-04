@@ -14,25 +14,18 @@
 #include "overlay_12_field_battle_dto.h"
 #include "battle_castle_save.h"
 #include "save_frontier.h"
+#include "unk_02035900.h"
+#include "overlay_55.h"
+#include "unk_proto_wide.h"
 
 struct BattleArcadeSave;
 struct BattleCastleSave;
 struct FieldBattleDTO;
 struct Party;
-BOOL sub_02037030(int cmd, const void *data, int size);
 u16 sub_0203769C(void);
 typedef u16 charcode_t;
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
 Pokemon *Party_GetMonByIndex(const Party *party, int slot);
-int SizeOfStructPokemon(void);
 u8 ov80_02237B24(u8 challengeType, BOOL includePartnersMons);
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 BOOL Party_AddMon(Party *party, Pokemon *mon);
 BOOL Party_SwapSlots(Party *party, int slotA, int slotB);
 Pokemon *AllocMonZeroed(enum HeapID heapID);

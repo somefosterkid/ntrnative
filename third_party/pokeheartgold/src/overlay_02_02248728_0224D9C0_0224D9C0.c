@@ -81,7 +81,7 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 

@@ -6,7 +6,7 @@ typedef struct LocalMapObject LocalMapObject;
 
 void *sub_0205F3BC(LocalMapObject *mapObj);
 
-int MapObject_CheckSingleMovement(const LocalMapObject *mapObj);
+BOOL MapObject_CheckSingleMovement(const LocalMapObject *mapObj);
 
 typedef struct {
     u8 unk_00;

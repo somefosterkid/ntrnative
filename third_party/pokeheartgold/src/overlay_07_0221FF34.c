@@ -1,9 +1,9 @@
 #include "global.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 s8 ov07_0221FF34(BattleAnimSystem *system, int startBattler, int endBattler);
 

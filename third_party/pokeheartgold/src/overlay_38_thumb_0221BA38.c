@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_38_thumb.h"
 
 enum HTTPB64EncodeResult {
     HTTP_B64_ENCODE_SUCCESS = 0,
@@ -33,7 +34,7 @@ void B64Encode(
     int inlen,
     int encodingType);
 
-void ov38_0221BA00(u32 seed);
+
 
 u8 ov38_0221BA10(void);
 

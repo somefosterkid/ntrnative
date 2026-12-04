@@ -93,6 +93,7 @@ typedef struct GpuMemo {
 } GpuMemo;
 
 typedef struct GpuSpans {
+  int e;              /* widescreen: DS pixels added on each side of the grid (GpuPrep's e) */
   GpuSpan *span;
   int nspan, capspan; /* records: nspan counts them also when only the setup is built */
   int records;        /* build the records on the CPU (else only count them) */

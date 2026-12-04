@@ -10,6 +10,9 @@
 #include "screen_fade_internal.h"
 #include "overlay_85_ov109_021D0F70.h"
 #include "unk_struct_0209_c194.h"
+#include "unk_0205C22C.h"
+#include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct ListMenuCursor;
 
@@ -62,8 +65,6 @@ typedef struct {
     u8 unk_03;
 } UnkStruct_0209BF64;
 
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
     SAVE_BLOCK_ID_BOXES,
@@ -108,13 +109,6 @@ typedef struct EncodingSeed {
     u16 modifier;
 } EncodingSeed;
 
-typedef struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameStats;
-
 typedef struct JournalEntryTitle {
     u32 year : 7;
     u32 month : 4;
@@ -144,8 +138,6 @@ typedef struct JournalEntry {
     JournalEntryTrainer trainer;
     u8 onlineEvents[2][42];
 } JournalEntry;
-
-typedef u32 TextColor;
 
 typedef struct ListMenuCursor {
     TextColor color;

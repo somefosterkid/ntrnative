@@ -10,8 +10,8 @@ struct PokeathlonCourseRecord;
 void ov99_021E64E0(struct PokeathlonCourseRecord *arg0, s32 arg1);
 
 void ov99_021E6530(PokeathlonCourseRecord *param_1, u32 param_2);
-void ov98_0221E7E8(ManagedSprite *, void *, BOOL, BOOL, enum HeapID);
-void ov98_0221E970(PokeathlonSpriteContext *, ManagedSprite *, void *, u32, BOOL);
+void ov98_0221E7E8(ManagedSprite *, const Ov98MonInfo *, BOOL, BOOL, enum HeapID);
+void ov98_0221E970(PokeathlonSpriteContext *, ManagedSprite *, MonIconParam98 *, u32, BOOL);
 u32 ov98_0221F120(u32, u32);
 extern u32 ov99_021E9628;
 void ov99_021E64E0(PokeathlonCourseRecord *arg0, s32 flag) {

@@ -64,22 +64,22 @@ void ov97_0221F5F8(u8 *arg0, u8 *arg1) {
     }
 }
 #else
-void ov97_0221F5F8(Ov97CourseSubScreenSprites *arg0, u8 *arg1);
+void ov97_0221F5F8(Ov97CourseSubScreenSprites *arg0, Ov97CourseCard *arg1);
 
-void ov97_0221F5F8(Ov97CourseSubScreenSprites *arg0, u8 *arg1) {
+void ov97_0221F5F8(Ov97CourseSubScreenSprites *arg0, Ov97CourseCard *arg1) {
     u8 i;
     u8 j;
-    u8 *src;
+    Ov97CourseCardRow *src;
     Ov97StatRowSprites *dst;
     Ov97StatRowSprites *p;
 
     for (i = 0; i < 5; i++) {
-        src = arg1 + i * 8;
-        if (*(s8 *)(src + 0x28) > 0) {
+        src = &arg1->rows[i];
+        if (src->value > 0) {
             p = &arg0->statRows[i];
             Sprite_SetDrawFlag(p->arrow, 1);
             Sprite_SetAnimCtrlSeq(p->arrow, 4);
-        } else if (*(s8 *)(src + 0x28) < 0) {
+        } else if (src->value < 0) {
             p = &arg0->statRows[i];
             Sprite_SetDrawFlag(p->arrow, 1);
             Sprite_SetAnimCtrlSeq(p->arrow, 5);
@@ -88,7 +88,7 @@ void ov97_0221F5F8(Ov97CourseSubScreenSprites *arg0, u8 *arg1) {
         }
         dst = &arg0->statRows[i];
         for (j = 0; j < 5; j++) {
-            switch (src[0x29 + j]) {
+            switch (src->data[j]) {
             case 0:
                 Sprite_SetDrawFlag(dst->marks[j], 0);
                 break;

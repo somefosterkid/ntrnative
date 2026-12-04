@@ -13,12 +13,12 @@ struct NNSG2dRenderSurface;
 struct NNSG2dRndCore2DMtxCache;
 struct NNSG2dRndCoreSurface;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 typedef struct UnkStruct_ov5_021DE47C {
     struct SpriteList *unk_00;
     G2dRenderer unk_04;
-    struct SpriteResourceCollection *unk_190[4];
+    struct GF_2DGfxResMan *unk_190[4];
 } UnkStruct_ov5_021DE47C;
 
 // sizeof(UnkStruct_ov5_021DE47C) == 0x13c

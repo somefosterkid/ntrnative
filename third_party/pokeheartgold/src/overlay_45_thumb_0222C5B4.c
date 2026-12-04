@@ -8,12 +8,10 @@ s32 ov45_0222C5B4(void *arg0, s32 arg1);
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 static inline void inline_ov66_0222EC04(u32 param0, u32 *param1, u32 *param2);
 void ov45_0222C5E8(UnkStruct_ov66_022302B0 *param0, u32 param1, int param2);

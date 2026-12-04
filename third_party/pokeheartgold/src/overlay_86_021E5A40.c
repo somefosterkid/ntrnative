@@ -15,7 +15,7 @@ void BattleArcadeGameBoard_SetState(FrontierRecordsApp *app, int *state, int new
 
 void LoadMainBackground(FrontierRecordsApp *app, enum GFBgLayer bgLayer);
 
-int ov86_021E5A40(OverlayManager *appMan, int *state);
+BOOL ov86_021E5A40(OverlayManager *appMan, int *state);
 
 BOOL ov86_021E5B38(FrontierRecordsApp *app);
 
@@ -25,7 +25,7 @@ BOOL ov86_021E5C94(FrontierRecordsApp *app);
 
 void SpriteSystem_DrawSprites(SpriteManager *);
 
-int ov86_021E5A40(OverlayManager *appMan, int *state) {
+BOOL ov86_021E5A40(OverlayManager *appMan, int *state) {
     FrontierRecordsApp *app = OverlayManager_GetData(appMan);
 
     switch (*state) {

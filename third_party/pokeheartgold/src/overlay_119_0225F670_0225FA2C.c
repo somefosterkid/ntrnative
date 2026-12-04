@@ -10,6 +10,51 @@
 #include "gf_gfx_planes.h"
 #include "quadratic_interpolation_task.h"
 #include "overlay_80_frontier_opponent.h"
+#include "map_object.h"
+#include "constants/battle.h"
+#include "sav_chatot.h"
+#include "trainer_data.h"
+#include "bag_types_def.h"
+#include "options.h"
+#include "overlay_55.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "save_palpad.h"
+#include "overlay_12_field_battle_dto.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0202C034.h"
+#include "bg_window.h"
+#include "camera.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "pokemon_summary_app.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
+#include "overlay_65_trade_room.h"
+#include "overlay_01_021EA6C4.h"
+#include "field/model_attributes.h"
+#include "field/area_light.h"
+#include "field/dynamic_terrain_height.h"
+#include "overlay_01_land_data_manager.h"
+#include "map_events_internal.h"
+#include "player_avatar.h"
+#include "field/terrain_collision_manager.h"
+#include "trainer_case.h"
+#include "union_room_manager.h"
+#include "field/hblank_system_priv.h"
+#include "overlay_01_unk_struct_ov5_021de47c.h"
+#include "overlay_01_unk_struct_ov5_021de5a4.h"
+#include "overlay_01_encounter_effect.h"
+#include "overlay_01_unk_struct_ov5_021de6bc.h"
+#include "screen_scroll_manager.h"
+#include "screen_shake_effect.h"
+#include "overlay_115.h"
+#include "sprite.h"
+#include "list_menu_2d.h"
+#include "game_stats.h"
+#include "script.h"
+#include "overlay_01_021F1348.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
 
 struct OverlayManager;
 
@@ -69,13 +114,13 @@ struct CameraAngle;
 
 struct CameraLookAt;
 
-struct CameraPerspectiveProjection;
+struct CameraPerspective;
 
 struct CameraPositionHistory;
 
 struct CaptureAttempt;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
 struct ListMenuCursor;
 
@@ -110,8 +155,6 @@ struct FrontierOpponent;
 struct FrontierPokemon;
 
 struct FrontierTrainer;
-
-struct G2dRenderer;
 
 struct GameStats;
 
@@ -203,7 +246,7 @@ struct Options;
 
 struct PCBoxes;
 
-struct PalPad;
+struct SavePalPad;
 
 struct Party;
 
@@ -269,14 +312,6 @@ struct ScreenShakeEffect;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -291,7 +326,7 @@ struct StringTemplateArgHeader;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct TerrainAttributes;
 
@@ -309,7 +344,7 @@ struct TrainerCase;
 
 struct TrainerCaseBadge;
 
-struct TrainerHeader;
+struct TrainerData;
 
 struct PlayerProfile;
 
@@ -337,31 +372,6 @@ struct WildEncounters;
 
 struct Window;
 
-typedef struct SysTaskManager SysTaskManager;
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct MapObjectManager MapObjectManager;
-
-enum PokemonStat {
-    STAT_HP = 0,
-    STAT_ATTACK = 1,
-    STAT_DEFENSE = 2,
-    STAT_SPEED = 3,
-    STAT_SPECIAL_ATTACK = 4,
-    STAT_SPECIAL_DEFENSE = 5,
-    STAT_MAX = 6,
-};
-
 enum BattleBackground {
     BACKGROUND_PLAIN = 0,
     BACKGROUND_WATER,
@@ -386,34 +396,6 @@ enum BattleBackground {
     BACKGROUND_BATTLE_ARCADE,
     BACKGROUND_BATTLE_CASTLE,
     BACKGROUND_BATTLE_HALL,
-};
-
-enum BattleTerrain {
-    TERRAIN_PLAIN = 0,
-    TERRAIN_SAND = 1,
-    TERRAIN_GRASS = 2,
-    TERRAIN_PUDDLE = 3,
-    TERRAIN_MOUNTAIN = 4,
-    TERRAIN_CAVE = 5,
-    TERRAIN_SNOW = 6,
-    TERRAIN_WATER = 7,
-    TERRAIN_ICE = 8,
-    TERRAIN_BUILDING = 9,
-    TERRAIN_GREAT_MARSH = 10,
-    TERRAIN_BRIDGE = 11,
-    TERRAIN_AARON = 12,
-    TERRAIN_BERTHA = 13,
-    TERRAIN_FLINT = 14,
-    TERRAIN_LUCIAN = 15,
-    TERRAIN_CYNTHIA = 16,
-    TERRAIN_DISTORTION_WORLD = 17,
-    TERRAIN_BATTLE_TOWER = 18,
-    TERRAIN_BATTLE_FACTORY = 19,
-    TERRAIN_BATTLE_ARCADE = 20,
-    TERRAIN_BATTLE_CASTLE = 21,
-    TERRAIN_BATTLE_HALL = 22,
-    TERRAIN_GIRATINA = 23,
-    TERRAIN_MAX = 24,
 };
 
 enum MapHeaderID {
@@ -1015,72 +997,7 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-enum EvolutionMethod {
-    EVO_NONE = 0,
-    EVO_LEVEL_HAPPINESS = 1,
-    EVO_LEVEL_HAPPINESS_DAY = 2,
-    EVO_LEVEL_HAPPINESS_NIGHT = 3,
-    EVO_LEVEL = 4,
-    EVO_TRADE = 5,
-    EVO_TRADE_WITH_HELD_ITEM = 6,
-    EVO_USE_ITEM = 7,
-    EVO_LEVEL_ATK_GT_DEF = 8,
-    EVO_LEVEL_ATK_EQ_DEF = 9,
-    EVO_LEVEL_ATK_LT_DEF = 10,
-    EVO_LEVEL_PID_LOW = 11,
-    EVO_LEVEL_PID_HIGH = 12,
-    EVO_LEVEL_NINJASK = 13,
-    EVO_LEVEL_SHEDINJA = 14,
-    EVO_LEVEL_BEAUTY = 15,
-    EVO_USE_ITEM_MALE = 16,
-    EVO_USE_ITEM_FEMALE = 17,
-    EVO_LEVEL_WITH_HELD_ITEM_DAY = 18,
-    EVO_LEVEL_WITH_HELD_ITEM_NIGHT = 19,
-    EVO_LEVEL_KNOW_MOVE = 20,
-    EVO_LEVEL_SPECIES_IN_PARTY = 21,
-    EVO_LEVEL_MALE = 22,
-    EVO_LEVEL_FEMALE = 23,
-    EVO_LEVEL_MAGNETIC_FIELD = 24,
-    EVO_LEVEL_MOSS_ROCK = 25,
-    EVO_LEVEL_ICE_ROCK = 26,
-};
-
-typedef struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-} ChatotCry;
-
-typedef struct TrainerHeader {
-    u8 monDataType;
-    u8 trainerType;
-    u8 sprite;
-    u8 partySize;
-    u16 items[4];
-    u32 aiMask;
-    u32 battleType;
-} TrainerHeader;
-
 typedef u16 charcode_t;
-
-typedef struct String {
-    u16 maxsize;
-    u16 size;
-    u32 magic;
-    u16 data[0];
-} String;
-
-typedef struct MailMessage {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} MailMessage;
-
-typedef struct Trainer {
-    TrainerHeader header;
-    charcode_t name[7 + 1];
-    MailMessage winMsg;
-    MailMessage loseMsg;
-} Trainer;
 
 typedef struct WiFiHistory {
     u32 unused_00;
@@ -1137,23 +1054,10 @@ typedef struct SaveDataState {
     volatile BOOL locked;
 } SaveDataState;
 
-
 typedef struct BagItem {
     u16 item;
     u16 quantity;
 } BagItem;
-
-typedef struct Bag {
-    BagItem items[165];
-    BagItem keyItems[50];
-    BagItem TMsHMs[101];
-    BagItem mail[12];
-    BagItem medicine[40];
-    BagItem berries[64];
-    BagItem balls[24];
-    BagItem battleItems[30];
-    u16 registeredItems[2];
-} Bag;
 
 typedef struct FieldBagCursor {
     u8 scroll[8];
@@ -1170,683 +1074,11 @@ typedef struct BattleBagCursor {
     u16 currentCategory;
 } BattleBagCursor;
 
-typedef struct BagCursor {
-    FieldBagCursor field;
-    BattleBagCursor battle;
-} BagCursor;
-
-typedef struct Options {
-    u16 textSpeed : 4;
-    u16 soundMode : 2;
-    u16 battleStyle : 1;
-    u16 battleScene : 1;
-    u16 buttonMode : 2;
-    u16 frame : 5;
-    u16 : 1;
-} Options;
-
-enum Species {
-    SPECIES_NONE = 0,
-    SPECIES_BULBASAUR = 1,
-    SPECIES_IVYSAUR = 2,
-    SPECIES_VENUSAUR = 3,
-    SPECIES_CHARMANDER = 4,
-    SPECIES_CHARMELEON = 5,
-    SPECIES_CHARIZARD = 6,
-    SPECIES_SQUIRTLE = 7,
-    SPECIES_WARTORTLE = 8,
-    SPECIES_BLASTOISE = 9,
-    SPECIES_CATERPIE = 10,
-    SPECIES_METAPOD = 11,
-    SPECIES_BUTTERFREE = 12,
-    SPECIES_WEEDLE = 13,
-    SPECIES_KAKUNA = 14,
-    SPECIES_BEEDRILL = 15,
-    SPECIES_PIDGEY = 16,
-    SPECIES_PIDGEOTTO = 17,
-    SPECIES_PIDGEOT = 18,
-    SPECIES_RATTATA = 19,
-    SPECIES_RATICATE = 20,
-    SPECIES_SPEAROW = 21,
-    SPECIES_FEAROW = 22,
-    SPECIES_EKANS = 23,
-    SPECIES_ARBOK = 24,
-    SPECIES_PIKACHU = 25,
-    SPECIES_RAICHU = 26,
-    SPECIES_SANDSHREW = 27,
-    SPECIES_SANDSLASH = 28,
-    SPECIES_NIDORAN_F = 29,
-    SPECIES_NIDORINA = 30,
-    SPECIES_NIDOQUEEN = 31,
-    SPECIES_NIDORAN_M = 32,
-    SPECIES_NIDORINO = 33,
-    SPECIES_NIDOKING = 34,
-    SPECIES_CLEFAIRY = 35,
-    SPECIES_CLEFABLE = 36,
-    SPECIES_VULPIX = 37,
-    SPECIES_NINETALES = 38,
-    SPECIES_JIGGLYPUFF = 39,
-    SPECIES_WIGGLYTUFF = 40,
-    SPECIES_ZUBAT = 41,
-    SPECIES_GOLBAT = 42,
-    SPECIES_ODDISH = 43,
-    SPECIES_GLOOM = 44,
-    SPECIES_VILEPLUME = 45,
-    SPECIES_PARAS = 46,
-    SPECIES_PARASECT = 47,
-    SPECIES_VENONAT = 48,
-    SPECIES_VENOMOTH = 49,
-    SPECIES_DIGLETT = 50,
-    SPECIES_DUGTRIO = 51,
-    SPECIES_MEOWTH = 52,
-    SPECIES_PERSIAN = 53,
-    SPECIES_PSYDUCK = 54,
-    SPECIES_GOLDUCK = 55,
-    SPECIES_MANKEY = 56,
-    SPECIES_PRIMEAPE = 57,
-    SPECIES_GROWLITHE = 58,
-    SPECIES_ARCANINE = 59,
-    SPECIES_POLIWAG = 60,
-    SPECIES_POLIWHIRL = 61,
-    SPECIES_POLIWRATH = 62,
-    SPECIES_ABRA = 63,
-    SPECIES_KADABRA = 64,
-    SPECIES_ALAKAZAM = 65,
-    SPECIES_MACHOP = 66,
-    SPECIES_MACHOKE = 67,
-    SPECIES_MACHAMP = 68,
-    SPECIES_BELLSPROUT = 69,
-    SPECIES_WEEPINBELL = 70,
-    SPECIES_VICTREEBEL = 71,
-    SPECIES_TENTACOOL = 72,
-    SPECIES_TENTACRUEL = 73,
-    SPECIES_GEODUDE = 74,
-    SPECIES_GRAVELER = 75,
-    SPECIES_GOLEM = 76,
-    SPECIES_PONYTA = 77,
-    SPECIES_RAPIDASH = 78,
-    SPECIES_SLOWPOKE = 79,
-    SPECIES_SLOWBRO = 80,
-    SPECIES_MAGNEMITE = 81,
-    SPECIES_MAGNETON = 82,
-    SPECIES_FARFETCHD = 83,
-    SPECIES_DODUO = 84,
-    SPECIES_DODRIO = 85,
-    SPECIES_SEEL = 86,
-    SPECIES_DEWGONG = 87,
-    SPECIES_GRIMER = 88,
-    SPECIES_MUK = 89,
-    SPECIES_SHELLDER = 90,
-    SPECIES_CLOYSTER = 91,
-    SPECIES_GASTLY = 92,
-    SPECIES_HAUNTER = 93,
-    SPECIES_GENGAR = 94,
-    SPECIES_ONIX = 95,
-    SPECIES_DROWZEE = 96,
-    SPECIES_HYPNO = 97,
-    SPECIES_KRABBY = 98,
-    SPECIES_KINGLER = 99,
-    SPECIES_VOLTORB = 100,
-    SPECIES_ELECTRODE = 101,
-    SPECIES_EXEGGCUTE = 102,
-    SPECIES_EXEGGUTOR = 103,
-    SPECIES_CUBONE = 104,
-    SPECIES_MAROWAK = 105,
-    SPECIES_HITMONLEE = 106,
-    SPECIES_HITMONCHAN = 107,
-    SPECIES_LICKITUNG = 108,
-    SPECIES_KOFFING = 109,
-    SPECIES_WEEZING = 110,
-    SPECIES_RHYHORN = 111,
-    SPECIES_RHYDON = 112,
-    SPECIES_CHANSEY = 113,
-    SPECIES_TANGELA = 114,
-    SPECIES_KANGASKHAN = 115,
-    SPECIES_HORSEA = 116,
-    SPECIES_SEADRA = 117,
-    SPECIES_GOLDEEN = 118,
-    SPECIES_SEAKING = 119,
-    SPECIES_STARYU = 120,
-    SPECIES_STARMIE = 121,
-    SPECIES_MR_MIME = 122,
-    SPECIES_SCYTHER = 123,
-    SPECIES_JYNX = 124,
-    SPECIES_ELECTABUZZ = 125,
-    SPECIES_MAGMAR = 126,
-    SPECIES_PINSIR = 127,
-    SPECIES_TAUROS = 128,
-    SPECIES_MAGIKARP = 129,
-    SPECIES_GYARADOS = 130,
-    SPECIES_LAPRAS = 131,
-    SPECIES_DITTO = 132,
-    SPECIES_EEVEE = 133,
-    SPECIES_VAPOREON = 134,
-    SPECIES_JOLTEON = 135,
-    SPECIES_FLAREON = 136,
-    SPECIES_PORYGON = 137,
-    SPECIES_OMANYTE = 138,
-    SPECIES_OMASTAR = 139,
-    SPECIES_KABUTO = 140,
-    SPECIES_KABUTOPS = 141,
-    SPECIES_AERODACTYL = 142,
-    SPECIES_SNORLAX = 143,
-    SPECIES_ARTICUNO = 144,
-    SPECIES_ZAPDOS = 145,
-    SPECIES_MOLTRES = 146,
-    SPECIES_DRATINI = 147,
-    SPECIES_DRAGONAIR = 148,
-    SPECIES_DRAGONITE = 149,
-    SPECIES_MEWTWO = 150,
-    SPECIES_MEW = 151,
-    SPECIES_CHIKORITA = 152,
-    SPECIES_BAYLEEF = 153,
-    SPECIES_MEGANIUM = 154,
-    SPECIES_CYNDAQUIL = 155,
-    SPECIES_QUILAVA = 156,
-    SPECIES_TYPHLOSION = 157,
-    SPECIES_TOTODILE = 158,
-    SPECIES_CROCONAW = 159,
-    SPECIES_FERALIGATR = 160,
-    SPECIES_SENTRET = 161,
-    SPECIES_FURRET = 162,
-    SPECIES_HOOTHOOT = 163,
-    SPECIES_NOCTOWL = 164,
-    SPECIES_LEDYBA = 165,
-    SPECIES_LEDIAN = 166,
-    SPECIES_SPINARAK = 167,
-    SPECIES_ARIADOS = 168,
-    SPECIES_CROBAT = 169,
-    SPECIES_CHINCHOU = 170,
-    SPECIES_LANTURN = 171,
-    SPECIES_PICHU = 172,
-    SPECIES_CLEFFA = 173,
-    SPECIES_IGGLYBUFF = 174,
-    SPECIES_TOGEPI = 175,
-    SPECIES_TOGETIC = 176,
-    SPECIES_NATU = 177,
-    SPECIES_XATU = 178,
-    SPECIES_MAREEP = 179,
-    SPECIES_FLAAFFY = 180,
-    SPECIES_AMPHAROS = 181,
-    SPECIES_BELLOSSOM = 182,
-    SPECIES_MARILL = 183,
-    SPECIES_AZUMARILL = 184,
-    SPECIES_SUDOWOODO = 185,
-    SPECIES_POLITOED = 186,
-    SPECIES_HOPPIP = 187,
-    SPECIES_SKIPLOOM = 188,
-    SPECIES_JUMPLUFF = 189,
-    SPECIES_AIPOM = 190,
-    SPECIES_SUNKERN = 191,
-    SPECIES_SUNFLORA = 192,
-    SPECIES_YANMA = 193,
-    SPECIES_WOOPER = 194,
-    SPECIES_QUAGSIRE = 195,
-    SPECIES_ESPEON = 196,
-    SPECIES_UMBREON = 197,
-    SPECIES_MURKROW = 198,
-    SPECIES_SLOWKING = 199,
-    SPECIES_MISDREAVUS = 200,
-    SPECIES_UNOWN = 201,
-    SPECIES_WOBBUFFET = 202,
-    SPECIES_GIRAFARIG = 203,
-    SPECIES_PINECO = 204,
-    SPECIES_FORRETRESS = 205,
-    SPECIES_DUNSPARCE = 206,
-    SPECIES_GLIGAR = 207,
-    SPECIES_STEELIX = 208,
-    SPECIES_SNUBBULL = 209,
-    SPECIES_GRANBULL = 210,
-    SPECIES_QWILFISH = 211,
-    SPECIES_SCIZOR = 212,
-    SPECIES_SHUCKLE = 213,
-    SPECIES_HERACROSS = 214,
-    SPECIES_SNEASEL = 215,
-    SPECIES_TEDDIURSA = 216,
-    SPECIES_URSARING = 217,
-    SPECIES_SLUGMA = 218,
-    SPECIES_MAGCARGO = 219,
-    SPECIES_SWINUB = 220,
-    SPECIES_PILOSWINE = 221,
-    SPECIES_CORSOLA = 222,
-    SPECIES_REMORAID = 223,
-    SPECIES_OCTILLERY = 224,
-    SPECIES_DELIBIRD = 225,
-    SPECIES_MANTINE = 226,
-    SPECIES_SKARMORY = 227,
-    SPECIES_HOUNDOUR = 228,
-    SPECIES_HOUNDOOM = 229,
-    SPECIES_KINGDRA = 230,
-    SPECIES_PHANPY = 231,
-    SPECIES_DONPHAN = 232,
-    SPECIES_PORYGON2 = 233,
-    SPECIES_STANTLER = 234,
-    SPECIES_SMEARGLE = 235,
-    SPECIES_TYROGUE = 236,
-    SPECIES_HITMONTOP = 237,
-    SPECIES_SMOOCHUM = 238,
-    SPECIES_ELEKID = 239,
-    SPECIES_MAGBY = 240,
-    SPECIES_MILTANK = 241,
-    SPECIES_BLISSEY = 242,
-    SPECIES_RAIKOU = 243,
-    SPECIES_ENTEI = 244,
-    SPECIES_SUICUNE = 245,
-    SPECIES_LARVITAR = 246,
-    SPECIES_PUPITAR = 247,
-    SPECIES_TYRANITAR = 248,
-    SPECIES_LUGIA = 249,
-    SPECIES_HO_OH = 250,
-    SPECIES_CELEBI = 251,
-    SPECIES_TREECKO = 252,
-    SPECIES_GROVYLE = 253,
-    SPECIES_SCEPTILE = 254,
-    SPECIES_TORCHIC = 255,
-    SPECIES_COMBUSKEN = 256,
-    SPECIES_BLAZIKEN = 257,
-    SPECIES_MUDKIP = 258,
-    SPECIES_MARSHTOMP = 259,
-    SPECIES_SWAMPERT = 260,
-    SPECIES_POOCHYENA = 261,
-    SPECIES_MIGHTYENA = 262,
-    SPECIES_ZIGZAGOON = 263,
-    SPECIES_LINOONE = 264,
-    SPECIES_WURMPLE = 265,
-    SPECIES_SILCOON = 266,
-    SPECIES_BEAUTIFLY = 267,
-    SPECIES_CASCOON = 268,
-    SPECIES_DUSTOX = 269,
-    SPECIES_LOTAD = 270,
-    SPECIES_LOMBRE = 271,
-    SPECIES_LUDICOLO = 272,
-    SPECIES_SEEDOT = 273,
-    SPECIES_NUZLEAF = 274,
-    SPECIES_SHIFTRY = 275,
-    SPECIES_TAILLOW = 276,
-    SPECIES_SWELLOW = 277,
-    SPECIES_WINGULL = 278,
-    SPECIES_PELIPPER = 279,
-    SPECIES_RALTS = 280,
-    SPECIES_KIRLIA = 281,
-    SPECIES_GARDEVOIR = 282,
-    SPECIES_SURSKIT = 283,
-    SPECIES_MASQUERAIN = 284,
-    SPECIES_SHROOMISH = 285,
-    SPECIES_BRELOOM = 286,
-    SPECIES_SLAKOTH = 287,
-    SPECIES_VIGOROTH = 288,
-    SPECIES_SLAKING = 289,
-    SPECIES_NINCADA = 290,
-    SPECIES_NINJASK = 291,
-    SPECIES_SHEDINJA = 292,
-    SPECIES_WHISMUR = 293,
-    SPECIES_LOUDRED = 294,
-    SPECIES_EXPLOUD = 295,
-    SPECIES_MAKUHITA = 296,
-    SPECIES_HARIYAMA = 297,
-    SPECIES_AZURILL = 298,
-    SPECIES_NOSEPASS = 299,
-    SPECIES_SKITTY = 300,
-    SPECIES_DELCATTY = 301,
-    SPECIES_SABLEYE = 302,
-    SPECIES_MAWILE = 303,
-    SPECIES_ARON = 304,
-    SPECIES_LAIRON = 305,
-    SPECIES_AGGRON = 306,
-    SPECIES_MEDITITE = 307,
-    SPECIES_MEDICHAM = 308,
-    SPECIES_ELECTRIKE = 309,
-    SPECIES_MANECTRIC = 310,
-    SPECIES_PLUSLE = 311,
-    SPECIES_MINUN = 312,
-    SPECIES_VOLBEAT = 313,
-    SPECIES_ILLUMISE = 314,
-    SPECIES_ROSELIA = 315,
-    SPECIES_GULPIN = 316,
-    SPECIES_SWALOT = 317,
-    SPECIES_CARVANHA = 318,
-    SPECIES_SHARPEDO = 319,
-    SPECIES_WAILMER = 320,
-    SPECIES_WAILORD = 321,
-    SPECIES_NUMEL = 322,
-    SPECIES_CAMERUPT = 323,
-    SPECIES_TORKOAL = 324,
-    SPECIES_SPOINK = 325,
-    SPECIES_GRUMPIG = 326,
-    SPECIES_SPINDA = 327,
-    SPECIES_TRAPINCH = 328,
-    SPECIES_VIBRAVA = 329,
-    SPECIES_FLYGON = 330,
-    SPECIES_CACNEA = 331,
-    SPECIES_CACTURNE = 332,
-    SPECIES_SWABLU = 333,
-    SPECIES_ALTARIA = 334,
-    SPECIES_ZANGOOSE = 335,
-    SPECIES_SEVIPER = 336,
-    SPECIES_LUNATONE = 337,
-    SPECIES_SOLROCK = 338,
-    SPECIES_BARBOACH = 339,
-    SPECIES_WHISCASH = 340,
-    SPECIES_CORPHISH = 341,
-    SPECIES_CRAWDAUNT = 342,
-    SPECIES_BALTOY = 343,
-    SPECIES_CLAYDOL = 344,
-    SPECIES_LILEEP = 345,
-    SPECIES_CRADILY = 346,
-    SPECIES_ANORITH = 347,
-    SPECIES_ARMALDO = 348,
-    SPECIES_FEEBAS = 349,
-    SPECIES_MILOTIC = 350,
-    SPECIES_CASTFORM = 351,
-    SPECIES_KECLEON = 352,
-    SPECIES_SHUPPET = 353,
-    SPECIES_BANETTE = 354,
-    SPECIES_DUSKULL = 355,
-    SPECIES_DUSCLOPS = 356,
-    SPECIES_TROPIUS = 357,
-    SPECIES_CHIMECHO = 358,
-    SPECIES_ABSOL = 359,
-    SPECIES_WYNAUT = 360,
-    SPECIES_SNORUNT = 361,
-    SPECIES_GLALIE = 362,
-    SPECIES_SPHEAL = 363,
-    SPECIES_SEALEO = 364,
-    SPECIES_WALREIN = 365,
-    SPECIES_CLAMPERL = 366,
-    SPECIES_HUNTAIL = 367,
-    SPECIES_GOREBYSS = 368,
-    SPECIES_RELICANTH = 369,
-    SPECIES_LUVDISC = 370,
-    SPECIES_BAGON = 371,
-    SPECIES_SHELGON = 372,
-    SPECIES_SALAMENCE = 373,
-    SPECIES_BELDUM = 374,
-    SPECIES_METANG = 375,
-    SPECIES_METAGROSS = 376,
-    SPECIES_REGIROCK = 377,
-    SPECIES_REGICE = 378,
-    SPECIES_REGISTEEL = 379,
-    SPECIES_LATIAS = 380,
-    SPECIES_LATIOS = 381,
-    SPECIES_KYOGRE = 382,
-    SPECIES_GROUDON = 383,
-    SPECIES_RAYQUAZA = 384,
-    SPECIES_JIRACHI = 385,
-    SPECIES_DEOXYS = 386,
-    SPECIES_TURTWIG = 387,
-    SPECIES_GROTLE = 388,
-    SPECIES_TORTERRA = 389,
-    SPECIES_CHIMCHAR = 390,
-    SPECIES_MONFERNO = 391,
-    SPECIES_INFERNAPE = 392,
-    SPECIES_PIPLUP = 393,
-    SPECIES_PRINPLUP = 394,
-    SPECIES_EMPOLEON = 395,
-    SPECIES_STARLY = 396,
-    SPECIES_STARAVIA = 397,
-    SPECIES_STARAPTOR = 398,
-    SPECIES_BIDOOF = 399,
-    SPECIES_BIBAREL = 400,
-    SPECIES_KRICKETOT = 401,
-    SPECIES_KRICKETUNE = 402,
-    SPECIES_SHINX = 403,
-    SPECIES_LUXIO = 404,
-    SPECIES_LUXRAY = 405,
-    SPECIES_BUDEW = 406,
-    SPECIES_ROSERADE = 407,
-    SPECIES_CRANIDOS = 408,
-    SPECIES_RAMPARDOS = 409,
-    SPECIES_SHIELDON = 410,
-    SPECIES_BASTIODON = 411,
-    SPECIES_BURMY = 412,
-    SPECIES_WORMADAM = 413,
-    SPECIES_MOTHIM = 414,
-    SPECIES_COMBEE = 415,
-    SPECIES_VESPIQUEN = 416,
-    SPECIES_PACHIRISU = 417,
-    SPECIES_BUIZEL = 418,
-    SPECIES_FLOATZEL = 419,
-    SPECIES_CHERUBI = 420,
-    SPECIES_CHERRIM = 421,
-    SPECIES_SHELLOS = 422,
-    SPECIES_GASTRODON = 423,
-    SPECIES_AMBIPOM = 424,
-    SPECIES_DRIFLOON = 425,
-    SPECIES_DRIFBLIM = 426,
-    SPECIES_BUNEARY = 427,
-    SPECIES_LOPUNNY = 428,
-    SPECIES_MISMAGIUS = 429,
-    SPECIES_HONCHKROW = 430,
-    SPECIES_GLAMEOW = 431,
-    SPECIES_PURUGLY = 432,
-    SPECIES_CHINGLING = 433,
-    SPECIES_STUNKY = 434,
-    SPECIES_SKUNTANK = 435,
-    SPECIES_BRONZOR = 436,
-    SPECIES_BRONZONG = 437,
-    SPECIES_BONSLY = 438,
-    SPECIES_MIME_JR = 439,
-    SPECIES_HAPPINY = 440,
-    SPECIES_CHATOT = 441,
-    SPECIES_SPIRITOMB = 442,
-    SPECIES_GIBLE = 443,
-    SPECIES_GABITE = 444,
-    SPECIES_GARCHOMP = 445,
-    SPECIES_MUNCHLAX = 446,
-    SPECIES_RIOLU = 447,
-    SPECIES_LUCARIO = 448,
-    SPECIES_HIPPOPOTAS = 449,
-    SPECIES_HIPPOWDON = 450,
-    SPECIES_SKORUPI = 451,
-    SPECIES_DRAPION = 452,
-    SPECIES_CROAGUNK = 453,
-    SPECIES_TOXICROAK = 454,
-    SPECIES_CARNIVINE = 455,
-    SPECIES_FINNEON = 456,
-    SPECIES_LUMINEON = 457,
-    SPECIES_MANTYKE = 458,
-    SPECIES_SNOVER = 459,
-    SPECIES_ABOMASNOW = 460,
-    SPECIES_WEAVILE = 461,
-    SPECIES_MAGNEZONE = 462,
-    SPECIES_LICKILICKY = 463,
-    SPECIES_RHYPERIOR = 464,
-    SPECIES_TANGROWTH = 465,
-    SPECIES_ELECTIVIRE = 466,
-    SPECIES_MAGMORTAR = 467,
-    SPECIES_TOGEKISS = 468,
-    SPECIES_YANMEGA = 469,
-    SPECIES_LEAFEON = 470,
-    SPECIES_GLACEON = 471,
-    SPECIES_GLISCOR = 472,
-    SPECIES_MAMOSWINE = 473,
-    SPECIES_PORYGON_Z = 474,
-    SPECIES_GALLADE = 475,
-    SPECIES_PROBOPASS = 476,
-    SPECIES_DUSKNOIR = 477,
-    SPECIES_FROSLASS = 478,
-    SPECIES_ROTOM = 479,
-    SPECIES_UXIE = 480,
-    SPECIES_MESPRIT = 481,
-    SPECIES_AZELF = 482,
-    SPECIES_DIALGA = 483,
-    SPECIES_PALKIA = 484,
-    SPECIES_HEATRAN = 485,
-    SPECIES_REGIGIGAS = 486,
-    SPECIES_GIRATINA = 487,
-    SPECIES_CRESSELIA = 488,
-    SPECIES_PHIONE = 489,
-    SPECIES_MANAPHY = 490,
-    SPECIES_DARKRAI = 491,
-    SPECIES_SHAYMIN = 492,
-    SPECIES_ARCEUS = 493,
-    SPECIES_EGG = 494,
-    SPECIES_BAD_EGG = 495,
-};
-
 typedef struct BallSeal {
     u8 type;
     u8 x;
     u8 y;
 } BallSeal;
-
-typedef struct BallCapsule {
-    BallSeal seals[8];
-} BallCapsule;
-
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
-
-typedef struct Mail {
-    u32 trainerID;
-    u8 trainerGender;
-    u8 language;
-    u8 gameVersion;
-    u8 mailType;
-    charcode_t trainerName[7 + 1];
-    MailIconData iconData[3];
-    u16 platExclusiveFormIcons;
-    MailMessage sentences[3];
-} Mail;
-
-typedef struct PokemonDataBlockA {
-    u16 species;
-    u16 heldItem;
-
-    u32 otID;
-    u32 exp;
-
-    u8 friendship;
-    u8 ability;
-    u8 markings;
-    u8 originLanguage;
-
-    u8 hpEV;
-    u8 atkEV;
-    u8 defEV;
-    u8 speedEV;
-    u8 spAtkEV;
-    u8 spDefEV;
-
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-
-    u32 ribbonsDS1;
-} PokemonDataBlockA;
-
-typedef struct PokemonDataBlockB {
-    u16 moves[4];
-    u8 moveCurrentPPs[4];
-    u8 movePPUps[4];
-    u32 hpIV : 5;
-    u32 atkIV : 5;
-    u32 defIV : 5;
-    u32 speedIV : 5;
-    u32 spAtkIV : 5;
-    u32 spDefIV : 5;
-    u32 isEgg : 1;
-    u32 hasNickname : 1;
-    u32 ribbonsGBA;
-    u8 fatefulEncounter : 1;
-    u8 gender : 2;
-    u8 form : 5;
-    u8 HGSS_shinyLeaves : 6;
-    u8 unused1 : 2;
-    u16 unused2;
-    u16 EggLocation_PtHGSS;
-    u16 MetLocation_PtHGSS;
-} PokemonDataBlockB;
-
-typedef struct PokemonDataBlockC {
-    charcode_t nickname[10 + 1];
-
-    u8 unused;
-    u8 originGame;
-
-    u64_a4 ribbonsDS2;
-} PokemonDataBlockC;
-
-typedef struct PokemonDataBlockD {
-    u16 otName[7 + 1];
-    u8 eggYear;
-    u8 eggMonth;
-    u8 eggDay;
-    u8 metYear;
-    u8 metMonth;
-    u8 metDay;
-    u16 EggLocation_DP;
-    u16 MetLocation_DP;
-    u8 pokerus;
-    u8 pokeball;
-    u8 metLevel : 7;
-    u8 otGender : 1;
-    u8 metTerrain;
-    u8 HGSS_Pokeball;
-    s8 mood;
-} PokemonDataBlockD;
-
-typedef struct BoxPokemon {
-    u32 personality;
-    u16 partyDecrypted : 1;
-    u16 boxDecrypted : 1;
-    u16 checksumFailed : 1;
-    u16 unused : 13;
-    u16 checksum;
-    union { PokemonDataBlockA blockA; PokemonDataBlockB blockB; PokemonDataBlockC blockC; PokemonDataBlockD blockD; } dataBlocks[4];
-} BoxPokemon;
-
-typedef struct PartyPokemon {
-    u32 status;
-    u8 level;
-    u8 ballCapsuleID;
-    u16 hp;
-    u16 maxHP;
-    u16 attack;
-    u16 defense;
-    u16 speed;
-    u16 spAtk;
-    u16 spDef;
-    Mail mail;
-    BallCapsule ballCapsule;
-} PartyPokemon;
-
-typedef struct Pokemon {
-    BoxPokemon box;
-    PartyPokemon party;
-} Pokemon;
-
-typedef struct NARC {
-    FSFile file;
-    u32 fatbStart;
-    u32 fimgStart;
-    u16 numFiles;
-} NARC;
-
-typedef struct Party {
-    struct { int maxCount; int curCount; Pokemon mons[6]; } core;
-    struct { struct { u8 unk_00[5]; } aprijuiceModifiers[6]; } extra;
-} Party;
-
-typedef struct PokepicTemplate {
-    u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-    u8 filler_9[3];
-
-    u32 personality;
-} PokepicTemplate;
 
 enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_NONE = 0,
@@ -1854,149 +1086,10 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-void SpriteList_RenderAndAnimateSprites(const SpriteList *collection);
-
-void Sprite_Delete(Sprite *gfxElem);
-
-void Sprite_SetMatrix(Sprite *sprite, const VecFx32 *position);
-
-void Sprite_SetAffineZRotation(Sprite *sprite, u32 angle);
-
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-
-void Sprite_SetAffineOverwriteMode(Sprite *sprite, u8 mode);
-
-const VecFx32 *Sprite_GetMatrixPtr(const Sprite *sprite);
-
-typedef struct GF_2DGfxRawResObj {
-    int id;
-    void *data;
-} GF_2DGfxRawResObj;
-
-typedef struct GF_2DGfxRawResMan {
-    GF_2DGfxRawResObj *resources;
-    int capacity;
-    int count;
-} GF_2DGfxRawResMan;
-
-typedef struct SpriteResource {
-    GF_2DGfxRawResObj *rawResource;
-    GfGfxResType type;
-    void *data;
-} SpriteResource;
-
-typedef struct SpriteResourceCollection {
-    GF_2DGfxRawResMan *collection;
-    SpriteResource *resources;
-    int capacity;
-    int count;
-    GfGfxResType type;
-} SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-typedef struct PlayerProfile {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} PlayerProfile;
-
-typedef struct Pokedex {
-    u32 magic;
-    u32 caughtSpecies[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 seenSpecies[((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 seenGenders[2][((int)(((SPECIES_BAD_EGG - 2) - 1) / 32) + 1)];
-    u32 spindaPersonality;
-    u8 shellosFormOrder;
-    u8 gastrodonFormOrder;
-    u8 burmyFormOrder;
-    u8 wormadamFormOrder;
-    u8 unownSeenOrder[28];
-    u8 unownCaughtOrder[28];
-    u8 caughtLanguages[496];
-    u8 canDetectForms;
-    u8 enabledInternational;
-    u8 dexEnabled;
-    u8 nationalDex;
-    u32 rotomFormOrder;
-    u8 shayminFormOrder;
-    u8 giratinaFormOrder;
-    u8 pichuFormOrder;
-    u8 dummy;
-} Pokedex;
-
 typedef struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
 } EncodingSeed;
-
-typedef struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-} GameStats;
-
-typedef struct IGT {
-    u16 hours;
-    u8 minutes;
-    u8 seconds;
-} IGT;
 
 typedef struct JournalEntryTitle {
     u32 year : 7;
@@ -2027,20 +1120,6 @@ typedef struct JournalEntry {
     JournalEntryTrainer trainer;
     u8 onlineEvents[2][42];
 } JournalEntry;
-
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
 
 typedef struct PCBoxes {
     u32 currentBoxID;
@@ -2139,54 +1218,6 @@ typedef struct CaptureAttempt {
     u16 pokeballItemID;
 } CaptureAttempt;
 
-typedef struct FieldBattleDTO {
-    u32 battleType;
-    Party *parties[4];
-    int resultMask;
-    int trainerIDs[4];
-    Trainer trainer[4];
-    PlayerProfile *trainerInfo[4];
-    Bag *bag;
-    BagCursor *bagCursor;
-    Pokedex *pokedex;
-    PCBoxes *pcBoxes;
-    ChatotCry *chatotCries[4];
-    Poketch *poketch;
-    WiFiHistory *wiFiHistory;
-    Options *options;
-    CaptureAttempt *captureAttempt;
-    BattleRecords battleRecords;
-    GameStats *records;
-    JournalEntry *journalEntry;
-    PalPad *palPad;
-    enum BattleBackground background;
-    enum BattleTerrain terrain;
-    int mapLabelTextID;
-    int mapHeaderID;
-    enum TimeOfDay timeOfDay;
-    enum EvolutionMethod mapEvolutionMethod;
-    BOOL visitedContestHall;
-    BOOL metBebe;
-    int caughtBattlerIdx;
-    int fieldWeather;
-    int leveledUpMonsMask;
-    u32 systemVersion[4];
-    u32 battleStatusMask;
-    int countSafariBalls;
-    u32 rulesetMask;
-    void *postBattleData;
-    u32 seed;
-    int linkPlayerPositions[4];
-    u16 networkID;
-    u8 recordingType;
-    u8 dummy18B;
-    int totalTurnsElapsed;
-    u8 *subscreenCursorOn;
-    u8 recordedChatter[4];
-    SaveData *saveData;
-    u32 recordingStopped;
-} FieldBattleDTO;
-
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
     u8 unused_01;
@@ -2199,68 +1230,6 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct MessageFormat {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} MessageFormat;
-
-
-
-
-typedef struct WifiBattleTowerRecord {
-    u16 battlePoints;
-    u8 lossStreak;
-    u8 rank;
-    u32 rngState;
-    union {
-        struct {
-            u16 reward2Given : 1;
-            u16 reward3Given : 1;
-            u16 reward2FullPC : 1;
-            u16 reward3FullPC : 1;
-            u16 lossStreakInitialized : 1;
-            u16 unused : 2;
-            u16 hasRegisteredTeam : 1;
-            u16 challengeActiveFlag_1 : 1;
-            u16 challengeActiveFlag_2 : 1;
-            u16 challengeActiveFlag_3 : 1;
-            u16 challengeActiveFlag_4 : 1;
-            u16 challengeActiveFlag_5 : 1;
-            u16 reward1Given : 1;
-            u16 reward1FullPC : 1;
-        };
-        u16 flags;
-    };
-    u16 roomNums[6];
-    u16 ratingScore;
-    FrontierPokemon team1[3];
-    FrontierPokemon team0[3];
-} WifiBattleTowerRecord;
-
-typedef struct BattleTowerPartnerData {
-    u32 otID;
-    u16 monSetIDs[2];
-    u32 personalities[2];
-} BattleTowerPartnerData;
-
-typedef struct BattleTowerSave {
-    u8 unk_00_0 : 1;
-    u8 didSave : 1;
-    u8 challengeMode : 3;
-    u8 partnerID : 3;
-    u8 unused_01;
-    u8 nextOpponentNum;
-    u8 unk_03;
-    u16 unk_04;
-    u16 unk_06;
-    u8 partySlots[4];
-    u16 trainerIDs[7 * 2];
-    u32 rngSeed;
-    BattleTowerPartnerData unk_2C;
-} BattleTowerSave;
-
 enum FaceDirection {
     FACE_NONE = -1,
     FACE_UP = 0,
@@ -2269,80 +1238,13 @@ enum FaceDirection {
     FACE_RIGHT,
 };
 
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
-
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-
-typedef struct MapLoadMode {
-    u32 fieldBottomScreen : 4;
-    u32 skipMapAttributes : 4;
-    u32 useSimpleTerrainCollisions : 4;
-    u32 unk_00_12 : 4;
-    u32 useSeparateTerrainAttributes : 4;
-    u32 loadExtOverlay : 4;
-    u32 separateTerrainAttributesBlockCount : 8;
-    u32 unk_04;
-} MapLoadMode;
-
-typedef struct WiFiList WiFiList;
 
 typedef struct {
     int unk_00;
@@ -2353,47 +1255,7 @@ typedef struct {
     int unk_14;
 } UnkStruct_02095E80_sub1;
 
-typedef struct Background {
-    void *tilemapBuffer;
-    u32 bufferSize;
-    u32 baseTile;
-    int hOffset;
-    int vOffset;
-    u8 mode;
-    u8 size;
-    u8 colorMode;
-    u8 tileSize;
-    u16 rotation;
-    u16 unk22;
-    fx32 xScale;
-    fx32 yScale;
-    int centerX;
-    int centerY;
-} Background;
-
-typedef struct BgConfig {
-    enum HeapID heapID;
-    u16 scrollScheduled;
-    u16 bufferTransferScheduled;
-    struct Background bgs[8];
-} BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
 void BG_ClearCharDataRange(u8 bgLayer, u32 size, u32 offset, enum HeapID heapID);
-
-void BG_LoadPlttData(u32 bgLayer, void *src, u16 size, u16 offset);
 
 void BgClearTilemapBufferAndCommit(BgConfig *bgConfig, u8 bgLayer);
 
@@ -2411,27 +1273,6 @@ void ClearWindowTilemapAndCopyToVram(Window *window);
 
 void FillWindowPixelBuffer(Window *window, u8 val);
 
-typedef struct CameraAngle {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 padding_06;
-} CameraAngle;
-
-typedef struct CameraLookAt {
-    VecFx32 position;
-    VecFx32 target;
-    VecFx32 up;
-} CameraLookAt;
-
-typedef struct CameraPerspectiveProjection {
-    fx32 sinFovY;
-    fx32 cosFovY;
-    fx32 aspectRatio;
-    fx32 nearClip;
-    fx32 farClip;
-} CameraPerspectiveProjection;
-
 typedef struct CameraPositionHistory {
     int historySize;
     int currentHistoryIndex;
@@ -2444,24 +1285,7 @@ typedef struct CameraPositionHistory {
     VecFx32 *positions;
 } CameraPositionHistory;
 
-typedef struct Camera {
-    CameraPerspectiveProjection perspective;
-    CameraLookAt lookAt;
-    fx32 distance;
-    CameraAngle angle;
-    u8 projection;
-    u16 fovY;
-    VecFx32 prevTargetPos;
-    const VecFx32 *targetPos;
-    BOOL trackTargetX;
-    BOOL trackTargetY;
-    BOOL trackTargetZ;
-    CameraPositionHistory *history;
-} Camera;
-
 void Camera_SetDistance(const fx32 distance, Camera *camera);
-
-fx32 Camera_GetDistance(Camera const *camera);
 
 typedef struct MessageBankEntry {
     u32 offset;
@@ -2475,129 +1299,16 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-typedef struct MsgData {
-    u16 mode;
-    u16 heapID;
-    u16 narcID;
-    u16 bankID;
-
-    union {
-        MessageBank *bank;
-        NARC *narc;
-    };
-} MsgData;
-
-typedef u32 TextColor;
-
-typedef struct PokemonSummary PokemonSummary;
-
 typedef struct ListMenuCursor {
     TextColor color;
     String *string;
 } ListMenuCursor;
 
-typedef struct ListMenuItem {
-    void *entry;
-    union {
-        u32 index;
-        void *callbackFunction;
-    };
-} ListMenuItem;
-
-typedef struct ListMenu ListMenu;
-
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
-typedef struct ListMenuTemplate {
-    const ListMenuItem *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
-
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -2614,7 +1325,7 @@ typedef struct TradeRoomArgs {
     FieldSystem *fieldSystem;
     PlayerProfile *trainerInfo;
     Party *party;
-    PalPad *palPad;
+    SavePalPad *palPad;
     SaveData *saveData;
     WiFiHistory *wiFiHistory;
     Options *options;
@@ -2629,130 +1340,6 @@ typedef struct TradeRoomArgs {
     Pokemon *sendingMon;
     Pokemon *receivingMon;
 } TradeRoomArgs;
-
-typedef struct TradeRoom TradeRoom;
-
-struct TradeRoom {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TradeRoomArgs *args;
-    PokemonSummaryArgs summaryArgs;
-    int summarySide;
-    OverlayManager *appMan;
-    int subAppActive;
-    int phase;
-    int connectStep;
-    int partySendCount;
-    int commMilestone;
-    int partyReceiveCount;
-    int didConfirmTrade;
-    int partnerSyncStatus[2];
-    int notificationMsgId;
-    BOOL unk_6C;
-    UnkStruct_02095E80_sub1 unk_70;
-    int selectedSlot[2];
-    u16 cursorGlowAngle;
-    u16 unk_92[17][5];
-    u16 unk_13C;
-    u16 unk_13E;
-    int subStepResult;
-    u16 unk_144[3];
-    u8 pad_156[2];
-    u32 pendingDirection[2];
-    u32 unk_154[3][2];
-    int unk_16C;
-    int unk_170;
-    MessageFormat *bgConfig;
-    MsgData *strTemplate;
-    String *strTemplate2;
-    String *unread_180;
-    String *msgLoader;
-    SpriteList *unk_188;
-    struct String *playerNameStr;
-    struct String *itemLabelStr;
-    struct SpriteList *spriteList;
-    G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
-    struct SpriteResource *spriteResources[4][2];
-    SpriteResourcesHeader mainSpriteResourcesHeader;
-    SpriteResourcesHeader subSpriteResourcesHeader;
-    struct Sprite *cursorSprites[14];
-    struct Sprite *iconSprites[12];
-    struct Sprite *itemIconSprites[12];
-    struct Sprite *capsuleIconSprites[12];
-    struct Sprite *detailCardSprites[6];
-    struct Sprite *convergeIndicatorSprite;
-    struct SysTask *unk_480[7];
-    Window windows[34];
-    struct ListMenu2D *yesNoMenu;
-    struct ListMenuItem *actionMenuChoices;
-    struct ListMenu2D *actionMenu;
-    int yesNoMenuStep;
-    int unk_6CC;
-    int unk_6D0;
-    int unk_6D4;
-    VecFx32 unk_6D8[2];
-    int unk_6F0;
-    struct { u16 species; u16 heldItemType; u8 pokeBall; u8 isEgg; u8 form; u8 unk_8_pad[1]; u16 gender; u16 iconShouldFlip; int ballCapsuleId; } monDisplayData[13];
-    int unk_7B8;
-    int unk_7BC;
-    int unk_7C0;
-    int unk_7C4[7];
-    void *unk_7E0;
-    struct NNSG2dCharacterData *unk_7E4;
-    void *iconGraphicsBuffers[12];
-    struct NNSG2dCharacterData *iconCharacterData[12];
-    u8 previewSpritePixelBuf[3200][2];
-    struct { u16 narcID; u16 character; u16 palette; u16 spindaSpots; u8 dummy; u8 unk_C_pad[3]; u32 personality; } previewSpriteTemplate[2];
-    int pendingPreviewLoadSide;
-    u8 pad_2120[244];
-    void *unk_2214;
-    Party *unk_2218;
-    Party *unk_221C;
-    ChatotCry *subStepCallback;
-    PalPad *playerParty;
-    struct Party *partnerParty;
-    struct ChatotCry *unk_2278;
-    struct PalPad *palPad;
-    PalPad palPadNetworkObject;
-    int unk_2308;
-    int unk_230C;
-    int bgScrollOffset;
-    int slideAnimFrame;
-    int staggerCountdown;
-    VecFx32 playerSlidePath[2];
-    VecFx32 partnerSlidePath[2];
-    u8 partyTransferBuffer[1424][2];
-    u8 chatotCryBuffer[1004][2];
-    int pendingRegistrationFlags[32];
-    int registrationTargetNetId;
-    int friendToDeleteSlot;
-    ListMenu *palPadStrTemplate;
-    struct MsgData *palPadMsgLoader;
-    struct ListMenuItem *friendListChoices;
-    struct ListMenu *friendListMenu;
-    Window friendListWindow;
-    struct WiFiList *wifiList;
-    int tradeCompletedCount;
-    int syncSaveState;
-    int lastSyncedValue;
-    int lastSyncedCmd;
-    void *waitDialHandle;
-    int connectionTimeoutArmed;
-    int connectionTimeoutFrames;
-};
-
-typedef struct MapPropAnimationManager MapPropAnimationManager;
-
-typedef struct MapPropMaterialShapeIDsLocator {
-    u16 idsCount;
-    u16 idsIndex;
-} MapPropMaterialShapeIDsLocator;
-
-typedef struct MapPropMaterialShapeIDs {
-    u16 materialID;
-    u16 shapeID;
-} MapPropMaterialShapeIDs;
 
 typedef struct MapPropMaterialShape {
     MapPropMaterialShapeIDsLocator *idsLocators;
@@ -2774,78 +1361,7 @@ typedef struct AreaDataFile {
     u16 areaLightArchiveID;
 } AreaDataFile;
 
-typedef struct AreaDataManager {
-    int dummy00;
-    NNSG3dResFileHeader *mapPropModelFiles[768];
-    void *mapTextureFile;
-    void *mapPropTextureFile;
-    NNSG3dResTex *mapTexture;
-    NNSG3dResTex *mapPropTexture;
-    MapPropMaterialShape *mapPropMatShp;
-    AreaDataFile areaData;
-    AreaDataManagerLoadData *loadData;
-
-    u16 *mapPropModelIDs;
-} AreaDataManager;
-
-typedef struct ModelAttributes {
-    VecFx16 lightVectors[4];
-    GXRgb lightColors[4];
-    GXRgb diffuseReflectColor;
-    GXRgb ambientReflectColor;
-    GXRgb specularReflectColor;
-    GXRgb emissionColor;
-    BOOL setDiffuseColorAsVertexColor;
-    BOOL enableSpecularReflectShininessTable;
-    int enabledLightsMask;
-    GXPolygonMode polygonMode;
-    GXCull cullMode;
-    int polygonID;
-    int alpha;
-    int miscFlags;
-} ModelAttributes;
-
-typedef struct AreaLightTemplate {
-    u32 endTime;
-    u8 validLightsMask;
-    GXRgb lightColors[4];
-    VecFx16 lightVectors[4];
-    GXRgb diffuseReflectColor;
-    GXRgb ambientReflectColor;
-    GXRgb specularReflectColor;
-    GXRgb emissionColor;
-} AreaLightTemplate;
-
-typedef struct AreaLightManager {
-    u32 templateCount;
-    AreaLightTemplate *templates;
-    int activeTemplateIndex;
-    ModelAttributes *areaModelAttrs;
-    BOOL applyToAreaModelAttrs;
-} AreaLightManager;
-
-typedef struct DynamicTerrainHeightManager DynamicTerrainHeightManager;
-
-typedef struct LocalMapObject LocalMapObject;
-
 typedef struct UnkStruct_ov5_021DF8FC_t UnkStruct_ov5_021DF8FC;
-
-typedef struct FieldEffectRenderer {
-    u32 id;
-    void *context;
-} FieldEffectRenderer;
-
-typedef struct FieldEffectManager {
-    enum HeapID heapID;
-    u32 rendererCount;
-    u32 animManCount;
-    u32 dummy0C;
-    FieldSystem *fieldSystem;
-    FieldEffectRenderer *renderers;
-    NARC *fldEffNARC;
-    OverworldAnimManagerList *animManList;
-    UnkStruct_ov5_021DF8FC *unk_20;
-} FieldEffectManager;
 
 typedef struct FogManager {
     BOOL enabled;
@@ -2856,8 +1372,6 @@ typedef struct FogManager {
     int alpha;
     char densityTable[32];
 } FogManager;
-
-typedef struct LandDataManager LandDataManager;
 
 typedef struct MapProp {
     int modelID;
@@ -2886,14 +1400,6 @@ typedef struct UnkStruct_ov5_021EB0E0 {
     VecFx32 unk_54;
 } UnkStruct_ov5_021EB0E0;
 
-typedef struct Signpost {
-    Window window;
-    u16 NARCMemberIdx;
-    u8 type;
-    u8 command : 7;
-    u8 active : 1;
-} Signpost;
-
 typedef struct BattleRegulation {
     u16 name[12];
     u16 maxTotalLevel;
@@ -2907,65 +1413,6 @@ typedef struct BattleRegulation {
     u8 itemUniqueness : 1;
     u8 moveRestrictions : 1;
 } BattleRegulation;
-
-typedef struct TaskManager TaskManager;
-
-typedef BOOL (*TaskFunc)(TaskManager *);
-
-struct TaskManager {
-    TaskManager *prev;
-    TaskFunc func;
-    int state;
-    void *env;
-    int dummy10;
-    void *dummy14;
-    FieldSystem *fieldSys;
-    int *dummy1C;
-};
-
-typedef struct BgEvent {
-    u16 scriptId;
-    u16 type;
-    int x;
-    int z;
-    int y;
-    u16 dir;
-} BgEvent;
-
-typedef struct ObjectEvent {
-    u16 localID;
-    u16 graphicsID;
-    u16 movementType;
-    u16 trainerType;
-    u16 hiddenFlag;
-    u16 script;
-    s16 dir;
-    u16 data[3];
-    s16 movementRangeX;
-    s16 movementRangeZ;
-    u16 x;
-    u16 z;
-    fx32 y;
-} ObjectEvent;
-
-typedef struct WarpEvent {
-    u16 x;
-    u16 z;
-    u16 header;
-    u16 anchor;
-    u32 y;
-} WarpEvent;
-
-typedef struct CoordEvent {
-    u16 script;
-    u16 x;
-    u16 z;
-    u16 width;
-    u16 length;
-    u16 y;
-    u16 value;
-    u16 var;
-} CoordEvent;
 
 typedef struct GrassEncounter {
     s8 level;
@@ -3030,45 +1477,12 @@ typedef struct PlayerData {
     u32 playerState;
 } PlayerData;
 
-typedef struct PlayerAvatar {
-    u32 flags;
-    u32 transitionFlags;
-    u32 unk8;
-    int unkC;
-    u32 moveState;
-    u32 playerMoveState;
-    int state;
-    u32 gender;
-    u32 unk20;
-    int unk24;
-    enum FaceDirection unk28;
-    enum FaceDirection unk2C;
-    LocalMapObject *mapObject;
-    OverworldAnimManager *unk34;
-    PlayerData *playerSaveData;
-    u32 unk3c;
-} PlayerAvatar;
-
 typedef struct PokedexMemory {
     u32 currentSpecies;
     u32 bootMode;
 } PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainAttributes {
-    u8 mapMatrixIndexToBlockIndex[225];
-    u16 terrainAttributes[(0x800 / sizeof(u16)) * 16];
-} TerrainAttributes;
-
-typedef const fx32 (*GetHeightFunc)(const FieldSystem *, const fx32, const fx32, const fx32, u8 *);
-
-typedef BOOL (*GetTileAttributesFunc)(const FieldSystem *, const int, const int, u16 *);
-
-typedef struct TerrainCollisionManager {
-    GetHeightFunc getHeight;
-    GetTileAttributesFunc getTileAttributes;
-} TerrainCollisionManager;
 
 enum Badge {
     BADGE_ID_COAL = 0,
@@ -3081,48 +1495,6 @@ enum Badge {
     BADGE_ID_BEACON = 7,
     MAX_BADGES = 8,
 };
-
-typedef struct TrainerCaseBadge {
-    int obtained : 1;
-    int polish : 31;
-} TrainerCaseBadge;
-
-typedef struct TrainerCase {
-    u8 gameVersion;
-    u8 language;
-    u8 gymLeadersToHideUnused;
-    u8 cardLevel;
-    u8 badgesInteractable : 1;
-    u8 liveTimeDisplay : 1;
-    u8 gender : 1;
-    u8 pokedexObtained : 1;
-    u8 trainerAppearance;
-    u8 padding[2];
-    u16 name[7 + 1];
-    const IGT *playTime;
-    u32 money;
-    u32 seenPokemon;
-    u32 score;
-    u16 trainerId;
-    u16 playTimeHours;
-    u16 hofDebutHour;
-    u8 playTimeMinutes;
-    u8 adventureStartedYear;
-    u8 adventureStartedMonth;
-    u8 adventureStartedDay;
-    u8 hofDebutYear;
-    u8 hofDebutMonth;
-    u8 hofDebutDay;
-    u8 hofDebutMinute;
-    u32 timesLinked;
-    u32 linkBattleWins;
-    u32 linkBattleLosses;
-    u32 linkTrades;
-    TrainerCaseBadge badges[MAX_BADGES];
-    u8 signature[24 * 8 * (8 * (8 / 8))];
-    u16 dummyChecksum;
-    u16 unk_66A;
-} TrainerCase;
 
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
@@ -3137,43 +1509,7 @@ enum UnionRoomPendingConnection {
     UR_PENDING_CONNECTION_DRAW,
 };
 
-typedef struct UnionRoomManager UnionRoomManager;
-
 typedef void (*UnionRoomTask)(UnionRoomManager *);
-
-struct UnionRoomManager {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    PlayerProfile *trainerInfo;
-    SysTask *sysTask;
-    UnionRoomTask task;
-    int timer;
-    u32 connectionID;
-    enum UnionRoomConnectState connectState;
-    enum UnionRoomPendingConnection pendingConnection;
-    int unused_24;
-    int unused_28;
-    int unused_2C;
-    u32 peerActivity;
-    u32 proposedActivity;
-    u32 unused_38;
-    BOOL answerDeclined;
-    u32 activityAnswer;
-    BOOL chatEnded;
-    u16 unused_48[10][2];
-    u16 unused_70[40][2];
-    WMbssDesc *bssDesc[16];
-    MATHRandContext32 rand;
-    int unused_168;
-    int unused_16C;
-    int unused_170;
-    u16 unused_174;
-    u8 partySelectionResults[2];
-    MailMessage pendingSentence;
-    BOOL sentencePending;
-    TrainerCase *trainerCase;
-    TrainerCase *receivedTrainerCases[2];
-};
 
 typedef struct HoneyTreeShake {
     u8 shakeValue;
@@ -3284,21 +1620,6 @@ struct PoketchSystem {
     enum ButtonDir buttonDir;
 };
 
-typedef struct HBlankTask HBlankTask;
-
-typedef void (*HBlankCallback)(HBlankTask *task, void *param);
-
-struct HBlankTask {
-    BOOL used;
-    void *param;
-    HBlankCallback callback;
-};
-
-typedef struct HBlankSystem {
-    BOOL active;
-    HBlankTask tasks[2];
-} HBlankSystem;
-
 typedef struct MapNamePopUp {
     BOOL isInited;
     u8 state;
@@ -3330,47 +1651,6 @@ typedef struct BerryPatchManager {
     NNSG3dResMdl *model;
     NNSG3dResFileHeader *resource;
 } BerryPatchManager;
-
-typedef struct LinearInterpolationTaskS32 {
-    int currentValue;
-    int startValue;
-    int delta;
-    int currentStep;
-    int numSteps;
-} LinearInterpolationTaskS32;
-
-typedef struct {
-    SpriteList *unk_00;
-    G2dRenderer unk_04;
-    SpriteResourceCollection *unk_190[4];
-} UnkStruct_ov5_021DE47C;
-
-typedef struct {
-    SpriteResource *unk_00[4];
-    SpriteResourcesHeader unk_10;
-} UnkStruct_ov5_021DE5A4;
-
-typedef struct EncounterEffect {
-    int state;
-    BOOL effectComplete;
-    int unk_08;
-    void *param;
-    FieldSystem *fieldSystem;
-    BOOL *done;
-    BOOL hBlankFlag;
-    BOOL unk_1C;
-    NARC *narc;
-} EncounterEffect;
-
-typedef struct UnkStruct_ov5_021DE6BC {
-    LinearInterpolationTaskS32 unk_00;
-    LinearInterpolationTaskS32 unk_14;
-    Window *unk_28;
-    u8 unk_2C;
-    u8 unk_2D;
-    u8 unk_2E;
-    u8 unk_2F;
-} UnkStruct_ov5_021DE6BC;
 
 enum Screen {
     SCREEN_TOP = 1,
@@ -3413,28 +1693,6 @@ void GfGfx_EngineATogglePlanes(u8 layerMask, u8 enable);
 
 extern void sub_0200FC20(u16 color);
 
-typedef struct ScreenScrollManager {
-    u32 buffer1[192];
-    u32 buffer2[192];
-    struct BufferManager *bufferManager;
-    SysTask *scrollTask;
-    BOOL unused;
-    s16 sineTable[192];
-    u8 start;
-    u8 end;
-    u8 pad_78E[2];
-    void *offsetRegisterAddr;
-    u32 initValue;
-    s16 scrollPos;
-    s16 scrollSpeed;
-} ScreenScrollManager;
-
-typedef struct ScreenShakeEffect {
-    ScreenScrollManager *screenScrollMgr;
-    SysTask *dmaTransferTask;
-    u32 dmaCounter;
-} ScreenShakeEffect;
-
 void ov01_021F12B4(ScreenShakeEffect *screenShake, enum HeapID heapID);
 
 void ov01_021F12D0(ScreenShakeEffect *screenShake);
@@ -3458,22 +1716,6 @@ typedef struct {
     QuadraticInterpolationTaskFX32 unk_288;
     s32 unk_2A0;
 } UnkStruct_ov5_021E3560;
-
-typedef struct GymLeaderEncounterParam {
-    fx32 endX;
-    u32 trainerID;
-    u16 trainerClass;
-    u16 unused;
-
-    u8 mugshotPlttIdx;
-    u8 mugshotTileIdx;
-    u8 mugshotCellIdx;
-    u8 mugshotAnimIdx;
-    u8 bannerPlttIdx;
-    u8 bannerTileIdx;
-    u8 bannerTilemapIdx;
-    u8 padding;
-} GymLeaderEncounterParam;
 
 typedef struct EliterFourChampionEncounterParam {
     u16 mugshotPlttIdx;

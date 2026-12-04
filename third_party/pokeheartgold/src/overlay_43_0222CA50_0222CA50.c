@@ -18,6 +18,9 @@
 #include "font.h"
 #include "overlay_manager.h"
 #include "naming_screen.h"
+#include "gf_gfx_loader.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "overlay_73_wifi_battle_tower_app_state.h"
 
 struct ListMenuCursor;
 
@@ -33,7 +36,7 @@ struct String;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct UnkStruct_ov63_0222AE60_t;
 
@@ -51,19 +54,6 @@ void CopyU16ArrayToString(String *dst, const charcode_t *src);
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
-typedef struct SysTaskManager SysTaskManager;
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
 typedef struct UnkStruct_ov63_0222AE60_t UnkStruct_ov63_0222AE60;
 
 typedef struct UnkStruct_ov63_0222BB38_t UnkStruct_ov63_0222BB38;
@@ -77,27 +67,13 @@ typedef struct {
 
 UnkStruct_ov63_0222BB38 *ov42_022272BC(UnkStruct_ov63_0222AE60 *param0, const UnkStruct_ov64_022302EC *param1, u32 param2, u32 heapID);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
-typedef u32 TextColor;
 
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
 
 typedef struct ListMenuCursor ListMenuCursor;
 
-typedef struct ListMenu2D ListMenu2D;
-
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
-
-typedef struct {
-    SysTask *unk_00;
-    BOOL unk_04;
-    u16 unk_08[4][16];
-    u16 unk_88[21][16];
-    s16 unk_328;
-    s8 unk_32A;
-    u8 unk_32B;
-} UnkStruct_ov61_0222C3B0;
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

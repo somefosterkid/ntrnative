@@ -1,7 +1,9 @@
 #include "global.h"
 
-s32 sub_02015FE8(void *arg0);
+#include "software_sprite.h"
 
-s32 sub_02015FE8(void *arg0) {
-    return (*(u16 *)((u8 *)arg0 + 0xA) << 0x10) | *(u16 *)((u8 *)arg0 + 0x8);
+s32 sub_02015FE8(SoftwareSprite *arg0);
+
+s32 sub_02015FE8(SoftwareSprite *arg0) {
+    return ((u16)arg0->dimensions.y << 0x10) | (u16)arg0->dimensions.x;
 }

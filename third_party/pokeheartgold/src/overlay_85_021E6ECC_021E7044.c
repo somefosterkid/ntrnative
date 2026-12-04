@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sprite_system.h"
 #include "field_system_def.h"
 #include "simple3dmodel.h"
 
@@ -81,11 +82,8 @@ typedef struct {
 
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
-typedef struct SpriteSystem SpriteSystem;
 
-typedef struct SpriteManager SpriteManager;
 
-ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *spriteMan, const SpriteTemplate *template);
 
 typedef struct TrainerInfo TrainerInfo;
 
@@ -329,9 +327,9 @@ struct UnkStruct_ov109_021D0F70_t {
     void *unk_DC8;
 };
 
-ManagedSprite *ov85_021E7044(UnkStruct_ov109_021D0F70 *param0, const SpriteTemplate *param1);
+ManagedSprite *ov85_021E7044(UnkStruct_ov109_021D0F70 *param0, const ManagedSpriteTemplate *param1);
 
-ManagedSprite *ov85_021E7044(UnkStruct_ov109_021D0F70 *param0, const SpriteTemplate *param1) {
+ManagedSprite *ov85_021E7044(UnkStruct_ov109_021D0F70 *param0, const ManagedSpriteTemplate *param1) {
     ManagedSprite *v0 = SpriteSystem_NewSprite(param0->unk_D94, param0->unk_D98, param1);
     return v0;
 }

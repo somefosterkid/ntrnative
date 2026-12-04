@@ -4,6 +4,9 @@
 #include "list_menu_cursor.h"
 #include "list_menu_items.h"
 
+typedef struct ListMenu2DTemplate ListMenu2DTemplate;
+typedef struct ListMenu2D ListMenu2D;
+
 struct ListMenu2DTemplate {
     ListMenuItem *items;
     Window *window;

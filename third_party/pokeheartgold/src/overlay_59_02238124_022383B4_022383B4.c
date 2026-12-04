@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02031B0C.h"
 #include "overlay_59_apricorn_app.h"
 
 #include "sprite.h"
@@ -21,8 +22,6 @@ s32 ov59_02238FF4(Ov59ApricornApp *, s32);
 s32 ov59_022390A8(Ov59ApricornApp *, s32);
 
 s32 ov59_0223919C(Ov59ApricornApp *, s32, s32);
-
-s32 sub_02031C30(SaveApricornBox *, s32, s32);
 
 s32 ov59_022383B4(Ov59ApricornApp *arg0);
 

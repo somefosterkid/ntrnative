@@ -7,10 +7,10 @@
 
 struct Pokemon;
 struct PokemonSprite;
-struct PokemonSpriteManager;
+struct PokepicManager;
 struct PokemonSpriteTransforms;
-typedef struct PokemonSpriteManager PokemonSpriteManager;
-void PokepicManager_DrawAll(PokemonSpriteManager *monSpriteMan);
+struct PokepicManager;
+void PokepicManager_DrawAll(struct PokepicManager *monSpriteMan);
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
     u8 frameDelay;
@@ -97,7 +97,7 @@ struct PokemonSprite {
     PokemonSpriteShadow shadowBackup;
     SpriteAnimFrame animFrames[10];
 };
-PokemonSprite *PokepicManager_CreatePokepic(PokemonSpriteManager *monSpriteMan, PokemonSpriteTemplate *spriteTemplate, int x, int y, int z, int polygonID, SpriteAnimFrame *animFrames, PokemonSpriteCallback *callback);
+PokemonSprite *PokepicManager_CreatePokepic(struct PokepicManager *monSpriteMan, PokemonSpriteTemplate *spriteTemplate, int x, int y, int z, int polygonID, SpriteAnimFrame *animFrames, PokemonSpriteCallback *callback);
 void GetPokemonSpriteCharAndPlttNarcIds(PokemonSpriteTemplate *spriteTemplate, Pokemon *mon, u8 face);
 enum PokemonSpriteAttribute {
     MON_SPRITE_X_CENTER = 0,
@@ -151,8 +151,8 @@ enum PokemonSpriteAttribute {
 void Pokepic_SetAttr(PokemonSprite *monSprite, enum PokemonSpriteAttribute attribute, int value);
 
 void ov81_02242BC8(void);
-void ov81_02242C48(PokemonSpriteManager *spriteMan);
-PokemonSprite *ov81_02242C80(PokemonSpriteManager *spriteMan, int polygonID, Pokemon *mon, int x, int y, int z);
+void ov81_02242C48(struct PokepicManager *spriteMan);
+PokemonSprite *ov81_02242C80(struct PokepicManager *spriteMan, int polygonID, Pokemon *mon, int x, int y, int z);
 void ov81_02242CB0(PokemonSprite *sprite, BOOL flipHorizontal);
 
 void ov81_02242BC8(void) {
@@ -170,7 +170,7 @@ void ov81_02242BC8(void) {
     G3_ViewPort(0, 0, 256 - 1, 192 - 1);
 }
 
-void ov81_02242C48(PokemonSpriteManager *spriteMan) {
+void ov81_02242C48(struct PokepicManager *spriteMan) {
     Thunk_G3X_Reset();
 
     G3_MtxMode(GX_MTXMODE_PROJECTION);
@@ -185,7 +185,7 @@ void ov81_02242C48(PokemonSpriteManager *spriteMan) {
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
-PokemonSprite *ov81_02242C80(PokemonSpriteManager *spriteMan, int polygonID, Pokemon *mon, int x, int y, int z) {
+PokemonSprite *ov81_02242C80(struct PokepicManager *spriteMan, int polygonID, Pokemon *mon, int x, int y, int z) {
     PokemonSpriteTemplate template;
     GetPokemonSpriteCharAndPlttNarcIds(&template, mon, 2);
 

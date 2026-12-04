@@ -4,18 +4,9 @@
 
 // ov112_021E5B98 (asm-only on DS): PC form only. Handles one received IR packet (ov112_021FFA18) and advances the link state.
 #if defined(SDK_PORT) || defined(NONMATCHING)
-typedef struct Ov112IrPacket {
-    u8 cmd;
-    u8 arg;
-    u8 pad_02[2];
-    u32 id;
-    u8 payload[1]; // 0x08, size - 8 bytes
-} Ov112IrPacket;
-
 typedef void (*Ov112IrConnectFunc)(void);
 typedef void (*Ov112IrRecvFunc)(u8 *payload, u32 len, u8 cmd, u8 arg);
 
-extern Ov112IrPacket ov112_021FFA18;
 extern u8 _021FF500[2]; // [0] = our command, [1] = the peer's argument
 
 u32 CARD_SpiWaitReadRange(u8 *buf);

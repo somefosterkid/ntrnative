@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 #include "sprite_resources_header.h"
 
 #include "constants/heap.h"
@@ -36,8 +37,6 @@ struct EasyChatSentence;
 
 struct FontOAM;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -45,7 +44,6 @@ struct ManagedSprite;
 struct MessageBank;
 
 struct MessageBankEntry;
-
 
 struct NARC;
 
@@ -85,17 +83,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourceList;
 
@@ -869,8 +859,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;

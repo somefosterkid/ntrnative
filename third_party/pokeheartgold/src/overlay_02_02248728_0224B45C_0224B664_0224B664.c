@@ -23,10 +23,6 @@
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourceWithLocation;
 
 enum MapHeaderID {

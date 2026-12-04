@@ -34,9 +34,9 @@ void sub_0203786C(s32 arg0) {
     _021D4140.sCommunicationSystem->wifiConnected = (s8)arg0;
 }
 
-s32 sub_02037880(void);
+BOOL sub_02037880(void);
 
-s32 sub_02037880(void) {
+BOOL sub_02037880(void) {
     return _021D4140.sCommunicationSystem->wifiConnected;
 }
 

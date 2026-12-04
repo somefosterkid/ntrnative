@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
@@ -162,13 +162,12 @@ enum MovementAction {
     MOVEMENT_ACTION_NONE = 255,
 };
 
-typedef struct MapObject MapObject;
 
 extern const int *const _020FD198[];
 
-void MapObject_SetHeldMovement(MapObject *mapObj, enum MovementAction movementAction);
+void MapObject_SetHeldMovement(LocalMapObject *mapObj, enum MovementAction movementAction);
 
-void MapObject_ForceSetHeldMovement(MapObject *mapObj, enum MovementAction movementAction);
+void MapObject_ForceSetHeldMovement(LocalMapObject *mapObj, enum MovementAction movementAction);
 
 enum MovementAction sub_0206234C(int targetDir, enum MovementAction movementAction);
 

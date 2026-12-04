@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "battle/battle.h"
+#include "battle/battle_message_structs.h"
 #include "battle/battle_system.h"
 
 #include "bg_window.h"
@@ -96,21 +97,15 @@ struct PokemonSprite {
 
 typedef struct BattleMonOBJData BattleMonOBJData;
 
-typedef struct RecallMsgMessage {
-    u8 command;
-    u8 partySlot;
-    u16 hpPercent;
-} RecallMsgMessage;
-
 MsgData *BattleSystem_GetMessageLoader(BattleSystem *battleSys);
 
 void ov12_022605D0(SysTask *task, void *data);
 
-void ov12_022615F0(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message, BattleMessage *battleMsg);
+void ov12_022615F0(BattleSystem *battleSys, OpponentData *battlerData, LeadMonMsgMessage *message, BattleMessage *battleMsg);
 
-void ov12_0225AE48(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message);
+void ov12_0225AE48(BattleSystem *battleSys, OpponentData *battlerData, LeadMonMsgMessage *message);
 
-void ov12_0225AE48(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message) {
+void ov12_0225AE48(BattleSystem *battleSys, OpponentData *battlerData, LeadMonMsgMessage *message) {
     BattleMessageWaitTask *waitTask;
     MsgData *msgLoader;
     BattleMessage battleMsg;

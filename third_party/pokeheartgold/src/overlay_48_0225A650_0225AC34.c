@@ -15,7 +15,7 @@ void ov48_0225AC34(void *arg0, void *arg1) {
     void *v0;
     s32 v3;
     s32 v4;
-    struct SpriteResourceCollection **v5;
+    struct GF_2DGfxResMan **v5;
     struct SpriteResource **v6;
     void *v7;
 
@@ -31,7 +31,7 @@ void ov48_0225AC34(void *arg0, void *arg1) {
             SpriteTransfer_DeletePlttTransferTask(*(SpriteResource **)((u8 *)v7 + 0x70));
             DestroySingle2DGfxResObj(((GF_2DGfxResMan *)((UnkStruct_ov69_0225D35C *)v1)->unk_194[1]), *(SpriteResource **)((u8 *)v7 + 0x70));
         }
-        v5 = (struct SpriteResourceCollection **)v1;
+        v5 = (struct GF_2DGfxResMan **)v1;
         v4 = 0;
         v6 = (struct SpriteResource **)v7;
 loop_4:

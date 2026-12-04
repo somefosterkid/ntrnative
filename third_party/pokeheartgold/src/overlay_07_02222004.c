@@ -1,8 +1,8 @@
 #include "global.h"
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 u32 ov07_0223192C(BattleAnimSystem *system, int battler);
 

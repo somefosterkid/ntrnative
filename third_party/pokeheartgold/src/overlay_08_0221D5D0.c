@@ -6,6 +6,7 @@
 #include "palette.h"
 #include "pm_string.h"
 #include "sprite.h"
+#include "touchscreen.h"
 #include "sprite_system.h"
 #include "sys_task.h"
 #include "overlay_08_battle_party.h"
@@ -249,24 +250,10 @@ struct UnkStruct_ov101_021D13C8_t {
     int msgBoxFrame;
 };
 
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    UnkEnum_ov101_021D4F58 unk_10;
-    fx32 unk_14[5];
-    UnkStruct_ov101_021D13C8 *unk_28;
-    UnkStruct_ov101_021D4F58 *unk_2C;
-} UnkStruct_ov101_021D5388;
+int ov08_0221D5D0(struct BattleParty *battleParty, const TouchscreenHitbox *rect);
 
-void TouchscreenHitbox_FindRectAtTouchNew(UnkStruct_ov101_021D5388 *param0);
-
-void ov08_0221D5D0(OverworldAnimManager *param0, void *param1);
-
-void ov08_0221D5D0(OverworldAnimManager *param0, void *param1) {
-    UnkStruct_ov101_021D5388 *v0 = param1;
-    TouchscreenHitbox_FindRectAtTouchNew(v0);
+int ov08_0221D5D0(struct BattleParty *battleParty, const TouchscreenHitbox *rect) {
+    return TouchscreenHitbox_FindRectAtTouchNew(rect);
 }
 
 struct BattlePartyContext;

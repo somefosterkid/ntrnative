@@ -7,6 +7,8 @@
 #include "palette.h"
 #include "sprite.h"
 #include "sprite_system.h"
+#include "overlay_07_battle_anim_context.h"
+#include "overlay_07_battle_anim_tracking.h"
 
 struct BattleAnimContext;
 
@@ -291,8 +293,6 @@ enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_COUNT,
 };
 
-typedef struct BattleAnimContext BattleAnimContext;
-
 typedef struct BattleAnimScriptLoop {
     u32 *startPos;
     u8 curIteration;
@@ -306,10 +306,6 @@ typedef struct PokemonSpriteDrawContext {
     ManagedSprite *sprite;
     BOOL active;
 } PokemonSpriteDrawContext;
-
-typedef struct SpriteTrackingTask SpriteTrackingTask;
-
-typedef struct BgTrackingTask BgTrackingTask;
 
 BOOL ov07_0221BFC0(BattleAnimSystem *system);
 

@@ -11,6 +11,7 @@
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_value_lerp_context.h"
 #include "overlay_07_battle_anim_funcs.h"
+#include "overlay_07.h"
 
 struct BattleAnimContext;
 
@@ -42,7 +43,6 @@ typedef struct SpriteTrackingTask SpriteTrackingTask;
 
 typedef struct BgTrackingTask BgTrackingTask;
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 SysTask *ov07_0221C410(BattleAnimSystem *system, SysTaskFunc func, void *param);
 

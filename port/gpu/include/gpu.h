@@ -85,6 +85,13 @@ const char *gpu_fast_how(const GpuCore *g);
  * (aa 1 or 2; the targets stay at N), or aa = GPU_AA_SMAA: one sample and SMAA (off at N = 1). NULL on failure, with the
  * reason in err. */
 GpuCore *gpu_create(GpuGetProc getproc, int api, int scale, int aa, char *err, size_t errlen);
+/* widescreen (docs/widescreen.md): gpu_create with e DS pixels added on each side of the 3D layer (0..GPU_WIDE_MAX): the
+ * targets are (256 + 2 e) N wide, the DS's 256 columns at e N (the prepared frames' gpu_prep_set_wide must say the same e).
+ * The x clip planes are the geometry's (vcore_set_wide_clip on the state the frames come from). The fast 3D renderer has
+ * no wide form: a wide core draws exact. gpu_wide: the core's e. */
+enum { GPU_WIDE_MAX = 216 };
+GpuCore *gpu_create_wide(GpuGetProc getproc, int api, int scale, int aa, int e, char *err, size_t errlen);
+int gpu_wide(const GpuCore *g);
 void gpu_destroy(GpuCore *g);
 /* The GL context was lost (Android: the surface went) and a new one is current. gpu_gl_lost_begin makes every glDelete* the core
  * calls do nothing (the names belong to the dead context: deleting them is GL_INVALID_VALUE, or deletes somebody else's
@@ -108,6 +115,7 @@ int gpu_geometry_again(VCoreState *s);
  * frame before: one GpuPrep per frame in flight. No GL context is needed. */
 typedef struct GpuPrep GpuPrep;
 GpuPrep *gpu_prep_create(int scale); /* scale: the grid, N k (1..2 GPU_MAX_SCALE) */
+void gpu_prep_set_wide(GpuPrep *p, int e); /* widescreen: the core's gpu_wide (the grid (256 + 2 e) N wide, positions + e N) */
 void gpu_prep_destroy(GpuPrep *p);
 int gpu_prep_scale(const GpuPrep *p);
 void gpu_prepare(GpuPrep *p, const VCoreState *s);
@@ -141,6 +149,14 @@ void gpu_read_3d(GpuCore *g, uint32_t *out, uint32_t *aux);
 /* the 3D layer just drawn as a texture, without a readback: GL_RGBA8UI, (256 N) x (192 N), DS row 0 at GL row 0, texel =
  * (r6, g6, b6, a5): pass C's input (g07_compose with sc = N). Owned by g; the next gpu_render_3d overwrites it. */
 unsigned gpu_3d_tex(const GpuCore *g);
+/* widescreen (gpu_create_wide's e > 0): the side strips' fill bounds of that layer (shaders/g06_fill.frag), a 1 x (192 N) texture
+ * (GL_R32UI; Metal: by name), texel y = a | b << 16: pass C fills the columns below a and from b on (g07_set_fill). 0 when e = 0 and when pass F did
+ * not run for that layer (the fill off: vcore_set_wide_fill; engine A's 3D on the bottom screen): pass C then fills nothing. */
+unsigned gpu_fill_tex(const GpuCore *g);
+/* whether pass F runs for a layer drawn from s on a wide core: the fill on (vcore_set_wide_fill) and engine A's 3D on the top screen
+ * (POWCNT1 bit 15). Part of what makes a 3D picture the same as the one before (the bridge's reuse of the 3D layer): a layer drawn
+ * with pass F off has no bounds for pass C to fill with. */
+int gpu_fill_wanted(const VCoreState *s);
 /* SMAA's blending weights for that layer (RGBA8, the same size), 0 without SMAA: pass C blends with them (g07_compose) */
 unsigned gpu_smaa_weights(const GpuCore *g); /* (also 0 when SMAA was asked for and could not be set up: drawn without) */
 
@@ -195,6 +211,21 @@ double gpu_last_pass_e(const GpuCore *g);
 int gpu_spans_check(GpuCore *g, VCoreState *s, void *f);
 /* pass S off for good: the CPU builds the span records (after a failed self-check) */
 void gpu_pass_s_off(GpuCore *g);
+/* the bridge's self-check without a wait (no frame of its own). gpu_spans_grab, right after a render: the records its pass S built
+ * on the GPU start their way to memory (Metal: a blit into a buffer of the core's, in the frame's command buffer; GL: a read into
+ * a pixel-pack buffer); 1 if so, 0 when that render built none on the GPU (pass S off, the fast renderer, no polygons), -1 when
+ * the copy failed (Metal: no buffer for it; GL: an error).
+ * gpu_spans_grabbed: the copy (malloc'd, the caller frees it; *n records) once it is there, else NULL with *n 0, or -1 when it
+ * failed (Metal: the command buffer's error; GL: the map or an error); Metal asks the command buffer and never waits, GL maps the
+ * buffer (a wait if the GPU is not done: ask a frame or two later). Either way the copy's buffer goes with it. gpu_spans_state:
+ * what the CPU's builder reads of s (the geometry engine's output and the 3D registers) in a new state of its own (calloc'd, the
+ * caller frees it; the rest zero, no pointer into s). gpu_spans_check_cpu, on any thread: s's records built on the CPU at scale
+ * with opt (the builder gpu_spans_check uses; s may be gpu_spans_state's) and compared with gpu's n, a report on f (FILE *): the
+ * integer fields that differ, -1 when the record counts differ. */
+int gpu_spans_grab(GpuCore *g);
+uint32_t *gpu_spans_grabbed(GpuCore *g, int *n);
+VCoreState *gpu_spans_state(const VCoreState *s);
+int gpu_spans_check_cpu(const VCoreState *s, const GpuOptions *opt, int scale, const uint32_t *gpu, int n, void *f);
 
 /* ---- the Metal core (GPU_API_METAL). A texture name (gpu_3d_tex, gpu_smaa_weights, g07_frame_tex, g07_upload_3d) stands for an
  * id<MTLTexture>, as a GL name for a GL texture. The passes of a frame (gpu_render_prepared, gpu_render_3d, g07_compose*) go into

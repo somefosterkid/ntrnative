@@ -2,6 +2,7 @@
 
 #include "overlay_70_gts_networking_state.h"
 #include "overlay_70_gtsapplication_state.h"
+#include "overlay_38_thumb.h"
 
 enum GTSNetworkResponseStatus {
     GTS_SERVER_STATUS_NONE,
@@ -54,7 +55,7 @@ int ov38_0221BF48(void);
 
 void ov38_0221BFEC(void);
 
-int ov38_0221C020(void);
+
 
 enum HttpRequestStatus {
     HTTP_STATUS_NONE,
@@ -69,7 +70,7 @@ enum HttpRequestStatus {
 
 int ov70_02238398(int errCode);
 
-int ov38_0221C014(void);
+
 
 
 void ov70_022378DC(void);

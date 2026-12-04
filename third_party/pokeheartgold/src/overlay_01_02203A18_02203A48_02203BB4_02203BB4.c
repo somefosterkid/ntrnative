@@ -9,6 +9,7 @@
 #include "unk_02005D10.h"
 #include "unk_02023694.h"
 #include "vram_transfer_manager.h"
+#include "unk_0202068C.h"
 
 extern void *sub_02020838(void *model, u8 index);
 
@@ -16,7 +17,7 @@ extern void *sub_02020888(void *model, u8 index);
 
 extern u32 sub_02020910(void *model, u32 index);
 
-extern int sub_020209AC(void *model, u32 index);
+
 
 extern const u32 ov01_02209544[14][2];
 

@@ -138,7 +138,7 @@ struct FollowMonMood;
 
 struct FriendRoster;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct G2dRenderer;
 

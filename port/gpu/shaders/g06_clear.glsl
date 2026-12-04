@@ -22,7 +22,7 @@ void g_clear(inout GPixel S, ivec2 p) {
   S.cov = 0u;
   S.last = ~0u;
   if ((uDisp3d & 0x4000u) != 0u) {
-    uint bx = (uint(p.x / uScale) + (uClrOff & 0xFFu)) & 0xFFu;
+    uint bx = (uint(p.x / uScale - int(uWide & 0xFFFFu)) + (uClrOff & 0xFFu)) & 0xFFu; // (widescreen: the DS's x)
     uint by = (uint(p.y / uScale) + ((uClrOff >> 8) & 0xFFu)) & 0xFFu;
     uint t = texelFetch(uClrImg, g_at(int(by * 256u + bx)), 0).x;
     uint pc = t & 0xFFFFu, pd = t >> 16;

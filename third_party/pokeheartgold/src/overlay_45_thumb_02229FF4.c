@@ -12,7 +12,6 @@ struct PasswordWordBank;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
@@ -22,7 +21,6 @@ typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
 typedef u16 charcode_t;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 UnkStruct_ov66_0223177C *ov45_0222D860(u32 heapID);
 

@@ -60,15 +60,11 @@ struct FieldMenuManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -126,14 +122,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -174,7 +162,6 @@ struct WiFiList;
 
 struct Window;
 
-
 typedef u16 charcode_t;
 
 typedef struct ColoredArrow ColoredArrow;
@@ -182,7 +169,6 @@ typedef struct ColoredArrow ColoredArrow;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
 
 typedef struct MenuTemplate {
     ListMenuItem *choices;
@@ -197,12 +183,10 @@ typedef struct MenuTemplate {
 
 typedef struct Menu Menu;
 
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
 
 void ov01_021EDF38(FieldMenuManager *menuManager);
 
@@ -819,8 +803,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -901,9 +883,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 BOOL IsPaletteFadeFinished(void);
 

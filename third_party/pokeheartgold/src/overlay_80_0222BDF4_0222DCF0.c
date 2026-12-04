@@ -31,7 +31,6 @@ struct PlayerProfile;
 struct UnkStruct_ov104_0223EBD0_t;
 struct UnkStruct_ov104_0223F174_t;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct ListMenu2D ListMenu2D;
 void Heap_Free(void *ptr);
 typedef struct UnkStruct_ov104_0223EBD0_t UnkStruct_ov104_0223EBD0;
 typedef struct {

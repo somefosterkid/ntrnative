@@ -81,4 +81,11 @@ typedef struct Ov96_02203468Work {
 
 // sizeof(Ov96_02203468Work) == 0x5f4 on the DS
 
+
+typedef struct Ov96Packet {
+    u16 sums[4];   // 0x00
+    u16 cells[12]; // 0x08
+    u32 bits;      // 0x20
+} Ov96Packet;
+
 #endif // POKEHEARTGOLD_OVERLAY_96_OV96_02203468WORK_H

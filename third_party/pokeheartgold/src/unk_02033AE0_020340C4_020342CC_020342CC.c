@@ -2,10 +2,10 @@
 
 #include "comm_cmd_manager.h"
 #include "unk_02035900.h"
+#include "unk_proto_wide.h"
 
 
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 void sub_020342CC(int param0, int param1, void *param2, void *param3);
 

@@ -9,9 +9,9 @@
 
 // Asm-only on the DS (asm/overlay_96_021FD128_021FDE7C_021FE550_021FEECC.s); this body is for the port.
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, u8 *param_6, s32 param_7, s32 param_8);
-void ov96_021FED3C(Ov96Rower *param_1, VecFx32 *param_2, u32 param_3, s32 param_4, u8 *param_5, s32 param_6, u32 param_7);
-void ov96_021FEE60(Ov96Rower *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5);
+void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, PokeathlonTally *param_6, s32 param_7, s32 param_8);
+void ov96_021FED3C(Ov96Rower *param_1, VecFx32 *param_2, u32 param_3, s32 param_4, PokeathlonTally *param_5, s32 param_6, u32 param_7);
+void ov96_021FEE60(Ov96Rower *arg0, s32 arg1, s32 arg2, PokeathlonTally *arg3, s32 arg4, s32 arg5);
 void ov96_021FEECC(Ov96MonIconWork *icons, Ov96Rower *rower, VecFx32 *pos, PokeathlonTally *tally, s32 idx, s32 sub, PokeathlonTally *input, s32 isFirst, s32 isSelf, s32 isCpu);
 
 void ov96_021FEECC(Ov96MonIconWork *icons, Ov96Rower *rower, VecFx32 *pos, PokeathlonTally *tally, s32 idx, s32 sub, PokeathlonTally *input, s32 isFirst, s32 isSelf, s32 isCpu) {
@@ -34,10 +34,10 @@ void ov96_021FEECC(Ov96MonIconWork *icons, Ov96Rower *rower, VecFx32 *pos, Pokea
     flag = (isFirst != 0 && isCpu != 0) ? 1 : 0;
     switch (rower->unk9F) {
     case 1:
-        ov96_021FEBF0(icons, rower, &out, idx, sub, input->u8s, flag, isSelf);
+        ov96_021FEBF0(icons, rower, &out, idx, sub, input, flag, isSelf);
         break;
     case 2:
-        ov96_021FED3C(rower, &out, idx, sub, input->u8s, flag | isSelf, isSelf);
+        ov96_021FED3C(rower, &out, idx, sub, input, flag | isSelf, isSelf);
         break;
     case 0:
         if (changed != 0) {

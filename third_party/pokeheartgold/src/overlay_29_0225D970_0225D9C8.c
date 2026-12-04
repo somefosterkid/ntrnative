@@ -2,8 +2,9 @@
 
 #include "sprite.h"
 #include "overlay_29_number_entry_data.h"
+#include "overlay_29.h"
 
-s32 ov29_0225D880(SpriteResource **, GF_2DGfxResMan **, NARC *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
 
 s32 ov29_0225D910(SpriteResource **, GF_2DGfxResMan **, s32 *, s32);
 

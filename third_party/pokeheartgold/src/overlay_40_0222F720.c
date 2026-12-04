@@ -5,9 +5,9 @@
 #include "sprite.h"
 #include "touchscreen.h"
 
-struct MessageLoader;
+struct MsgData;
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
 typedef struct {
     int unk_00;
@@ -47,7 +47,7 @@ typedef struct {
     Window unk_18;
     const UnkStruct_ov62_02248CDC *unk_28;
     ManagedSprite *unk_2C[2];
-    MessageLoader *unk_34;
+    struct MsgData *unk_34;
     UnkStruct_ov62_02233310_sub1 unk_38;
     BOOL unk_48;
     u8 padding_4C[4];

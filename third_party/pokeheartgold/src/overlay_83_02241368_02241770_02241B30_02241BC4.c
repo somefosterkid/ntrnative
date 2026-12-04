@@ -48,8 +48,6 @@ enum TextAlignment {
 
 typedef struct ListMenuCursor ListMenuCursor;
 
-typedef struct ListMenu2D ListMenu2D;
-
 void ov80_02237FA4(FrontierSave *frontier, u8 challengeType, int castlePoints);
 
 enum BattleCastleAppState {

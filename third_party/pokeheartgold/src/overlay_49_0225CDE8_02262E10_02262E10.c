@@ -19,7 +19,7 @@ String *ov49_0225A30C(UnkStruct_ov70_0225DEE8 *, int, u32);
 
 s32 ov49_0225A31C(UnkStruct_ov70_0225DEE8 *, u32, s32, s32, s32);
 
-String *ov49_0225A37C(UnkStruct_ov70_0225DEE8 *, int, s32);
+void ov49_0225A37C(UnkStruct_ov70_0225DEE8 *, int, u32);
 
 void ov49_02262E10(UnkStruct_ov70_02266C68 *param0, UnkStruct_ov70_0225DEE8 *param1, s32 param2, s32 param3) {
     s32 sp4;

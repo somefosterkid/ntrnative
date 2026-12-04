@@ -3,11 +3,11 @@
 #include "nitro/types.h"
 #include "unk_02061284.h"
 
-/* type copied from src/unk_02061284_020618C8_020618C8.c:25 (defined in a .c file) */
+/* type copied from src/unk_02061284_020618C8_020618C8.c:24 (defined in a .c file) */
 typedef struct {
     int a[5];
 } _020FD77C_Array;
-/* type copied from src/unk_02061284_020618C8_020618C8.c:31 (defined in a .c file) */
+/* type copied from src/unk_02061284_020618C8_020618C8.c:30 (defined in a .c file) */
 typedef struct {
     int a[5];
 } _020FD7A4_Array;

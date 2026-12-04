@@ -25,8 +25,6 @@ struct GameStats;
 struct JournalEntry;
 struct ListMenu2D;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_0205C22C_t;
@@ -35,7 +33,7 @@ typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
 typedef struct ListMenu2D ListMenu2D;
 void ov85_021EA368(UnkStruct_ov109_021D5140 *param0);
-BOOL ov85_021EA398(OverlayManager *appMan);
+BOOL ov85_021EA398(UnkStruct_ov109_021D5140 *param0);
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void sub_02038C1C(s8 maxNumConnection);
 #else
@@ -65,7 +63,7 @@ void ov85_021EA368(UnkStruct_ov109_021D5140 *param0) {
     Heap_Free(param0->unk_398[1]);
 }
 
-BOOL ov85_021EA398(OverlayManager *appMan) {
+BOOL ov85_021EA398(UnkStruct_ov109_021D5140 *param0) {
     return TRUE;
 }
 

@@ -2,11 +2,11 @@
 
 #include "overlay_112_ir_state.h"
 
-void ov112_021E5D8C(u8 *arg0, u8 *arg1, char arg2, u8 *arg3);
+void ov112_021E5D8C(u8 *arg0, u8 *arg1, u16 arg2, u8 *arg3);
 
 void ov112_021E5E18(s32 arg0);
 
-void ov112_021E5D8C(u8 *arg0, u8 *arg1, char arg2, u8 *arg3) {
+void ov112_021E5D8C(u8 *arg0, u8 *arg1, u16 arg2, u8 *arg3) {
     s32 v2;
     u32 v1;
     u32 v0;

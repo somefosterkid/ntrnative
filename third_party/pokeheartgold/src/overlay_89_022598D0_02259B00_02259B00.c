@@ -232,7 +232,7 @@ typedef struct {
 } UnkStruct_ov113_0225DBCC_sub1;
 
 typedef struct {
-    FontOAM *unk_00;
+    struct TextOBJ *unk_00;
     CharTransferAllocation unk_04;
     u16 unk_10;
 } UnkStruct_ov113_0225E250;

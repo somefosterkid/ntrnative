@@ -2,6 +2,7 @@
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
 #include "overlay_49_unk_struct_ov70_02261_e10_t.h"
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 
 struct UnkStruct_ov70_02260BB8_t;
 
@@ -14,8 +15,6 @@ typedef struct UnkStruct_ov70_02260BB8_t UnkStruct_ov70_02260BB8;
 typedef struct UnkStruct_ov70_022610B8_t UnkStruct_ov70_022610B8;
 
 typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
-
-s32 ov49_0225D214(UnkStruct_ov70_02260BB8 *, UnkStruct_ov70_022610B8 *, u8, s32 *);
 
 s32 ov49_0225D328(UnkStruct_ov70_02260BB8 *, UnkStruct_ov70_022610B8 *, s32, s32);
 

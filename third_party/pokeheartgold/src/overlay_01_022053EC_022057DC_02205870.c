@@ -8,9 +8,9 @@
 
 void *ov01_021FC5A4(struct ResourceHeap *, u32);
 
-void ov01_02205870(s32 param_1, LocalMapObject *param_2, Billboard *param_3, u8 *param_4);
+void ov01_02205870(s32 param_1, LocalMapObject *param_2, Billboard *param_3, BillboardResources *param_4);
 
-void ov01_02205870(s32 param_1, LocalMapObject *param_2, Billboard *param_3, u8 *param_4) {
+void ov01_02205870(s32 param_1, LocalMapObject *param_2, Billboard *param_3, BillboardResources *param_4) {
     MapObjectManager *manager;
     void *pvVar1;
     u32 *data;
@@ -24,6 +24,6 @@ void ov01_02205870(s32 param_1, LocalMapObject *param_2, Billboard *param_3, u8 
         uVar2 = 0x16;
     }
     data = ov01_021FC5A4(((UnkStruct_ov5_021ED0A4_t *)pvVar1)->unk_FC, uVar2);
-    BillboardGfxSequence_SetData(data, (BillboardGfxSequence *)(param_4 + 0xc));
+    BillboardGfxSequence_SetData(data, &param_4->gfxSequence);
     return;
 }

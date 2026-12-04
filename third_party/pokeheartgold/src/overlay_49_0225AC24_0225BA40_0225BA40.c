@@ -15,10 +15,6 @@
 
 struct G3DPipelineBuffers;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct TouchHitboxController;
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;

@@ -44,7 +44,7 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 
@@ -116,7 +116,6 @@ struct UnkStruct_02092BB8;
 
 struct UnkStruct_02095DF4;
 
-struct UnkStruct_02095E30;
 
 BOOL sub_02095E30(TaskManager *taskman);
 
@@ -125,12 +124,12 @@ BOOL sub_02095E30(TaskManager *taskman) {
     UnkStruct_02095DF4 *work = TaskManager_GetEnvironment(taskman);
     switch (work->unk00) {
     case 0:
-        work->unk04 = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(UnkStruct_02095E30));
+        work->unk04 = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(PokeathlonCourseArgs));
         work->unk04->mode = (work->unk08 != 0);
         work->unk04->saveData = FieldSystem_GetSaveData(fieldSystem);
-        work->unk04->unk0C = work->unk0C;
-        work->unk04->unk0F = work->unk0E;
-        PokeathlonCourse_LaunchApp(fieldSystem, (PokeathlonCourseArgs *)work->unk04);
+        work->unk04->unk_C = work->unk0C;
+        work->unk04->field_F = work->unk0E;
+        PokeathlonCourse_LaunchApp(fieldSystem, work->unk04);
         sub_0203E30C();
         work->unk00 = 1;
         break;
@@ -148,10 +147,10 @@ BOOL sub_02095E30(TaskManager *taskman) {
         work->unk00 = 3;
         break;
     case 3:
-        *work->unk10 = work->unk04->unk0E;
-        *work->unk14 = work->unk04->unk0A;
-        *work->unk18 = work->unk04->unk08;
-        *work->unk1C = work->unk04->unk0D;
+        *work->unk10 = work->unk04->shouldFreeHeap;
+        *work->unk14 = work->unk04->unk_A;
+        *work->unk18 = work->unk04->unk_8;
+        *work->unk1C = work->unk04->unk_D;
         Heap_Free(work->unk04);
         Heap_Free(work);
         return TRUE;

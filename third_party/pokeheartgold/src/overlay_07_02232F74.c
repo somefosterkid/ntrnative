@@ -1,9 +1,10 @@
 #include "global.h"
-struct BallRotation;
+struct UnkBallData;
+#include "battle/battle.h"
 #include "overlay_manager.h"
 #include "overlay_07_ball_rotation.h"
 
-void ov07_02232F74(struct BallRotation *arg0, s32 arg1);
+void ov07_02232F74(struct UnkBallData *arg0, s32 arg1);
 
 struct OverlayManager;
 BOOL ov07_02232F80(OverlayManager *appMan, int *state);

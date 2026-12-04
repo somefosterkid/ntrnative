@@ -22,7 +22,7 @@ struct SysTask;
 
 struct SysTaskQueue;
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 
 void ManagedSprite_SetPriority(ManagedSprite *managedSprite, int priority);
 
@@ -62,7 +62,7 @@ void SpriteSystem_DrawSprites(SpriteManager *spriteMan);
 
 void Sprite_DeleteAndFreeResources(ManagedSprite *managedSprite);
 
-void ManagedSprite_SetAnimateFlag(ManagedSprite *managedSprite, BOOL animate);
+
 
 void ManagedSprite_SetAnimSpeed(ManagedSprite *managedSprite, fx32 speed);
 

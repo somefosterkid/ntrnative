@@ -30,8 +30,6 @@ s32 ov88_022597DC(void *);
 struct CounterData;
 struct PoketchAnimation_AnimatedSpriteData;
 struct PoketchAnimation_AnimationManager;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct PoketchAnimation_AnimationManager PoketchAnimation_AnimationManager;

@@ -1,21 +1,16 @@
 #include "global.h"
 
 #include "error_handling.h"
+#include "overlay_96_text_list.h"
 
-void *ov96_021E9370(s32 *arg0, u32 arg1);
+Ov96TextEntry *ov96_021E9370(Ov96TextList *list, u32 idx);
 
-void *ov96_021E9370(s32 *arg0, u32 arg1) {
-    s32 *var_r5;
-    u32 var_r4;
-
-    var_r4 = arg1;
-    var_r5 = arg0;
-    if (var_r4 >= 4U) {
+Ov96TextEntry *ov96_021E9370(Ov96TextList *list, u32 idx) {
+    if (idx >= 4U) {
         GF_AssertFail();
     }
-    if ((s32)var_r4 >= (s32)*var_r5) {
+    if ((s32)idx >= list->capacity) {
         GF_AssertFail();
     }
-    var_r5 += 9;
-    return var_r5 + var_r4 * 6;
+    return &list->entries[idx];
 }

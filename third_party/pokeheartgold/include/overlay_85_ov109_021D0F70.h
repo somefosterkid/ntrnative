@@ -267,4 +267,14 @@ struct UnkStruct_ov109_021D0F70_t {
     WaitingIcon *unk_DC8;
 };
 
+
+typedef struct UnkStruct_ov109_021D2FE0 {
+    int unk_00;
+    int unk_04;
+    int unk_08;
+    fx32 unk_0C;
+    UnkStruct_ov109_021D2D78 *unk_10;
+    UnkStruct_ov109_021D0F70 *unk_14;
+} UnkStruct_ov109_021D2FE0;
+
 #endif // POKEHEARTGOLD_OVERLAY_85_OV109_021D0F70_H

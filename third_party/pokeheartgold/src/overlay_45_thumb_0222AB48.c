@@ -7,12 +7,10 @@
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 BOOL ov45_0222C9D0(const UnkStruct_ov66_022308A0 *param0, u32 param1);
 void *ov45_0222C9EC(const UnkStruct_ov66_022308A0 *param0, u32 param1);

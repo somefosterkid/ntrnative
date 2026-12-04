@@ -18,7 +18,7 @@ struct FrontierBrainEncounterEffectAnimations;
 struct PaletteData;
 struct SpriteManager;
 struct SpriteSystem;
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 void ManagedSprite_SetPositionXYWithSubscreenOffset(ManagedSprite *managedSprite, s16 x, s16 y, fx32 offset);
 
 void ov80_0223AA80(FrontierBrainEncounterEffect *encEffect, BOOL isClosing);

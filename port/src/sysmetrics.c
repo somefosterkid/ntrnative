@@ -16,7 +16,9 @@
 //    so adds / time = the clock that core runs at that moment. An estimate (a core that was idle may not have ramped up yet; the
 //    system gives no public clock and no way to tell a P from an E core, so the core kind is not claimed). Only on arm64 and x86-64.
 //  - gpu: GL timer queries (GL_TIME_ELAPSED, desktop GL) of a burst of frames each second; busy = ms per frame x frames a second.
-//    Under Present=metal (Apple) every frame's presents' GPU time, GPUEndTime - GPUStartTime of their command buffers.
+//    Under Present=metal (Apple) every frame's presents' GPU time, GPUEndTime - GPUStartTime of their command buffers. Where every
+//    frame's GPU work is reported (Metal, the Breakdown window's queries) ms per frame is the second's total over all its frames
+//    (a kept present, Metal's present skip, has none), so busy is the GPU time the second had.
 //    Where the context has no timer queries (GL ES: the iPhone) the figure is the fence latency instead (the swap call to the GPU
 //    done, port/bridge's libntr-ios-lag.patch), which includes waiting behind earlier frames: an upper bound, labelled as one.
 // Platform parity: Windows, Linux and macOS all get the CPU and clock lines; only the per-thread split is Apple's.
@@ -308,6 +310,7 @@ static double ProbeGHz(void) {
 
 // ---- the frame hook (the game thread) --------------------------------------------------------------------------------------
 static unsigned gFrames;            // frame loop turns since the second began
+static unsigned gSecFrames;         // and in the second that ended last
 static double gSecStart;
 static unsigned gCycle = 60;        // the burst cycle: GPU timers on for the first gBurst frames of each cycle
 static unsigned gCycleI;
@@ -347,6 +350,7 @@ int bwport_sys_frame(void) {
     static int sFixed = -1;
     if (sFixed < 0) sFixed = getenv("BWPORT_SYSBURST") != NULL && strcmp(getenv("BWPORT_SYSBURST"), "frames") == 0;
     if (!sFixed) gCycle = gFrames < 30 ? 30 : gFrames;
+    gSecFrames = gFrames;
     gFrames = 0;
 #ifdef SYS_HAVE_CLOCK
     double g = ProbeGHz();
@@ -392,9 +396,16 @@ void bwport_sys_gpu_end(void) {
 void bwport_sys_fence(float meanMs) {
     gSys.fenceMs = meanMs;
     if (meanMs > 0.0f) { gFenceSum += meanMs; gFenceN++; }
-    // publish the GPU figures of the bursts since the last call
+    // publish the GPU figures of the bursts since the last call. Without timer bursts every frame's GPU work is reported (what
+    // is left of the last frames' too): the mean over the frames that had any overstated the second's GPU time by the share of
+    // frames with none (Platinum standing with the present skip read 41%; the second's GPU time is 10%)
+    if (!gGpuTimers && gGpuFrameSum > 0.0) {
+        gGpuTotal += gGpuFrameSum;
+        gGpuN++;
+        gGpuFrameSum = 0.0;
+    }
     if (gGpuN > 0) {
-        gSys.gpuMs = (float)(gGpuTotal / (double)gGpuN);
+        gSys.gpuMs = (float)(gGpuTotal / (double)(gGpuTimers || gSecFrames == 0 ? gGpuN : gSecFrames));
         gSys.gpuBusy = fminf(100.0f, gSys.gpuMs * gSys.framesPerSec * 0.1f);
         gSys.gpuKind = 1;
         gGpuTotal = 0.0;

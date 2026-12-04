@@ -17,7 +17,7 @@ u32 ov112_021EDF08(Ov112PokewalkerApp *param_1) {
     s32 iVar2;
     BOOL BVar3;
 
-    ov112_021EAAE4(param_1, param_1->unk_1F2C0);
+    ov112_021EAAE4(param_1, &param_1->unk_1F2C0);
     uVar1 = TextPrinterCheckActive((u8)param_1->unk_1E524);
     if (((uVar1 == 0) && (iVar2 = ov112_021EA838(param_1), iVar2 == 0)) && (BVar3 = IsFanfarePlaying(), BVar3 == 0)) {
         param_1->unk_4 = 5;

@@ -5,7 +5,7 @@
 #include "overlay_112_pokewalker_app.h"
 struct NNSG2dCharacterData;
 
-void ov112_021EA9BC(Ov112PokewalkerApp *, void *);
+void ov112_021EA9BC(Ov112PokewalkerApp *, Ov112PokewalkerRec *);
 
 void ov112_021EAA10(Ov112PokewalkerApp *arg0);
 #if defined(SDK_PORT) || defined(NONMATCHING)
@@ -17,51 +17,51 @@ void ov112_021EAB58(void);
 
 s32 ov112_021EABE8(struct NNSG2dCharacterData *, u32, u32, s32, s32, void *);
 
-void ov112_021EAA98(Ov112PokewalkerApp *param_1, u8 *param_2, s32 param_3) {
+void ov112_021EAA98(Ov112PokewalkerApp *param_1, Ov112PokewalkerRec *param_2, s32 param_3) {
     if (param_3 == 0) {
-        *(u16 *)(param_2 + 4) = 0x80;
-        *(u16 *)(param_2 + 6) = 0x82;
-        *(s8 *)(param_2 + 2) = 0xf6;
-        *(u16 *)(param_2 + 0xe) = 0;
+        param_2->unk_4 = 0x80;
+        param_2->unk_6 = 0x82;
+        param_2->unk_2 = 0xf6;
+        param_2->unk_E = 0;
     } else if (param_3 == 1) {
-        *(u16 *)(param_2 + 4) = 0x80;
-        *(s16 *)(param_2 + 6) = 0xff92;
-        *(u8 *)(param_2 + 2) = 10;
-        *(u16 *)(param_2 + 0xe) = 0;
+        param_2->unk_4 = 0x80;
+        param_2->unk_6 = -0x6E;
+        param_2->unk_2 = 10;
+        param_2->unk_E = 0;
     } else if (param_3 == 2) {
-        *(u16 *)(param_2 + 4) = 0x80;
-        *(u16 *)(param_2 + 6) = 0x82;
-        *(u8 *)(param_2 + 2) = 0;
-        *(u16 *)(param_2 + 0xe) = 0;
+        param_2->unk_4 = 0x80;
+        param_2->unk_6 = 0x82;
+        param_2->unk_2 = 0;
+        param_2->unk_E = 0;
     }
-    *(u16 *)(param_2 + 8) = 0;
-    *(u16 *)(param_2 + 10) = 0;
+    param_2->unk_8 = 0;
+    param_2->unk_A = 0;
     ov112_021EA9BC(param_1, param_2);
     return;
 }
 
-s32 ov112_021EAAE4(Ov112PokewalkerApp *arg0, void *arg1) {
+s32 ov112_021EAAE4(Ov112PokewalkerApp *arg0, Ov112PokewalkerRec *arg1) {
     s8 v0;
 
-    v0 = *(s8 *)((u8 *)arg1 + 2);
+    v0 = arg1->unk_2;
     if ((s32)v0 < 0) {
-        *(s16 *)((u8 *)arg1 + 6) = (s16)(*(s16 *)((u8 *)arg1 + 6) + v0);
-        if ((s32) * (s16 *)((u8 *)arg1 + 6) < -0x6E) {
-            *(s8 *)((u8 *)arg1 + 2) = 0;
+        arg1->unk_6 = (s16)(arg1->unk_6 + v0);
+        if ((s32)arg1->unk_6 < -0x6E) {
+            arg1->unk_2 = 0;
         }
-        ov112_021EAA34(arg0, *(s16 *)((u8 *)arg1 + 4), *(s16 *)((u8 *)arg1 + 6));
+        ov112_021EAA34(arg0, arg1->unk_4, arg1->unk_6);
         return 0;
     }
     if (((s32)v0 > 0) && ((s32)v0 <= 0x64)) {
-        *(s16 *)((u8 *)arg1 + 6) = (s16)(*(s16 *)((u8 *)arg1 + 6) + v0);
-        if ((s32) * (s16 *)((u8 *)arg1 + 6) > 0x6C) {
-            *(s8 *)((u8 *)arg1 + 2) = 0x65;
+        arg1->unk_6 = (s16)(arg1->unk_6 + v0);
+        if ((s32)arg1->unk_6 > 0x6C) {
+            arg1->unk_2 = 0x65;
         }
-        ov112_021EAA34(arg0, *(s16 *)((u8 *)arg1 + 4), *(s16 *)((u8 *)arg1 + 6));
+        ov112_021EAA34(arg0, arg1->unk_4, arg1->unk_6);
         return 0;
     }
     if (v0 != 0) {
-        ov112_021EAA34(arg0, *(s16 *)((u8 *)arg1 + 4), *(s16 *)((u8 *)arg1 + 6));
+        ov112_021EAA34(arg0, arg1->unk_4, arg1->unk_6);
         return 0;
     }
     ov112_021EAA10(arg0);

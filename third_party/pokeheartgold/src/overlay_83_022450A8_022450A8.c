@@ -11,9 +11,9 @@ void ov83_0224517C(void *arg0, u16 cmd, u16 slot);
 
 void ov83_02245210(void *arg0, u16 cmd);
 
-u32 ov83_022450A8(void *param_1, u16 param_2, u16 arg2);
+u32 ov83_022450A8(BattleCastleOpponentApp *param_1, u16 param_2, u16 arg2);
 
-u32 ov83_022450A8(void *param_1, u16 param_2, u16 arg2) {
+u32 ov83_022450A8(BattleCastleOpponentApp *param_1, u16 param_2, u16 arg2) {
     BOOL BVar1;
     s32 unaff_r4;
 
@@ -34,7 +34,7 @@ u32 ov83_022450A8(void *param_1, u16 param_2, u16 arg2) {
         unaff_r4 = 0x38;
         ov83_02245248(param_1);
     }
-    BVar1 = sub_02037030(unaff_r4, (void *)((u8 *)param_1 + 0x564), 0x28);
+    BVar1 = sub_02037030(unaff_r4, param_1->commPayload, 0x28);
     if (BVar1 != 1) {
         return 0;
     }

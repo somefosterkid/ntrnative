@@ -4,6 +4,7 @@
 #include "frontier/overlay_80_02229EE0.h"
 
 #include "heap.h"
+#include "overlay_80_battle_hall.h"
 #include "party.h"
 #include "player_avatar.h"
 #include "pokemon.h"
@@ -17,12 +18,11 @@ extern const u8 ov80_0223BDFC[];
 
 extern const u8 ov80_0223BE10[];
 
-u16 ov80_02231888(void *data_);
+u16 ov80_02231888(BattleHall *data);
 
-u16 ov80_02231888(void *data_) {
-    u8 *data = data_;
-    u8 mode = data[4];
-    u16 bracket = *(u16 *)(data + 0xa);
+u16 ov80_02231888(BattleHall *data) {
+    u8 mode = data->challengeType;
+    u16 bracket = data->currentRound;
     u16 result;
 
     if (mode <= 1) {
@@ -39,7 +39,7 @@ u16 ov80_02231888(void *data_) {
         }
     }
     if (mode == 0) {
-        if (*(u16 *)(data + 8) == 0x32 || *(u16 *)(data + 8) == 0xaa) {
+        if (data->currentStreak == 0x32 || data->currentStreak == 0xaa) {
             result = 0x14;
         }
     } else if (mode == 2) {

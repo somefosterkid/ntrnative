@@ -29,7 +29,7 @@ void ov96_0220B528(UnkStruct_ov96_0220B9A8 *arg0, s32 arg1) {
     s16 sp0[2];
     NNSG2dAnimController *temp_r0_2;
     u32 temp_r0;
-    void *temp_r5;
+    NNSG2dAnimDataT *temp_r5;
     if (arg0 == 0L) {
         GF_AssertFail();
     }
@@ -70,8 +70,8 @@ void ov96_0220B528(UnkStruct_ov96_0220B9A8 *arg0, s32 arg1) {
             GF_AssertFail();
         }
         ManagedSprite_GetPositionXY(arg0->sprites[0], &sp0[1], &sp0[0]);
-        sp0[1] = (s16)((sp0[1]) + (*((s16 *)(((u8 *)temp_r5) + 4))));
-        sp0[0] = (sp0[0]) + (*((s16 *)(((u8 *)temp_r5) + 6)));
+        sp0[1] = (s16)((sp0[1]) + temp_r5->px);
+        sp0[0] = (sp0[0]) + temp_r5->py;
         ManagedSprite_SetPositionXY(arg0->sprites[1], sp0[1], sp0[0]);
         sp0[0] = (sp0[0]) - 0x18;
         ManagedSprite_SetPositionXY(arg0->sprites[2], sp0[1], sp0[0]);

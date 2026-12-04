@@ -15,6 +15,7 @@
 #include "palette.h"
 #include "render_window.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "overlay_93_thumb_2.h"
 
 s32 ov93_02261EB8(void *, SpriteManager *, void *, void *, String *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 ov93_02261FC8(void *);
@@ -58,7 +59,7 @@ void ov93_022612E0(UnkStruct_ov117_02261280_t *param0, UnkStruct_ov117_022653F4 
 void ov93_02261C3C(UnkStruct_ov117_02261280_t *param0, UnkStruct_ov117_02265C3C *param1);
 void ov93_0225DAF8(UnkStruct_ov117_02261280_t *param0);
 void ov93_0225DBC4(void);
-s32 ov93_02260BB0(UnkStruct_ov117_02261280_t *);
+
 s32 ov93_02260BF0(void *);
 void ov93_0225DD28(void);
 

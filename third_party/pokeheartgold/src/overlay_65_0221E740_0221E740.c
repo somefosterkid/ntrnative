@@ -1,4 +1,5 @@
 #include "global.h"
+#include "g2d_renderer.h"
 #include "pokemon_summary_args.h"
 
 #include "constants/heap.h"
@@ -31,14 +32,13 @@
 #include "save_palpad.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct MessageBankEntry MessageBankEntry;
 
 typedef struct MessageBank MessageBank;
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct StringTemplateArgHeader StringTemplateArgHeader;
 
@@ -73,8 +73,6 @@ struct MessageBank {
 
     MessageBankEntry entries[];
 };
-
-typedef u32 TextColor;
 
 struct ListMenuCursor {
     TextColor color;
@@ -134,13 +132,6 @@ struct WiFiHistory {
 struct EncodingSeed {
     u16 byteSum;
     u16 modifier;
-};
-
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
 };
 
 typedef struct {
@@ -222,7 +213,7 @@ struct UnkStruct_ov65_0221E740_0221E740_1B61 {
     String *itemLabelStr;
     SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
+    GF_2DGfxResMan *spriteResourceCollections[4];
     SpriteResource *spriteResources[2][4];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;

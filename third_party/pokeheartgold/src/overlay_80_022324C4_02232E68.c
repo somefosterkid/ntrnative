@@ -10,6 +10,7 @@
 #include "overlay_12_field_battle_dto.h"
 #include "battle_castle_save.h"
 #include "save_frontier.h"
+#include "player_avatar.h"
 
 struct BattleCastleSave;
 
@@ -42,7 +43,7 @@ struct FrontierSave;
 struct UnkStruct_ov80_022324C4_02232E68_2CEC;
 void ov80_02232B58(BattleCastle *castle, u8 saveType);
 enum BattleFrontierStatsIndex sub_0205C174(u8 challengeType, u8 rankType);
-int sub_0205C268(u32 statIndex);
+
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 u16 sub_02031108(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex, int hostFriendID, u16 newValue);
 void ov80_02232E9C(BattleCastle *castle);

@@ -1,32 +1,31 @@
 #include "global.h"
 #include "metatile_behavior.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
-typedef struct MapObject MapObject;
 
 typedef struct MapObjectManager MapObjectManager;
 
 int MapObjectManager_GetObjectCount(const MapObjectManager *mapObjMan);
 
-const MapObject *MapObjectManager_GetObjects2(const MapObjectManager *mapObjMan);
+const LocalMapObject *MapObjectManager_GetObjects2(const MapObjectManager *mapObjMan);
 
-void MapObjectArray_NextObject(const MapObject **mapObj);
+void MapObjectArray_NextObject(const LocalMapObject **mapObj);
 
-u32 MapObject_GetSpriteID(const MapObject *mapObj);
+u32 MapObject_GetSpriteID(const LocalMapObject *mapObj);
 
-int MapObject_CheckActive(const MapObject *mapObj);
+BOOL MapObject_CheckActive(const LocalMapObject *mapObj);
 
 
-int BerryPatchGraphics_GetCurrentGraphicsResourceID(const MapObject *mapObject);
+int BerryPatchGraphics_GetCurrentGraphicsResourceID(const LocalMapObject *mapObject);
 
-int ov01_021F97BC(const MapObjectManager *param0, const MapObject *param1, int param2);
+int ov01_021F97BC(const MapObjectManager *param0, const LocalMapObject *param1, int param2);
 
-int ov01_021F97BC(const MapObjectManager *param0, const MapObject *param1, int param2) {
+int ov01_021F97BC(const MapObjectManager *param0, const LocalMapObject *param1, int param2) {
     int v0, v1;
-    const MapObject *v2;
+    const LocalMapObject *v2;
 
     v0 = MapObjectManager_GetObjectCount(param0);
     v2 = MapObjectManager_GetObjects2(param0);

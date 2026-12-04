@@ -506,14 +506,19 @@ static void dot(GpuSpans *sp, const VC_SpanPoly *P, int x, int y, int m, GpuPoly
 }
 
 static void one_poly(GpuSpans *sp, const VCoreState *s, const VC_Poly *p, int scale, GpuPolyRec *pr) {
-  int W = VC_W * scale, H = VC_H * scale;
+  /* widescreen (sp->e > 0): the DS grid is 256 + 2 e wide, every position + e DS pixels (vcore p21's plan_poly) */
+  const int e = sp->e, WD = VC_W + 2 * e;
+  int W = WD * scale, H = VC_H * scale;
   /* supersampling k (scale = N k): the look options act on the N grid, as vcore p21 plans a polygon: Dot=fine is one N pixel
    * (a k x k block of samples), Line=thin a line one N pixel wide (the N grid's walk widened by k) */
   const int kk = scale % sp->aa == 0 ? sp->aa : 1;
   pr->t[1][0] = 1; /* no rows */
   pr->t[1][1] = 0;
   VC_SpanPoly P1;
-  int k1 = vc_span_poly(&P1, s, p, NULL, NULL, VC_W, VC_H); /* the DS grid */
+  int ex[VC_POLY_MAXV], ey[VC_POLY_MAXV];
+  if (e > 0)
+    for (int i = 0; i < p->nv && i < VC_POLY_MAXV; i++) ex[i] = s->geo.vtx[p->v[i]].sx + e, ey[i] = s->geo.vtx[p->v[i]].sy;
+  int k1 = vc_span_poly(&P1, s, p, e > 0 ? ex : NULL, e > 0 ? ey : NULL, WD, VC_H); /* the DS grid */
   if (k1 == 0) return;
   if (k1 == 2) { /* all vertices on one DS pixel */
     if (!vc_span_dot_visible(s, p)) return;
@@ -521,6 +526,7 @@ static void one_poly(GpuSpans *sp, const VCoreState *s, const VC_Poly *p, int sc
       int x, y;
       VC_SpanPoly PN = P1;
       gpu_vertex_pos(s, p, &s->geo.vtx[p->v[0]], scale / kk, &x, &y);
+      x += e * (scale / kk);
       PN.W = W / kk;
       PN.H = H / kk;
       dot(sp, &PN, x, y, kk, pr);
@@ -542,7 +548,7 @@ static void one_poly(GpuSpans *sp, const VCoreState *s, const VC_Poly *p, int sc
   const int kl = (P1.wire || all_collinear(&P1)) ? kk : 1; /* Line=thin: a line is one pixel of the N grid wide */
   const int g = scale / kl;
   int px[VC_POLY_MAXV], py[VC_POLY_MAXV];
-  for (int i = 0; i < p->nv; i++) gpu_vertex_pos(s, p, &s->geo.vtx[p->v[i]], g, &px[i], &py[i]);
+  for (int i = 0; i < p->nv; i++) gpu_vertex_pos(s, p, &s->geo.vtx[p->v[i]], g, &px[i], &py[i]), px[i] += e * g;
   VC_SpanPoly PN;
   int kn = vc_span_poly(&PN, s, p, px, py, W / kl, H / kl);
   if (kn == 0) return;
@@ -555,7 +561,7 @@ static void one_poly(GpuSpans *sp, const VCoreState *s, const VC_Poly *p, int sc
 
 /* polygon p's planes at scale (GpuSpans.plane): its vertices' positions as gpu_vertex_pos places them, unrounded (computing them
  * costs less than a memo lookup) */
-static void fit_planes(const VCoreState *s, const VC_Poly *p, int scale, float out[9], int16_t rng[4]) {
+static void fit_planes(const VCoreState *s, const VC_Poly *p, int scale, int e, float out[9], int16_t rng[4]) {
   memset(out, 0, 9 * sizeof *out);
   memset(rng, 0, 4 * sizeof *rng);
   int nv = p->nv;
@@ -574,7 +580,7 @@ static void fit_planes(const VCoreState *s, const VC_Poly *p, int scale, float o
     }
     double w = v->clip[3] > 0 ? (double)v->clip[3] : 1.0;
     if (i == 0) w0 = w;
-    X[i] = ((double)v->clip[0] + w) * vw / (2 * w) + x1 * scale;
+    X[i] = ((double)v->clip[0] + w) * vw / (2 * w) + (x1 + e) * scale;
     Y[i] = (w - (double)v->clip[1]) * vh / (2 * w) + (191 - y2) * scale;
     F[2][i] = w0 / w;
     F[0][i] = v->tex[0] / 16.0 * F[2][i];
@@ -734,7 +740,7 @@ void gpu_spans_build(GpuSpans *sp, const VCoreState *s, int scale) {
     sp->memo_env = 1;
   }
   const uint32_t in[8] = {(uint32_t)scale, (uint32_t)sp->aa, (uint32_t)sp->dot_block, (uint32_t)sp->line_wide, d3 & 0x38,
-                          g->swap_param & 2, vc_io16(s, VC_REG_DISP_1DOT_DEPTH) & 0x7FFFu, 1};
+                          g->swap_param & 2, vc_io16(s, VC_REG_DISP_1DOT_DEPTH) & 0x7FFFu, 1u | (uint32_t)sp->e << 8};
   const int memo = memo_ready(sp, in, (int)n);
   for (u32 k = 0; k < n; k++) {
     const VC_Poly *p = &g->poly[g->order[k]];
@@ -751,7 +757,7 @@ void gpu_spans_build(GpuSpans *sp, const VCoreState *s, int scale) {
     pr->t[0][3] = fl;
     pr->t[1][3] = alpha == 0 ? 31 : alpha;
     gpu_poly_st_range(s, p, pr->t[2]);
-    if (sp->planes) fit_planes(s, p, scale, sp->plane[k], sp->range[k]);
+    if (sp->planes) fit_planes(s, p, scale, sp->e, sp->plane[k], sp->range[k]);
     sp->memo_of[k] = NULL;
     if (p->nv < 1 || p->nv > VC_POLY_MAXV) {
       pr->t[1][0] = 1;

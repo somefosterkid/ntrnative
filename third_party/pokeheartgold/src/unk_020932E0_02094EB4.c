@@ -34,13 +34,13 @@ void sub_02094F14(UnkStruct_020932E0 *param_1, s32 param_2, UnkStruct_020932E0_I
 
     mon = Party_GetMonByIndex(param_1->unk_4640, param_2);
     uVar1 = GetMonData(mon, 5, NULL);
-    param_3->unk_0 = uVar1;
+    param_3->species = uVar1;
     uVar1 = GetMonData(mon, 0x4c, NULL);
-    param_3->unk_8 = (s16)uVar1;
+    param_3->isEgg = (s16)uVar1;
     uVar1 = GetMonData(mon, 0x70, NULL);
-    param_3->unk_A = (s16)uVar1;
+    param_3->form = (s16)uVar1;
     uVar1 = GetMonData(mon, 6, NULL);
-    param_3->unk_C = (s16)uVar1;
-    param_3->unk_E = 0;
+    param_3->heldItem = (s16)uVar1;
+    param_3->unk_0E = 0;
     return;
 }

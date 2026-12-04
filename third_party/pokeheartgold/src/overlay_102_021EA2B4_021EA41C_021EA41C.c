@@ -14,7 +14,7 @@
 
 s32 ov102_021E8F6C(struct EasyChatApp *app);
 
-u8 ov102_021E9084(struct EasyChatApp *app);
+u32 ov102_021E9084(struct EasyChatApp *app);
 
 
 s32 sub_0200E948(void *, s32, s32);

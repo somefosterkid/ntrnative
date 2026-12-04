@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 
 #include "constants/heap.h"
@@ -14,8 +16,6 @@
 struct FontOAM;
 struct G3DPipelineBuffers;
 struct MessageLoader;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct StringTemplate;
 struct UnkStruct_02012744_t;
 struct UnkStruct_02012B20_t;
@@ -23,47 +23,6 @@ struct UnkStruct_ov114_02025CAD4_t;
 typedef struct FontOAM FontOAM;
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 typedef struct UnkStruct_02012B20_t UnkStruct_02012B20;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-void Sprite_Delete(Sprite *gfxElem);
 typedef struct UnkStruct_ov114_02025CAD4_t UnkStruct_ov114_0225CAD4;
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
@@ -81,12 +40,6 @@ typedef struct Easy3DObject {
 } Easy3DObject;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 typedef struct MessageLoader MessageLoader;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 typedef struct StringTemplate StringTemplate;
 typedef struct {
     fx32 unk_00;
@@ -226,7 +179,7 @@ typedef struct {
     G3DPipelineBuffers *unk_18;
     SpriteList *unk_1C;
     G2dRenderer unk_20;
-    SpriteResourceCollection *unk_1AC[4];
+    GF_2DGfxResMan *unk_1AC[4];
     SpriteResourcesHeader unk_1BC;
     SpriteResource *unk_1E0[4];
     UnkStruct_02012744 *unk_1F0;
@@ -246,8 +199,6 @@ typedef struct {
     UnkStruct_ov115_02265788 unk_6B1C;
     NNSFndAllocator unk_6BBC;
 } UnkStruct_ov115_02261ADC;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-void Sprite_SetPaletteOverride(Sprite *sprite, u32 palette);
 BOOL ov91_02260A88(UnkStruct_ov115_022647A0 *param0, const UnkStruct_ov115_022622F8 *param1, u32 param2);
 void ov91_02260AF8(UnkStruct_ov115_022647A0 *param0, UnkStruct_ov115_02261ADC *param1);
 void sub_020181EC(Easy3DObject *obj);

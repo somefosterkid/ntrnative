@@ -44,7 +44,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -267,13 +267,13 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     GfGfxResType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -454,7 +454,7 @@ typedef struct {
     G3DPipelineBuffers *unk_18;
     SpriteList *unk_1C;
     G2dRenderer unk_20;
-    SpriteResourceCollection *unk_1AC[4];
+    GF_2DGfxResMan *unk_1AC[4];
     SpriteResourcesHeader unk_1BC;
     SpriteResource *unk_1E0[4];
     UnkStruct_02012744 *unk_1F0;

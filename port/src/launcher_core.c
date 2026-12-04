@@ -24,6 +24,10 @@
 #else
 #define LC_MKDIR(p) mkdir(p, 0755)
 #endif
+#ifdef __linux__    // (Android too: renameat2, RenameExcl)
+#include <fcntl.h>
+#include <sys/syscall.h>
+#endif
 
 #ifndef _WIN32    // (win64: libntr's u8 and u32, port_prefix.h, are 8 and 32 bits too: unsigned char, unsigned long)
 typedef uint8_t u8;
@@ -296,6 +300,50 @@ static int RenameOver(const char *from, const char *to) {    // replaces to when
 #endif
 }
 
+// A rename that never replaces: a name already at to (a file, a folder, a link, a dangling one too) fails it with EEXIST, in one
+// step where the system has one (Apple: renamex_np's RENAME_EXCL; Linux, Android: renameat2's RENAME_NOREPLACE; Windows: rename
+// never replaces). Where the volume has none of these (some Linux and Android file systems, older kernels), a file goes by a
+// link and an unlink (link fails on a name already there); a folder, or a volume without links, by the check and then the rename
+static int RenameExcl(const char *from, const char *to) {
+#ifdef _WIN32
+    return rename(from, to);
+#else
+    int e;
+#if defined(__APPLE__)
+    if (renamex_np(from, to, RENAME_EXCL) == 0) {
+        return 0;
+    }
+    if (errno != ENOTSUP && errno != EINVAL) {
+        return -1;
+    }
+#elif defined(__linux__) && defined(SYS_renameat2)
+    if (syscall(SYS_renameat2, AT_FDCWD, from, AT_FDCWD, to, 1 /* RENAME_NOREPLACE */) == 0) {
+        return 0;
+    }
+    if (errno != ENOSYS && errno != EINVAL && errno != ENOTSUP && errno != EOPNOTSUPP) {
+        return -1;
+    }
+#endif
+    if (link(from, to) == 0) {
+        if (unlink(from) == 0) {
+            return 0;
+        }
+        e = errno;
+        unlink(to);    // (the bytes stay at from)
+        errno = e;
+        return -1;
+    }
+    if (errno == EEXIST) {
+        return -1;
+    }
+    if (Exists(to)) {
+        errno = EEXIST;
+        return -1;
+    }
+    return rename(from, to);
+#endif
+}
+
 // a whole small file (a save, launcher.ini) into buf: its size, or -1; a file bigger than max reads as max + 1
 static long ReadAll(const char *path, u8 *buf, long max) {
     FILE *f = fopen(path, "rb");
@@ -311,7 +359,7 @@ static long ReadAll(const char *path, u8 *buf, long max) {
     return n;
 }
 
-// path.tmp written, fsynced, read back and compared, then renamed over path (replace: 0 = never over a file)
+// path.tmp written, fsynced, read back and compared, then renamed over path (replace: 0 = never over anything: RenameExcl)
 static int WriteVerified(const char *path, const u8 *data, long size, int replace) {
     char tmp[LC_PATH + 8];
     static u8 back[LC_SAVE_SIZE + 1];
@@ -332,10 +380,7 @@ static int WriteVerified(const char *path, const u8 *data, long size, int replac
     if (check != back) {
         free(check);
     }
-    if (ok && !replace && Exists(path)) {
-        ok = 0;
-    }
-    if (!ok || (replace ? RenameOver(tmp, path) : rename(tmp, path)) != 0) {
+    if (!ok || (replace ? RenameOver(tmp, path) : RenameExcl(tmp, path)) != 0) {
         remove(tmp);
         return -1;
     }
@@ -618,6 +663,27 @@ static const char *RegionName(char c) {
 }
 
 // The header: a DS ROM, a game in the table and a playable one. *chip gets the chip size the hash pads to
+// a sha1 (of the dump padded to its chip) that is one of g's supported dumps; launcher_core_test.c adds its synthetic ones
+#ifdef LC_TEST_DUMPS
+int LC_TestDump(const LC_Game *g, const char *hex);
+#endif
+static int KnownDump(const LC_Game *g, const char *hex) {
+    int i;
+
+    for (i = 0; i < 2 && g->sha1[i] != NULL; i++) {
+        if (strcmp(hex, g->sha1[i]) == 0) {
+            return 1;
+        }
+    }
+#ifdef LC_TEST_DUMPS
+    return LC_TestDump(g, hex);
+#else
+    return 0;
+#endif
+}
+
+static int CarryOldSave(char *err, size_t n);
+
 static const LC_Game *CheckHeader(FILE *f, long long size, long long *chip, char *err, size_t n) {
     u8 h[0x200];
     char code[5], title[13];
@@ -662,12 +728,15 @@ int LC_ImportRom(const char *path, const LC_Game **game, char *err, size_t n) {
     const LC_Game *g = NULL;
     char dir[LC_PATH * 2], work[LC_PATH * 2], dst[LC_PATH * 3], tmp[LC_PATH * 3], hex[41];
     long long size, chip, done = 0;
-    int madeDir = 0, madeWork = 0, ok = 0, i, match = 0, hadFiles;
+    int madeDir = 0, madeWork = 0, ok = 0, match = 0, hadFiles;
     size_t cap = 1 << 20, k;
     u8 *buf = NULL;
     Sha1 s;
 
     sCopyPercent = 0;
+    if (err != NULL && n > 0) {
+        err[0] = 0;
+    }
     if (in == NULL) {
         Say(err, n, "That file couldn't be read.");
         return -1;
@@ -713,9 +782,7 @@ int LC_ImportRom(const char *path, const LC_Game **game, char *err, size_t n) {
     }
     Sha1Hex(&s, hex);
     fprintf(stderr, "bwport: launcher: import %s: %lld bytes, sha1 (padded to %lld) %s\n", path, size, chip, hex);
-    for (i = 0; i < 2 && g->sha1[i] != NULL; i++) {
-        match |= strcmp(hex, g->sha1[i]) == 0;
-    }
+    match = KnownDump(g, hex);
     if (!match) {
         Say(err, n, "This %s ROM is not the supported dump (sha1 %s): it may be a bad dump or another version.",
             g->title, hex);
@@ -752,6 +819,9 @@ fail:
         *game = g;
     }
     fprintf(stderr, "bwport: launcher: imported %s into %s\n", g->title, dir);
+    if (g == &sGames[0] && LC_OldSaveWaits()) {    // the old layout's save, waiting for Black's ROM (section 6)
+        CarryOldSave(err, n);    // (if it can't, the game is added all the same, and err is the note the launchers show)
+    }
     return 0;
 }
 
@@ -826,6 +896,45 @@ static int SaveOk(const LC_Game *g, const u8 *d) {
     }
     return (Gen4BlockOk(g, d, g->saveBlock0, g->saveBlock0, 0) || Gen4BlockOk(g, d, g->saveCopy + g->saveBlock0, g->saveBlock0, 0))
         && (Gen4BlockOk(g, d, g->saveEnd, boxes, 1) || Gen4BlockOk(g, d, g->saveCopy + g->saveEnd, boxes, 1));
+}
+
+// Gen 5's saves also name their game: the player's version (PlayerInfo.version, include/save/player_info.h; VERSION_WHITE 20,
+// VERSION_BLACK 21, White 2 22, Black 2 23), set when the game is new, at 0x1941F in each copy of all four games' saves (the
+// player's block at 0x19400). Black's and White's footers are the same, so this byte is what tells their saves apart (the test
+// saves: Black's 21, White's 20, White 2's 22, Black 2's 23). 0: no copy has g's footer, or the byte is none of these
+static int Gen5Version(const LC_Game *g, const u8 *d) {
+    int v = FooterOk(g, d, 0) ? d[0x1941F] : FooterOk(g, d, g->saveCopy) ? d[g->saveCopy + 0x1941F] : 0;
+    return v >= 20 && v <= 23 ? v : 0;
+}
+
+static int VersionOf(const LC_Game *g) {    // a Gen 5 game's VERSION_ by its code (IRAO, IRBO, IRDO, IREO); 0: Gen 4
+    static const char order[] = "ABDE";
+    const char *c = g->saveBlock0 == 0 && g->code[2] != 0 ? strchr(order, g->code[2]) : NULL;
+    return c != NULL ? 20 + (int)(c - order) : 0;
+}
+
+// d is g's save: its footers, and the version it names when it names one
+static int SaveIs(const LC_Game *g, const u8 *d) {
+    int v = SaveOk(g, d) && g->saveBlock0 == 0 ? Gen5Version(g, d) : 0;
+    return SaveOk(g, d) && (v == 0 || v == VersionOf(g));
+}
+
+// The old layout's save.bin (section 6) is Black's unless it is a full-size save that another game of the table reads as its own
+// and Black doesn't (its footers, its version: White's row is in every build). The title of that game, or NULL: Black's, or not
+// known, which counts as Black's (the flat layout held only Black): a corrupt save, an odd size, a save of a game this build's
+// table lacks (Gen 4's without their games; the phone's build has every game)
+static const char *OtherGamesSave(const u8 *d, long size) {
+    int i;
+
+    if (size != LC_SAVE_SIZE || SaveIs(&sGames[0], d)) {
+        return NULL;
+    }
+    for (i = 1; i < GAME_COUNT; i++) {
+        if (SaveIs(&sGames[i], d)) {
+            return sGames[i].title;
+        }
+    }
+    return NULL;
 }
 
 int LC_CheckSave(const LC_Game *g, const u8 *d, size_t size, char *err, size_t n) {
@@ -959,10 +1068,22 @@ int LC_SaveFileInfo(const LC_Game *g, const char *path, long *seconds, time_t *s
 // before every import, restore or deletion: a copy of save.bin in backups/, read back; only the last 20 are kept
 static void Prune(const LC_Game *g);
 
+// a new name in g's backups folder: prefix, the local time, suffix; two in one second: the second's a second on, so none replaces
+// another
+static void NewBackupName(const LC_Game *g, const char *prefix, const char *suffix, char *dst, size_t n) {
+    char stamp[32];
+    time_t t = Now();
+
+    do {
+        strftime(stamp, sizeof(stamp), "%Y-%m-%d-%H%M%S", localtime(&t));
+        snprintf(dst, n, "%s/%s/backups/%s%s%s.bin", sRoot, g->folder, prefix, stamp, suffix);
+        t++;
+    } while (Exists(dst) && t < Now() + 100);
+}
+
 static int Backup(const LC_Game *g, const char *suffix, char *err, size_t n) {
     static u8 d[LC_SAVE_SIZE + 1];
-    char src[LC_PATH * 2], dir[LC_PATH * 2], dst[LC_PATH * 3], stamp[32];
-    time_t t = Now();
+    char src[LC_PATH * 2], dir[LC_PATH * 2], dst[LC_PATH * 3];
     long size;
 
     SavePath(g, src, sizeof(src));
@@ -971,11 +1092,7 @@ static int Backup(const LC_Game *g, const char *suffix, char *err, size_t n) {
     }
     snprintf(dir, sizeof(dir), "%s/%s/backups", sRoot, g->folder);
     LC_MKDIR(dir);
-    do {    // two backups in one second: the second's name a second on, so none replaces another
-        strftime(stamp, sizeof(stamp), "%Y-%m-%d-%H%M%S", localtime(&t));
-        snprintf(dst, sizeof(dst), "%s/save-%s%s.bin", dir, stamp, suffix);
-        t++;
-    } while (Exists(dst) && t < Now() + 100);
+    NewBackupName(g, "save-", suffix, dst, sizeof(dst));
     if (WriteVerified(dst, d, size > LC_SAVE_SIZE ? LC_SAVE_SIZE : size, 0) != 0) {
         Say(err, n, "A backup of the save couldn't be written (%s): nothing was changed.", dst);
         return -1;
@@ -1043,17 +1160,24 @@ static int ParseBackup(const char *name, LC_BackupInfo *b) {
     struct tm tm = {0};
     char rest[32];
     size_t len = strlen(name);
+    int moved = strncmp(name, "save-before-launcher-", 21) == 0;    // (a dated one: CarryOldSave found the first with other bytes)
     if (strcmp(name, "save-before-launcher.bin") == 0) {
         snprintf(b->name, sizeof(b->name), "%s", name);
         b->when = 0;
         b->kind = LC_BACKUP_MIGRATION;
         return 1;
     }
-    if (len >= sizeof(b->name) || sscanf(name, "save-%4d-%2d-%2d-%2d%2d%2d%31s", &tm.tm_year, &tm.tm_mon, &tm.tm_mday,
-                                         &tm.tm_hour, &tm.tm_min, &tm.tm_sec, rest) != 7) {
+    if (len >= sizeof(b->name) || (!moved && strncmp(name, "save-", 5) != 0) ||
+        sscanf(name + (moved ? 21 : 5), "%4d-%2d-%2d-%2d%2d%2d%31s", &tm.tm_year, &tm.tm_mon, &tm.tm_mday, &tm.tm_hour,
+               &tm.tm_min, &tm.tm_sec, rest) != 7) {
         return 0;
     }
-    if (strcmp(rest, ".bin") == 0) {
+    if (moved) {
+        if (strcmp(rest, ".bin") != 0) {
+            return 0;
+        }
+        b->kind = LC_BACKUP_MIGRATION;
+    } else if (strcmp(rest, ".bin") == 0) {
         b->kind = LC_BACKUP_TIER;
     } else if (strcmp(rest, "-before.bin") == 0) {
         b->kind = LC_BACKUP_BEFORE;
@@ -1330,7 +1454,6 @@ static int RomIs(const char *path, const LC_Game *g) {
     long long done = 0;
     char hex[41];
     Sha1 s;
-    int i;
 
     if (f == NULL) {
         return -1;
@@ -1355,12 +1478,7 @@ static int RomIs(const char *path, const LC_Game *g) {
     }
     free(buf);
     Sha1Hex(&s, hex);
-    for (i = 0; i < 2 && g->sha1[i] != NULL; i++) {
-        if (strcmp(hex, g->sha1[i]) == 0) {
-            return 0;
-        }
-    }
-    return -1;
+    return KnownDump(g, hex) ? 0 : -1;
 }
 
 #define MAX_MOVES 64
@@ -1375,18 +1493,23 @@ typedef struct {
 
 static int sFailMove;    // tests: the Nth move fails (BWPORT_LCTEST failmove=N)
 
-// a rename that never replaces anything, remembered for the undo
+// a rename that never replaces anything (RenameExcl), remembered for the undo; -1 with errno (EEXIST: to is there)
 static int MoveOne(Moves *mv, const char *from, const char *to, char *err, size_t n) {
+    int e;
+
     if (sFailMove > 0 && --sFailMove == 0) {
         Say(err, n, "migration: test: the move of %s fails", from);
+        errno = EIO;
         return -1;
     }
-    if (Exists(to)) {
-        Say(err, n, "migration: %s already exists: nothing is overwritten", to);
-        return -1;
-    }
-    if (mv->n == MAX_MOVES || rename(from, to) != 0) {
-        Say(err, n, "migration: can't move %s to %s (%s)", from, to, strerror(errno));
+    if (mv->n == MAX_MOVES || RenameExcl(from, to) != 0) {
+        e = mv->n == MAX_MOVES ? ENOMEM : errno;
+        if (e == EEXIST || e == ENOTEMPTY) {
+            Say(err, n, "migration: %s already exists: nothing is overwritten", to);
+        } else {
+            Say(err, n, "migration: can't move %s to %s (%s)", from, to, strerror(e));
+        }
+        errno = e;
         return -1;
     }
     snprintf(mv->m[mv->n].from, sizeof(mv->m[0].from), "%s", from);
@@ -1398,7 +1521,7 @@ static int MoveOne(Moves *mv, const char *from, const char *to, char *err, size_
 static void Undo(Moves *mv) {
     while (mv->n > 0) {
         mv->n--;
-        if (rename(mv->m[mv->n].to, mv->m[mv->n].from) != 0) {
+        if (RenameExcl(mv->m[mv->n].to, mv->m[mv->n].from) != 0) {
             fprintf(stderr, "bwport: launcher: migration: UNDO FAILED: %s stays at %s\n", mv->m[mv->n].from, mv->m[mv->n].to);
         }
     }
@@ -1411,6 +1534,98 @@ typedef struct {
 
 static RootList sRootList;
 
+// ---------------------------------------------------------------- the old layout's save (section 6)
+
+// The flat layout's save.bin at the root is Black's (the only game the flat layout held) unless its bytes are a save of a game with
+// another format. While Black's folder has no save it waits there, never deleted, for Black's ROM: the migration moves it (LC_Migrate:
+// Black's ROM at the root) or an import of Black's ROM carries it (LC_ImportRom), also after other games were added first (a flat
+// layout whose ROM was deleted or replaced: the launcher came up to add one, and LC_IsFlat ended with the first game folder).
+int LC_OldSaveWaits(void) {
+    static u8 d[LC_SAVE_SIZE + 1];
+    char path[LC_PATH + 16];
+    long size;
+
+    snprintf(path, sizeof(path), "%s/save.bin", sRoot);
+    if (sRoot[0] == 0 || LC_HasSave(&sGames[0]) || !IsFile(path) || (size = ReadAll(path, d, LC_SAVE_SIZE)) < 0) {
+        return 0;
+    }
+    return OtherGamesSave(d, size) == NULL;    // (another game's save: not the old layout's)
+}
+
+// a carry that failed: the player's note (the launchers show it), the save where it was. -1
+static int CarryFailed(char *err, size_t n, const char *why) {
+    const char *t = sGames[0].title;
+
+    Say(err, n, "Your %s save from before the game library (save.bin in the app's folder) couldn't be moved into %s's folder: %s. "
+        "It is still there, as it was, and is moved the next time the app starts, or when %s is added again or played. Until "
+        "then %s doesn't start, so that a new game can't begin without it.", t, t, why, t, t);
+    return -1;
+}
+
+// The waiting save into Black's folder (its ROM is there now): a checked copy in its backups first, then the move, never over
+// anything; the iOS flat layout's link to it goes. The copy: save-before-launcher.bin when it holds these bytes or isn't there,
+// else a dated save-before-launcher-<time>.bin beside it (an earlier copy of other bytes stays as it is); both kinds are kept for
+// good (Prune). 0: done; else it stays where it was, untouched, and err is the player's note (CarryFailed). It is tried again at
+// each start (LC_Migrate), Add Game of Black's ROM (LC_ImportRom) and Play of Black (LC_ReadyToPlay), and Black waits for it
+static int CarryOldSave(char *err, size_t n) {
+    static u8 save[LC_SAVE_SIZE + 1], old[LC_SAVE_SIZE + 1];
+    static Moves mv;
+    const LC_Game *g = &sGames[0];
+    char dir[LC_PATH * 2], bdir[LC_PATH * 2 + 16], from[LC_PATH + 160], to[LC_PATH * 2 + 160], backup[LC_PATH * 3], why[200];
+    long size;
+
+    LC_GameDir(g, dir, sizeof(dir));
+    snprintf(bdir, sizeof(bdir), "%s/backups", dir);
+    snprintf(from, sizeof(from), "%s/save.bin", sRoot);
+    snprintf(to, sizeof(to), "%s/save.bin", dir);
+    snprintf(backup, sizeof(backup), "%s/save-before-launcher.bin", bdir);
+    if ((size = ReadAll(from, save, LC_SAVE_SIZE)) < 0) {
+        return CarryFailed(err, n, "it couldn't be read");
+    }
+    if (size > LC_SAVE_SIZE) {
+        return CarryFailed(err, n, "it is larger than a DS save");
+    }
+    if (Exists(backup) && !(ReadAll(backup, old, LC_SAVE_SIZE) == size && memcmp(old, save, (size_t)size) == 0)) {
+        NewBackupName(g, "save-before-launcher-", "", backup, sizeof(backup));
+    }
+    if ((!IsDir(bdir) && LC_MKDIR(bdir) != 0) || (!Exists(backup) && WriteVerified(backup, save, size, 0) != 0)) {
+        return CarryFailed(err, n, "its copy in the backups folder couldn't be written and checked (is the storage full?)");
+    }
+    mv.n = 0;
+    if (MoveOne(&mv, from, to, NULL, 0) != 0) {
+        if (errno == EEXIST || errno == ENOTEMPTY) {
+            snprintf(why, sizeof(why), "something named save.bin is in that folder already");
+        } else {
+            snprintf(why, sizeof(why), "it couldn't be moved (%s)", strerror(errno));
+        }
+        return CarryFailed(err, n, why);
+    }
+    if (strcmp(sRoot, sWork) != 0) {    // the flat layout's link to it in the working directory (iOS): a link, not data
+        snprintf(from, sizeof(from), "%s/save.bin", sWork);
+        if (IsLink(from)) {
+            unlink(from);
+        }
+    }
+    fprintf(stderr, "bwport: launcher: the old layout's save.bin moved into %s (a copy in backups/)\n", dir);
+    return 0;
+}
+
+// the first 0x160 bytes of two files (a header.bin, a ROM) are the same
+static int SameHeader(const char *a, const char *b) {
+    u8 x[0x160], y[0x160];
+    FILE *f = fopen(a, "rb"), *h = fopen(b, "rb");
+    int same = f != NULL && h != NULL && fread(x, 1, sizeof(x), f) == sizeof(x) && fread(y, 1, sizeof(y), h) == sizeof(y) &&
+               memcmp(x, y, sizeof(x)) == 0;
+
+    if (f != NULL) {
+        fclose(f);
+    }
+    if (h != NULL) {
+        fclose(h);
+    }
+    return same;
+}
+
 static int RootFn(Walk *w, const char *rel, int isDir, u32 start, u32 end, int depth) {
     (void)w, (void)start, (void)end;
     if (depth == 0 && isDir != 2 && sRootList.n < MAX_MOVES) {
@@ -1419,21 +1634,83 @@ static int RootFn(Walk *w, const char *rel, int isDir, u32 start, u32 end, int d
     return 1;    // the root's entries only
 }
 
+// Play's last step (the launchers' Play, the start's own entry: main_start.c): Black while the old layout's save waits and Black's
+// ROM is there carries the save first. If it can't, Black doesn't start: a new game's first save would end the wait for good
+// (LC_OldSaveWaits needs Black's folder without a save), leaving the old save behind. Without Black's ROM the game itself refuses
+// to start, and says where the save is (main_start.c, PORT_GameDataRefused). 0: play; -1: not now, err is the note
+int LC_ReadyToPlay(const LC_Game *g, char *err, size_t n) {
+    if (err != NULL && n > 0) {
+        err[0] = 0;
+    }
+    if (g != &sGames[0] || !LC_HasRom(g) || !LC_OldSaveWaits()) {
+        return 0;
+    }
+    return CarryOldSave(err, n) == 0 ? 0 : -1;
+}
+
+// the game the flat layout would run is Black: the working directory's extraction (its header.bin), else rom (the ROM it would
+// extract: main_start.c's FindRom)
+static int FlatRunsBlack(const char *rom) {
+    char path[LC_PATH + 16];
+    u8 head[16];
+    FILE *f;
+    int black = 0;
+
+    snprintf(path, sizeof(path), "%s/header.bin", sWork);
+    if ((f = fopen(LC_HasFilesIn(sWork) ? path : rom != NULL ? rom : "", "rb")) != NULL) {
+        black = fread(head, 1, sizeof(head), f) == sizeof(head) && memcmp(head + 12, sGames[0].code, 4) == 0;
+        fclose(f);
+    }
+    return black;
+}
+
+// The start's step for the old layout (main_start.c's LauncherStart; section 6), when LC_IsFlat or LC_OldSaveWaits: the
+// migration, then the choice. 1: the flat layout runs as before the launcher (its migration failed, and it runs Black, on the
+// save there); 0: the start goes on in the launcher's layout, and note, when not "", is for the launcher to say first: why the
+// save waits or the migration failed, or what it left where it was. The flat layout that would run another game (its ROM
+// replaced) or none never runs on the waiting save: the launcher comes up and says where it is.
+// rom: the ROM the flat layout would extract when the working directory has no files (main_start.c's FindRom), or NULL
+int LC_StartOld(const char *rom, char *note, size_t n) {
+    int flat = LC_IsFlat(), m = LC_Migrate(note, n);
+
+    if (m < 0 && flat && !(LC_OldSaveWaits() && !FlatRunsBlack(rom))) {
+        return 1;
+    }
+    if (m >= 0 && note != NULL && n > 0 && note[0] != 0) {
+        Say(NULL, 0, "the migration's note: %s", note);
+    }
+    return 0;
+}
+
 int LC_Migrate(char *err, size_t n) {
     static Moves mv;
-    static const char *const extra[] = {"header.bin", "arm9.bin", "banner.bin", "overlay9", "overlay7"};
+    static const char *const extra[] = {"header.bin", "arm9.bin", "banner.bin", "overlay9", "overlay7", LC_EXTRACTED_MARK};
     const LC_Game *g = &sGames[0];    // Black: the only game the flat layout ever held
     char dir[LC_PATH * 2], work[LC_PATH * 2], bdir[LC_PATH * 2], rom[LC_PATH * 2], romDst[LC_PATH * 3];
     char from[LC_PATH + 160], to[LC_PATH * 2 + 160], backup[LC_PATH * 3];
     static u8 save[LC_SAVE_SIZE + 1];
     long saveSize;
-    int romIsCopy = 0, madeWork = 0, needExtract = 0, i;
+    int romIsCopy = 0, madeWork = 0, needExtract = 0, foreign, i;
+    const char *other;
     Walk w = {0};
     DIR *d;
     struct dirent *e;
 
-    if (getenv("BWPORT_DIR") != NULL || !LC_IsFlat()) {
+    if (err != NULL && n > 0) {
+        err[0] = 0;
+    }
+    if (getenv("BWPORT_DIR") != NULL || (!LC_IsFlat() && !LC_OldSaveWaits())) {
         return 1;
+    }
+    LC_GameDir(g, dir, sizeof(dir));
+    if (IsDir(dir) && LC_OldSaveWaits()) {
+        // Black's folder is there already (added while the old save waited): the save alone, once Black's ROM is in it
+        if (!LC_HasRom(g)) {
+            Say(err, n, "Your %s save from before the game library (save.bin in the app's folder) is kept. Add %s's ROM and the "
+                "save moves into its folder with it.", g->title, g->title);
+            return -1;
+        }
+        return CarryOldSave(err, n) == 0 ? 0 : -1;
     }
     fprintf(stderr, "bwport: launcher: migration: a flat layout at %s: moving %s's files into its folder\n", sRoot, g->title);
     // 1. Black's ROM: a .nds at the root with Black's sha1, else BWPORT_ROM's (copied, not moved: it is outside the root)
@@ -1454,12 +1731,16 @@ int LC_Migrate(char *err, size_t n) {
         snprintf(rom, sizeof(rom), "%s", getenv("BWPORT_ROM"));
         romIsCopy = 1;
     }
+    if (rom[0] == 0 && LC_OldSaveWaits()) {
+        Say(err, n, "Your %s save from before the game library (save.bin in the app's folder) is kept. Add %s's ROM and the save "
+            "moves into its folder with it.", g->title, g->title);
+        return -1;
+    }
     if (rom[0] == 0) {
         Say(err, n, "migration: no %s ROM with the supported sha1 at %s or in BWPORT_ROM: the flat layout stays", g->title, sRoot);
         return -1;
     }
     // 2. the folders, and the save's copy: fsynced, read back, compared
-    LC_GameDir(g, dir, sizeof(dir));
     LC_GameWorkDir(g, work, sizeof(work));
     snprintf(bdir, sizeof(bdir), "%s/backups", dir);
     if (LC_MKDIR(dir) != 0 || LC_MKDIR(bdir) != 0) {
@@ -1477,6 +1758,12 @@ int LC_Migrate(char *err, size_t n) {
     snprintf(from, sizeof(from), "%s/save.bin", sRoot);
     snprintf(backup, sizeof(backup), "%s/save-before-launcher.bin", bdir);
     saveSize = ReadAll(from, save, LC_SAVE_SIZE);
+    if (saveSize >= 0 && (other = OtherGamesSave(save, saveSize)) != NULL) {
+        // another game's save (a flat layout that ran that game's ROM): not Black's, it stays at the root as it is, no copy, no move
+        Say(err, n, "save.bin in the app's folder is a %s save, not %s's: it stays there, as it was. To play it, add %s and "
+            "import that file with Import Save.", other, g->title, other);
+        saveSize = -1;
+    }
     if (saveSize >= 0) {
         Sha1 s;
         char hex[41];
@@ -1509,11 +1796,17 @@ int LC_Migrate(char *err, size_t n) {
         Say(err, n, "migration: the ROM's file list couldn't be read");
         goto fail;
     }
+    // the flat extraction is moved only when it is this ROM's (its header.bin the ROM's header): a flat layout whose ROM was replaced
+    // ran another game's from the same folder, which stays where it is (Black's is extracted again)
+    snprintf(from, sizeof(from), "%s/header.bin", sWork);
+    if ((foreign = IsFile(from) && !SameHeader(from, romIsCopy ? rom : romDst)) != 0) {
+        Say(NULL, 0, "migration: the extracted files at %s are another game's: they stay, %s's are extracted", sWork, g->title);
+    }
     for (i = 0; i < sRootList.n + (int)(sizeof(extra) / sizeof(extra[0])); i++) {
         const char *name = i < sRootList.n ? sRootList.name[i] : extra[i - sRootList.n];
         snprintf(from, sizeof(from), "%s/%s", sWork, name);
         snprintf(to, sizeof(to), "%s/%s", work, name);
-        if (!Exists(from)) {
+        if (foreign || !Exists(from)) {
             needExtract |= i < sRootList.n || strcmp(name, "header.bin") == 0;
             continue;
         }

@@ -17,6 +17,9 @@
 #include "frontier/frontier_script_manager.h"
 #include "frontier/frontier_menu_manager.h"
 #include "save_frontier.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0204A3F4.h"
+#include "overlay_80_02236450.h"
 
 struct BattleArcade;
 struct BattleFrontier;
@@ -640,56 +643,9 @@ typedef struct UnkStruct_ov80_02235438_022355D0_6418 {
     u16 winMsg[4];
     u16 loseMsg[4];
 } UnkStruct_ov80_02235438_022355D0_6418;
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-int ov80_02236B18(u8 challengeMode);
+
 void ov80_0222F458(FrontierScriptContext *ctx, u16 *args, u32 bankID);
 void *Frontier_GetData(BattleFrontier *frontier);
-void FrontierFieldSystem_Free(BattleArcade *arcade);
-
 BOOL FrtCmd_133(FrontierScriptContext *ctx);
 BOOL FrtCmd_134(FrontierScriptContext *ctx);
 
@@ -710,8 +666,8 @@ BOOL FrtCmd_133(FrontierScriptContext *ctx) {
 }
 
 BOOL FrtCmd_134(FrontierScriptContext *ctx) {
-    BattleArcade *arcade = Frontier_GetData(ctx->frontierSystem->frontier);
-    FrontierFieldSystem_Free(arcade);
+    BattleTower *battleTower = Frontier_GetData(ctx->frontierSystem->frontier);
+    FrontierFieldSystem_Free(battleTower);
 
     return 0;
 }

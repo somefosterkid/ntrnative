@@ -24,7 +24,7 @@ struct NNSG2dScreenData;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct StringTemplate;
 
@@ -33,7 +33,7 @@ typedef struct UnkStruct_ov64_0222E21C {
     struct SpriteList *unk_04;
     NNSG2dRenderSurface unk_08;
     G2dRenderer unk_78;
-    struct SpriteResourceCollection *unk_204[4];
+    struct GF_2DGfxResMan *unk_204[4];
     struct StringTemplate *unk_214;
     struct MsgData *unk_218;
     struct NARC *unk_21C;

@@ -1,48 +1,14 @@
 #include "global.h"
 
-#include "field/map_prop_animation.h"
-#include "struct_defs/resdat_narc_structs.h"
-#include "sprite.h"
-#include "overlay_41_sprite_resource_collection.h"
+#include "battle/battle.h"
+#include "battle/battle_system.h"
+#include "battle/battle_02265E28.h"
+#include "sprite_system.h"
 
-struct BattleSystem;
-struct ManagedSprite;
-struct SpriteList;
-struct SpriteResourceCollection;
-struct GF_2DGfxResObjList;
-struct GF_2DGfxResHeader;
-struct SpriteResourcesHeaderList;
-void Sprite_DeleteAndFreeResources(void *ptr);
-typedef struct BattleSystem BattleSystem;
-typedef struct SpriteResourcesHeaderList SpriteResourcesHeaderList;
-typedef struct SpriteManager {
-    SpriteList *sprites;
-    SpriteResourcesHeaderList *resourceHeaders;
-    GF_2DGfxResHeader *resourcePaths;
-    SpriteResourceCollection *ownedResources[GF_GFX_RES_TYPE_MAX];
-    GF_2DGfxResObjList *unownedResources[GF_GFX_RES_TYPE_MAX];
-    int loadedResourceCount[GF_GFX_RES_TYPE_MAX];
-    int numResourceTypes;
-} SpriteManager;
-BOOL SpriteManager_UnloadCharObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadPlttObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadCellObjById(SpriteManager *spriteMan, int resourceID);
-BOOL SpriteManager_UnloadAnimObjById(SpriteManager *spriteMan, int resourceID);
-typedef struct Terrain {
-    ManagedSprite *managedSprite;
-    BattleSystem *battleSys;
-    u8 side;
-    u8 terrainType;
-    s16 unused_0A;
-    s16 unused_0C;
-    u16 unused_0E;
-} Terrain;
-SpriteManager *BattleSystem_GetSpriteManager(BattleSystem *battleSys);
+void ov12_02265F68(ManagedSprite **oneShotAnimMan);
+void ov12_02265F7C(UnkBattleSystemSub17C *terrain);
 
-void ov12_02265F68(MapPropOneShotAnimationManager **oneShotAnimMan);
-void ov12_02265F7C(Terrain *terrain);
-
-void ov12_02265F68(MapPropOneShotAnimationManager **oneShotAnimMan) {
+void ov12_02265F68(ManagedSprite **oneShotAnimMan) {
     if (*oneShotAnimMan == 0L) {
         return;
     }
@@ -51,13 +17,13 @@ void ov12_02265F68(MapPropOneShotAnimationManager **oneShotAnimMan) {
     *oneShotAnimMan = 0L;
 }
 
-void ov12_02265F7C(Terrain *terrain) {
+void ov12_02265F7C(UnkBattleSystemSub17C *terrain) {
     SpriteManager *spriteMan;
     int charResourceID, cellResourceID, animResourceID;
 
-    spriteMan = BattleSystem_GetSpriteManager(terrain->battleSys);
+    spriteMan = BattleSystem_GetSpriteManager(terrain->battleSystem);
 
-    if (terrain->side == 0) {
+    if (terrain->unk8 == 0) {
         charResourceID = 20013;
         cellResourceID = 20005;
         animResourceID = 20005;

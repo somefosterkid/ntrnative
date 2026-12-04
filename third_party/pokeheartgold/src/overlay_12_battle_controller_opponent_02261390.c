@@ -162,17 +162,11 @@ enum BattleMessageTag {
     TAG_TRCLASS_TRNAME_NICKNAME_TRCLASS_TRNAME_NICKNAME = 60,
 };
 
-typedef struct RecallMsgMessage {
-    u8 command;
-    u8 partySlot;
-    u16 hpPercent;
-} RecallMsgMessage;
-
-void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message, BattleMessage *battleMsg);
+void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, ReturnMsgMessage *message, BattleMessage *battleMsg);
 
 void ov12_02261AD4(BattleSystem *arg0, OpponentData *arg1, BattleMessage *arg2);
 
-void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, RecallMsgMessage *message, BattleMessage *battleMsg) {
+void ov12_02261390(BattleSystem *battleSys, OpponentData *battlerData, ReturnMsgMessage *message, BattleMessage *battleMsg) {
     if (battlerData->battlerType & 1) {
         if (BattleSystem_GetBattleType(battleSys) & (1 << 2)) {
             battleMsg->id = 990;

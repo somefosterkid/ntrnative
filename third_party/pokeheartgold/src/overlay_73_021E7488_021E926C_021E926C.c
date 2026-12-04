@@ -25,8 +25,6 @@ struct BoxPokemon;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -34,14 +32,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -76,9 +66,6 @@ struct WorldExchangeTrainer;
 struct WorldExchangeTrainerError;
 
 BOOL DWC_GetDateTime(RTCDate *date, RTCTime *time);
-
-
-
 
 typedef u16 charcode_t;
 

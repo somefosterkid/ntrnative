@@ -13,7 +13,7 @@ struct OverworldAnimManager;
 struct OverworldAnimManagerList;
 struct Sprite;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteResourceWithLocation;
 struct SysTask;
 
@@ -28,10 +28,10 @@ typedef struct FlyResources {
     s8 resource4ID;
     struct SpriteList *spriteList;
     G2dRenderer g2dRenderer;
-    struct SpriteResourceCollection *charLocation;
-    struct SpriteResourceCollection *paletteLocation;
-    struct SpriteResourceCollection *cellLocation;
-    struct SpriteResourceCollection *animLocation;
+    struct GF_2DGfxResMan *charLocation;
+    struct GF_2DGfxResMan *paletteLocation;
+    struct GF_2DGfxResMan *cellLocation;
+    struct GF_2DGfxResMan *animLocation;
     struct SpriteResourceWithLocation *charSourceWrapper;
     struct SpriteResourceWithLocation *paletteSourceWrapper;
     struct SpriteResourceWithLocation *cellSourceWrapper;

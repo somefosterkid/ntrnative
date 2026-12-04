@@ -21,11 +21,11 @@ struct ColoredArrow;
 
 struct Menu;
 
-struct MessageLoader;
+struct MsgData;
 
 struct StringList;
 
-struct StringTemplate;
+struct MessageFormat;
 
 typedef struct ApplicationManager ApplicationManager;
 
@@ -60,9 +60,7 @@ typedef struct WorldExchangeTrainerError {
     u32 systemError;
 } WorldExchangeTrainerError;
 
-typedef struct MessageLoader MessageLoader;
 
-typedef struct StringTemplate StringTemplate;
 
 typedef struct {
     SysTask *unk_00;
@@ -208,12 +206,12 @@ typedef struct {
     int unk_14;
     int unk_18;
     int unk_1C;
-    StringTemplate *unk_20;
-    MessageLoader *unk_24;
-    MessageLoader *unk_28;
-    MessageLoader *unk_2C;
-    MessageLoader *unk_30;
-    MessageLoader *unk_34;
+    MessageFormat *unk_20;
+    MsgData *unk_24;
+    MsgData *unk_28;
+    MsgData *unk_2C;
+    MsgData *unk_30;
+    MsgData *unk_34;
     String *unk_38;
     String *unk_3C;
     String *unk_40;
@@ -250,7 +248,7 @@ void ov75_0224785C(UnkStruct_ov98_02247704 *param0);
 
 void ov75_02247878(UnkStruct_ov98_02247704 *param0);
 
-void ov75_022494CC(UnkStruct_ov98_02247704 *param0, MessageLoader *param1, int param2, int param3, u16 param4);
+void ov75_022494CC(UnkStruct_ov98_02247704 *param0, MsgData *param1, int param2, int param3, u16 param4);
 
 int ov75_02249534(int param0);
 

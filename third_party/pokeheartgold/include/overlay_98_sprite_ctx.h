@@ -29,4 +29,18 @@ void ov98_0221E6CC(PokeathlonSpriteContext *ctx);
 ManagedSprite *ov98_0221E6E0(PokeathlonSpriteContext *ctx, ManagedSpriteTemplate *tmpl);
 void ov98_0221E6F0(PokeathlonSpriteContext *ctx, ManagedSprite **sprites, const int *resIds, u32 count, int start, s16 x, s16 y, BOOL isMain);
 
+typedef struct MonIconParam98 {
+    u32 species : 9;
+    u32 form : 5;
+    u32 rest : 18;
+} MonIconParam98;
+
+typedef struct Ov98MonInfo {
+    u32 species : 9;
+    u32 form : 5;
+    u32 gender : 2;
+    u32 shiny : 1;
+    u32 personality;
+} Ov98MonInfo;
+
 #endif // POKEHEARTGOLD_OVERLAY_98_SPRITE_CTX_H

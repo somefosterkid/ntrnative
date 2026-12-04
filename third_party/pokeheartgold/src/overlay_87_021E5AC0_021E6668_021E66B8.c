@@ -26,10 +26,6 @@ struct PaletteAnimator;
 
 struct ScratchOffCardsAppSprite;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct YesNoPrompt;

@@ -1,12 +1,14 @@
 #include "global.h"
 
+#include "pokeathlon/pokeathlon.h"
+
 #include "overlay_96_ov96hurdle_work.h"
 
 s32 ov96_021EAB38(void *, s32, s32);
 
-void ov96_02206D58(Ov96HurdleRunner *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
+void ov96_02206D58(Ov96HurdleRunner *arg0, s32 arg1, s32 arg2, PokeathlonTally *arg3, s32 arg4);
 
-void ov96_02206D58(Ov96HurdleRunner *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
+void ov96_02206D58(Ov96HurdleRunner *arg0, s32 arg1, s32 arg2, PokeathlonTally *arg3, s32 arg4) {
     u8 temp_r0;
     temp_r0 = arg0->unk_9F;
     switch (temp_r0) {
@@ -33,7 +35,7 @@ void ov96_02206D58(Ov96HurdleRunner *arg0, s32 arg1, s32 arg2, void *arg3, s32 a
         break;
     case 2:
         if (arg4 != 0) {
-            *((s8 *)(((u8 *)arg3) + 8)) = 2;
+            arg3->u8s[8] = 2;
         }
         arg0->unk_9F = (u8)((arg0->unk_9F) + 1);
     }

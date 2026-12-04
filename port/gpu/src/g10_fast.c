@@ -440,16 +440,23 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
   /* test aids: BWPORT_FAST_SEAM bit 0 the slivers, bit 1 the inner edges' rule (pe[3]): default 3, 0 none (the seams' A/B);
    * BWPORT_FAST_JITTER=1 every vertex nudged by 1/256 to 1/64 of an output pixel (a hash of its position: another GPU's rounding of
    * the same input); =D (2..256) by a quarter of 1/D pixel up to 1/D (D 16, 8, 4, 2: the sweep where the seam fix stops closing gaps).
-   * Read once into one word (seam | jitter << 2 | D << 3), stored whole: the worker and the GL thread both build */
+   * BWPORT_FAST4_FIX, 4 samples' rules of 2026-11-28: bit 0 the shading sample (the first one the polygon covers, not sample 0),
+   * bit 1 grow_poly's top edge rule in g10_fast4.vert/.frag, bit 2 an X-major top edge grown to the DS's run (1 +- s / 2 rows, not 7/8;
+   * its ties by the DS's slope, e[2] below). Bit 2 assumes bit 1: with bit 1 off (A's sign alone) an X-major bottom-left edge
+   * counts as a left one and grows by 1 + s / 2 (FIX=4 or 5: test values, which fail gpu_t10);
+   * default (unset or empty) 7, 0 the rules before (GPU_FAST_SHADE0 / GPU_FAST_TL0 / GPU_FAST_GROW0; 3 those of d67bbc588).
+   * Read once into one word (seam | jitter << 2 | D << 3 | fix4 << 12), stored whole: the worker and the GL thread both build */
   static int aids = -1;
   int ai = __atomic_load_n(&aids, __ATOMIC_RELAXED);
   if (ai < 0) {
-    const char *e = getenv("BWPORT_FAST_SEAM"), *j = getenv("BWPORT_FAST_JITTER");
+    const char *e = getenv("BWPORT_FAST_SEAM"), *j = getenv("BWPORT_FAST_JITTER"), *x4 = getenv("BWPORT_FAST4_FIX");
     const int jj = j != NULL ? atoi(j) : 0;
-    ai = (e != NULL ? atoi(e) & 3 : 3) | (jj != 0) << 2 | (jj >= 2 ? (jj > 256 ? 256 : jj) : 0) << 3;
+    ai = (e != NULL ? atoi(e) & 3 : 3) | (jj != 0) << 2 | (jj >= 2 ? (jj > 256 ? 256 : jj) : 0) << 3 | (x4 != NULL && *x4 ? atoi(x4) & 7 : 7) << 12;
     __atomic_store_n(&aids, ai, __ATOMIC_RELAXED);
   }
-  const int seam = ai & 3, jitter = (ai >> 2) & 1, jdiv = ai >> 3;
+  const int seam = ai & 3, jitter = (ai >> 2) & 1, jdiv = (ai >> 3) & 511;
+  const int old4 = kk > 1 ? ((ai >> 12) & 1 ? 0 : GPU_FAST_SHADE0) | ((ai >> 13) & 1 ? 0 : GPU_FAST_TL0) |
+                                ((ai >> 14) & 1 ? 0 : GPU_FAST_GROW0) : 0;
   GpuFastSeams *S = f->seams;
   const int wbuf = (g->swap_param & 2) != 0;
   for (u32 k = 0; k < n; k++) { /* the filled polygons on the grid, as the loop below sorts them */
@@ -538,7 +545,7 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
         gpu_vertex_pos(s, p, v[0], scale / kk, &x, &y);
         x *= kk, y *= kk, m = kk;
       }
-      band(f, x, y, v[0], x, y, v[0], m, (int)k, GPU_FAST_ALLEDGE | GPU_FAST_COV0);
+      band(f, x, y, v[0], x, y, v[0], m, (int)k, GPU_FAST_ALLEDGE | GPU_FAST_COV0 | old4);
       continue;
     }
     int px[VC_POLY_MAXV], py[VC_POLY_MAXV];
@@ -560,7 +567,7 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
       if (alpha == 0 && ds2 != 0) {
         for (int i = 0; i < p->nv; i++) {
           int j = (i + 1) % p->nv;
-          band(f, qx[i], qy[i], v[i], qx[j], qy[j], v[j], m, (int)k, GPU_FAST_ALLEDGE);
+          band(f, qx[i], qy[i], v[i], qx[j], qy[j], v[j], m, (int)k, GPU_FAST_ALLEDGE | old4);
         }
       } else {
         /* collinear: each edge's part of the line that no edge before it has, its values from that edge. vc_span_row takes a
@@ -591,7 +598,7 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
             if ((!whole && emaj != xmaj) || nb == VC_POLY_MAXV) continue;
             nb++;
 
-            band_part(f, qx[i], qy[i], v[i], qx[j], qy[j], v[j], m, (int)k, GPU_FAST_ALLEDGE, whole ? INT_MIN : plo[q],
+            band_part(f, qx[i], qy[i], v[i], qx[j], qy[j], v[j], m, (int)k, GPU_FAST_ALLEDGE | old4, whole ? INT_MIN : plo[q],
                       whole ? INT_MAX : phi[q]);
           }
         }
@@ -623,9 +630,20 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
       }
       float sg = (cw ? 1.0f : -1.0f) / (float)m, ax = (float)px[i] + 0.5f, ay = (float)py[i] + 0.5f;
       e[0] = -(float)dy * sg, e[1] = (float)dx * sg, e[2] = ((float)dy * ax - (float)dx * ay) * sg, e[3] = (inner >> i) & 1u ? 1.0f : 0.0f;
-      /* a right or bottom edge: the rasterizer leaves out the pixels on it (top-left rule), so its last pixel inside is up to 1
-       * away (a top or left edge's first, under 1): the fragment's d < 1 takes both */
-      if (!(e[0] > 0 || (e[0] == 0 && e[1] > 0))) e[2] -= 1.0f / 1024;
+      int ady = abs(dy);
+      if (kk > 1 && !(old4 & GPU_FAST_GROW0) && ady != 0 && abs(dx) > ady && e[1] > 0) {
+        /* with 4 samples, an X-major top edge (g10_fast4.frag grows it to the DS's run, 1 +- s / 2 rows): a tie, a sample exactly on
+         * the run's end (2 (k + 1) |dx| / dy odd), follows the DS's slope, |dx| floor(2^18 / dy) (vcore p16): exact where dy is a
+         * power of two, and the run, rounded half up, takes the tie; truncated elsewhere, and the run leaves it out. So the end
+         * 1 / 2048 out or in (e3's float error at 3x is under that; the next sample lies 1 / (2 |dx|) past the end), in place of the
+         * GPU's top-left offset below, which partitions a shared edge and left every right end's tie out (and float rounding
+         * decided a left end's) until 2026-11-28: gpu_t10 "tie", 192 samples. Rounded once, from double */
+        e[2] = (float)(((double)dy * ax - (double)dx * ay) * (cw ? 1.0 : -1.0) / m + ((ady & (ady - 1)) == 0 ? 1.0 : -1.0) / 2048);
+      } else if (!(e[0] > 0 || (e[0] == 0 && e[1] > 0))) {
+        /* a right or bottom edge: the rasterizer leaves out the pixels on it (top-left rule), so its last pixel inside is up to 1
+         * away (a top or left edge's first, under 1): the fragment's d < 1 takes both */
+        e[2] -= 1.0f / 1024;
+      }
     }
     double gx[VC_POLY_MAXV], gy[VC_POLY_MAXV];
     if (kk == 1) grow_poly(px, py, nq, cw, gx, gy);
@@ -646,7 +664,7 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
     if (grow(&f->tri, &f->captri, f->ntri + 3 * (5 * (nq - 2) + SEAM_INS)) != 0) return -1;
     float *o = f->tri + (size_t)f->ntri * GPU_FAST_V;
     for (int i = 1; i + 1 < nq; i++) {
-      int fl = nq << 4 | i << 8; /* the triangle's edges: polygon edges i - 1, i, i + 1 (g10_fast.vert) */
+      int fl = nq << 4 | i << 8 | old4; /* the triangle's edges: polygon edges i - 1, i, i + 1 (g10_fast.vert) */
       vert(o, (float)px[0] + 0.5f, (float)py[0] + 0.5f, v[0], (int)k, fl);
       vert(o + GPU_FAST_V, (float)px[i] + 0.5f, (float)py[i] + 0.5f, v[i], (int)k, fl);
       vert(o + 2 * GPU_FAST_V, (float)px[i + 1] + 0.5f, (float)py[i + 1] + 0.5f, v[i + 1], (int)k, fl);
@@ -667,7 +685,7 @@ int gpu_fast_build(GpuFast *f, GpuSpans *sp, const VCoreState *s, int scale) {
      * own pixel at that depth and fill only what nothing draws. With 4 samples (on the 2N grid) g10_fast4.frag takes a sliver's
      * samples (GPU_FAST_SLIVER) as grown ones the same way, and draws no grown samples around it */
     for (int i = 0; i < nq && (seam & 1); i++) {
-      int j = (i + 1) % nq, fl = nq << 4 | i << 8 | GPU_FAST_SLIVER, last = -1;
+      int j = (i + 1) % nq, fl = nq << 4 | i << 8 | GPU_FAST_SLIVER | old4, last = -1;
       float a0[GPU_FAST_V], pv[GPU_FAST_V];
       vert(a0, (float)px[i] + 0.5f, (float)py[i] + 0.5f, v[i], (int)k, fl);
       for (double t0 = 0;;) { /* edge i's corners in order */

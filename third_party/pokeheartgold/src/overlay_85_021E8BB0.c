@@ -27,10 +27,6 @@ struct ListMenu2D;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;

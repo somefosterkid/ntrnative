@@ -80,8 +80,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TVEpisode;
@@ -739,7 +737,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -946,12 +943,12 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
 }
 typedef struct TVEpisode TVEpisode;
 
-BOOL ov01_021FE3F4(FieldSystem *fieldSystem);
+BOOL ov01_021FE3F4(LocalMapObject *mapObj);
 
 OverworldAnimManager *ov01_021FE3E8(struct LocalMapObject *mapObj) {
     return ov01_021FE3F8(mapObj, 4);
 }
 
-BOOL ov01_021FE3F4(FieldSystem *fieldSystem) {
+BOOL ov01_021FE3F4(LocalMapObject *mapObj) {
     return 0;
 }

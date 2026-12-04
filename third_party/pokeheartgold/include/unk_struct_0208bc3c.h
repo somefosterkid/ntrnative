@@ -15,7 +15,7 @@ typedef struct UnkStruct_0208BC3C {
     struct ApplicationManager *appMan;
     struct SaveData *saveData;
     struct FieldBattleDTO *unk_10;
-    void *unk_14;
+    struct UnkStruct_0208C06C *unk_14;
     struct { BOOL unk_00; int unk_04; u8 padding_08[8]; } unk_18;
     struct FieldSystem *fieldSystem;
 } UnkStruct_0208BC3C;

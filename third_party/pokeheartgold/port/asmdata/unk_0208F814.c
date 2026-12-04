@@ -2,13 +2,13 @@
 #include "global.h"
 #include "nitro/types.h"
 
-/* type copied from src/unk_0208F814_0208F814.c:27 (defined in a .c file) */
+/* type copied from src/unk_0208F814_0208F814.c:28 (defined in a .c file) */
 typedef int (*UnkFuncPtr_02032868)(void);
-/* type copied from src/unk_0208F814_0208F814.c:29 (defined in a .c file) */
+/* type copied from src/unk_0208F814_0208F814.c:30 (defined in a .c file) */
 typedef u8 *(*UnkFuncPtr_0203290C)(int, void *, int);
-/* type copied from src/unk_0208F814_0208F814.c:31 (defined in a .c file) */
+/* type copied from src/unk_0208F814_0208F814.c:32 (defined in a .c file) */
 typedef void (*UnkFuncPtr_020F8E60)(int, int, void *, void *);
-/* type copied from src/unk_0208F814_0208F814.c:33 (defined in a .c file) */
+/* type copied from src/unk_0208F814_0208F814.c:34 (defined in a .c file) */
 typedef struct CommCmdTable {
     UnkFuncPtr_020F8E60 unk_00;
     UnkFuncPtr_02032868 unk_04;

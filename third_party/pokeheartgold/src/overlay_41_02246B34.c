@@ -1,7 +1,6 @@
 #include "global.h"
 #include "overlay_41_unk_struct_ov22_0225_a0_e4.h"
 #include "overlay_41_unk_struct_ov22_02255cb8.h"
-#include "overlay_41_sprite_resource_collection.h"
 #include "touchscreen.h"
 #include "constants/heap.h"
 #include "overlay_41_unk_struct_ov22_022597BC.h"
@@ -18,7 +17,7 @@ struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
 struct SoftwareSpritePaletteTemplate;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 typedef struct ResourceCollection ResourceCollection;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
@@ -69,7 +68,7 @@ struct SpriteList {
     BOOL active;
 };
 BOOL SpriteList_Delete(SpriteList *collection);
-void Destroy2DGfxResObjMan(SpriteResourceCollection *spriteResources);
+void Destroy2DGfxResObjMan(struct GF_2DGfxResMan *spriteResources);
 void ObjCharTransfer_Destroy(void);
 void ObjPlttTransfer_Destroy(void);
 void OamManager_Free(void);

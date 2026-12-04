@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "billboard_state.h"
+
 #include "billboard.h"
 #include "billboard_gfx_sequence.h"
 
@@ -12,23 +14,11 @@ u32 sub_0205F330(const LocalMapObject *mapObj);
 
 void *sub_0205F40C(LocalMapObject *mapObj);
 
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    fx32 unk_04;
-} UnkStruct_ov5_021ED01C;
 
-int ov01_021FA2D4(LocalMapObject *param0);
+BOOL ov01_021FA2D4(LocalMapObject *param0);
 
 BOOL ov01_021FA3E8(LocalMapObject *param0, Billboard *param1);
 
-typedef struct {
-    s16 unk_00;
-    s8 unk_02;
-    s8 unk_03;
-    Billboard *unk_04;
-    UnkStruct_ov5_021ED01C unk_08;
-} UnkStruct_ov5_021EB2EC;
 
 void ov01_021F8C88(LocalMapObject *mapObj, Billboard *param1);
 

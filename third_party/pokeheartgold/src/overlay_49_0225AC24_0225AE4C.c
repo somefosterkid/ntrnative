@@ -14,7 +14,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct StringList;
 
@@ -69,9 +69,9 @@ void Sprite_Delete(Sprite *gfxElem);
 
 typedef struct SpriteResource SpriteResource;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
 
-void DestroySingle2DGfxResObj(SpriteResourceCollection *spriteResources, SpriteResource *resource);
+void DestroySingle2DGfxResObj(GF_2DGfxResMan *spriteResources, SpriteResource *resource);
 
 void SpriteTransfer_DeleteCharTransferTask(SpriteResource *resource);
 

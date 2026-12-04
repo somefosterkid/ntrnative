@@ -47,7 +47,7 @@ struct String;
 
 struct TextOBJ;
 
-struct UnkStruct_02013534;
+struct UnkStruct_02012744_t;
 
 struct UnkStruct_0201956C;
 

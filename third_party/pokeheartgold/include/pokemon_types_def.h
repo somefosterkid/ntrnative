@@ -313,4 +313,12 @@ struct PokeathlonPerformanceStars {
     u8 dummy;
 };
 
+// 8-byte per-stat summary written by ov97_0221EA88/EB38 (stars per stat + packed 3-bit colors) and by
+// ov97_0221EBD8 (today's performance per stat, `colors` unused)
+typedef struct PokeathlonStatRecord {
+    u8 v[PERFORMANCE_MAX]; // 0x00
+    u8 pad_05;             // 0x05
+    u16 colors;            // 0x06
+} PokeathlonStatRecord;
+
 #endif // POKEHEARTGOLD_POKEMON_TYPES_DEF_H

@@ -1,4 +1,9 @@
 #include "global.h"
+#include "touchscreen.h"
+#include "bg_window.h"
+#include "unk_0200A090.h"
+#include "yes_no_prompt.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "overlay_74_gbamigrator.h"
 #include "screen_fade_internal.h"
@@ -16,8 +21,6 @@
 struct Background;
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct GBABoxPokemon;
 
@@ -47,14 +50,6 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -83,7 +78,7 @@ struct YesNoButtonAnimData;
 
 struct YesNoButtonSprite;
 
-struct YesNoTouchMenu;
+struct YesNoPrompt;
 
 enum NarcID {
     NARC_INDEX_BATTLE__SKILL__WAZA_SEQ = 0,
@@ -285,113 +280,6 @@ enum NarcID {
 
 typedef u16 charcode_t;
 
-typedef struct GBAPokemonSubstruct0 {
-    u16 species;
-    u16 heldItem;
-    u32 experience;
-    u8 ppBonuses;
-    u8 friendship;
-    u16 padding;
-} GBAPokemonSubstruct0;
-
-typedef struct GBAPokemonSubstruct1 {
-    u16 moves[4];
-    u8 pp[4];
-} GBAPokemonSubstruct1;
-
-typedef struct GBAPokemonSubstruct2 {
-    u8 hpEV;
-    u8 attackEV;
-    u8 defenseEV;
-    u8 speedEV;
-    u8 spAttackEV;
-    u8 spDefenseEV;
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-} GBAPokemonSubstruct2;
-
-typedef struct GBAPokemonSubstruct3 {
-    u32 pokerus : 8;
-    u32 metLocation : 8;
-    u32 metLevel : 7;
-    u32 metGame : 4;
-    u32 pokeball : 4;
-    u32 otGender : 1;
-    u32 hpIV : 5;
-    u32 attackIV : 5;
-    u32 defenseIV : 5;
-    u32 speedIV : 5;
-    u32 spAttackIV : 5;
-    u32 spDefenseIV : 5;
-    u32 isEgg : 1;
-    u32 abilityNum : 1;
-    u32 coolRibbon : 3;
-    u32 beautyRibbon : 3;
-    u32 cuteRibbon : 3;
-    u32 smartRibbon : 3;
-    u32 toughRibbon : 3;
-    u32 championRibbon : 1;
-    u32 winningRibbon : 1;
-    u32 victoryRibbon : 1;
-    u32 artistRibbon : 1;
-    u32 effortRibbon : 1;
-    u32 marineRibbon : 1;
-    u32 landRibbon : 1;
-    u32 skyRibbon : 1;
-    u32 countryRibbon : 1;
-    u32 nationalRibbon : 1;
-    u32 earthRibbon : 1;
-    u32 worldRibbon : 1;
-    u32 unusedRibbons : 4;
-
-    u32 modernFatefulEncounter : 1;
-} GBAPokemonSubstruct3;
-
-union GBAPokemonSubstruct {
-    GBAPokemonSubstruct0 type0;
-    GBAPokemonSubstruct1 type1;
-    GBAPokemonSubstruct2 type2;
-    GBAPokemonSubstruct3 type3;
-    u16 raw[(((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) > ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3))) ? ((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) : ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3)))) / sizeof(u16)];
-};
-
-typedef struct GBABoxPokemon {
-    u32 personality;
-    u32 otId;
-    u8 nickname[10];
-    u8 language;
-    u8 isBadEgg : 1;
-    u8 hasSpecies : 1;
-    u8 isEgg : 1;
-    u8 unused : 5;
-    u8 otName[7];
-    u8 markings;
-    u16 checksum;
-    u16 unknown;
-    union {
-        u32 raw[12];
-        union GBAPokemonSubstruct substructs[4];
-    } secure;
-} GBABoxPokemon;
-
-typedef struct {
-    u8 currentBox;
-    GBABoxPokemon boxes[14][(5 * 6)];
-    u8 boxNames[14][8 + 1];
-    u8 boxWallpapers[14];
-} GBAPokemonStorage;
-
-typedef struct {
-    u32 unk_00[1024];
-    u8 saveBlock2[(3968 + 128) * 1];
-    u8 saveBlock1[(3968 + 128) * 4];
-    GBAPokemonStorage pokemonStorage;
-} GBASaveSlot;
-
 enum BgLayer {
     BG_LAYER_MAIN_0 = 0,
     BG_LAYER_MAIN_1,
@@ -404,9 +292,6 @@ enum BgLayer {
 
     BG_LAYER_MAX,
 };
-
-
-
 
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
@@ -562,30 +447,6 @@ enum ButtonMode {
 
 
 
-enum TouchScreenButtonState {
-    TOUCH_BUTTON_NOT_PRESSED = -1,
-    TOUCH_BUTTON_PRESSED,
-    TOUCH_BUTTON_RELEASED,
-    TOUCH_BUTTON_HELD,
-    TOUCH_BUTTON_HELD_OUT_OF_BOUNDS
-};
-
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
-
 typedef void (*TouchScreenHitTableAction)(u32, enum TouchScreenButtonState, void *);
 
 typedef struct TouchScreenHitTableActionStateInternal TouchScreenHitTableActionStateInternal;
@@ -621,61 +482,6 @@ typedef struct YesNoButtonSprite {
     u8 tilemapTop;
     u8 animFrame;
 } YesNoButtonSprite;
-
-typedef struct YesNoTouchMenu {
-    TouchScreenActions *buttonAction;
-    TouchscreenHitbox hitTable[BUTTON_COUNT];
-    YesNoButtonSprite buttonSprites[BUTTON_COUNT];
-    BgConfig *bgConfig;
-    u32 bgLayer;
-    enum HeapID heapID;
-    fx32 frameThresholds[4];
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 pressedButton;
-    u8 paramsApplied : 4;
-    u8 buttonState : 4;
-} YesNoTouchMenu;
-
-typedef struct {
-    Window *unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    int unk_20;
-    int bgLayer;
-    int unk_28;
-    TextColor unk_2C;
-    TextColor unk_30;
-    int messageEntryID;
-    charcode_t *unk_38;
-    String *unk_3C;
-    MessageFormat *unk_40;
-    int unk_44;
-    int unk_48;
-} UnkStruct_ov97_02233DAC;
-
-typedef struct {
-    Sprite *monIconSprite;
-    Sprite *heldItemSprite;
-    int unk_08;
-} UnkStruct_ov97_02234A2C_sub1;
-
-typedef struct {
-    Sprite *selectionSprite;
-    int boxPosition;
-    int boxId;
-} SelectedMonData;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    void *unk_08;
-} UnkStruct_ov97_02233B8C;
 
 void *ov74_02231E00(u32 narcID, u32 memberIndex, NNSG2dCharacterData **param2, enum HeapID heapID);
 

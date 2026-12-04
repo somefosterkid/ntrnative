@@ -55,7 +55,7 @@ s32 ov96_021E6108(void *perf);
 s32 ov96_021E6138(PokeathlonMonPerf *perf);
 Sprite *ov96_021E64F8(PokeathlonCourseData *data, Ov96SpriteSetElem *elem, UnkStruct_ov96_021E9A78 *res, SpriteList *list, s32 arg4);
 void ov96_021EAF94(Ov96SpriteSetElem *elem, s32 x, s32 y);
-void ov96_0221359C(PokeathlonCourseData *data, u8 *tbl, s32 q, s32 j, Ov96App_02210C98_Unit *unit);
+void ov96_0221359C(PokeathlonCourseData *data, s32 *tbl, s32 q, s32 j, Ov96App_02210C98_Unit *unit);
 void ov96_02213444(Ov96App_02210C98_Mover *mover);
 void ov96_02211DE4(Ov96App_02210C98 *work, Ov96App_02210C98_Packet *arg1);
 void ov96_02211A24(Ov96App_02210C98 *work);
@@ -218,7 +218,7 @@ BOOL ov96_02210C98(PokeathlonCourseData *data, int unused) {
     }
     case 4: {
         Ov96App_02210C98_PosTbl tbl[3];
-        u8 tbl2[0xBC];
+        s32 tbl2[0xBC / 4];
         u16 pos[3][2];
         VecFx32 v250;
         VecFx32 v208;

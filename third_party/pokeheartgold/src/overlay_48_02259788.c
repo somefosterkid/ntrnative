@@ -16,8 +16,6 @@
 #include "overlay_41_sprite_resource_collection.h"
 
 struct G3DPipelineBuffers;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 void GF_3DVramMan_Delete(G3DPipelineBuffers *state);
 enum RotationAxis {

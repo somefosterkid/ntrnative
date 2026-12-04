@@ -836,11 +836,11 @@ s32 ov01_021FC88C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMap
     if ((s32)fishingTask->fishDelayCounter > 0) {
         return 0;
     }
-    sub_0205F328((LocalMapObject *)playerMapObject, 2U);
+    sub_0205F328(playerMapObject, 2U);
     if (ov01_021FCC2C(fishingTask) != 0) {
         v0 = ov01_02200540(FollowMon_GetMapObject(fishingTask->fieldSystem), 0, 1);
     } else {
-        v0 = ov01_02200540((LocalMapObject *)playerMapObject, 0, 1);
+        v0 = ov01_02200540(playerMapObject, 0, 1);
     }
     fishingTask->unk_24 = v0;
     fishingTask->fishingTask = FUNC_FishingTask_CheckForReelInFish;

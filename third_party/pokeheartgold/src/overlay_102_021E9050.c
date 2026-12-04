@@ -5,27 +5,14 @@
 #include "sprite.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "mail_misc.h"
 #include "overlay_102_easy_chat_app.h"
 
 u16 ov102_021E87AC(const UnkStruct_ov20_021D18BC *);
 
 s32 ov102_021E9050(const EasyChatApp *arg0);
 
-void sub_02090D78(Sprite *gfxElem);
-typedef struct ChooseStarterRotation {
-    fx32 verticalOffset;
-    fx32 verticalOffsetMultiplier;
-    int frameCountMax;
-    int frameCount;
-} ChooseStarterRotation;
-typedef struct ChooseStarterCursor {
-    Sprite *sprite;
-    SpriteResource *resources[6];
-    VecFx32 position;
-    SysTask *movementTask;
-    ChooseStarterRotation starterRotation;
-} ChooseStarterCursor;
-void ov102_021E9084(ChooseStarterCursor *cursor);
+u32 ov102_021E9084(EasyChatApp *app);
 
 u32 ov102_021E8F64(const UnkStruct_ov20_021D1F34 *);
 u32 ov102_021E9090(const EasyChatApp *arg0);
@@ -51,8 +38,8 @@ s32 ov102_021E9064(const EasyChatApp *arg0) {
     return 0;
 }
 
-void ov102_021E9084(ChooseStarterCursor *cursor) {
-    sub_02090D78(cursor->sprite);
+u32 ov102_021E9084(EasyChatApp *app) {
+    return sub_02090D78(app->args);
 }
 
 u32 ov102_021E9090(const EasyChatApp *arg0) {

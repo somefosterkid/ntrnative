@@ -35,7 +35,7 @@ void ov83_0223F7A0(void *);
 
 s32 ov83_02240E70(void *, s32 *, s32 *, u8);
 
-s32 ov83_02240F7C(void *, void *, s32 *, void *, s32 *);
+s32 ov83_02240F7C(BattleCastleSelfApp *, void *, s32 *, void *, s32 *);
 
 u32 ov83_022411B0(BattleCastleSelfApp *app, u8 barColor);
 

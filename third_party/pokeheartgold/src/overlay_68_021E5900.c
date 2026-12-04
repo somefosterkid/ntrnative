@@ -13,9 +13,9 @@ s32 ov68_021E73A4(MoveRelearner *, u32, s32);
 
 s32 ov68_021E7424(MoveRelearner *, s32, s32);
 
-s32 MoveRelearner_Init(OverlayManager *man, s32 *state);
+BOOL MoveRelearner_Init(OverlayManager *man, s32 *state);
 
-s32 MoveRelearner_Init(OverlayManager *man, s32 *state) {
+BOOL MoveRelearner_Init(OverlayManager *man, s32 *state) {
     MoveRelearner *arg;
 
     Heap_Create(HEAP_ID_3, HEAP_ID_66, 0x24000U);

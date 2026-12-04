@@ -11,9 +11,9 @@ void sub_020379F8(void) {
     _021D414C = NULL;
 }
 
-s32 sub_02037A10(void);
+BOOL sub_02037A10(void);
 
-s32 sub_02037A10(void) {
+BOOL sub_02037A10(void) {
     if (_021D414C != 0) {
         return 1;
     }

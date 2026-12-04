@@ -14,6 +14,9 @@
 #include "overlay_55.h"
 #include "overlay_56.h"
 #include "overlay_56_mail_viewer_app.h"
+#include "render_window.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BgConfig;
 
@@ -37,7 +40,7 @@ struct Options;
 
 struct PaletteData;
 
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 
 struct SpriteManager;
 
@@ -63,19 +66,6 @@ enum MailViewerResult {
 
 void String_Delete(String *string);
 
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
-
-
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
@@ -84,8 +74,6 @@ typedef struct SpriteResourcesHeaderList {
 void ClearWindowTilemapAndCopyToVram(Window *window);
 
 void FillWindowPixelBuffer(Window *window, u8 val);
-
-typedef u32 TextColor;
 
 u8 TextPrinterCheckActive(u8 printerID);
 
@@ -107,34 +95,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} ListMenu2D;
-
-void DrawFrameAndWindow2(Window *window, s32 skipTransfer, u16 tile, u8 palette);
 
 void ClearFrameAndWindow2(Window *window, u8 skipTransfer);
 

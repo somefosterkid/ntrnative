@@ -22,8 +22,6 @@
 #include "overlay_02_fly_landing.h"
 
 struct FlyResources;
-struct SpriteList;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,

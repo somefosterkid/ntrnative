@@ -11,6 +11,7 @@
 #include "unk_02013534.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "yes_no_prompt.h"
+#include "sprite_system.h"
 
 struct BgConfig;
 struct Camera;
@@ -243,7 +244,7 @@ u16 ov89_0225C830(int param0, u32 param1);
 u32 ov45_0222EC7C(s32 param0);
 BOOL ov89_0225A49C(UnkStruct_ov113_0225DBCC *param0, UnkStruct_ov113_0225EB20 *param1, const UnkStruct_ov113_02260818 *param2, NARC *param3, NARC *param4, BOOL param5);
 void PaletteData_FillPaletteInBuffer(PaletteData *paletteData, enum PaletteBufferId bufferID, enum PaletteSelector selector, u16 fillVal, u16 start, u16 end);
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 BOOL ov89_02259A3C(int param0, int param1, ManagedSprite *param2, NARC *param3, NARC *param4, NNS_G2D_VRAM_TYPE param5, BOOL param6);
 
 void ov89_02259D8C(void);

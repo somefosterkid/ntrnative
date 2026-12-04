@@ -20,6 +20,7 @@
 #include "overlay_90_unk_struct_ov114_0225e0f8.h"
 #include "screen_fade.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "unk_02035900.h"
 
 struct GraphicsModes;
 
@@ -110,7 +111,6 @@ enum PlazaMinigame {
     UnkEnum_ov66_022324D0_12 = UnkEnum_ov66_022324D0_02 + 1,
 };
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 typedef struct MessageBankEntry {
     u32 offset;

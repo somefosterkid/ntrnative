@@ -5,14 +5,12 @@
 #include "bg_window.h"
 #include "heap.h"
 #include "sprite.h"
+#include "unk_02013534_font_system.h"
+#include "unk_struct_02013034.h"
 
 struct FontOAM;
 
 struct UnkStruct_02012744_t;
-
-typedef struct FontOAM FontOAM;
-
-typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 
 typedef struct {
     const UnkStruct_02012744 *unk_00;
@@ -28,35 +26,6 @@ typedef struct {
     int unk_28;
     enum HeapID heapID;
 } UnkStruct_020127E8;
-
-typedef struct {
-    Sprite *unk_00;
-    int unk_04;
-    int unk_08;
-} UnkStruct_02012CE0_sub1;
-
-struct FontOAM {
-    UnkStruct_02012CE0_sub1 *unk_00;
-    int unk_04;
-    const Sprite *unk_08;
-    int x;
-    int y;
-};
-
-struct UnkStruct_02012744_t {
-    void *unk_00[12];
-    NNSG2dCellDataBank *unk_30[12];
-    FontOAM *unk_60;
-    int unk_64;
-};
-
-typedef struct UnkStruct_02013034_t {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    struct UnkStruct_02013034_t *unk_0C;
-    struct UnkStruct_02013034_t *unk_10;
-} UnkStruct_02013034;
 
 FontOAM *sub_02013AD0(const UnkStruct_02012744 *param0);
 

@@ -32,7 +32,7 @@ typedef struct FrontierMonNarcData {
     u16 form;
 } FrontierMonNarcData;
 
-static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, BattleTowerMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID);
+static u32 FrontierFieldSystem_0204BABC(BattleTower *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, FrontierPokemon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, BattleTowerPartnerData *allyData, enum HeapID heapID);
 static u16 *GetFrontierTrainerData(u32 frontierTrainerIndex, enum HeapID heapID);
 static void GetFrontierMonNarcData(FrontierMonNarcData *mon, u32 frontierMonIndex);
 
@@ -164,54 +164,54 @@ u32 GetFrontierTrainerOverworld(u8 trainerClass) {
 
 u16 sub_0204B610(FieldSystem *fieldSystem, u16 *linkAllyData) { // SetLinkAllyData?
     u16 match = 0;
-    FrontierFieldSystem *frontierFsys = fieldSystem->frontierFsys;
-    frontierFsys->linkAllyGender = linkAllyData[0];
+    BattleTower *frontierFsys = fieldSystem->frontierFsys;
+    frontierFsys->partnerGender = linkAllyData[0];
     frontierFsys->linkAllyMonSpecies[0] = linkAllyData[1];
     frontierFsys->linkAllyMonSpecies[1] = linkAllyData[2];
     frontierFsys->linkAllyRound = linkAllyData[3];
-    frontierFsys->multiBattleAllyID = frontierFsys->linkAllyGender + 5; // Either 5 or 6.
-    if (frontierFsys->partyMonSpecies[0] == frontierFsys->linkAllyMonSpecies[0] || frontierFsys->partyMonSpecies[0] == frontierFsys->linkAllyMonSpecies[1]) {
+    frontierFsys->partnerID = frontierFsys->partnerGender + 5; // Either 5 or 6.
+    if (frontierFsys->selectedSpecies[0] == frontierFsys->linkAllyMonSpecies[0] || frontierFsys->selectedSpecies[0] == frontierFsys->linkAllyMonSpecies[1]) {
         match++;
     }
-    if (frontierFsys->partyMonSpecies[1] == frontierFsys->linkAllyMonSpecies[0] || frontierFsys->partyMonSpecies[1] == frontierFsys->linkAllyMonSpecies[1]) {
+    if (frontierFsys->selectedSpecies[1] == frontierFsys->linkAllyMonSpecies[0] || frontierFsys->selectedSpecies[1] == frontierFsys->linkAllyMonSpecies[1]) {
         match += 2;
     }
     return match; // return 1 if partyMonSpecies[0] matches, 2 if partyMonSpecies[1] matches, 3 if both match.
 }
 
 BOOL sub_0204B66C(FieldSystem *fieldSystem, u16 *a1) {
-    FrontierFieldSystem *frontierFsys = fieldSystem->frontierFsys;
+    BattleTower *frontierFsys = fieldSystem->frontierFsys;
     if (sub_0203769C() == 0) {
         return FALSE;
     }
-    MI_CpuCopy8(a1, frontierFsys->trainersInCurrentRound, sizeof(frontierFsys->trainersInCurrentRound));
+    MI_CpuCopy8(a1, frontierFsys->trainerIDs, sizeof(frontierFsys->trainerIDs));
     return TRUE;
 }
 
 BOOL sub_0204B690(FieldSystem *fieldSystem, u16 *a1) {
-    return fieldSystem->frontierFsys->unk10_3 || a1[0] != 0;
+    return fieldSystem->frontierFsys->isRetiring || a1[0] != 0;
 }
 
-void FrontierFieldSystem_0204B6AC(FrontierFieldSystem *frontierFsys, SaveData *saveData) {
-    frontierFsys->unk83e[0] = PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(saveData));
+void FrontierFieldSystem_0204B6AC(BattleTower *frontierFsys, SaveData *saveData) {
+    frontierFsys->commPayload[0] = PlayerProfile_GetTrainerGender(Save_PlayerData_GetProfile(saveData));
     Party *party = SaveArray_Party_Get(saveData);
     for (s32 i = 0; i < 2; i++) {
-        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partyMonIndexes[i]);
-        frontierFsys->unk83e[1 + i] = GetMonData(mon, MON_DATA_SPECIES, NULL);
+        Pokemon *mon = Party_GetMonByIndex(party, frontierFsys->partySlots[i]);
+        frontierFsys->commPayload[1 + i] = GetMonData(mon, MON_DATA_SPECIES, NULL);
     }
-    frontierFsys->unk83e[3] = sub_0202D57C(frontierFsys->frontierData, 3, 0);
+    frontierFsys->commPayload[3] = sub_0202D57C(frontierFsys->wifiRecord, 3, 0);
 }
 
-void FrontierFieldSystem_0204B708(FrontierFieldSystem *frontierFsys) {
-    MI_CpuCopy8(frontierFsys->trainersInCurrentRound, frontierFsys->unk83e, sizeof(frontierFsys->trainersInCurrentRound));
+void FrontierFieldSystem_0204B708(BattleTower *frontierFsys) {
+    MI_CpuCopy8(frontierFsys->trainerIDs, frontierFsys->commPayload, sizeof(frontierFsys->trainerIDs));
 }
 
-void FrontierFieldSystem_0204B720(FrontierFieldSystem *frontierFsys, u32 a1) {
-    frontierFsys->unk10_3 = a1;
-    frontierFsys->unk83e[0] = a1;
+void FrontierFieldSystem_0204B720(BattleTower *frontierFsys, u32 a1) {
+    frontierFsys->isRetiring = a1;
+    frontierFsys->commPayload[0] = a1;
 }
 
-u16 FrontierFieldSystem_GetRandomFrontierTrainerID(FrontierFieldSystem *frontierFsys, u8 difficultyBracket, u8 winsThisRound, u32 towerMode) {
+u16 FrontierFieldSystem_GetRandomFrontierTrainerID(BattleTower *frontierFsys, u8 difficultyBracket, u8 winsThisRound, u32 towerMode) {
     if (towerMode == TOWER_MODE_SINGLE) {
         // If we are between battles 15-21 and have completed 6 battles in our current round, meaning this is battle 21:
         if (difficultyBracket == 2 && winsThisRound == 6) {
@@ -235,25 +235,25 @@ u16 FrontierFieldSystem_GetRandomFrontierTrainerID(FrontierFieldSystem *frontier
     }
 }
 
-static u16 *sub_0204B7D0(BattleTowerTrainer *frontierTrainer, u32 frontierTrainerIndex, enum HeapID heapID) {
+static u16 *sub_0204B7D0(FrontierOpponent *frontierTrainer, u32 frontierTrainerIndex, enum HeapID heapID) {
     MsgData *messageData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0027, heapID);
-    MI_CpuClear8(frontierTrainer, sizeof(BattleTowerTrainer));
+    MI_CpuClear8(frontierTrainer, sizeof(FrontierOpponent));
     u16 *frontierTrainerData = GetFrontierTrainerData(frontierTrainerIndex, heapID);
-    frontierTrainer->index = frontierTrainerIndex;
-    frontierTrainer->introMessage.msg_bank = 0xffff;
-    frontierTrainer->introMessage.msg_no = frontierTrainerIndex * 3;
-    frontierTrainer->trainerClass = frontierTrainerData[0];
+    frontierTrainer->trainer.trainerID = frontierTrainerIndex;
+    frontierTrainer->trainer.introMsg[0] = 0xffff;
+    frontierTrainer->trainer.introMsg[1] = frontierTrainerIndex * 3;
+    frontierTrainer->trainer.trainerType = frontierTrainerData[0];
     String *trainerName = NewString_ReadMsgData(messageData, frontierTrainerIndex);
-    CopyStringToU16Array(trainerName, frontierTrainer->name, NELEMS(frontierTrainer->name));
+    CopyStringToU16Array(trainerName, frontierTrainer->trainer.trainerName, NELEMS(frontierTrainer->trainer.trainerName));
     String_Delete(trainerName);
     DestroyMsgData(messageData);
     return frontierTrainerData;
 }
 
-static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *frontierMon, u16 frontierMonIndex, u32 otId, u32 pid, u8 iv, u8 replacementItemIndex, BOOL replaceItem, enum HeapID heapID) {
+static u32 sub_0204B834(BattleTower *frontierFsys, FrontierPokemon *frontierMon, u16 frontierMonIndex, u32 otId, u32 pid, u8 iv, u8 replacementItemIndex, BOOL replaceItem, enum HeapID heapID) {
     s32 i;
     FrontierMonNarcData frontierMonNarcData;
-    MI_CpuClear8(frontierMon, sizeof(BattleTowerMon));
+    MI_CpuClear8(frontierMon, sizeof(FrontierPokemon));
     GetFrontierMonNarcData(&frontierMonNarcData, frontierMonIndex);
     frontierMon->species = frontierMonNarcData.species;
     frontierMon->form = frontierMonNarcData.form;
@@ -265,7 +265,7 @@ static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *front
             friendship = 0;
         }
     }
-    frontierMon->otId = otId;
+    frontierMon->otID = otId;
     u32 pidGen;
     if (pid == 0) {
         do {
@@ -274,17 +274,17 @@ static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *front
             pidGen = rndLo | rndHi << 16;
         } while (frontierMonNarcData.nature != GetNatureFromPersonality(pidGen)
             || CalcShininessByOtIdAndPersonality(otId, pidGen) == TRUE);
-        frontierMon->pid = pidGen;
+        frontierMon->personality = pidGen;
     } else {
-        frontierMon->pid = pid;
+        frontierMon->personality = pid;
         pidGen = pid;
     }
-    frontierMon->hpIv = iv;
-    frontierMon->atkIv = iv;
-    frontierMon->defIv = iv;
-    frontierMon->spdIv = iv;
-    frontierMon->spAtkIv = iv;
-    frontierMon->spDefIv = iv;
+    frontierMon->hpIV = iv;
+    frontierMon->atkIV = iv;
+    frontierMon->defIV = iv;
+    frontierMon->speedIV = iv;
+    frontierMon->spAtkIV = iv;
+    frontierMon->spDefIV = iv;
     s32 ev = 0;
     for (i = 0; i < NUM_STATS; i++) {
         if (frontierMonNarcData.evs & MaskOfFlagNo(i)) {
@@ -297,14 +297,14 @@ static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *front
     }
     for (i = 0; i < NUM_STATS; i++) {
         if (frontierMonNarcData.evs & MaskOfFlagNo(i)) {
-            frontierMon->evs[i] = ev;
+            frontierMon->evList[i] = ev;
         }
     }
-    frontierMon->ppUp = 0;
+    frontierMon->combinedPPUps = 0;
     frontierMon->language = gGameLanguage;
     u32 ability = GetMonBaseStat(frontierMon->species, BASE_ABILITY_2);
     if (ability != ABILITY_NONE) {
-        if (frontierMon->pid % 2) {
+        if (frontierMon->personality % 2) {
             frontierMon->ability = ability;
         } else {
             frontierMon->ability = GetMonBaseStat(frontierMon->species, BASE_ABILITY_1);
@@ -317,24 +317,24 @@ static u32 sub_0204B834(FrontierFieldSystem *frontierFsys, BattleTowerMon *front
     return pidGen;
 }
 
-u32 FrontierFieldSystem_0204BA04(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+u32 FrontierFieldSystem_0204BA04(BattleTower *frontierFsys, FrontierOpponent *frontierTrainer, u16 frontierTrainerIndex, u32 numPokemon, u16 *partySpecies, u16 *partyItems, BattleTowerPartnerData *allyData, enum HeapID heapID) {
     u16 *frontierTrainerData = sub_0204B7D0(frontierTrainer, frontierTrainerIndex, heapID);
-    u32 replaceItem = FrontierFieldSystem_0204BABC(frontierFsys, frontierTrainerData, frontierTrainerIndex, frontierTrainer->frontierMons, numPokemon, partySpecies, partyItems, allyData, heapID);
+    u32 replaceItem = FrontierFieldSystem_0204BABC(frontierFsys, frontierTrainerData, frontierTrainerIndex, frontierTrainer->pokemon, numPokemon, partySpecies, partyItems, allyData, heapID);
     Heap_Free(frontierTrainerData);
     return replaceItem;
 }
 
-void FrontierFieldSystem_GenerateAllyFrontierMons(FrontierFieldSystem *frontierFsys, BattleTowerTrainer *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+void FrontierFieldSystem_GenerateAllyFrontierMons(BattleTower *frontierFsys, FrontierOpponent *frontierTrainer, u16 frontierTrainerIndex, u32 replaceItem, BattleTowerPartnerData *allyData, enum HeapID heapID) {
     u8 iv;
     u16 *frontierTrainerData = sub_0204B7D0(frontierTrainer, frontierTrainerIndex, heapID);
     iv = GetFrontierTrainerIVs(frontierTrainerIndex);
     for (s32 i = 0; i < 2; i++) {
-        sub_0204B834(frontierFsys, &frontierTrainer->frontierMons[i], allyData->frontierMonIDs[i], allyData->otId, allyData->frontierMonPIDs[i], iv, i, replaceItem, heapID);
+        sub_0204B834(frontierFsys, &frontierTrainer->pokemon[i], allyData->monSetIDs[i], allyData->otID, allyData->personalities[i], iv, i, replaceItem, heapID);
     }
     Heap_Free(frontierTrainerData);
 }
 
-static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, BattleTowerMon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, FrontierMultiBattleAllyData *allyData, enum HeapID heapID) {
+static u32 FrontierFieldSystem_0204BABC(BattleTower *frontierFsys, u16 *frontierTrainerData, u16 frontierTrainerIndex, FrontierPokemon *frontierMon, u8 numPokemon, u16 *partySpecies, u16 *partyItems, BattleTowerPartnerData *allyData, enum HeapID heapID) {
     s32 i;
     u8 iv;
     u32 otId;
@@ -411,10 +411,10 @@ static u32 FrontierFieldSystem_0204BABC(FrontierFieldSystem *frontierFsys, u16 *
     if (allyData == NULL) {
         return replaceItem;
     }
-    allyData->otId = otId;
+    allyData->otID = otId;
     for (i = 0; i < 2; i++) {
-        allyData->frontierMonIDs[i] = frontierMonIDs[i];
-        allyData->frontierMonPIDs[i] = frontierMonPIDs[i];
+        allyData->monSetIDs[i] = frontierMonIDs[i];
+        allyData->personalities[i] = frontierMonPIDs[i];
     }
     return replaceItem;
 }

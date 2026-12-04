@@ -6,6 +6,8 @@
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_91_unk_struct_ov66_02230dbc.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "overlay_91_unk_struct_ov115_02260be4.h"
+#include "overlay_91_unk_struct_ov115_02260d78.h"
 
 struct PlayerProfile;
 struct UnkStruct_ov114_0225D678_t;
@@ -27,23 +29,7 @@ typedef struct {
 typedef struct UnkStruct_ov114_0225D678_t UnkStruct_ov114_0225D678;
 typedef struct UnkStruct_ov114_0225E854_t UnkStruct_ov114_0225E854;
 u32 ov90_0225886C(const UnkStruct_ov114_0225C76C *param0, u32 param1);
-typedef struct UnkStruct_ov115_02260BE4_t UnkStruct_ov115_02260BE4;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-} UnkStruct_ov115_02262DC4;
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov115_02262DC4 *unk_04;
-    const PlayerProfile *unk_08[4];
-    u32 unk_18[4];
-} UnkStruct_ov115_02262F50;
 void ov91_0225CD74(UnkStruct_ov115_02260BE4 *param0, const UnkStruct_ov115_02265AD0 *param1, u32 param2);
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
 struct UnkStruct_ov115_0226095C_t {
     UnkStruct_ov114_0225D678 *unk_00;
     UnkStruct_ov114_0225E854 *unk_04;
@@ -66,9 +52,6 @@ struct UnkStruct_ov115_0226095C_t {
 };
 void ov91_0225D2EC(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD0 *param1);
 void ov91_0225CD84(UnkStruct_ov115_02260BE4 *param0, u32 param1, u32 param2);
-typedef struct {
-    u32 unk_00[4];
-} UnkStruct_ov115_02265AD4;
 void ov91_0225D368(UnkStruct_ov115_02260D78 *param0, const UnkStruct_ov115_02265AD4 *param1);
 void ov91_0225D380(UnkStruct_ov115_02260D78 *param0, u32 param1);
 void ov91_0225D3B4(UnkStruct_ov115_02260D78 *param0, u32 param1, u32 param2);

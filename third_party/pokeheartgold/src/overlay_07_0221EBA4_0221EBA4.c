@@ -3,8 +3,8 @@
 #include "bg_window.h"
 #include "gf_gfx_loader.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 s32 ov07_0221FB04(BattleAnimSystem *system, u32 bg);
 

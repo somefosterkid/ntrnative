@@ -12,6 +12,7 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_battle_anim_common.h"
 #include "pokepic.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -79,7 +80,6 @@ typedef struct SpriteAnimFrame {
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 ManagedSpriteTemplate ov07_0221F9E8(BattleAnimSystem *system);
 

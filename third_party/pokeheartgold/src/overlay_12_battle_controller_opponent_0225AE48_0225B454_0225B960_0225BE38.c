@@ -47,9 +47,7 @@ typedef struct SpriteSystemContext SpriteSystemContext;
 
 typedef struct BattleMonOBJData BattleMonOBJData;
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 enum NarcID {
     NARC_INDEX_BATTLE__SKILL__WAZA_SEQ = 0,

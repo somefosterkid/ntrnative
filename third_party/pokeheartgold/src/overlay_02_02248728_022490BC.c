@@ -23,7 +23,6 @@
 #include "overlay_02_fly_landing.h"
 
 struct FlyResources;
-struct SpriteList;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,

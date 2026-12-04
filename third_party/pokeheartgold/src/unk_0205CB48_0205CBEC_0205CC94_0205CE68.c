@@ -5,7 +5,7 @@
 #include "filesystem.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct NARC;
 
@@ -194,7 +194,6 @@ enum MovementAction {
     MOVEMENT_ACTION_NONE = 255,
 };
 
-typedef struct MapObject MapObject;
 
 enum FaceDirection {
     FACE_NONE = -1,
@@ -232,7 +231,7 @@ typedef struct PlayerAvatar {
     int unk24;
     enum FaceDirection unk28;
     enum FaceDirection unk2C;
-    MapObject *mapObject;
+    LocalMapObject *mapObject;
     u32 unk34;
     PlayerData *playerSaveData;
     u32 unk3c;
@@ -242,13 +241,13 @@ int PlayerAvatar_GetPlayerMoveState(const PlayerAvatar *playerAvatar);
 
 void PlayerAvatar_SetPlayerMoveState(PlayerAvatar *playerAvatar, int param1);
 
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 
 void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
 
-enum MovementAction MapObject_GetMovementCommand(const MapObject *mapObj);
+enum MovementAction MapObject_GetMovementCommand(const LocalMapObject *mapObj);
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 
@@ -329,9 +328,9 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj);
+BOOL MapObject_AreBitsSetForMovementScriptInit(const LocalMapObject *mapObj);
 
-BOOL MapObject_IsMovementPaused(const MapObject *mapObj);
+BOOL MapObject_IsMovementPaused(const LocalMapObject *mapObj);
 
 u32 sub_0205D01C(PlayerAvatar *playerAvatar, int dir);
 
@@ -341,7 +340,7 @@ enum AvatarBikeState PlayerAvatar_UpdateBikeStateFourthGear(PlayerAvatar *player
 
 enum AvatarBikeState sub_0205D7AC(PlayerAvatar *playerAvatar, int dir);
 
-void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, MapObject *mapObj, enum MovementAction movementAction, int speed);
+void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, enum MovementAction movementAction, int speed);
 
 enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar *playerAvatar, int dir);
 
@@ -354,7 +353,7 @@ void PlayerAvatar_UpdateMovement(PlayerAvatar *playerAvatar);
 void PlayerAvatar_UpdateMovement(PlayerAvatar *playerAvatar) {
     int avatarMoveState = PlayerAvatar_GetMoveState(playerAvatar);
     int playerMoveState = PlayerAvatar_GetPlayerMoveState(playerAvatar);
-    const MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    const LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     PlayerAvatar_SetPlayerMoveState(playerAvatar, PLAYER_MOVE_STATE_NONE);
 

@@ -71,6 +71,129 @@ def split_params(s, base):
     return out
 
 
+def _cond(expr):
+    """Three-valued value of a preprocessor condition in the PC build (SDK_PORT defined): True / False / None
+    (not decidable: any other macro or operator). Only !, &&, ||, parentheses, 0 / 1, defined(X) are understood."""
+    toks = re.findall(r'defined|\w+|&&|\|\||!=|==|[()!<>=+\-*/&|]', expr)
+    pos = [0]
+
+    def peek():
+        return toks[pos[0]] if pos[0] < len(toks) else None
+
+    def take():
+        pos[0] += 1
+        return toks[pos[0] - 1]
+
+    def or3(a, b):
+        return True if (a is True or b is True) else (None if (a is None or b is None) else False)
+
+    def and3(a, b):
+        return False if (a is False or b is False) else (None if (a is None or b is None) else True)
+
+    def orx():
+        v = andx()
+        while peek() == '||':
+            take()
+            v = or3(v, andx())
+        return v
+
+    def andx():
+        v = unary()
+        while peek() == '&&':
+            take()
+            v = and3(v, unary())
+        return v
+
+    def unary():
+        t = peek()
+        if t == '!':
+            take()
+            v = unary()
+            return None if v is None else not v
+        if t == '(':
+            take()
+            v = orx()
+            if peek() != ')':
+                raise ValueError
+            take()
+            return v
+        if t == 'defined':
+            take()
+            par = peek() == '('
+            if par:
+                take()
+            name = take()
+            if par:
+                if peek() != ')':
+                    raise ValueError
+                take()
+            return True if name == 'SDK_PORT' else None
+        if t in ('0', '1'):
+            take()
+            return t == '1'
+        raise ValueError
+
+    try:
+        v = orx()
+        return v if pos[0] == len(toks) else None
+    except (ValueError, IndexError):
+        return None
+
+
+def pc_view(txt, stripped=None):
+    """txt with the lines of the branches that are off when SDK_PORT is defined (#ifndef SDK_PORT, #if !defined(SDK_PORT),
+    the #else of #ifdef SDK_PORT, nested too) blanked to spaces (offsets and line numbers kept): the source as the PC
+    build sees it, not the DS one. A branch that does not depend on SDK_PORT (or not decidably) stays. `stripped` is
+    txt without comments and strings (same offsets) when the caller has it."""
+    if '#' not in txt:
+        return txt
+    if stripped is None:
+        stripped = COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), txt)
+    lines = txt.split('\n')
+    slines = stripped.split('\n')
+    out = []
+    stack = []    # [parent_off, earlier branch taken (True/False/None), this branch off]
+    off = False
+    i = 0
+    while i < len(lines):
+        j = i
+        d = re.match(r'\s*#\s*(\w*)(.*)', slines[i])
+        if d:
+            rest = d.group(2)
+            while slines[j].rstrip().endswith(chr(92)) and j + 1 < len(slines):
+                j += 1
+                rest += ' ' + slines[j]
+            w = d.group(1)
+            if w in ('if', 'ifdef', 'ifndef'):
+                if w == 'if':
+                    s = _cond(rest)
+                else:
+                    s = True if rest.strip() == 'SDK_PORT' else None
+                    if w == 'ifndef' and s is not None:
+                        s = not s
+                stack.append([off, s, s is False])
+            elif w in ('elif', 'else') and stack:
+                fr = stack[-1]
+                s = _cond(rest) if w == 'elif' else True
+                if fr[1] is True:
+                    s = False
+                elif fr[1] is None and s is not False:
+                    s = None
+                elif fr[1] is False:
+                    pass
+                fr[1] = True if (fr[1] is True or s is True) else (None if (fr[1] is None or s is None) else False)
+                fr[2] = s is False
+            elif w == 'endif' and stack:
+                stack.pop()
+            off = bool(stack) and (stack[-1][0] or stack[-1][2])
+            out.extend(lines[i:j + 1])    # the directive lines stay
+            i = j + 1
+            continue
+        out.append(re.sub(r'\S', ' ', lines[i]) if off else lines[i])
+        i += 1
+    return '\n'.join(out)
+
+
 def scan(tree):
     files = sorted(glob.glob(tree + '/src/**/*.c', recursive=True) + glob.glob(tree + '/port/nonmatching/*.c') +
                    glob.glob(tree + '/include/**/*.h', recursive=True))
@@ -79,6 +202,7 @@ def scan(tree):
     for f in files:
         raw = open(f, encoding='latin-1').read()
         txt = COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), raw)
+        txt = pc_view(txt, txt)    # the PC build's source: DS-only branches (#ifndef SDK_PORT, ...) are not scanned
         for m in FUNC.finditer(txt):
             ret, name, ps, end = m.groups()
             r = ret.strip()
@@ -94,7 +218,7 @@ def scan(tree):
     return occ, ndefs
 
 
-def conflicts(occ, ndefs):
+def conflicts(occ, ndefs, tree=None):
     """[(name, slot, def_kind, [occurrences to rewrite])]: slots where the definition and a declaration disagree."""
     out = []
     for name, os_ in occ.items():
@@ -109,7 +233,18 @@ def conflicts(occ, ndefs):
             if 'ptr' in ks and 'int32' in ks:
                 rew = [o for o in os_ if len(o[3]) == len(d[3]) and o[3][i][0] == 'int32']
                 out.append((name, i, d[3][i][0], d, decls, rew))
+            elif tree and d[3][i][0] == 'other' and 'int32' in ks and WIDE.search(_seg(tree, d, i)):
+                # rp50 (a696ae3f4, lp2): the decomp's new header declaration of a function whose definition an earlier
+                # widening made uintptr_t / intptr_t (not a pointer by the casts' own count): the int header disagreed
+                # with it (`conflicting types` in ~9 files). The declarations take the definition's wide word.
+                rew = [o for o in os_ if len(o[3]) == len(d[3]) and o[3][i][0] == 'int32']
+                out.append((name, i, 'wide', d, decls, rew))
     return out
+
+
+def _seg(tree, o, i):
+    s, e = o[3][i][1:]
+    return open(os.path.join(tree, o[2]), encoding='latin-1').read()[s:e]
 
 WIDE = re.compile(r'\b(uintptr_t|intptr_t)\b')
 
@@ -164,6 +299,52 @@ def unwiden(tree, occ, ndefs):
     return sum(len(v) for v in edits.values())
 
 
+def follow(tree, occ, ndefs, files):
+    """Applies, to the FILES only (tree-relative paths: the ones a re-pin dropped from the generated patches because
+    their hunks moved), the widening the rest of the tree already carries: where an occurrence of a function's slot in
+    another file says uintptr_t / intptr_t and the one definition's slot is not a pointer, a 32-bit int in that slot in
+    a FILE becomes that type (rp48: Sprite_SetDrawFlag's local prototypes in three overlays; rp49: ov07_02231924's
+    `int battler`). The conflict scan cannot see these: the carried widening already took the pointer out of the tree,
+    so the slot has no conflict left and the dropped hunk was never made again (`conflicting types`, repin exit 3).
+    Returns the number of slots written."""
+    files = set(files)
+    edits, cache = defaultdict(dict), {}
+
+    def seg(o, i):
+        if o[2] not in cache:
+            cache[o[2]] = open(os.path.join(tree, o[2]), encoding='latin-1').read()
+        s, e = o[3][i][1:]
+        return cache[o[2]][s:e]
+
+    for name, os_ in occ.items():
+        if ndefs[name] != 1 or not any(o[2] in files for o in os_):
+            continue
+        d = next(o for o in os_ if o[0])
+        if d[1]:
+            os_ = [o for o in os_ if o[2] == d[2]]
+        same = [o for o in os_ if len(o[3]) == len(d[3])]
+        for i in range(len(d[3])):
+            if any(o[3][i][0] == 'ptr' for o in same):
+                continue
+            wide = [m.group(1) for o in same if o[3][i][0] == 'other' for m in [WIDE.search(seg(o, i))] if m]
+            if not wide:
+                continue
+            for o in same:
+                if o[2] in files and o[3][i][0] == 'int32':
+                    edits[o[2]][o[3][i][1:]] = 'intptr_t' if 'intptr_t' in wide and 'uintptr_t' not in wide else 'uintptr_t'
+    n = 0
+    for f, spans in edits.items():
+        p = os.path.join(tree, f)
+        raw = open(p, encoding='latin-1').read()
+        for (s, e), w in sorted(spans.items(), reverse=True):
+            new = INT32.sub(w, raw[s:e], count=1)
+            if new != raw[s:e]:
+                raw = raw[:s] + new + raw[e:]
+                n += 1
+        open(p, 'w', encoding='latin-1').write(raw)
+    return n
+
+
 # ---- extern data: a global that one file declares `extern s32 X;` and another `extern T *X;` (hg9) ----
 EXTERN = re.compile(r'^extern\s+((?:const\s+|volatile\s+)*[A-Za-z_][\w ]*?)\s*(\*+)?\s*(?:const\s+)?([A-Za-z_]\w*)\s*;',
                     re.M)
@@ -176,7 +357,7 @@ def externs(tree):
     files = sorted(glob.glob(tree + '/src/**/*.c', recursive=True) + glob.glob(tree + '/include/**/*.h', recursive=True))
     occ = defaultdict(list)
     for f in files:
-        raw = open(f, encoding='latin-1').read()
+        raw = pc_view(open(f, encoding='latin-1').read())
         for m in EXTERN.finditer(raw):
             k = 'ptr' if m.group(2) else kind(m.group(1))
             occ[m.group(3)].append((k, os.path.relpath(f, tree), m.start(1), m.end(1)))
@@ -317,6 +498,11 @@ def main():
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--chains', metavar='BUILDDIR', help="after --write: widen the int locals the values are stored in "
                     "(-Wshorten-64-to-32 with BUILDDIR's compile_commands.json, e.g. build/port/linux-hgss)")
+    ap.add_argument('--follow', metavar='LIST', help="with --write: LIST is a file of tree-relative paths (the files a "
+                    "re-pin dropped from the generated patches): their int slots follow the widening the tree carries")
+    ap.add_argument('--rederived', metavar='LIST', help="with --write --chains: LIST is a file of tree-relative paths "
+                    "(the files the previous wideprotos patch touched, which a re-pin no longer carries): the --chains "
+                    "pass compiles them too, so their widened locals are found again")
     ap.add_argument('--stale', action='store_true', help="only list the widenings a re-pin carried over that upstream's "
                     "own fix has made wrong (--write puts them back first)")
     ap.add_argument('--externs', action='store_true', help="only the extern data pass (--write runs it too): an "
@@ -339,7 +525,7 @@ def main():
             occ, ndefs = scan(a.tree)
     if a.stale:
         return
-    cs = conflicts(occ, ndefs)
+    cs = conflicts(occ, ndefs, a.tree)
     print('slots in conflict: %d (def pointer, a decl int: %d; def int, a decl pointer: %d; return slots %d), functions %d'
           % (len(cs), sum(c[2] == 'ptr' for c in cs), sum(c[2] == 'int32' for c in cs), sum(c[1] == 0 for c in cs),
              len({c[0] for c in cs})))
@@ -372,6 +558,14 @@ def main():
                 n += 1
         open(p, 'w', encoding='latin-1').write(raw)
     print('rewrote %d slots in %d files' % (n, len(edits)))
+    if a.follow:
+        fl = [x.strip() for x in open(a.follow) if x.strip() and os.path.exists(os.path.join(a.tree, x.strip()))]
+        occ, ndefs = scan(a.tree)
+        print('follow: %d slots in the %d dropped files take the carried widening' % (follow(a.tree, occ, ndefs, fl),
+                                                                                       len(fl)))
+        edits.update({f: {} for f in fl})
+    if a.rederived:
+        edits.update({x.strip(): {} for x in open(a.rederived) if x.strip() and os.path.exists(os.path.join(a.tree, x.strip()))})
     write_externs(a.tree)
     if a.chains:
         print('chains: %d locals widened' % chains(a.tree, a.chains, only=set(edits)))

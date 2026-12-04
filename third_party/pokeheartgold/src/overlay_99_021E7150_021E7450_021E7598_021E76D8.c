@@ -1,8 +1,10 @@
 #include "global.h"
 #include "overlay_99_pokeathlon_medals.h"
+#include "sprite.h"
+#include "overlay_98_sprite_ctx.h"
 struct PokeathlonMedals;
 
-void ov98_0221E7E8(void *, u32 *, u32, u32, u32);
+void ov98_0221E7E8(ManagedSprite *, u32 *, u32, u32, u32);
 
 u32 ov99_021E71E4(void *, u32);
 
@@ -27,6 +29,6 @@ void ov99_021E76D8(void *param_1, u32 param_2) {
     if (param_2 == 0x147) {
         uStack_1c[1] = ov99_021E723C(param_1);
     }
-    ov98_0221E7E8(*((void **)&((PokeathlonMedals *)param_1)->sprites[3]), uStack_1c, 0, 0, *((u32 *)&((PokeathlonMedals *)param_1)->heapId));
+    ov98_0221E7E8(((PokeathlonMedals *)param_1)->sprites[3], uStack_1c, 0, 0, *((u32 *)&((PokeathlonMedals *)param_1)->heapId));
     return;
 }

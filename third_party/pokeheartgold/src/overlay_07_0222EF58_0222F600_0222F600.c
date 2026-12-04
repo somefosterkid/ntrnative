@@ -1,14 +1,11 @@
 #include "global.h"
 
 #include "sprite_system.h"
+#include "overlay_07.h"
+#include "overlay_07_memento_context.h"
 #include "overlay_07_battle_anim_funcs.h"
 
 u16 ov07_0221C470(BattleAnimSystem *system);
-
-typedef struct AlphaFadeContext {
-    XYTransformContext lerp;
-    int done;
-} AlphaFadeContext;
 
 void ov07_02222268(XYTransformContext *ctx, s16 sx, s16 ex, s16 sy, s16 ey, u16 steps);
 
@@ -18,29 +15,6 @@ void ov07_02222590(XYTransformContext *ctx, s16 sx, s16 ex, s16 sy, s16 ey, s16 
 
 void ov07_02222644(XYTransformContext *ctx, f32 *px, f32 *py);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
-
-typedef struct MementoContext {
-    BattleAnimSystem *battleAnimSys;
-    SpriteManager *pokemonSpriteManager;
-    int state;
-    int delay;
-    int attackerHeight;
-    int attackerY;
-    ManagedSprite *attackerSprite;
-    ManagedSprite *defenderSprite;
-    ManagedSprite *attackerPartnerSprite;
-    ManagedSprite *defenderPartnerSprite;
-    XYTransformContext scale;
-    XYTransformContext scaleX;
-    XYTransformContext defenderPos;
-    int spriteState;
-    int spriteDelay;
-    AlphaFadeContext alpha;
-    PaletteData *paletteData;
-    BOOL attackerFlipped;
-    BOOL defenderFlipped;
-} MementoContext;
 
 enum MementoState {
     MEMENTO_STATE_INIT = 0,

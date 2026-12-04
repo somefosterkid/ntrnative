@@ -441,7 +441,7 @@ void ov92_0226156C(UnkStruct_ov116_02262A8C *param0);
 
 void ov92_02261B18(UnkStruct_ov116_02262A8C *param0);
 
-BOOL sub_02037030(int cmd, const void *data, int size);
+BOOL sub_02037030(int cmd, void *data, int size);
 
 BOOL ov92_0225D868(int param0);
 

@@ -26,6 +26,8 @@
 #include "union_room_manager.h"
 #include "screen_fade.h"
 #include "field/terrain_collision_manager.h"
+#include "map_object.h"
+#include "overlay_80_battle_tower.h"
 
 struct BattleRegulation;
 
@@ -688,13 +690,8 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -730,7 +727,7 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-void MapObject_SetVisible(LocalMapObject *mapObj, int hidden);
+
 
 void BeginNormalPaletteFade(enum FadeMode mode, enum FadeType typeMain, enum FadeType typeSub, u16 color, int steps, int framesPerStep, enum HeapID heapID);
 

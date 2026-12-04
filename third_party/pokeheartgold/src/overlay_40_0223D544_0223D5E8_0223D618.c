@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 #include "save_layout.h"
 
 #include "sprite_system.h"
@@ -31,7 +32,6 @@ struct FontOAM;
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
-
 
 struct NARC;
 
@@ -625,7 +625,6 @@ typedef struct {
     u8 padding[5];
 } UnkStruct_ov62_022349A8_sub1;
 
-
 typedef struct PokemonSpriteManager PokemonSpriteManager;
 
 typedef struct StringTemplate StringTemplate;
@@ -896,8 +895,6 @@ void ov40_0223D618(UnkStruct_0208C06C *param0) {
 
 struct Background;
 
-struct G2dRenderer;
-
 struct MessageBank;
 
 struct MessageBankEntry;
@@ -926,15 +923,7 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourceList;
 
@@ -1098,7 +1087,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;

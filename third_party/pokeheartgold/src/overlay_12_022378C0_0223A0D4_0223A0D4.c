@@ -30,7 +30,7 @@ void ov12_02238A68(BattleSystem *, FieldBattleDTO *);
 
 FS_EXTERN_OVERLAY(OVY_5);
 
-s32 ov12_0223A0D4(OverlayManager *man) {
+BOOL ov12_0223A0D4(OverlayManager *man) {
     BattleSystem *battleSystem;
     u32 v0;
     u32 v1;
@@ -84,7 +84,7 @@ s32 ov12_0223A0D4(OverlayManager *man) {
     return 1;
 }
 
-s32 ov12_0223A218(OverlayManager *man) {
+BOOL ov12_0223A218(OverlayManager *man) {
     s32 i;
     BattleSystem *battleSystem;
     String *name;

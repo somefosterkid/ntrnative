@@ -73,8 +73,8 @@ void sub_020161A8(NNSG2dPaletteData *paletteData, NNSGfdPlttKey vramKey, NNSG2dI
 
 SoftwareSpritePalette *sub_02015F1C(const SoftwareSpritePaletteTemplate *template);
 
-s32 sub_02016050(u32 *);
-void sub_02015F4C(u32 *arg0);
+void sub_02016050(SoftwareSpritePalette *palette);
+void sub_02015F4C(SoftwareSpritePalette *palette);
 
 SoftwareSpritePalette *sub_02015F1C(const SoftwareSpritePaletteTemplate *template) {
     SoftwareSpritePalette *palette = sub_02016144(template->softSpriteMan);
@@ -87,7 +87,7 @@ SoftwareSpritePalette *sub_02015F1C(const SoftwareSpritePaletteTemplate *templat
     return palette;
 }
 
-void sub_02015F4C(u32 *arg0) {
-    NNS_GfdDefaultFuncFreePlttVram(*arg0);
-    sub_02016050(arg0);
+void sub_02015F4C(SoftwareSpritePalette *palette) {
+    NNS_GfdDefaultFuncFreePlttVram(palette->vramKey);
+    sub_02016050(palette);
 }

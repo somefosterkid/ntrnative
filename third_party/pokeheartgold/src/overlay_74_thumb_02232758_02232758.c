@@ -1,4 +1,10 @@
 #include "global.h"
+#include "touchscreen.h"
+#include "system.h"
+#include "sys_task.h"
+#include "unk_0200A090.h"
+#include "yes_no_prompt.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "filesystem_files_def.h"
 #include "constants/heap.h"
@@ -13,8 +19,6 @@
 #include "overlay_74_gbamigrator.h"
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct GBABoxPokemon;
 
@@ -32,14 +36,6 @@ struct Options;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -52,210 +48,9 @@ struct Window;
 
 struct YesNoPrompt;
 
-enum GbaPokemonAttribute {
-    GBA_MON_DATA_PERSONALITY,
-    GBA_MON_DATA_OT_ID,
-    GBA_MON_DATA_NICKNAME,
-    GBA_MON_DATA_LANGUAGE,
-    GBA_MON_DATA_SANITY_IS_BAD_EGG,
-    GBA_MON_DATA_SANITY_HAS_SPECIES,
-    GBA_MON_DATA_SANITY_IS_EGG,
-    GBA_MON_DATA_OT_NAME,
-    GBA_MON_DATA_MARKINGS,
-    GBA_MON_DATA_CHECKSUM,
-    GBA_MON_DATA_ENCRYPT_SEPARATOR,
-    GBA_MON_DATA_SPECIES,
-    GBA_MON_DATA_HELD_ITEM,
-    GBA_MON_DATA_MOVE1,
-    GBA_MON_DATA_MOVE2,
-    GBA_MON_DATA_MOVE3,
-    GBA_MON_DATA_MOVE4,
-    GBA_MON_DATA_PP1,
-    GBA_MON_DATA_PP2,
-    GBA_MON_DATA_PP3,
-    GBA_MON_DATA_PP4,
-    GBA_MON_DATA_PP_BONUSES,
-    GBA_MON_DATA_COOL,
-    GBA_MON_DATA_BEAUTY,
-    GBA_MON_DATA_CUTE,
-    GBA_MON_DATA_EXP,
-    GBA_MON_DATA_HP_EV,
-    GBA_MON_DATA_ATK_EV,
-    GBA_MON_DATA_DEF_EV,
-    GBA_MON_DATA_SPEED_EV,
-    GBA_MON_DATA_SPATK_EV,
-    GBA_MON_DATA_SPDEF_EV,
-    GBA_MON_DATA_FRIENDSHIP,
-    GBA_MON_DATA_SMART,
-    GBA_MON_DATA_POKERUS,
-    GBA_MON_DATA_MET_LOCATION,
-    GBA_MON_DATA_MET_LEVEL,
-    GBA_MON_DATA_MET_GAME,
-    GBA_MON_DATA_POKEBALL,
-    GBA_MON_DATA_HP_IV,
-    GBA_MON_DATA_ATK_IV,
-    GBA_MON_DATA_DEF_IV,
-    GBA_MON_DATA_SPEED_IV,
-    GBA_MON_DATA_SPATK_IV,
-    GBA_MON_DATA_SPDEF_IV,
-    GBA_MON_DATA_IS_EGG,
-    GBA_MON_DATA_ABILITY_NUM,
-    GBA_MON_DATA_TOUGH,
-    GBA_MON_DATA_SHEEN,
-    GBA_MON_DATA_OT_GENDER,
-    GBA_MON_DATA_COOL_RIBBON,
-    GBA_MON_DATA_BEAUTY_RIBBON,
-    GBA_MON_DATA_CUTE_RIBBON,
-    GBA_MON_DATA_SMART_RIBBON,
-    GBA_MON_DATA_TOUGH_RIBBON,
-    GBA_MON_DATA_STATUS,
-    GBA_MON_DATA_LEVEL,
-    GBA_MON_DATA_HP,
-    GBA_MON_DATA_MAX_HP,
-    GBA_MON_DATA_ATK,
-    GBA_MON_DATA_DEF,
-    GBA_MON_DATA_SPEED,
-    GBA_MON_DATA_SPATK,
-    GBA_MON_DATA_SPDEF,
-    GBA_MON_DATA_MAIL,
-    GBA_MON_DATA_SPECIES_OR_EGG,
-    GBA_MON_DATA_IVS,
-    GBA_MON_DATA_CHAMPION_RIBBON,
-    GBA_MON_DATA_WINNING_RIBBON,
-    GBA_MON_DATA_VICTORY_RIBBON,
-    GBA_MON_DATA_ARTIST_RIBBON,
-    GBA_MON_DATA_EFFORT_RIBBON,
-    GBA_MON_DATA_MARINE_RIBBON,
-    GBA_MON_DATA_LAND_RIBBON,
-    GBA_MON_DATA_SKY_RIBBON,
-    GBA_MON_DATA_COUNTRY_RIBBON,
-    GBA_MON_DATA_NATIONAL_RIBBON,
-    GBA_MON_DATA_EARTH_RIBBON,
-    GBA_MON_DATA_WORLD_RIBBON,
-    GBA_MON_DATA_UNUSED_RIBBONS,
-    GBA_MON_DATA_MODERN_FATEFUL_ENCOUNTER,
-    GBA_MON_DATA_KNOWN_MOVES,
-    GBA_MON_DATA_RIBBON_COUNT,
-    GBA_MON_DATA_RIBBONS,
-    GBA_MON_DATA_ATK2,
-    GBA_MON_DATA_DEF2,
-    GBA_MON_DATA_SPEED2,
-    GBA_MON_DATA_SPATK2,
-    GBA_MON_DATA_SPDEF2,
-};
-
 typedef u16 charcode_t;
 
 BOOL ConvertRSStringToDPStringInternational(const u8 *src, charcode_t *dst, u32 length, u32 language);
-
-typedef struct GBAPokemonSubstruct0 {
-    u16 species;
-    u16 heldItem;
-    u32 experience;
-    u8 ppBonuses;
-    u8 friendship;
-    u16 padding;
-} GBAPokemonSubstruct0;
-
-typedef struct GBAPokemonSubstruct1 {
-    u16 moves[4];
-    u8 pp[4];
-} GBAPokemonSubstruct1;
-
-typedef struct GBAPokemonSubstruct2 {
-    u8 hpEV;
-    u8 attackEV;
-    u8 defenseEV;
-    u8 speedEV;
-    u8 spAttackEV;
-    u8 spDefenseEV;
-    u8 cool;
-    u8 beauty;
-    u8 cute;
-    u8 smart;
-    u8 tough;
-    u8 sheen;
-} GBAPokemonSubstruct2;
-
-typedef struct GBAPokemonSubstruct3 {
-    u32 pokerus : 8;
-    u32 metLocation : 8;
-    u32 metLevel : 7;
-    u32 metGame : 4;
-    u32 pokeball : 4;
-    u32 otGender : 1;
-    u32 hpIV : 5;
-    u32 attackIV : 5;
-    u32 defenseIV : 5;
-    u32 speedIV : 5;
-    u32 spAttackIV : 5;
-    u32 spDefenseIV : 5;
-    u32 isEgg : 1;
-    u32 abilityNum : 1;
-    u32 coolRibbon : 3;
-    u32 beautyRibbon : 3;
-    u32 cuteRibbon : 3;
-    u32 smartRibbon : 3;
-    u32 toughRibbon : 3;
-    u32 championRibbon : 1;
-    u32 winningRibbon : 1;
-    u32 victoryRibbon : 1;
-    u32 artistRibbon : 1;
-    u32 effortRibbon : 1;
-    u32 marineRibbon : 1;
-    u32 landRibbon : 1;
-    u32 skyRibbon : 1;
-    u32 countryRibbon : 1;
-    u32 nationalRibbon : 1;
-    u32 earthRibbon : 1;
-    u32 worldRibbon : 1;
-    u32 unusedRibbons : 4;
-
-    u32 modernFatefulEncounter : 1;
-} GBAPokemonSubstruct3;
-
-union GBAPokemonSubstruct {
-    GBAPokemonSubstruct0 type0;
-    GBAPokemonSubstruct1 type1;
-    GBAPokemonSubstruct2 type2;
-    GBAPokemonSubstruct3 type3;
-    u16 raw[(((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) > ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3))) ? ((sizeof(GBAPokemonSubstruct0)) > (sizeof(GBAPokemonSubstruct1)) ? (sizeof(GBAPokemonSubstruct0)) : (sizeof(GBAPokemonSubstruct1))) : ((sizeof(GBAPokemonSubstruct2)) > (sizeof(GBAPokemonSubstruct3)) ? (sizeof(GBAPokemonSubstruct2)) : (sizeof(GBAPokemonSubstruct3)))) / sizeof(u16)];
-};
-
-typedef struct GBABoxPokemon {
-    u32 personality;
-    u32 otId;
-    u8 nickname[10];
-    u8 language;
-    u8 isBadEgg : 1;
-    u8 hasSpecies : 1;
-    u8 isEgg : 1;
-    u8 unused : 5;
-    u8 otName[7];
-    u8 markings;
-    u16 checksum;
-    u16 unknown;
-    union {
-        u32 raw[12];
-        union GBAPokemonSubstruct substructs[4];
-    } secure;
-} GBABoxPokemon;
-
-typedef struct {
-    u8 currentBox;
-    GBABoxPokemon boxes[14][(5 * 6)];
-    u8 boxNames[14][8 + 1];
-    u8 boxWallpapers[14];
-} GBAPokemonStorage;
-
-typedef struct {
-    u32 unk_00[1024];
-    u8 saveBlock2[(3968 + 128) * 1];
-    u8 saveBlock1[(3968 + 128) * 4];
-    GBAPokemonStorage pokemonStorage;
-} GBASaveSlot;
-
-u32 AGB_GetBoxMonData(GBABoxPokemon *gbaBoxMon, int field, u8 *data);
 
 int TranslateAgbSpecies(int species);
 
@@ -281,64 +76,6 @@ u16 UpConvertItemId_Gen3to4(u16 gbaID);
 void GetItemNameIntoString(String *dst, u16 item, enum HeapID heapID);
 
 BOOL PlayCry(u16 species, u8 form);
-
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
-
-typedef struct YesNoPrompt YesNoPrompt;
-
-typedef struct {
-    Window *unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    int unk_1C;
-    int unk_20;
-    int bgLayer;
-    int unk_28;
-    TextColor unk_2C;
-    TextColor unk_30;
-    int messageEntryID;
-    charcode_t *unk_38;
-    String *unk_3C;
-    MessageFormat *unk_40;
-    int unk_44;
-    int unk_48;
-} UnkStruct_ov97_02233DAC;
-
-typedef struct {
-    Sprite *monIconSprite;
-    Sprite *heldItemSprite;
-    int unk_08;
-} UnkStruct_ov97_02234A2C_sub1;
-
-typedef struct {
-    Sprite *selectionSprite;
-    int boxPosition;
-    int boxId;
-} SelectedMonData;
-
-typedef struct {
-    int unk_00;
-    int unk_04;
-    void *unk_08;
-} UnkStruct_ov97_02233B8C;
 
 void ov74_02231A1C(GBAMigrator *migrator, UnkStruct_ov97_02233DAC *param1, int param2);
 

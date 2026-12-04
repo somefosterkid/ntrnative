@@ -15,6 +15,7 @@
 #include "save_frontier.h"
 #include "constants/battle.h"
 #include "overlay_80_battle_hall.h"
+#include "player_avatar.h"
 
 struct Bag;
 
@@ -1336,7 +1337,6 @@ typedef struct CaptureAttempt {
 
 
 
-extern void sub_02030B1C(BattleHallSave *save, BOOL didSave);
 
 void sub_02030B30(BattleHallSave *save, u8 field, u8 index, u8 unused, void *value);
 
@@ -1352,7 +1352,7 @@ enum BattleFrontierStatsIndex sub_0205C0F4(u8 challengeType);
 
 enum BattleFrontierStatsIndex sub_0205C11C(u8 challengeType);
 
-int sub_0205C268(u32 statIndex);
+
 
 FrontierSave *Save_Frontier_GetStatic(SaveData *saveData);
 
@@ -1364,6 +1364,7 @@ u16 sub_0203126C(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex
 
 extern void ov80_02231930(SaveData *saveData, u8 challengeType, u8 type, u8 value);
 
+extern void sub_02030B1C(BattleHallSave *save, BOOL didSave);
 void ov80_0223157C(BattleHall *battleHall, u8 saveType);
 
 void ov80_0223157C(BattleHall *battleHall, u8 saveType) {

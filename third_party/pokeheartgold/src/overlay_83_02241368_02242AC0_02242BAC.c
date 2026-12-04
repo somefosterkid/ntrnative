@@ -17,7 +17,7 @@ void ov83_02242BAC(BattleCastleSelfApp *arg0) {
     v1 = &ov83_02247D6C;
     v0 = 0;
     do {
-        ListMenuItems_AppendFromMsgData(arg0->listMenuItems, ((MsgData *)arg0->msgLoader), *(s32 *)v1, *(s32 *)((u8 *)v1 + 4));
+        ListMenuItems_AppendFromMsgData(arg0->listMenuItems, ((MsgData *)arg0->msgLoader), v1[0], v1[1]);
         v0 += 1;
         v1 += 2;
     } while (v0 < 3U);

@@ -13,9 +13,9 @@ s32 ov05_0221BA00(void *);
 
 FS_EXTERN_OVERLAY(OVY_5);
 
-s32 ov12_0223A3F0(OverlayManager *man);
+BOOL ov12_0223A3F0(OverlayManager *man);
 
-s32 ov12_0223A3F0(OverlayManager *man) {
+BOOL ov12_0223A3F0(OverlayManager *man) {
     BattleSetup *setup;
     TrainerIntroData *intro;
     u8 netID;

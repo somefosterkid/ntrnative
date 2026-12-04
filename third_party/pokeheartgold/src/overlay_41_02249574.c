@@ -2,6 +2,7 @@
 struct UnkStruct_ov22_02258EE4;
 #include "gf_gfx_loader.h"
 #include "pokepic.h"
+#include "overlay_41.h"
 #include "overlay_41_unk_struct_ov22_02258ee4.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 
@@ -31,40 +32,7 @@ void ov41_022495A4(void **arg0, s32 arg1, s32 arg2);
 void *ov41_022463DC(void *, void *, s32);
 void ov41_022495C8(void *arg0, void *arg1);
 
-struct NetHandle;
-typedef struct NetHandle NetHandle;
-typedef struct {
-    u8 serverMac[6];
-    u8 mac[6];
-    u8 netId;
-    u8 valid;
-    u8 unkE;
-    u8 unkF;
-} NetNegotiation;
-struct NetHandle {
-    void *data;
-    u32 dataSize;
-    NetNegotiation *negotiations[9];
-    struct {
-        u8 netId;
-        u8 pending;
-    } replies[8];
-    u8 unk3C[2];
-
-    u16 negotiationsSent;
-    u16 serverNegotiationsSent;
-    u8 unk42[2];
-    u16 timingRecv;
-    u16 timingSend;
-    u8 unk48;
-    u8 timingSendPending;
-    u8 state;
-    u8 unk4B[3];
-    u8 infoPending;
-    u8 unk4F;
-};
-void ov41_02249604(void *netId, void *size, const void *data, void *work, NetHandle *handle, int mode);
-void ov41_022495F0(void *netId, void *size, const void *data, void *work, NetHandle *handle);
+void ov41_02249604(void *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, enum HeapID param4, BOOL param5);
 
 void ov41_02249574(UnkStruct_ov22_02258EE4 *arg0) {
     s32 v0;
@@ -99,6 +67,6 @@ void ov41_022495C8(void *arg0, void *arg1) {
     UnscanPokepic(*((u8 **)new_var), (enum NarcId)(*((u16 *)arg1)));
 }
 
-void ov41_022495F0(void *netId, void *size, const void *data, void *work, NetHandle *handle) {
-    ov41_02249604(netId, size, data, work, handle, 0);
+void ov41_022495F0(void *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, enum HeapID heapID) {
+    ov41_02249604(param0, param1, param2, param3, heapID, 0);
 }

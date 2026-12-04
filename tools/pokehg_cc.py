@@ -21,9 +21,28 @@ ROOT = G4.ROOT
 HG = os.path.join(ROOT, 'build/pokeheartgold')   # tools/pokehg_gen.py's WORK
 
 
+def _superseded(stem, lsf_text, cache={}):
+    """(rp53 12-02) True when main.lsf.in's C already defines the function a port/nonmatching file is named after: the decomp's
+    7878d14fa typed ov67_021E6A40 in src/overlay_67_021E6A40.c and left port/nonmatching/ov67_021E6A40.c in the tree, a second
+    definition (multiple definition at the link). The src file wins; the nonmatching copy is not compiled or linked."""
+    if cache.get('hg') != HG:
+        fs = [os.path.join(HG, f) for f in re.findall(r'Object\s+(\S+\.c)\b', lsf_text)]
+        cache['hg'], cache['text'] = HG, '\n'.join(open(f, errors='replace').read() for f in fs if os.path.exists(f))
+    return re.search(r'^[A-Za-z_][\w \t\*]*\b%s[ \t]*\([^;{}]*\)[ \t\n]*\{' % re.escape(stem), cache['text'], re.M) is not None
+
+
 def nonmatching():
-    """port/nonmatching's .c files: the C the port uses for the functions still in asm/ (port/meson.build links them)."""
-    return sorted(glob.glob(os.path.join(HG, 'port/nonmatching/*.c')))
+    """port/nonmatching's .c files: the C the port uses for the functions still in asm/ (port/meson.build links them),
+    without the ones main.lsf.in's C defines itself (_superseded)."""
+    p = os.path.join(HG, 'main.lsf.in')
+    lsf = open(p).read() if os.path.exists(p) else ''   # no lsf (a test tree): nothing is superseded
+    out = []
+    for f in sorted(glob.glob(os.path.join(HG, 'port/nonmatching/*.c'))):
+        stem = os.path.basename(f)[:-2]
+        if re.match(r'ov\d+_[0-9A-F]{8}$', stem) and _superseded(stem, lsf):
+            continue
+        out.append(f)
+    return out
 
 
 def asmdata():

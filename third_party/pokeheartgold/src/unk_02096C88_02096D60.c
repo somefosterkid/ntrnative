@@ -3,6 +3,7 @@
 
 #include "error_handling.h"
 #include "unk_02096C88.h"
+#include "unk_struct_0209_bdf8.h"
 #include "constants/heap.h"
 #include "options.h"
 #include "save.h"
@@ -51,9 +52,9 @@ void sub_02096D80(int param0, int param1, void *param2, void *param3) {
     memcpy(v0, param2, (236 * 6 + 4 * 2));
 }
 
-void sub_02096DA8(s32 param_1, u32 param_2, u8 *param_3, void *param_4) {
+void sub_02096DA8(s32 param_1, u32 param_2, u8 *param_3, UnkStruct_0209BDF8 *param_4) {
     if (param_1 == 0) {
-        *(u32 *)((u8 *)param_4 + 0x28) = (u32)*param_3;
+        param_4->unk_28 = (u32)*param_3;
     }
     return;
 }

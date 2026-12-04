@@ -18,9 +18,9 @@
 struct ColoredArrow;
 struct ListMenu;
 struct Menu;
-struct MessageLoader;
+struct MsgData;
 struct StringList;
-struct StringTemplate;
+struct MessageFormat;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -619,8 +619,8 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct StringTemplate StringTemplate;
-void MessageFormat_Delete(StringTemplate *template);
+struct MessageFormat;
+void MessageFormat_Delete(struct MessageFormat *template);
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {
     location->mapId = mapHeaderID;
@@ -629,8 +629,8 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct MessageLoader MessageLoader;
-void DestroyMsgData(MessageLoader *loader);
+struct MsgData;
+void DestroyMsgData(struct MsgData *loader);
 typedef struct ColoredArrow ColoredArrow;
 typedef struct StringList StringList;
 typedef struct ListMenu ListMenu;
@@ -686,8 +686,8 @@ typedef struct {
     Window unk_20;
     FieldSystem *fieldSystem;
     SaveData *saveData;
-    StringTemplate *unk_38;
-    MessageLoader *unk_3C;
+    struct MessageFormat *unk_38;
+    struct MsgData *unk_3C;
     int unk_40;
     int unk_44;
     int unk_48;

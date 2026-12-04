@@ -8,8 +8,6 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_41_unk_struct_ov22_0225ab54.h"
 
-struct SpriteResourceCollection;
-
 typedef struct {
     u32 unk_00;
     u8 unk_04;
@@ -45,9 +43,9 @@ typedef struct {
 
 void ov41_0224AD84(Window *param0);
 
-void ov41_0224B084(SpriteResource **param0, SpriteResourceCollection **param1);
+void ov41_0224B084(SpriteResource **param0, GF_2DGfxResMan **param1);
 
-void ov41_0224B21C(UnkStruct_ov22_0225AB54 *param0, SpriteResourceCollection **param1);
+void ov41_0224B21C(UnkStruct_ov22_0225AB54 *param0, GF_2DGfxResMan **param1);
 
 void ov41_0224B270(UnkStruct_ov22_0225AB54 *);
 s32 ov41_0224B298(void *);
@@ -55,7 +53,7 @@ s32 ov41_0224B310(void *arg0);
 s32 ov41_0224B450(void *);
 void ov41_0224B250(UnkStruct_ov22_0225AB54 *arg0);
 
-void ov41_0224B21C(UnkStruct_ov22_0225AB54 *param0, SpriteResourceCollection **param1) {
+void ov41_0224B21C(UnkStruct_ov22_0225AB54 *param0, GF_2DGfxResMan **param1) {
     if (param0->unk_24) {
         SysTask_Destroy(param0->unk_24);
     }

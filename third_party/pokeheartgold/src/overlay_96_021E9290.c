@@ -75,8 +75,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -90,7 +88,6 @@ struct LandDataManager;
 struct MapHeaderData;
 
 struct MapLoadMode;
-
 
 struct MapObjectManager;
 
@@ -113,10 +110,6 @@ struct GF_2DGfxRawResMan;
 struct ResourceHeap;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -913,7 +906,6 @@ enum MovementAction {
     MOVEMENT_ACTION_NONE = 255,
 };
 
-
 typedef void (*UnkFuncPtr_020EDF0C)(LocalMapObject *);
 
 typedef void (*UnkFuncPtr_020EDF0C_1)(LocalMapObject *);
@@ -966,8 +958,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -1032,10 +1022,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
-
 
 int ov96_021E92AC(const Ov96SpriteResEntry *entry);
 

@@ -5,7 +5,7 @@
 #include "screen_fade.h"
 #include "overlay_81_battle_factory_app.h"
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 s32 ov81_0224093C(void *, void *, s32, s32, u8);
 

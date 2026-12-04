@@ -17,9 +17,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -630,19 +628,19 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 u8 GetMetatileBehavior(const FieldSystem *fieldSystem, const int tileX, const int tileZ);
 
-u16 sub_0205F504(const MapObject *mapObj);
+u16 sub_0205F504(const LocalMapObject *mapObj);
 
-FieldSystem *MapObject_GetFieldSystem(const MapObject *mapObj);
+FieldSystem *MapObject_GetFieldSystem(const LocalMapObject *mapObj);
 
-int sub_0205F8D0(const MapObject *mapObj);
+BOOL sub_0205F8D0(const LocalMapObject *mapObj);
 
 extern BOOL (*const _020FD4CC[4])(u8);
 
 extern BOOL (*const _020FD4BC[4])(u8);
 
-int sub_02060DEC(const MapObject *mapObj, int x, int z, int dir);
+int sub_02060DEC(const LocalMapObject *mapObj, int x, int z, int dir);
 
-int sub_02060DEC(const MapObject *mapObj, int x, int z, int dir) {
+int sub_02060DEC(const LocalMapObject *mapObj, int x, int z, int dir) {
     if (sub_0205F8D0(mapObj) == FALSE) {
         FieldSystem *fieldSystem = MapObject_GetFieldSystem(mapObj);
         u8 v1 = sub_0205F504(mapObj);

@@ -28,17 +28,17 @@ void sub_02032058(SaveApricornBox *saveApricornBox, u32 steps) {
     s32 v0;
     u32 v1;
 
-    if ((((u32)(*(u16 *)((u8 *)saveApricornBox + 0xA) << 0x10) >> 0x1F) != 0) || (*(u8 *)((u8 *)saveApricornBox + 9) != 0)) {
-        v1 = steps - *(s32 *)((u8 *)saveApricornBox + 0x18);
+    if (saveApricornBox->mixing != 0 || saveApricornBox->juiceServings != 0) {
+        v1 = steps - saveApricornBox->juiceAgingSteps;
         if (v1 >= 0x64U) {
             sub_02032340(saveApricornBox, (u8)(v1 / 100U));
-            *(s32 *)((u8 *)saveApricornBox + 0x18) = (s32)(steps - (v1 % 100U));
+            saveApricornBox->juiceAgingSteps = steps - (v1 % 100U);
         }
-        if (((u32)(*(u16 *)((u8 *)saveApricornBox + 0xA) << 0x10) >> 0x1F) != 0) {
-            v0 = (0x3FFFFFFF & (steps - *(s32 *)((u8 *)saveApricornBox + 0x14))) | (*(s32 *)((u8 *)saveApricornBox + 0x1C) & 0xC0000000);
-            *(s32 *)((u8 *)saveApricornBox + 0x1C) = v0;
+        if (saveApricornBox->mixing != 0) {
+            v0 = (0x3FFFFFFF & (steps - saveApricornBox->mixStartSteps)) | (saveApricornBox->mixWord & 0xC0000000);
+            saveApricornBox->mixWord = v0;
             if ((u32)((u32)(v0 * 4) >> 2) >= 0x64U) {
-                if (*(u8 *)((u8 *)saveApricornBox + 9) != 0) {
+                if (saveApricornBox->juiceServings != 0) {
                     sub_02031BEC(saveApricornBox, 3);
                 } else {
                     sub_02031BEC(saveApricornBox, 2);

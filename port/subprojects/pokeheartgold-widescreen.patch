@@ -1,0 +1,78 @@
+Widescreen (docs/widescreen.md): the battle's background is BG3 of engine A (a 512 x 256 tilemap showing 256 columns); the port's
+PortWideHG_BattleBg tells the renderer to continue its edge columns into the wide sides while the battle's BGs are up (made in
+ov12_022387AC and the catch / nickname re-init ov12_02237D00, freed in ov12_02238A30 and ov12_02237CC4).
+
+--- a/src/battle/battle_022378C0.c
++++ b/src/battle/battle_022378C0.c
+@@ -168,6 +168,8 @@
+     return FALSE;
+ }
+ 
++void PortWideHG_BattleBg(int on); // port/game/wide_hg.c: Widescreen's side columns of the battle background
++
+ void ov12_02237B0C(BattleSystem *battleSystem) {
+     BattleInput_Free(battleSystem->battleInput);
+     BgConfig_CleanupBattleMenuBackgrounds(battleSystem->bgConfig);
+@@ -242,5 +244,6 @@
+     FreeBgTilemapBuffer(battleSystem->bgConfig, GF_BG_LYR_MAIN_1);
+     FreeBgTilemapBuffer(battleSystem->bgConfig, GF_BG_LYR_MAIN_2);
+     FreeBgTilemapBuffer(battleSystem->bgConfig, GF_BG_LYR_MAIN_3);
++    PortWideHG_BattleBg(0);
+     BattleSystem_SetHpBarDisabled(battleSystem);
+ }
+--- a/src/overlay_12_022378C0_02237D00.c
++++ b/src/overlay_12_022378C0_02237D00.c
+@@ -1416,6 +1416,8 @@
+ 
+ void ov12_02237D00(BattleSystem *battleSys);
+ 
++void PortWideHG_BattleBg(int on); // port/game/wide_hg.c: Widescreen's side columns of the battle background
++
+ void ov12_02237D00(BattleSystem *battleSys) {
+     battleSys->unk240F_0 = 1;
+ 
+@@ -1470,6 +1472,7 @@
+     BgClearTilemapBufferAndCommit(battleSys->bgConfig, GF_BG_LYR_MAIN_2);
+     InitBgFromTemplate(battleSys->bgConfig, GF_BG_LYR_MAIN_3, &bgTemplates[2], 0);
+     BgClearTilemapBufferAndCommit(battleSys->bgConfig, GF_BG_LYR_MAIN_3);
++    PortWideHG_BattleBg(1); // bw-port: widescreen continues the background past the DS's edge columns
+ 
+     G2_SetBG0Priority(1);
+     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, 1);
+--- a/src/overlay_12_022378C0_0223843C_022387AC.c
++++ b/src/overlay_12_022378C0_0223843C_022387AC.c
+@@ -4383,6 +4383,8 @@
+ 
+ void ov12_022387AC(BattleSystem *battleSys, BgConfig *bgConfig);
+ 
++void PortWideHG_BattleBg(int on); // port/game/wide_hg.c: Widescreen's side columns of the battle background
++
+ u32 sub_0200E640(int frame);
+ 
+ extern const GXBanks ov12_0226C0A8;
+@@ -4424,6 +4426,7 @@
+     BgClearTilemapBufferAndCommit(bgConfig, BG_LAYER_MAIN_2);
+     InitBgFromTemplate(bgConfig, BG_LAYER_MAIN_3, &bgTemplates.a[2], 0);
+     BgClearTilemapBufferAndCommit(bgConfig, BG_LAYER_MAIN_3);
++    PortWideHG_BattleBg(1); // bw-port: widescreen continues the background past the DS's edge columns
+ 
+     G2_SetBG0Priority(1);
+     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, 1);
+--- a/src/overlay_12_022378C0_02238A30.c
++++ b/src/overlay_12_022378C0_02238A30.c
+@@ -7,12 +7,15 @@
+ #include "gf_gfx_planes.h"
+ #include "battle/battle.h"
+ 
++void PortWideHG_BattleBg(int on); // port/game/wide_hg.c: Widescreen's side columns of the battle background
++
+ void ov12_02238A30(BgConfig *bgConfig) {
+     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG0, 0);
+     GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG1, 0);
+     FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_1);
+     FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_2);
+     FreeBgTilemapBuffer(bgConfig, GF_BG_LYR_MAIN_3);
++    PortWideHG_BattleBg(0);
+ 
+     BgConfig_CleanupBattleMenuBackgrounds(bgConfig);
+ }

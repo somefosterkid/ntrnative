@@ -3,29 +3,17 @@
 #include "save_vars_flags.h"
 #include "sys_flags.h"
 #include "field_system.h"
-
-extern u16 sSpawnMaps;
+#include "unk_0203BA5C.h"
 
 void FlypointFlagAction(FieldSystem *arg0, s32 arg1);
 
 void FlypointFlagAction(FieldSystem *arg0, s32 arg1) {
-    u16 *var_r2;
-    u16 *var_r3;
-    u32 var_r4;
-    var_r2 = &sSpawnMaps;
-    var_r4 = 0;
-    var_r3 = &sSpawnMaps;
-loop_1:
-    if ((arg1 == (*((u16 *)(((u8 *)var_r2) + 6)))) && ((((u32)((*var_r3) << 0x16)) >> 0x1F) != 0)) {
-        Save_VarsFlags_FlypointFlagAction(Save_VarsFlags_Get(arg0->saveData), 1U, (u32)((u8)(*((&sSpawnMaps) + var_r4 * 9))));
-        return;
-    }
+    u32 i;
 
-    var_r4 += 1;
-    var_r2 += 9;
-    var_r3 += 9;
-    if (var_r4 >= 0x1EU) {
-        return;
+    for (i = 0; i < SPAWN_MAPS_COUNT; i++) {
+        if (arg1 == sSpawnMaps[i].flyPointMapNo && sSpawnMaps[i].isFlyPoint) {
+            Save_VarsFlags_FlypointFlagAction(Save_VarsFlags_Get(arg0->saveData), 1U, sSpawnMaps[i].flagIdx);
+            return;
+        }
     }
-    goto loop_1;
 }

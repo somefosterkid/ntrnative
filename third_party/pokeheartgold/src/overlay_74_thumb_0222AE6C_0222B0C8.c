@@ -29,7 +29,7 @@ struct SpriteList;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct SpriteResourcesHeader;
 
@@ -141,13 +141,13 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     GfGfxResType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
 typedef struct SysTaskManager SysTaskManager;
 

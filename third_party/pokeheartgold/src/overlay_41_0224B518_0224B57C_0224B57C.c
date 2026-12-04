@@ -34,12 +34,6 @@ struct SoftwareSpriteManager;
 
 struct SoftwareSpritePalette;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
-
-
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
@@ -257,19 +251,7 @@ typedef struct SpriteAnimFrame {
 
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
-
-
-
-
-
-
-
-
-
 void ov41_022499DC(UnkStruct_ov22_02259484 *param0);
-
-
-
 
 void ov41_0224B754(UnkStruct_ov22_0225B1BC *param0);
 

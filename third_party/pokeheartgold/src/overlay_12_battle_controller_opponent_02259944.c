@@ -21,7 +21,7 @@
 #include "battle/battle.h"
 #include "overlay_07_particle_effect.h"
 
-struct BallRotation;
+struct UnkBallData;
 struct BattleSystem;
 struct OpponentData;
 struct Pokepic;

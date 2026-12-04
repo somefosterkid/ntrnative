@@ -7,6 +7,7 @@
 #include "overlay_01_022031C0.h"
 #include "player_avatar.h"
 #include "sys_task.h"
+#include "unk_struct_02069_ca8.h"
 
 
 enum MapHeaderID {
@@ -795,9 +796,9 @@ s32 sub_02065DF4(LocalMapObject *, void *);
 
 s32 sub_020664D8(LocalMapObject *);
 
-s32 sub_02065A4C(LocalMapObject *arg0, void *arg1);
+s32 sub_02065A4C(LocalMapObject *arg0, UnkStruct_02069CA8 *arg1);
 
-s32 sub_02065A4C(LocalMapObject *arg0, void *arg1) {
+s32 sub_02065A4C(LocalMapObject *arg0, UnkStruct_02069CA8 *arg1) {
     FieldSystem *temp_r4;
     u32 temp_r1;
     temp_r4 = MapObject_GetFieldSystem(arg0);
@@ -811,8 +812,8 @@ s32 sub_02065A4C(LocalMapObject *arg0, void *arg1) {
         sub_02065D58(arg0, arg1);
         if ((temp_r4->followMon.unk8 == MapObject_GetXCoord(arg0)) && (temp_r4->followMon.unkC == MapObject_GetZCoord(arg0))) {
             temp_r4->followMon.unk1C = 0;
-            *((s8 *)arg1) = 3;
-            if ((sub_02069E14(arg0) != 0) && ((((u32)((*((u16 *)(((u8 *)arg1) + 0xA))) << 0x1F)) >> 0x1F) == 0)) {
+            arg1->unk_00 = 3;
+            if ((sub_02069E14(arg0) != 0) && ((((u32)(arg1->unk_0A << 0x1F)) >> 0x1F) == 0)) {
                 if (sub_02069EAC(arg0) != 0) {
                     ov01_0220329C(arg0, 0);
                     sub_02069E84(arg0, 0U);
@@ -821,7 +822,7 @@ s32 sub_02065A4C(LocalMapObject *arg0, void *arg1) {
                 }
                 sub_020664D8(arg0);
             }
-            if (sub_020623C8(sub_02065D78((LocalMapObject *)arg0)) != 0) {
+            if (sub_020623C8(sub_02065D78(arg0)) != 0) {
                 sub_02069E28(arg0, (u32)((u8)PlayerAvatar_GetFacingDirection(FieldSystem_GetPlayerAvatar(temp_r4))));
             }
             return 1;

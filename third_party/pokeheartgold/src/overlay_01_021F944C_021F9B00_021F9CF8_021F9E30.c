@@ -4,13 +4,11 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
 
 struct TextureResourceManager;
 
 struct UnkStruct_ov5_021ED0A4_t;
 
-typedef struct MapObject MapObject;
 
 typedef struct TextureResourceManager TextureResourceManager;
 
@@ -18,7 +16,7 @@ void GF3dGfxRawResMan_FreeObjById(GF_3DGfxRawResMan *texMgr, int id);
 
 
 
-int ov01_021F9FCC(const MapObjectManager *param0, int param1, const MapObject *param2);
+int ov01_021F9FCC(const MapObjectManager *param0, int param1, const LocalMapObject *param2);
 
 
 

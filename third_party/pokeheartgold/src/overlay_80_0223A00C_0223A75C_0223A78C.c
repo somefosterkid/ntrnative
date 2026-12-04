@@ -32,9 +32,9 @@ void ov80_0223A8C4(LinearInterpolationTaskFX32 *task, fx32 startValue, fx32 endV
 
 extern const ManagedSpriteTemplate ov80_0223DB64;
 
-void ov80_0223A78C(FrontierBrainEncounterEffect *encEffect, FrontierBrainVsSpriteAnimation *vsSpriteAnimation, fx32 x, fx32 y, u32 heapID);
+void ov80_0223A78C(FrontierBrainEncounterEffect *encEffect, FrontierBrainVsSpriteAnimation *vsSpriteAnimation, fx32 x, fx32 y, enum HeapID heapID);
 
-void ov80_0223A78C(FrontierBrainEncounterEffect *encEffect, FrontierBrainVsSpriteAnimation *vsSpriteAnimation, fx32 x, fx32 y, u32 heapID) {
+void ov80_0223A78C(FrontierBrainEncounterEffect *encEffect, FrontierBrainVsSpriteAnimation *vsSpriteAnimation, fx32 x, fx32 y, enum HeapID heapID) {
     ManagedSpriteTemplate vsTemplate = ov80_0223DB64;
 
     vsTemplate.x = x >> FX32_SHIFT;

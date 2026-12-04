@@ -8,7 +8,6 @@
 #include "sys_task.h"
 #include "overlay_01_021FC4C4.h"
 
-struct MapObject;
 
 struct ResourceHeap;
 
@@ -18,7 +17,6 @@ struct UnkStruct_ov5_021ED0A4_t;
 
 struct UnkStruct_ov5_021ED110;
 
-typedef struct MapObject MapObject;
 
 
 void ov01_021FC588(ResourceHeap *resHeap, u32 id);
@@ -31,7 +29,7 @@ typedef struct TextureResourceManager TextureResourceManager;
 
 
 
-int ov01_021FA094(const MapObjectManager *param0, int param1, const MapObject *param2);
+int ov01_021FA094(const MapObjectManager *param0, int param1, const LocalMapObject *param2);
 
 
 

@@ -1290,14 +1290,14 @@ UnkStruct_ov44_0223197C *sub_020396FC(SaveData *saveData, u32 arg1) {
     return _021D4150->unk0;
 }
 
-void sub_0203976C(SaveData *saveData, s32 arg1) {
+void sub_0203976C(SaveData *saveData, const struct WiFiPlazaProfile *profile) {
     Save_PlayerData_GetProfile(saveData);
     if (!sub_02037474()) {
         sub_0201A728(1);
         Heap_CreateAtEnd(HEAP_ID_3, HEAP_ID_15, 28800);
         sub_02037C98(saveData, 33);
         _021D4150->unk0 = NULL;
-        _021D4150->unk60 = arg1;
+        _021D4150->unk60 = profile;
         _021D4150->unk64 = 0;
         _021D4150->unk4F = 0;
         _021D4150->unk28 = saveData;
@@ -1676,7 +1676,7 @@ void sub_02039E9C(void) {
     _021D4150->unk4E = 34;
 }
 
-void sub_02039EAC(s32 *arg0) {
+void sub_02039EAC(u32 *arg0) {
     *arg0 = 0;
 }
 

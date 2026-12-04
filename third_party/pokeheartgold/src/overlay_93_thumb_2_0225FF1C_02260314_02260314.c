@@ -35,7 +35,7 @@
 
 struct OverlayManager;
 
-struct FontOAM;
+struct TextOBJ;
 
 struct UnkStruct_02012744_t;
 

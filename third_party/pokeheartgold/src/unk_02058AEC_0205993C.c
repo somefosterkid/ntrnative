@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
@@ -10,6 +12,7 @@
 
 #include "bag_cursor.h"
 #include "camera.h"
+#include "location_def.h"
 #include "map_matrix.h"
 #include "options.h"
 #include "overlay_manager.h"
@@ -28,7 +31,6 @@ struct BattleRegulation;
 struct BattleTower;
 struct BgConfig;
 struct ChatotCry;
-struct ColoredArrow;
 struct FieldEffectManager;
 struct FieldProcessManager;
 struct FieldTask;
@@ -45,14 +47,11 @@ struct MapPropAnimationManager;
 struct MapPropManager;
 struct MapPropOneShotAnimationManager;
 struct Menu;
-struct MessageLoader;
 struct PartyMenu;
 struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct StringList;
 struct StringTemplate;
 struct SysTaskManager;
@@ -721,52 +720,6 @@ struct SysTaskManager {
     SysTask *currentTask;
     SysTask *nextTask;
 };
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 typedef struct TrainerInfo TrainerInfo;
 typedef struct TextPrinterTemplate TextPrinterTemplate;
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
@@ -778,11 +731,11 @@ enum Font {
 
     FONT_MAX,
 };
+struct ListMenuCursor;
+struct MsgData;
+void ListMenuUpdateCursorObj(struct ListMenuCursor *cursor, Window *window, u32 x, u32 y);
+void ReadMsgDataIntoString(struct MsgData *msgData, s32 strno, String *dest);
 u8 AddTextPrinterParameterized(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextPrinterCallback callback);
-typedef struct ColoredArrow ColoredArrow;
-void ListMenuUpdateCursorObj(const ColoredArrow *arrow, Window *window, u32 xOffset, u32 yOffset);
-typedef struct MessageLoader MessageLoader;
-void ReadMsgDataIntoString(const MessageLoader *loader, u32 entryID, String *string);
 typedef struct StringList StringList;
 typedef struct Menu Menu;
 typedef struct StringTemplate StringTemplate;
@@ -804,22 +757,14 @@ typedef struct PalPad {
     u8 associatedTrainerLanguages[16];
     u8 associatedTrainerGenders[16];
 } PalPad;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
@@ -915,7 +860,7 @@ struct TradeRoom {
     int unk_16C;
     int unk_170;
     StringTemplate *bgConfig;
-    MessageLoader *strTemplate;
+    struct MsgData *strTemplate;
     String *strTemplate2;
     String *unread_180;
     String *msgLoader;
@@ -924,7 +869,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -980,7 +925,7 @@ struct TradeRoom {
     int registrationTargetNetId;
     int friendToDeleteSlot;
     ListMenu *palPadStrTemplate;
-    struct MessageLoader *palPadMsgLoader;
+    struct MsgData *palPadMsgLoader;
     struct StringList *friendListChoices;
     struct ListMenu *friendListMenu;
     Window friendListWindow;
@@ -1047,7 +992,7 @@ typedef struct {
     Window unk_14;
     FieldSystem *fieldSystem;
     StringTemplate *unk_28;
-    MessageLoader *unk_2C;
+    struct MsgData *unk_2C;
     int unk_30;
     int unk_34;
     int unk_38;
@@ -1061,7 +1006,7 @@ typedef struct {
     Window unk_54;
     Window unk_64;
     TrainerInfo *unk_74;
-    ColoredArrow *unk_78;
+    struct ListMenuCursor *unk_78;
     Window *unk_7C;
     u8 unk_80;
     s8 unk_81;

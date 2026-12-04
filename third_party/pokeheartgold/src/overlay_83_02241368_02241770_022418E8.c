@@ -21,11 +21,15 @@ void ov83_02240C6C(void *, u32);
 
 void ov83_02241354(void *);
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov83_022415F4(struct BattleCastleSelfApp *, u8, s32);
+#else
 void ov83_022415F4(struct BattleCastleSelfApp *, u32, s32);
+#endif
 
 void ov83_022416A0(void *, u32, u16);
 
-void ov83_02241770(void *param_1, Window *param_2);
+void ov83_02241770(BattleCastleSelfApp *param_1, Window *param_2);
 
 void ov83_02241A60(BattleCastleSelfApp *, u32);
 
@@ -86,7 +90,7 @@ void ov83_022418E8(BattleCastleSelfApp *param_1, u32 param_2, s32 param_3) {
         ov83_02240C6C(param_1, 5);
         ov80_02237FA4(param_1->frontier, param_1->challengeType, unaff_r6);
     }
-    ov83_02241770((u8 *)param_1, param_1->windows);
+    ov83_02241770(param_1, param_1->windows);
     ov83_02241730(param_1);
     ov83_02241B18(param_1);
     ov83_0224042C(param_1);

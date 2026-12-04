@@ -5,8 +5,8 @@
 #include "unk_02014DA0.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_generic_emitter.h"
+#include "overlay_07.h"
 
-void ov07_022207D0(SPLEmitter *emitter, int behaviorMode, int targetMode);
 
 void ov07_02220854(SPLEmitter *emitter);
 void ov07_02220860(SPLEmitter *emitter);

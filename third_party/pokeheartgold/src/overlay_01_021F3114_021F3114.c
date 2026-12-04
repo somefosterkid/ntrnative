@@ -17,8 +17,6 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -625,15 +623,15 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
-u16 sub_0205F504(const MapObject *mapObj);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+u16 sub_0205F504(const LocalMapObject *mapObj);
 void ov01_021F3170(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2);
 
-int ov01_021F3114(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2);
+BOOL ov01_021F3114(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2);
 
-int ov01_021F3114(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2)
+BOOL ov01_021F3114(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2)
 {
-    MapObject *v0 = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *v0 = PlayerAvatar_GetMapObject(playerAvatar);
     u8 v1 = sub_0205F504(v0);
     int v2;
 

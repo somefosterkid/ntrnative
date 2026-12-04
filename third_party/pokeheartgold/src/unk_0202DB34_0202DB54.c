@@ -2,8 +2,6 @@
 #include "seal_case.h"
 #include "pokemon_types_def.h"
 
-u16 sub_0202DB54(void *arg0);
-
 typedef u16 charcode_t;
 typedef union MailIconData {
     struct {
@@ -19,17 +17,17 @@ typedef struct GlobalTrade {
     u32 depositTradeDatestamp;
     u32 searchTradeDatestamp;
 } GlobalTrade;
+u16 sub_0202DB54(GlobalTrade *globalTrade);
+void sub_0202DB5C(GlobalTrade *globalTrade, s16 listed);
 void sub_0202DB64(GlobalTrade *globalTrade, Pokemon *mon);
 void sub_0202DB70(GlobalTrade *globalTrade, Pokemon *mon, int unused);
 
-u16 sub_0202DB54(void *arg0) {
-    return *(u16 *)((u8 *)arg0 + 0xEC);
+u16 sub_0202DB54(GlobalTrade *globalTrade) {
+    return globalTrade->pokemonListed;
 }
 
-void sub_0202DB5C(void *arg0, s16 arg1);
-
-void sub_0202DB5C(void *arg0, s16 arg1) {
-    *(s16 *)((u8 *)arg0 + 0xEC) = arg1;
+void sub_0202DB5C(GlobalTrade *globalTrade, s16 listed) {
+    globalTrade->pokemonListed = listed;
 }
 
 void sub_0202DB64(GlobalTrade *globalTrade, Pokemon *mon) {

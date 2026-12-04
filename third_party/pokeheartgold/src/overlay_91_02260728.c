@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
 #include "field/overlay_01_021FB878.h"
@@ -22,8 +24,6 @@ void ov91_02260728(void *arg0, void *arg1, s32 arg2, s32 arg3);
 struct TextOBJ;
 struct G3DPipelineBuffers;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct UnkStruct_02012744_t;
 struct UnkStruct_02012B20_t;
@@ -174,7 +174,7 @@ typedef struct {
     G3DPipelineBuffers *unk_18;
     SpriteList *unk_1C;
     G2dRenderer unk_20;
-    SpriteResourceCollection *unk_1AC[4];
+    GF_2DGfxResMan *unk_1AC[4];
     SpriteResourcesHeader unk_1BC;
     SpriteResource *unk_1E0[4];
     UnkStruct_02012744 *unk_1F0;

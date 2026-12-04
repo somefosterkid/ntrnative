@@ -12,6 +12,8 @@ typedef struct UnkStruct_ov70_02260BB8_t UnkStruct_ov70_02260BB8;
 typedef struct UnkStruct_ov70_02260E8C_t UnkStruct_ov70_02260E8C;
 typedef struct UnkStruct_ov70_022610B8_t UnkStruct_ov70_022610B8;
 
+void ov49_0225D214(UnkStruct_ov70_02260BB8 *param0, UnkStruct_ov70_022610B8 *param1, u8 param2, int param3);
+
 typedef struct UnkStruct_ov70_022615A4 {
     Field3dModel unk_00[2];
     Field3DModelAnimation unk_20[5];

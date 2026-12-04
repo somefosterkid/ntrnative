@@ -141,11 +141,11 @@ Handover-ID: none (port-only)
          switch (boxPos) {
          case 1:
 +            // asm data (overlay_74_thumb.s): HeartGold's table, SoulSilver's is the same + 1 for each non-zero entry
-             migrator->unk_490.messageEntryID = ov74_0223C968[migrator->gbaVersion];
-+            if (!GAME_IS_HEARTGOLD && migrator->unk_490.messageEntryID != 0) {
-+                migrator->unk_490.messageEntryID++;
+             migrator->unk_42C.messageEntryID = ov74_0223C968[migrator->gbaVersion];
++            if (!GAME_IS_HEARTGOLD && migrator->unk_42C.messageEntryID != 0) {
++                migrator->unk_42C.messageEntryID++;
 +            }
-             ov74_02231A1C(migrator, &migrator->unk_490, 0);
+             ov74_02231A1C(migrator, &migrator->unk_42C, 0);
              YesNoPrompt_Reset(migrator->yesNoTouchMenu);
              migrator->unk_E8F0.unk_00 = 0;
 @@ -1432,11 +1432,7 @@
@@ -153,13 +153,13 @@ Handover-ID: none (port-only)
  
              if (v2 == 11) {
 -#ifdef HEARTGOLD
--                migrator->unk_490.messageEntryID = 29;
+-                migrator->unk_42C.messageEntryID = 29;
 -#else
--                migrator->unk_490.messageEntryID = 30;
+-                migrator->unk_42C.messageEntryID = 30;
 -#endif
-+                migrator->unk_490.messageEntryID = GAME_IS_HEARTGOLD ? 29 : 30;
++                migrator->unk_42C.messageEntryID = GAME_IS_HEARTGOLD ? 29 : 30;
              } else {
-                 migrator->unk_490.messageEntryID = 36;
+                 migrator->unk_42C.messageEntryID = 36;
              }
 --- a/src/naming_screen.c
 +++ b/src/naming_screen.c

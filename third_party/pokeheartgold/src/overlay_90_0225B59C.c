@@ -9,6 +9,7 @@
 #include "unk_02009D48.h"
 #include "unk_0200A090.h"
 #include "overlay_90_unk_struct_ov114_0225cdb4.h"
+#include "overlay_90_unk_struct_ov114_0225cfcc.h"
 #include "overlay_90_unk_struct_ov114_0225f578.h"
 #include "overlay_90_unk_struct_ov114_02260284.h"
 #include "overlay_90_unk_struct_ov114_0225cef0.h"
@@ -16,24 +17,24 @@
 void *ov90_02258E54(void *, NARC *, s32, s32, s32, s32, s32, s32, enum HeapID);
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-Sprite *ov90_02258EB4(void *, s32, s32, s32, u16, enum HeapID);
+Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *, SpriteList *, s32, s32, u16, enum HeapID);
 #else
-Sprite *ov90_02258EB4(void *, s32, s16, s32, s32, enum HeapID);
+Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *, SpriteList *, s16, s32, s32, enum HeapID);
 #endif
 
-void ov90_0225B59C(void *arg0, BgConfig **arg1, s32 *arg2, void *arg3, NARC *arg4, enum HeapID arg5);
+void ov90_0225B59C(void *arg0, BgConfig **arg1, UnkStruct_ov114_0225CFCC *arg2, void *arg3, NARC *arg4, enum HeapID arg5);
 
 void ov90_0225B690(UnkStruct_ov114_0225F578 *param0);
 
 void ov90_02258DB0(NNSG2dScreenData *param0, u32 param1, s32);
 BOOL ov90_0225B6C4(UnkStruct_ov114_0225F578 *param0, UnkStruct_ov114_0225CEF0 *param1, s32 arg2);
 
-void ov90_0225B59C(void *arg0, BgConfig **arg1, s32 *arg2, void *arg3, NARC *narc, enum HeapID heapID) {
+void ov90_0225B59C(void *arg0, BgConfig **arg1, UnkStruct_ov114_0225CFCC *arg2, void *arg3, NARC *narc, enum HeapID heapID) {
     s32 v3;
     s32 v2;
     s32 v1;
     s32 seq;
-    s32 *v0;
+    UnkStruct_ov114_0225CFCC *v0;
     Sprite *sprite;
     s32 v7;
     s32 v4;
@@ -55,7 +56,7 @@ void ov90_0225B59C(void *arg0, BgConfig **arg1, s32 *arg2, void *arg3, NARC *nar
         v3 = (s32)(s16)v2;
 loop_2:
         v5 = arg0 + ((v7 + v1) * 4);
-        sprite = ov90_02258EB4(*(void **)((u8 *)arg0 + 0x44), *v0, v6, v3, 0, heapID);
+        sprite = ov90_02258EB4(*(void **)((u8 *)arg0 + 0x44), v0->unk_00, v6, v3, 0, heapID);
         *(Sprite **)((u8 *)v5 + 8) = sprite;
         Sprite_SetDrawFlag(sprite, 0);
         Sprite_SetAnimCtrlSeq(*(Sprite **)((u8 *)v5 + 8), seq);

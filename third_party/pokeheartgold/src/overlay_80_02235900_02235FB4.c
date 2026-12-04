@@ -25,7 +25,7 @@ typedef struct Menu Menu;
 BOOL FrtCmd_182(FrontierScriptContext *ctx);
 
 BOOL FrtCmd_182(FrontierScriptContext *ctx) {
-    FrontierFieldSystem *frontierFsys = Frontier_GetData(ctx->frontierSystem->frontier);
+    BattleTower *frontierFsys = Frontier_GetData(ctx->frontierSystem->frontier);
     FrontierFieldSystem_Free(frontierFsys);
 
     return 0;

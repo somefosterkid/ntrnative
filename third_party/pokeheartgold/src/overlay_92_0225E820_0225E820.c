@@ -36,41 +36,29 @@ void ov92_0225E820(UnkStruct_ov116_02262A8C *param0);
 
 void ov92_0225E820(UnkStruct_ov116_02262A8C *param0) {
     ManagedSpriteTemplate spC;
-    s32 sp8;
-    ManagedSpriteTemplate *var_r7;
-    SpriteSystem *var_r6;
-    SpriteManager *var_r4;
-    s32 temp_r0_2;
-    UnkStruct_ov116_02262A8C *var_r5;
-    UnkStruct_ov116_022649E4 *temp_r0;
+    int i;
+    ManagedSpriteTemplate *template = &spC;
+    SpriteSystem *spriteSystem = param0->unk_14->unk_08;
+    SpriteManager *spriteManager = param0->unk_14->unk_0C;
 
-    var_r5 = param0;
-    temp_r0 = var_r5->unk_14;
-    var_r7 = &spC;
-    var_r6 = temp_r0->unk_08;
-    var_r4 = temp_r0->unk_0C;
-    sp8 = 0;
-    do {
-        ov92_0225DDD8(var_r7, 0, 0, 1, 4, 0x232A);
+    for (i = 0; i < 2; i++) {
+        ov92_0225DDD8(template, 0, 0, 1, 4, 0x232A);
         spC.bgPriority = 2;
         spC.drawPriority = 0x14;
-        var_r5->unk_D0[0] = SpriteSystem_NewSprite(var_r6, var_r4, var_r7);
-        ManagedSprite_SetAnim(var_r5->unk_D0[0], 0);
-        ManagedSprite_TickFrame(var_r5->unk_D0[0]);
-        ManagedSprite_SetPaletteOverrideOffset(var_r5->unk_D0[0], 4U);
-        ManagedSprite_SetOamMode(var_r5->unk_D0[0], GX_OAM_MODE_XLU);
-        ManagedSprite_SetDrawFlag(var_r5->unk_D0[0], 0);
-        ov92_0225DDD8(var_r7, 0, 0, 2, 0, 0x2328);
+        param0->unk_D0[i] = SpriteSystem_NewSprite(spriteSystem, spriteManager, template);
+        ManagedSprite_SetAnim(param0->unk_D0[i], 0);
+        ManagedSprite_TickFrame(param0->unk_D0[i]);
+        ManagedSprite_SetPaletteOverrideOffset(param0->unk_D0[i], 4U);
+        ManagedSprite_SetOamMode(param0->unk_D0[i], GX_OAM_MODE_XLU);
+        ManagedSprite_SetDrawFlag(param0->unk_D0[i], 0);
+        ov92_0225DDD8(template, 0, 0, 2, 0, 0x2328);
         spC.bgPriority = 2;
         spC.drawPriority = 0x14;
-        var_r5->unk_C8[0] = SpriteSystem_NewSprite(var_r6, var_r4, var_r7);
-        ManagedSprite_SetAnim(var_r5->unk_C8[0], 6);
-        ManagedSprite_TickFrame(var_r5->unk_C8[0]);
-        ManagedSprite_SetPaletteOverrideOffset(var_r5->unk_C8[0], 0U);
-        ManagedSprite_SetOamMode(var_r5->unk_C8[0], GX_OAM_MODE_XLU);
-        ManagedSprite_SetDrawFlag(var_r5->unk_C8[0], 0);
-        var_r5 = (void *)((u8 *)var_r5 + (4));
-        temp_r0_2 = sp8 + 1;
-        sp8 = temp_r0_2;
-    } while (temp_r0_2 < 2);
+        param0->unk_C8[i] = SpriteSystem_NewSprite(spriteSystem, spriteManager, template);
+        ManagedSprite_SetAnim(param0->unk_C8[i], 6);
+        ManagedSprite_TickFrame(param0->unk_C8[i]);
+        ManagedSprite_SetPaletteOverrideOffset(param0->unk_C8[i], 0U);
+        ManagedSprite_SetOamMode(param0->unk_C8[i], GX_OAM_MODE_XLU);
+        ManagedSprite_SetDrawFlag(param0->unk_C8[i], 0);
+    }
 }

@@ -15,9 +15,9 @@ s32 ov104_021E5BEC(void *);
 
 s32 ov104_021E5CC8(void *);
 
-s32 ov104_021E5900(OverlayManager *man, s32 *state);
+BOOL ov104_021E5900(OverlayManager *man, s32 *state);
 
-s32 ov104_021E5900(OverlayManager *man, s32 *state) {
+BOOL ov104_021E5900(OverlayManager *man, s32 *state) {
     s32 var_r4;
     void *temp_r0;
     Ov104AppArgs *args;

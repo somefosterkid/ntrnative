@@ -94,7 +94,7 @@ struct UnkStruct_ov63_0222BB38_t;
 
 struct UnkStruct_ov63_0222BEC0_t;
 
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 
 struct WiFiHistory;
 
@@ -129,25 +129,6 @@ typedef struct {
     u8 unk_13;
 } UnkStruct_ov63_0222CE44;
 
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
 
 enum BattleBackground {
     BACKGROUND_PLAIN = 0,
@@ -285,7 +266,7 @@ BOOL sub_0202FC90(SaveData *saveData, int param1, int *param2, FieldBattleDTO *p
 
 extern const OverlayManagerTemplate gOverlayTemplate_Battle;
 
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 
 BOOL FrtCmd_110(FrontierScriptContext *ctx, s32 arg1);
 

@@ -50,7 +50,6 @@ typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
@@ -172,22 +171,6 @@ struct UnkStruct_ov70_02269204_t {
     void *unk_10640[39];
     Field3DModelAnimation unk_106DC[16];
     NNSFndAllocator unk_1081C;
-};
-
-struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
 };
 
 BOOL ov45_0222AB28(const WiFiPlazaSystem *param0, u32 param1);

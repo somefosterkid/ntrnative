@@ -3,7 +3,7 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -163,19 +163,18 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-int ov01_022003F4(OverworldAnimManager *param0);
-void *sub_0205F3E4(MapObject *mapObj);
-void MapObject_IncrementMovementStep(MapObject *mapObj);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
+BOOL ov01_022003F4(OverworldAnimManager *param0);
+void *sub_0205F3E4(LocalMapObject *mapObj);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
 typedef struct EmoteMovementData {
     int unk_00;
     OverworldAnimManager *unk_04;
 } EmoteMovementData;
 
-BOOL MapObjectMovementCmd075_Step1(MapObject *mapObj);
+BOOL MapObjectMovementCmd075_Step1(LocalMapObject *mapObj);
 
-BOOL MapObjectMovementCmd075_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd075_Step1(LocalMapObject *mapObj) {
     EmoteMovementData *data = sub_0205F3E4(mapObj);
 
     if (ov01_022003F4(data->unk_04) == 1) {

@@ -8,6 +8,7 @@
 #include "save.h"
 #include "unk_0200A090.h"
 #include "overlay_83_battle_castle_self_app.h"
+#include "overlay_83_battle_castle_opponent_app.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "battle_castle_app_sprite.h"
@@ -28,9 +29,9 @@ struct ListMenu2D;
 typedef struct ListMenuCursor ListMenuCursor;
 typedef struct ListMenu2D ListMenu2D;
 BOOL ov80_02237D8C(u8 challengeType);
-void ov83_02244DA0(BattleCastleSelfApp *app, u32 *x, u32 *y, u8 slot);
+void ov83_02244DA0(BattleCastleOpponentApp *app, u32 *x, u32 *y, u8 slot);
 
-void ov83_02244DA0(BattleCastleSelfApp *app, u32 *x, u32 *y, u8 slot) {
+void ov83_02244DA0(BattleCastleOpponentApp *app, u32 *x, u32 *y, u8 slot) {
     if (ov80_02237D8C(app->challengeType) == 1) {
         if (slot == 0) {
             *x = 40;

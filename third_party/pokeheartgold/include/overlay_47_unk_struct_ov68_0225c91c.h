@@ -15,13 +15,13 @@ struct NNSG2dRenderSurface;
 struct NNSG2dRndCore2DMtxCache;
 struct NNSG2dRndCoreSurface;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 typedef struct UnkStruct_ov68_0225C91C {
     struct BgConfig *unk_00;
     struct SpriteList *unk_04;
     G2dRenderer unk_08;
-    struct SpriteResourceCollection *unk_194[4];
+    struct GF_2DGfxResMan *unk_194[4];
     struct NARC *unk_1A4;
 } UnkStruct_ov68_0225C91C;
 

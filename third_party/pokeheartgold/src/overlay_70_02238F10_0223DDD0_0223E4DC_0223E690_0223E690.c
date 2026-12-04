@@ -37,8 +37,6 @@ struct MailMessage;
 
 struct EvolutionData;
 
-struct G2dRenderer;
-
 struct GTSApplicationState;
 
 struct GTSBoxPokemonCriteria;
@@ -83,14 +81,6 @@ struct PokemonDataBlockD;
 
 struct PokemonSummary;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -117,10 +107,6 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
-
 typedef struct BallSeal {
     u8 type;
     u8 x;
@@ -134,9 +120,7 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-
 u32 GetBoxMonData(BoxPokemon *boxMon, int param, void *dest);
-
 
 BoxPokemon *Mon_GetBoxMon(Pokemon *mon);
 
@@ -153,7 +137,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 typedef struct ColoredArrow ColoredArrow;
@@ -164,14 +147,7 @@ typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
 typedef struct Menu Menu;
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
 
 void ov70_0223F6E4(GTSPokemonListing *listing, GTSApplicationState *appState);
 

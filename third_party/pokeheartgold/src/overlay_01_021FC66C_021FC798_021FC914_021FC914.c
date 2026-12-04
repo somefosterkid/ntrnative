@@ -19,7 +19,6 @@
 #include "unk_020689C8.h"
 #include "overlay_01_fishing_task.h"
 
-struct MapObject;
 
 struct MsgData;
 
@@ -630,7 +629,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-typedef struct MapObject MapObject;
 
 s32 ov01_021FCB90(FishingTask *, s32);
 s32 ov01_021FCBCC(FishingTask *arg0);
@@ -646,7 +644,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 void ov01_02200400(OverworldAnimManager *param0);
 
-void sub_0205F328(MapObject *mapObj, u32 param1);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
 
 enum FishingActions {
     FUNC_FishingTask_Start,
@@ -669,9 +667,9 @@ enum FishingActions {
     FUNC_FishingTask_FinishFishing
 };
 
-BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)
+BOOL ov01_021FC914(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject)
 {
     ov01_02200400(fishingTask->unk_24);
     sub_0205F328(playerMapObject, 3 );

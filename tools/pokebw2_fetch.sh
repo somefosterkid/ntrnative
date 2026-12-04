@@ -52,6 +52,9 @@ PATCHES=(
     pokebw2-heapreport.patch
     pokebw2-blackfixes.patch
     pokebw2-heapalign.patch
+    pokebw2-divzero.patch
+    pokebw2-mapload.patch
+    pokebw2-widering.patch
 )
 SPARSE='/src/
 /lib/

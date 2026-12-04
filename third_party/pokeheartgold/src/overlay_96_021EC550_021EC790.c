@@ -15,7 +15,7 @@
 s32 ov96_021E6168(PokeathlonCourseData *, s32, s32, s32 *);
 
 
-s32 ov96_021EEBF8(ManagedSprite *, s32 *, s32, s16, enum HeapID, void *);
+void ov96_021EEBF8(ManagedSprite *, void *, u32, void *, enum HeapID, s32);
 
 void ov96_021EC790(PokeathlonCourseData *arg0, s32 arg1);
 

@@ -40,6 +40,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "list_menu_2d.h"
 #include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct PaletteAnimator PaletteAnimator;
 
@@ -77,13 +78,10 @@ typedef struct PCBoxes PCBoxes;
 
 typedef struct GameTime GameTime;
 
-typedef struct GTSPlayerData GTSPlayerData;
 
 typedef struct Poketch Poketch;
 
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
-typedef u32 TextColor;
 
 typedef void (*UnkFuncPtr_020157E4)(PaletteAnimator *, u16 *);
 
@@ -202,12 +200,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
 
 struct WiFiHistory {
     u32 unused_00;
@@ -248,26 +240,6 @@ struct GameTime {
     s64 startTimestamp;
     s64 firstCompletionTimestamp;
     u32 penaltyInMinutes;
-};
-
-struct GTSPlayerData {
-    GlobalTrade *globalTrade;
-    SysInfo *systemData;
-    Party *party;
-    PCBoxes *pcBoxes;
-    Pokedex *pokedex;
-    WiFiList *wiFiList;
-    WiFiHistory *wiFiHistory;
-    PlayerProfile *trainerInfo;
-    SaveData *saveData;
-    Options *options;
-    GameStats *records;
-    JournalEntry *journalEntry;
-    Bag *bag;
-    int dexMode;
-    int dwcProfileId;
-    int showContestData;
-    BOOL connectToWiFi;
 };
 
 struct Poketch {

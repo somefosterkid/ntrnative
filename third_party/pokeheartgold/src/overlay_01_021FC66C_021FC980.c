@@ -17,7 +17,6 @@
 #include "unk_0200A090.h"
 #include "overlay_01_fishing_task.h"
 
-struct MapObject;
 struct MsgData;
 struct MessageFormat;
 enum EncounterFishingRodType {
@@ -623,7 +622,6 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct MapObject MapObject;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
 {
     location->mapId = mapHeaderID;
@@ -653,9 +651,9 @@ enum FishingActions {
     FUNC_FishingTask_FinishFishing
 };
 
-BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)
+BOOL ov01_021FC980(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject)
 {
     fishingTask->caughtFish = 1 ;
     fishingTask->fishingTask = FUNC_FishingTask_PutRodAway;

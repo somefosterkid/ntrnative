@@ -66,11 +66,10 @@ void ov01_021F9654(LocalMapObject *arg0, Billboard **arg1, int arg2) {
     ov01_021FA75C(v0, arg0, arg1, arg2);
 }
 
-s32 ov01_021FA798(UnkStruct_ov5_021ED0A4 *, const LocalMapObject *);
+void ov01_021FA798(UnkStruct_ov5_021ED0A4 *, const LocalMapObject *);
 
-void ov01_021F9688(void *arg0);
 
-void ov01_021F9688(void *arg0) {
+void ov01_021F9688(LocalMapObject *arg0) {
     ov01_021FA798(ov01_021FA3DC(arg0), arg0);
 }
 

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "g2d_renderer.h"
 #include "location_def.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
@@ -37,8 +39,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -53,7 +53,7 @@ struct MapHeaderData;
 
 struct MapLoadMode;
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
 struct MapObjectManager;
 
@@ -72,10 +72,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct StringList;
 
@@ -105,14 +101,12 @@ struct UnkStruct_ov5_021EB0E0;
 
 struct WiFiList;
 
-typedef struct MapObject MapObject;
-
 
 typedef struct FieldEffectManager FieldEffectManager;
 
 void *ov01_021F1450(FieldEffectManager *fieldEffMan, u32 id);
 
-FieldEffectManager *ov01_021F146C(const MapObject *mapObject);
+FieldEffectManager *ov01_021F146C(const LocalMapObject *mapObject);
 
 OverworldAnimManager *ov01_021F1620(const FieldEffectManager *fieldEffMan, const OverworldAnimManagerFuncs *funcs, const VecFx32 *initialPos, int userInt, const void *userData, int sysTaskPriority);
 
@@ -723,57 +717,6 @@ typedef struct ChatotCry ChatotCry;
 
 typedef u16 charcode_t;
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
 typedef struct TrainerInfo TrainerInfo;
 
 typedef struct JournalEntry JournalEntry;
@@ -803,8 +746,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct WiFiList WiFiList;
 
@@ -892,7 +833,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -961,7 +902,6 @@ struct TradeRoom {
     int connectionTimeoutArmed;
     int connectionTimeoutFrames;
 };
-
 
 typedef struct AreaDataManager AreaDataManager;
 
@@ -1077,15 +1017,15 @@ typedef struct FieldWildBattleMetadata {
 
 
 
-int MapObject_GetPriorityPlusValue(const MapObject *mapObj, int priority);
+int MapObject_GetPriorityPlusValue(const LocalMapObject *mapObj, int priority);
 
-FieldSystem *MapObject_GetFieldSystem(const MapObject *mapObj);
+FieldSystem *MapObject_GetFieldSystem(const LocalMapObject *mapObj);
 
-int MapObject_GetXCoord(const MapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
 
-int MapObject_GetZCoord(const MapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
 
-void MapObject_CopyPositionVector(const MapObject *mapObj, VecFx32 *pos);
+void MapObject_CopyPositionVector(const LocalMapObject *mapObj, VecFx32 *pos);
 
 void sub_020611C8(int x, int z, VecFx32 *outVec);
 
@@ -1097,14 +1037,14 @@ typedef struct {
     FieldSystem *fieldSystem;
     FieldEffectManager *unk_04;
     UnkStruct_ov5_021F3EA0 *unk_08;
-    MapObject *unk_0C;
+    LocalMapObject *unk_0C;
 } UnkStruct_ov5_021F3F10;
 
 extern const OverworldAnimManagerFuncs ov01_02209294;
 
-void ov01_022000DC(MapObject *param0);
+void ov01_022000DC(LocalMapObject *param0);
 
-void ov01_022000DC(MapObject *param0) {
+void ov01_022000DC(LocalMapObject *param0) {
     UnkStruct_ov5_021F3F10 v0;
     FieldEffectManager *v1;
     OverworldAnimManager *v2;

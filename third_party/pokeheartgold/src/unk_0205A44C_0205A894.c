@@ -1,8 +1,9 @@
 #include "global.h"
 #include "player_data.h"
+#include "unk_02034354.h"
 
 struct PlayerProfile;
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 typedef u16 charcode_t;
 typedef struct UnionRoomGameInfo {

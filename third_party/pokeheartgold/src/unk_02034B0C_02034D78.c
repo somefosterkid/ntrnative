@@ -7,7 +7,7 @@ void sub_02034D78(void *, WVRResult);
 
 void sub_02034D60(void *arg, enum WVRResult result);
 void sub_02034D8C(void);
-s32 sub_02034DB8(void);
+BOOL sub_02034DB8(void);
 s32 sub_02034DCC(void);
 
 void sub_02034D78(void * unused0, WVRResult unused1) {
@@ -23,7 +23,7 @@ void sub_02034D8C(void) {
     }
 }
 
-s32 sub_02034DB8(void) {
+BOOL sub_02034DB8(void) {
     if (_021D4134.status == 2) {
         return 1;
     }

@@ -10,7 +10,7 @@ typedef struct {
     enum HeapID heapID;
     int unk_04;
 } UnkStruct_0207C894;
-s32 sub_020154B0(ParticleSystem *particleSystem);
+BOOL sub_020154B0(ParticleSystem *particleSystem);
 typedef struct {
     UnkStruct_0207C894 unk_00;
     SPLEmitter *unk_08;

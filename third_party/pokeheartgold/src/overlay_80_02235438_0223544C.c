@@ -11,6 +11,9 @@
 #include "overlay_12_field_battle_dto.h"
 #include "save_frontier.h"
 #include "location_def.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0204A3F4.h"
+#include "tv_broadcast.h"
 
 struct BagCursor;
 
@@ -73,9 +76,6 @@ struct Window;
 typedef struct BattleFrontier BattleFrontier;
 
 typedef u16 charcode_t;
-
-typedef struct ListMenu2D ListMenu2D;
-
 
 enum BattleTowerFunction {
     BT_FUNC_CHECK_ENOUGH_VALID_POKEMON = 1,
@@ -276,8 +276,6 @@ enum GameRecord {
     RECORD_UNK_147 = 147,
     MAX_RECORDS = 148,
 };
-
-typedef struct TVBroadcast TVBroadcast;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -884,52 +882,6 @@ u32 GameStats_Add(GameStats *records, int id, u32 toAdd);
 
 typedef struct JournalEntry JournalEntry;
 
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-
 void ov80_022357B4(BattleTower *battleTower, SaveData *saveData);
 
 u16 BattleTower_GetObjectIDFromOpponentIDInFrontierScript(BattleTower *battleTower, u16 opponentID);
@@ -946,124 +898,6 @@ u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-    u8 nature;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 padding_21;
-    u16 unk_22;
-} UnkStruct_0202E7E4;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} UnkStruct_0202E7F0;
-
-typedef struct {
-    u8 unk_00;
-    u8 win;
-    u16 winStreak;
-} UnkStruct_0202E7FC;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 numPokemonCaught;
-} UnkStruct_0202E808;
-
-typedef struct {
-    u8 unk_00;
-    u8 padding_01;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 hasNickname;
-    charcode_t nickname[10 + 1];
-} UnkStruct_0202E810;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 gender;
-    u8 language;
-    u8 unk_04;
-    u8 padding_05;
-    u16 unk_06[8];
-} UnkStruct_0202E81C;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01[3];
-    u32 battlePoints;
-} TVBroadcast_BattlePointData;
-
-typedef struct {
-    u8 dummy;
-    u8 padding_01;
-    u16 tradedCount;
-} TVBroadcast_GTSData;
-
-typedef struct TVSegment_ContestHall_ShowcasedPokemon {
-    u8 unk_00;
-    u16 species;
-    u8 gender;
-    u8 language;
-    u8 metGame;
-    u8 contestRank;
-    u8 contestType;
-    u8 contestPlacement;
-} TVSegment_ContestHall_ShowcasedPokemon;
-
-typedef struct TVSegmentInstance {
-    u8 segmentID;
-    u8 timesPlayed;
-    u32 timestamp;
-    u8 segment[40];
-} TVSegmentInstance;
-
-typedef struct TVWifiEpisode {
-    u32 trainerID;
-    u8 gender;
-    u8 gameVersion;
-    u8 language;
-    u16 name[8];
-    TVSegmentInstance details;
-} TVWifiEpisode;
-
-struct TVBroadcast {
-    u8 playedSegments[4];
-    int timeSlotMinutesRemaining;
-    u8 programFinished;
-    TVSegmentInstance unk_0C[4];
-    TVSegmentInstance unk_C4[4];
-    TVSegmentInstance unk_17C[4];
-    TVWifiEpisode unk_234[16];
-    TVWifiEpisode unk_684[8];
-    TVWifiEpisode unk_8AC[8];
-    TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
-    UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
-    UnkStruct_0202E7FC unk_B04;
-    UnkStruct_0202E808 safariGame;
-    UnkStruct_0202E810 unk_B10;
-    UnkStruct_0202E81C unk_B2E;
-    TVBroadcast_BattlePointData battlePointData;
-    TVBroadcast_GTSData gtsData;
-};
-
 TVBroadcast *Save_MysteryGift_Get(SaveData *saveData);
 
 
@@ -1073,17 +907,11 @@ void BattleTower_ResetSystem(void);
 
 u16 BattleTower_GetNextOpponentNum(BattleTower *battleTower);
 
-BOOL FrontierFieldSystem_0204AC7C(BattleTower *battleTower);
-
 void BattleTower_UpdateGameRecords(BattleTower *battleTower, SaveData *saveData);
 
 void BattleTower_UpdateGameRecordsAndJournal(BattleTower *battleTower, SaveData *saveData, JournalEntry *journalEntry);
 
-void FrontierFieldSystem_0204AF2C(BattleTower *battleTower);
-
 u16 BattleTower_GetChallengeMode(BattleTower *battleTower);
-
-u32 FrontierFieldSystem_AwardTowerBattlePoints(BattleTower *battleTower);
 
 void TVBroadcast_UpdateBattlePointData(TVBroadcast *broadcast, u16 battlePoints);
 
@@ -1094,14 +922,6 @@ u16 ov80_02235898(BattleTower *battleTower, u16 opponentID);
 BOOL FrtCmd_132(FrontierScriptContext *ctx, s32 arg1);
 
 void ResetSystem(void);
-
-u8 FrontierFieldSystem_GetFrontierBattleNumber(void *);
-
-u32 FrontierFieldSystem_GetBattleTowerMode(void *);
-
-void FrontierFieldSystem_0204AD04(void *, SaveData *saveData);
-
-void FrontierFieldSystem_0204AE20(void *, SaveData *saveData);
 
 BOOL FrtCmd_132(FrontierScriptContext *ctx, s32 arg1) {
     FieldFrontierDTO *fieldData = Frontier_GetLaunchArgs(ctx->frontierSystem->frontier);

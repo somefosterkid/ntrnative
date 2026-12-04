@@ -27,8 +27,6 @@ struct DWCstInetControl;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -36,14 +34,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -78,7 +68,6 @@ struct WorldExchangeTrainerError;
 struct tagDWCWDSData;
 
 BOOL DWC_NASLoginAsync(void);
-
 
 typedef u16 charcode_t;
 

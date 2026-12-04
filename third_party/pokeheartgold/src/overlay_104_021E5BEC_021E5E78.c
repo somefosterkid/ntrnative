@@ -13,7 +13,7 @@ s32 ov104_021E5E78(ov104_Slot *arg0, s32 arg1) {
         }
     } else {
         temp_r2 = arg0->animObjs[0];
-        if ((temp_r2->frame + 0x1000) == (*(u16 *)((u8 *)temp_r2->resAnm + 4) << 0xC)) {
+        if ((temp_r2->frame + 0x1000) == (((NNSG3dResAnmCommon *)temp_r2->resAnm)->numFrame << 0xC)) {
             return 1;
         }
     }

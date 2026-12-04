@@ -17,8 +17,8 @@ void ov14_021F6B8C(UnkStruct_ov14_boxapp *arg0, s32 target, s32 arg2);
 
 s32 ov14_021E9F20(UnkStruct_ov14_boxapp *app);
 
-void ov14_021F6B60(void *arg0, u8 arg1) {
-    GridInputHandler_SetNextInput(*((GridInputHandler **)(((u8 *)(*((void **)(((u8 *)arg0) + (0x34 & 0xFF))))) + 0x2C)), ((((((((((((s32)arg1) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
+void ov14_021F6B60(UnkStruct_ov14_boxapp *arg0, u8 arg1) {
+    GridInputHandler_SetNextInput(arg0->sys->unk_2C, ((((((((((((s32)arg1) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
     ov14_021F6B28(arg0, arg1);
 }
 

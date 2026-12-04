@@ -101,7 +101,7 @@ void ov51_021E7AF4(TrainerCardMainSprites *sprites, const u8 *badgeFlags, int sh
 
 void ov51_021E7BD0(TrainerCardMainSprites *sprites);
 
-void ov51_021E7DA4(u8 *pairs);
+void ov51_021E7DA4(BadgeChimeState *badgeChimeState);
 
 void ov51_021E5F64(TrainerCardMain *cardMain);
 
@@ -185,7 +185,7 @@ BOOL TrainerCardMainApp_Init(OverlayManager *manager, int *state) {
     TextFlags_SetCanTouchSpeedUpPrint(TRUE);
     TextFlags_SetCanABSpeedUpPrint(TRUE);
     Sound_SetSceneAndPlayBGM(0x38, SEQ_NONE, 0);
-    ov51_021E7DA4(&cardMain->unk_33A0[0][0]);
+    ov51_021E7DA4(&cardMain->unk_33A0);
     PlaySE(SEQ_SE_DP_CARD3);
     ov51_021E78F8(&cardMain->sprites);
     ov51_021E7AF4(&cardMain->sprites, cardMain->badgeFlags, cardMain->showKantoBadges);

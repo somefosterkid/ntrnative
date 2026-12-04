@@ -6,12 +6,12 @@ typedef struct BattleFactoryStreakFlags {
     u8 unused[3];
 } BattleFactoryStreakFlags;
 
-void sub_02030A98(BattleCastlePersistentSave *save);
+void sub_02030A98(BattleFactoryStreakFlags *save);
 void sub_02030AA4(BattleFactoryStreakFlags *flags, u8 field, u8 challengeType, u8 *value);
 u32 sub_02030AD4(BattleFactoryStreakFlags *flags, u8 field, u8 challengeType, void *unused);
 
-void sub_02030A98(BattleCastlePersistentSave *save) {
-    MI_CpuClear8(save, sizeof(BattleCastlePersistentSave));
+void sub_02030A98(BattleFactoryStreakFlags *save) {
+    MI_CpuClear8(save, sizeof(*save));
 }
 
 void sub_02030AA4(BattleFactoryStreakFlags *flags, u8 field, u8 challengeType, u8 *value) {

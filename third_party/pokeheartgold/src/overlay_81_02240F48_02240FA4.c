@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02035900.h"
 #include "overlay_81.h"
 #include "overlay_81_battle_factory_app.h"
 #include "gf_gfx_planes.h"
@@ -15,6 +16,7 @@
 #include "palette.h"
 #include "pokemon_summary_app.h"
 #include "list_menu_items.h"
+#include "list_menu_2d.h"
 
 struct BattleFactoryApp;
 
@@ -51,22 +53,8 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
 BOOL ov80_02237254(u8 challengeType);
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleFactoryAppState {
     STATE_FADE_IN_APP = 0,

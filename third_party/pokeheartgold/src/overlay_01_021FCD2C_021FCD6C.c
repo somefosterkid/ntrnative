@@ -4,5 +4,7 @@
 #include "sys_task.h"
 
 s32 ov01_021FCD6C(SysTask *task) {
-    return *(s32 *)((u8 *)(SysTask_GetData(task)) + 8);
+    UnkStruct_ov5_021F0FB8 *data = SysTask_GetData(task);
+
+    return data->unk_08;
 }

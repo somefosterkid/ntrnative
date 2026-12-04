@@ -66,7 +66,8 @@ void LC_PlayableNames(char *out, size_t n);
 
 // --- ROMs
 // Check the header, copy into the game's folder while hashing, refuse a wrong sha1 (the copy deleted), extract (progress:
-// PORT_ExtractPercent; the copy's: LC_CopyPercent). A failed import leaves nothing behind. *game gets the game.
+// PORT_ExtractPercent; the copy's: LC_CopyPercent). A failed import leaves nothing behind. *game gets the game. 0 = added; err is
+// then "" or a note for the player (Black's ROM whose old save couldn't be carried in: section 6), which the launchers show.
 int LC_ImportRom(const char *path, const LC_Game **game, char *err, size_t n);
 int LC_CopyPercent(void);
 int LC_ExtractRom(const char *rom, const char *dir);    // the ROM's files into dir; the count of files (0: none)
@@ -125,6 +126,11 @@ int LC_WriteImage(const unsigned char *rgb, int w, int h, const char *dst);
 // --- the migration (section 6): 1 = nothing to do, 0 = done, < 0 = failed and everything left in place
 int LC_Migrate(char *err, size_t n);
 int LC_IsFlat(void);                       // save.bin or header.bin at the root's top and no game folder
+int LC_OldSaveWaits(void);                 // the flat layout's save.bin (Black's) waits at the root for Black's ROM (section 6)
+// the start's old-layout step: the migration, then 1 = run the flat layout as before, 0 = go on (note: "" or the launcher's)
+int LC_StartOld(const char *rom, char *note, size_t n);
+// Play's last check: Black with the old save waiting carries it first, or doesn't start. 0 = play; -1 = not now (err: the note)
+int LC_ReadyToPlay(const LC_Game *g, char *err, size_t n);
 
 // --- tests: BWPORT_LCTEST="clock=2026-01-01;importrom=PATH;exportsave=DIR;importsave=PATH;restore=NAME;tier;list;..."
 int LC_TestScript(const char *script);

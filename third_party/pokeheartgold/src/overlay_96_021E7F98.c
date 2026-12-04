@@ -5,11 +5,11 @@
 #include "save.h"
 
 
-void ov96_021E8028(void *arg0, s32 arg1);
+void ov96_021E8028(PokeathlonCourseData *arg0, s32 arg1);
 void ov96_021E7FA8(PokeathlonCourseData *arg0);
 s32 ov96_021E8060(PokeathlonSave *save);
 
-u32 ov96_021E8084(u8 *param_1);
+u32 ov96_021E8084(PokeathlonCourseData *param_1);
 
 void ov96_021E7F98(s32 frameCount, u32 maxValue, Pokeathlon_UnkSubStruct_B00 *result) {
     u32 uVar1;
@@ -25,7 +25,7 @@ void ov96_021E7F98(s32 frameCount, u32 maxValue, Pokeathlon_UnkSubStruct_B00 *re
 void ov96_021E7FA8(PokeathlonCourseData *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)(*((void * *)&arg0->args)) + 0xC);
+    v0 = arg0->args->filler_A[2];
     switch (v0) {
     case 0:
         ov96_021E8028(arg0, 1);
@@ -61,14 +61,14 @@ void ov96_021E7FA8(PokeathlonCourseData *arg0) {
     }
 }
 
-void ov96_021E8028(void *arg0, s32 shift) {
+void ov96_021E8028(PokeathlonCourseData *arg0, s32 shift) {
     PokeathlonSave *pokeathlonSave;
     u8 v0;
 
-    pokeathlonSave = Save_Pokeathlon_Get(**(SaveData ***)((u8 *)arg0 + 0x1F8));
+    pokeathlonSave = Save_Pokeathlon_Get(arg0->args->saveData);
     v0 = 0;
     do {
-        PokeathlonSave_SetUnkDC_AtIndex(pokeathlonSave, shift, (s32) * (u16 *)((u8 *)(arg0 + (0x28 * v0)) + 0x204));
+        PokeathlonSave_SetUnkDC_AtIndex(pokeathlonSave, shift, (s32)(u16)arg0->receptionEntries[v0].species);
         v0 += 1;
     } while ((u32)v0 < 3U);
 }
@@ -88,16 +88,16 @@ loop_1:
     goto loop_1;
 }
 
-u32 ov96_021E8084(u8 *param_1) {
+u32 ov96_021E8084(PokeathlonCourseData *param_1) {
     PokeathlonSave *pokeathlonSave;
     void *pvVar2;
     u32 uVar3;
     int new_var;
-    pokeathlonSave = Save_Pokeathlon_Get((SaveData *)(*(((void **)((PokeathlonCourseData *)param_1)->args))));
+    pokeathlonSave = Save_Pokeathlon_Get(param_1->args->saveData);
     uVar3 = 0;
     do {
         u16 uVar1;
-        uVar1 = *((u16 *)((param_1 + (uVar3 * 0x28)) + 0x204));
+        uVar1 = (u16)param_1->receptionEntries[uVar3].species;
         new_var = uVar1 - 1;
         pvVar2 = PokeathlonSave_GetUnkDC(pokeathlonSave);
         if ((*((u8 *)(((u8 *)pvVar2) + new_var))) == 0x1f) {

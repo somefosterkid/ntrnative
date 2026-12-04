@@ -31,12 +31,12 @@ void ov85_021E8530(fx32 *param0, fx32 param1) {
 
 void ov85_021E7644(void *, s32);
 
-s32 ov85_021E78A4(u8 *, s32);
+s32 ov85_021E78A4(UnkStruct_ov109_021D0F70 *, s32);
 
-void ov85_021E8558(u8 *arg0, s32 arg1);
+void ov85_021E8558(UnkStruct_ov109_021D0F70 *arg0, s32 arg1);
 
-void ov85_021E8558(u8 *arg0, s32 arg1) {
-    ov85_021E7644(arg0 + 0xD4, arg1);
+void ov85_021E8558(UnkStruct_ov109_021D0F70 *arg0, s32 arg1) {
+    ov85_021E7644(&arg0->unk_D4, arg1);
     ov85_021E78A4(arg0, arg1);
 }
 

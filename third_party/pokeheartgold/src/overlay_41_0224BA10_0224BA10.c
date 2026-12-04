@@ -12,7 +12,7 @@ s32 ov41_02246130(void);
 
 s32 ov41_02246670(void *, s32);
 
-void *ov41_0224B530(const UnkStruct_ov22_0225AF8C *, SaveFashionDataSub *);
+void *ov41_0224B530(const UnkStruct_ov22_0225AF8C *, DressUpPhoto *);
 
 void ov41_0224BBF0(void *);
 
@@ -26,9 +26,9 @@ s32 ov41_0224BDCC(void *);
 
 s32 ov41_0224BE5C(void *);
 
-s32 AccessoryPortrait_Init(OverlayManager *man, s32 *state);
+BOOL AccessoryPortrait_Init(OverlayManager *man, s32 *state);
 
-s32 AccessoryPortrait_Init(OverlayManager *man, s32 *state) {
+BOOL AccessoryPortrait_Init(OverlayManager *man, s32 *state) {
     UnkStruct_ov22_0225AF8C v0;
     UnkStruct_ov22_0225B85C *arg;
     void *v1;

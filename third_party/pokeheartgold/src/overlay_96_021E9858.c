@@ -44,13 +44,11 @@ void ov96_021E98D0(int param_1, int param_2, void *param_3, void *param_4) {
 }
 
 void ov96_021E98F4(int param_1, int param_2, void *param_3, void *param_4) {
-    u8 *src = param_3;
+    PokeathlonFieldWords *src = param_3;
     u8 uVar1;
     u8 uVar2;
     BOOL BVar3;
     PokeathlonFieldData *pPVar4;
-    u8 *iVar5;
-    s32 iVar6;
     u32 uVar7;
 
     PokeathlonCourse_GetDataCopyArea(param_4);
@@ -59,16 +57,14 @@ void ov96_021E98F4(int param_1, int param_2, void *param_3, void *param_4) {
         pPVar4 = PokeathlonCourse_GetFieldData_AtIndex(param_4, param_1 & 0xff);
         uVar7 = 0;
         do {
-            iVar6 = uVar7 * 0x20;
-            iVar5 = src + iVar6;
-            *(s32 *)(pPVar4->data + iVar6) = *(s32 *)(pPVar4->data + iVar6) + *(s32 *)(src + iVar6);
-            *(s32 *)(pPVar4->data + iVar6 + 4) = *(s32 *)(pPVar4->data + iVar6 + 4) + *(s32 *)(iVar5 + 4);
-            *(s32 *)(pPVar4->data + iVar6 + 8) = *(s32 *)(pPVar4->data + iVar6 + 8) + *(s32 *)(iVar5 + 8);
-            *(s32 *)(pPVar4->data + iVar6 + 0xc) = *(s32 *)(pPVar4->data + iVar6 + 0xc) + *(s32 *)(iVar5 + 0xc);
-            *(s32 *)(pPVar4->data + iVar6 + 0x10) = *(s32 *)(pPVar4->data + iVar6 + 0x10) + *(s32 *)(iVar5 + 0x10);
-            *(s32 *)(pPVar4->data + iVar6 + 0x14) = *(s32 *)(pPVar4->data + iVar6 + 0x14) + *(s32 *)(iVar5 + 0x14);
-            *(s32 *)(pPVar4->data + iVar6 + 0x18) = *(s32 *)(pPVar4->data + iVar6 + 0x18) + *(s32 *)(iVar5 + 0x18);
-            *(s32 *)(pPVar4->data + iVar6 + 0x1c) = *(s32 *)(pPVar4->data + iVar6 + 0x1c) + *(s32 *)(iVar5 + 0x1c);
+            pPVar4->words[uVar7].w[0] = pPVar4->words[uVar7].w[0] + src[uVar7].w[0];
+            pPVar4->words[uVar7].w[1] = pPVar4->words[uVar7].w[1] + src[uVar7].w[1];
+            pPVar4->words[uVar7].w[2] = pPVar4->words[uVar7].w[2] + src[uVar7].w[2];
+            pPVar4->words[uVar7].w[3] = pPVar4->words[uVar7].w[3] + src[uVar7].w[3];
+            pPVar4->words[uVar7].w[4] = pPVar4->words[uVar7].w[4] + src[uVar7].w[4];
+            pPVar4->words[uVar7].w[5] = pPVar4->words[uVar7].w[5] + src[uVar7].w[5];
+            pPVar4->words[uVar7].w[6] = pPVar4->words[uVar7].w[6] + src[uVar7].w[6];
+            pPVar4->words[uVar7].w[7] = pPVar4->words[uVar7].w[7] + src[uVar7].w[7];
             uVar7 = uVar7 + 1 & 0xff;
         } while (uVar7 < 3);
         PokeathlonCourse_IncrementField1EF(param_4);

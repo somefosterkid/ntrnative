@@ -1,4 +1,7 @@
 #include "global.h"
+#include "overlay_41_unk_struct_ov22_02259d2c.h"
+#include "sprite.h"
+#include "unk_0200A090.h"
 #include "sprite_resources_header.h"
 
 #include "error_handling.h"
@@ -29,51 +32,7 @@ struct ResourceCollection;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct UnkStruct_02012744_t;
-struct UnkStruct_ov22_02259C58_tag;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
 typedef struct AffineSpriteListTemplate {
     SpriteList *list;
     const SpriteResourcesHeader *resourceData;
@@ -84,7 +43,6 @@ typedef struct AffineSpriteListTemplate {
     enum NNS_G2D_VRAM_TYPE vramType;
     enum HeapID heapID;
 } AffineSpriteListTemplate;
-typedef struct UnkStruct_ov22_02259C58_tag UnkStruct_ov22_02259C58;
 typedef void (*UnkFuncPtr_ov22_02259D78)(UnkStruct_ov22_02259C58 *param0, void *param1);
 typedef struct {
     AffineSpriteListTemplate *unk_00;
@@ -97,7 +55,6 @@ typedef struct ResourceCollection ResourceCollection;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;
 typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int charResourceID,
     int plttResourceID,
@@ -107,19 +64,13 @@ void CreateSpriteResourcesHeader(SpriteResourcesHeader *resourceHeader,
     int manimResourceID,
     BOOL vramTransfer,
     int priority,
-    SpriteResourceCollection *charResources,
-    SpriteResourceCollection *plttResources,
-    SpriteResourceCollection *cellResources,
-    SpriteResourceCollection *animResources,
-    SpriteResourceCollection *mcellResources,
-    SpriteResourceCollection *manimResources);
+    GF_2DGfxResMan *charResources,
+    GF_2DGfxResMan *plttResources,
+    GF_2DGfxResMan *cellResources,
+    GF_2DGfxResMan *animResources,
+    GF_2DGfxResMan *mcellResources,
+    GF_2DGfxResMan *manimResources);
 void ov41_0224A118(UnkStruct_ov22_02259C58 *param0, UnkStruct_ov22_02259C58_1 *param1);
-struct UnkStruct_ov22_02259C58_tag {
-    Sprite *unk_00;
-    int unk_04;
-    void *unk_08;
-    void (*unk_0C)(struct UnkStruct_ov22_02259C58_tag *param0, void *param1);
-};
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 typedef struct {
     UnkStruct_ov22_02259C58_1 unk_00;
@@ -131,13 +82,6 @@ typedef struct {
     int unk_24;
 } UnkStruct_ov22_02259C9C;
 typedef struct FontOAM FontOAM;
-typedef struct {
-    UnkStruct_ov22_02259C58 unk_00;
-    FontOAM *unk_10;
-    UnkStruct_02021AC8 unk_14;
-} UnkStruct_ov22_0225A154;
-typedef struct SpriteResource SpriteResource;
-SpriteResource *SpriteResourceCollection_Find(const SpriteResourceCollection *spriteResources, int id);
 void ov41_0224A15C(UnkStruct_ov22_0225A154 *param0, UnkStruct_ov22_02259C9C *param1);
 const NNSG2dImagePaletteProxy *SpriteTransfer_GetPaletteProxy(const SpriteResource *resource, NNSG2dImageProxy *imageProxy);
 int sub_02013688(const Window *param0, int param1, enum HeapID heapID);

@@ -3,6 +3,7 @@
 #include "filesystem.h"
 #include "field/overlay_01_021FB878.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct Field3DModelAnimation;
 
@@ -84,7 +85,7 @@ void ov92_02263824(const UnkUnion_ov116_022671EC *param0, MtxFx43 *param1);
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

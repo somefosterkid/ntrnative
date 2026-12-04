@@ -27,8 +27,6 @@ struct Menu;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -50,7 +48,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
 typedef struct Menu Menu;
 
 enum GTSApplicationScreen {
@@ -66,14 +63,7 @@ enum GTSApplicationScreen {
     GTS_SCREEN_TRADE
 };
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
 
 enum GTSNetworkHandlerScreenStates {
     GTS_NETHANDLER_PARSE_SCREEN_ARGUMENT,

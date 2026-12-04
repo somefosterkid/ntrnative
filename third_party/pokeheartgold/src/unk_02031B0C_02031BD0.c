@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02031B0C.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 
@@ -70,8 +71,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -796,7 +795,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -922,8 +920,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL ApricornBox_GetKurtQuantity(const PoketchSystem *poketchSys);
-
-BOOL ApricornBox_GetKurtQuantity(const PoketchSystem *poketchSys) {
-    return poketchSys->pedometerUpdated;
+int ApricornBox_GetKurtQuantity(SaveApricornBox *apricornBox) {
+    return apricornBox->kurtQuantity;
 }

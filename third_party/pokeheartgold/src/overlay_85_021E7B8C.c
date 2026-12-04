@@ -43,14 +43,6 @@ struct UnkStruct_ov109_021D0F70_t;
 struct UnkStruct_ov109_021D5140_t;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
-typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    UnkStruct_ov109_021D2D78 *unk_10;
-    UnkStruct_ov109_021D0F70 *unk_14;
-} UnkStruct_ov109_021D2FE0;
 void ov85_021E776C(UnkStruct_ov109_021D0F70 *param0, UnkStruct_ov109_021D2D78 *param1);
 int ov85_021E7BC0(UnkStruct_ov109_021D2FE0 *param0);
 void ov85_021E73D4(UnkStruct_ov109_021D0F70 *param0, String *param1, int param2, int param3);
@@ -73,17 +65,18 @@ void ov85_021E7FB0(UnkStruct_ov109_021D0F70 *param0);
 
 void ov85_021E7B8C(SysTask *param0, void *param1) {
     s32 iVar1;
+    UnkStruct_ov109_021D2FE0 *v1 = param1;
 
     do {
 #if defined(SDK_PORT) || defined(NONMATCHING)
-        iVar1 = ov85_021EA51C[*(s32 *)param1](param1);
+        iVar1 = ov85_021EA51C[v1->unk_00](v1);
 #else
-        iVar1 = (**(s32 (**)(void *))(&ov85_021EA51C + *(s32 *)param1))(param1);
+        iVar1 = (**(s32 (**)(void *))(&ov85_021EA51C + v1->unk_00))(v1);
 #endif
     } while (iVar1 == 1);
     if (iVar1 == 2) {
-        *(u32 *)(*(u8 **)((u8 *)param1 + 0x10) + 8) = 1;
-        Heap_Free(param1);
+        v1->unk_10->unk_08 = 1;
+        Heap_Free(v1);
         SysTask_Destroy(param0);
     }
     return;
@@ -105,18 +98,18 @@ int ov85_021E7BC0(UnkStruct_ov109_021D2FE0 *param0) {
     return 0;
 }
 
-s32 ov85_021E7BEC(void *arg0) {
-    void *v4;
+s32 ov85_021E7BEC(UnkStruct_ov109_021D2FE0 *arg0) {
+    UnkStruct_ov109_021D2D78 *v4;
 
-    v4 = *(void **)((u8 *)arg0 + 0x10);
-    *(s32 *)((u8 *)v4 + 0x54) = (s32)(*(s32 *)((u8 *)v4 + 0x54) - *(s32 *)((u8 *)arg0 + 0xC));
-    if ((*(s32 *)((u8 *)arg0 + 8) == 0) && ((s32) * (s32 *)((u8 *)v4 + 0x54) <= 0x68000)) {
-        *(s32 *)((u8 *)arg0 + 8) = 1;
+    v4 = arg0->unk_10;
+    v4->unk_50.y = v4->unk_50.y - arg0->unk_0C;
+    if ((arg0->unk_08 == 0) && (v4->unk_50.y <= 0x68000)) {
+        arg0->unk_08 = 1;
         PlaySE(0x64FU);
     }
-    if ((s32) * (s32 *)((u8 *)v4 + 0x54) <= 0x20000) {
-        *(s32 *)((u8 *)v4 + 0x54) = 0x20000;
-        *(s32 *)arg0 = 2;
+    if (v4->unk_50.y <= 0x20000) {
+        v4->unk_50.y = 0x20000;
+        arg0->unk_00 = 2;
     }
     return 0;
 }

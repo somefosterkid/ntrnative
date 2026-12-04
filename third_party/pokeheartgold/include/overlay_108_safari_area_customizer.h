@@ -21,7 +21,7 @@ struct String;
 struct TextOBJ;
 struct TouchscreenListMenu;
 struct TouchscreenListMenuSpawner;
-struct UnkStruct_02013534;
+struct UnkStruct_02012744_t;
 struct UnkStruct_02013910;
 struct YesNoPrompt;
 
@@ -51,7 +51,7 @@ typedef struct SafariAreaCustomizer {
     struct Sprite *unk_364;                   // 0x364
     struct Sprite *unk_368;                   // 0x368
     struct ManagedSprite *sprites[12];        // 0x36C
-    struct UnkStruct_02013534 *unk_39C;       // 0x39C
+    struct UnkStruct_02012744_t *unk_39C;       // 0x39C
     struct UnkStruct_02013910 *unk_3A0;       // 0x3A0
     struct TextOBJ *unk_3A4;                  // 0x3A4
     UnkStruct_02021AC8 unk_3A8;               // 0x3A8

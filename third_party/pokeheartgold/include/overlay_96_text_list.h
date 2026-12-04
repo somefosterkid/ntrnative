@@ -8,7 +8,9 @@
 typedef struct Ov96TextEntry {
     s32 unk_00;    // 0x00
     s32 unk_04;    // 0x04
-    s32 unk_08;    // 0x08
+    u8 unk_08;     // 0x08
+    u8 rank;       // 0x09 standing (ties share a rank; ov96_021E93B4) / base-score index (ov96_0221A730)
+    u16 score;     // 0x0A result of ov96_0221A57C / ov96_0221A730, summed per team by ov96_021E94EC
     s32 value;     // 0x0C
     String *text;  // 0x10 (String_New(0x25))
     String *text2; // 0x14 (String_New(0xB))

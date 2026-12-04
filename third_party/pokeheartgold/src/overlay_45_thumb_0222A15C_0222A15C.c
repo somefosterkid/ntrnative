@@ -12,7 +12,6 @@ struct SaveData;
 
 struct PlayerProfile;
 
-struct UnkStruct_0207E060_t;
 
 struct UnkStruct_ov66_0222DFF8_t;
 
@@ -24,7 +23,6 @@ typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
 typedef u16 charcode_t;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 void ov45_0222D500(UnkStruct_ov66_02231428 *param0, const s64 *param1);
 

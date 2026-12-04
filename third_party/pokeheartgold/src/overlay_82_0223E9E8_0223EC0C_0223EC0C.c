@@ -18,42 +18,21 @@
 #include "msgdata.h"
 #include "list_menu_items.h"
 #include "gf_gfx_planes.h"
+#include "list_menu_2d.h"
 
 struct BattleHallApp;
 
 struct BattleHallAppSprite;
 
-
-struct G2dRenderer;
-
 struct ListMenu2D;
 
 struct ListMenu2DTemplate;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
 struct Window;
 
 typedef struct BattleHallAppSprite BattleHallAppSprite;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleHallAppState {
     STATE_FADE_IN = 0,

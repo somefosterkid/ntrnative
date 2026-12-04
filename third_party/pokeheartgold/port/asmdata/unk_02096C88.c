@@ -2,7 +2,7 @@
 #include "global.h"
 #include "nitro/types.h"
 
-/* type copied from src/unk_02096C88_02096D60.c:16 (defined in a .c file) */
+/* type copied from src/unk_02096C88_02096D60.c:17 (defined in a .c file) */
 typedef void (*UnkFuncPtr_020F8E60)(int, int, void *, void *);
 
 extern char sub_020342C0[];

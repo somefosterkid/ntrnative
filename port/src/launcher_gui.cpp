@@ -69,6 +69,7 @@ void SIM_GuiOpenSettings(int which);
 int PORT_EnterGame(const LC_Game *g);          // main_start.c
 void PORT_SetLauncherWanted(int on);
 const LC_Game *PORT_LauncherAutoPlay(void);
+const char *PORT_LauncherTakeNote(const char **title);   // main_start.c
 const char *PORT_LauncherRoot(void);
 int PORT_ExtractPercent(void);                 // launcher_core.c
 }
@@ -778,6 +779,11 @@ Game *Find(const LC_Game *g) {
 
 void Enter(const Game &g) {
     fprintf(stderr, "bwport: launcher: play %s\n", g.lc->title);
+    char why[600];
+    if (LC_ReadyToPlay(g.lc, why, sizeof why) != 0) {   // Black waits for its old save (launcher_core.c)
+        Note("Your old save", why);
+        return;
+    }
     if (!PORT_EnterGame(g.lc)) {
         Note(g.title, "The game's folder couldn't be opened.");
         return;
@@ -845,6 +851,7 @@ void ImportRom(const std::string &path) {
                   for (size_t i = 0; i < sGames.size(); i++) {
                       if (sGames[i].lc == got) sSelected = (int)i;
                   }
+                  if (err[0]) Note("Your old save", err);   // added, but its old save couldn't be moved in (launcher_core.c)
               });
 }
 
@@ -1801,6 +1808,8 @@ extern "C" void PORT_RunLauncher(void) {
     }
     SIM_GuiSetLauncher(Draw);
     fprintf(stderr, "bwport: launcher: up (%d), %zu games\n", sTimes, sGames.size());
+    const char *noteTitle = nullptr;   // up again: its data couldn't be read, or the old save's note (main_start.c)
+    if (const char *why = PORT_LauncherTakeNote(&noteTitle)) Note(noteTitle, why);
     const LC_Game *autoPlay = PORT_LauncherAutoPlay();
     if (autoPlay != nullptr && Find(autoPlay) != nullptr) Play(*Find(autoPlay));
     while (!sDone) {

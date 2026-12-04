@@ -1,4 +1,6 @@
 #include "global.h"
+#include "sprite.h"
+#include "unk_0200A090.h"
 #include "sprite_resources_header.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_41_sprite_resource_collection.h"
@@ -16,15 +18,7 @@ struct Resource;
 
 struct ResourceCollection;
 
-struct Sprite;
-
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourceList;
 
@@ -41,7 +35,6 @@ struct TextPrinterTemplate;
 struct UnkStruct_02012744_t;
 
 struct Window;
-
 
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
@@ -81,7 +74,6 @@ typedef struct SpriteResourceList {
     int capacity;
     int count;
 } SpriteResourceList;
-
 
 SpriteList *SpriteManager_GetSpriteList(SpriteManager *spriteMan);
 

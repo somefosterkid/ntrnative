@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "options.h"
 #include "pm_string.h"
@@ -40,8 +42,6 @@ struct GameStats;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct YesNoPrompt;
@@ -60,8 +60,6 @@ typedef struct Window {
     u16 colorMode : 1;
     void *pixels;
 } Window;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 
 typedef struct GameStats GameStats;
 
@@ -106,7 +104,7 @@ typedef struct SignatureApp {
     int printerID;
     SpriteList *spriteList;
     G2dRenderer g2DRenderer;
-    SpriteResourceCollection *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
+    GF_2DGfxResMan *spriteResourceCollection[(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResource *spriteResources[2][(GF_GFX_RES_TYPE_ANIM + 1)];
     SpriteResourcesHeader dummyResourcesHeader;
     SpriteResourcesHeader spriteResourcesHeader;

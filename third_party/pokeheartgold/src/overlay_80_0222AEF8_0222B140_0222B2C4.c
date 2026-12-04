@@ -7,6 +7,9 @@
 #include "overlay_80_battle_factory.h"
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
+#include "unk_02035900.h"
+#include "save_frontier.h"
+#include "overlay_55.h"
 
 struct BattleFactorySave;
 
@@ -14,10 +17,6 @@ struct FieldBattleDTO;
 
 struct Party;
 
-
-typedef struct BattleFactorySave BattleFactorySave;
-
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 BOOL ov80_0222B2C4(BattleFactory *battleFactory);
 
@@ -154,14 +153,6 @@ void ov80_0222B420(int netID, int unused, void *param2, void *battleFactory) {
 
 
 typedef u16 charcode_t;
-
-typedef union MailIconData {
-    struct {
-        u16 spriteIndex : 12;
-        u16 palIndex : 4;
-    } asStruct;
-    u16 asValue;
-} MailIconData;
 
 Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 

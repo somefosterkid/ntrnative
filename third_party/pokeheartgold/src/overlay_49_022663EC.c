@@ -27,7 +27,6 @@ typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 
 typedef struct UnkStruct_ov66_02231FB0_t UnkStruct_ov66_02231FB0;
 
@@ -224,27 +223,11 @@ struct UnkStruct_ov70_02269204_t {
     NNSFndAllocator unk_1081C;
 };
 
-struct UnkStruct_0207E060_t {
-    u16 unk_00[6];
-    u16 unk_0C[6];
-    u8 unk_18;
-    u8 language;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 unk_20;
-    u8 unk_21;
-    u8 unk_22;
-};
-
 s32 ov49_02265980(UnkStruct_ov70_02269204 *, UnkStruct_ov70_02269800 *, s32, void *);
 
-s32 ov49_02267D98(UnkStruct_ov70_0226BC40 *, s32 *, s32, s32, s32, UnkStruct_ov70_02269800 *);
+void ov49_02267D98(UnkStruct_ov70_0226BC40 *, const UnkStruct_ov70_0226E2EC *, u32, u32, u32, UnkStruct_ov70_02269800 *);
 
-extern s32 ov49_0226A46C;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A46C;
 
 extern void *ov49_0226A70C;
 
@@ -252,23 +235,23 @@ extern u8 ov49_0226A7B8;
 
 void ov49_022663EC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
 
-extern s32 ov49_0226A4B4;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A4B4;
 extern u8 ov49_0226A7C8;
 void ov49_0226643C(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
-extern s32 ov49_0226A464;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A464;
 extern u8 ov49_0226A7A8;
 void ov49_0226648C(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
 
-extern s32 ov49_0226A49C;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A49C;
 void ov49_022664DC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
-extern s32 ov49_0226A4C0;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A4C0;
 void ov49_0226652C(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
 void ov49_02267C8C(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
-extern s32 ov49_0226A47C;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A47C;
 void ov49_0226657C(UnkStruct_ov70_02269204 *arg0, UnkStruct_ov70_02269800 *arg1);
-extern s32 ov49_0226A45C;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A45C;
 void ov49_022665D0(UnkStruct_ov70_02269204 *arg0, UnkStruct_ov70_02269800 *arg1);
-extern s32 ov49_0226A474;
+extern const UnkStruct_ov70_0226E2EC ov49_0226A474;
 void ov49_02266624(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1);
 
 void ov49_022663EC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1) {

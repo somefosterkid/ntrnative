@@ -60,15 +60,11 @@ struct FieldMenuManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -126,14 +122,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -174,7 +162,6 @@ struct WiFiList;
 
 struct Window;
 
-
 void RemoveWindow(Window *window);
 
 typedef u16 charcode_t;
@@ -189,7 +176,6 @@ typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
-
 typedef struct MenuTemplate {
     ListMenuItem *choices;
     Window *window;
@@ -203,15 +189,12 @@ typedef struct MenuTemplate {
 
 typedef struct Menu Menu;
 
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-
 void SysTask_Destroy(SysTask *task);
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -828,8 +811,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -910,9 +891,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 BOOL PlaySE(u16 seqID);
 

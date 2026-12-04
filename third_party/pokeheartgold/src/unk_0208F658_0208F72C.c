@@ -29,7 +29,6 @@
 #include "union_room_manager.h"
 #include "field/terrain_collision_manager.h"
 
-
 struct OverlayManager;
 struct AreaDataManager;
 struct AreaLightManager;
@@ -54,7 +53,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -690,7 +688,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct FogManager FogManager;
 typedef struct UnkStruct_ov5_021EB0E0 UnkStruct_ov5_021EB0E0;
 typedef struct UnkStruct_ov56_02256468_t UnkStruct_ov56_02256468;
@@ -733,16 +730,16 @@ typedef struct FieldWildBattleMetadata {
 } FieldWildBattleMetadata;
 u8 *Save_SpecialRibbons_Get(SaveData *saveData);
 
-void sub_0208F72C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    *(s32 *)((u8 *)(*(void **)((u8 *)arg3 + 0x88)) + 0x60) = 2;
+void sub_0208F72C(s32 arg0, s32 arg1, s32 arg2, FieldSystem *arg3) {
+    arg3->unk88->commMilestone = 2;
 }
 
 void sub_0208F738(void) {
     return;
 }
 
-void sub_0208F73C(u32 param_1, u32 param_2, u8 *param_3, u8 *param_4) {
-    *(u32 *)(*(u8 **)(param_4 + 0x88) + 0x22cc) = (u32)*param_3;
+void sub_0208F73C(u32 param_1, u32 param_2, u8 *param_3, FieldSystem *param_4) {
+    param_4->unk88->staggerCountdown = (u32)*param_3;
     return;
 }
 
@@ -772,28 +769,28 @@ void sub_0208F74C(int senderNetId, int unused, void *data, void *fieldSystemPtr)
     }
 }
 
-void sub_0208F77C(u32 param_1, u32 param_2, SavePalPad *param_3, u8 *param_4) {
+void sub_0208F77C(u32 param_1, u32 param_2, SavePalPad *param_3, FieldSystem *param_4) {
     u16 uVar1;
-    u8 *iVar2;
+    TradeRoom *iVar2;
 
-    iVar2 = *(u8 **)(param_4 + 0x88);
+    iVar2 = param_4->unk88;
     uVar1 = sub_0203769C();
     if (param_1 != uVar1) {
-        SavePalPad_Merge(*(SavePalPad **)(iVar2 + 0x2230), param_3, 1, HEAP_ID_26);
-        *(u32 *)(iVar2 + 0x60) = 3;
+        SavePalPad_Merge(iVar2->palPad, param_3, 1, HEAP_ID_26);
+        iVar2->commMilestone = 3;
     }
     return;
 }
 
-void sub_0208F7A8(u32 param_1, u32 param_2, void *param_3, u8 *param_4) {
+void sub_0208F7A8(u32 param_1, u32 param_2, void *param_3, FieldSystem *param_4) {
     u16 uVar1;
-    u8 *iVar2;
+    TradeRoom *iVar2;
 
-    iVar2 = *(u8 **)(param_4 + 0x88);
+    iVar2 = param_4->unk88;
     uVar1 = sub_0203769C();
     if (param_1 != uVar1) {
-        MIi_CpuCopyFast(param_3, (void *)(iVar2 + 0x2e20 + param_1 * 0x3ec), 1000);
-        *(u32 *)(iVar2 + 0x60) = 4;
+        MIi_CpuCopyFast(param_3, iVar2->chatotCryBuffer[param_1], 1000);
+        iVar2->commMilestone = 4;
         sub_020378E4(0);
     }
     return;
@@ -819,6 +816,6 @@ s32 sub_0208F7F8(void) {
     return 0x590;
 }
 
-s32 sub_0208F800(s32 arg0, void *arg1) {
-    return *(s32 *)((u8 *)arg1 + 0x88) + 0x2300 + (0x590 * arg0);
+u8 *sub_0208F800(s32 arg0, FieldSystem *arg1) {
+    return arg1->unk88->partyTransferBuffer[arg0];
 }

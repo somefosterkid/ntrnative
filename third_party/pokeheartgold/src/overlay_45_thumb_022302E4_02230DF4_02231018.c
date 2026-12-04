@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 #include "overlay_45_wifi_plaza_system.h"
 #include "filesystem.h"
+#include "gf_gfx_loader.h"
 
 struct NARC;
 
@@ -25,7 +26,7 @@ u32 GeonetLocations_GetIndexFromCountry(u32 country);
 
 u32 GeonetLocations_GetNarcMemberIndex(u32 index);
 
-void *GfGfxLoader_LoadFromOpenNarc_GetSizeOut(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd, u32 *fileSize);
+
 
 void Heap_Free(void *ptr);
 

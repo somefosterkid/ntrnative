@@ -25,6 +25,7 @@
 #include "port_save_first.h"
 #include "field/field.h"
 #include "field/field_menu.h"
+#include "field/field_camera.h"
 #include "gfl/key.h"
 #include "save/records.h"
 #include "save/save_control.h"
@@ -204,6 +205,37 @@ static void PortWarp5_Frame(GameSystem *gsys) {
     }
 }
 
+// BWPORT_CAMLOG=1 (tests): each field frame once the map is up, "cam: vN evE yaw Y pitch P eye x,y,z tgt x,y,z pl x,z dir D keys K"
+// (the V-blank count, 1 while an event runs, the field camera's angles and its eye and look-at in px, the player's position in
+// px and facing, the held keys): the test aid for the entrance camera and the input after a door (docs/speed-options.md)
+static void PortCamLog_Frame(GameSystem *gsys) {
+    static int sOn = -1;
+    Field *field;
+    FieldCamera *cam;
+    VecFx32 eye, tgt, pos;
+    FieldPlayer *player;
+
+    if (sOn < 0) {
+        sOn = getenv("BWPORT_CAMLOG") != NULL;
+    }
+    if (!sOn || !GSYS_CheckField(gsys) || (field = GSYS_GetField(gsys)) == NULL || !Field_CheckMapLoadFinished(field)) {
+        return;
+    }
+    cam = Field_GetCameraSystem(field);
+    player = Field_GetPlayer(field);
+    if (cam == NULL || player == NULL) {
+        return;
+    }
+    FieldCamera_GetEye(cam, &eye);
+    FieldCamera_GetTarget(cam, &tgt);
+    FieldPlayer_GetWPos(player, &pos);
+    fprintf(stderr, "cam: v%u ev%d yaw %04x pitch %04x eye %d,%d,%d tgt %d,%d,%d pl %d,%d dir %u keys %03x\n",
+            (unsigned)OS_GetVBlankCount(), GSYS_GetNowEvent(gsys) != NULL, FieldCamera_CoordsGetYaw(cam),
+            FieldCamera_CoordsGetPitch(cam), (int)(eye.x >> 8), (int)(eye.y >> 8), (int)(eye.z >> 8), (int)(tgt.x >> 8),
+            (int)(tgt.y >> 8), (int)(tgt.z >> 8), (int)(pos.x >> 8), (int)(pos.z >> 8), (unsigned)FieldPlayer_GetFaceDir(player),
+            (unsigned)GCTX_HIDGetHeldKeys());
+}
+
 BOOL GSYS_UpdateEvents(GameSystem *gsys) {
     static BOOL sOn, sSaveOn;
     static int sSaveState = -1;
@@ -246,6 +278,7 @@ BOOL GSYS_UpdateEvents(GameSystem *gsys) {
     if (sFieldUp) {
         PortWarp5_Frame(gsys);
     }
+    PortCamLog_Frame(gsys);
     // the route test hooks (port/src/route_test.c): the position log and the pilot; both off unless their variable is set
     PlayerState *ps = GSYS_GetPlayerState(gsys);
     if (ps != NULL) {

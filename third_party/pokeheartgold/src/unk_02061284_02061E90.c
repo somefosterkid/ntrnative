@@ -17,9 +17,7 @@
 #include "unk_0200A090.h"
 #include "unk_02061284.h"
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -633,23 +631,23 @@ int PlayerAvatar_GetXCoord(PlayerAvatar *const playerAvatar);
 
 int PlayerAvatar_GetZCoord(PlayerAvatar *const playerAvatar);
 
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
 
 PlayerAvatar *FieldSystem_GetPlayerAvatar(FieldSystem *fieldSystem);
 
-u32 MapObject_GetMovement(const MapObject *mapObj);
+u32 MapObject_GetMovement(const LocalMapObject *mapObj);
 
-u32 MapObject_GetType(const MapObject *mapObj);
+u32 MapObject_GetType(const LocalMapObject *mapObj);
 
-int MapObject_GetParam(const MapObject *mapObj, int index);
+int MapObject_GetParam(const LocalMapObject *mapObj, int index);
 
-FieldSystem *MapObject_GetFieldSystem(const MapObject *mapObj);
+FieldSystem *MapObject_GetFieldSystem(const LocalMapObject *mapObj);
 
-int MapObject_GetXCoord(const MapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
 
-int MapObject_GetZCoord(const MapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
 
-int MapObject_GetPositionVectorYCoordUInt(const MapObject *mapObj);
+int MapObject_GetPositionVectorYCoordUInt(const LocalMapObject *mapObj);
 
 int sub_02061200(int xSrc, int zSrc, int xDst, int zDst);
 
@@ -657,9 +655,9 @@ BOOL sub_0205DE98(PlayerAvatar *playerAvatar);
 
 extern const int _020FD800[];
 
-static int sub_02061E90(MapObject *mapObj);
+static int sub_02061E90(LocalMapObject *mapObj);
 
-static int sub_02061E90(MapObject *mapObj)
+static int sub_02061E90(LocalMapObject *mapObj)
 {
     int v0 = MapObject_GetType(mapObj);
 
@@ -694,7 +692,7 @@ static int sub_02061E90(MapObject *mapObj)
         }
 
         {
-            const MapObject *v5 = PlayerAvatar_GetMapObject(playerAvatar);
+            const LocalMapObject *v5 = PlayerAvatar_GetMapObject(playerAvatar);
             int v6 = MapObject_GetPositionVectorYCoordUInt(v5);
             int v7 = MapObject_GetPositionVectorYCoordUInt(mapObj);
 
@@ -725,9 +723,9 @@ static int sub_02061E90(MapObject *mapObj)
     return -1;
 }
 
-int sub_02061F5C(MapObject *mapObj, int param1, int param2);
+int sub_02061F5C(LocalMapObject *mapObj, int param1, int param2);
 
-int sub_02061F5C(MapObject *mapObj, int param1, int param2)
+int sub_02061F5C(LocalMapObject *mapObj, int param1, int param2)
 {
     const s32 *v0 = sub_02061E6C(param1);
     int v1 = sub_02061E00(v0, param2);
@@ -815,9 +813,9 @@ int sub_02061F5C(MapObject *mapObj, int param1, int param2)
     return -1;
 }
 
-int sub_02062050(MapObject *mapObj);
+int sub_02062050(LocalMapObject *mapObj);
 
-int sub_02062050(MapObject *mapObj)
+int sub_02062050(LocalMapObject *mapObj)
 {
     int v0 = MapObject_GetType(mapObj);
 

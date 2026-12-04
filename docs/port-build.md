@@ -542,11 +542,22 @@ player's ROM before the game boots. The macOS binary and the IPA too since 2026-
   reserves 512 KB; 112 KB used), per game with an FNV-1a hash of the bytes they give. The step checks itself: it applies
   its table to the zeroed image and compares with the linked one, for each game.
 - **At start.** asset_load.c's PORT_AssetsLoad (machine.c's SIM_RunGame, after the launcher chose the game; once per game
-  per process, the rows again after another game's: below) finds the ROM as before (the launcher's copy, BWPORT_ROM, a .nds in the working directory: only with the
-  game's code), makes the regions' pages writable (mprotect / VirtualProtect), copies, puts the protection back (RELRO
+  per process, the rows again after another game's: below) finds the ROM as before (the launcher's copy, BWPORT_ROM, a .nds in the working directory or, since hgassets
+  2026-12-03, in the flat layout's ROM folder, iOS's Documents), each with the game's code and not cut short (its size at
+  least the header's 0x80), and uses the first whose bytes hash right: a cut or corrupt copy doesn't hide a good one. It
+  hashes the image's copies first and then writes them (pass 0 and 1: a refused ROM writes nothing), makes the regions' pages writable (mprotect / VirtualProtect), copies, puts the protection back (RELRO
   included), and copies writable regions into ovl.c's and machine.c's snapshots (PortOvl_Keep, PORT_MachineKeep) so an
   overlay load or an in-process restart puts the ROM's values back. The shared group is copied for the first game that
-  starts. A ROM whose bytes differ (another revision) fails the hash: a message (and a message box) and exit 1. Log:
+  starts; a game's own copies again whenever another game's filled the image since (HeartGold, SoulSilver, HeartGold in
+  one process), and its rows are hashed on every load. No ROM, a cut-short, corrupt or other-revision ROM (the hash) or a broken module is refused, never a crash:
+  PORT_AssetsLoad returns -1 with the reason in PORT_AssetsError, and machine.c's LoadGameData brings up the launcher
+  with a note in words that fit the cause (PORT_GameDataRefused, main_start.c): "Add the game's ROM again" when the ROM is
+  the problem, "this build of the app doesn't have its game data" for the build's own refusals (PORT_AssetsErrorIsBuild),
+  and the flat layout's waiting save.bin named (docs/launcher.md, section 6). Android shows that text and goes back to the
+  library (bwport_android_leave, as Games); with no launcher (BWPORT_DIR) a message (a message box unless BWPORT_HIDDEN) and
+  exit 1. Nothing in asset_load.c calls exit. Host files' exit() ends the process (port_prefix.h: BWPORT_HOST, PORT_HostExit
+  in quit_flush.c); the game's is still MSL's, which returns (the old Fail's exit returned and crashed in fseek(NULL)).
+  Tests: port/tests/asset_load_test.c (a child per case; an exit() from asset_load.c fails it). Log:
   `assets: IRBO: 0 tables, 0 bytes, the image's data 221946 bytes in 9949 copies, from <rom> in 19.1 ms` (Linux; win64
   18.4 ms, the Android emulator 29.9 ms; rt1's 428 rows took 30.4 ms). A link without the step (`ninja bwport-full`)
   runs as before with the data compiled in.

@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "particle_system.h"
+
 #include "constants/heap.h"
 
 #include "library/spl_emitter.h"
@@ -16,34 +18,8 @@
 #define PARTICLE_HEAP_HOST_SIZE(size) ((size) * 2)
 #endif
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
-/* local copy of struct ParticleSystem (src/overlay_70_02238F24.c) */
-typedef struct ParticleSystem {
-    SPLManager *manager;
-    void *resource;
-    SPLEmitter *lastAddedEmitter;
-    void *heapStart;
-    void *heap;
-    void *heapEnd;
-    void *texAllocFunc;
-    void *palAllocFunc;
-    Camera *camera;
-    VecFx32 sLotoId;
-    u16 cameraFov;
-    u8 pad_32[2];
-    VecFx32 cameraPos;
-    VecFx32 cameraUp;
-    VecFx32 cameraTarget;
-    u32 texKeys[16];
-    u32 plttKeys[16];
-    u8 vramAutoRelease;
-    u8 unused2;
-    u8 id;
-    u8 cameraProjection;
-} ParticleSystem;
 
 extern VecFx32 _020F6078;
 

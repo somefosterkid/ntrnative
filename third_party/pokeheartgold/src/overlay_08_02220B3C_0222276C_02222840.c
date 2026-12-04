@@ -1,4 +1,5 @@
 #include "global.h"
+#include "touchscreen.h"
 #include "sprite_resources_header.h"
 #include "overlay_08_battle_bag.h"
 #include "overlay_08_battle_sub_menu_cursor.h"
@@ -130,22 +131,6 @@ enum BattleBagMenuScreenButton {
     BATTLE_BAG_MENU_SCREEN_BUTTON_CANCEL,
 };
 
-typedef union {
-    struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
-    } rect;
-
-    struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
-    } circle;
-} TouchScreenRect, TouchscreenHitbox;
-
 void ov08_02224938(BattleBag *battleBag, u8 pressedButton, u8 unused);
 
 void ov08_0222417C(BattleBag *battleBag);
@@ -162,9 +147,9 @@ void ov08_02223BA8(BattleBag *battleBag);
 
 BOOL PlaySE(u16 seqID);
 
-int ov08_02223368(BattleBag *battleBag, const TouchScreenRect *rect);
+int ov08_02223368(BattleBag *battleBag, const TouchscreenHitbox *rect);
 
-extern const TouchScreenRect ov08_02225B4C[7];
+extern const TouchscreenHitbox ov08_02225B4C[7];
 
 void ov08_02223390(BattleSystem *battleSys, u16 item, u16 category, enum HeapID heapID);
 

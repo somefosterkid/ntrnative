@@ -3,6 +3,7 @@
 #include "palette.h"
 #include "sys_task.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 BOOL ov07_02222E48(int *value, int target, s32 step);
 
@@ -27,7 +28,7 @@ typedef struct PaletteFadeContext {
     PaletteData *paletteData;
 } PaletteFadeContext;
 void Heap_Free(void *ptr);
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);

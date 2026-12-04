@@ -18,13 +18,13 @@ typedef union {
         u8 r;
     } circle;
 } TouchScreenRect;
-/* type copied from src/overlay_40_0222FCCC_02234A38_02234BBC.c:682 (defined in a .c file) */
+/* type copied from src/overlay_40_0222FCCC_02234A38_02234BBC.c:680 (defined in a .c file) */
 typedef struct {
     int unk_00;
     int unk_04;
     u64 unk_08;
 } UnkStruct_ov62_02249380;
-/* type copied from src/overlay_40_0222FCCC_02234A38_02234BBC.c:688 (defined in a .c file) */
+/* type copied from src/overlay_40_0222FCCC_02234A38_02234BBC.c:686 (defined in a .c file) */
 typedef struct {
     const UnkStruct_ov62_02249380 *unk_00;
     int unk_04;

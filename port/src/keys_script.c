@@ -15,7 +15,8 @@
 // libntr's bwport_touch_force (libntr-touchforce.patch): no window or touch layout, so it works in any desktop run (a
 // tap: finger is a window point, which the desktop build's mouse-driven touch screen does not take), and
 // "stylus:X0,Y0,X1,Y1@f1700-f1800" the same pixel pointer dragged from the first point to the second, and
-// "drag:X0,Y0,X1,Y1@f1700-f1800" a finger moving from the first point to the second over that time. They are pushed as SDL
+// "drag:X0,Y0,X1,Y1@f1700-f1800" a finger moving from the first point to the second over that time ("drag:X0,Y0,X1,Y1,X2,Y2,...":
+// through each point in turn, the time shared evenly between the legs; up to 16 points). They are pushed as SDL
 // finger events (a finger id of its own each), as the screen would send them: they work wherever the touch layout does.
 // On Apple systems they are pushed on the main thread's queue (libntr-ios-inputprio.patch): they reach the game as UIKit's touches
 // do, when the main run loop runs (SDL's pump, the game's waits on iOS), and go through the touch layer's event filter.
@@ -49,8 +50,11 @@ typedef struct {
 static KeyPress sKeys[KEYS_MAX];
 static int sKeyCount;
 
+enum { DRAG_PTS = 16 };
 typedef struct {
     float x0, y0, x1, y1; // points
+    float px[DRAG_PTS], py[DRAG_PTS];   // a drag's points (x0, y0 the first, x1, y1 the last)
+    int np;
     double at, until;     // start, end (frames if byFrame)
     int byFrame;
     int state;            // 0 waiting, 1 down, 2 done
@@ -93,6 +97,26 @@ static void ParseTouch(const char *tok) {
     t->y0 = v[1];
     t->x1 = drag ? v[2] : v[0];
     t->y1 = drag ? v[3] : v[1];
+    t->np = 0;
+    if (drag && !ds) {   // (every point up to the @)
+        const char *p = colon + 1;
+        char *e;
+        while (t->np < DRAG_PTS && p < at) {
+            const float x = strtof(p, &e);
+            if (e == p || *e != ',') break;
+            p = e + 1;
+            const float y = strtof(p, &e);
+            if (e == p) break;
+            t->px[t->np] = x;
+            t->py[t->np] = y;
+            t->np++;
+            p = *e == ',' ? e + 1 : e;
+        }
+        if (t->np >= 2) {
+            t->x1 = t->px[t->np - 1];
+            t->y1 = t->py[t->np - 1];
+        }
+    }
     t->byFrame = at[1] == 'f';
     t->at = atof(at + 1 + t->byFrame);
     {
@@ -323,6 +347,11 @@ static void Step(int frameCall) {
                 p->state = 2;
                 sTouchDone++;
                 fprintf(stderr, "bwport: %.1f s, frame %.0f: finger %d up\n", t, fr, i);
+            } else if (p->np > 2) {   // (a drag through several points: the leg f falls in)
+                const double s = f * (double)(p->np - 1);
+                const int k = s >= (double)(p->np - 1) ? p->np - 2 : (int)s;
+                const float g = (float)(s - (double)k);
+                PushFinger(i, SDL_FINGERMOTION, p->px[k] + (p->px[k + 1] - p->px[k]) * g, p->py[k] + (p->py[k + 1] - p->py[k]) * g);
             } else if (p->x0 != p->x1 || p->y0 != p->y1) {
                 PushFinger(i, SDL_FINGERMOTION, p->x0 + (p->x1 - p->x0) * (float)f, p->y0 + (p->y1 - p->y0) * (float)f);
             }

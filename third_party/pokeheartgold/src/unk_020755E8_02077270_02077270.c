@@ -28,7 +28,7 @@ struct G3DPipelineBuffers;
 
 struct GameRecords;
 
-struct MessageLoader;
+struct MsgData;
 
 struct NARC;
 
@@ -50,7 +50,7 @@ struct PokemonAnimManager;
 
 struct PokemonSprite;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct PokemonSpriteShadow;
 
@@ -68,7 +68,7 @@ struct SpriteAnimFrame;
 
 struct String;
 
-struct StringTemplate;
+struct MessageFormat;
 
 struct SysTask;
 
@@ -96,7 +96,7 @@ typedef struct SpriteAnimFrame {
 
 void DoScheduledBgGpuUpdates(BgConfig *bgConfig);
 
-typedef struct MessageLoader MessageLoader;
+struct MsgData;
 
 void PaletteData_PushTransparentBuffers(PaletteData *paletteData);
 
@@ -186,7 +186,7 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
 void PokepicManager_HandleLoadImgAndOrPltt(struct PokepicManager *monSpriteMan);
 
@@ -210,7 +210,7 @@ struct SysTaskManager {
 
 typedef struct PokemonAnimManager PokemonAnimManager;
 
-typedef struct StringTemplate StringTemplate;
+struct MessageFormat;
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 

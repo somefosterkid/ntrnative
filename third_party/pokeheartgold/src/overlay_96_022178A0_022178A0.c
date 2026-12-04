@@ -10,7 +10,7 @@ void ov96_021E8228(struct PokeathlonCourseData *data, u32 a, u32 b, s32 c, s32 d
 void ov96_021E8228(struct PokeathlonCourseData *data, u8 a, u8 b, s32 c, s32 d);
 #endif
 
-s32 ov96_02215958(void *, s32);
+void ov96_02215958(VecFx32 *, s32);
 
 s32 ov96_0221785C(s32, s32, VecFx32 *);
 

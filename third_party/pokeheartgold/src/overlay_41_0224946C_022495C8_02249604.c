@@ -115,9 +115,9 @@ void ov41_02249978(TouchScreenRect *rect, int param1, int param2, int param3, in
 
 void ov41_022498E8(char *param0, int param1, int param2, UnkStruct_ov22_022596B0 *param3);
 
-void ov41_02249604(UnkStruct_020298D8 *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, int param4, BOOL param5);
+void ov41_02249604(UnkStruct_020298D8 *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, enum HeapID param4, BOOL param5);
 
-void ov41_02249604(UnkStruct_020298D8 *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, int param4, BOOL param5) {
+void ov41_02249604(UnkStruct_020298D8 *param0, PokepicManager *param1, Pokemon *param2, PokepicTemplate *param3, enum HeapID param4, BOOL param5) {
     int v0 = GetMonData(param2, MON_DATA_SPECIES, 0L);
 
     sub_02070130(param3, param2, 2);
@@ -144,7 +144,7 @@ void ov41_02249604(UnkStruct_020298D8 *param0, PokepicManager *param1, Pokemon *
         void *v4;
         NNSG2dCharacterData *v5;
 
-        v4 = GfGfxLoader_LoadFromNarc((enum NarcId)(param3->narcID), param3->charDataID, 0, (enum HeapID)(param4), 0);
+        v4 = GfGfxLoader_LoadFromNarc((enum NarcId)(param3->narcID), param3->charDataID, 0, param4, 0);
 
         NNS_G2dGetUnpackedCharacterData(v4, &v5);
         UnscanPokepic((u8 *)v5->pRawData, (enum NarcId)(param3->narcID));

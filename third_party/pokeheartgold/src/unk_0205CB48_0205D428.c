@@ -4,11 +4,9 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
 
 enum AvatarMoveState sub_0205D428(enum AvatarMoveState moveState);
-int sub_0205D44C(MapObject *mapObj, u8 tileBehavior, int movementAction);
+int sub_0205D44C(LocalMapObject *mapObj, u8 tileBehavior, int movementAction);
 
 enum AvatarMoveState sub_0205D428(enum AvatarMoveState moveState) {
     switch (moveState) {
@@ -24,6 +22,6 @@ enum AvatarMoveState sub_0205D428(enum AvatarMoveState moveState) {
     return AVATAR_MOVE_STATE_NONE;
 }
 
-int sub_0205D44C(MapObject *mapObj, u8 tileBehavior, int movementAction) {
+int sub_0205D44C(LocalMapObject *mapObj, u8 tileBehavior, int movementAction) {
     return movementAction;
 }

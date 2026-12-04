@@ -19,7 +19,7 @@ void ov01_021F1D78(PlayerAvatar *arg0);
 s32 ov01_021F1DF4(FieldSystem *, PlayerAvatar *, s32, s32);
 s32 ov01_021F2538(FieldSystem *, PlayerAvatar *, s32);
 s32 sub_0205CBE4(PlayerAvatar *, s32);
-s32 ov01_021F1D94(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, s32 direction, s32 playerEvents);
+BOOL ov01_021F1D94(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, s32 direction, s32 playerEvents);
 
 void ov01_021F1C7C(PlayerAvatar *avatar) {
     ov01_021F3084(avatar, PlayerAvatar_GetSpriteByStateAndGender(5, PlayerAvatar_GetGender(avatar)));
@@ -65,7 +65,7 @@ void ov01_021F1D78(PlayerAvatar *avatar) {
     ov01_021F3084(avatar, PlayerAvatar_GetSpriteByStateAndGender(0xE, PlayerAvatar_GetGender(avatar)));
 }
 
-s32 ov01_021F1D94(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, s32 direction, s32 playerEvents) {
+BOOL ov01_021F1D94(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, s32 direction, s32 playerEvents) {
     if (PlayerAvatar_CheckForcedMovement(playerAvatar) == 1) {
         if (ov01_021F2538(fieldSystem, playerAvatar, playerEvents) == 1) {
             return 1;

@@ -8,6 +8,8 @@
 #include "screen_fade.h"
 #include "gf_gfx_planes.h"
 #include "player_data.h"
+#include "overlay_90.h"
+#include "unk_02035900.h"
 
 struct BgConfig;
 
@@ -35,7 +37,6 @@ void NintendoWFC_StartVoiceChat(enum HeapID heapID);
 
 void ov00_021E6A4C(void);
 
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 typedef struct MessageBankEntry {
     u32 offset;
@@ -69,13 +70,6 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct MessageFormat {
-    u32 maxArgs;
-    enum HeapID heapID;
-    StringTemplateArg *args;
-    String *templateBuf;
-} MessageFormat;
-
 typedef struct TouchScreenHitTableActionStateInternal TouchScreenHitTableActionStateInternal;
 
 typedef struct YesNoButtonAnimData {
@@ -97,9 +91,9 @@ typedef struct YesNoButtonSprite {
 
 void ov114_0225D180(UnkStruct_ov114_0225D084 *param0, u32 param1);
 
-void ov90_02259464(UnkStruct_ov114_0225D338 *param0, UnkStruct_ov114_0225D084 *param1, u32 param2, u32 param3);
 
-BOOL ov90_02259538(const UnkStruct_ov114_0225D338 *param0, u32 param1);
+
+
 
 void ov90_02259554(UnkStruct_ov114_0225D338 *param0, u32 param1);
 
@@ -111,7 +105,6 @@ void sub_0203A948(BOOL isUpperScreen, u32 heapID);
 
 void ov00_021E69A8(s32 arg0);
 
-void ov90_0225927C(UnkStruct_ov114_0225D084 *param0, u32 param1);
 
 BOOL ov90_0225B38C(UnkStruct_ov114_0225F270 *param0, UnkStruct_ov114_0225D338 *param1, UnkStruct_ov114_0225D084 *param2, u32 param3, u32 heapID) {
     u32 v0;

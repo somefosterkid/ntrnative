@@ -25,8 +25,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct SysTask;
 struct SysTaskQueue;
 enum TaskState {

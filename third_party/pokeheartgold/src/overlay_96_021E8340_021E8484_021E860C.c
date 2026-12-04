@@ -121,7 +121,7 @@ void ov96_021E8484(PokeathlonCourseData *param_1, s32 param_2) {
             GF_AssertFail();
         }
         NARC_ReadWholeMember(teamNarc, part->courseMonsId - 1, team);
-        str = NewString_ReadMsgData(msgData, ((u8 *)team)[6]);
+        str = NewString_ReadMsgData(msgData, (u8)team[3]);
         profile = PokeathlonCourse_GetPlayerProfileFromData(param_1, i);
         Save_Profile_PlayerName_Set(profile, String_cstr(str));
         String_Delete(str);

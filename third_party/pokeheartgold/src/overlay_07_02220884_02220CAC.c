@@ -5,6 +5,7 @@
 #include "particle_system.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_generic_emitter.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -14,7 +15,6 @@ struct ParticleSystem;
 
 struct SPLEmitter;
 
-struct SPLEmitterState;
 
 struct SPLParticle;
 
@@ -22,33 +22,6 @@ struct SPLParticleList;
 
 struct SPLResource;
 
-enum SPLUpdateCallbackType {
-    SPL_CALLBACK_PRE_UPDATE = 0,
-    SPL_CALLBACK_POST_UPDATE = 1,
-};
-
-typedef void (*SPLEmitterUpdateCallback)(struct SPLEmitter *emitter, enum SPLUpdateCallbackType type);
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
-
-static inline void SPLEmitter_SetAxis(SPLEmitter *emtr, const VecFx16 *axis) {
-    emtr->axis = *axis;
-}
-
-BOOL GF3dGfxRawResObj_GetTex4x4Key(BattleAnimSystem *system);
 
 enum Battler {
     BTLSCR_ALL_BATTLERS = 0,
@@ -98,9 +71,7 @@ extern const VecFx32 ov07_022361F0[6][6];
 
 void ov07_02220CAC(SPLEmitter *emitter, GenericEmitterCallbackData *data);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 typedef struct {
     int a[7][4];
@@ -392,5 +363,5 @@ void ov07_02220CAC(SPLEmitter *emitter, GenericEmitterCallbackData *data) {
     } break;
     }
 
-    SPLEmitter_SetAxis(emitter, &axis);
+    SPL_SetEmitterAxis(emitter, &axis);
 }

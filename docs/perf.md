@@ -1426,7 +1426,7 @@ tools tell? Measured on the M2 (SoulSilver ss-r30, Cherrygrove warp 553:403, a b
 
 | tool | what it gives | Mac | phone | trust |
 | --- | --- | --- | --- | --- |
-| sys line / overlay "gpu X ms ~Y% busy" (sysmetrics.c) | GPU ms a tick: every renderer and present command buffer's GPUEnd - GPUStart, summed | yes | yes (Detailed) | **overstates**: the present's command buffer starts (its vertex stage) before the frame's is done and waits for it, so the overlap counts twice (M2: 13.5 ms/tick ~80% where the timestamps say 10.5 ms, 63%). And any busy % is at the clock the GPU's governor picked (below) |
+| sys line / overlay "gpu X ms ~Y% busy" (sysmetrics.c) | GPU ms a tick: every renderer and present command buffer's GPUEnd - GPUStart, summed, the second's total over all its ticks (a kept present adds none) | yes | yes (Detailed) | **overstates**: the present's command buffer starts (its vertex stage) before the frame's is done and waits for it, so the overlap counts twice (M2: 13.5 ms/tick ~80% where the timestamps say 10.5 ms, 63%). And any busy % is at the clock the GPU's governor picked (below) |
 | bench rows' metal: line | GPU ms a present (spans), renderer ms/s, "GPU spans ~N% (overlaps count twice)" | yes | perftest log | same overlap; good for A/Bs of the same setting |
 | Breakdown / perflog= (perf_NAME.txt) | CPU per stage (frame thread, the render call, the worker's stages) and, on Metal, GPU per pass from one command buffer a pass | yes | cfgscript only | CPU rows good. **The Metal GPU rows are wrong**: each split command buffer's span includes the wait for the one before (R, E, P, C ~10 ms each at 60 fps). Not fixed: use the GPU passes |
 | passes=1 rows (perftest) | each pass its own command buffer, committed and waited for | yes | perftest | real per-pass times but serialised, the GPU idles between passes and clocks down ("bottom clock"): proportions only |
@@ -1688,3 +1688,16 @@ the A/B.
 Left: a present that got no drawable is still entered in the panel model as shown (PACING-ARCH.md B2; the skip itself records a
 present as sent only with a drawable, so it sends the next one); the ProMotion lowering above; the skip under Present=gl and for
 vcore's uploaded pictures.
+
+2026-11-28: the skip never kept a present after the desktop launcher had drawn its icons (every Platinum run of the bug hunt: its
+launcher extracts the files first; any game picked in the Games window). The launcher's textures, freed when it goes down
+(launcher_gui.cpp FreeTex), stay in ImGui's list as destroyed until it comes up again (Reap), and UiHash took any texture not OK as
+an update due. A destroyed one asks nothing of the backend (ImGui_ImplMetal_UpdateTexture acts on WantCreate, WantUpdates and
+WantDestroy) and nothing draws with it: it no longer counts. Platinum, Twinleaf at the phone's settings (scratch/hitch/rt, Metal GPU
+time per second from the command buffers): standing, kept 0 -> ~105 of 120 presents a second, renderer 200 -> 96 ms, presents 98
+-> 22 ms; walking, 616 of 1609 kept, renderer 563 -> 543, presents 144 -> 119. `BWPORT_PRESENTSKIP=check` with
+`BWPORT_PRESENTHASH=1` on both: 600 would have been kept, 0 differ. The iOS launcher is UIKit (ios_launcher.m): the phone did not
+have this. The sys line's "~N% busy" was the mean of the frames with GPU work times the frames a second (sysmetrics.c), so it read
+higher when the skip left frames without any (standing: 41% with the skip, 17-19% without). Where every frame's GPU work is
+reported (Metal, the Breakdown window's queries) it is now the second's total over all its frames: standing, 1.6 ms/frame ~10% with
+the skip, 3.5 ms ~21% without (scratch/hitch/rt ptS-on, ptS-off). GL's timer bursts keep the mean of the frames timed.

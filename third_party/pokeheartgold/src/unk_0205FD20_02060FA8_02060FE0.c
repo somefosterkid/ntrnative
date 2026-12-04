@@ -794,11 +794,11 @@ u32 sub_02060FE0(LocalMapObject *mapObj, s32 dir) {
     FieldSystem *pFVar5;
     u32 uVar6;
 
-    uVar1 = MapObject_GetXCoord((LocalMapObject *)mapObj);
+    uVar1 = MapObject_GetXCoord(mapObj);
     iVar2 = GetDeltaXByFacingDirection(dir);
-    uVar3 = MapObject_GetZCoord((LocalMapObject *)mapObj);
+    uVar3 = MapObject_GetZCoord(mapObj);
     iVar4 = GetDeltaYByFacingDirection(dir);
-    pFVar5 = MapObject_GetFieldSystem((LocalMapObject *)mapObj);
+    pFVar5 = MapObject_GetFieldSystem(mapObj);
     uVar6 = sub_020548EC(pFVar5, uVar1 + iVar2, uVar3 + iVar4);
     return uVar6 & 0xff;
 }

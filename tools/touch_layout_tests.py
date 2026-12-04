@@ -8,14 +8,14 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from touch_layout import touch_rect, click_point, view
+from touch_layout import touch_rect, click_point, view, effective
 
 SIZES = [(512, 768), (700, 900), (1100, 480), (420, 330), (256, 384), (300, 200), (1280, 1024), (1700, 720), (2600, 1500), (3, 3)]
 BARS = [0, 19, 23]
 
 
 def all_cases():
-    for layout in ('vertical', 'horizontal', 'large'):
+    for layout in ('vertical', 'horizontal', 'large', 'top', 'pip'):
         for swap in (False, True):
             for integer in (False, True):
                 for side in (False, True):
@@ -36,12 +36,20 @@ def t_geometry():
         vx, top, vw, vh, factor, px, pw = view(layout, integer, W, H, bar, side)
         if W < 8 or H < 8:
             continue
+        if layout == 'top':
+            assert r == (0.0, 0.0, 0.0, 0.0), (tag, r)   # no touch screen
+            n += 1
+            continue
+        layout = effective(layout, W, H, bar)   # 'large' in a portrait or square window is stacked
         assert 0 <= x0 < x1 <= W + 1e-3 and bar - 1e-3 <= y0 < y1 <= H + 1e-3, (tag, r)
         assert vx >= 0 and vx + vw + pw <= W + 1, tag
         if W < 8 or H < 8:
             continue
         tw, th = x1 - x0, y1 - y0
-        assert abs(tw / th - 256 / 192) < 0.02 + 1.5 / min(tw, th), (tag, r)
+        assert tw * 3 == th * 4 and tw == int(tw), (tag, r)   # 2026-12: exactly the DS's 4:3 in whole pixels (SimLayout_Snap43)
+        if layout == 'pip':   # (over the top screen's lower right corner, at 0.4 of its scale)
+            assert x0 >= vx + vw / 2 and y0 >= top + vh / 2 and x1 == vx + vw and y1 == top + vh, (tag, r, (vx, top, vw, vh))
+            assert abs(tw - 0.4 * vw) <= 4, (tag, r)
         if integer and factor >= 1.0:
             assert abs(factor - round(factor)) < 1e-6 and abs(tw / 256 - round(tw / 256)) < 0.51, (tag, tw)
         if layout == 'vertical':
@@ -50,6 +58,7 @@ def t_geometry():
             assert (x0 < vx + vw / 2 - 0.01) == swap or vw < 2, tag
         if layout == 'large':
             assert (tw > vw / 2) == swap, tag
+            assert W > H - bar, tag
         n += 1
     assert n > 500, n
 
@@ -60,6 +69,9 @@ def t_mapping():
             continue
         tag = (layout, swap, integer, side, bar, W, H)
         r = touch_rect(layout, swap, integer, W, H, bar, side)
+        if layout == 'top':
+            assert click_point(r, W // 2, H // 2) is None, tag
+            continue
         if r[2] - r[0] < 200:
             continue
         L, T, R, B = pix(r[0]), pix(r[1]), pix(r[2]) - 1, pix(r[3]) - 1
@@ -84,7 +96,21 @@ def t_known():
     # integer: factor 2 -> 512x768 centred (x 94, top 66); swapped: the upper half
     assert touch_rect('vertical', True, True, 700, 900, 0, False) == (94.0, 66.0, 606.0, 450.0)
     # a 20 px bar: the area under it is 880 high
-    assert touch_rect('vertical', False, False, 700, 900, 20, False)[3] == 900.0
+    # (its top at the area's middle, 20 + 440; 4:3 exactly it ends 2 above the window's bottom)
+    assert touch_rect('vertical', False, False, 700, 900, 20, False)[1::2] == (460.0, 898.0)
+    # 'large' in a portrait (700x900) or square window is stacked: the same touch rectangle as 'vertical'
+    for (W, H) in ((700, 900), (800, 800)):
+        for swap in (False, True):
+            assert touch_rect('large', swap, False, W, H, 0, False) == touch_rect('vertical', swap, False, W, H, 0, False)
+    assert effective('large', 700, 900, 0) == 'vertical' and effective('large', 1100, 480, 19) == 'large'
+    assert effective('large', 900, 919, 19) == 'vertical' and effective('large', 901, 919, 19) == 'large'   # area 900 high: square
+    # landscape 1100x480: factor min(1100/768, 480/384) = 1.25 -> 960x480 at x 70, the touch screen its lower right 1/3 x 1/2
+    assert touch_rect('large', False, False, 1100, 480, 0, False) == (710.0, 240.0, 1030.0, 480.0)
+    # picture in picture, 700x900: the top screen 700x525 at y 187, the touch screen 0.4 of it in its lower right corner
+    assert touch_rect('pip', False, False, 700, 900, 0, False) == (420.0, 502.0, 700.0, 712.0)
+    # 4:3 exactly: a 1000x700 stacked window (factor 1.8229: a 467 x 700 box at x 266), the touch screen 467 x 350 edge-wise -> 464 x
+    # 348 centred in its row, its top on the top screen's bottom
+    assert touch_rect('vertical', False, False, 1000, 700, 0, False) == (267.0, 350.0, 731.0, 698.0)
 
 
 if __name__ == '__main__':

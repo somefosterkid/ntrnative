@@ -22,7 +22,7 @@ s32 ov74_0222A504(OverlayManager *man) {
     return 0x21;
 }
 
-s32 ov74_022365FC(void);
+BOOL ov74_022365FC(void);
 
 s32 ov74_0222A538(OverlayManager *man);
 

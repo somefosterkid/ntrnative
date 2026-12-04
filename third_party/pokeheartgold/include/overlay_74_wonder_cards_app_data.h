@@ -167,7 +167,7 @@ struct WonderCardsAppData {
     int queuedState;                                    // 0x2C40
     SpriteList *spriteList;                             // 0x2C44
     G2dRenderer g2dRenderer;                            // 0x2C48
-    SpriteResourceCollection *spriteResourceCollections[6]; // 0x2D70
+    GF_2DGfxResMan *spriteResourceCollections[6]; // 0x2D70
     SpriteResource *spriteResources[6];                 // 0x2D88
     SpriteResourcesHeader spriteResourceHeader;         // 0x2DA0
     Sprite *shareScreenBtnSprites[2];                   // 0x2DC4

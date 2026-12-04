@@ -2,6 +2,7 @@
 #include "constants/heap.h"
 #include "filesystem.h"
 #include "field/overlay_01_021FB878.h"
+#include "unk_02018000.h"
 
 struct Field3DModelAnimation;
 
@@ -11,7 +12,7 @@ struct NARC;
 
 void ov45_0222D740(void *param0);
 
-void sub_020180BC(Field3DModelAnimation *anim, const Field3dModel *model, NARC *narc, u32 memberIndex, enum HeapID heapID, NNSFndAllocator *allocator);
+
 
 typedef struct {
     u32 unk_00[18];

@@ -8,11 +8,11 @@ s32 sub_02006B84(void);
 
 s32 sub_02006BB0(s32);
 
-s32 IsFanfarePlaying(void);
+BOOL IsFanfarePlaying(void);
 
 void sub_02006C04(u16);
 
-s32 IsFanfarePlaying(void) {
+BOOL IsFanfarePlaying(void) {
     u8 a0;
 
     GF_SdatGetAttrPtr(0xEU);

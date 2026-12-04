@@ -52,6 +52,34 @@ typedef struct GymLeaderEncounterEffect {
 
 // sizeof(GymLeaderEncounterEffect) == 0x298 on the DS
 
+// Parameters of ov115_0225F978 (8 bytes each, _02260388 and following): two sprite/NARC ids, a step count and a text id.
+typedef struct Ov115TrainerEffectParam {
+    u16 unk_0;
+    u8 unk_2;
+    u8 unk_3;
+    u8 pad_4[2];
+    u16 unk_6;
+} Ov115TrainerEffectParam;
+// sizeof(Ov115TrainerEffectParam) == 8
+
+// The work of ov115_0225F978 (Heap_Alloc 0xC5 * 4 there).
+typedef struct Ov115TrainerEffect {
+    QuadraticInterpolationTaskFX32 posX;
+    QuadraticInterpolationTaskFX32 posY;
+    QuadraticInterpolationTaskFX32 posX2;
+    LinearInterpolationTaskS32 brightness;
+    UnkStruct_ov5_021DE47C renderer;
+    UnkStruct_ov5_021DE5A4 resources[4];
+    Sprite *sprites[4];
+    VecFx32 basePos[2];
+    UnkStruct_ov5_021E5128 scaleSprites;
+    Window nameWindow;
+    BOOL isFemale;
+    s32 palFileID;
+    u8 pad_30C[8];
+} Ov115TrainerEffect;
+// sizeof(Ov115TrainerEffect) == 0x314
+
 void ov115_0225F020(UnkStruct_ov5_021E5128 *param0, UnkStruct_ov5_021DE47C *param1, UnkStruct_ov5_021DE5A4 *param2, fx32 param3, fx32 param4, u32 param5);
 void ov115_0225F09C(UnkStruct_ov5_021E5128 *param0);
 u32 ov115_0225F0B4(UnkStruct_ov5_021E5128 *param0);
@@ -77,7 +105,8 @@ void ov115_0225F8D8(SysTask *arg0, struct EncounterEffect *arg1);
 void ov115_0225F8FC(SysTask *arg0, struct EncounterEffect *arg1);
 void ov115_0225F920(SysTask *arg0, struct EncounterEffect *arg1);
 void ov115_0225F944(SysTask *arg0, struct EncounterEffect *arg1);
-void ov115_0225F968(void *arg0);
+u32 ov115_0225F968(void *arg0);
+s32 ov115_0225F978(struct EncounterEffect *encEffect, enum HeapID heapID, const Ov115TrainerEffectParam *param);
 
 void ov115_02260254(Sprite *param_1, enum HeapID param_2, s32 param_3, u8 param_4, u16 param_5);
 

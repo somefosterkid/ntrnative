@@ -10,6 +10,8 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "battle/battle.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "sprite_system.h"
+#include "gf_gfx_loader.h"
 
 struct BattleMonOBJData;
 
@@ -131,7 +133,7 @@ ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *sp
 
 void ManagedSprite_TickFrame(ManagedSprite *managedSprite);
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 
 typedef struct SpriteSystemContext {
     SpriteSystem *spriteSys;
@@ -166,7 +168,7 @@ void ov12_0223C1C4(BattleSystem *battleSys, u8 *battlerTypes);
 
 void ov12_0223C1F4(BattleSystem *battleSys, Pokepic **monSprites);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

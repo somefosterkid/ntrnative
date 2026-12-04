@@ -7,10 +7,11 @@
 
 void ov82_0223F7B4(s32 netID, s32 unused, void *data, void *arg3) {
     BattleHallApp *context = arg3;
+    u16 *payload = data;
 
     context->numSelectionMsgsReceived = (u8)(context->numSelectionMsgsReceived + 1);
     if (netID != sub_0203769C()) {
-        context->partnersSelectedCell = (u8) * (u16 *)((u8 *)data + 2);
+        context->partnersSelectedCell = (u8)payload[1];
         if (sub_0203769C() == 0) {
             if (context->selectionID != 0xFF) {
                 context->partnersSelectedCell = 0U;
@@ -18,9 +19,9 @@ void ov82_0223F7B4(s32 netID, s32 unused, void *data, void *arg3) {
                 context->selectionID = (u8)(context->partnersSelectedCell + 0x14);
             }
         } else {
-            context->selectionID = (u8) * (u16 *)((u8 *)data + 4);
+            context->selectionID = (u8)payload[2];
         }
-        *context->partnersLevel = *(u16 *)((u8 *)data + 6);
+        *context->partnersLevel = payload[3];
     }
 }
 

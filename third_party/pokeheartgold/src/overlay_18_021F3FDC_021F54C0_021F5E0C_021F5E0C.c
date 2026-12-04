@@ -5,7 +5,6 @@
 #include "sprite.h"
 #include "sprite_system.h"
 
-void ov18_021F5EFC(PokedexAppData *, u32, u32);
 
 void ov18_021F61DC(PokedexAppData *, u32, s32, u8 *, u32);
 

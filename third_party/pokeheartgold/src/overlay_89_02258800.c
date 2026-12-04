@@ -7,6 +7,7 @@
 #include "struct_defs/resdat_narc_structs.h"
 #include "font.h"
 #include "field/field_3d_model.h"
+#include "unk_020210A0.h"
 
 struct OverlayManager;
 
@@ -474,7 +475,7 @@ typedef u32 TextColor;
 
 void EnableTouchPad(void);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
+
 
 UnkStruct_02012744 *FontSystem_NewInit(int param0, enum HeapID heapID);
 
@@ -587,7 +588,7 @@ void ov89_0225A260(UnkStruct_ov113_0225DBCC *param0, UnkStruct_ov113_0225E250 *p
 
 int ov89_02258800(OverlayManager *appMan, int *param1);
 
-SaveData *ov45_0222A2C8(WiFiPlazaSystem *param0);
+SaveData *ov45_0222A2C8(const WiFiPlazaSystem *param0);
 
 BOOL ov45_0222A2CC(const WiFiPlazaSystem *param0);
 

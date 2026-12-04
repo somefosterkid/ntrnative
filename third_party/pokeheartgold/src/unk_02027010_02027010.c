@@ -6,7 +6,7 @@ extern const char _020F6458[];
 
 void sub_02027010(void) {
     FSArchive *arc;
-    u8 *header;
+    CARDRomHeader *header;
 
     if (!FS_IsAvailable()) {
         OS_Terminate();
@@ -21,12 +21,12 @@ void sub_02027010(void) {
     }
 
     arc = FS_FindArchive(_020F6458, 3);
-    header = (u8 *)(HW_MAIN_MEM + 0x007ff000);
-    arc->fat = *(u32 *)(header + 0x48);
-    arc->fat_size = *(u32 *)(header + 0x4C);
-    arc->fnt = *(u32 *)(header + 0x40);
-    arc->fnt_size = *(u32 *)(header + 0x44);
-    if (*(u32 *)(header + 0xC) != 0x4A414441 || *(u16 *)(header + 0x10) != 0x3130) {
+    header = (CARDRomHeader *)(HW_MAIN_MEM + 0x007ff000);
+    arc->fat = header->fat.offset;
+    arc->fat_size = header->fat.length;
+    arc->fnt = header->fnt.offset;
+    arc->fnt_size = header->fnt.length;
+    if (header->game_code != 0x4A414441 || header->maker_code != 0x3130) {
         OS_Terminate();
     }
 }

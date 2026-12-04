@@ -31,8 +31,6 @@ struct DWCstInetControl;
 
 struct EvolutionData;
 
-struct G2dRenderer;
-
 struct GTSApplicationState;
 
 struct GTSBoxPokemonCriteria;
@@ -63,15 +61,6 @@ struct Options;
 
 struct Pokemon;
 
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -100,9 +89,6 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
 typedef u16 charcode_t;
 
 enum TaskState {
@@ -127,7 +113,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 typedef struct ColoredArrow ColoredArrow;
@@ -138,15 +123,7 @@ typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
 typedef struct Menu Menu;
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
-
 
 void ov70_02239D44(void *arg0, s32 arg1);
 

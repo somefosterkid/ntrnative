@@ -20,8 +20,6 @@ struct BgConfig;
 
 struct ColoredArrow;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct ListMenuTemplate;
@@ -37,14 +35,6 @@ struct NamingScreenArgs;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -95,8 +85,6 @@ struct ApplicationManager {
 
 typedef u16 charcode_t;
 
-
-
 void Heap_Free(void *ptr);
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
@@ -107,7 +95,6 @@ enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
-
 
 struct SysTaskManager {
     u16 maxTasks;
@@ -122,10 +109,7 @@ struct SysTaskManager {
 
 typedef struct PlayerProfile TrainerInfo;
 
-
-
 typedef struct StringTemplate StringTemplate;
-
 
 typedef struct {
     int unk_00;
@@ -156,8 +140,6 @@ typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
 typedef struct Menu Menu;
-
-
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
@@ -307,8 +289,6 @@ enum ButtonMode {
     BUTTON_MODE_L_IS_A = 3,
 };
 
-
-
 enum FadeMode {
     FADE_BOTH_SCREENS = 0,
     FADE_MAIN_THEN_SUB,
@@ -430,7 +410,6 @@ BOOL ov64_0222FBA4(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2
 
 void ov64_0222FC1C(PalPadRoster *param0, PalPadShared *param1, PalPadGfx *param2, enum HeapID heapID);
 
-
 void ov43_0222C550(PalPadRoster *param0, PalPadGfx *param1, u32 param2, enum HeapID heapID);
 
 void ov43_0222C918(UnkStruct_ov64_02230074 *param0, PalPadShared *param1, PalPadGfx *param2, UnkStruct_ov63_0222AE60 *param3, const UnkStruct_ov64_022300E4 *param4, const UnkStruct_ov64_022301B4 *param5, u32 param6, enum HeapID heapID);
@@ -480,7 +459,6 @@ BOOL System_GetTouchNew(void);
 void ov43_0222B55C(PalPadMenu *);
 
 void ov43_0222B408(PalPadMenu *, PalPadGfx *);
-
 
 int ov43_0222AE2C(PalPadShared *param0, PalPadGfx *param1);
 

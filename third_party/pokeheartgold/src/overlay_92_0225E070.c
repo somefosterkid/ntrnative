@@ -20,7 +20,7 @@
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
 
-void ov92_0225E070(void *arg0);
+void ov92_0225E070(UnkStruct_ov116_02262A8C *arg0);
 
 struct G3DPipelineBuffers;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
@@ -35,20 +35,20 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
 void ov92_0225E100(UnkStruct_ov116_02262A8C *param0);
 
-void ov92_0225E070(void *arg0) {
+void ov92_0225E070(UnkStruct_ov116_02262A8C *arg0) {
     MsgData *msgData;
     String *string;
 
-    InitWindow(arg0 + 0x1FE0);
-    AddWindowParameterized(*(BgConfig **)((u8 *)(*(void **)((u8 *)arg0 + 0x14)) + 0x10), arg0 + 0x1FE0, 7U, 2U, 0x13U, 0x1CU, 4U, 0xEU, 0x130U);
-    FillWindowPixelBuffer(arg0 + 0x1FE0, 0xFFU);
+    InitWindow(&arg0->unk_1FC8);
+    AddWindowParameterized(arg0->unk_14->unk_10, &arg0->unk_1FC8, 7U, 2U, 0x13U, 0x1CU, 4U, 0xEU, 0x130U);
+    FillWindowPixelBuffer(&arg0->unk_1FC8, 0xFFU);
     msgData = NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, NARC_msgdata_msg, 0xEB, HEAP_ID_113);
     string = NewString_ReadMsgData(msgData, 0);
-    AddTextPrinterParameterized(arg0 + 0x1FE0, FONT_SYSTEM, string, 0U, 0U, 0U, NULL);
+    AddTextPrinterParameterized(&arg0->unk_1FC8, FONT_SYSTEM, string, 0U, 0U, 0U, NULL);
     String_Delete(string);
     DestroyMsgData(msgData);
-    DrawFrameAndWindow1(arg0 + 0x1FE0, 0, 0xB4U, 0xDU);
-    CopyWindowToVram(arg0 + 0x1FE0);
+    DrawFrameAndWindow1(&arg0->unk_1FC8, 0, 0xB4U, 0xDU);
+    CopyWindowToVram(&arg0->unk_1FC8);
 }
 
 static inline void inline_ov61_0222C3B0(UnkStruct_ov61_0222C3B0 *param0, NARC *param1, int param2, enum HeapID heapID) {

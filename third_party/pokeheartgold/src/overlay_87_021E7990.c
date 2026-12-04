@@ -25,8 +25,6 @@ struct MessagePrinter;
 struct MsgData;
 struct PaletteAnimator;
 struct ScratchOffCardsAppSprite;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct YesNoPrompt;
 typedef struct PaletteAnimator PaletteAnimator;

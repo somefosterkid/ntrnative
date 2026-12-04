@@ -2,8 +2,6 @@
 
 #include "unk_02031B0C.h"
 
-s32 sub_02031D6C(ApricornJuice *arg0);
-
 s32 sub_02031D6C(ApricornJuice *a0) {
     if (sub_02031D80(a0) != 0) {
         return 1;

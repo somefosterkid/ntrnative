@@ -90,7 +90,7 @@ struct SpriteAnimFrame {
 
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
-s32 ov80_02237254(u8);
+BOOL ov80_02237254(u8);
 
 void ov81_02240658(BattleFactoryApp *, u32);
 

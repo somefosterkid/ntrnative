@@ -4,7 +4,7 @@
 #include "overlay_96_ov96_cb_table.h"
 
 /* type copied from src/overlay_96_0221A56C_0221A56C.c:3 (defined in a .c file) */
-typedef void (*ov96_0221D9A0_Fn)(u32, u32, void *, u32);
+typedef void (*ov96_0221D9A0_Fn)(void *, u32, void *, u32);
 
 extern char ov96_0221A57C[];
 extern char ov96_0221A5B8[];
@@ -21,7 +21,7 @@ extern Ov96_CbFn ov96_0221D9C8[10];
 extern ov96_0221D9A0_Fn ov96_0221D9A0[10];
 
 /* ov96_0221D9A0: asm overlay_96_0221A730_0221D9A0.s rodata+0x0 (40 bytes) */
-ov96_0221D9A0_Fn ov96_0221D9A0[10] = { (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(unsigned long, unsigned long, void *, unsigned long))&ov96_0221A5B8 };
+ov96_0221D9A0_Fn ov96_0221D9A0[10] = { (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A57C, (void (*)(void *, unsigned long, void *, unsigned long))&ov96_0221A5B8 };
 
 /* ov96_0221D9C8: asm overlay_96_0221A730_0221D9A0.s rodata+0x28 (40 bytes) */
 Ov96_CbFn ov96_0221D9C8[10] = { (short (*)(unsigned short))&ov96_0221A640, (short (*)(unsigned short))&ov96_0221A670, (short (*)(unsigned short))&ov96_0221A680, (short (*)(unsigned short))&ov96_0221A690, (short (*)(unsigned short))&ov96_0221A69C, (short (*)(unsigned short))&ov96_0221A6B0, (short (*)(unsigned short))&ov96_0221A6D0, (short (*)(unsigned short))&ov96_0221A700, (short (*)(unsigned short))&ov96_0221A720, 0 };

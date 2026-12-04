@@ -1,10 +1,10 @@
 #include "global.h"
+#include "overlay_112.h"
 
 #include "sprite.h"
 #include "sprite_system.h"
 #include "overlay_112_pokewalker_app.h"
 
-s32 ov112_021E7668(void);
 
 void ov112_021EA60C(Ov112PokewalkerApp *param_1) {
     u16 uVar1;

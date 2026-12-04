@@ -79,6 +79,7 @@ void MoveTutorMenu_SetListItem(struct FieldMenuManager *menu, int a1, int a2, in
 void ov01_021F7704(LocalMapObject *object);
 void ov01_021F9408(LocalMapObject *object, u32 dir);
 u8 ov01_022055DC(LocalMapObject *object);
+u32 ov01_022056C4(LocalMapObject *object, u32 which);
 void ov01_02205604(LocalMapObject *object, int *p_x, int *p_y);
 void ov01_021FF0E4(LocalMapObject *object, int a1, int x, int y, int a4);
 void ov01_021FF964(LocalMapObject *object, int a1, int x, int y, int a4);
@@ -141,5 +142,6 @@ void ov01_021F42F8(SaveInfoWindow *a0);
 void ov01_021F434C(SaveInfoWindow *a0);
 SaveInfoWindow *ov01_021F4360(FieldSystem *fieldSystem, enum HeapID heapID, u8 a2);
 void ov01_021F43D0(SaveInfoWindow *a0);
+
 
 #endif // POKEHEARTGOLD_OVERLAY_01_H

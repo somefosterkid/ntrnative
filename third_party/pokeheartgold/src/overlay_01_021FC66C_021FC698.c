@@ -16,7 +16,7 @@
 #if defined(SDK_PORT) || defined(NONMATCHING)
 #include "field/encounter_check.h"
 #else
-s32 FieldSystem_PerformFishEncounterCheck();
+BOOL FieldSystem_PerformFishEncounterCheck();
 #endif
 
 s32 ov01_021FC76C(SysTask *arg0);
@@ -27,9 +27,9 @@ SysTask *ov01_021FC748(FieldSystem *, s32, s32);
 
 void ov01_021FC784(SysTask *);
 
-s32 Task_OverworldFish(TaskManager *taskManager);
+BOOL Task_OverworldFish(TaskManager *taskManager);
 
-s32 Task_OverworldFish(TaskManager *taskManager) {
+BOOL Task_OverworldFish(TaskManager *taskManager) {
     BattleSetup *temp_r0_3;
     FieldSystem *temp_r4;
     s32 temp_r7;

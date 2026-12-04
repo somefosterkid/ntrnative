@@ -34,8 +34,6 @@ struct MailMessage;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -80,17 +78,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -198,8 +188,6 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MULTI_ANIM,
     SPRITE_RESOURCE_MAX,
 };
-
-
 
 typedef struct {
     NARC *unk_00;
@@ -763,7 +751,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;

@@ -27,6 +27,7 @@
 #include "unk_02026E30.h"
 #include "unk_0203A3B0.h"
 #include "vram_transfer_manager.h"
+#include "frontier_map_internal.h"
 
 struct BgConfig;
 
@@ -94,43 +95,6 @@ struct UnkTemplate_ov42_022293B8;
 
 s32 ov80_0222ACA0(s32 index, s32 fieldSel);
 
-typedef struct FrontierMapSpriteData {
-    ManagedSprite *sprites[8];
-    u16 ids[8];
-    u32 flags;
-    u16 resIds[8];
-} FrontierMapSpriteData;
-
-typedef struct FrontierMapInternal {
-    BgConfig *bgConfig;
-    PaletteData *paletteData;
-    void *work;
-    GF3DVramMan *vramMan;
-    void *particles;
-    UnkStruct_ov42_022280A8 *unk14;
-    UnkStruct_ov42_02227F68 *unk18;
-    UnkStruct_ov44_02232914 scroll;
-    UnkStruct_ov42_02228EDC *unk20;
-    UnkStruct_ov42_022293B8 *unk24;
-    UnkStruct_ov42_022293B8 *unk28;
-    UnkStruct_ov42_02229A40 *unk2C;
-    UnkStruct_ov42_022299C0 *unk30;
-    SpriteSystem *spriteSystem;
-    SpriteManager *spriteManager;
-    FrontierMapSpriteData spriteData;
-    ManagedSprite *unk80[4];
-    u8 unk90[4];
-    SysTask *unk94;
-    SysTask *unk98;
-    SysTask *unk9C;
-    SysTask *unkA0;
-    u8 unkA4[4];
-    s16 unkA8;
-    s16 unkAA;
-    u8 padAC[0xC1 - 0xAC];
-    u8 scene;
-    u8 padC2[2];
-} FrontierMapInternal;
 
 typedef struct FrontierMapBgTemplates {
     BgTemplate t[3];

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_45.h"
 #include "constants/heap.h"
 #include "save.h"
 #include "unk_struct_ov66_02232B20.h"
@@ -14,14 +15,11 @@ u32 ov45_0222AB78(void *param_1, u32 param_2);
 
 struct PasswordWordBank;
 struct PlayerProfile;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 s32 ov45_0222EC90(u32 param0);
-void ov45_0222EEF0(u32 param0, const void *param1, u32 param2);
 typedef struct {
     s32 unk_00[4];
     u8 unk_10;

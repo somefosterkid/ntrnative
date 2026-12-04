@@ -21,6 +21,7 @@
 #include "camera.h"
 #include "particle_system.h"
 #include "overlay_07_bg_scroll_context.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -38,7 +39,6 @@ typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
 extern BOOL ov07_0221F9A8(BattleAnimSystem *system, int params[], int count);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_02231B90(BattleAnimSystem *system, int battler, VecFx32 *pos);
 

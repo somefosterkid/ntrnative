@@ -42,6 +42,7 @@
 #include "linear_interpolation_task.h"
 #include "overlay_01_unk_struct_ov5_021ded04.h"
 #include "save_palpad.h"
+#include "overlay_120.h"
 
 s32 ov01_021F0CDC(void *);
 
@@ -78,8 +79,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -727,10 +726,9 @@ enum PoketchAppID {
     POKETCH_APPID_NONE = -1,
 };
 typedef struct Poketch Poketch;
-void ov01_021EFE34(LinearInterpolationTaskS32 *task, int start, int end, int numSteps);
+
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

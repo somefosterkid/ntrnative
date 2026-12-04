@@ -6,9 +6,9 @@
 #include "task.h"
 #include "unk_02062108.h"
 
-s32 ov01_02205A60(TaskManager *taskMan);
+BOOL ov01_02205A60(TaskManager *taskMan);
 
-s32 ov01_02205A60(TaskManager *taskMan) {
+BOOL ov01_02205A60(TaskManager *taskMan) {
     FieldSystem *temp_r5;
     LocalMapObject *temp_r5_2;
     u32 *temp_r4;

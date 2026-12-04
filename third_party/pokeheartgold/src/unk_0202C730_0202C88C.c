@@ -3,58 +3,41 @@
 #include "friend_group.h"
 #include "string_util.h"
 #include "unk_0202C730.h"
+#include "record_mixed_rng.h"
 
 
-s32 sub_0202C8C4(void *arg0);
-
-typedef u16 charcode_t;
-typedef struct RecordMixedRNG {
-    charcode_t groupName[7 + 1];
-    charcode_t playerName[7 + 1];
-    u8 gender;
-    u8 language;
-    u16 dummy;
-    u32 seed;
-    u32 rand;
-} RecordMixedRNG;
-BOOL StringNotEqualN(const charcode_t *str1, const charcode_t *str2, u32 num);
-BOOL sub_0202C8E4(const RecordMixedRNG *entry1, const RecordMixedRNG *entry2);
-
-BOOL sub_0202C88C(SAV_FRIEND_GRP *group, u16 *a1) {
-    BOOL BVar1;
-    s32 iVar2;
-
-    if (*a1 == 0xffff) {
-        return 0;
+BOOL sub_0202C88C(const SAV_FRIEND_GRP *savFriendGrp, const u16 *groupName) {
+    s32 i;
+    
+    if (*groupName == 0xFFFF) {
+        return FALSE;
     }
-    iVar2 = 0;
+    i = 0;
     do {
-        BVar1 = StringNotEqualN(a1, (u16 *)group, 8);
-        if (BVar1 == 0) {
-            return 1;
+        if (StringNotEqualN(groupName, savFriendGrp->groups[i].groupName, NELEMS(savFriendGrp->groups[i].groupName)) == FALSE) {
+            return TRUE;
         }
-        iVar2 = iVar2 + 1;
-        group = (SAV_FRIEND_GRP *)((u8 *)group + 0x2c);
-    } while (iVar2 < 6);
-    return 0;
+        i++;
+    } while (i < RECORD_MIXED_RNG_MAX);
+    return FALSE;
 }
 
-s32 sub_0202C8C4(void *arg0) {
-    if (*(u16 *)arg0 == 0xFFFF) {
+BOOL sub_0202C8C4(const RecordMixedRNG *entry) {
+    if (entry->groupName[0] == 0xFFFF) {
         return 1;
     }
-    if (*(u16 *)((u8 *)arg0 + 0x10) == 0xFFFF) {
+    if (entry->playerName[0] == 0xFFFF) {
         return 1;
     }
     return 0;
 }
 
 BOOL sub_0202C8E4(const RecordMixedRNG *entry1, const RecordMixedRNG *entry2) {
-    if (StringNotEqualN(entry1->playerName, entry2->playerName, 7 + 1)) {
+    if (StringNotEqualN(entry1->playerName, entry2->playerName, NELEMS(entry1->playerName))) {
         return 0;
     }
 
-    if (StringNotEqualN(entry1->groupName, entry2->groupName, 7 + 1)) {
+    if (StringNotEqualN(entry1->groupName, entry2->groupName, NELEMS(entry1->groupName))) {
         return 0;
     }
 

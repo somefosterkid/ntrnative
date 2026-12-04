@@ -8,9 +8,9 @@
 #include "overlay_manager.h"
 #include "overlay_105_unk_struct_ov105_021e5900.h"
 
-s32 ov105_021E5B14(OverlayManager *man, s32 *state);
+BOOL ov105_021E5B14(OverlayManager *man, s32 *state);
 
-s32 ov105_021E5B14(OverlayManager *man, s32 *state) {
+BOOL ov105_021E5B14(OverlayManager *man, s32 *state) {
     UnkStruct_ov105_021E5900 *data;
     UnkStruct_ov105_Model *model;
     u8 i;

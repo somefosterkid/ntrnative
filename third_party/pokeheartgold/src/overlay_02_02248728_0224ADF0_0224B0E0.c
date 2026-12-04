@@ -3,8 +3,9 @@
 #include "map_object.h"
 #include "sprite.h"
 #include "overlay_02_hmcut_in.h"
+#include "overlay_01_021FCD2C.h"
 
-s32 ov01_021FCD8C(SysTask *, s32, s32, s32);
+
 
 s32 ov02_0224B2C0(void *);
 

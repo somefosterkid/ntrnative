@@ -26,7 +26,7 @@ struct UnkStruct_ov70_0226C39C_t {
     s32 unk_50[4];
 };
 
-void ov49_02268640(UnkStruct_ov70_0226C4CC *param0, const GXRgb *param1);
+void ov49_02268640(void *param0, const GXRgb *param1);
 
 extern const UnkStruct_ov70_0226E678 ov49_0226A7E0[6];
 

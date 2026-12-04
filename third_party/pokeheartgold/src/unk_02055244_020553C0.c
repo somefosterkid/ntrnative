@@ -15,9 +15,10 @@
 #include "save.h"
 #include "sys_task.h"
 #include "unk_0200A090.h"
+#include "task.h"
 
 FieldSystem *TaskManager_GetFieldSystem(TaskManager *task);
-int *TaskManager_GetStatePtr(TaskManager *task);
+
 void CallTask_RestoreOverworld(TaskManager *task);
 void CallTask_FadeFromBlack(TaskManager *task);
 enum MapHeaderID {

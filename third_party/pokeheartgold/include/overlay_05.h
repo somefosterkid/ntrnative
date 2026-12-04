@@ -33,7 +33,7 @@ s32 ov05_0221CC04(struct UnkStruct_ov10_0221FB28_t *arg0);
 s32 ov05_0221CC58(struct UnkStruct_ov10_0221FB28_t *arg0);
 s32 ov05_0221CC74(SysTask *arg0, struct UnkStruct_ov10_0221FB28_t *arg1);
 
-struct ManagedSprite *ov05_0221CDC4(struct UnkStruct_ov10_0221FB28_t *arg0, void *arg1);
+struct ManagedSprite *ov05_0221CDC4(struct UnkStruct_ov10_0221FB28_t *arg0, const u32 *arg1);
 
 void ov05_0221CE50(struct UnkStruct_ov10_0221FB28_t *arg0);
 
@@ -53,7 +53,7 @@ void ov05_0221D5DC(struct UnkStruct_ov10_0221FB28_t *arg0);
 
 void ov05_0221D890(struct UnkStruct_ov10_0221FB28_t *arg0);
 
-void ov05_0221D904(u8 **param_1);
+void ov05_0221D904(struct UnkStruct_ov10_0221FB28_t *param_1);
 
 u32 ov05_0221DB4C(u32 param0, BOOL param1);
 u32 ov05_0221DB70(u32 param0, BOOL param1);

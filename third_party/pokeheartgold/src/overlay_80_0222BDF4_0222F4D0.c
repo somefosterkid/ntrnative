@@ -23,25 +23,6 @@ struct ListMenu;
 struct Menu;
 struct MsgData;
 struct MessageFormat;
-typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
 typedef struct BattleFrontier BattleFrontier;
 typedef struct ColoredArrow ColoredArrow;
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);

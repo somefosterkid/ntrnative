@@ -26,6 +26,7 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_battle_bg_anim.h"
 #include "overlay_07_battle_anim_tracking.h"
+#include "gf_gfx_loader.h"
 
 struct BattleAnimSystem;
 
@@ -61,7 +62,7 @@ typedef struct BattleBackgroundReference {
     int paletteSrcSize;
 } BattleBackgroundReference;
 
-s32 sub_020154B0(ParticleSystem *particleSystem);
+BOOL sub_020154B0(ParticleSystem *particleSystem);
 
 enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_BATT_BG = 0,
@@ -92,7 +93,7 @@ SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority
 
 void Heap_Free(void *ptr);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 

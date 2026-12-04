@@ -12,8 +12,6 @@
 s32 ov41_0224B250(UnkStruct_ov22_0225AB54 *);
 
 struct BgConfig;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct SysTask;
 struct SysTaskQueue;
 struct Window;

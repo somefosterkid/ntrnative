@@ -40,6 +40,8 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "gf_gfx_planes.h"
+#include "overlay_80_battle_tower.h"
+#include "field/terrain_collision_manager.h"
 
 struct BattleRegulation;
 struct BattleTower;
@@ -696,9 +698,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
-typedef struct ListMenu2D ListMenu2D;
 typedef struct TradeRoomArgs TradeRoomArgs;
 typedef struct FogManager FogManager;
 typedef struct UnkStruct_ov5_021EB0E0 UnkStruct_ov5_021EB0E0;
@@ -706,7 +705,6 @@ typedef struct BattleRegulation BattleRegulation;
 typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 typedef struct RadarChain RadarChain;
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 typedef struct PoketchButtonManager PoketchButtonManager;
 typedef struct PoketchGraphics_TaskData PoketchGraphics_TaskData;

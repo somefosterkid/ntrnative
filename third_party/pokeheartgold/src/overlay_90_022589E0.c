@@ -40,8 +40,6 @@ void *ov90_0225A6B4(void *, void *, s32, s32);
 
 struct BufferManager;
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct PlayerProfile;
 struct UnkStruct_ov114_0225D678_t;

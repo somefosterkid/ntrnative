@@ -1,4 +1,6 @@
 #include "global.h"
+#include "frontier_graphics.h"
+#include "overlay_80_unk_struct_ov104_0223_c634.h"
 
 #include "bg_window.h"
 #include "frontier_map.h"
@@ -26,7 +28,7 @@ struct UnkStruct_ov63_0222BEC0_t;
 
 struct UnkStruct_ov63_0222D1C0_t;
 
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 
 struct UnkStruct_ov63_0222D848_t;
 
@@ -69,7 +71,6 @@ typedef struct {
 
 typedef struct UnkStruct_ov63_0222D1C0_t UnkStruct_ov63_0222D1C0;
 
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
@@ -77,101 +78,12 @@ typedef struct FrontierParticleSystem FrontierParticleSystem;
 
 BOOL ov80_02239A38(void);
 
-typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
-
-typedef struct {
-    UnkStruct_ov63_0222BEC0 *unk_00;
-    UnkStruct_ov63_0222CE44 *sprite;
-    UnkStruct_ov104_0223D570 unk_08;
-    UnkStruct_ov104_0223D8F0 unk_26;
-    u8 pad_36[2];
-    SysTask *movementTask;
-} UnkStruct_ov104_0223C634;
-
-typedef struct {
-    ManagedSprite *unk_00[8];
-    u16 unk_20[8];
-    u32 unk_30;
-    u16 unk_34[8];
-} UnkStruct_ov104_0223D3B0_1;
-
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-
-typedef struct FrontierGraphics {
-    BgConfig *bgConfig;
-    PaletteData *plttData;
-    BattleFrontier *frontier;
-    G3DPipelineBuffers *g3dPipeline;
-    FrontierParticleSystem *particleSys;
-    UnkStruct_ov63_0222BE18 *unk_14;
-    UnkStruct_ov63_0222BCE8 *unk_18;
-    UnkStruct_ov63_0222D160 unk_1C;
-    UnkStruct_ov63_0222CD2C *unk_20;
-    UnkStruct_ov63_0222D1C0 *unk_24;
-    UnkStruct_ov63_0222D1C0 *unk_28;
-    UnkStruct_ov63_0222D848 *unk_2C;
-    UnkStruct_ov63_0222D77C *unk_30;
-    SpriteSystem *spriteSystem;
-    SpriteManager *spriteMan;
-    UnkStruct_ov104_0223D3B0_1 unk_3C;
-    ManagedSprite *unk_80[4];
-    void *unk_90;
-    SysTask *unk_94;
-    SysTask *unk_98;
-    SysTask *unk_9C;
-    SysTask *dummyExecuteOnVBlank;
-    UnkStruct_ov104_0223319C unk_A4;
-    UnkStruct_ov104_022331E8 unk_B0;
-    u16 unk_BC;
-    u16 unk_BE;
-    u8 unk_C0;
-    u8 sceneID;
-    u8 unk_C2;
-    u8 pad_C3[1];
-} FrontierGraphics;
 
 void ov42_022290DC(UnkStruct_ov63_0222CD2C *param0);
 
-void ov42_02229358(UnkStruct_ov63_0222D160 *param0, const UnkStruct_ov63_0222BEC0 *param1);
+void ov42_02229358(UnkStruct_ov44_02232914 *param0, const UnkStruct_ov63_0222BEC0 *param1);
 
-UnkStruct_ov104_0223C634 *sub_0209686C(BattleFrontier *frontier, int param1);
 
 void FrontierMap_Scroll(FrontierGraphics *param0);
 

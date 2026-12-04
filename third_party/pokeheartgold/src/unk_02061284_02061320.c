@@ -15,15 +15,13 @@ void sub_0206132C(LocalMapObject *param_1) {
     return;
 }
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
 
-void *sub_0205F394(MapObject *mapObj);
+void *sub_0205F394(LocalMapObject *mapObj);
 
-void sub_02060F78(MapObject *mapObj);
+void sub_02060F78(LocalMapObject *mapObj);
 
 typedef struct {
     u16 unk_00;
@@ -31,11 +29,11 @@ typedef struct {
     int unk_04;
 } UnkStruct_0206450C;
 
-int sub_02061F5C(MapObject *mapObj, int param1, int param2);
+int sub_02061F5C(LocalMapObject *mapObj, int param1, int param2);
 
-void sub_02061338(MapObject *mapObj);
+void sub_02061338(LocalMapObject *mapObj);
 
-void sub_02061338(MapObject *mapObj) {
+void sub_02061338(LocalMapObject *mapObj) {
     UnkStruct_0206450C *v0 = sub_0205F394(mapObj);
     int v1 = sub_02061F5C(mapObj, v0->unk_04, -1);
 

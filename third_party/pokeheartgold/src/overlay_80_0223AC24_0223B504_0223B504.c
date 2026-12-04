@@ -18,7 +18,9 @@ void ov80_0223B504(UnkStruct_ov104_0223F174 *arg0) {
 
 s32 sub_02014A8C(void *);
 
-void ov80_0223B528(UnkStruct_ov104_0223F174 *arg0) {
+void ov80_0223B528(void *param) {
+    UnkStruct_ov104_0223F174 *arg0 = param;
+
     sub_02014A8C(arg0->bufferManager);
     ov80_0223B504(arg0);
 }

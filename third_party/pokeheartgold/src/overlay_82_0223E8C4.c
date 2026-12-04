@@ -29,7 +29,7 @@ void ov82_0223E8C4(BattleHallApp *arg0) {
     if (arg0->monSprite != NULL) {
         ov82_0223FC9C(arg0->monSprite);
     }
-    ov82_0223FDC0(*((void **)&arg0->unk_8C));
+    ov82_0223FDC0(arg0->yesNoPrompt);
     sub_0203A914();
     PaletteData_FreeBuffers(arg0->plttData, PLTTBUF_MAIN_OBJ);
     PaletteData_FreeBuffers(arg0->plttData, PLTTBUF_MAIN_BG);

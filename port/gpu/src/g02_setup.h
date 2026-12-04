@@ -24,6 +24,9 @@ typedef struct GpuPassS {
   GpuSpans *cpu; /* the records built here when the prep built only the setup and this core runs no pass S */
   uint32_t *tmp; /* the readback's rows */
   size_t tmpcap;
+  GLuint grab;   /* gpu_spans_grab's pixel-pack buffer (grabcap bytes), holding grabn records */
+  size_t grabcap;
+  int grabn;
 } GpuPassS;
 
 /* how pass S makes the records (gpu_g02_step goes down the list when the self-check finds them wrong; one choice for the
@@ -53,6 +56,12 @@ void gpu_g02_release(GpuPassS *ps);
 int gpu_g02_records(GpuPassS *ps, const GpuSpans *sp, const VCoreState *s, int scale, GLuint vao);
 /* the span texture's first n records read back as GpuSpan (n x GPU_SPAN_TEXELS x 4 words) */
 void gpu_g02_read(GpuPassS *ps, int n, uint32_t *out);
+/* gpu_spans_grab's GL half: this frame's records read into ps->grab without a wait (0 when there is no span texture);
+ * gpu_g02_grabbed maps it (malloc'd copy, *n records; NULL with *n -1 when none) and deletes the buffer, as gpu_g02_grab_free
+ * does (a copy that raised a GL error) */
+int gpu_g02_grab(GpuPassS *ps, int n);
+uint32_t *gpu_g02_grabbed(GpuPassS *ps, int *n);
+void gpu_g02_grab_free(GpuPassS *ps);
 /* the GPU's records against the CPU's (sp->span), field by field: a count per field and the first ten (and three of the low
  * parts; detail 0: only the summary line) on f. Returns the number of integer fields that differ (the attributes are
  * reported apart: hi exact, lo within an ulp). */

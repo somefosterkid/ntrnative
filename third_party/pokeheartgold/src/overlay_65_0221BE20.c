@@ -36,6 +36,8 @@
 #include "wild_encounter.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "game_stats.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 typedef struct ListMenuCursor ListMenuCursor;
 
@@ -43,15 +45,9 @@ typedef struct MessageBankEntry MessageBankEntry;
 
 typedef struct MessageBank MessageBank;
 
-typedef struct ListMenu2D ListMenu2D;
-
 typedef struct StringTemplateArgHeader StringTemplateArgHeader;
 
 typedef struct StringTemplateArg StringTemplateArg;
-
-typedef struct ChatotCry ChatotCry;
-
-typedef struct PalPad PalPad;
 
 typedef struct JournalEntryTitle JournalEntryTitle;
 
@@ -62,8 +58,6 @@ typedef struct JournalEntryTrainer JournalEntryTrainer;
 typedef struct JournalEntry JournalEntry;
 
 typedef struct EncodingSeed EncodingSeed;
-
-typedef struct GameStats GameStats;
 
 typedef struct WiFiHistory WiFiHistory;
 
@@ -79,8 +73,6 @@ typedef struct {
     int unk_10;
     int unk_14;
 } UnkStruct_02095E80_sub1;
-
-typedef u32 TextColor;
 
 struct ListMenuCursor {
     TextColor color;
@@ -109,25 +101,6 @@ struct StringTemplateArgHeader {
 struct StringTemplateArg {
     StringTemplateArgHeader header;
     String *string;
-};
-
-struct ChatotCry {
-    BOOL valid;
-    s8 audioData[1000];
-};
-
-struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
 };
 
 struct JournalEntryTitle {
@@ -165,13 +138,6 @@ struct EncodingSeed {
     u16 modifier;
 };
 
-struct GameStats {
-    u32 recordsU32[71];
-    u16 recordsU16[77];
-    u16 padding;
-    EncodingSeed seed;
-};
-
 struct WiFiHistory {
     u32 unused_00;
     u8 hasInteractedOutsideOfJapan;
@@ -195,7 +161,7 @@ struct TradeRoomArgs {
     FieldSystem *fieldSystem;
     PlayerProfile *trainerInfo;
     Party *party;
-    PalPad *palPad;
+    SavePalPad *palPad;
     SaveData *saveData;
     WiFiHistory *wiFiHistory;
     Options *options;
@@ -232,9 +198,9 @@ s32 ov65_0221F8D0(BgConfig *, Window *, Options *);
 
 u8 ov65_0221FB90(Window *, s32, s32, MsgData *, MessageFormat *);
 
-s32 WirelessTradeSelectMon_Init(OverlayManager *man, s32 *state);
+BOOL WirelessTradeSelectMon_Init(OverlayManager *man, s32 *state);
 
-s32 WirelessTradeSelectMon_Init(OverlayManager *man, s32 *state) {
+BOOL WirelessTradeSelectMon_Init(OverlayManager *man, s32 *state) {
     FieldSystem *temp_r0_2;
     NARC *temp_r5;
     TradeRoom *temp_r0;

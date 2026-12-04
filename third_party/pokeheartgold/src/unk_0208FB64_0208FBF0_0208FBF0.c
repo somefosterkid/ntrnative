@@ -8,10 +8,9 @@
 #include "player_data.h"
 #include "msgdata.h"
 #include "game_stats.h"
+#include "unk_0205C22C.h"
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct GameStats;
 
@@ -24,14 +23,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -51,21 +42,12 @@ struct UnkStruct_020961E8_t;
 
 struct Window;
 
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-
 typedef struct JournalEntry JournalEntry;
-
-
-
-
-
-
 
 typedef struct Menu Menu;
 
@@ -75,7 +57,6 @@ typedef struct {
     u8 unk_02;
     u8 unk_03;
 } UnkStruct_02096274;
-
 
 void ov73_021E705C(UnkStruct_020961E8 *param0, int param1, u32 param2);
 
@@ -87,7 +68,7 @@ void sub_02038C1C(s8 maxNumConnection);
 void sub_02038C1C(int maxNumConnection);
 #endif
 
-BOOL sub_02037030(int cmd, const void *data, int size);
+BOOL sub_02037030(int cmd, void *data, int size);
 
 int sub_02037454(void);
 

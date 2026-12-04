@@ -6,13 +6,11 @@
 #include "sprite.h"
 #include "text.h"
 
-u8 sub_02031C08(SaveApricornBox *);
-
 s32 sub_02031CA0(SaveApricornBox *);
 
 u8 sub_02031CE8(SaveApricornBox *);
 
-s32 sub_02031DA0(void *, void *);
+s32 sub_02031DA0(void *, ApricornJuiceRanks *);
 
 u32 sub_02031FE8(void *);
 
@@ -28,7 +26,7 @@ void ov59_02238768(Ov59ApricornApp *arg0) {
     arg0->unk_16 = (u8) arg0->juice.mildness;
     arg0->unk_17 = sub_02031FE8(&arg0->juice);
     arg0->unk_15 = (s8) sub_02031D80(&arg0->juice);
-    sub_02031DA0(&arg0->juice, &arg0->ranks[0]);
+    sub_02031DA0(&arg0->juice, &arg0->ranks);
     arg0->unk_19 = sub_02031CA0(arg0->apricornBox);
     var_r4 = 0;
     do {

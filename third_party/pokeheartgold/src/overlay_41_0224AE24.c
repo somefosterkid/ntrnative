@@ -16,13 +16,12 @@
 
 u8 ov41_0224AE24(Window *arg0, enum NarcId arg1, s32 arg2, s32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
 
-struct SpriteResourceCollection;
-void ov41_0224AFF8(SpriteResource **param0, SpriteResourceCollection **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
-void ov41_0224B0B8(SpriteResource **param0, SpriteResourceCollection **param1, SpriteResourcesHeader *param2, int param3);
-void ov41_0224B084(SpriteResource **param0, SpriteResourceCollection **param1);
-void ov41_0224AED8(UnkStruct_ov22_0225A914 *param0, SpriteList *param1, SpriteResourceCollection **param2, int param3, NARC *param4);
+void ov41_0224AFF8(SpriteResource **param0, GF_2DGfxResMan **param1, int param2, NARC *param3, int param4, int param5, int param6, int param7, int param8, int param9);
+void ov41_0224B0B8(SpriteResource **param0, GF_2DGfxResMan **param1, SpriteResourcesHeader *param2, int param3);
+void ov41_0224B084(SpriteResource **param0, GF_2DGfxResMan **param1);
+void ov41_0224AED8(UnkStruct_ov22_0225A914 *param0, SpriteList *param1, GF_2DGfxResMan **param2, int param3, NARC *param4);
 void ov41_0224AF8C(UnkStruct_ov22_0225A914 *param0, int param1);
-void ov41_0224AFD4(UnkStruct_ov22_0225A914 *param0, SpriteResourceCollection **param1);
+void ov41_0224AFD4(UnkStruct_ov22_0225A914 *param0, GF_2DGfxResMan **param1);
 
 u8 ov41_0224AE24(Window *window, enum NarcId narc, s32 fileId, s32 strno, u32 x, u32 y, u32 color, u32 textSpeed) {
     MsgData *msgData;
@@ -61,7 +60,7 @@ u8 ov41_0224AE78(Window *window, enum NarcId narc, s32 fileId, s32 arg3, u32 x, 
     return v0;
 }
 
-void ov41_0224AED8(UnkStruct_ov22_0225A914 *param0, SpriteList *param1, SpriteResourceCollection **param2, int param3, NARC *param4) {
+void ov41_0224AED8(UnkStruct_ov22_0225A914 *param0, SpriteList *param1, GF_2DGfxResMan **param2, int param3, NARC *param4) {
     SpriteResourcesHeader v0;
     SimpleSpriteTemplate v1;
     int v2, v3;
@@ -110,7 +109,7 @@ void ov41_0224AF8C(UnkStruct_ov22_0225A914 *param0, int param1) {
     param0->unk_60 = param1;
 }
 
-void ov41_0224AFD4(UnkStruct_ov22_0225A914 *param0, SpriteResourceCollection **param1) {
+void ov41_0224AFD4(UnkStruct_ov22_0225A914 *param0, GF_2DGfxResMan **param1) {
     int v0;
 
     for (v0 = 0; v0 < 20; v0++) {

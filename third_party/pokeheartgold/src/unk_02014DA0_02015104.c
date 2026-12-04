@@ -10,9 +10,7 @@
 #include "filesystem_files_def.h"
 #include "particle_system.h"
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 static inline void *ParticleSystem_AllocMemory(ParticleSystem *particleSystem, u32 size);
 

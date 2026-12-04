@@ -17,7 +17,6 @@ void ov96_021E7D6C(PokeathlonCourseData *param_1, u8 *param_2);
 void ov96_021E7D6C(PokeathlonCourseData *param_1, u8 *param_2) {
     u8 uVar1;
     u32 uVar2;
-    s32 iVar3;
     PokeathlonFieldData *fieldData = param_1->fieldData;
     PokeathlonLaneRecord *lane = &param_1->laneRecord;
 
@@ -54,15 +53,14 @@ void ov96_021E7D6C(PokeathlonCourseData *param_1, u8 *param_2) {
     }
     uVar2 = 0;
     do {
-        iVar3 = uVar2 * 0x20;
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x18));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 4), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x1c));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 8), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x20));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0xc), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x24));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x10), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x28));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x14), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x2c));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x18), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x30));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x1c), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x34));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[0], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x18));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[1], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x1c));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[2], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x20));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[3], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x24));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[4], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x28));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[5], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x2c));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[6], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x30));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[7], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x34));
         uVar2 = uVar2 + 1 & 0xff;
     } while (uVar2 < 3);
     ov96_021E7F98(lane->unk_00, 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x10));
@@ -110,14 +108,14 @@ void ov96_021E7D6C(PokeathlonCourseData *param_1, u8 *param_2) {
     uVar2 = 0;
     do {
         iVar3 = uVar2 * 0x20;
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x18));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 4), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x1c));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 8), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x20));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0xc), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x24));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x10), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x28));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x14), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x2c));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x18), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x30));
-        ov96_021E7F98(*(s32 *)(fieldData[uVar1].data + iVar3 + 0x1c), 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x34));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[0], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x18));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[1], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x1c));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[2], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x20));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[3], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x24));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[4], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x28));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[5], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x2c));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[6], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x30));
+        ov96_021E7F98(fieldData[uVar1].words[uVar2].w[7], 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x34));
         uVar2 = uVar2 + 1 & 0xff;
     } while (uVar2 < 3);
     ov96_021E7F98(*(s32 *)fieldData[4].data, 9999999, (Pokeathlon_UnkSubStruct_B00 *)(param_2 + 0x10));

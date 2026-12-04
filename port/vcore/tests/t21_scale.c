@@ -5,6 +5,8 @@
  * right and bottom edges). */
 #include "vct.h"
 
+#include <string.h>
+
 #define ONE 0x1000
 
 static VCoreState *frame3d(int scale) {
@@ -262,4 +264,137 @@ VCT_TEST(p21_aa_border_mark) {
     VCT_EQ(c0, c1);
   }
   vc_aa_inner = was;
+}
+
+/* widescreen's hole fill (docs/widescreen.md, vcore_set_wide_fill) at e = 32, 1x: the picture is 320 wide, the DS's 256 at x
+ * 32..287. A Gouraud quad (red to blue) on layer x 16..303 (DS x -16..271), rows 48..143, stops inside both strips; the holes
+ * past it show the clear colour, under a translucent haze over the whole width (haze 0: none), which shows it still. The run
+ * the holes mirror is [17, 303): the quad's last DS pixel on each side goes into the hole too. */
+static const uint8_t *wide_pic(int fill, u32 clear, int e, int haze, int polys, int n) { /* polys 2-4: see below */
+  VCoreState *s = frame3d(n);
+  if (polys == 4) vcore_set_aa(s, 2); /* 4 samples a pixel */
+  vct_io16(s, VC_REG_DISP3DCNT, 0x0008); /* alpha blending */
+  vct_io32(s, VC_REG_CLEAR_COLOR, clear);
+  vcore_set_wide(s, e);
+  vcore_set_wide_fill(s, fill);
+  if (polys) {
+    gx(s, VC_OP_POLYGON_ATTR, 0x001F00C0, 0, 0);
+    gx(s, VC_OP_BEGIN_VTXS, 1, 0, 0);
+    gx(s, VC_OP_COLOR, 0x001F, 0, 0);
+    v16(s, -0x1200, ONE / 2, 0);
+    v16(s, -0x1200, -ONE / 2, 0);
+    gx(s, VC_OP_COLOR, 0x7C00, 0, 0);
+    const int xr = polys == 4 ? 4584 : 0x1200; /* 4: the right edge at DS x 271.25, inside a pixel */
+    v16(s, xr, -ONE / 2, 0);
+    v16(s, xr, ONE / 2, 0);
+    gx(s, VC_OP_END_VTXS, 0, 0, 0);
+  }
+  if (polys == 2 || polys == 3) { /* a green post on layer x 0..7, the quad's rows: a gap of 8 columns before the quad (3: an
+                                   * island on x 4..7, a particle in the hole) */
+    const int x0 = polys == 2 ? -0x1400 : -0x1380;
+    gx(s, VC_OP_BEGIN_VTXS, 1, 0, 0);
+    gx(s, VC_OP_COLOR, 0x03E0, 0, 0);
+    v16(s, x0, ONE / 2, 0);
+    v16(s, x0, -ONE / 2, 0);
+    v16(s, -0x1300, -ONE / 2, 0);
+    v16(s, -0x1300, ONE / 2, 0);
+    gx(s, VC_OP_END_VTXS, 0, 0, 0);
+  }
+  if (polys && haze) {
+    begin_poly(s, 0x011000C0, 1); /* alpha 16, polygon ID 1, nearer than the quad */
+    v16(s, -0x1400, ONE / 2, -ONE / 2);
+    v16(s, -0x1400, -ONE / 2, -ONE / 2);
+    v16(s, 0x1400, -ONE / 2, -ONE / 2);
+    v16(s, 0x1400, ONE / 2, -ONE / 2);
+  }
+  end_frame(s);
+  vcore_render(s);
+  int w = 0, h = 0;
+  const uint8_t *pic = vcore_picture(s, &w, &h);
+  return w == (256 + 2 * e) * n && h == 384 * n ? pic : NULL;
+}
+
+VCT_TEST(p21_wide_fill) {
+  const u32 clr = 0x001F4010; /* opaque purple */
+  const int W = 320, y = 60, yc = 20;
+  const uint8_t *m = wide_pic(1, clr, 32, 1, 1, 1), *k = wide_pic(2, clr, 32, 1, 1, 1), *o = wide_pic(0, clr, 32, 1, 1, 1);
+  VCT_CHECK(m != NULL && k != NULL && o != NULL);
+  if (vct_failed()) return;
+  /* as drawn: the holes show the haze over the clear colour, not the quad */
+  VCT_CHECK(px(o, W, 0, y) != px(o, W, 33, y));
+  VCT_CHECK(px(o, W, 17, y) != px(o, W, 300, y)); /* (the quad's gradient: the mirror's direction shows) */
+  /* mirrored about the run's ends: x 16 -> 17, 0 -> 33, 303 -> 302, 319 -> 286 (black: black); the run as drawn */
+  int hole = 1;
+  for (int x = 0; x < 17; x++) hole &= px(m, W, x, y) == px(o, W, 33 - x, y) && px(k, W, x, y) == 0;
+  for (int x = 303; x < W; x++) hole &= px(m, W, x, y) == px(o, W, 605 - x, y) && px(k, W, x, y) == 0;
+  VCT_CHECK(hole);
+  VCT_EQ(px(m, W, 17, y), px(o, W, 17, y));
+  VCT_EQ(px(k, W, 302, y), px(o, W, 302, y));
+  /* a row whose DS edge column shows the clear colour (a sky) keeps its sides */
+  VCT_EQ(px(m, W, 0, yc), px(o, W, 0, yc));
+  VCT_EQ(px(k, W, 319, yc), px(o, W, 319, yc));
+  /* the DS's 256 columns, and the bottom screen, are the same in every mode */
+  int same = 1;
+  for (int r = 0; r < 384; r++) {
+    size_t at = ((size_t)r * W + (r < 192 ? 32 : 0)) * 4, n = (size_t)(r < 192 ? 256 : W) * 4;
+    same &= !memcmp(m + at, o + at, n) && !memcmp(k + at, o + at, n);
+  }
+  VCT_CHECK(same);
+  /* a transparent clear colour (alpha 0): the 2D shows past the quad (the backdrop, black), as in the DS's 256 */
+  const uint8_t *t = wide_pic(1, clr & 0xFFFF, 32, 0, 1, 1);
+  VCT_EQ(px(t, W, 0, y), 0u);
+  VCT_CHECK(px(t, W, 33, y) != 0u);
+}
+
+/* a gap between polygons is not a hole: with a post at the left strip's outer end, the left strip stays as drawn (the gap
+ * shows the haze over the clear colour), the right one is still filled */
+VCT_TEST(p21_wide_fill_gap) {
+  const u32 clr = 0x001F4010;
+  const int W = 320, y = 60;
+  const uint8_t *m = wide_pic(1, clr, 32, 1, 2, 1), *o = wide_pic(0, clr, 32, 1, 2, 1);
+  VCT_CHECK(m != NULL && o != NULL);
+  if (vct_failed()) return;
+  VCT_CHECK(px(o, W, 3, y) != px(o, W, 12, y) && px(o, W, 12, y) != px(o, W, 20, y)); /* post, gap, quad */
+  int left = 1, right = 1;
+  for (int x = 0; x < 32; x++) left &= px(m, W, x, y) == px(o, W, x, y);
+  for (int x = 303; x < W; x++) right &= px(m, W, x, y) == px(o, W, 605 - x, y);
+  VCT_CHECK(left);
+  VCT_CHECK(right);
+}
+
+/* a short run in the hole (a particle: an island of 4 columns, then 8 of gap, before the quad) is too short to hold its own
+ * mirror: the hole goes on past it to the quad, which it mirrors over it (the left strip as without the island) */
+VCT_TEST(p21_wide_fill_island) {
+  const u32 clr = 0x001F4010;
+  const int W = 320, y = 60;
+  const uint8_t *m = wide_pic(1, clr, 32, 1, 3, 1), *o = wide_pic(0, clr, 32, 1, 3, 1), *p = wide_pic(1, clr, 32, 1, 1, 1);
+  VCT_CHECK(m != NULL && o != NULL && p != NULL);
+  if (vct_failed()) return;
+  VCT_CHECK(px(o, W, 5, y) != px(o, W, 12, y) && px(o, W, 5, y) != px(p, W, 5, y)); /* (as drawn: the island shows) */
+  int left = 1;
+  for (int x = 0; x < 32; x++) left &= px(m, W, x, y) == px(p, W, x, y);
+  VCT_CHECK(left);
+}
+
+/* edges that cut pixels, at 2x with 4 samples a pixel: the quad's right edge at DS x 271.25 is picture x 606.5, so pixel 606
+ * has its left samples only. A pixel with any solid sample is solid: the hole (black) is 605 on (606 and the column before it,
+ * n = 2: the edge's DS pixel), not 604 on */
+VCT_TEST(p21_wide_fill_cut) {
+  const u32 clr = 0x001F4010;
+  const int W = 640, y = 120;
+  const uint8_t *k = wide_pic(2, clr, 32, 1, 4, 2), *o = wide_pic(0, clr, 32, 1, 4, 2);
+  VCT_CHECK(k != NULL && o != NULL);
+  if (vct_failed()) return;
+  VCT_EQ(px(k, W, 605, y), 0u);
+  VCT_EQ(px(k, W, 604, y), px(o, W, 604, y));
+  VCT_CHECK(px(o, W, 604, y) != 0u);
+}
+
+/* no 3D drawn, or widescreen off (at 2x: 1x without widescreen is the DS's own picture): the fill changes nothing */
+VCT_TEST(p21_wide_fill_none) {
+  const u32 clr = 0x001F4010;
+  const uint8_t *m = wide_pic(1, clr, 32, 1, 0, 1), *k = wide_pic(2, clr, 32, 1, 0, 1), *o = wide_pic(0, clr, 32, 1, 0, 1);
+  VCT_CHECK(m != NULL && k != NULL && o != NULL && !memcmp(m, o, (size_t)320 * 384 * 4) && !memcmp(k, o, (size_t)320 * 384 * 4));
+  m = wide_pic(1, clr, 0, 1, 1, 2), o = wide_pic(0, clr, 0, 1, 1, 2);
+  VCT_CHECK(m != NULL && o != NULL && !memcmp(m, o, (size_t)512 * 768 * 4));
 }

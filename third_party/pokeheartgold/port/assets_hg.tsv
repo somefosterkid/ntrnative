@@ -1099,8 +1099,6 @@ asm/overlay_32.s:ov32_0225E1C0	ov032	0225e1c0	0225e1dc	u8
 asm/overlay_32.s:ov32_0225E1DC	ov032	0225e1dc	0225e204	u8
 asm/overlay_32.s:ov32_0225E204	ov032	0225e204	0225e24c	u8
 asm/overlay_32.s:ov32_0225E24C	ov032	0225e24c	0225e2dc	u8
-asm/overlay_33.s:ov33_0225DA50+8	ov033	0225da58	0225da5c	u8
-asm/overlay_33.s:ov33_0225DA50+20	ov033	0225da64	0225da68	u8
 asm/overlay_33.s:ov33_0225DA68	ov033	0225da68	0225da84	u8
 asm/overlay_33.s:ov33_0225DA84	ov033	0225da84	0225daa0	u8
 asm/overlay_33.s:ov33_0225DAA0	ov033	0225daa0	0225dabc	u8

@@ -39,11 +39,9 @@
 #include "unk_0205C22C.h"
 #include "field/terrain_collision_manager.h"
 
-
 s32 ov39_02228A70(s32);
 
 YesNoPrompt *ov39_02228AC0(BgConfig *, s32);
-
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -69,7 +67,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -685,7 +682,6 @@ enum MapHeaderID {
 };
 typedef struct JournalEntry JournalEntry;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

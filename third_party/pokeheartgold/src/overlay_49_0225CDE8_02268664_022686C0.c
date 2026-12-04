@@ -2,21 +2,12 @@
 
 #include "overlay_49.h"
 
-s32 ov49_02268640(s32, s32);
 
-void ov49_022686C0(s32 arg0, s32 arg1) {
-    s32 v0;
-    s32 v1;
-    s32 v2;
+void ov49_022686C0(UnkStruct_ov70_0226C568 *param0, const UnkStruct_ov70_0226E678 *param1) {
+    s32 i;
 
-    ov49_02268640(arg0, arg1);
-    v2 = 0;
-    v0 = arg1 + 2;
-    v1 = arg0 + 8;
-    do {
-        ov49_02268640(v1, v0);
-        v0 += 2;
-        v1 += 4;
-        v2 += 1;
-    } while (v2 < 4);
+    ov49_02268640(&param0->unk_00[0], &param1->unk_00);
+    for (i = 0; i < 4; i++) {
+        ov49_02268640(&param0->unk_08[i], &param1->unk_02[i]);
+    }
 }

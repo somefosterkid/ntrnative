@@ -8,12 +8,14 @@
 #include "pokemon_types_def.h"
 #include "sprite.h"
 #include "overlay_41_sprite_resource_collection.h"
+#include "overlay_82_battle_hall_app.h"
 #include "message_format.h"
 #include "overlay_manager.h"
 #include "message_printer.h"
 #include "msgdata.h"
 #include "pokemon_summary_app.h"
 #include "list_menu_items.h"
+#include "list_menu_2d.h"
 
 struct OverlayManager;
 
@@ -28,8 +30,6 @@ struct BattleHallAppSpriteManager;
 struct BgConfig;
 
 struct MessagePrinter;
-
-struct G2dRenderer;
 
 struct ListMenu2D;
 
@@ -49,14 +49,6 @@ struct PokemonSummary;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct String;
 
 struct ListMenuItem;
@@ -65,18 +57,9 @@ struct MessageFormat;
 
 struct Window;
 
-
 void BattleFrontier_SetPartnerInStrTemplate(MessageFormat *template, u32 idx);
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct BattleHallAppSpriteManager {
-    u8 unk_0[4];
-    SpriteList *spriteList;
-    G2dRenderer renderer;
-    SpriteResourceCollection *resourceCollection[4];
-    SpriteResource *resources[2][4];
-} BattleHallAppSpriteManager;
 
 typedef struct BattleHallAppSprite BattleHallAppSprite;
 
@@ -89,19 +72,6 @@ void ScheduleBgTilemapBufferTransfer(BgConfig *bgConfig, u8 bgLayer);
 void BattleHallApp_DrawMessageBox(Window *window, int frame);
 
 u16 sub_0203769C(void);
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 YesNoResponse ov82_0223FE18(YesNoPrompt *);
 
@@ -137,58 +107,6 @@ enum BattleHallAppMultiConfirmSubState {
     MCONFIRM_STATE_SEND_CONFIRM_COMM,
     MCONFIRM_STATE_SEND_CANCELED_COMM,
 };
-
-typedef struct BattleHallApp {
-    OverlayManager *unused;
-    OverlayManager *monSummaryAppMan;
-    u8 subState;
-    u8 challengeType;
-    u8 printerID;
-    u8 summaryScreenOpened;
-    u8 prevCursorPos;
-    u8 cursorPos;
-    u8 unused2;
-    u8 yesNoMenuOpen;
-    u16 summaryScreenOpen;
-    u16 isSynced;
-    u16 openMenuDelay;
-    u8 numSelectionMsgsReceived;
-    u8 startMultiSelectionConfirm;
-    u8 selectionID;
-    u8 selectionCanceled;
-    u8 selectedCursorPos;
-    u8 fadeOutDelay;
-    u16 currentStreak;
-    u8 matronBattleAvailable;
-    u8 savedCursorPos;
-    MsgData *msgLoader;
-    MessageFormat *strTemplate;
-    String *displayStr;
-    String *fmtStr;
-    String *yesNoStrs[2];
-    u16 unused3[8];
-    BgConfig *bgConfig;
-    Window windows[4];
-    YesNoPrompt *yesNoPrompt;
-    u8 unk_90[12];
-    Options *options;
-    PokemonSummary *monSummary;
-    BattleHallAppSpriteManager spriteMan;
-    BattleHallAppSprite *cursorSprite;
-    BattleHallAppSprite *monSprite;
-    int monIndex;
-    u16 *selectedCellPtr;
-    Party *party;
-    u8 *typeRanks;
-    u16 *partnersLevel;
-    NARC *narc;
-    u16 commPayload[44];
-    u8 partnersSelectedCell;
-    u8 partnersDecision;
-    u8 unused4;
-    u32 unused5;
-} BattleHallApp;
-
 
 void ov82_0223F90C(BattleHallApp *app);
 
@@ -227,7 +145,6 @@ void ov82_0223F84C(BattleHallApp *arg0);
 void ov82_0223F834(BattleHallApp *app);
 
 void ov82_0223F948(s32 delay);
-
 
 BOOL ov82_0223E5D4(BattleHallApp *app) {
     switch (app->subState) {

@@ -10,6 +10,9 @@
 #include "overlay_91_unk_struct_ov66_02230dbc.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "unk_02037C94.h"
+#include "overlay_91_unk_struct_ov115_02260be4.h"
+#include "overlay_91_unk_struct_ov115_02260d78.h"
+#include "overlay_91_unk_struct_ov115_02260440.h"
 
 struct OverlayManager;
 
@@ -42,35 +45,6 @@ typedef struct UnkStruct_ov114_0225D678_t UnkStruct_ov114_0225D678;
 typedef struct UnkStruct_ov114_0225E854_t UnkStruct_ov114_0225E854;
 
 BOOL ov90_02258B54(UnkStruct_ov114_0225C76C *param0);
-
-typedef struct UnkStruct_ov115_02260BE4_t UnkStruct_ov115_02260BE4;
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-} UnkStruct_ov115_02262DC4;
-
-typedef struct {
-    u32 unk_00;
-    UnkStruct_ov115_02262DC4 *unk_04;
-    const PlayerProfile *unk_08[4];
-    u32 unk_18[4];
-} UnkStruct_ov115_02262F50;
-
-typedef struct UnkStruct_ov115_02260D78_t UnkStruct_ov115_02260D78;
-
-typedef struct {
-    UnkStruct_ov66_02230DBC unk_00;
-    SaveData *saveData;
-    u8 unk_38;
-    u8 unk_39;
-    u8 padding[2];
-} UnkStruct_ov115_02260440;
-
 
 int sub_02037454(void);
 

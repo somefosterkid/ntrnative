@@ -76,7 +76,7 @@ typedef struct CharTransferAllocation {
     u16 atEnd;
 } CharTransferAllocation;
 
-void ManagedSprite_SetDrawFlag(ManagedSprite *managedSprite, BOOL draw);
+
 
 typedef struct {
     NARC *unk_00;

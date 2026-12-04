@@ -4,7 +4,8 @@
 #   build/gpu/gpu_render FILE.vcs OUT.png [--3d L.png] [--scale N] [--hi H.png]
 # vcore's sources (port/vcore, the reference and the CPU half: geometry, spans, 2D) are compiled in from ../vcore; the
 # sources are every src/*.c here (vcore's list_sources.py), the shaders every shaders/*.glsl|vert|frag, embedded into a
-# C table at build time (tools/embed_glsl.py). `meson setup --reconfigure build/gpu port/gpu` after adding a file.
+# C table at build time (tools/embed_glsl.py, which lists the folder then: a new shader needs no reconfigure, a new C file does:
+# `meson setup --reconfigure build/gpu port/gpu`).
 project('gpu', 'c', default_options: ['c_std=c11', 'warning_level=2', 'buildtype=debugoptimized'])
 
 cc = meson.get_compiler('c')
@@ -20,11 +21,14 @@ vsrcs = run_command(python, list, vcore_dir / 'src', check: true).stdout().strip
 gsrcs = run_command(python, list, meson.current_source_dir() / 'src', check: true).stdout().strip().split('\n')
 
 embed = files('tools/embed_glsl.py')
+# (the shader list is read at build time: the depfile names the folder, so an added or removed shader runs it again; glsl, read
+# here, is the Metal step's staleness input only)
 glsl = run_command(python, embed, '--list', meson.current_source_dir() / 'shaders', check: true).stdout().strip().split('\n')
 shaders_c = custom_target('gpu_shaders',
-  input: glsl,
   output: 'gpu_shaders.c',
-  command: [python, embed, '@OUTPUT@', '@INPUT@'])
+  depfile: 'gpu_shaders.c.d',
+  depend_files: embed,
+  command: [python, embed, '@OUTPUT@', '--dir', meson.current_source_dir() / 'shaders', '--depfile', '@DEPFILE@'])
 
 m = cc.find_library('m', required: false)
 thr = dependency('threads')
@@ -88,6 +92,12 @@ executable('gpu_tcstat', 'tools/gpu_tcstat.c', dependencies: gpu_dep)
 # G12 mips: no bleeding, hard-alpha coverage kept (texture cache design test 2)
 gpu_t12mips = executable('gpu_t12mips', 'tests/t12_mips.c', dependencies: gpu_dep)
 test('g12 mips', gpu_t12mips)
+# G10: Fast with 4 samples against Exact on hand-made polygons at 3x (its shading sample, its top edges); skips without a fast core
+gpu_t10 = executable('gpu_t10', 'tests/t10_fast4.c', dependencies: gpu_dep)
+test('g10 fast4', gpu_t10)
+# widescreen's hole fill: pass F and pass C's side strips against vcore's on a hand-made frame, 1x and 2x (docs/widescreen.md)
+gpu_t07 = executable('gpu_t07', 'tests/t07_widefill.c', dependencies: gpu_dep)
+test('g07 widefill', gpu_t07)
 executable('gpu_crack', 'tools/gpu_crack.c', dependencies: gpu_dep)
 executable('gpu_pxdiff', 'tools/gpu_pxdiff.c', dependencies: gpu_dep)
 executable('gpu_fastdiff', 'tools/gpu_fastdiff.c', dependencies: gpu_dep)

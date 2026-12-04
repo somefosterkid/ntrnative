@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02018000.h"
 
 int ov89_0225AD00(void *);
 
@@ -8,11 +9,11 @@ s32 ov89_0225ADA4(u8 *, u8 *, void *, s32);
 
 s32 sub_020181B0(void *, void *);
 
-s32 sub_020182A0(void *, s32);
 
-s32 sub_020182A8(void *, s32, s32, s32);
 
-s32 sub_020182B0(u8 *, s32 *, s32 *, s32 *);
+
+
+
 
 s32 ov89_0225B620(void *arg0, u8 *arg1);
 

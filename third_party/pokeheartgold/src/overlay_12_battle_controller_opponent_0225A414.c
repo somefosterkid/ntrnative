@@ -18,54 +18,20 @@
 #include "unk_02005D10.h"
 #include "overlay_12_menu_task_data.h"
 
-struct BallRotation;
+struct UnkBallData;
 struct BattleAnimSystem;
 struct BattleBagContext;
 struct BattleMonOBJData;
 struct BattlePartyContext;
 struct PokemonSprite;
 struct PokemonSpriteTransforms;
-typedef struct HealthBox {
-    u8 state;
-    ManagedSprite *mainSprite;
-    ManagedSprite *arrowSprite;
-    BattleSystem *battleSys;
-    SysTask *task_10;
-    Window unused_14;
-    u8 battler;
-    u8 type;
-    u8 selectedPartySlot;
-    u8 numSafariBalls;
-    s32 curHP;
-    s32 maxHP;
-    s32 damage;
-    s32 hpTemp;
-    s32 curExp;
-    s32 maxExp;
-    s32 expReward;
-    s32 expTemp;
-    u8 level;
-    u8 gender;
-    u8 status;
-    u8 caughtSpecies;
-    u8 command;
-    u8 delay;
-    u8 expSoundTimer;
-    u8 scrollDirection : 1;
-    u8 doneScrolling : 1;
-    u8 unused_4F_2 : 1;
-    u8 numberMode : 1;
-    u8 padding : 4;
-    SysTask *bobbingAnimTask;
-    u16 degrees;
-} HealthBox;
-void ov12_0226498C(HealthBox *healthbox, u32 hp, u32 flags);
-void BattleHpBar_SetEnabled(HealthBox *healthbox, BOOL enable);
+void ov12_0226498C(BattleHpBar *healthbox, u32 hp, u32 flags);
+void BattleHpBar_SetEnabled(BattleHpBar *healthbox, BOOL enable);
 u8 BattleHpBar_Util_GetBarTypeFromBattlerSide(u8 battlerType, u32 battleType);
-typedef struct BallRotation BallRotation;
+typedef struct UnkBallData BallRotation;
 typedef struct PokemonSprite PokemonSprite;
 typedef struct PokemonSpriteTransforms PokemonSpriteTransforms;
-typedef void(PokemonSpriteCallback)(PokemonSprite *, PokemonSpriteTransforms *);
+typedef void(PokemonSpriteCallback)(Pokepic *, PokemonSpriteTransforms *);
 struct PokemonSpriteTransforms {
     s16 xCenter;
     s16 yCenter;
@@ -144,47 +110,6 @@ struct PokemonSprite {
     PokepicAnimScript animFrames[10];
 };
 typedef struct BattleMonOBJData BattleMonOBJData;
-typedef struct SavedCursorPosition {
-    s8 actionMenuX;
-    s8 actionMenuY;
-    s8 moveMenuX;
-    s8 moveMenuY;
-    s8 targetSelectX;
-    s8 targetSelectY;
-    s8 targetingLayout;
-    u8 padding;
-} SavedCursorPosition;
-typedef struct BattlerDataSysTaskFuncs {
-    SysTaskFunc setCommandSelection;
-    SysTaskFunc showMoveSelectMenu;
-    SysTaskFunc showTargetSelectMenu;
-    SysTaskFunc showBagMenu;
-    SysTaskFunc showPartyMenu;
-    SysTaskFunc showYesNoMenu;
-} BattlerDataSysTaskFuncs;
-typedef struct BattlerData {
-    BattlerDataSysTaskFuncs taskFuncs;
-    ManagedSprite *managedSprite;
-    PokemonSprite *monSpriteBackup;
-    PokemonSprite *monSprite;
-    Window *unused_24;
-    HealthBox healthbox;
-    SavedCursorPosition savedCursorPos;
-    BallRotation *ballRotation;
-    BattleMonOBJData *btlMonObjData;
-    void *unused_8C;
-    u8 data[256];
-    u8 battler;
-    u8 battlerType;
-    u8 bootState;
-    u8 commandUIReady;
-    SysTask *sysTask;
-    u16 degrees;
-    int isAlternateSprite;
-    NARC *narc;
-    u8 msgPending;
-    u8 unused_1A5[3];
-} BattlerData;
 typedef struct HealthBoxData {
     u8 command;
     u8 level;
@@ -205,7 +130,7 @@ enum HealthBoxScrollDirection {
     HEALTHBOX_SCROLL_IN = 0,
     HEALTHBOX_SCROLL_OUT,
 };
-void ov12_02264FB0(HealthBox *healthbox, enum HealthBoxScrollDirection direction);
+void ov12_02264FB0(BattleHpBar *healthbox, enum HealthBoxScrollDirection direction);
 void ov12_0225DA8C(SysTask *task, void *data);
 enum PartyStockStatus {
     STOCK_STATUS_NO_MON = 0,
@@ -446,8 +371,8 @@ void ov12_0225FD14(SysTask *task, void *data);
 void ov12_02261D30(u8 *hideHealthboxes, u8 *hideShadows, int animMode, int secondaryAnimID, u16 move);
 typedef struct SetMoveAnimationData {
     BattleSystem *battleSys;
-    BattlerData *battlerData;
-    PokemonSprite *monSprite;
+    OpponentData *battlerData;
+    Pokepic *monSprite;
     BattleAnimSystem *battleAnimSys;
     MoveAnimation moveAnim;
     u8 command;
@@ -460,7 +385,7 @@ typedef struct SetMoveAnimationData {
 void ov12_0225FF80(SysTask *task, void *data);
 typedef struct FlickerBattlerData {
     BattleSystem *battleSys;
-    PokemonSprite *monSprite;
+    Pokepic *monSprite;
     u8 battler;
     u8 counter;
     u8 delay;
@@ -505,8 +430,8 @@ typedef struct FaintingSequenceMessage {
 void ov12_022600F0(SysTask *task, void *data);
 typedef struct FaintingSequenceData {
     BattleSystem *battleSys;
-    BattlerData *battlerData;
-    PokemonSprite *monSprite;
+    OpponentData *battlerData;
+    Pokepic *monSprite;
     MoveAnimation moveAnim;
     u8 command;
     u8 battler;
@@ -546,7 +471,7 @@ typedef struct ToggleVanishMessage {
 void ov12_02260418(SysTask *task, void *data);
 typedef struct ToggleVanishData {
     BattleSystem *battleSys;
-    BattlerData *battlerData;
+    OpponentData *battlerData;
     MoveAnimation moveAnim;
     u8 command;
     u8 battler;
@@ -560,67 +485,67 @@ typedef struct SetStatusIconMessage {
     u16 padding_02;
 } SetStatusIconMessage;
 
-void ov12_0225A414(BattleSystem *battleSys, BattlerData *battlerData, HealthBoxData *healthboxData);
-void ov12_0225A4DC(BattleSystem *battleSys, BattlerData *battlerData);
-void ov12_0225A524(BattleSystem *battleSys, BattlerData *battlerData, CommandSetMessage *message);
-void ov12_0225A604(BattleSystem *battleSys, BattlerData *battlerData, MoveSelectMenuMessage *message);
-void ov12_0225A674(BattleSystem *battleSys, BattlerData *battlerData, TargetSelectMenuMessage *message);
-void ov12_0225A700(BattleSystem *battleSys, BattlerData *battlerData, BagMenuMessage *message);
-void ov12_0225A7AC(BattleSystem *battleSys, BattlerData *battlerData, PartyMenuMessage *message);
-void ov12_0225A818(BattleSystem *battleSys, BattlerData *battlerData, YesNoMenuMessage *message);
-void ov12_0225A85C(BattleSystem *battleSys, BattlerData *battlerData, AttackMsgMessage *message);
-void ov12_0225A8C4(BattleSystem *battleSys, BattlerData *battlerData, BattleMessage *battleMsg);
-void ov12_0225A914(BattleSystem *battleSys, BattlerData *battlerData, MoveAnimation *animation);
-void ov12_0225A9B0(BattleSystem *battleSys, BattlerData *battlerData);
-void ov12_0225A9E0(BattleSystem *battleSys, BattlerData *battlerData, HPGaugeUpdateMessage *message);
-void ov12_0225AA6C(BattleSystem *battleSys, BattlerData *battlerData, ExpGaugeUpdateMessage *message);
-void ov12_0225AAE0(BattleSystem *battleSys, BattlerData *battlerData, FaintingSequenceMessage *message);
-void ov12_0225ABB8(BattleSystem *battleSys, BattlerData *battlerData, PlaySoundMessage *message);
-void ov12_0225ABE8(BattleSystem *battleSys, BattlerData *battlerData);
-void ov12_0225AC1C(BattleSystem *battleSys, BattlerData *battlerData, ToggleVanishMessage *message);
-void ov12_0225ACB0(BattleSystem *battleSys, BattlerData *battlerData, SetStatusIconMessage *message);
+void ov12_0225A414(BattleSystem *battleSys, OpponentData *battlerData, HealthBoxData *healthboxData);
+void ov12_0225A4DC(BattleSystem *battleSys, OpponentData *battlerData);
+void ov12_0225A524(BattleSystem *battleSys, OpponentData *battlerData, CommandSetMessage *message);
+void ov12_0225A604(BattleSystem *battleSys, OpponentData *battlerData, MoveSelectMenuMessage *message);
+void ov12_0225A674(BattleSystem *battleSys, OpponentData *battlerData, TargetSelectMenuMessage *message);
+void ov12_0225A700(BattleSystem *battleSys, OpponentData *battlerData, BagMenuMessage *message);
+void ov12_0225A7AC(BattleSystem *battleSys, OpponentData *battlerData, PartyMenuMessage *message);
+void ov12_0225A818(BattleSystem *battleSys, OpponentData *battlerData, YesNoMenuMessage *message);
+void ov12_0225A85C(BattleSystem *battleSys, OpponentData *battlerData, AttackMsgMessage *message);
+void ov12_0225A8C4(BattleSystem *battleSys, OpponentData *battlerData, BattleMessage *battleMsg);
+void ov12_0225A914(BattleSystem *battleSys, OpponentData *battlerData, MoveAnimation *animation);
+void ov12_0225A9B0(BattleSystem *battleSys, OpponentData *battlerData);
+void ov12_0225A9E0(BattleSystem *battleSys, OpponentData *battlerData, HPGaugeUpdateMessage *message);
+void ov12_0225AA6C(BattleSystem *battleSys, OpponentData *battlerData, ExpGaugeUpdateMessage *message);
+void ov12_0225AAE0(BattleSystem *battleSys, OpponentData *battlerData, FaintingSequenceMessage *message);
+void ov12_0225ABB8(BattleSystem *battleSys, OpponentData *battlerData, PlaySoundMessage *message);
+void ov12_0225ABE8(BattleSystem *battleSys, OpponentData *battlerData);
+void ov12_0225AC1C(BattleSystem *battleSys, OpponentData *battlerData, ToggleVanishMessage *message);
+void ov12_0225ACB0(BattleSystem *battleSys, OpponentData *battlerData, SetStatusIconMessage *message);
 
-void ov12_0225A414(BattleSystem *battleSys, BattlerData *battlerData, HealthBoxData *healthboxData) {
-    HealthBox *healthbox = &battlerData->healthbox;
-    MI_CpuClearFast(&healthbox->state, sizeof(u8));
+void ov12_0225A414(BattleSystem *battleSys, OpponentData *battlerData, HealthBoxData *healthboxData) {
+    BattleHpBar *healthbox = &battlerData->healthbox;
+    MI_CpuClearFast(&healthbox->script, sizeof(u8));
 
-    healthbox->battleSys = battleSys;
-    healthbox->battler = battlerData->battler;
+    healthbox->battleSystem = battleSys;
+    healthbox->battlerId = battlerData->battler;
     healthbox->type = BattleHpBar_Util_GetBarTypeFromBattlerSide(battlerData->battlerType, BattleSystem_GetBattleType(battleSys));
-    healthbox->command = healthboxData->command;
-    healthbox->curHP = healthboxData->curHP;
-    healthbox->maxHP = healthboxData->maxHP;
+    healthbox->unk4C = healthboxData->command;
+    healthbox->hp = healthboxData->curHP;
+    healthbox->maxHp = healthboxData->maxHP;
     healthbox->level = healthboxData->level;
-    healthbox->gender = healthboxData->gender;
-    healthbox->damage = 0;
-    healthbox->curExp = healthboxData->expFromLastLevel;
+    healthbox->unk49 = healthboxData->gender;
+    healthbox->gainedHp = 0;
+    healthbox->exp = healthboxData->expFromLastLevel;
     healthbox->maxExp = healthboxData->expToNextLevel;
-    healthbox->selectedPartySlot = healthboxData->selectedPartySlot;
-    healthbox->status = healthboxData->status;
-    healthbox->caughtSpecies = healthboxData->speciesCaught;
-    healthbox->delay = healthboxData->delay;
-    healthbox->numSafariBalls = healthboxData->numSafariBalls;
+    healthbox->monId = healthboxData->selectedPartySlot;
+    healthbox->unk_4A = healthboxData->status;
+    healthbox->unk4B = healthboxData->speciesCaught;
+    healthbox->unk4D = healthboxData->delay;
+    healthbox->unk27 = healthboxData->numSafariBalls;
 
     BattleHpBar_SetEnabled(healthbox, 0);
-    ov12_0226498C(healthbox, healthbox->curHP, ~0);
+    ov12_0226498C(healthbox, healthbox->hp, ~0);
 
-    healthbox->task_10 = SysTask_CreateOnMainQueue(ov12_0225DA18, healthbox, 1000);
+    healthbox->unk10 = SysTask_CreateOnMainQueue(ov12_0225DA18, healthbox, 1000);
 }
 
-void ov12_0225A4DC(BattleSystem *battleSys, BattlerData *battlerData) {
-    HealthBox *healthbox = &battlerData->healthbox;
-    MI_CpuClearFast(&healthbox->state, sizeof(u8));
+void ov12_0225A4DC(BattleSystem *battleSys, OpponentData *battlerData) {
+    BattleHpBar *healthbox = &battlerData->healthbox;
+    MI_CpuClearFast(&healthbox->script, sizeof(u8));
 
-    healthbox->battleSys = battleSys;
-    healthbox->battler = battlerData->battler;
-    healthbox->command = battlerData->data[0];
+    healthbox->battleSystem = battleSys;
+    healthbox->battlerId = battlerData->battler;
+    healthbox->unk4C = battlerData->data[0];
 
     ov12_02264FB0(healthbox, HEALTHBOX_SCROLL_OUT);
 
-    healthbox->task_10 = SysTask_CreateOnMainQueue(ov12_0225DA8C, healthbox, 1000);
+    healthbox->unk10 = SysTask_CreateOnMainQueue(ov12_0225DA8C, healthbox, 1000);
 }
 
-void ov12_0225A524(BattleSystem *battleSys, BattlerData *battlerData, CommandSetMessage *message) {
+void ov12_0225A524(BattleSystem *battleSys, OpponentData *battlerData, CommandSetMessage *message) {
     CommandSetData *commandSetData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(CommandSetData));
     int i;
     MI_CpuClearFast(commandSetData, sizeof(CommandSetData));
@@ -661,7 +586,7 @@ void ov12_0225A524(BattleSystem *battleSys, BattlerData *battlerData, CommandSet
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.setCommandSelection, commandSetData, 0);
 }
 
-void ov12_0225A604(BattleSystem *battleSys, BattlerData *battlerData, MoveSelectMenuMessage *message) {
+void ov12_0225A604(BattleSystem *battleSys, OpponentData *battlerData, MoveSelectMenuMessage *message) {
     MoveSelectMenuData *moveSelectMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(MoveSelectMenuData));
 
     moveSelectMenuData->state = 0;
@@ -683,7 +608,7 @@ void ov12_0225A604(BattleSystem *battleSys, BattlerData *battlerData, MoveSelect
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.showMoveSelectMenu, moveSelectMenuData, 0);
 }
 
-void ov12_0225A674(BattleSystem *battleSys, BattlerData *battlerData, TargetSelectMenuMessage *message) {
+void ov12_0225A674(BattleSystem *battleSys, OpponentData *battlerData, TargetSelectMenuMessage *message) {
     TargetSelectMenuData *targetSelectMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(TargetSelectMenuData));
     int maxBattlers;
     u32 battleType;
@@ -710,7 +635,7 @@ void ov12_0225A674(BattleSystem *battleSys, BattlerData *battlerData, TargetSele
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.showTargetSelectMenu, targetSelectMenuData, 0);
 }
 
-void ov12_0225A700(BattleSystem *battleSys, BattlerData *battlerData, BagMenuMessage *message) {
+void ov12_0225A700(BattleSystem *battleSys, OpponentData *battlerData, BagMenuMessage *message) {
     BagMenuData *bagMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BagMenuData));
 
     bagMenuData->partyMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(PartyMenuData));
@@ -738,7 +663,7 @@ void ov12_0225A700(BattleSystem *battleSys, BattlerData *battlerData, BagMenuMes
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.showBagMenu, bagMenuData, 0);
 }
 
-void ov12_0225A7AC(BattleSystem *battleSys, BattlerData *battlerData, PartyMenuMessage *message) {
+void ov12_0225A7AC(BattleSystem *battleSys, OpponentData *battlerData, PartyMenuMessage *message) {
     PartyMenuData *partyMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(PartyMenuData));
 
     partyMenuData->state = 0;
@@ -762,7 +687,7 @@ void ov12_0225A7AC(BattleSystem *battleSys, BattlerData *battlerData, PartyMenuM
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.showPartyMenu, partyMenuData, 0);
 }
 
-void ov12_0225A818(BattleSystem *battleSys, BattlerData *battlerData, YesNoMenuMessage *message) {
+void ov12_0225A818(BattleSystem *battleSys, OpponentData *battlerData, YesNoMenuMessage *message) {
     YesNoMenuData *yesNoMenuData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(YesNoMenuData));
 
     yesNoMenuData->state = 0;
@@ -778,7 +703,7 @@ void ov12_0225A818(BattleSystem *battleSys, BattlerData *battlerData, YesNoMenuM
     SysTask_CreateOnMainQueue(battlerData->taskFuncs.showYesNoMenu, yesNoMenuData, 0);
 }
 
-void ov12_0225A85C(BattleSystem *battleSys, BattlerData *battlerData, AttackMsgMessage *message) {
+void ov12_0225A85C(BattleSystem *battleSys, OpponentData *battlerData, AttackMsgMessage *message) {
     BattleMessageWaitTask *waitTask;
     MsgData *msgLoader = ov12_0223A934(battleSys);
     BattleMessage battleMsg;
@@ -798,7 +723,7 @@ void ov12_0225A85C(BattleSystem *battleSys, BattlerData *battlerData, AttackMsgM
     SysTask_CreateOnMainQueue(ov12_022605D0, waitTask, 0);
 }
 
-void ov12_0225A8C4(BattleSystem *battleSys, BattlerData *battlerData, BattleMessage *battleMsg) {
+void ov12_0225A8C4(BattleSystem *battleSys, OpponentData *battlerData, BattleMessage *battleMsg) {
     MsgData *msgLoader = BattleSystem_GetMessageLoader(battleSys);
     BattleMessageWaitTask *waitTask = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BattleMessageWaitTask));
 
@@ -810,7 +735,7 @@ void ov12_0225A8C4(BattleSystem *battleSys, BattlerData *battlerData, BattleMess
     SysTask_CreateOnMainQueue(ov12_022605D0, waitTask, 0);
 }
 
-void ov12_0225A914(BattleSystem *battleSys, BattlerData *battlerData, MoveAnimation *animation) {
+void ov12_0225A914(BattleSystem *battleSys, OpponentData *battlerData, MoveAnimation *animation) {
     SetMoveAnimationData *setMoveAnimationData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(SetMoveAnimationData));
 
     setMoveAnimationData->state = 0;
@@ -834,7 +759,7 @@ void ov12_0225A914(BattleSystem *battleSys, BattlerData *battlerData, MoveAnimat
     SysTask_CreateOnMainQueue(ov12_0225FD14, setMoveAnimationData, 0);
 }
 
-void ov12_0225A9B0(BattleSystem *battleSys, BattlerData *battlerData) {
+void ov12_0225A9B0(BattleSystem *battleSys, OpponentData *battlerData) {
     FlickerBattlerData *flickerBattlerData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(FlickerBattlerData));
 
     flickerBattlerData->counter = 0;
@@ -846,56 +771,56 @@ void ov12_0225A9B0(BattleSystem *battleSys, BattlerData *battlerData) {
     SysTask_CreateOnMainQueue(ov12_0225FF80, flickerBattlerData, 0);
 }
 
-void ov12_0225A9E0(BattleSystem *battleSys, BattlerData *battlerData, HPGaugeUpdateMessage *message) {
-    HealthBox *healthbox;
+void ov12_0225A9E0(BattleSystem *battleSys, OpponentData *battlerData, HPGaugeUpdateMessage *message) {
+    BattleHpBar *healthbox;
 
-    ((battlerData->healthbox.mainSprite != 0L) ? (void)0 : GF_AssertFail());
+    ((battlerData->healthbox.boxObj != 0L) ? (void)0 : GF_AssertFail());
 
     healthbox = &battlerData->healthbox;
-    MI_CpuClear8(&healthbox->state, sizeof(u8));
+    MI_CpuClear8(&healthbox->script, sizeof(u8));
 
-    healthbox->battleSys = battleSys;
-    healthbox->command = message->command;
-    healthbox->battler = battlerData->battler;
+    healthbox->battleSystem = battleSys;
+    healthbox->unk4C = message->command;
+    healthbox->battlerId = battlerData->battler;
     healthbox->type = BattleHpBar_Util_GetBarTypeFromBattlerSide(battlerData->battlerType, BattleSystem_GetBattleType(battleSys));
-    healthbox->curHP = message->curHP;
-    healthbox->maxHP = message->maxHP;
-    healthbox->damage = message->hpCalcTemp;
+    healthbox->hp = message->curHP;
+    healthbox->maxHp = message->maxHP;
+    healthbox->gainedHp = message->hpCalcTemp;
     healthbox->level = message->level;
 
     if (message->hpCalcTemp == 0x7FFF) {
-        healthbox->curHP = 0;
-        healthbox->damage = 0;
+        healthbox->hp = 0;
+        healthbox->gainedHp = 0;
     }
 
-    healthbox->task_10 = SysTask_CreateOnMainQueue(ov12_0225FFDC, healthbox, 1000);
+    healthbox->unk10 = SysTask_CreateOnMainQueue(ov12_0225FFDC, healthbox, 1000);
 }
 
-void ov12_0225AA6C(BattleSystem *battleSys, BattlerData *battlerData, ExpGaugeUpdateMessage *message) {
-    HealthBox *healthbox;
+void ov12_0225AA6C(BattleSystem *battleSys, OpponentData *battlerData, ExpGaugeUpdateMessage *message) {
+    BattleHpBar *healthbox;
 
-    ((battlerData->healthbox.mainSprite != 0L) ? (void)0 : GF_AssertFail());
+    ((battlerData->healthbox.boxObj != 0L) ? (void)0 : GF_AssertFail());
 
     healthbox = &battlerData->healthbox;
 
-    MI_CpuClear8(&healthbox->state, sizeof(u8));
+    MI_CpuClear8(&healthbox->script, sizeof(u8));
 
-    healthbox->battleSys = battleSys;
-    healthbox->command = message->command;
-    healthbox->battler = battlerData->battler;
-    healthbox->curExp = message->curExp;
+    healthbox->battleSystem = battleSys;
+    healthbox->unk4C = message->command;
+    healthbox->battlerId = battlerData->battler;
+    healthbox->exp = message->curExp;
     healthbox->maxExp = message->expToNextLevel;
-    healthbox->expReward = message->gainedExp - healthbox->curExp;
+    healthbox->gainedExp = message->gainedExp - healthbox->exp;
 
     if (battlerData->battlerType == 0) {
-        healthbox->task_10 = SysTask_CreateOnMainQueue(ov12_02260030, healthbox, 1000);
+        healthbox->unk10 = SysTask_CreateOnMainQueue(ov12_02260030, healthbox, 1000);
         return;
     } else {
-        BattleController_EmitClearCommand(healthbox->battleSys, healthbox->battler, healthbox->command);
+        BattleController_EmitClearCommand(healthbox->battleSystem, healthbox->battlerId, healthbox->unk4C);
     }
 }
 
-void ov12_0225AAE0(BattleSystem *battleSys, BattlerData *battlerData, FaintingSequenceMessage *message) {
+void ov12_0225AAE0(BattleSystem *battleSys, OpponentData *battlerData, FaintingSequenceMessage *message) {
     FaintingSequenceData *faintingSequenceData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(FaintingSequenceData));
 
     if (battlerData->battlerType & 1) {
@@ -928,7 +853,7 @@ void ov12_0225AAE0(BattleSystem *battleSys, BattlerData *battlerData, FaintingSe
     SysTask_CreateOnMainQueue(ov12_022600F0, faintingSequenceData, 0);
 }
 
-void ov12_0225ABB8(BattleSystem *battleSys, BattlerData *battlerData, PlaySoundMessage *message) {
+void ov12_0225ABB8(BattleSystem *battleSys, OpponentData *battlerData, PlaySoundMessage *message) {
     int pan;
 
     if (battlerData->battlerType & 1) {
@@ -941,7 +866,7 @@ void ov12_0225ABB8(BattleSystem *battleSys, BattlerData *battlerData, PlaySoundM
     sub_0200602C(message->sdatID, pan);
 }
 
-void ov12_0225ABE8(BattleSystem *battleSys, BattlerData *battlerData) {
+void ov12_0225ABE8(BattleSystem *battleSys, OpponentData *battlerData) {
     FadeOutData *fadeOutData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(FadeOutData));
 
     fadeOutData->state = 0;
@@ -952,7 +877,7 @@ void ov12_0225ABE8(BattleSystem *battleSys, BattlerData *battlerData) {
     SysTask_CreateOnMainQueue(ov12_0226037C, fadeOutData, 0);
 }
 
-void ov12_0225AC1C(BattleSystem *battleSys, BattlerData *battlerData, ToggleVanishMessage *message) {
+void ov12_0225AC1C(BattleSystem *battleSys, OpponentData *battlerData, ToggleVanishMessage *message) {
     ToggleVanishData *toggleVanishData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(ToggleVanishData));
 
     toggleVanishData->battleSys = battleSys;
@@ -974,11 +899,11 @@ void ov12_0225AC1C(BattleSystem *battleSys, BattlerData *battlerData, ToggleVani
     SysTask_CreateOnMainQueue(ov12_02260418, toggleVanishData, 0);
 }
 
-void ov12_0225ACB0(BattleSystem *battleSys, BattlerData *battlerData, SetStatusIconMessage *message) {
-    ((battlerData->healthbox.mainSprite != 0L) ? (void)0 : GF_AssertFail());
+void ov12_0225ACB0(BattleSystem *battleSys, OpponentData *battlerData, SetStatusIconMessage *message) {
+    ((battlerData->healthbox.boxObj != 0L) ? (void)0 : GF_AssertFail());
 
-    battlerData->healthbox.status = message->status;
+    battlerData->healthbox.unk_4A = message->status;
 
-    ov12_0226498C(&battlerData->healthbox, battlerData->healthbox.curHP, (1 << 8));
+    ov12_0226498C(&battlerData->healthbox, battlerData->healthbox.hp, (1 << 8));
     BattleController_EmitClearCommand(battleSys, battlerData->battler, message->command);
 }

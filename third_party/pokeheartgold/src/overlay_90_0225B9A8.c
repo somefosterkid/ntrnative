@@ -30,8 +30,6 @@ struct BufferManager;
 
 struct MsgData;
 
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct PlayerProfile;
@@ -101,19 +99,18 @@ void ov90_0225B9A8(UnkStruct_ov114_0225E854 *param0) {
     }
 }
 
-void *ov90_0225BA14(UnkStruct_ov114_0225E854 *arg0) {
-    u8 v0;
-
-    v0 = arg0->unk_07;
-    switch (v0) {
-    default:
-        return arg0;
+// The minigame id is always 0..2; the DS code has no return on the default path (it hands back r0 untouched).
+u32 ov90_0225BA14(const UnkStruct_ov114_0225E854 *arg0) {
+    switch (arg0->unk_07) {
     case 0:
-        return NULL;
+        return 0;
     case 1:
-        return NULL;
+        return 0;
     case 2:
         GF_AssertFail();
-        return NULL;
+        return 0;
     }
+#if defined(SDK_PORT) || defined(NONMATCHING)
+    return 0;
+#endif
 }

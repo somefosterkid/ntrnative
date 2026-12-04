@@ -17,10 +17,6 @@
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct MessageFormat;
 
 struct UnkStruct_ov66_0222DFF8_t;

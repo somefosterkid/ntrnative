@@ -6,7 +6,10 @@ a typical re-pin, ~20 of its 30 minutes); most of those files are byte-for-byte 
 The key of a unit is everything its result can depend on: the analysis kind and its version, the compiler's version, the
 command line, and the content of every file the preprocessor reads for it (`clang -M`: ~0.12 s against the ~0.5 s of
 the analysis compile; raw bytes, so a column shift or a comment edit misses too, an unchanged file under another
-checkout hits). Checkout roots are replaced by @R@ in the paths, so worktrees on one machine share entries. A header
+checkout hits). The `clang -M` run itself is remembered too (kind "deps": the names it returned, with the files'
+(mtime, size) and the mtimes of the include directories and of the directories holding them, so an edit or a header made
+earlier on the include path runs it again): a unit whose files stand costs stats and hashes, not a preprocess (rpf2: the
+~0.1 s of `-M` was ~half of the declscan's 175 s over 10278 mostly cached units). Checkout roots are replaced by @R@ in the paths, so worktrees on one machine share entries. A header
 that changed misses exactly the units that include it; one that no unit reads costs nothing.
 
 Entries live in $BWPORT_UNITCACHE (default ~/.cache/bwport/unitcache; "off" disables), one small JSON file each, written
@@ -122,22 +125,147 @@ def deps(args, src, cwd, clang='clang'):
     return parse_make_deps(r.stdout)
 
 
-def unit_key(kind, version, args, src, cwd, root, clang='clang'):
-    """The cache key of one unit, or None (cache off, or the preprocessor failed)."""
-    if cache_dir() is None or skipped(src, root):
+INC_FLAGS = ('-I', '-isystem', '-iquote', '-idirafter')
+
+
+def search_dirs(args, cwd):
+    """The directories of the command line's include paths (absolute): a file made in one of them can shadow a header."""
+    out, i = [], 0
+    while i < len(args):
+        a = args[i]
+        for f in INC_FLAGS:
+            if a == f and i + 1 < len(args):
+                i += 1
+                out.append(args[i])
+                break
+            if a.startswith(f) and a != f and f == '-I':
+                out.append(a[2:])
+                break
+        i += 1
+    return {os.path.normpath(os.path.join(cwd, x)) for x in out}
+
+
+def _stat(p):
+    try:
+        st = os.stat(p)
+    except OSError:
         return None
-    d = deps(args, src, cwd, clang)
-    if d is None:
+    return [st.st_mtime_ns, st.st_size]
+
+
+_DIRH = {}
+
+
+def dir_hash(p):
+    """sha1 of a directory's listing (the names, not the times), kept per process while its mtime stands; None: no such dir."""
+    try:
+        m = os.stat(p).st_mtime_ns
+    except OSError:
         return None
-    h = hashlib.sha256()
-    for part in (kind, version, clang_version(clang), norm(' '.join(args), root)):
-        h.update(part.encode() + b'\0')
-    names = {norm(os.path.normpath(os.path.join(cwd, x)), root) for x in d}
-    names.add(norm(os.path.normpath(os.path.join(cwd, src)), root))
+    h = _DIRH.get(p)
+    if h and h[0] == m:
+        return h[1]
+    try:
+        d = hashlib.sha1('\0'.join(sorted(os.listdir(p))).encode(errors='surrogateescape')).hexdigest()[:16]
+    except OSError:
+        return None
+    _DIRH[p] = (m, d)
+    return d
+
+
+def _deps_get(dkey, root):
+    """The names a unit's preprocessor read last time, while none of those files changed (same (mtime, size), else the
+    same bytes: a re-patched or re-copied tree whose files are the same still hits) and no directory of its include paths
+    or holding one of them gained or lost a name (a new header there could shadow); else None. The unit's cache key
+    still hashes the names' content, so this only spares the `clang -M` run, never changes a key."""
+    ent = get('deps2', dkey)
+    if ent is None:
+        return None
+    sub = (lambda s: s.replace(ROOTTAG, root)) if root else (lambda s: s)
+    for n, sig in zip(ent['names'], ent['sig']):
+        p = sub(n)
+        if _stat(p) != sig[:2] and file_hash(p)[:16] != sig[2]:
+            return None
+    for n, h in ent['dirs'].items():
+        if dir_hash(sub(n)) != h:
+            return None
+    return set(ent['names'])
+
+
+def _deps_put(dkey, names, dirs, root):
+    sub = (lambda s: s.replace(ROOTTAG, root)) if root else (lambda s: s)
+    names = sorted(names)
+    sig = []
+    for n in names:
+        st = _stat(sub(n))
+        if st is None:
+            return
+        sig.append(st + [file_hash(sub(n))[:16]])
+    dd = {}
+    for d in dirs | {os.path.dirname(sub(n)) for n in names}:
+        h = dir_hash(d)
+        if h is None:
+            return
+        dd[norm(d, root)] = h
+    put('deps2', dkey, {'names': names, 'sig': sig, 'dirs': dd})
+
+
+def _names_key(h, names, root):
     for p in sorted(names):
         real = p.replace(ROOTTAG, root) if root else p
         h.update(p.encode() + b'=' + file_hash(real).encode() + b'\0')
     return h.hexdigest()
+
+
+def _unit_base(kind, version, args, src, cwd, root, clang):
+    """(the hash so far, the deps entry's key), or None (cache off, or a unit whose own file changed)."""
+    if cache_dir() is None or skipped(src, root):
+        return None
+    h = hashlib.sha256()
+    for part in (kind, version, clang_version(clang), norm(' '.join(args), root)):
+        h.update(part.encode() + b'\0')
+    dkey = hashlib.sha256(b'\0'.join(x.encode() for x in (
+        clang_version(clang), norm(' '.join(args), root), norm(os.path.normpath(os.path.join(cwd, src)), root),
+        norm(os.path.abspath(cwd), root)))).hexdigest()
+    return h, dkey
+
+
+def unit_key(kind, version, args, src, cwd, root, clang='clang', defer=False):
+    """The cache key of one unit, or None (cache off, or the preprocessor failed). defer: no `clang -M` run when the
+    unit's names are not remembered (None, then the caller compiles with `-MD` and gives key_after the names)."""
+    b = _unit_base(kind, version, args, src, cwd, root, clang)
+    if b is None:
+        return None
+    h, dkey = b
+    names = _deps_get(dkey, root)
+    if names is None:
+        if defer:
+            return None
+        d = deps(args, src, cwd, clang)
+        if d is None:
+            return None
+        names = {norm(os.path.normpath(os.path.join(cwd, x)), root) for x in d}
+        names.add(norm(os.path.normpath(os.path.join(cwd, src)), root))
+        _deps_put(dkey, names, search_dirs(args, cwd), root)
+    return _names_key(h, names, root)
+
+
+def key_after(depfile, kind, version, args, src, cwd, root, clang='clang'):
+    """The key of a unit that was just compiled with `-MD -MF depfile` (the names it read: the same list `clang -M` gives,
+    for free), remembering the names; None: no such file, or cache off."""
+    b = _unit_base(kind, version, args, src, cwd, root, clang)
+    if b is None:
+        return None
+    try:
+        d = parse_make_deps(open(depfile, errors='replace').read())
+    except OSError:
+        return None
+    if not d:
+        return None
+    names = {norm(os.path.normpath(os.path.join(cwd, x)), root) for x in d}
+    names.add(norm(os.path.normpath(os.path.join(cwd, src)), root))
+    _deps_put(b[1], names, search_dirs(args, cwd), root)
+    return _names_key(b[0], names, root)
 
 
 def _path(kind, key):
@@ -211,14 +339,22 @@ def casts_unit(work, args, out, root, src):
     rel = os.path.relpath(src, work)
     log = os.path.join(out, 'log', rel + '.log')
     os.makedirs(os.path.dirname(log), exist_ok=True)
-    key = unit_key('casts', 'casts1', args, src, work, root)
+    key = unit_key('casts', 'casts1', args, src, work, root, defer=True)
     hit = get('casts', key)
     if hit is not None:
         txt, rc, was = hit['out'].replace(ROOTTAG, root), hit['rc'], True
     else:
-        r = subprocess.run(['clang'] + args + [src, '-fsyntax-only'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           text=True, errors='replace', cwd=work)
+        dep = log + '.d' if key is None and cache_dir() is not None and not skipped(src, root) else None
+        r = subprocess.run(['clang'] + args + [src, '-fsyntax-only'] + (['-MD', '-MF', dep] if dep else []),
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', cwd=work)
         txt, rc, was = r.stdout, r.returncode, False
+        if dep:
+            if rc in (0, 1) and 'fatal error' not in txt:     # a missing header: the names are a prefix, no key
+                key = key_after(dep, 'casts', 'casts1', args, src, work, root)
+            try:
+                os.remove(dep)
+            except OSError:
+                pass
         if rc in (0, 1):
             put('casts', key, {'rc': rc, 'out': norm(txt, root)})
     open(log, 'w').write(txt)

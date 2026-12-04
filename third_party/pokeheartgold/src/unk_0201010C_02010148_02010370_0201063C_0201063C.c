@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "screen_fade_fx.h"
+#include "unk_0201010C.h"
 
 struct HardwareWindowSettings;
 
@@ -45,7 +46,7 @@ enum {
 
 void sub_02011FF8(ScreenFade *param0, const UnkStruct_02011738 *param1);
 
-BOOL sub_02012030(ScreenFade *param0);
+
 
 static inline void inline_0201035C_sub(int param0, int param1, int param2, int param3, int param4, enum DSScreen screen) {
     if (param4 == 0) {

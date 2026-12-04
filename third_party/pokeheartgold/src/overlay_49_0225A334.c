@@ -40,10 +40,6 @@ struct ListMenu;
 
 struct MsgData;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -86,8 +82,6 @@ PlayerProfile *PlayerProfile_New(enum HeapID heapID);
 
 u32 ov45_0222A53C(const WiFiPlazaSystem *param0);
 
-
-
 void ov45_0222A844(const WiFiPlazaProfile *profile, PlayerProfile *param1, enum HeapID heapID);
 
 typedef struct UnkStruct_ov70_02269204_t UnkStruct_ov70_02269204;
@@ -98,9 +92,9 @@ void ov49_0225B3C8(UnkStruct_ov70_0225F208 *param0, const PlayerProfile *param1,
 
 void ov49_0225A334(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
 
-String *ov49_0225B3D8(UnkStruct_ov70_0225F208 *param0, int param1, u32 param2);
-String *ov49_0225B3E8(UnkStruct_ov70_0225F208 *param0, int param1, u32 param2);
-String *ov49_0225B3F8(UnkStruct_ov70_0225F208 *param0, int param1, u32 param2);
+void ov49_0225B3D8(UnkStruct_ov70_0225F208 *param0, u32 param1, u32 param2);
+void ov49_0225B3E8(UnkStruct_ov70_0225F208 *param0, u32 param1, u32 param2);
+void ov49_0225B3F8(UnkStruct_ov70_0225F208 *param0, u32 param1, u32 param2);
 void BufferJPGreeting(MessageFormat *template, u32 idx, u32 greeting);
 void BufferENGreeting(MessageFormat *template, u32 idx, u32 greeting);
 void BufferFRGreeting(MessageFormat *template, u32 idx, u32 greeting);
@@ -109,9 +103,9 @@ void BufferDEGreeting(MessageFormat *template, u32 idx, u32 greeting);
 void BufferSPGreeting(MessageFormat *template, u32 idx, u32 greeting);
 u32 ov45_0222D7C0(int param0);
 void BufferTypeName(MessageFormat *template, u32 idx, u32 type);
-String *ov49_0225A37C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
-String *ov49_0225A38C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
-String *ov49_0225A39C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
+void ov49_0225A37C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
+void ov49_0225A38C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
+void ov49_0225A39C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2);
 void ov49_0225A3AC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
 void ov49_0225A3BC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
 void ov49_0225A3CC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2);
@@ -137,16 +131,16 @@ void ov49_0225A334(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2) {
     Heap_Free(v0);
 }
 
-String *ov49_0225A37C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
-    return ov49_0225B3D8(&param0->unk_340, param1, param2);
+void ov49_0225A37C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
+    ov49_0225B3D8(&param0->unk_340, param1, param2);
 }
 
-String *ov49_0225A38C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
-    return ov49_0225B3E8(&param0->unk_340, param1, param2);
+void ov49_0225A38C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
+    ov49_0225B3E8(&param0->unk_340, param1, param2);
 }
 
-String *ov49_0225A39C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
-    return ov49_0225B3F8(&param0->unk_340, param1, param2);
+void ov49_0225A39C(UnkStruct_ov70_0225DEE8 *param0, int param1, u32 param2) {
+    ov49_0225B3F8(&param0->unk_340, param1, param2);
 }
 
 void ov49_0225A3AC(UnkStruct_ov70_0225DEE8 *param0, u32 param1, u32 param2) {

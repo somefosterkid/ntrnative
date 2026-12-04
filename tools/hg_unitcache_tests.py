@@ -63,6 +63,63 @@ class Keys(unittest.TestCase):
         self.assertNotEqual(k, UC.unit_key('t', 'v2', a, s, self.r1, self.r1))
         self.assertNotEqual(k, UC.unit_key('t', 'v1', a + ['-DX=1'], s, self.r1, self.r1))
 
+    def test_deps_are_remembered_while_the_files_stand(self):
+        """rpf2: the second key of a unit does not run clang -M (the files' mtimes and sizes and the include dirs' mtimes
+        stand), and is the same key; an edited header or a header made earlier on the include path runs it again."""
+        a = os.path.join(self.r1, 'a.c')
+        args = ['-I' + os.path.join(self.r1, 'inc2'), '-I' + os.path.join(self.r1, 'inc'), '-Wno-everything']
+        os.makedirs(os.path.join(self.r1, 'inc2'))
+        calls, real = [], UC.deps
+        UC.deps = lambda *x, **k: calls.append(1) or real(*x, **k)
+        try:
+            k1 = UC.unit_key('t', 'v1', args, a, self.r1, self.r1)
+            UC._FILEH.clear()
+            self.assertEqual(k1, UC.unit_key('t', 'v1', args, a, self.r1, self.r1))
+            self.assertEqual(len(calls), 1)
+            open(os.path.join(self.r1, 'inc2', 'h.h'), 'w').write('#define M 7\nint f(int);\n')   # shadows inc/h.h
+            UC._FILEH.clear()
+            k2 = UC.unit_key('t', 'v1', args, a, self.r1, self.r1)
+            self.assertEqual(len(calls), 2)
+            self.assertNotEqual(k1, k2)
+        finally:
+            UC.deps = real
+
+    def test_deps_survive_touch_and_recopy_but_not_a_new_header(self):
+        """rpf3: a touched or re-copied tree (same bytes, new mtimes) keeps its deps entries; a header made earlier on the
+        include path, or an edited one, does not."""
+        a = os.path.join(self.r1, 'a.c')
+        args = ['-I' + os.path.join(self.r1, 'inc2'), '-I' + os.path.join(self.r1, 'inc'), '-Wno-everything']
+        os.makedirs(os.path.join(self.r1, 'inc2'))
+        k1 = UC.unit_key('t', 'v1', args, a, self.r1, self.r1)
+        later = time.time() + 100
+        for p in ('inc/h.h', 'a.c', 'inc', 'inc2'):
+            os.utime(os.path.join(self.r1, p), (later, later))
+        UC._FILEH.clear()
+        UC._DIRH.clear()
+        self.assertEqual(k1, UC.unit_key('t', 'v1', args, a, self.r1, self.r1, defer=True))   # no -M needed
+        open(os.path.join(self.r1, 'inc2', 'h.h'), 'w').write('#define M 7\nint f(int);\n')
+        UC._FILEH.clear()
+        UC._DIRH.clear()
+        self.assertIsNone(UC.unit_key('t', 'v1', args, a, self.r1, self.r1, defer=True))
+
+    def test_casts_unit_cold_key_comes_from_the_compile(self):
+        """rpf3: a unit with no remembered names is compiled with -MD (no clang -M run), stored under the key of the names
+        that list gives, and the next run hits with the same output."""
+        args = ['-I' + os.path.join(self.r1, 'inc'), '-Wpointer-to-int-cast']
+        src = os.path.join(self.r1, 'a.c')
+        calls, real = [], UC.deps
+        UC.deps = lambda *x, **k: calls.append(1) or real(*x, **k)
+        try:
+            m = UC.casts_unit(self.r1, args, os.path.join(self.d, 'o1'), self.r1, src)
+            h = UC.casts_unit(self.r1, args, os.path.join(self.d, 'o2'), self.r1, src)
+        finally:
+            UC.deps = real
+        self.assertEqual((m[3], h[3], calls), (False, True, []))
+        self.assertEqual(m[:3], h[:3])
+        self.assertEqual(UC.unit_key('casts', 'casts1', args, src, self.r1, self.r1, defer=True),
+                         UC.unit_key('casts', 'casts1', args, src, self.r1, self.r1))
+        self.assertEqual([f for f in os.listdir(os.path.join(self.d, 'o1', 'log')) if f.endswith('.d')], [])
+
     def test_a_failing_preprocess_is_not_cached(self):
         open(os.path.join(self.r1, 'a.c'), 'w').write('#include "nope.h"\n')
         self.assertIsNone(self.key(self.r1, 'a.c'))

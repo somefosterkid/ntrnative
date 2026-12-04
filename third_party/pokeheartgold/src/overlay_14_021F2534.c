@@ -88,11 +88,9 @@ int ov14_021F25E4(UnkStruct_ov14_boxapp *param_1) {
     return ov14_021F1100(param_1, 0x2f);
 }
 
-struct MapObject;
 
 struct ObjectEventGfxRenderDetailsEntry;
 
-typedef struct MapObject MapObject;
 
 int ov14_021F027C(UnkStruct_ov14_boxapp *app, s8 param1);
 

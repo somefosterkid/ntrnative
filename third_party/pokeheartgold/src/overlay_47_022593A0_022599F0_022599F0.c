@@ -9,6 +9,7 @@
 #include "gf_gfx_loader.h"
 #include "options.h"
 #include "overlay_47.h"
+#include "overlay_47_unk_struct_ov68_0225c91c.h"
 #include "pm_string.h"
 #include "save.h"
 #include "text.h"
@@ -20,10 +21,6 @@
 #include "msgdata.h"
 
 struct MsgData;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct MessageFormat;
 
@@ -182,21 +179,21 @@ BOOL ov47_02259B74(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225C91C *par
     return 0;
 }
 
-void ov47_0225999C(Window *, u32, u32, u32);
+void ov47_0225999C(Window *, void *, s32, u32);
 
-void ov47_02259C3C(Window *param_1, u32 param_2, void **param_3, enum HeapID param_4) {
+void ov47_02259C3C(Window *windows, void *param1, UnkStruct_ov68_0225C91C *param2, enum HeapID heapID) {
     s32 iVar1;
     Window *window;
 
     iVar1 = 0;
-    GfGfxLoader_LoadScrnDataFromOpenNarc((NARC *)param_3[0x50], 0xcb, (BgConfig *)*param_3, GF_BG_LYR_MAIN_0, 0, 0, 0, param_4);
-    window = param_1;
+    GfGfxLoader_LoadScrnDataFromOpenNarc(param2->unk_1A4, 0xcb, param2->unk_00, GF_BG_LYR_MAIN_0, 0, 0, 0, heapID);
+    window = windows;
     do {
         FillWindowPixelBuffer(window, 0);
         CopyWindowToVram(window);
         iVar1 = iVar1 + 1;
         window = window + 1;
     } while (iVar1 < 6);
-    ov47_0225999C(param_1, param_2, 0x77, 0x50600);
+    ov47_0225999C(windows, param1, 0x77, 0x50600);
     return;
 }

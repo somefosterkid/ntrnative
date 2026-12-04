@@ -19,7 +19,7 @@ void ov01_021EFCF8(u32 screen, u32 screenFlashColor, u32 otherScreenFlashColor, 
 
 void ov01_021EFEC8(s32 *, u32, u32, u32, u32);
 
-s32 ov01_021EFF28(s32 *);
+BOOL ov01_021EFF28(s32 *);
 
 extern u8 _0225F270[];
 

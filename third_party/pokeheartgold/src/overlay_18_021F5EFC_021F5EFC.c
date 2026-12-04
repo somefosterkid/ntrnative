@@ -8,7 +8,6 @@
 
 s32 ov18_021F3CA8(PokedexAppData *, s32, u8 *, u8 *);
 
-void ov18_021F5EFC(PokedexAppData *pokedexApp, s32 arg1, s32 arg2);
 
 void ov18_021F5EFC(PokedexAppData *pokedexApp, s32 arg1, s32 arg2) {
     u8 form[2];

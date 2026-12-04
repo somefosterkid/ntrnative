@@ -28,7 +28,7 @@ struct SaveData;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct ListMenuItem;
 struct StringList;
@@ -66,7 +66,7 @@ typedef struct MysteryGiftAppData {
     BOOL exitToWondercardsApp;
     struct SpriteList *unusedSpriteList;
     G2dRenderer unusedG2dRenderer;
-    struct SpriteResourceCollection *unusedSpriteResourceCollections[6];
+    struct GF_2DGfxResMan *unusedSpriteResourceCollections[6];
     struct SpriteResource *unusedSpriteResources[6];
     SpriteResourcesHeader unusedSpriteResourcesHeader;
     struct Sprite *dowloadArrowSprite;

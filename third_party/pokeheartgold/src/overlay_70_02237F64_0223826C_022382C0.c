@@ -1,10 +1,11 @@
 #include "global.h"
 
 #include "overlay_70_gts_networking_state.h"
+#include "overlay_38_thumb.h"
 
-s32 ov38_0221BE84(void);
 
-s32 ov38_0221BFEC(void);
+
+
 
 s32 ov70_02238360(s32 *, s32 *, s32, s32 *, s32);
 

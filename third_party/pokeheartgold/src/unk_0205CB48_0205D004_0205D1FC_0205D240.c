@@ -60,8 +60,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -95,10 +93,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -134,7 +128,6 @@ enum PlayerHeightChange {
     PLAYER_HEIGHT_CHANGE_DECREASE,
 };
 
-typedef struct LocalMapObject MapObject;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -745,7 +738,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 
-
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 typedef u16 charcode_t;
@@ -753,8 +745,6 @@ typedef u16 charcode_t;
 typedef struct JournalEntry JournalEntry;
 
 typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -837,9 +827,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 
 static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1);
@@ -921,13 +908,13 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
 
 void sub_02061190(int param0, VecFx32 *vec, fx32 val);
 
-int sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
+BOOL sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
 
 enum PlayerHeightChange sub_0205D240(PlayerAvatar *playerAvatar, int dir);
 
 enum PlayerHeightChange sub_0205D240(PlayerAvatar *playerAvatar, int dir) {
     VecFx32 cur;
-    MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     FieldSystem *fieldSystem = MapObject_GetFieldSystem(mapObj);
 
     MapObject_CopyPositionVector(mapObj, &cur);

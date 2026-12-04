@@ -2,8 +2,8 @@
 
 #include "palette.h"
 #include "overlay_07_battle_anim_funcs.h"
+#include "overlay_07.h"
 
-s32 ov07_0221BFC0(BattleAnimSystem *system);
 
 
 s32 ov07_02222F7C(u16 *, u16);

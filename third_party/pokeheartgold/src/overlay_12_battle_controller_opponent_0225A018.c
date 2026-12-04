@@ -1,5 +1,8 @@
 #include "global.h"
 
+#include "battle/battle.h"
+#include "pokepic.h"
+
 #include "constants/heap.h"
 
 #include "bg_window.h"
@@ -10,7 +13,7 @@
 #include "sys_task.h"
 #include "sys_task_api.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleMonOBJData;
 
@@ -20,44 +23,8 @@ struct PokemonSprite;
 
 struct PokemonSpriteTransforms;
 
-typedef struct BattleSystem BattleSystem;
 
-typedef struct HealthBox {
-    u8 state;
-    ManagedSprite *mainSprite;
-    ManagedSprite *arrowSprite;
-    BattleSystem *battleSys;
-    SysTask *task_10;
-    Window unused_14;
-    u8 battler;
-    u8 type;
-    u8 selectedPartySlot;
-    u8 numSafariBalls;
-    s32 curHP;
-    s32 maxHP;
-    s32 damage;
-    s32 hpTemp;
-    s32 curExp;
-    s32 maxExp;
-    s32 expReward;
-    s32 expTemp;
-    u8 level;
-    u8 gender;
-    u8 status;
-    u8 caughtSpecies;
-    u8 command;
-    u8 delay;
-    u8 expSoundTimer;
-    u8 scrollDirection : 1;
-    u8 doneScrolling : 1;
-    u8 unused_4F_2 : 1;
-    u8 numberMode : 1;
-    u8 padding : 4;
-    SysTask *bobbingAnimTask;
-    u16 degrees;
-} HealthBox;
-
-typedef struct BallRotation BallRotation;
+typedef struct UnkBallData BallRotation;
 
 enum PokemonSpriteAttribute {
     MON_SPRITE_X_CENTER = 0,
@@ -120,7 +87,7 @@ typedef struct PokemonSprite PokemonSprite;
 
 typedef struct PokemonSpriteTransforms PokemonSpriteTransforms;
 
-typedef void(PokemonSpriteCallback)(PokemonSprite *, PokemonSpriteTransforms *);
+typedef void(PokemonSpriteCallback)(Pokepic *, PokemonSpriteTransforms *);
 
 struct PokemonSpriteTransforms {
     s16 xCenter;
@@ -202,55 +169,9 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 
-void Pokepic_SetAttr(PokemonSprite *monSprite, enum PokemonSpriteAttribute attribute, int value);
 
-void Pokepic_StartPaletteFade(PokemonSprite *monSprite, int initAlpha, int targetAlpha, int delay, int color);
 
 typedef struct BattleMonOBJData BattleMonOBJData;
-
-typedef struct SavedCursorPosition {
-    s8 actionMenuX;
-    s8 actionMenuY;
-    s8 moveMenuX;
-    s8 moveMenuY;
-    s8 targetSelectX;
-    s8 targetSelectY;
-    s8 targetingLayout;
-    u8 padding;
-} SavedCursorPosition;
-
-typedef struct BattlerDataSysTaskFuncs {
-    SysTaskFunc setCommandSelection;
-    SysTaskFunc showMoveSelectMenu;
-    SysTaskFunc showTargetSelectMenu;
-    SysTaskFunc showBagMenu;
-    SysTaskFunc showPartyMenu;
-    SysTaskFunc showYesNoMenu;
-} BattlerDataSysTaskFuncs;
-
-typedef struct BattlerData {
-    BattlerDataSysTaskFuncs taskFuncs;
-    ManagedSprite *managedSprite;
-    PokemonSprite *monSpriteBackup;
-    PokemonSprite *monSprite;
-    Window *unused_24;
-    HealthBox healthbox;
-    SavedCursorPosition savedCursorPos;
-    BallRotation *ballRotation;
-    BattleMonOBJData *btlMonObjData;
-    void *unused_8C;
-    u8 data[256];
-    u8 battler;
-    u8 battlerType;
-    u8 bootState;
-    u8 commandUIReady;
-    SysTask *sysTask;
-    u16 degrees;
-    int isAlternateSprite;
-    NARC *narc;
-    u8 msgPending;
-    u8 unused_1A5[3];
-} BattlerData;
 
 typedef struct OpenCaptureBallMessage {
     u8 command;
@@ -264,7 +185,7 @@ extern const u16 ov12_0226D15A[17];
 
 typedef struct OpenCaptureBallData {
     BattleSystem *battleSys;
-    PokemonSprite *monSprite;
+    Pokepic *monSprite;
     u8 command;
     u8 battler;
     u8 battlerType;
@@ -274,9 +195,9 @@ typedef struct OpenCaptureBallData {
     u16 unused_0E;
 } OpenCaptureBallData;
 
-void ov12_0225A018(BattleSystem *battleSys, BattlerData *battlerData, OpenCaptureBallMessage *message);
+void ov12_0225A018(BattleSystem *battleSys, OpponentData *battlerData, OpenCaptureBallMessage *message);
 
-void ov12_0225A018(BattleSystem *battleSys, BattlerData *battlerData, OpenCaptureBallMessage *message) {
+void ov12_0225A018(BattleSystem *battleSys, OpponentData *battlerData, OpenCaptureBallMessage *message) {
     OpenCaptureBallData *captureOpenBallData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(OpenCaptureBallData));
 
     captureOpenBallData->battleSys = battleSys;

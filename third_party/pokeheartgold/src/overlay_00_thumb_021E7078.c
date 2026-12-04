@@ -8,7 +8,7 @@ BOOL ov00_021E7AA4(void);
 BOOL ov00_021E7078(void);
 
 extern NintendoWFCManager *_0221A680;
-s32 ov00_021E7080(void);
+BOOL ov00_021E7080(void);
 s32 ov00_021E709C(void);
 void ov00_021E70B8(u8 arg0);
 void ov00_021E70CC(s16 arg0);
@@ -18,7 +18,7 @@ BOOL ov00_021E7078(void) {
     return ov00_021E7AA4();
 }
 
-s32 ov00_021E7080(void) {
+BOOL ov00_021E7080(void) {
     if (_0221A680 != NULL) {
         return *((s32 *)&_0221A680->voiceChatEnabled);
     }

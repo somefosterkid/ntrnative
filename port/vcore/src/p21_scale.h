@@ -12,6 +12,7 @@
 #include "vc_types.h"
 
 enum { VC_MAX_SCALE = 8 };
+enum { VC_WIDE_MAX = 216 }; /* widescreen's most DS pixels per side: 256 + 432 = 688 wide, 3.58 : 1 (32:9 is 3.56) */
 
 struct VCoreState;
 struct VC_NFrame;
@@ -27,11 +28,19 @@ typedef struct VC_P21 {
   int edge_aa;   /* Smooth edges: at N > 1 with aa 1 the outline is drawn with its coverage (p21_scale.c post_smooth) */
   int filter_bilinear; /* textures sampled bilinear on the decoded texels at N > 1 (default: nearest, the DS look) */
   int force_n;   /* run the N path at scale 1 (checking: BWPORT_VCORE_NPATH=1) */
+  int wide;      /* widescreen (docs/widescreen.md): DS pixels added on each side of the 3D and the top screen, 0 = off
+                    (the DS's 256); > 0 runs the N path, p14 clips x at w * (256 + 2 wide) / 256 */
+  unsigned sidebg; /* widescreen: the BGs the sides continue from the edge columns (vcore_set_wide_sidebg) */
+  int fill;      /* widescreen: the sides' holes, 0 as drawn, 1 mirrored, 2 black (vcore_set_wide_fill; p21_scale.c fill_side) */
+  int clip_e;    /* the x clip planes' widening alone, when wide is 0 (port/gpu draws the wide 3D from vcore's geometry:
+                    vcore_set_wide_clip); the frame stays the 1x / N path's */
   struct VC_NFrame *f;
 } VC_P21;
 
 /* 1 when vcore_render runs the N x frame (vc_render_frame_n) */
 int vc_p21_active(const struct VCoreState *s);
+/* BWPORT_WIDE_FILL = mirror (default) | black | off: vcore_create's vcore_set_wide_fill */
+int vc_wide_fill_env(void);
 void vc_p21_destroy(struct VCoreState *s);
 
 /* ---- the pieces of the N x frame, called by p20's vc_render_frame_n ---- */

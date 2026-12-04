@@ -63,7 +63,7 @@ void ov96_021E6168(PokeathlonCourseData *course, int quot, int rem, void *out);
 
 PokeathlonMonPerf *ov96_021E60C0(PokeathlonCourseData *course, int quot, int rem);
 
-s32 ov96_021E6108(void *arg0);
+s32 ov96_021E6108(PokeathlonMonPerf *arg0);
 
 void ov96_021EC550(Ov96App_021ED1D0 *work);
 

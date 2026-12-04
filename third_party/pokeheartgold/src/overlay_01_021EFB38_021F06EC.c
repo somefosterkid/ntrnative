@@ -22,7 +22,7 @@
 
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 typedef struct SpriteList SpriteList;
 typedef struct Sprite {
     VecFx32 position;
@@ -64,8 +64,8 @@ struct SpriteList {
     BOOL active;
 };
 typedef struct SpriteResource SpriteResource;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-void DestroySingle2DGfxResObj(SpriteResourceCollection *spriteResources, SpriteResource *resource);
+typedef struct GF_2DGfxResMan GF_2DGfxResMan;
+void DestroySingle2DGfxResObj(GF_2DGfxResMan *spriteResources, SpriteResource *resource);
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -74,7 +74,7 @@ typedef struct G2dRenderer {
 typedef struct {
     SpriteList *unk_00;
     G2dRenderer unk_04;
-    SpriteResourceCollection *unk_190[4];
+    GF_2DGfxResMan *unk_190[4];
 } UnkStruct_ov5_021DE47C;
 typedef struct {
     SpriteResource *unk_00[4];

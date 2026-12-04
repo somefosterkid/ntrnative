@@ -3,7 +3,7 @@
 #include "unk_0201956C.h"
 #include "overlay_14_box_funcs.h"
 
-void sub_02019A60(UnkStruct_0201956C *, u32, void *);
+void sub_02019A60(UnkStruct_0201956C *, u32, Window *);
 void ov14_021E8944(UnkStruct_0201956C *param_1);
 void ov14_021E895C(UnkStruct_ov14_boxapp *param_1, u32 param_2);
 void ov14_021F2A18(UnkStruct_ov14_boxsys *param_1, s32 param_2, s32 param_3);

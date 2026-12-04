@@ -11,12 +11,11 @@
 
 
 s32 ov01_021EFCDC(void *, void *);
-s32 ov115_0225F978(void *, s32, s32 *);
-extern s32 ov115_02260388;
-extern s32 ov115_02260390;
-extern s32 ov115_02260398;
-extern s32 ov115_022603A0;
-extern s32 ov115_022603A8;
+extern Ov115TrainerEffectParam ov115_02260388;
+extern Ov115TrainerEffectParam ov115_02260390;
+extern Ov115TrainerEffectParam ov115_02260398;
+extern Ov115TrainerEffectParam ov115_022603A0;
+extern Ov115TrainerEffectParam ov115_022603A8;
 
 void ov115_02260254(Sprite *param_1, enum HeapID param_2, s32 param_3, u8 param_4, u16 param_5) {
     u16 *dest;
@@ -38,31 +37,31 @@ void ov115_02260254(Sprite *param_1, enum HeapID param_2, s32 param_3, u8 param_
 }
 
 void ov115_022602C0(void *arg0, void *arg1) {
-    if (ov115_0225F978(arg1, 4, &ov115_02260388) == 1) {
+    if (ov115_0225F978(arg1, HEAP_ID_FIELD1, &ov115_02260388) == 1) {
         ov01_021EFCDC(arg1, arg0);
     }
 }
 
 void ov115_022602E4(void *arg0, void *arg1) {
-    if (ov115_0225F978(arg1, 4, &ov115_02260390) == 1) {
+    if (ov115_0225F978(arg1, HEAP_ID_FIELD1, &ov115_02260390) == 1) {
         ov01_021EFCDC(arg1, arg0);
     }
 }
 
 void ov115_02260308(void *arg0, void *arg1) {
-    if (ov115_0225F978(arg1, 4, &ov115_02260398) == 1) {
+    if (ov115_0225F978(arg1, HEAP_ID_FIELD1, &ov115_02260398) == 1) {
         ov01_021EFCDC(arg1, arg0);
     }
 }
 
 void ov115_0226032C(void *arg0, void *arg1) {
-    if (ov115_0225F978(arg1, 4, &ov115_022603A0) == 1) {
+    if (ov115_0225F978(arg1, HEAP_ID_FIELD1, &ov115_022603A0) == 1) {
         ov01_021EFCDC(arg1, arg0);
     }
 }
 
 void ov115_02260350(void *arg0, void *arg1) {
-    if (ov115_0225F978(arg1, 4, &ov115_022603A8) == 1) {
+    if (ov115_0225F978(arg1, HEAP_ID_FIELD1, &ov115_022603A8) == 1) {
         ov01_021EFCDC(arg1, arg0);
     }
 }

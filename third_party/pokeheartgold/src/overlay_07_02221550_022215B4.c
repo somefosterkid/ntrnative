@@ -13,6 +13,7 @@
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "overlay_07_generic_emitter.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -26,7 +27,6 @@ static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *param0);
 
 static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 s8 ov07_02221664(GenericEmitterCallbackData *data);
 void ov07_022216A8(GenericEmitterCallbackData *data, int battler, VecFx32 *pos);
 void ov07_02221734(GenericEmitterCallbackData *data, VecFx32 *pos);

@@ -5,6 +5,7 @@
 #include "unk_02005D10.h"
 #include "overlay_112_pokewalker_app.h"
 #include "overlay_112_hitbox.h"
+#include "overlay_112.h"
 
 void ov112_021E7484(u32);
 
@@ -12,7 +13,6 @@ void ov112_021E7CC8(Ov112PokewalkerApp *param_1);
 s32 ov112_021EC038(Ov112PokewalkerApp *param_1);
 
 void ov112_021E7464(void);
-s32 ov112_021E7668(void);
 u32 ov112_021E76A8(void);
 
 u32 ov112_021EC000(Ov112PokewalkerApp *param_1) {

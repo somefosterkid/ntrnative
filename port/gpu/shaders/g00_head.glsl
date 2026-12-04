@@ -75,7 +75,12 @@ layout(std140) uniform GpuU {
   int cCapY1;
   uint cCapSer;      // pass C: the captures drawn into that texture so far (pass C's reuse sees a new picture in it)
   uint uExp;         // pass R: GpuOptions.exp, the cuts' switches for an A/B (GPU_EXP_*, include/gpu.h); 0 the defaults
-  uint uPad1;        // (std140: the block's size a multiple of 16)
+  uint uWide;        // widescreen (docs/widescreen.md): bits 0-15 the DS pixels added on each side of the 3D layer (passes R,
+                     // E, P, C), 16-31 on each side of pass C's output (0 for the capture's source); 0 = off
+  uint cWideFill;    // pass C: widescreen's fill of the side strips' holes (cFill): 0 off, 1 mirrored, 2 black
+  uint uPad0;        // (unused: the block a multiple of 16 bytes, src/gpu_uni.h)
+  uint uPad1;
+  uint uPad2;
 };
 
 // the pixel flags (vcore's VC_F3_*)
@@ -83,6 +88,11 @@ const uint F_FOG = 1u, F_EDGE = 2u, F_TRANS = 4u, F_STENCIL = 8u, F_WRITTEN = 16
 // the fast 3D renderer's grown pixel (g10_fast.frag, g10_fast4.frag; never set by pass R): g06_post's antialiasing keeps its whole
 // colour where nothing lies behind it
 const uint F_GROWN = 32u;
+// an opaque pixel (alpha 31) was written: the clear colour no longer shows there (vcore's VC_F3_SOLID; widescreen's fill, pass F:
+// shaders/g06_fill.frag). Kept by translucent writes. Pass R stores it in the flags byte at k = 1; at k = 2 (no room in a sample's
+// texel) as bit 30 of sample 1's .x: one of the pixel's four samples has it. The fast renderer's four samples (g10_fast4.frag's
+// direct and keep forms) carry none: Fast draws no wide layer (gpu_bridge.c makes it with Exact)
+const uint F_SOLID = 64u;
 // the polygon table's flags (GPU_PF_*)
 const uint PF_TRANS = 1u, PF_FRONT = 2u, PF_WBUF = 4u, PF_WIRE = 8u, PF_WHOLE = 16u, PF_SPRITE = 32u;
 // a record's row flags (GPU_ROW_*)
@@ -103,7 +113,8 @@ vec4 g_span(int rec, int t) { return uintBitsToFloat(texelFetch(uSpan, g_at(rec 
 // j k + i. k = 1: one RGBA32UI texel a pixel: depth, opaque ID | translucent ID << 8 | flags << 16 | coverage << 24,
 // r6 | g6 << 8 | b6 << 16 | a5 << 24, the last polygon (debug, SMAA's detector). k = 2: one RG32UI texel a sample, what E and P
 // read: depth | opaque ID << 24 (sample 0 only: | 1 << 30 when a sample of the pixel has the edge flag, | 1 << 31 when the four
-// give pass P the same value without their neighbours: g00_raster.frag), r6 | g6 << 6 | b6 << 12 | a5 << 18 | F_FOG, F_EDGE,
+// give pass P the same value without their neighbours: g00_raster.frag; sample 1 only: | 1 << 30 when a sample of the pixel has
+// F_SOLID, widescreen's fill: g06_fill.frag), r6 | g6 << 6 | b6 << 12 | a5 << 18 | F_FOG, F_EDGE,
 // F_TRANS << 23 | F_WRITTEN << 26 | coverage << 27: half the bytes pass R stores and E and P fetch (the A18 Pro 2026-11, town at
 // 3x: R -0.17 ms, E -0.26, P -0.07 at the passes rows' clock); the translucent ID, F_STENCIL and the last polygon stay in pass R.
 // g_samp reads a sample by its place m on the N k grid (m >= 0), at k = 2 in k = 1's form (those three fields 0).

@@ -23,7 +23,6 @@
 #include "unk_020689C8.h"
 #include "overlay_01_fishing_task.h"
 
-struct MapObject;
 
 struct MsgData;
 
@@ -634,7 +633,6 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-typedef struct MapObject MapObject;
 
 void *ov01_021FCAC4(u32 arg0);
 
@@ -670,9 +668,9 @@ enum FishingActions {
 
 int ov01_021FCBCC(FishingTask *fishingTask);
 
-BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)
+BOOL ov01_021FCA2C(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject)
 {
     fishingTask->counter++;
 
@@ -695,9 +693,9 @@ void ov01_02200400(OverworldAnimManager *param0);
 
 void ov01_021FCB4C(FishingTask *fishingTask);
 
-BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
-BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)
+BOOL ov01_021FCA58(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject)
 {
     if (fishingTask->unk_24 != 0L ) {
         ov01_02200400(fishingTask->unk_24);

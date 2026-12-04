@@ -30,7 +30,7 @@
 #include "battle/battle_message_structs.h"
 #include "overlay_12_mon_encounter_data.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleAnimSystem;
 

@@ -10,7 +10,7 @@ struct FishingTask;
 s32 ov01_021FC76C(SysTask *arg0);
 s32 ov01_021FC778(SysTask *arg0);
 
-s32 ov01_021FC7DC(void *arg0, PlayerAvatar *arg1, LocalMapObject *arg2);
+BOOL ov01_021FC7DC(struct FishingTask *arg0, PlayerAvatar *arg1, LocalMapObject *arg2);
 
 u32 ov01_021FC814(s32 *param_1, void *param_2, void *param_3);
 

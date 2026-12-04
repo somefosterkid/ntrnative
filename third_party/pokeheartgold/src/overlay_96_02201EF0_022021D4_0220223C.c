@@ -10,7 +10,7 @@ extern VecFx32 ov96_0221C98C[];
 #if defined(SDK_PORT) || defined(NONMATCHING)
 u8 ov96_022031A8(void *p, u8 idx, s32 a, s32 b, VecFx32 *out);
 
-void ov96_02202738(Ov96_02203468Work *p, void *q);
+void ov96_02202738(Ov96_02203468Work *p, Ov96Packet *q);
 
 u8 ov96_022043C0(UnkStruct_ov96_022044A0 *a, s32 b);
 
@@ -58,7 +58,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
     Ov96_02203468Work *p;
     u8 *dst;
     u8 *src;
-    u8 *v7;
+    PokeathlonTouchRecord *v7;
     Ov96_02203468Work_Ball *elem;
     int idx;
     int mag;
@@ -91,7 +91,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
     cur = data + 0x50;
     for (; i < 4; cur += 0x28, i++) {
         v7 = ov96_021E8A20(cur);
-        if (*(s32 *)v7 != 0) {
+        if (v7->touching != 0) {
             if (p->touch[i].unk_0 != 0 && p->touch[i].unk_4 != 0) {
                 p->touch[i].unk_0 = 0;
             } else if (p->touch[i].unk_0 == 0 && p->touch[i].unk_4 == 0) {
@@ -104,7 +104,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
         }
 
         if (p->touch[i].unk_0 != 0) {
-            idx = ov96_022031A8(p, (u8)i, v7[4], v7[5], &v94);
+            idx = ov96_022031A8(p, (u8)i, v7->touchX, v7->touchY, &v94);
             if (idx != 12) {
                 if (p->items[idx].unk_18 != 0) {
                     continue;
@@ -114,8 +114,8 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
                     p->unk_5CC[i] = idx;
                     elem = &p->balls[idx];
                     elem->accel = v94;
-                    v88.x = v7[4] << 12;
-                    v88.z = v7[5] << 12;
+                    v88.x = v7->touchX << 12;
+                    v88.z = v7->touchY << 12;
                     v88.y = 0;
                     elem->unk_34 = v88;
                     if (elem->state == 0) {
@@ -135,7 +135,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
             }
         } else {
             if (p->unk_5CC[i] != 12) {
-                idx = ov96_022031A8(p, (u8)i, v7[4], v7[5], &v7c);
+                idx = ov96_022031A8(p, (u8)i, v7->touchX, v7->touchY, &v7c);
                 if (idx != 12 && idx == p->unk_5CC[i]) {
                     elem = &p->balls[idx];
                     if (elem->unk_44 < 4) {
@@ -159,8 +159,8 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
 
                     sidx = p->unk_5CC[i];
                     VEC_Subtract(&v7c, &p->balls[sidx].accel, &v64);
-                    v4c.x = v7[4] << 12;
-                    v4c.z = v7[5] << 12;
+                    v4c.x = v7->touchX << 12;
+                    v4c.z = v7->touchY << 12;
                     v4c.y = 0;
                     VEC_Subtract(&v4c, &p->balls[sidx].unk_34, &v58);
                     if (v58.z <= 0) {
@@ -239,7 +239,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
     u8 *p;
     u8 *dst;
     u8 *src;
-    u8 *v7;
+    PokeathlonTouchRecord *v7;
     u8 *elem;
     int idx;
     int r6;
@@ -277,7 +277,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
     b30 = p + 0xEC;
     for (; i < 4; cur += 0x28, q += 12, i++) {
         v7 = ov96_021E8A20(cur);
-        if (*(s32 *)v7 != 0) {
+        if (v7->touching != 0) {
             if (*(s32 *)(q + 0x59C) != 0 && *(s32 *)(q + 0x5A0) != 0) {
                 *(s32 *)(q + 0x59C) = 0;
             } else if (*(s32 *)(q + 0x59C) == 0 && *(s32 *)(q + 0x5A0) == 0) {
@@ -290,7 +290,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
         }
 
         if (*(s32 *)(q + 0x59C) != 0) {
-            idx = ov96_022031A8(p, (u8)i, v7[4], v7[5], &v94);
+            idx = ov96_022031A8(p, (u8)i, v7->touchX, v7->touchY, &v94);
             if (idx != 12) {
                 if (p[idx * 32 + 0x430] != 0) {
                     continue;
@@ -300,8 +300,8 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
                     p[i + 0x5CC] = idx;
                     elem = p + idx * 72;
                     *(VecFx32 *)(elem + 0xE0) = v94;
-                    v88.x = v7[4] << 12;
-                    v88.z = v7[5] << 12;
+                    v88.x = v7->touchX << 12;
+                    v88.z = v7->touchY << 12;
                     v88.y = 0;
                     *(VecFx32 *)(elem + 0xEC) = v88;
                     if (*(s32 *)(elem + 0xC4) == 0) {
@@ -322,7 +322,7 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
         } else {
             pi = p + i;
             if (pi[0x5CC] != 12) {
-                idx = ov96_022031A8(p, (u8)i, v7[4], v7[5], &v7c);
+                idx = ov96_022031A8(p, (u8)i, v7->touchX, v7->touchY, &v7c);
                 if (idx != 12 && idx == pi[0x5CC]) {
                     elem = p + idx * 72;
                     if (*(u16 *)(elem + 0xFC) < 4) {
@@ -347,8 +347,8 @@ void ov96_0220223C(struct PokeathlonCourseData *param0) {
                     sidx = pi[0x5CC];
                     r6 = sidx * 72;
                     VEC_Subtract(&v7c, (VecFx32 *)(b2c + r6), &v64);
-                    v4c.x = v7[4] << 12;
-                    v4c.z = v7[5] << 12;
+                    v4c.x = v7->touchX << 12;
+                    v4c.z = v7->touchY << 12;
                     v4c.y = 0;
                     VEC_Subtract(&v4c, (VecFx32 *)(b30 + r6), &v58);
                     if (v58.z <= 0) {

@@ -1,6 +1,8 @@
 #include "global.h"
 #include "field_communication_manager.h"
 #include "constants/heap.h"
+#include "unk_02034354.h"
+#include "unk_02035900.h"
 
 enum DSScreen {
     DS_SCREEN_MAIN = 0,
@@ -24,10 +26,9 @@ enum CommSync {
     SYNC_CHANGE_TO_BATTLE_ROOM,
 };
 u16 sub_0203769C(void);
-BOOL sub_020376E0(int cmd, const void *data);
 void sub_02056E60(void);
 void sub_0205701C(BOOL param0);
-BOOL sub_02034638(void);
+
 enum FadeType {
     FADE_TYPE_BRIGHTNESS_OUT = 0,
     FADE_TYPE_BRIGHTNESS_IN = 1,

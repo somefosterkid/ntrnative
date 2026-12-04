@@ -13,16 +13,16 @@ u32 sub_02060BB8(LocalMapObject *, u32);
 
 u32 sub_02062050(LocalMapObject *param_1);
 
-void sub_0206207C(LocalMapObject *param_1, u8 *param_2);
+void sub_0206207C(LocalMapObject *param_1, UnkStruct_02065550 *param_2);
 
 u32 sub_0206234C(u32, u32);
 
-void sub_020620F8(LocalMapObject *param_1, void *param_2);
+void sub_020620F8(LocalMapObject *param_1, UnkStruct_02065550 *param_2);
 s32 sub_02062428(LocalMapObject *mapObj);
 void sub_02061AEC(LocalMapObject *param_1, u8 param_2, u8 param_3, u32 param_4);
 
 
-void sub_02061C40(LocalMapObject *param_1, u8 *param_2) {
+void sub_02061C40(LocalMapObject *param_1, UnkStruct_02061C40 *param_2) {
     u32 uVar1;
     u32 uVar2;
     u32 uVar3;
@@ -33,32 +33,32 @@ void sub_02061C40(LocalMapObject *param_1, u8 *param_2) {
     u32 uVar7;
     u32 uVar8;
 
-    if (param_2[1] == param_2[2]) {
-        if (param_2[3] == 0) {
+    if (param_2->unk_01 == param_2->unk_02) {
+        if (param_2->unk_03 == 0) {
             uVar1 = MapObject_GetInitialX(param_1);
             uVar2 = MapObject_GetXCoord(param_1);
             if (uVar1 == uVar2) {
-                param_2[1] = param_2[1] + 1;
+                param_2->unk_01 = param_2->unk_01 + 1;
             }
         } else {
             uVar1 = MapObject_GetInitialZ(param_1);
             uVar2 = MapObject_GetZCoord(param_1);
             if (uVar1 == uVar2) {
-                param_2[1] = param_2[1] + 1;
+                param_2->unk_01 = param_2->unk_01 + 1;
             }
         }
     }
-    if (param_2[1] == 3) {
+    if (param_2->unk_01 == 3) {
         uVar1 = MapObject_GetInitialX(param_1);
         uVar2 = MapObject_GetInitialZ(param_1);
         uVar3 = MapObject_GetXCoord(param_1);
         uVar4 = MapObject_GetZCoord(param_1);
         if ((uVar1 == uVar3) && (uVar2 == uVar4)) {
-            param_2[1] = 0;
+            param_2->unk_01 = 0;
         }
     }
-    pList = sub_02061E6C(*(s32 *)(param_2 + 4));
-    uVar1 = pList[(u8)param_2[1]];
+    pList = sub_02061E6C(param_2->unk_04);
+    uVar1 = pList[param_2->unk_01];
     MapObject_SetNextFacingDirection(param_1, uVar1);
     iVar6 = sub_02062050(param_1);
     if (iVar6 == 0) {
@@ -66,8 +66,8 @@ void sub_02061C40(LocalMapObject *param_1, u8 *param_2) {
     }
     uVar7 = sub_02060BB8(param_1, uVar1);
     if ((uVar7 & 1) != 0) {
-        param_2[1] = param_2[1] + 1;
-        uVar1 = pList[(u8)param_2[1]];
+        param_2->unk_01 = param_2->unk_01 + 1;
+        uVar1 = pList[param_2->unk_01];
         MapObject_SetNextFacingDirection(param_1, uVar1);
         iVar5 = sub_02062050(param_1);
         if (iVar5 == 0) {
@@ -83,14 +83,14 @@ void sub_02061C40(LocalMapObject *param_1, u8 *param_2) {
     MapObject_ForceSetHeldMovement(param_1, uVar8);
     iVar5 = sub_02062050(param_1);
     if (iVar5 == 1) {
-        sub_0206207C(param_1, param_2 + 8);
+        sub_0206207C(param_1, &param_2->unk_08);
     }
     MapObject_SetSingleMovement(param_1);
-    *param_2 = 1;
+    param_2->unk_00 = 1;
     return;
 }
 
-u32 sub_02061D50(LocalMapObject *param_1, u8 *param_2) {
+u32 sub_02061D50(LocalMapObject *param_1, UnkStruct_02061C40 *param_2) {
     s32 iVar1;
 
     iVar1 = sub_02062428(param_1);
@@ -98,9 +98,9 @@ u32 sub_02061D50(LocalMapObject *param_1, u8 *param_2) {
         MapObject_ClearSingleMovement(param_1);
         iVar1 = sub_02062050(param_1);
         if (iVar1 == 1) {
-            sub_020620F8(param_1, (u8 *)(param_2 + 8));
+            sub_020620F8(param_1, &param_2->unk_08);
         }
-        *param_2 = 0;
+        param_2->unk_00 = 0;
     }
     return 0;
 }

@@ -12,7 +12,7 @@
 #if defined(SDK_PORT) || defined(NONMATCHING)
 void ov96_021FE550(PokeathlonCourseData *course, s32 self, Ov96Rower *rowers, u8 *area);
 void ov96_021FEECC(Ov96MonIconWork *icons, Ov96Rower *rower, VecFx32 *pos, PokeathlonTally *tally, s32 idx, s32 sub, PokeathlonTally *input, s32 isFirst, s32 isSelf, s32 isCpu);
-void ov96_021FFAEC(void *perf, fx32 *pos, void *obj);
+void ov96_021FFAEC(PokeathlonMonPerf *perf, fx32 *pos, void *obj);
 void ov96_021FFE38(s32 x, u32 sfx, s32 self);
 void ov96_021EAC5C(Ov96SpriteSetElem *elem, s32 animId);
 void ov96_02200950(Ov96MonIconWork *work, s32 idx, s8 sub, s32 a, s32 b);

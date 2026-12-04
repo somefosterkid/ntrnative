@@ -414,7 +414,7 @@ BOOL FieldInput_Process_UnionRoom(FieldInput *input, FieldSystem *fieldSystem) {
     return FALSE;
 }
 
-int FieldInput_Process_BattleTower(FieldInput *fieldInput, FieldSystem *fieldSystem) {
+BOOL FieldInput_Process_BattleTower(FieldInput *fieldInput, FieldSystem *fieldSystem) {
     if (fieldInput->unk0_D == FALSE && TryStartMapScriptByType(fieldSystem, INIT_SCRIPT_ON_FRAME_TABLE) == TRUE) {
         return 1;
     }

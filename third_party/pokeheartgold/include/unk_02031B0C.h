@@ -15,9 +15,14 @@ typedef struct SaveApricornBox SaveApricornBox;
 
 // size: 0x2: one juice taste entry written by sub_02031DA0
 typedef struct ApricornJuiceRank {
-    u16 flavor : 4;
-    u16 tier : 4;
-    u16 value : 8;
+    union {
+        u16 raw;
+        struct {
+            u16 flavor : 4;
+            u16 tier : 4;
+            u16 value : 8;
+        };
+    };
 } ApricornJuiceRank;
 
 // size: 0xE: the ranked flavors of an ApricornJuice (sub_02031DA0 output)
@@ -82,5 +87,10 @@ int ApricornBox_GiveApricorn(SaveApricornBox *apricornBox, int apricorn, u8 amou
 int ApricornBox_GetKurtQuantity(SaveApricornBox *apricornBox);
 void ApricornBox_SetKurtApricorn(SaveApricornBox *apricornBox, u32 a0, u32 a1);
 int ApricornBox_GetKurtBall(SaveApricornBox *apricornBox);
+u8 ApricornBox_TakeApricorn(SaveApricornBox *apricornBox, s32 apricorn, u32 amount);
+u8 sub_02031C08(SaveApricornBox *apricornBox);
+u32 sub_02031C30(SaveApricornBox *apricornBox, s32 apricorn, u32 steps);
+s32 sub_02031D6C(ApricornJuice *juice);
+void sub_020321A0(SaveApricornBox *box, ApricornRecord *records, int count, int skipIdx);
 
 #endif // POKEHEARTGOLD_UNK_02031B0C_H

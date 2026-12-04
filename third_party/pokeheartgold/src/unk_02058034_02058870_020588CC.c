@@ -4,6 +4,7 @@
 #include "trainer_case.h"
 #include "unk_02035900.h"
 #include "unk_020379A0.h"
+#include "unk_proto_wide.h"
 
 void sub_020588CC(int netId, int unused1, void *unused2, void *unused3);
 
@@ -22,7 +23,6 @@ void sub_020588F8(void);
 
 void sub_020582F4(FieldCommTask task, u16 time);
 
-BOOL sub_02036FD8(int cmd, const void *data, int size);
 
 void sub_02058930(void);
 

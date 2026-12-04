@@ -6,9 +6,9 @@
 #include "sound_02004A44.h"
 #include "system.h"
 
-s32 sub_020192D0(OverlayManager *man, s32 *state);
+BOOL sub_020192D0(OverlayManager *man, s32 *state);
 
-s32 sub_020192D0(OverlayManager *man, s32 *state) {
+BOOL sub_020192D0(OverlayManager *man, s32 *state) {
     void **dest;
 
     Main_SetVBlankIntrCB(NULL, NULL);

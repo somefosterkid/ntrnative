@@ -10,6 +10,7 @@
 #include "field/overlay_01_021FB878.h"
 #include "filesystem.h"
 #include "unk_struct_ov49_02268db0.h"
+#include "overlay_49_unk_struct_ov70_0226c568.h"
 #include "overlay_49_unk_struct_ov49_02264cf8.h"
 #include "overlay_49_unk_struct_ov70_02266af0.h"
 
@@ -127,7 +128,9 @@ void ov49_02266378(void *arg0, void *arg1);
 void ov49_02266384(void *arg0, void *arg1);
 void ov49_02266390(void *arg0, void *arg1);
 
-void ov49_0226639C(s32 arg0, s32 arg1);
+struct UnkStruct_ov70_02269204_t;
+struct UnkStruct_ov70_02269800;
+void ov49_0226639C(struct UnkStruct_ov70_02269204_t *arg0, struct UnkStruct_ov70_02269800 *arg1);
 
 void ov49_02266748(void *arg0, void *arg1);
 void ov49_02266754(void *arg0, void *arg1);
@@ -136,9 +139,10 @@ s32 ov49_0226676C(void *arg0, void *arg1);
 
 s32 ov49_02266AB0(void *arg0, void *arg1);
 
-void ov49_022686C0(s32 arg0, s32 arg1);
+void ov49_02268640(UnkStruct_ov70_0226C4CC *param0, const GXRgb *param1);
+void ov49_022686C0(UnkStruct_ov70_0226C568 *param0, const UnkStruct_ov70_0226E678 *param1);
 
-void ov49_022686E4(u8 *arg0, const GXRgb *arg1);
+void ov49_022686E4(UnkStruct_ov70_0226C568 *arg0, const GXRgb *arg1);
 
 void ov49_02268B04(void);
 void ov49_02268B08(void);
@@ -150,5 +154,9 @@ void ov49_022693D4(BOOL param0, BOOL param1, BOOL param2, u32 species);
 
 void ov49_02269474(void *arg0);
 void ov49_02269494(void *arg0);
+
+struct UnkStruct_ov70_0225DEE8_t;
+struct String;
+void ov49_0225A0FC(struct UnkStruct_ov70_0225DEE8_t *param0, const struct String *param1);
 
 #endif // POKEHEARTGOLD_OVERLAY_49_H

@@ -12,6 +12,7 @@
 #include "sav_chatot.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "gts_player_data.h"
+#include "systask_environment.h"
 
 struct OverlayManager;
 
@@ -30,8 +31,6 @@ struct ColoredArrow;
 struct DWCstInetControl;
 
 struct EvolutionData;
-
-struct G2dRenderer;
 
 struct GTSApplicationState;
 
@@ -65,14 +64,6 @@ struct Pokemon;
 
 struct PokemonSummary;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -99,9 +90,6 @@ struct WorldExchangeTrainerError;
 
 struct tagDWCWDSData;
 
-
-
-
 typedef u16 charcode_t;
 
 enum TaskState {
@@ -109,9 +97,7 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-
 void *SysTask_GetData(SysTask *task);
-
 
 enum TradeType {
     TRADE_TYPE_NORMAL = 1,
@@ -126,7 +112,6 @@ enum TradeBackground {
     TRADE_BACKGROUND_WIFI,
 };
 
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
 typedef struct ColoredArrow ColoredArrow;
@@ -137,20 +122,11 @@ typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
 
 typedef struct Menu Menu;
 
-
-
-
-
-
-
 typedef struct GTSBoxPokemonCriteria GTSBoxPokemonCriteria;
-
 
 void ov70_02240D74(GTSApplicationState *appState, int gender);
 
 BOOL PlaySE(u16 seqID);
-
-SysTask *CreateSysTaskAndEnvironment(SysTaskFunc callback, int paramSize, u32 priority, enum HeapID heapID);
 
 typedef struct AvatarAnimationData {
     int state;

@@ -2,6 +2,7 @@
 #include "constants/heap.h"
 #include "palette.h"
 #include "sys_task.h"
+#include "systask_environment.h"
 
 struct PaletteAnimator;
 
@@ -37,7 +38,7 @@ u16 *GetMainBgPlttAddr(void);
 
 u16 *GetSubBgPlttAddr(void);
 
-SysTask *CreateSysTaskAndEnvironment(SysTaskFunc callback, int paramSize, u32 priority, enum HeapID heapID);
+
 
 void sub_020164D0(SysTask *param0, void *param1);
 

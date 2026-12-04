@@ -12,6 +12,12 @@ void ov47_02258DC8(void *param0, void *param1, void *param2);
 
 void ov47_02259480(void *param0, void *param1, void *param2);
 
-void ov47_02259C3C(Window *param_1, u32 param_2, void **param_3, enum HeapID param_4);
+struct UnkStruct_ov68_0225C91C;
+
+void ov47_02259C3C(Window *windows, void *param1, struct UnkStruct_ov68_0225C91C *param2, enum HeapID heapID);
+
+struct FieldEffectManager;
+
+void ov47_022593A0(struct FieldEffectManager *);
 
 #endif // POKEHEARTGOLD_OVERLAY_47_H

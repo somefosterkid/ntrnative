@@ -70,7 +70,7 @@ s32 ov05_0221C21C(UnkStruct_ov10_0221FB28 *arg0) {
         return 1;
     }
     if (arg0->unk_B82 == 0) {
-        if (*(u8 *)((u8 *)(*(void **)arg0) + 0x28) == 1) {
+        if (arg0->trainerIntroData->mode == 1) {
             PlaySE(0x715U);
         } else {
             PlaySE(0x852U);
@@ -122,7 +122,7 @@ s32 ov05_0221C21C(UnkStruct_ov10_0221FB28 *arg0) {
 
 s32 ov05_0221C430(UnkStruct_ov10_0221FB28 *arg0) {
     if (arg0->unk_B82 == 8) {
-        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, 0x7FFFU, 6, 1, *(enum HeapID *)((u8 *)(*(void **)arg0) + 0x24));
+        BeginNormalPaletteFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, 0x7FFFU, 6, 1, arg0->trainerIntroData->heapID);
     }
     if (((u32)arg0->unk_B82 >= 8U) && (IsPaletteFadeFinished() == 1)) {
         ((UnkStruct_ov10_0221FB28 *)arg0)->unk_B7F = 2;

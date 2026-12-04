@@ -8,7 +8,6 @@
 #include "sprite.h"
 #include "overlay_02_fly_landing.h"
 
-struct SpriteList;
 typedef struct SpriteResourceWithLocation {
     s16 resourceId;
     s16 memberIdx;

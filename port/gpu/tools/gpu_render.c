@@ -16,6 +16,9 @@
  *       wrong), as the cfgscript's ablate= key, so a pass's share can be timed here.
  * --spans gpu|cpu|nopass: who builds the span records (BWPORT_GPU_SPANS; default gpu: pass S; nopass: the GL thread). --spans-check: pass S's records read
  *       back and diffed against the CPU builder's field by field (exit 1 when an integer field differs).
+ * --wide E (with --compose gpu): widescreen (docs/widescreen.md), E DS pixels added on each side: the geometry's x clip planes
+ *       widened (vcore_set_wide_clip), the core and pass C made wide (gpu_create_wide, g07_create[_metal]_wide); OUT.png and --hi
+ *       are then (256 + 2 E) N wide, the pictures vcore_render --wide E makes (--3d and --ref-scale are not taken with it).
  * --api metal (a build with the Metal core, macOS): the Metal core, no GL context; --time's milliseconds are then the command
  *       buffers' GPU time per pass (each pass committed and waited for, as GL's glFinish after each).
  * --time K with --compose gpu also times pass C alone, K times as a frame's picture (the pack, its upload and the plan each
@@ -77,7 +80,7 @@ static double wall_ms(void) {
 
 static int usage(void) {
   fprintf(stderr, "usage: gpu_render FILE.vcs OUT.png [--3d L.png] [--scale N] [--hi H.png] [--dump-vram V.bin] "
-                  "[--api es|gl|metal] [--time K] [--gap MS] [--ablate MASK] [--compose gpu|vcore] [--3d-from gpu|vcore] "
+                  "[--api es|gl|metal] [--time K] [--gap MS] [--ablate MASK] [--compose gpu|vcore] [--3d-from gpu|vcore] [--wide E] "
                   "[--filter2d off|identity|scale2x|mmpx] [-q]\n");
   return 2;
 }
@@ -88,7 +91,7 @@ int main(int argc, char **argv) {
   /* G7: --compose gpu = engine A composited by the GPU (pass C), the screens at N x; --3d-from vcore = pass C's 3D
    * input is vcore's own 1x layer (the 1x byte-exact check). $GPU_COMPOSE / $GPU_3D_FROM set the defaults (vcore_check
    * runs the tool with a fixed command line). */
-  int warm = 0, ref = 0;
+  int warm = 0, ref = 0, wide = 0;
   const char *ev = getenv("GPU_COMPOSE"), *e3 = getenv("GPU_3D_FROM");
   int compose_gpu = ev != NULL && !strcmp(ev, "gpu"), from_vcore = e3 != NULL && !strcmp(e3, "vcore");
   for (int i = 1; i < argc; i++) {
@@ -115,6 +118,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--spans") && i + 1 < argc) setenv("BWPORT_GPU_SPANS", argv[++i], 1);
     else if (!strcmp(argv[i], "--spans-check")) spans_check = 1;
     else if (!strcmp(argv[i], "--texcache") && i + 1 < argc) setenv("BWPORT_GPU_TEXCACHE", argv[++i], 1); /* off|exact|on */
+    else if (!strcmp(argv[i], "--wide") && i + 1 < argc) wide = atoi(argv[++i]); /* widescreen: E DS pixels each side */
     else if (!strcmp(argv[i], "--warm") && i + 1 < argc) warm = atoi(argv[++i]); /* K renders first (a texture cache fills) */
     /* --ref-scale R: rendered at R x and box-downsampled to --scale's N (R a multiple of N): the supersampled reference */
     else if (!strcmp(argv[i], "--ref-scale") && i + 1 < argc) ref = atoi(argv[++i]);
@@ -128,6 +132,7 @@ int main(int argc, char **argv) {
     else return usage();
   }
   if (in == NULL || out == NULL) return usage();
+  if (wide < 0 || wide > GPU_WIDE_MAX || (wide > 0 && (!compose_gpu || from_vcore || ref > 0 || out3d != NULL))) return usage();
   /* --aa 2: multisampling, 2 x 2 samples per pixel (docs/gpu.md "Antialiasing"); the 3D layer (--3d, --hi) stays at N */
   aa = aa == GPU_AA_SMAA ? aa : aa >= 2 ? 2 : 1; /* --aa smaa: SMAA after pass P (N > 1) */
   const int out_scale = scale;
@@ -138,6 +143,7 @@ int main(int argc, char **argv) {
     fprintf(stderr, "gpu_render: %s: %s\n", in, s ? err : "out of memory");
     return 1;
   }
+  vcore_set_wide_clip(s, wide); /* (0: the DS's planes) */
   vcore_render(s); /* vcore's frame: the geometry the GPU draws, the 2D around it */
 
   const int metal = api == GPU_API_METAL;
@@ -146,7 +152,7 @@ int main(int argc, char **argv) {
     fprintf(stderr, "gpu_render: %s\n", err);
     return 1;
   }
-  GpuCore *g = gpu_create(metal ? NULL : gpu_ctx_getproc(ctx), api, scale, aa, err, sizeof err);
+  GpuCore *g = gpu_create_wide(metal ? NULL : gpu_ctx_getproc(ctx), api, scale, aa, wide, err, sizeof err);
   const char *desc = metal ? "Metal" : gpu_ctx_desc(ctx);
   if (g == NULL) {
     fprintf(stderr, "gpu_render: %s\n", err);
@@ -168,7 +174,7 @@ int main(int argc, char **argv) {
     fprintf(stderr, "gpu_render: GL error 0x%x\n", -rc);
     return 1;
   }
-  int W = VC_W * scale, H = VC_H * scale;
+  int W = (VC_W + 2 * wide) * scale, H = VC_H * scale;
   uint32_t *hi = malloc((size_t)W * H * 4), *lo = malloc(VC_W * VC_H * 4);
   uint8_t *rgba = malloc((size_t)W * H * 4 > VC_W * VC_H * 8 ? (size_t)W * H * 4 : VC_W * VC_H * 8);
   if (hi == NULL || lo == NULL || rgba == NULL) return 1;
@@ -191,6 +197,17 @@ int main(int argc, char **argv) {
   if (spans_check) {
     int nd = gpu_spans_check(g, s, stdout);
     if (nd != 0) rc = 1;
+    /* the bridge's way (no wait): the frame drawn, its GPU records copied off on the way, the CPU's compared with them */
+    int nb = -1, n = 0, gr = -1; /* gr 0: no records built on the GPU, nothing to compare */
+    if (nd == 0 && gpu_render_3d(g, s) == 0 && (gr = gpu_spans_grab(g)) > 0) {
+      if (metal) gpu_mtl_commit(1);
+      uint32_t *rec = gpu_spans_grabbed(g, &n);
+      VCoreState *c = gpu_spans_state(s); /* (what the bridge's task gets) */
+      if (rec != NULL && c != NULL) nb = gpu_spans_check_cpu(c, &gopt, scale * (aa == 2 ? 2 : 1), rec, n, stdout);
+      free(c);
+      free(rec);
+    }
+    if (nd == 0 && gr != 0 && nb != 0) printf("spans-check: the copy without a wait differs (%d)\n", nb), rc = 1;
   }
   if (times > 0) {
     double c = 0, t = 0, tmin = 1e9, u = 0, r = 0, po = 0, rmin = 1e9, pmin = 1e9, cmin = 1e9, umin = 1e9, smin = 1e9, sp = 0,
@@ -232,15 +249,17 @@ int main(int argc, char **argv) {
     to_rgba(hi, rgba, W * H);
     if (vcore_write_png(outhi, rgba, W, H) != 0) rc = 1;
   }
-  if (scale == 1) memcpy(lo, hi, VC_W * VC_H * 4);
-  else downsample(hi, scale, lo);
+  if (wide == 0) { /* (the 256-wide 1x picture for --3d and vcore's compose; a wide run composes on the GPU only) */
+    if (scale == 1) memcpy(lo, hi, VC_W * VC_H * 4);
+    else downsample(hi, scale, lo);
+  }
   if (out3d != NULL) {
     to_rgba(lo, rgba, VC_W * VC_H);
     if (vcore_write_png(out3d, rgba, VC_W, VC_H) != 0) rc = 1;
   }
   if (compose_gpu) {
     /* pass C: engine A composited on the GPU around the 3D layer (the GPU's at N x, or vcore's at 1x); both screens */
-    G07 *c = metal ? g07_create_metal(out_scale, err, sizeof err) : g07_create(out_scale, err, sizeof err);
+    G07 *c = metal ? g07_create_metal_wide(out_scale, wide, err, sizeof err) : g07_create_wide(out_scale, wide, err, sizeof err);
     if (c == NULL) {
       fprintf(stderr, "gpu_render: %s\n", err);
       return 1;
@@ -250,6 +269,7 @@ int main(int argc, char **argv) {
     /* the GPU's layer: the core's own texture, as the game's bridge passes it (with SMAA pass C blends it: hi is blended
      * already; with 4 samples its alpha carries the edges' empty part, which the readback drops) */
     unsigned t3 = from_vcore ? g07_upload_3d(c, vc3d, 1) : gpu_3d_tex(g), smaa = from_vcore ? 0 : gpu_smaa_weights(g);
+    g07_set_fill(c, from_vcore ? 0 : gpu_fill_tex(g)); /* widescreen's fill: the core's bounds (vcore's layer: none) */
     /* a frame that captures wrote VRAM during vcore_render (and vcore's screens are then the ones shown): a second,
      * never-rendered state gives the 2D layers the VRAM they were drawn from, with engine B's picture from s */
     VCoreState *s2 = vcore_create();
@@ -300,7 +320,7 @@ int main(int argc, char **argv) {
     uint8_t *fr = malloc((size_t)W * H * 8);
     if (fr == NULL) return 1;
     g07_read_frame(c, fr);
-    if (vcore_write_png(out, fr, VC_W * out_scale, VC_H * 2 * out_scale) != 0) rc = 1;
+    if (vcore_write_png(out, fr, (VC_W + 2 * wide) * out_scale, VC_H * 2 * out_scale) != 0) rc = 1;
     free(fr);
     g07_destroy(c);
   } else {

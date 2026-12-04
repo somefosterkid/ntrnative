@@ -57,8 +57,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FogManager;
@@ -90,10 +88,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -128,7 +122,6 @@ struct WiFiList;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 typedef struct UnkStruct_0205C95C_t UnkStruct_0205C95C;
-
 
 typedef u16 charcode_t;
 
@@ -850,8 +843,6 @@ typedef struct JournalEntry JournalEntry;
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -917,9 +908,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 void sub_0205AD60(SysTask *param0, void *param1);
 

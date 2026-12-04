@@ -41,5 +41,5 @@ UnkStruct_02013534 *FontSystem_NewInit(int a0, enum HeapID heapId) {
     }
     ret->unk_64 = count;
     memset(ret->unk_60, 0, size);
-    return (UnkStruct_02013534 *)ret;
+    return ret;
 }

@@ -844,11 +844,41 @@ when `BWPORT_DIR` is set.
    the sha1.
 3. Rename save.bin and the ROM into R/Pokemon Black/. A rename stays on the same volume, so the bytes don't change.
    Move the extracted files the same way by name (the ROM's FNT root entries plus the extractor's header.bin, arm9.bin,
-   banner.bin, overlay9/, overlay7/). If any are missing, extract again from the ROM. iOS: drop the old symlinks,
-   which are links and not data.
+   banner.bin, overlay9/, overlay7/, the extraction's mark). If any are missing, or header.bin is not this ROM's (the
+   flat layout's ROM was replaced and it ran another game's files), extract again from the ROM; another game's files
+   stay where they are. iOS: drop the old symlinks, which are links and not data.
 4. Write `LastGame=IRBO`. sim_config.ini and imgui.ini are not touched.
-5. Nothing is ever overwritten: a target that already exists stops the migration. If any step fails, everything stays
-   where it was, Black runs from the flat layout this time, and the log says why.
+5. Nothing is ever overwritten: a target that already exists stops the migration (each move is one no-replace rename:
+   renamex_np's RENAME_EXCL on Apple, renameat2's RENAME_NOREPLACE on Linux and Android, a link and an unlink where the
+   volume lacks it; Windows' rename never replaces). If any step fails, everything stays where it was, Black runs from the
+   flat layout this time, and the log says why.
+6. A save.bin that is another game's (a flat layout that ran that game's ROM: see below) is not Black's: it stays in R as
+   it is, with no copy and no move, and the launcher says so ("save.bin in the app's folder is a Pokemon HeartGold save,
+   not Pokemon Black's: it stays there ... import that file with Import Save").
+
+**The old save waits (hgassets, 2026-12-03).** When Black's ROM is not there (deleted or replaced before the migration
+ran), R/save.bin stays where it is and waits for it (LC_OldSaveWaits: save.bin at R's top, Black's folder without a save,
+and its bytes not another game's save). The launcher comes up instead of the flat layout running another game on it, with
+a note ("Your Pokemon Black save from before the game library ... is kept. Add Pokemon Black's ROM and the save moves into
+its folder with it."); only Black still runs from the flat layout. Black's ROM added through Add Game (LC_ImportRom)
+carries the save into Black's folder (a verified copy in backups/ first, then the move, never over a save Black's folder
+has); Black's ROM put back in R runs the migration at the next start, also after other games were added (their folders
+end the flat layout, not the wait). The launchers show these notes under their own title, "Your old save" (not "The game
+can't start": the game chosen may start fine).
+
+A carry that fails (the backup can't be written on a full disk, a name already at Black's save.bin) moves nothing: the
+game is added all the same and the note says the save is still in R, as it was, and moves at the next start, Add Game or
+Play. Until then Black doesn't start (LC_ReadyToPlay, at every Play and at the start's own entry; Android's LauncherActivity
+asks before Play): a new game's first save would end the wait for good and leave the old one behind. The checked copy is
+backups/save-before-launcher.bin when it holds these bytes or isn't there, else a dated save-before-launcher-<time>.bin
+beside it; Prune keeps both kinds for good.
+
+Which game a save.bin is: by its footers, and for Gen 5 by the version it names (PlayerInfo.version, set when the game is
+new: White 20, Black 21, White 2 22, Black 2 23, at 0x1941F in each copy), so a White save is told from Black's although
+their footers are the same. Not known counts as Black's, as the flat layout held only Black: a corrupt save, an odd size,
+and a save of a game this build's table lacks (Gen 4's in a build without them; the phone's build has every game).
+Tests: port/tests/launcher_core_test.c, "old save", "carry", "migration", "start" (LC_StartOld: the start's choice that
+main_start.c's LauncherStart makes).
 
 The first start after the update then goes straight into Black, with no launcher. Its save has the same sha1, its
 settings file is byte-identical, and the boot is exactly as before. Tested on copies first: a pre-launcher macOS run

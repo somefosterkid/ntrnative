@@ -8,7 +8,7 @@
 
 BOOL sub_02036144(void);
 BOOL sub_020373B4(u16 arg0);
-BOOL sub_02037030(int arg0, void *arg1, int arg2);
+BOOL sub_02037030(int cmd, void *data, int size);
 int sub_02037454(void);
 BOOL sub_02037474(void);
 void sub_020374E4(void);

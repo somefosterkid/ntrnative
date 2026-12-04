@@ -12,7 +12,14 @@ extern char SDK_OVERLAY_OVY_85_ID[];
 extern char ov85_021E5900[];
 extern char ov85_021E5A34[];
 extern char ov85_021E5AAC[];
+extern char ov85_021E88AC[];
+extern char ov85_021E8A08[];
+extern char ov85_021E8B08[];
+extern const OverlayManagerTemplate _02108EA0;
 extern OverlayManagerTemplate _02108EB0;
+
+/* _02108EA0: asm unk_02097024.s rodata+0x0 (16 bytes) */
+const OverlayManagerTemplate _02108EA0 = { (OverlayFunction)&ov85_021E88AC, (OverlayFunction)&ov85_021E8A08, (OverlayFunction)&ov85_021E8B08, PORT_OVYID(SDK_OVERLAY_OVY_85_ID, 85) };
 
 /* _02108EB0: asm unk_02097024.s rodata+0x10 (16 bytes) */
 OverlayManagerTemplate _02108EB0 = { (OverlayFunction)&ov85_021E5900, (OverlayFunction)&ov85_021E5AAC, (OverlayFunction)&ov85_021E5A34, PORT_OVYID(SDK_OVERLAY_OVY_85_ID, 85) };

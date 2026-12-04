@@ -18,7 +18,7 @@
 
 u32 ov96_02216C00(u8 *param_1, u8 *param_2);
 void ov96_02215884(Ov96RdScroll *scroll, s32 param_2, s32 param_3);
-void ov96_02216AA4(void *arg0, Ov96RdSlot *slot, Ov96DigitWork *arg2, PokeathlonCourseData *arg3, u32 arg4);
+void ov96_02216AA4(Ov96RdBannerRec *arg0, Ov96RdSlot *slot, Ov96DigitWork *arg2, PokeathlonCourseData *arg3, u32 arg4);
 void ov96_02219770(Ov96DigitWork *work, s32 param_2, s32 param_3);
 Ov96RdStats *ov96_0221935C(PokeathlonCourseData *data, u32 a, u32 b);
 void ov96_022193CC(u32 param_1, s32 param_2);

@@ -1,22 +1,13 @@
 #include "global.h"
 
+#include "dress_up_photo.h"
+
 #include "seal_case.h"
 #include "unk_0202B614.h"
 #include "pm_string.h"
 #include "pokemon_types_def.h"
+#include "pokemon.h"
 
-typedef struct PhotoPokemon {
-    u32 personality;
-    u32 otID;
-    u16 species;
-    u16 nickname[10 + 1];
-    u16 trainerName[7 + 1];
-    s8 priority;
-    u8 xPos;
-    u8 yPos;
-    u8 form;
-    u8 trainerGender;
-} PhotoPokemon;
 typedef u16 charcode_t;
 void CopyStringToU16Array(const String *src, charcode_t *dst, u32 dstSize);
 typedef union MailIconData {
@@ -26,14 +17,8 @@ typedef union MailIconData {
     } asStruct;
     u16 asValue;
 } MailIconData;
-void CreateMon(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID);
+
 void SetMonData(Pokemon *mon, int param, const void *value);
-typedef struct PhotoAccessory {
-    u8 unk_00;
-    u8 xPos;
-    u8 yPos;
-    s8 priority;
-} PhotoAccessory;
 enum Accessory {
     ACCESSORY_WHITE_FLUFF = 0,
     ACCESSORY_YELLOW_FLUFF,

@@ -14,19 +14,14 @@ void ov112_021E5A5C(void);
 
 void ov112_021E6BF8(void);
 
-typedef struct BF_ov112_021E6BF8_0 {
-    u8 b0 : 1;
-    u8 b1 : 1;
-} BF_ov112_021E6BF8_0;
-
 void ov112_021E6BF8(void) {
     u8 cmd = (ov112_021FFB24.unk1C);
-    u8 *x;
-    u8 *y;
+    Ov112IrPeer *x;
+    Ov112IrPeer *y;
 
     switch (cmd) {
     case 0x32:
-        if (ov112_021FFAA4.unk_18 != 0 && ((u32)(ov112_021FFAA4.unk_24[0x5B] << 31) >> 31) != 0) {
+        if (ov112_021FFAA4.unk_18 != 0 && ov112_021FFAA4.unk_24->unk_5B_0 != 0) {
             ov112_021E5A68(0, 0, 0x36, 1);
             ov112_021E5E18(4);
             ov112_021E5A5C();
@@ -36,38 +31,38 @@ void ov112_021E6BF8(void) {
         return;
     case 0x40:
         x = ov112_021FFAA4.unk_24;
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b0) == 0) {
+        if (x->unk_5B_0 == 0) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(5);
             ov112_021E5A5C();
             return;
         }
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b1) == 0) {
+        if (x->unk_5B_1 == 0) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(6);
             ov112_021E5A5C();
             return;
         }
         y = ov112_021FFAA4.unk_20;
-        if (*(u32 *)(x + 0xC) != *(u32 *)(y + 0xC)) {
+        if (x->unk_0C != y->unk_0C) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(0xB);
             ov112_021E5A5C();
             return;
         }
-        if (*(u32 *)(x + 4) != *(u32 *)(y + 4)) {
+        if (x->unk_04 != y->unk_04) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(8);
             ov112_021E5A5C();
             return;
         }
-        if (((u32) * (u16 *)(x + 0xA) >> 2) != ((u32) * (u16 *)(y + 0xA) >> 2)) {
+        if (((u32)x->unk_0A >> 2) != ((u32)y->unk_0A >> 2)) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(9);
             ov112_021E5A5C();
             return;
         }
-        if (x[0x5D] > y[0x5D]) {
+        if (x->unk_5D > y->unk_5D) {
             ov112_021E5A68(0, 0, 0x44, 1);
             ov112_021E5E18(0xA);
             ov112_021E5A5C();
@@ -77,38 +72,38 @@ void ov112_021E6BF8(void) {
         return;
     case 0x52:
         x = ov112_021FFAA4.unk_24;
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b0) == 0) {
+        if (x->unk_5B_0 == 0) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(5);
             ov112_021E5A5C();
             return;
         }
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b1) == 1) {
+        if (x->unk_5B_1 == 1) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(7);
             ov112_021E5A5C();
             return;
         }
         y = ov112_021FFAA4.unk_20;
-        if (*(u32 *)(x + 0) != *(u32 *)(y + 0)) {
+        if (x->unk_00 != y->unk_00) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(8);
             ov112_021E5A5C();
             return;
         }
-        if (((u32) * (u16 *)(x + 8) >> 2) != ((u32) * (u16 *)(y + 8) >> 2)) {
+        if (((u32)x->unk_08 >> 2) != ((u32)y->unk_08 >> 2)) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(9);
             ov112_021E5A5C();
             return;
         }
-        if (*(u32 *)(x + 0xC) != *(u32 *)(y + 0xC)) {
+        if (x->unk_0C != y->unk_0C) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(0xB);
             ov112_021E5A5C();
             return;
         }
-        if (x[0x5D] > y[0x5D]) {
+        if (x->unk_5D > y->unk_5D) {
             ov112_021E5A68(0, 0, 0x56, 1);
             ov112_021E5E18(0xA);
             ov112_021E5A5C();
@@ -118,7 +113,7 @@ void ov112_021E6BF8(void) {
         return;
     case 0x60:
         x = ov112_021FFAA4.unk_24;
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b0) == 0) {
+        if (x->unk_5B_0 == 0) {
             y = ov112_021FFAA4.unk_20;
             ov112_021E5A68(y, 0x68, 0x64, 1);
             ov112_021E5E18(5);
@@ -126,7 +121,7 @@ void ov112_021E6BF8(void) {
             return;
         }
         y = ov112_021FFAA4.unk_20;
-        if (x[0x5D] > y[0x5D]) {
+        if (x->unk_5D > y->unk_5D) {
             ov112_021E5A68(y, 0x68, 0x64, 1);
             ov112_021E5E18(0xA);
             ov112_021E5A5C();
@@ -143,26 +138,26 @@ void ov112_021E6BF8(void) {
     case 0xBC:
     case 0xBE:
         x = ov112_021FFAA4.unk_24;
-        if ((((BF_ov112_021E6BF8_0 *)(&x[0x5B]))->b0) == 0) {
+        if (x->unk_5B_0 == 0) {
             ov112_021E5A68(0, 0, 0xD8, 1);
             ov112_021E5E18(5);
             ov112_021E5A5C();
             return;
         }
         y = ov112_021FFAA4.unk_20;
-        if (*(u32 *)(x + 0) != *(u32 *)(y + 0)) {
+        if (x->unk_00 != y->unk_00) {
             ov112_021E5A68(0, 0, 0xD8, 1);
             ov112_021E5E18(8);
             ov112_021E5A5C();
             return;
         }
-        if (((u32) * (u16 *)(x + 8) >> 2) != ((u32) * (u16 *)(y + 8) >> 2)) {
+        if (((u32)x->unk_08 >> 2) != ((u32)y->unk_08 >> 2)) {
             ov112_021E5A68(0, 0, 0xD8, 1);
             ov112_021E5E18(9);
             ov112_021E5A5C();
             return;
         }
-        if (x[0x5D] > y[0x5D]) {
+        if (x->unk_5D > y->unk_5D) {
             ov112_021E5A68(0, 0, 0xD8, 1);
             ov112_021E5E18(0xA);
             ov112_021E5A5C();

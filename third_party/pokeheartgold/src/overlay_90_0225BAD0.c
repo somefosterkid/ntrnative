@@ -6,7 +6,7 @@
 #include "overlay_90_unk_struct_ov114_0225cdb4.h"
 #include "overlay_90_unk_struct_ov114_0225fab8.h"
 
-Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *param0, SpriteList *param1, s32 param2, s32 param3, u16 param4, u32 param5);
+Sprite *ov90_02258EB4(UnkStruct_ov114_0225CDB4 *param0, SpriteList *param1, s32 param2, s32 param3, u16 param4, enum HeapID heapID);
 
 void ov90_0225BD84(UnkStruct_ov114_0225FAB8 *param0);
 
@@ -14,13 +14,13 @@ void ov90_0225BE08(void *param0);
 
 extern const VecFx32 ov90_0225C2B4[2];
 
-void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, u32 param3);
+void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, enum HeapID param3);
 
 s32 ov90_0225BC28(void *, s32);
 s32 ov90_0225BBD0(UnkStruct_ov114_0225FAB8 *arg0);
 s32 ov90_0225BBF0(void *arg0);
 
-void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, u32 param3) {
+void ov90_0225BAD0(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_0225CDB4 *param1, SpriteList *param2, enum HeapID param3) {
     int v0;
     int v1;
 

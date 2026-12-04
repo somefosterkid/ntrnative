@@ -13,12 +13,10 @@ s32 ov45_0222D79C(u32, u32);
 u8 ov45_0222AAA8(void *arg0);
 
 struct PasswordWordBank;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct PasswordWordBank PasswordWordBank;
 enum PokemonType {
     TYPE_NORMAL = 0,

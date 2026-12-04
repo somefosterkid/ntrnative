@@ -10,9 +10,9 @@
 
 FS_EXTERN_OVERLAY(OVY_25);
 
-s32 ScrCmd_808(ScriptContext *ctx);
+BOOL ScrCmd_808(ScriptContext *ctx);
 
-s32 ScrCmd_808(ScriptContext *ctx) {
+BOOL ScrCmd_808(ScriptContext *ctx) {
     u16 trainerNum;
 
     trainerNum = FieldSystem_VarGet(ctx->fieldSystem, ScriptReadHalfword(ctx));

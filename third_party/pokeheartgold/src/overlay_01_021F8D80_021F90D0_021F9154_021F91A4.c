@@ -76,7 +76,7 @@ void ov01_021F91F8(MapObjectManager *param0, int param1, int param2, const int *
 
 void MapObjectManager_ClearFlagsBits(MapObjectManager *mapObjMan, u32 flag);
 
-int sub_0205F5D4(const MapObjectManager *mapObjMan);
+BOOL sub_0205F5D4(const MapObjectManager *mapObjMan);
 
 void ov01_021F94A0(UnkStruct_ov5_021ED0A4 *param0);
 

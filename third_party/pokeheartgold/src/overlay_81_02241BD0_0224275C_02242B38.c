@@ -1,5 +1,6 @@
 #include "global.h"
 
+#include "overlay_81_battle_factory_app.h"
 #include "obj_char_transfer.h"
 #include "obj_pltt_transfer.h"
 #include "sprite.h"
@@ -8,23 +9,19 @@
 #include "unk_0200A090.h"
 #include "unk_0200B150.h"
 
-void ov81_02242B38(void **param_1);
+void ov81_02242B38(BattleFactoryAppSpriteManager *spriteMan);
 
-void ov81_02242B38(void **param_1) {
-    u32 uVar1;
+void ov81_02242B38(BattleFactoryAppSpriteManager *spriteMan) {
+    u8 i;
 
-    uVar1 = 0;
-    do {
-        SpriteTransfer_DeleteCharTransferTask((SpriteResource *)param_1[uVar1 * 4 + 0x4f]);
-        SpriteTransfer_DeletePlttTransferTask((SpriteResource *)param_1[uVar1 * 4 + 0x50]);
-        uVar1 = uVar1 + 1 & 0xff;
-    } while (uVar1 < 6);
-    uVar1 = 0;
-    do {
-        Destroy2DGfxResObjMan((GF_2DGfxResMan *)param_1[uVar1 + 0x4b]);
-        uVar1 = uVar1 + 1 & 0xff;
-    } while (uVar1 < 4);
-    SpriteList_Delete((SpriteList *)*param_1);
+    for (i = 0; i < 6; i++) {
+        SpriteTransfer_DeleteCharTransferTask(spriteMan->resources[i][0]);
+        SpriteTransfer_DeletePlttTransferTask(spriteMan->resources[i][1]);
+    }
+    for (i = 0; i < 4; i++) {
+        Destroy2DGfxResObjMan(spriteMan->resourceCollection[i]);
+    }
+    SpriteList_Delete(spriteMan->spriteList);
     OamManager_Free();
     ObjCharTransfer_Destroy();
     ObjPlttTransfer_Destroy();

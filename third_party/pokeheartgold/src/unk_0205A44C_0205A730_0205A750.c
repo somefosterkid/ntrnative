@@ -63,15 +63,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -127,14 +123,6 @@ struct SaveData;
 
 struct Signpost;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct SpriteResourcesHeader;
 
 struct String;
@@ -175,7 +163,6 @@ struct WiFiList;
 
 struct Window;
 
-
 typedef u16 charcode_t;
 
 enum TaskState {
@@ -184,7 +171,6 @@ enum TaskState {
 };
 
 typedef struct PlayerProfile TrainerInfo;
-
 
 enum UnionRoomActivity {
     UR_ACTIVITY_NONE = 0,
@@ -833,8 +819,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -908,10 +892,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
-
 
 BOOL sub_02039AD8(int error);
 

@@ -36,7 +36,7 @@ typedef struct GXBanks {
 typedef struct {
     BgTemplate a[3];
 } ov95_021E767C_Array;
-/* type copied from src/overlay_95_021E5EF8_021E5EF8.c:286 (defined in a .c file) */
+/* type copied from src/overlay_95_021E5EF8_021E5EF8.c:72 (defined in a .c file) */
 typedef struct {
     int a[2][4];
 } ov95_021E7594_Array;

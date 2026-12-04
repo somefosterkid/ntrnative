@@ -5,8 +5,9 @@
 #include "field_types_def.h"
 #include "overlay_01_021F6830.h"
 #include "sys_task.h"
+#include "overlay_27.h"
 
-s32 ov27_0225A2CC(SysTask *);
+
 
 void ov01_021F6B50(FieldSystem *fieldSystem);
 
@@ -15,7 +16,7 @@ void ov01_021F6B50(FieldSystem *fieldSystem) {
     ov27_0225A2CC(data->appTask);
 }
 
-s32 ov27_0225A2EC(SysTask *, s32);
+
 
 void ov01_021F6B64(FieldSystem *fieldSystem, int arg1);
 

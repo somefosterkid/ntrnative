@@ -7,7 +7,7 @@
 #include "overlay_12_022378C0.h"
 #include "overlay_manager.h"
 
-s32 ov12_0223A3A8(OverlayManager *man) {
+BOOL ov12_0223A3A8(OverlayManager *man) {
     s32 v1;
     BattleSystem *v0;
     String *ptr;

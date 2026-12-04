@@ -49,33 +49,28 @@ void ov80_0223AF80(UnkStruct_ov104_0223EBD0 *param0, u8 param1, u8 param2, Windo
 
 void *ov80_0223AF30(enum HeapID heapID) {
     s32 v1;
-    void *v0;
-    void *v2;
+    UnkStruct_ov104_0223EBD0 *v0;
 
-    v0 = Heap_Alloc(heapID, 0x190U);
-    memset(v0, 0, 0x190U);
+    v0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov104_0223EBD0));
+    memset(v0, 0, sizeof(UnkStruct_ov104_0223EBD0));
     v1 = 0;
-    v2 = v0;
     do {
-        *(void **)((u8 *)v2 + 4) = ov80_0223ADF4(heapID);
+        v0->unk_04[v1] = ov80_0223ADF4(heapID);
         v1 += 1;
-        v2 += 4;
     } while (v1 < 0x60);
     return v0;
 }
 
 void ov80_0223AE0C(void *);
 
-void ov80_0223AF60(void *ptr) {
+void ov80_0223AF60(void *ptr_) {
+    UnkStruct_ov104_0223EBD0 *ptr = ptr_;
     s32 v0;
-    void *v1;
 
     v0 = 0;
-    v1 = ptr;
     do {
-        ov80_0223AE0C(*(void **)((u8 *)v1 + 4));
+        ov80_0223AE0C(ptr->unk_04[v0]);
         v0 += 1;
-        v1 += 4;
     } while (v0 < 0x60);
     Heap_Free(ptr);
 }

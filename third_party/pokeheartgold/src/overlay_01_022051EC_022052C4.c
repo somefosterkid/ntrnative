@@ -23,7 +23,7 @@ OverworldAnimManager *ov01_022052C4(FieldEffectManager *fieldEffMan, VecFx32 *po
     return ov01_021F1620(fieldEffMan, &ov01_022096CC, pos, 0, &data, 0xFF);
 }
 
-s32 ov01_022052F4(OverworldAnimManager *manager) {
+BOOL ov01_022052F4(OverworldAnimManager *manager) {
     UnkOv01_022051EC_Work *work = sub_02068D74(manager);
 
     return work->state;

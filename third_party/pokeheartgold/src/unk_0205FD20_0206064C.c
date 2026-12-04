@@ -5,6 +5,8 @@
 #include "metatile_behavior.h"
 #include "sys_task.h"
 #include "unk_0205FD20.h"
+#include "overlay_01_021FF6B0.h"
+#include "overlay_01_021FF854.h"
 
 
 enum MapHeaderID {
@@ -1065,18 +1067,18 @@ enum ObjectEventGfx {
     OBJ_EVENT_GFX_SENTINEL_ID = 65535,
 };
 
-s32 ov01_021FF74C(LocalMapObject *);
+
 
 void sub_0206064C(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, ObjectEventGfxRenderDetailsEntry *renderDetails);
 
-s32 ov01_021FF8F0(LocalMapObject *, s32);
+
 void sub_02060698(LocalMapObject *object, u8 tile, u8 prevTile, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 void sub_020606CC(LocalMapObject *object, u8 tile, u8 prevTile, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 void sub_02060700(LocalMapObject *object, u8 tile, u8 prevTile, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 void sub_02060704(LocalMapObject *object, u8 tile, u8 prevTile, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 
 void sub_0206064C(LocalMapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, ObjectEventGfxRenderDetailsEntry *renderDetails) {
-    if ((sub_02060E54((LocalMapObject *)mapObj, (s32)currTileBehavior) != 1) && (MetatileBehavior_IsShallowWater(currTileBehavior) != 1) && (MetatileBehavior_IsIce(currTileBehavior) != 1) && (MetatileBehavior_IsMud(currTileBehavior) != 1) && (sub_02060EBC((LocalMapObject *)mapObj, (s32)currTileBehavior) != 1) && (MapObject_CheckVisible((LocalMapObject *)mapObj) == 0)) {
+    if ((sub_02060E54(mapObj, (s32)currTileBehavior) != 1) && (MetatileBehavior_IsShallowWater(currTileBehavior) != 1) && (MetatileBehavior_IsIce(currTileBehavior) != 1) && (MetatileBehavior_IsMud(currTileBehavior) != 1) && (sub_02060EBC(mapObj, (s32)currTileBehavior) != 1) && (MapObject_CheckVisible(mapObj) == 0)) {
         ov01_021FF74C(mapObj);
     }
 }

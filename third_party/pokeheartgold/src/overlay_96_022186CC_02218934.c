@@ -1,15 +1,16 @@
 #include "global.h"
 #include "overlay_01_choose_starter_app.h"
+#include "overlay_96_ov96_rd_obj.h"
 
 s32 _ll_mul(s32, s32, s32, s32);
 
-s32 ov96_021EB06C(s32, s32, s32, s32 *, s32 *);
+s32 ov96_021EB06C(void *, s32, s32, s32 *, s32 *);
 
 extern s16 ov96_0221D6D4[][2];
 
-s32 ov96_02218934(void *arg0);
+s32 ov96_02218934(Ov96RdObj *arg0);
 
-s32 ov96_02218934(void *arg0) {
+s32 ov96_02218934(Ov96RdObj *arg0) {
     s32 sp8;
     s32 sp4;
     s32 spC[12];
@@ -22,11 +23,11 @@ s32 ov96_02218934(void *arg0) {
     s32 lo;
     s32 hi;
 
-    temp_r3 = *(s32 *)((u8 *)arg0 + 0x2C);
-    if ((temp_r3 <= 0) || (temp_r2 = *(s32 *)((u8 *)arg0 + 0x30), (temp_r2 <= 0))) {
+    temp_r3 = arg0->pos2C.x;
+    if ((temp_r3 <= 0) || (temp_r2 = arg0->pos2C.y, (temp_r2 <= 0))) {
         return 1;
     }
-    ov96_021EB06C(**(s32 **)((u8 *)arg0 + 4), temp_r3 >> 0xC, temp_r2 >> 0xC, &sp8, &sp4);
+    ov96_021EB06C(arg0->info->sprite, temp_r3 >> 0xC, temp_r2 >> 0xC, &sp8, &sp4);
     if ((sp4 >= 0x40) && (sp4 <= 0xA0)) {
         if (sp8 > 0) {
             var_r0 = 0.5f + (f32)(sp8 << 0xC);

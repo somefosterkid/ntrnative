@@ -7,7 +7,7 @@ u16 *ov01_021F98B4(u32, u32, u16 *);
 
 struct ResourceHeap;
 
-s32 ov01_021FC5B8(struct ResourceHeap *, u32);
+BOOL ov01_021FC5B8(struct ResourceHeap *, u32);
 
 void *ov01_021FC5CC(struct ResourceHeap *, u32, NARC *, u32, BOOL);
 

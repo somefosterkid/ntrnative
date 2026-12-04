@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0205CB48.h"
 
 #include "constants/player_avatar.h"
 
@@ -7,21 +8,18 @@
 
 struct LandDataManager;
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 int sub_0205D40C(PlayerAvatar *playerAvatar, int dir);
 
-void sub_0205D494(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
+void sub_0205D494(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
 
-void sub_0205D4B4(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u32 keyPad, u16 keyPress);
+void sub_0205D4B4(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, int dir, u32 keyPad, u16 keyPress);
 
-void sub_0205D610(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
+void sub_0205D610(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
 
-void sub_0205D3A8(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
 
-void sub_0205D3A8(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress) {
+void sub_0205D3A8(PlayerAvatar *playerAvatar, LocalMapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress) {
     int moveState = sub_0205D40C(playerAvatar, dir);
 
     switch (moveState) {

@@ -32,6 +32,7 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "save_palpad.h"
+#include "overlay_01.h"
 
 struct OverlayManager;
 
@@ -48,8 +49,6 @@ struct SOUND_CHATOT;
 struct FieldEffectManager;
 
 struct FieldProcessManager;
-
-
 
 struct FieldTask;
 
@@ -82,10 +81,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteList;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -718,7 +713,6 @@ enum MapHeaderID {
 
 typedef u16 charcode_t;
 
-
 enum SaveResult {
     SAVE_RESULT_PROCEED = 0,
     SAVE_RESULT_PROCEED_FINAL,
@@ -737,9 +731,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct {
     int unk_00;
@@ -824,12 +815,7 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 void ov01_021F4404(FieldSystem *fieldSystem);
-
-BOOL Field_SaveGameNormal(FieldSystem *fieldSystem);
 
 BOOL Field_SaveGameNormal(FieldSystem *fieldSystem)
 {

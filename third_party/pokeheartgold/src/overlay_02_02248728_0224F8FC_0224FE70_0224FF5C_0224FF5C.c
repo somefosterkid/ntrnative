@@ -80,7 +80,7 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct GearPhoneRingManager;
 
@@ -162,9 +162,9 @@ typedef struct CAPSULE {
     SEAL seals[8];
 } CAPSULE;
 
-void ov02_0224FDF8(void *arg0, u16 arg1, int arg2, int arg3);
+void ov02_0224FDF8(FieldSystemUnkSub120_Sub818 *arg0, u16 arg1, int arg2, int arg3);
 
-void ov02_0224FD9C(void *arg0, LocalMapObject *mapObject);
+void ov02_0224FD9C(FieldSystemUnkSub120_Sub818 *arg0, LocalMapObject *mapObject);
 
 void ov02_0224FE40(void *a0, u8 *a1, LocalMapObject *obj);
 

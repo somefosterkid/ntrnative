@@ -6,6 +6,7 @@
 #include "sys_task.h"
 #include "overlay_07_battle_anim_system.h"
 #include "overlay_07_grudge_sprite_context.h"
+#include "overlay_07_stat_change_context.h"
 
 ManagedSpriteTemplate ov07_0221F9E8(BattleAnimSystem *system);
 
@@ -48,16 +49,16 @@ void ov07_02231468(BattleAnimSystem *arg0, SpriteSystem *arg1, SpriteManager *ar
     ov07_0221C410(v0->battleAnimSys, ov07_02231378, v0);
 }
 
-void ov07_02231514(void *arg0, s16 arg1, s16 arg2);
+void ov07_02231514(StatChangeConfig *arg0, s16 arg1, s16 arg2);
 
-void ov07_02231514(void *arg0, s16 arg1, s16 arg2) {
-    *(s16 *)((u8 *)arg0 + 0xC) = arg1;
-    *(s16 *)((u8 *)arg0 + 0xE) = arg2;
+void ov07_02231514(StatChangeConfig *arg0, s16 arg1, s16 arg2) {
+    arg0->stepX = arg1;
+    arg0->stepY = arg2;
 }
 
-void ov07_0223151C(void *arg0, s16 arg1, s16 arg2);
+void ov07_0223151C(StatChangeConfig *arg0, s16 arg1, s16 arg2);
 
-void ov07_0223151C(void *arg0, s16 arg1, s16 arg2) {
-    *(s16 *)((u8 *)arg0 + 0x14) = arg1;
-    *(s16 *)((u8 *)arg0 + 0x16) = arg2;
+void ov07_0223151C(StatChangeConfig *arg0, s16 arg1, s16 arg2) {
+    arg0->overlayAlpha = arg1;
+    arg0->otherAlpha = arg2;
 }

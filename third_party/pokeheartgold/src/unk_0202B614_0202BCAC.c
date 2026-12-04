@@ -1,5 +1,9 @@
 #include "global.h"
 
+#include "dress_up_photo.h"
+#include "overlay_41_unk_struct_ov22_02254de0.h"
+#include "software_sprite.h"
+
 #include "constants/heap.h"
 
 #include "filesystem.h"
@@ -11,41 +15,8 @@
 #include "unk_0202B614.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
-struct SoftwareSprite;
-typedef struct PhotoAccessory {
-    u8 unk_00;
-    u8 xPos;
-    u8 yPos;
-    s8 priority;
-} PhotoAccessory;
-typedef struct PhotoPokemon {
-    u32 personality;
-    u32 otID;
-    u16 species;
-    u16 nickname[10 + 1];
-    u16 trainerName[7 + 1];
-    s8 priority;
-    u8 xPos;
-    u8 yPos;
-    u8 form;
-    u8 trainerGender;
-} PhotoPokemon;
-typedef struct DressUpPhoto {
-    u32 integrity;
-    PhotoPokemon photoMon;
-    u32 unk_3C;
-    MailMessage title;
-    PhotoAccessory accessories[10];
-    u8 unk_70;
-    u8 language;
-} DressUpPhoto;
-typedef struct SoftwareSprite SoftwareSprite;
 NNSG2dSVec2 sub_02015FCC(SoftwareSprite *sprite);
-int sub_02015FF8(SoftwareSprite *sprite);
-typedef struct {
-    int unk_00;
-    SoftwareSprite *unk_04;
-} UnkStruct_ov22_02255040;
+int sub_02015FF8(const SoftwareSprite *sprite);
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);

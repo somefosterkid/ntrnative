@@ -17,7 +17,7 @@ struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 typedef struct UnkStruct_ov22_0225A0E4_Head {
     struct SoftwareSpriteManager *unk_00;
@@ -38,7 +38,7 @@ typedef struct UnkStruct_ov22_0225A0E4_Head {
     int unk_3C;
     struct BgConfig *unk_40;
     struct SpriteList *unk_44;
-    struct SpriteResourceCollection *unk_48[4];
+    struct GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     struct NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4_Head;

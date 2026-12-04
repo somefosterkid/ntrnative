@@ -21,7 +21,7 @@ void ov41_02247478(void *param0);
 
 s32 ov41_02247480(void *, s32);
 
-s32 ov41_022474D4(void *);
+void ov41_022474D4(UnkStruct_ov22_0225A0E4 *);
 
 s32 ov41_0224765C(void *, void *);
 
@@ -31,9 +31,9 @@ s32 ov41_02248F18(void *, void *, void *, void *, void *, s32);
 
 s32 ov41_022499B4(void *, s32, s32);
 
-s32 ov41_02246DE0(OverlayManager *man, s32 *state);
+BOOL ov41_02246DE0(OverlayManager *man, s32 *state);
 
-s32 ov41_02246DE0(OverlayManager *man, s32 *state) {
+BOOL ov41_02246DE0(OverlayManager *man, s32 *state) {
     MenuInputStateMgr *stateMgr;
     enum MenuInputState v1;
     UnkStruct_ov22_0225A0E4 *arg;

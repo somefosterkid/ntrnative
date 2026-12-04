@@ -16,8 +16,7 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
+struct LocalMapObject;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -624,7 +623,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, MapObject **mapObj, int *startIdx, u32 status);
+BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, LocalMapObject **mapObj, int *startIdx, u32 status);
 enum TrainerType {
     TRAINER_TYPE_NONE                  =  0,
     TRAINER_TYPE_NORMAL                =  1,
@@ -639,17 +638,17 @@ enum TrainerType {
     TRAINER_TYPE_UNK_010               = 10,
     TRAINER_TYPE_UNK_011               = 11,
 };
-int sub_02064298(const MapObject *trainerMapObj);
-int MapObject_GetTrainerNum(MapObject *mapObj);
-SysTask *sub_020645B4(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum);
+int sub_02064298(const LocalMapObject *trainerMapObj);
+int MapObject_GetTrainerNum(LocalMapObject *mapObj);
+SysTask *sub_020645B4(FieldSystem *fieldSystem, LocalMapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum);
 
-MapObject *sub_02064520(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, MapObject *trainerMapObj, int trainerID);
-SysTask *sub_0206457C(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum);
+LocalMapObject *sub_02064520(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, LocalMapObject *trainerMapObj, int trainerID);
+SysTask *sub_0206457C(FieldSystem *fieldSystem, LocalMapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum);
 
-MapObject *sub_02064520(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, MapObject *trainerMapObj, int trainerID)
+LocalMapObject *sub_02064520(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, LocalMapObject *trainerMapObj, int trainerID)
 {
     int startIdx = 0;
-    MapObject *trainerPartner;
+    LocalMapObject *trainerPartner;
 
     while (MapObjectManager_GetNextObjectWithFlagFromIndex(mapObjMan, &trainerPartner, &startIdx, (1 << 0) )) {
         if (trainerPartner != trainerMapObj) {
@@ -667,7 +666,7 @@ MapObject *sub_02064520(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, M
     return 0L ;
 }
 
-SysTask *sub_0206457C(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum)
+SysTask *sub_0206457C(FieldSystem *fieldSystem, LocalMapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum)
 {
     return sub_020645B4(fieldSystem, mapObj, playerAvatar, direction, sightRange, unused, approachType, approachNum);
 }

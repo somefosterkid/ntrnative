@@ -18,8 +18,36 @@ struct SysTask;
 struct UnkStruct_ov63_0222BCE8_t;
 struct UnkStruct_ov63_0222BE18_t;
 struct UnkStruct_ov63_0222D1C0_t;
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 struct UnkStruct_ov63_0222D848_t;
+
+typedef struct UnkStruct_ov104_0223D3B0_1 {
+    struct ManagedSprite *unk_00[8];
+    u16 unk_20[8];
+    u32 unk_30;
+    u16 unk_34[8];
+} UnkStruct_ov104_0223D3B0_1;
+
+typedef struct UnkStruct_ov104_0223319C {
+    struct SysTask *unk_00;
+    s16 unk_04;
+    s16 unk_06;
+    s8 unk_08;
+    s8 unk_09;
+    s8 unk_0A;
+    u8 unk_0B;
+} UnkStruct_ov104_0223319C;
+
+typedef struct UnkStruct_ov104_022331E8 {
+    struct SysTask *unk_00;
+    u8 unk_04;
+    u8 unk_05;
+    u8 unk_06;
+    u8 unk_07;
+    s16 unk_08;
+    s8 unk_0A;
+    u8 unk_0B;
+} UnkStruct_ov104_022331E8;
 
 typedef struct FrontierGraphics {
     struct BgConfig *bgConfig;
@@ -37,15 +65,15 @@ typedef struct FrontierGraphics {
     struct UnkStruct_ov42_022299C0 *unk_30;
     struct SpriteSystem *spriteSystem;
     struct SpriteManager *spriteMan;
-    struct { struct ManagedSprite *unk_00[8]; u16 unk_20[8]; u32 unk_30; u16 unk_34[8]; } unk_3C;
+    UnkStruct_ov104_0223D3B0_1 unk_3C;
     struct ManagedSprite *unk_80[4];
     void *unk_90;
     struct SysTask *unk_94;
     struct SysTask *unk_98;
     struct SysTask *unk_9C;
     struct SysTask *dummyExecuteOnVBlank;
-    struct { struct SysTask *unk_00; s16 unk_04; s16 unk_06; s8 unk_08; s8 unk_09; s8 unk_0A; u8 unk_0B; } unk_A4;
-    struct { struct SysTask *unk_00; u8 unk_04; u8 unk_05; u8 unk_06; u8 unk_07; s16 unk_08; s8 unk_0A; u8 unk_0B; } unk_B0;
+    UnkStruct_ov104_0223319C unk_A4;
+    UnkStruct_ov104_022331E8 unk_B0;
     u16 unk_BC;
     u16 unk_BE;
     u8 unk_C0;

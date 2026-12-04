@@ -2,12 +2,12 @@
 
 #include "unk_02035900.h"
 #include "unk_02035900_work.h"
+#include "unk_proto_wide.h"
 
 s32 sub_02035FA8(int);
 
 u8 sub_02035FF0(void);
 
-s32 sub_02037108(s32, void *, s32);
 
 void sub_02037594(void);
 

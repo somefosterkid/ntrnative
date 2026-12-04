@@ -2,7 +2,6 @@
 
 #include "application/pokedex/pokedex_internal.h"
 
-s32 ov18_021F5EFC(PokedexAppData *, s32, s32);
 
 void ov18_021F662C(PokedexAppData *pokedexApp) {
     ov18_021F5EFC(pokedexApp, pokedexApp->unk_18C5, 1);

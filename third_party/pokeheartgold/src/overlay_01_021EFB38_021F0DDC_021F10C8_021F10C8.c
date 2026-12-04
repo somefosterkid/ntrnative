@@ -36,6 +36,9 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "particle_system.h"
+#include "overlay_80_battle_tower.h"
+#include "field/terrain_collision_manager.h"
+#include "overlay_01_unk_struct_ov5_02202120.h"
 
 struct BattleRegulation;
 
@@ -892,13 +895,8 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct ListMenu2D ListMenu2D;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -926,8 +924,6 @@ typedef struct MapHeaderData MapHeaderData;
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainCollisionManager TerrainCollisionManager;
 
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 
@@ -1003,17 +999,6 @@ void ov01_021E631C(FieldSystem *fieldSystem, BOOL param1);
 void ov01_021E6340(FieldSystem *fieldSystem, BOOL param1);
 
 void sub_02014DA0(void);
-
-typedef struct UnkStruct_ov5_02202120 {
-    u16 unk_00;
-    u8 unk_02;
-    u8 unk_03;
-    FieldSystem *fieldSystem;
-    ParticleSystem *unk_08;
-    void *unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-} UnkStruct_ov5_02202120;
 
 void ov01_021EFC94(enum EncEffectCutIn effect, FieldSystem *fieldSystem, BOOL *done);
 

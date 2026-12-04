@@ -137,11 +137,11 @@ struct FollowMonMovementStep;
 
 struct FollowMonRule;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct FrontierMon;
 
-struct FrontierMultiBattleAllyData;
+struct BattleTowerPartnerData;
 
 struct FrontierTrainer;
 

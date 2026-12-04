@@ -21,7 +21,6 @@ struct BattleHallApp;
 struct BattleHallAppSprite;
 struct ListMenu2D;
 typedef struct BattleHallAppSprite BattleHallAppSprite;
-typedef struct ListMenu2D ListMenu2D;
 void ov82_0223F5E0(BgConfig *bgConfig, u8 boxIdx, u8 background);
 u8 ov82_0223F6C4(u8 cursorPos);
 BOOL ov82_0223F6CC(BattleHallApp *app);

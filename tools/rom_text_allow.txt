@@ -312,3 +312,8 @@
 @0405f7eceb73 # Dear ImGui's own English UI text in libntr (port/subprojects/libntr, MIT upstream), not game text
 @f44b074a0c5c # Dear ImGui's own English UI text in libntr (port/subprojects/libntr, MIT upstream), not game text
 @38da102b6566 # Dear ImGui's own English UI text in libntr (port/subprojects/libntr, MIT upstream), not game text
+@b75ef797a5f7 # generic English in tools/mac_touch_wide_test.py docstring ("to take it by"), not game text
+@18ec2cf5816e # generic English in sim_touch.cpp layout editor comment (the touch screen takes those taps), not game text
+@3094f3509a31 # generic English in sim_touch.cpp layout comment ("it takes their taps"), not game text
+@6edf85505316 # generic English in sim_touch.cpp comment ("one at a time"), not game text
+@1537ed3b874d # generic English in port/gpu/tests/t07_widefill.c comment ("on the top screen"), not game text

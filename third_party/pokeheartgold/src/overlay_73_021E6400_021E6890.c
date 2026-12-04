@@ -9,11 +9,11 @@ s32 ov73_021E66F0(void *);
 
 s32 ov73_021E67A8(void *arg0);
 
-s32 ov73_021E6890(void *arg0, s32 arg1);
+s32 ov73_021E6890(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E6890(void *arg0, s32 arg1) {
+s32 ov73_021E6890(UnkStruct_020961E8 *arg0, s32 arg1) {
     ov73_021E67A8(arg0);
-    *(s32 *)((u8 *)arg0 + 0x318) = 5;
+    arg0->unk_3A8 = 5;
     ov73_021E66F0(arg0);
     return arg1;
 }
@@ -86,10 +86,10 @@ block_9:
     return arg1;
 }
 
-s32 ov73_021E69D0(void *arg0, s32 arg1);
+s32 ov73_021E69D0(UnkStruct_020961E8 *arg0, s32 arg1);
 
-s32 ov73_021E69D0(void *arg0, s32 arg1) {
-    *(s16 *)((u8 *)arg0 + 0x4A32) = 0;
+s32 ov73_021E69D0(UnkStruct_020961E8 *arg0, s32 arg1) {
+    arg0->unk_4AC2 = 0;
     ov73_021E66F0(arg0);
     return arg1;
 }

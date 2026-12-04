@@ -19,25 +19,10 @@ s32 sub_02015300(ParticleSystem *);
 
 void sub_02015340(SysTask *arg0, void *arg1);
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 void SPLManager_Draw(SPLManager *mgr, const MtxFx43 *viewMatrix);
-void SPLManager_Update(Sprite *gfxElem);
-typedef struct ChooseStarterRotation {
-    fx32 verticalOffset;
-    fx32 verticalOffsetMultiplier;
-    int frameCountMax;
-    int frameCount;
-} ChooseStarterRotation;
-typedef struct ChooseStarterCursor {
-    Sprite *sprite;
-    SpriteResource *resources[6];
-    VecFx32 position;
-    SysTask *movementTask;
-    ChooseStarterRotation starterRotation;
-} ChooseStarterCursor;
 void sub_020153D8(ParticleSystem *particleSystem);
-void sub_02015414(ChooseStarterCursor *cursor);
+void SPLManager_Update(SPLManager *mgr);
+void sub_02015414(ParticleSystem *particleSystem);
 
 void sub_02015340(SysTask *task, void *arg1) {
     sub_02015300(arg1);
@@ -105,6 +90,6 @@ void sub_020153D8(ParticleSystem *particleSystem) {
     NNS_G3dGlbFlush();
 }
 
-void sub_02015414(ChooseStarterCursor *cursor) {
-    SPLManager_Update(cursor->sprite);
+void sub_02015414(ParticleSystem *particleSystem) {
+    SPLManager_Update(particleSystem->manager);
 }

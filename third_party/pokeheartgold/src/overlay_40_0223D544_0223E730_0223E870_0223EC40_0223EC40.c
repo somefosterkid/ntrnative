@@ -43,8 +43,6 @@ struct MailMessage;
 
 struct TextOBJ;
 
-struct G2dRenderer;
-
 struct G3DPipelineBuffers;
 
 struct ManagedSprite;
@@ -91,17 +89,9 @@ struct SaveDataState;
 
 struct SavePageInfo;
 
-struct Sprite;
-
 struct SpriteAnimFrame;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -1728,7 +1718,6 @@ enum MessageLoaderMode {
 
 MsgData *NewMsgDataFromNarc(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID);
 
-
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
     u8 frameDelay;
@@ -1914,7 +1903,6 @@ typedef struct {
     int unk_08;
     UnkStruct_ov62_0223E01C_sub1_sub1 unk_0C[5][6];
 } UnkStruct_ov62_0223E01C_sub2;
-
 
 void Heap_Free(void *ptr);
 

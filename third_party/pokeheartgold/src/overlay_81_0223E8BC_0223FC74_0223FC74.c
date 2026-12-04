@@ -8,10 +8,11 @@
 #include "render_window.h"
 #include "unk_02005D10.h"
 #include "unk_0201956C.h"
+#include "overlay_80_02236B78.h"
 
-void ov80_02236DD4(u8);
 
-s32 ov80_02237254(u8);
+
+BOOL ov80_02237254(u8);
 
 void *ov81_02242D74(BattleFactoryAppPanelSprite *panelSprite);
 

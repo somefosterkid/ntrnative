@@ -2,9 +2,26 @@
 
 #include "heap.h"
 #include "pokemon_summary_args.h"
+#include "unk_02088288.h"
 #include "sprite_resources_header.h"
 #include "field_system_def.h"
 #include "constants/heap.h"
+#include "save.h"
+#include "bag_cursor.h"
+#include "pm_string.h"
+#include "bg_window.h"
+#include "overlay_manager.h"
+#include "task.h"
+#include "overlay_41_sprite_resource_collection.h"
+#include "party_menu.h"
+#include "save_palpad.h"
+#include "unk_0202C034.h"
+#include "list_menu.h"
+#include "overlay_65_trade_room.h"
+#include "overlay_01_land_data_manager.h"
+#include "field/terrain_collision_manager.h"
+#include "trainer_case.h"
+#include "union_room_manager.h"
 
 struct OverlayManager;
 
@@ -26,7 +43,7 @@ struct BgConfig;
 
 struct Camera;
 
-struct ChatotCry;
+struct SOUND_CHATOT;
 
 struct ListMenuCursor;
 
@@ -41,8 +58,6 @@ struct TaskManager;
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -78,7 +93,7 @@ struct ModelAttributes;
 
 struct Options;
 
-struct PalPad;
+struct SavePalPad;
 
 struct Party;
 
@@ -90,21 +105,11 @@ struct PokedexMemory;
 
 struct PokepicTemplate;
 
-struct UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28;
-
 struct RadarChain;
 
 struct SaveData;
 
 struct Signpost;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -116,7 +121,7 @@ struct MessageFormat;
 
 struct SysTask;
 
-struct SysTaskManager;
+struct SysTaskQueue;
 
 struct TerrainAttributes;
 
@@ -146,28 +151,7 @@ typedef struct BattleFrontier BattleFrontier;
 
 typedef u16 charcode_t;
 
-typedef struct SaveData SaveData;
-
-typedef struct BagCursor BagCursor;
-
-typedef struct String String;
-
 typedef struct BattleRegulation BattleRegulation;
-
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -768,170 +752,18 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-typedef struct OverlayManager OverlayManager;
-
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
-
-typedef struct OverlayManagerTemplate {
-    OverlayFunc init;
-    OverlayFunc main;
-    OverlayFunc exit;
-    const FSOverlayID overlayID;
-} OverlayManagerTemplate;
-
-struct OverlayManager {
-    OverlayManagerTemplate template;
-    int execState;
-    int procState;
-    void *args;
-    void *data;
-    OverlayManager *parent;
-    OverlayManager *child;
-};
-
-typedef struct TaskManager TaskManager;
-
-typedef BOOL (*TaskFunc)(TaskManager *);
-
-struct TaskManager {
-    TaskManager *prev;
-    TaskFunc func;
-    int state;
-    void *env;
-    int dummy10;
-    void *dummy14;
-    FieldSystem *fieldSys;
-    int *dummy1C;
-};
-
-typedef struct ChatotCry ChatotCry;
-
-typedef struct MailMessage {
-    u16 type;
-    u16 id;
-    u16 words[2];
-} MailMessage;
-
-typedef struct Party Party;
 
 int Party_GetCount(const Party *party);
 
 Party *SaveArray_Party_Get(SaveData *saveData);
-
-typedef struct PokepicTemplate {
-    u16 narcID;
-    u16 character;
-    u16 palette;
-    u16 spindaSpots;
-
-    u8 dummy;
-    u8 filler_9[3];
-
-    u32 personality;
-} PokepicTemplate;
-
-typedef struct SysTask SysTask;
-
-typedef struct SysTaskManager SysTaskManager;
-
-typedef void (*SysTaskFunc)(SysTask *, void *);
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-struct SysTask {
-    SysTaskManager *manager;
-    SysTask *prevTask;
-    SysTask *nextTask;
-    u32 priority;
-    void *param;
-    SysTaskFunc callback;
-    enum TaskState state;
-};
-
-struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
-    SysTask sentinelTask;
-    SysTask **taskStack;
-    SysTask *tasks;
-    BOOL locked;
-    SysTask *currentTask;
-    SysTask *nextTask;
-};
-
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
-typedef struct SpriteResource SpriteResource;
-
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
-
-typedef struct PlayerProfile PlayerProfile;
-
-typedef struct Options Options;
-
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct MsgData MsgData;
-
-typedef struct ListMenuItem ListMenuItem;
-
-typedef struct ListMenu2D ListMenu2D;
-
-typedef struct Camera Camera;
-
-typedef struct MessageFormat MessageFormat;
-
-typedef struct PartyMenu PartyMenu;
 
 enum SummaryMode {
     SUMMARY_MODE_NORMAL = 0,
@@ -947,74 +779,18 @@ enum SummaryDataType {
     SUMMARY_DATA_BOX_MON,
 };
 
-typedef struct UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 {
-    void *monData;
-    Options *options;
-    const charcode_t *OTName;
-    u32 OTID;
-    u8 OTGender;
-    u8 dataType;
-    u8 mode;
-    u8 monMax;
-    u8 monIndex;
-    u8 pageFlags;
-    u8 selectedMoveSlot;
-    u8 returnMode;
-    u16 move;
-    u8 padding_1A[2];
-    u32 dexMode;
-    void *specialRibbons;
-    void *poffin;
-    ChatotCry *chatotCry;
-    BOOL showContest;
-    u8 unk_30[12];
-} UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28;
-
 BOOL PokemonSummaryScreen_ShowContestData(SaveData *saveData);
-
-void sub_02089D40(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 *summary, const u8 *pages);
-
-void sub_0208AD34(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 *summary, const PlayerProfile *trainerInfo);
-
-typedef struct MapObjectManager MapObjectManager;
 
 typedef struct JournalEntry JournalEntry;
 
-typedef struct PalPad {
-    u16 trainerName[7 + 1];
-    u32 trainerId;
-    u8 language;
-    u8 gameCode;
-    u8 gender;
-    u8 padding_17;
-
-    u32 associatedTrainerIds[16];
-    u8 associatedTrainerGameCodes[16];
-    u8 associatedTrainerLanguages[16];
-    u8 associatedTrainerGenders[16];
-} PalPad;
-
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
-
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 
-typedef struct BattleTower BattleTower;
-
-typedef struct MapLoadMode MapLoadMode;
-
-typedef struct WiFiList WiFiList;
 
 typedef struct {
     int unk_00;
@@ -1025,53 +801,9 @@ typedef struct {
     int unk_14;
 } UnkStruct_02095E80_sub1;
 
-typedef struct ListMenu ListMenu;
-
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-typedef struct ListMenuTemplate {
-    const ListMenuItem *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -1086,157 +818,15 @@ typedef struct TradeRoomMonDisplayData {
 
 typedef struct TradeRoomArgs TradeRoomArgs;
 
-typedef struct TradeRoom TradeRoom;
-
-struct TradeRoom {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    TradeRoomArgs *args;
-    PokemonSummaryArgs summaryArgs;
-    int summarySide;
-    struct OverlayManager *appMan;
-    int subAppActive;
-    int phase;
-    int connectStep;
-    int partySendCount;
-    int commMilestone;
-    int partyReceiveCount;
-    int didConfirmTrade;
-    int partnerSyncStatus[2];
-    int notificationMsgId;
-    BOOL unk_6C;
-    UnkStruct_02095E80_sub1 unk_70;
-    int selectedSlot[2];
-    u16 cursorGlowAngle;
-    u16 unk_92[5][17];
-    u16 unk_13C;
-    u16 unk_13E;
-    int subStepResult;
-    u16 unk_144[3];
-    u8 pad_156[2];
-    u32 pendingDirection[2];
-    u32 unk_154[2][3];
-    int unk_16C;
-    int unk_170;
-    BgConfig *bgConfig;
-    MessageFormat *strTemplate;
-    MessageFormat *strTemplate2;
-    MessageFormat *unread_180;
-    MsgData *msgLoader;
-    String *unk_188;
-    String *playerNameStr;
-    String *itemLabelStr;
-    SpriteList *spriteList;
-    G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
-    SpriteResource *spriteResources[2][4];
-    SpriteResourcesHeader mainSpriteResourcesHeader;
-    SpriteResourcesHeader subSpriteResourcesHeader;
-    Sprite *cursorSprites[14];
-    Sprite *iconSprites[12];
-    Sprite *itemIconSprites[12];
-    Sprite *capsuleIconSprites[12];
-    Sprite *detailCardSprites[6];
-    Sprite *convergeIndicatorSprite;
-    SysTask *unk_480[7];
-    Window windows[34];
-    ListMenu2D *yesNoMenu;
-    ListMenuItem *actionMenuChoices;
-    ListMenu2D *actionMenu;
-    int yesNoMenuStep;
-    int unk_6CC;
-    int unk_6D0;
-    int unk_6D4;
-    VecFx32 unk_6D8[2];
-    int unk_6F0;
-    TradeRoomMonDisplayData monDisplayData[13];
-    int unk_7B8;
-    int unk_7BC;
-    int unk_7C0;
-    int unk_7C4[7];
-    void *unk_7E0;
-    NNSG2dCharacterData *unk_7E4;
-    void *iconGraphicsBuffers[12];
-    NNSG2dCharacterData *iconCharacterData[12];
-    u8 previewSpritePixelBuf[3200][2];
-    PokepicTemplate previewSpriteTemplate[2];
-    int pendingPreviewLoadSide;
-    u8 pad_2120[244];
-    void *unk_2214;
-    struct Party *unk_2218;
-    struct Party *unk_221C;
-    void *subStepCallback;
-    Party *playerParty;
-    Party *partnerParty;
-    ChatotCry *unk_2278;
-    PalPad *palPad;
-    PalPad palPadNetworkObject;
-    int unk_2308;
-    int unk_230C;
-    int bgScrollOffset;
-    int slideAnimFrame;
-    int staggerCountdown;
-    VecFx32 playerSlidePath[2];
-    VecFx32 partnerSlidePath[2];
-    u8 partyTransferBuffer[2][1424];
-    u8 chatotCryBuffer[2][1004];
-    int pendingRegistrationFlags[32];
-    int registrationTargetNetId;
-    int friendToDeleteSlot;
-    MessageFormat *palPadStrTemplate;
-    MsgData *palPadMsgLoader;
-    ListMenuItem *friendListChoices;
-    ListMenu *friendListMenu;
-    Window friendListWindow;
-    WiFiList *wifiList;
-    int tradeCompletedCount;
-    int syncSaveState;
-    int lastSyncedValue;
-    int lastSyncedCmd;
-    void *waitDialHandle;
-    int connectionTimeoutArmed;
-    int connectionTimeoutFrames;
-};
-
-typedef struct MapPropAnimationManager MapPropAnimationManager;
-
-typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;
-
-typedef struct AreaDataManager AreaDataManager;
-
-typedef struct ModelAttributes ModelAttributes;
-
-typedef struct AreaLightManager AreaLightManager;
-
-typedef struct DynamicTerrainHeightManager DynamicTerrainHeightManager;
-
-typedef struct FieldEffectManager FieldEffectManager;
-
 typedef struct FogManager FogManager;
-
-typedef struct LandDataManager LandDataManager;
-
-typedef struct MapPropManager MapPropManager;
 
 typedef struct UnkStruct_ov5_021EB0E0 UnkStruct_ov5_021EB0E0;
 
-typedef struct Signpost Signpost;
-
 typedef struct MapHeaderData MapHeaderData;
-
-typedef struct MapMatrix MapMatrix;
-
-typedef struct PlayerAvatar PlayerAvatar;
 
 typedef struct PokedexMemory PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainAttributes TerrainAttributes;
-
-typedef struct TerrainCollisionManager TerrainCollisionManager;
-
-typedef struct TrainerCase TrainerCase;
 
 enum UnionRoomConnectState {
     UR_CONNECT_STATE_NONE = 0,
@@ -1251,43 +841,7 @@ enum UnionRoomPendingConnection {
     UR_PENDING_CONNECTION_DRAW,
 };
 
-typedef struct UnionRoomManager UnionRoomManager;
-
 typedef void (*UnionRoomTask)(UnionRoomManager *);
-
-struct UnionRoomManager {
-    FieldSystem *fieldSystem;
-    SaveData *saveData;
-    PlayerProfile *trainerInfo;
-    SysTask *sysTask;
-    UnionRoomTask task;
-    int timer;
-    u32 connectionID;
-    enum UnionRoomConnectState connectState;
-    enum UnionRoomPendingConnection pendingConnection;
-    int unused_24;
-    int unused_28;
-    int unused_2C;
-    u32 peerActivity;
-    u32 proposedActivity;
-    u32 unused_38;
-    BOOL answerDeclined;
-    u32 activityAnswer;
-    BOOL chatEnded;
-    u16 unused_48[10][2];
-    u16 unused_70[40][2];
-    WMbssDesc *bssDesc[16];
-    MATHRandContext32 rand;
-    int unused_168;
-    int unused_16C;
-    int unused_170;
-    u16 unused_174;
-    u8 partySelectionResults[2];
-    MailMessage pendingSentence;
-    BOOL sentencePending;
-    TrainerCase *trainerCase;
-    TrainerCase *receivedTrainerCases[2];
-};
 
 typedef struct HoneyTreeShakeList HoneyTreeShakeList;
 
@@ -1324,7 +878,7 @@ typedef struct WFCFacilitySelector {
     u8 partyMenuSelectionOrder[4];
     u8 pad_A5[3];
     PartyMenu *partyMenu;
-    UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28 *summaryApp;
+    PokemonSummaryArgs *summaryApp;
     u16 *subAppResult;
 } WFCFacilitySelector;
 
@@ -1350,29 +904,23 @@ void ov80_02236330(BattleFrontier *frontier, WFCFacilitySelector *selector, Fiel
 
 BOOL SaveArray_IsNatDexEnabled(SaveData *saveData);
 
-u32 sub_02088288(SaveData *);
-
-void *Save_SpecialRibbons_Get(SaveData *data);
-
-BOOL sub_0208828C(SaveData *);
-
 void ov80_02236330(BattleFrontier *frontier, WFCFacilitySelector *selector, FieldSystem *fieldSystem, enum HeapID heapID) {
     extern const u8 ov80_0223C040[];
 
-    selector->summaryApp = Heap_AllocAtEnd(heapID, sizeof(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28));
-    MI_CpuClear8(selector->summaryApp, sizeof(UnkStruct_ov80_02235FC8_02236040_02236330_02236330_7F28));
+    selector->summaryApp = Heap_AllocAtEnd(heapID, sizeof(PokemonSummaryArgs));
+    MI_CpuClear8(selector->summaryApp, sizeof(PokemonSummaryArgs));
 
     selector->summaryApp->options = Save_PlayerData_GetOptionsAddr(selector->saveData);
     selector->summaryApp->monData = SaveArray_Party_Get(selector->saveData);
-    selector->summaryApp->dexMode = SaveArray_IsNatDexEnabled(selector->saveData);
-    selector->summaryApp->showContest = sub_02088288(selector->saveData);
-    selector->summaryApp->dataType = SUMMARY_DATA_PARTY_MON;
-    selector->summaryApp->monIndex = selector->selectedMonSlot;
-    selector->summaryApp->monMax = Party_GetCount(selector->summaryApp->monData);
-    selector->summaryApp->move = 0;
-    selector->summaryApp->mode = SUMMARY_MODE_NORMAL;
-    selector->summaryApp->specialRibbons = Save_SpecialRibbons_Get(selector->saveData);
-    *(BOOL *)&selector->summaryApp->unk_30[4] = sub_0208828C(selector->saveData);
+    selector->summaryApp->natDexEnabled = SaveArray_IsNatDexEnabled(selector->saveData);
+    selector->summaryApp->unk2C = sub_02088288(selector->saveData);
+    selector->summaryApp->unk11 = SUMMARY_DATA_PARTY_MON;
+    selector->summaryApp->partySlot = selector->selectedMonSlot;
+    selector->summaryApp->partyCount = Party_GetCount(selector->summaryApp->monData);
+    selector->summaryApp->moveToLearn = 0;
+    selector->summaryApp->unk12 = SUMMARY_MODE_NORMAL;
+    selector->summaryApp->ribbons = Save_SpecialRibbons_Get(selector->saveData);
+    selector->summaryApp->isFlag982Set = sub_0208828C(selector->saveData);
 
     sub_02089D40(selector->summaryApp, ov80_0223C040);
     sub_0208AD34(selector->summaryApp, Save_PlayerData_GetProfile(selector->saveData));

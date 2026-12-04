@@ -4,7 +4,6 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -164,15 +163,14 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
 void PlayerAvatar_SetMoveState(PlayerAvatar *playerAvatar, int param1);
 void PlayerAvatar_SetPlayerMoveState(PlayerAvatar *playerAvatar, int param1);
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
-void MapObject_SetFacingDirection(MapObject *mapObj, int dir);
-void sub_0205F328(MapObject *mapObj, u32 param1);
-void sub_02060F78(MapObject *mapObj);
-void MapObject_SetHeldMovement(MapObject *mapObj, enum MovementAction movementAction);
-void MapObject_ClearHeldMovement(MapObject *mapObj);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+void MapObject_SetFacingDirection(LocalMapObject *mapObj, int dir);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
+void sub_02060F78(LocalMapObject *mapObj);
+void MapObject_SetHeldMovement(LocalMapObject *mapObj, enum MovementAction movementAction);
+void MapObject_ClearHeldMovement(LocalMapObject *mapObj);
 enum MovementAction sub_0206234C(int targetDir, enum MovementAction movementAction);
 
 void sub_0205CFBC(PlayerAvatar *playerAvatar, int dir);
@@ -185,7 +183,7 @@ void sub_0205CFBC(PlayerAvatar *playerAvatar, int dir) {
     PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_NONE);
     PlayerAvatar_SetPlayerMoveState(playerAvatar, PLAYER_MOVE_STATE_NONE);
 
-    MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     MapObject_SetFacingDirection(mapObj, dir);
     sub_0205F328(mapObj, 0x0);

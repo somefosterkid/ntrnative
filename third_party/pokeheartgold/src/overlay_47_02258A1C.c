@@ -24,7 +24,7 @@ void ov47_02258A1C(struct UnkStruct_ov68_0225C91C *arg0, SaveData *arg1, enum He
 
 struct G3DPipelineBuffers;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct UnkStruct_ov63_0222BE18_t;
 struct UnkStruct_ov63_0222BEC0_t;
 struct UnkStruct_ov63_0222D848_t;
@@ -73,12 +73,11 @@ struct SpriteList {
     NNSG2dCellAnimBankData *defaultAnimBank;
     BOOL active;
 };
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 typedef struct WiFiPlazaNewsGraphics {
     BgConfig *bgConfig;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *spriteResources[4];
+    GF_2DGfxResMan *spriteResources[4];
     NARC *narc;
 } WiFiPlazaNewsGraphics;
 void ov47_02258B8C(WiFiPlazaNewsGraphics *graphics);
@@ -151,7 +150,7 @@ typedef struct {
     BgConfig *unk_00;
     SpriteList *unk_04;
     G2dRenderer unk_08;
-    SpriteResourceCollection *unk_194[4];
+    GF_2DGfxResMan *unk_194[4];
     G3DPipelineBuffers *unk_1A4;
     NARC *unk_1A8;
 } UnkStruct_ov69_0225D35C;

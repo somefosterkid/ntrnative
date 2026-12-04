@@ -33,7 +33,7 @@ struct NNSG2dScreenData;
 struct SaveData;
 struct Sprite;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct StringTemplate;
 struct SysTask;

@@ -53,7 +53,6 @@ void *sub_020154D0(ParticleSystem *particleSystem);
 
 void ov93_0225D6E0(UnkStruct_ov117_02261280_t *param0);
 
-typedef void (*SPLEmitterCallback)(SPLEmitter *emtr);
 SPLEmitter *sub_02015494(ParticleSystem *particleSystem, int resourceID, SPLEmitterCallback callback, void *param);
 void ov93_0225D700(UnkStruct_ov117_02261280_t *param0, int param1);
 

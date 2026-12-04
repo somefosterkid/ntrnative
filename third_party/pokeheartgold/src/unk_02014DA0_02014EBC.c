@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "particle_system.h"
+
 #include "library/spl_emitter.h"
 #include "library/spl_manager.h"
 
@@ -7,9 +9,7 @@
 #include "filesystem_files_def.h"
 #include "heap.h"
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 enum VRAMAutoRelease {
     VRAM_AUTO_RELEASE_NONE = 0,
@@ -20,34 +20,6 @@ enum VRAMAutoRelease {
     VRAM_AUTO_RELEASE_PALETTE_LNK = (1 << 3),
 };
 
-typedef struct ParticleSystem {
-    SPLManager *manager;
-    void *resource;
-    SPLEmitter *lastAddedEmitter;
-    void *heapStart;
-    void *heap;
-    void *heapEnd;
-    SPLTexVRAMAllocFunc texAllocFunc;
-    SPLPalVRAMAllocFunc palAllocFunc;
-    Camera *camera;
-    VecFx32 sLotoId;
-    u16 cameraFov;
-    VecFx32 cameraPos;
-    VecFx32 cameraUp;
-    VecFx32 cameraTarget;
-    union {
-        NNSGfdFrmTexVramState textureVRAMState;
-        NNSGfdTexKey textureKeys[16];
-    };
-    union {
-        NNSGfdFrmPlttVramState paletteVRAMState;
-        NNSGfdPlttKey paletteKeys[16];
-    };
-    u8 vramAutoRelease;
-    u8 unused2;
-    u8 id;
-    u8 cameraProjection;
-} ParticleSystem;
 
 void sub_020154B8(ParticleSystem *particleSystem);
 
@@ -62,9 +34,9 @@ void sub_02014EBC(ParticleSystem *particleSystem) {
         NNS_GfdSetFrmTexVramState(&particleSystem->textureVRAMState);
     } else if (particleSystem->vramAutoRelease & VRAM_AUTO_RELEASE_TEXTURE_LNK) {
         for (int i = 0; i < 16; i++) {
-            if (particleSystem->textureKeys[i] != (u32)0x0) {
-                NNS_GfdFreeLnkTexVram(particleSystem->textureKeys[i]);
-                particleSystem->textureKeys[i] = (u32)0x0;
+            if (particleSystem->texKeys[i] != (u32)0x0) {
+                NNS_GfdFreeLnkTexVram(particleSystem->texKeys[i]);
+                particleSystem->texKeys[i] = (u32)0x0;
             }
         }
     }
@@ -73,9 +45,9 @@ void sub_02014EBC(ParticleSystem *particleSystem) {
         NNS_GfdSetFrmPlttVramState(&particleSystem->paletteVRAMState);
     } else if (particleSystem->vramAutoRelease & (1 << 3)) {
         for (int i = 0; i < 16; i++) {
-            if (particleSystem->paletteKeys[i] != (u32)0x0) {
-                NNS_GfdFreeLnkPlttVram(particleSystem->paletteKeys[i]);
-                particleSystem->paletteKeys[i] = (u32)0x0;
+            if (particleSystem->plttKeys[i] != (u32)0x0) {
+                NNS_GfdFreeLnkPlttVram(particleSystem->plttKeys[i]);
+                particleSystem->plttKeys[i] = (u32)0x0;
             }
         }
     }

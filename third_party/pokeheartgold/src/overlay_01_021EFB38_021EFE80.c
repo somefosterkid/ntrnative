@@ -3,10 +3,10 @@
 #include "constants/heap.h"
 
 #include "bg_window.h"
-#include "overlay_01_unk_struct_ov83_0223_d9_ec.h"
+#include "linear_interpolation_task.h"
 #include "overlay_01_unk_struct_ov83_0223_da94.h"
 
-BOOL ov01_021EFE80(UnkStruct_ov83_0223D9EC *param0);
+BOOL ov01_021EFE80(LinearInterpolationTaskFX32 *param0);
 
 enum Screen {
     SCREEN_TOP = 1,
@@ -14,20 +14,20 @@ enum Screen {
 };
 void ov01_021EFF90(enum Screen screen, int brightness);
 
-BOOL ov01_021EFE80(UnkStruct_ov83_0223D9EC *param0) {
+BOOL ov01_021EFE80(LinearInterpolationTaskFX32 *param0) {
     fx32 v0;
 
-    v0 = FX_Mul(param0->unk_08, param0->unk_0C << FX32_SHIFT);
-    v0 = FX_Div(v0, param0->unk_10 << FX32_SHIFT);
+    v0 = FX_Mul(param0->delta, param0->currentStep << FX32_SHIFT);
+    v0 = FX_Div(v0, param0->numSteps << FX32_SHIFT);
 
-    param0->unk_00 = v0 + param0->unk_04;
+    param0->currentValue = v0 + param0->startValue;
 
-    if ((param0->unk_0C + 1) <= param0->unk_10) {
-        param0->unk_0C++;
+    if ((param0->currentStep + 1) <= param0->numSteps) {
+        param0->currentStep++;
         return 0;
     }
 
-    param0->unk_0C = param0->unk_10;
+    param0->currentStep = param0->numSteps;
 
     return 1;
 }

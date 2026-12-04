@@ -5,14 +5,12 @@
 #include "field/overlay_01_021FB878.h"
 
 struct Field3dObject;
-struct MapObject;
-typedef struct MapObject MapObject;
 void Field3dObject_SetPosEx(Field3dObject *obj, fx32 x, fx32 y, fx32 z);
-MapObject *MapObjectManager_GetFirstActiveObjectByID(const MapObjectManager *mapObjMan, int index);
-int MapObject_GetFacingDirection(const MapObject *mapObj);
-int MapObject_GetXCoord(const MapObject *mapObj);
-int MapObject_GetZCoord(const MapObject *mapObj);
-void MapObject_CopyPositionVector(const MapObject *mapObj, VecFx32 *pos);
+LocalMapObject *MapObjectManager_GetFirstActiveObjectByID(const MapObjectManager *mapObjMan, int index);
+int MapObject_GetFacingDirection(const LocalMapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
+void MapObject_CopyPositionVector(const LocalMapObject *mapObj, VecFx32 *pos);
 
 void ov02_0224CFD8(MapObjectManager *param0, u32 param1, Field3dObject *param2);
 void ov02_0224D044(PlayerAvatar *const playerAvatar, Field3dObject *param1);
@@ -22,7 +20,7 @@ void ov02_0224CFD8(MapObjectManager *param0, u32 param1, Field3dObject *param2) 
     int v0;
     int v1, v2;
     VecFx32 v3;
-    MapObject *v4 = MapObjectManager_GetFirstActiveObjectByID(param0, param1);
+    LocalMapObject *v4 = MapObjectManager_GetFirstActiveObjectByID(param0, param1);
 
     MapObject_CopyPositionVector(v4, &v3);
 

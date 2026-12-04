@@ -26,7 +26,7 @@
 #include "game_stats.h"
 #include "msgdata.h"
 
-s32 ov112_021F31D8(u8 *);
+s32 ov112_021F31D8(Ov112Record *);
 
 extern u32 ov112_021FF124;
 

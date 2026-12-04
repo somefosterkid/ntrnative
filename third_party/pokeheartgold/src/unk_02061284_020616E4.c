@@ -15,11 +15,9 @@ void sub_020616F0(LocalMapObject *param_1) {
     return;
 }
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
-void *sub_0205F394(MapObject *mapObj);
+void *sub_0205F394(LocalMapObject *mapObj);
 
 typedef struct {
     s8 unk_00;
@@ -29,11 +27,11 @@ typedef struct {
     int unk_04;
 } UnkStruct_0206496C;
 
-extern int (*const _020FD5D0[])(MapObject *, UnkStruct_0206496C *);
+extern int (*const _020FD5D0[])(LocalMapObject *, UnkStruct_0206496C *);
 
-void sub_020616FC(MapObject *mapObj);
+void sub_020616FC(LocalMapObject *mapObj);
 
-void sub_020616FC(MapObject *mapObj) {
+void sub_020616FC(LocalMapObject *mapObj) {
     UnkStruct_0206496C *v0 = sub_0205F394(mapObj);
 
     while (_020FD5D0[v0->unk_02](mapObj, v0) == 1) {

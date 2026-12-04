@@ -70,7 +70,7 @@ struct SpriteManager;
 
 struct SpriteResource;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct GF_2DGfxResObjList;
 
@@ -236,13 +236,13 @@ typedef struct SpriteResource {
     void *data;
 } SpriteResource;
 
-typedef struct SpriteResourceCollection {
+typedef struct GF_2DGfxResMan {
     GF_2DGfxRawResMan *collection;
     SpriteResource *resources;
     int capacity;
     int count;
     GfGfxResType type;
-} SpriteResourceCollection;
+} GF_2DGfxResMan;
 
 typedef struct GF_2DGfxResHeader {
     void *entries;
@@ -275,7 +275,7 @@ typedef struct SpriteManager {
     SpriteList *sprites;
     SpriteResourcesHeaderList *resourceHeaders;
     GF_2DGfxResHeader *resourcePaths;
-    SpriteResourceCollection *ownedResources[GF_GFX_RES_TYPE_MAX];
+    GF_2DGfxResMan *ownedResources[GF_GFX_RES_TYPE_MAX];
     GF_2DGfxResObjList *unownedResources[GF_GFX_RES_TYPE_MAX];
     int loadedResourceCount[GF_GFX_RES_TYPE_MAX];
     int numResourceTypes;

@@ -3,9 +3,9 @@
 #include "map_object.h"
 #include "overlay_01.h"
 
-s32 ov01_0220553C(LocalMapObject *mapObject);
+BOOL ov01_0220553C(LocalMapObject *mapObject);
 
-s32 ov01_0220553C(LocalMapObject *mapObject) {
+BOOL ov01_0220553C(LocalMapObject *mapObject) {
     u32 v0;
 
     v0 = MapObject_GetID(mapObject);

@@ -6,8 +6,9 @@
 #include "error_handling.h"
 #include "heap.h"
 #include "map_matrix.h"
+#include "overlay_01_021F4704.h"
 
-s32 ov01_021F652C(MapLoadManager *, s32);
+
 
 s32 sub_02054A9C(MapProp *, void *, s32 *);
 

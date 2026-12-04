@@ -18,6 +18,9 @@
 #include "screen_fade_internal.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "overlay_74_mystery_gift_animation.h"
+#include "overlay_74_mystery_gift_app_data.h"
+#include "list_menu_items.h"
+#include "list_menu.h"
 
 struct OverlayManager;
 
@@ -37,8 +40,6 @@ struct ListMenuTemplate;
 
 struct MsgData;
 
-struct MysteryGiftAppData;
-
 struct MysteryGiftCosmeticsData;
 
 struct MysteryGiftEventData;
@@ -56,14 +57,6 @@ struct PGT;
 struct Pokemon;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -122,74 +115,11 @@ typedef enum {
     DWC_ETYPE_NUM
 } DWCErrorType;
 
-typedef struct BgConfig BgConfig;
-
-typedef struct Window {
-    BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile : 15;
-    u16 colorMode : 1;
-    void *pixels;
-} Window;
-
 typedef struct ListMenuCursor ListMenuCursor;
-
-typedef struct MsgData MsgData;
-
-typedef struct ListMenuItem ListMenuItem;
-
-typedef struct ListMenu ListMenu;
 
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-typedef struct ListMenuTemplate {
-    const ListMenuItem *choices;
-    CursorCallback cursorCallback;
-    PrintCallback printCallback;
-    Window *window;
-    u16 count;
-    u16 maxDisplay;
-    u8 headerXOffset;
-    u8 textXOffset;
-    u8 cursorXOffset;
-    u8 yOffset : 4;
-    u8 textColorFg : 4;
-    u8 textColorBg : 4;
-    u8 textColorShadow : 4;
-    u16 letterSpacing : 3;
-    u16 lineSpacing : 4;
-    u16 pagerMode : 2;
-    u16 fontID : 6;
-    u16 cursorType : 1;
-    void *parent;
-} ListMenuTemplate;
-
-struct ListMenu {
-    ListMenuTemplate template;
-    u8 cursorPal : 4;
-    u8 fillValue : 4;
-    u8 cursorShadowPal : 4;
-    u8 unk_21_4 : 4;
-    u8 lettersSpacing : 6;
-    u8 unk_23;
-    u8 fontId : 7;
-    u8 overrideEnabled : 1;
-    struct ListMenuCursor *cursor;
-    u16 cursorPos;
-    u16 itemsAbove;
-    u8 unk_30;
-    u8 unk_31;
-    u8 taskId;
-    u8 unk_33;
-    u8 heapID;
-};
 
 enum Item {
     ITEM_NONE = 0,
@@ -752,8 +682,6 @@ typedef struct PGT {
     GiftData data;
 } PGT;
 
-typedef struct MessageFormat MessageFormat;
-
 enum MysteryGiftAppState {
     MG_APP_STATE_SETUP = 0,
     MG_APP_STATE_INIT_GRAPHICS,
@@ -823,75 +751,6 @@ enum MysteryGiftAppState {
     MG_APP_KEEP_PREVIOUS_STATE = -1,
 };
 
-typedef struct MysteryGiftEventData {
-    UnkWonderCardSubstruct_104 header;
-    WonderCard wonderCard;
-} MysteryGiftEventData;
-
-typedef struct MysteryGiftAppData MysteryGiftAppData;
-
-struct MysteryGiftAppData {
-    BgConfig *bgConfig;
-    SaveData *saveData;
-    Options *options;
-    MessageFormat *msgFmt;
-    MsgData *msgData;
-    String *string;
-    Window messageBox;
-    Window menuWindows[3];
-    Window wonderCardTitleWindow;
-    int msgBoxPrinterDelay;
-    int textPrinterId;
-    int unused_70;
-    u32 queuedState;
-    ListMenu *listMenu;
-    ListMenuItem *listMenuOptions;
-    int canReceiveGiftStatus;
-    int foundGiftType;
-    int unused_88;
-    MysteryGiftEventData eventData;
-    int wirelessCommsTimeout;
-    int unk_438;
-    int delay;
-    BOOL exitToWondercardsApp;
-    SpriteList *unusedSpriteList;
-    G2dRenderer unusedG2dRenderer;
-    SpriteResourceCollection *unusedSpriteResourceCollections[GF_GFX_RES_TYPE_MAX];
-    SpriteResource *unusedSpriteResources[GF_GFX_RES_TYPE_MAX];
-    SpriteResourcesHeader unusedSpriteResourcesHeader;
-    Sprite *dowloadArrowSprite;
-    int unk_5C8;
-    int unk_5CC;
-    int unk_5D0;
-    u8 wirelessDistributionBuffer[4096];
-    int receptionMethod;
-    enum MysteryGiftAppState *statePtr;
-    int giftSearchResultDelay;
-    int nasAuthState;
-    u8 *unused_1648;
-    DWCInetControl unk_164C;
-    BOOL unused_16AC;
-    int unk_16B0;
-    int unk_16B4;
-    s8 wifiDistributionBuffer[4096];
-    int unused_26B8;
-    u32 unk_26BC;
-    u32 unk_26C0;
-    u32 unk_26C4;
-    BOOL wifiCommErrored;
-    int wifiCommErrorStringID;
-    int wifiCommErrorCode;
-    DWCErrorType wifiCommErrorType;
-    BOOL wifiExitRequested;
-    void *dwcCallback;
-    Window wifiCommErrorWindow;
-    WonderCard wonderCard;
-    void *mainCallback;
-    BOOL cancelSave;
-    void *waitDial;
-    enum MysteryGiftAnimationStatus animationStatus;
-};
-
 BOOL ov97_022389C8(void);
 
 void sub_0203A880(void);
@@ -899,46 +758,6 @@ void sub_0203A880(void);
 void sub_0203A930(int networkStrength);
 
 typedef void (*UnkCallback)(void);
-
-typedef struct System {
-    Callback vBlankIntr;
-    void *vBlankIntrArg;
-    Callback hBlankIntr;
-    void *hBlankIntrArg;
-    UnkCallback unk10;
-    UnkCallback unk14;
-    SysTaskQueue *mainTaskQueue;
-    SysTaskQueue *vblankTaskQueue;
-    SysTaskQueue *vwaitTaskQueue;
-    SysTaskQueue *printTaskQueue;
-    u32 *unk28;
-    u32 vblankCounter;
-    u32 frameCounter;
-    int buttonMode;
-    int heldKeysRaw;
-    int newKeysRaw;
-    int newAndRepeatedKeysRaw;
-    int heldKeys;
-    int newKeys;
-    int newAndRepeatedKeys;
-    int keyRepeatCounter;
-    int keyRepeatContinueDelay;
-    int keyRepeatStartDelay;
-    int simulatedInputs;
-    u16 touchX;
-    u16 touchY;
-    u16 touchNew;
-    u16 touchHeld;
-    u8 touchpadReadAuto;
-    u8 screensFlipped;
-    u8 unk6A;
-    u8 lidClosedPauseDisabled;
-    u8 softResetDisabled;
-    BOOL unk70;
-    u32 *unk74;
-} System;
-
-extern System gSystem;
 
 void sub_02034D8C(void);
 

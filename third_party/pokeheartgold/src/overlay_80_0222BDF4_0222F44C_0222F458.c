@@ -45,8 +45,6 @@ struct MsgData;
 
 void DestroyMsgData(struct MsgData *loader);
 
-typedef struct ListMenu2D ListMenu2D;
-
 typedef struct FrontierMessageOptions FrontierMessageOptions;
 
 void ov80_0222E268(FrontierScriptManager *scriptMan, const struct MsgData *msgLoader, u32 messageID, u8 canSpeedUp, FrontierMessageOptions *msgOptions);

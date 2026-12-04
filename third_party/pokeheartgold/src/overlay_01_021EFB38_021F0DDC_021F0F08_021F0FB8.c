@@ -67,6 +67,12 @@
 #include "list_menu.h"
 #include "overlay_01_unk_struct_ov5_021ef4f8.h"
 #include "overlay_01_unk_struct_ov5_02202120.h"
+#include "overlay_80_battle_tower.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "script.h"
+#include "overlay_01_021F1348.h"
+#include "field/signpost.h"
+#include "terrain_attributes.h"
 
 struct OverlayManager;
 
@@ -80,7 +86,6 @@ struct LandDataManager;
 
 struct ListMenu;
 
-struct MapObject;
 
 struct MapObjectManager;
 
@@ -915,63 +920,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-
-typedef struct MapLoadMode {
-    u32 fieldBottomScreen : 4;
-    u32 skipMapAttributes : 4;
-    u32 useSimpleTerrainCollisions : 4;
-    u32 unk_00_12 : 4;
-    u32 useSeparateTerrainAttributes : 4;
-    u32 loadExtOverlay : 4;
-    u32 separateTerrainAttributesBlockCount : 8;
-    u32 unk_04;
-} MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -995,8 +943,6 @@ typedef struct MessageBank {
 
 struct MsgData;
 
-typedef u32 TextColor;
-
 typedef struct ColoredArrow {
     TextColor color;
     String *string;
@@ -1005,32 +951,6 @@ typedef struct ColoredArrow {
 typedef void (*CursorCallback)(ListMenu *menu, u32 index, u8 onInit);
 
 typedef void (*PrintCallback)(ListMenu *menu, u32 index, u8 yOffset);
-
-typedef struct MenuTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} MenuTemplate;
-
-typedef struct Menu {
-    MenuTemplate template;
-    ColoredArrow *cursor;
-    u32 cancelKeys;
-    u8 dummy14;
-    u8 cursorPos;
-    u8 width;
-    u8 xOffset;
-    u8 yOffset;
-    u8 letterWidth;
-    u8 lineHeight;
-    u8 lastAction;
-    u8 heapID;
-} Menu;
 
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -1063,26 +983,8 @@ typedef struct TradeRoomArgs {
     Pokemon *receivingMon;
 } TradeRoomArgs;
 
-typedef struct MapObject MapObject;
 
 typedef struct UnkStruct_ov5_021DF8FC_t UnkStruct_ov5_021DF8FC;
-
-typedef struct FieldEffectRenderer {
-    u32 id;
-    void *context;
-} FieldEffectRenderer;
-
-typedef struct FieldEffectManager {
-    enum HeapID heapID;
-    u32 rendererCount;
-    u32 animManCount;
-    u32 dummy0C;
-    FieldSystem *fieldSystem;
-    FieldEffectRenderer *renderers;
-    NARC *fldEffNARC;
-    OverworldAnimManagerList *animManList;
-    UnkStruct_ov5_021DF8FC *unk_20;
-} FieldEffectManager;
 
 typedef struct FogManager {
     BOOL enabled;
@@ -1104,14 +1006,6 @@ typedef struct UnkStruct_ov5_021EB0E0 {
     Camera *camera;
     VecFx32 unk_54;
 } UnkStruct_ov5_021EB0E0;
-
-typedef struct Signpost {
-    Window window;
-    u16 NARCMemberIdx;
-    u8 type;
-    u8 command : 7;
-    u8 active : 1;
-} Signpost;
 
 typedef struct UnkStruct_ov56_02256468_t UnkStruct_ov56_02256468;
 
@@ -1219,11 +1113,6 @@ typedef struct PokedexMemory {
 } PokedexMemory;
 
 typedef struct RadarChain RadarChain;
-
-typedef struct TerrainAttributes {
-    u8 mapMatrixIndexToBlockIndex[225];
-    u16 terrainAttributes[(0x800 / sizeof(u16)) * 16];
-} TerrainAttributes;
 
 enum Badge {
     BADGE_ID_COAL = 0,

@@ -15,10 +15,10 @@ s32 ov37_021E76A0(s32);
 
 s32 ov37_021E7844(void *, s32);
 
-s32 ov37_021E6E90(void *arg0, s32 arg1);
+s32 ov37_021E6E90(UnkStruct_02095EAC *arg0, s32 arg1);
 
-s32 ov37_021E6E90(void *arg0, s32 arg1) {
-    if (ov37_021E76A0(*(s32 *)((u8 *)arg0 + 0x30)) != 0) {
+s32 ov37_021E6E90(UnkStruct_02095EAC *arg0, s32 arg1) {
+    if (ov37_021E76A0(arg0->unk_30) != 0) {
         ov37_021E7844(arg0, 0xC);
     }
     ov37_021E68AC(arg0);

@@ -181,7 +181,7 @@ public class LauncherActivity extends Activity {
         i.removeExtra("bwport_games");
         boolean stay = i.getStringExtra("BWPORT_LAUNCHER") != null || i.getBooleanExtra("bwport_stay", false);
         if (mInitErr != null && !mInitErr.isEmpty()) {
-            note("The old files could not be moved", mInitErr + "\n\nThe game keeps using them where they are.");
+            note("Your old save", mInitErr + "\n\nNothing was deleted.");
             mInitErr = "";
         }
         String test = i.getStringExtra("BWPORT_IMPORT_TEST");
@@ -897,7 +897,7 @@ public class LauncherActivity extends Activity {
         pollBusy(true);
         new Thread(() -> {
             String err;
-            String[] out = new String[1];
+            String[] out = new String[2];
             ParcelFileDescriptor pfd = null;
             try {
                 String path;
@@ -929,6 +929,9 @@ public class LauncherActivity extends Activity {
                     mSelected = out[0];
                 }
                 reload();
+                if (out[1] != null && !out[1].isEmpty()) {
+                    note("Your old save", out[1]);    // added, but its old save couldn't be moved in (launcher_core.c)
+                }
             });
         }).start();
     }
@@ -969,6 +972,11 @@ public class LauncherActivity extends Activity {
 
     private void enter(LauncherCore.Game g) {
         Log.i(TAG, "launcher: play " + g.title);
+        String wait = LauncherCore.nativeReadyToPlay(g.code);
+        if (wait != null && !wait.isEmpty()) {
+            note("Your old save", wait);    // Black waits for its old save (launcher_core.c, LC_ReadyToPlay)
+            return;
+        }
         LauncherCore.nativeSetLastGame(g.code);
         Intent i = new Intent(this, BwportActivity.class);
         Bundle ex = getIntent() != null ? getIntent().getExtras() : null;

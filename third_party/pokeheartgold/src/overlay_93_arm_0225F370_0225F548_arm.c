@@ -3,6 +3,7 @@
 #include "constants/heap.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct ManagedSprite;
 
@@ -25,7 +26,7 @@ typedef struct SpriteResourcesHeaderList {
     int length;
 } SpriteResourcesHeaderList;
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 

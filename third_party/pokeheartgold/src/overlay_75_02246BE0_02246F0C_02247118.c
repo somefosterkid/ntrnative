@@ -10,6 +10,7 @@
 #include "list_menu_items.h"
 #include "list_menu.h"
 #include "overlay_75_unk_struct_ov98_02247704.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -67,7 +68,7 @@ enum TaskState {
 };
 
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct ColoredArrow ColoredArrow;
 

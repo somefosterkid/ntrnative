@@ -366,9 +366,12 @@ static void Dump(unsigned vb) {
     }
 }
 
+void PortMapLoad_Frame(void);   // map_load.c: the Gen 5 wide ring's cap
+
 void PORT_MachineFrame(void) {
     int i;
 
+    PortMapLoad_Frame();
     if (sDumpAt != NULL) {
         const char *p = sDumpAt;
         static u32 sLast = 0xffffffffu;
@@ -577,6 +580,8 @@ static void ResetMachine(void) {
 }
 
 int PORT_AssetsLoad(const char *code);   // asset_load.c
+const char *PORT_AssetsError(void);      // asset_load.c
+void PORT_GameDataRefused(const char *why);   // main_start.c
 int PORT_LauncherWanted(void);   // main_start.c
 void PORT_RunLauncher(void);      // ios_launcher.m on iOS; launcher_gui.cpp on the desktop; main_start.c on Android (none yet)
 volatile int PORT_LauncherUp;     // while PORT_RunLauncher runs (no game: port/src/hang_watch.c holds its watch)
@@ -601,12 +606,39 @@ static void ChooseGame(void) {
     }
 }
 
+// The chosen game's data tables from its ROM (asset_load.c), before anything reads them. Refused (its ROM copy gone, cut short or
+// of another revision; a flat layout's ROM not found): main_start.c says why and the launcher comes up again, where the ROM can be
+// added again, and the game Play picks loads then. Without a launcher the process ends there with the message.
+static void LoadGameData(void) {
+    while (PORT_AssetsLoad(PORT_Game->code) < 0) {
+        PORT_GameDataRefused(PORT_AssetsError());
+        ChooseGame();
+    }
+}
+
+// widescreen (docs/widescreen.md): the widest top screen the game's map window keeps loaded (4/3 x 16 tiles / the view's
+// half-width at the top of the screen at 4:3, docs/speed-options.md "Map loading at the faster speeds"); wider is pillarboxed
+void SIM_SetWideMax(float a);
+void SIM_SetWideSideBg(unsigned m);
+void PortMapLoad_RingCapReset(void);
+static void WideMax(void) {
+    SIM_SetWideSideBg(0);   // (a reset or a new game: no game's side-BG hook is up yet)
+    const char *c = PORT_Game->code;
+    float a = 2.13f;                                            // Black, White, Black 2, White 2: 10.0 tiles
+                                                                // (32:9 on a map the wide ring covers: map_load.c)
+    if (strncmp(c, "CPU", 3) == 0) a = 2.48f;                   // Platinum: 8.6
+    else if (strncmp(c, "IPK", 3) == 0 || strncmp(c, "IPG", 3) == 0) a = 2.37f;   // HeartGold, SoulSilver: 9.0
+    SIM_SetWideMax(a);
+    PortMapLoad_RingCapReset();
+}
+
 // libntr's SIM_main calls this where it called NitroMain (libntr-ios-reset.patch)
 void SIM_RunGame(void) {
     const char *check = getenv("BWPORT_MACHINE_CHECK");
 
     ChooseGame();             // before the snapshot: a first start with no game chosen boots the one Play picks
-    PORT_AssetsLoad(PORT_Game->code);   // its data tables from its ROM (asset_load.c), before anything reads them
+    LoadGameData();           // its data tables from its ROM (asset_load.c), before anything reads them
+    WideMax();
     PORT_ThreadsPrestart();   // the game threads' host threads: made now, so the snapshot holds them in libntr's tables
     Snapshot();
     if (check != NULL && *check) {
@@ -630,7 +662,8 @@ void SIM_RunGame(void) {
     if (setjmp(sResetJmp) != 0) {
         ResetMachine();
         ChooseGame();         // the settings' Games row: the reset was flagged "then the launcher"
-        PORT_AssetsLoad(PORT_Game->code);   // a game not run before in this process: its tables (once per game)
+        LoadGameData();       // a game not run before in this process: its tables (once per game)
+        WideMax();
     }
     PORT_Game->main();        // the chosen game's NitroMain (port/include/port_game.h)
 }

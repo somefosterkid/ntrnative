@@ -88,8 +88,6 @@ struct PoketchGraphics_TaskData;
 struct PoketchSystem;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -739,7 +737,6 @@ enum PoketchAppID {
 typedef struct Poketch Poketch;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;

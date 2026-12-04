@@ -352,6 +352,335 @@ static void Names(void) {
     }
 }
 
+
+// ---------------------------------------------------------------- the old layout's save (docs/launcher.md, section 6)
+// The iOS flat layout (save.bin in Documents, the root; the ROM's files in the hidden working directory) whose ROM was deleted or
+// replaced before the launcher's migration could run: the save waits at the root, and moves into Black's folder when Black's ROM
+// comes back, through Add Game (LC_ImportRom) or at the root (LC_Migrate at start), also after other games were added first; a
+// save Black's folder has is never overwritten, another game's save.bin is not taken for Black's. Synthetic ROMs with a file
+// table pass as the supported dumps here (LC_TEST_DUMPS).
+static int sAcceptDumps;
+
+int LC_TestDump(const LC_Game *g, const char *hex) {
+    (void)g, (void)hex;
+    return sAcceptDumps;
+}
+
+// a ROM with one file at its root, "a" (16 bytes of fill)
+static const char *FsRom(const char *dir, const char *name, const char *code, int fill) {
+    static char paths[8][600];
+    static int next;
+    char *path = paths[next++ & 7];
+    u8 img[0x250];
+    unsigned crc;
+    FILE *f;
+
+    memset(img, 0, sizeof(img));
+    memcpy(img, "SYNTHETIC", 9);
+    memcpy(img + 0x0c, code, 4);
+    Put32(img + 0x40, 0x200);           // the FNT: directory 0's entries at +8, its first file 0
+    Put32(img + 0x44, 0x10);
+    Put32(img + 0x48, 0x220);           // the FAT: file 0 at 0x240-0x250
+    Put32(img + 0x4c, 8);
+    Put32(img + 0x200, 8);
+    Put32(img + 0x204, 0x00010000);
+    img[0x208] = 1;
+    img[0x209] = 'a';
+    Put32(img + 0x220, 0x240);
+    Put32(img + 0x224, 0x250);
+    memset(img + 0x240, fill, 16);
+    crc = Crc16(img, 0x15e);
+    img[0x15e] = crc;
+    img[0x15f] = crc >> 8;
+    snprintf(path, 600, "%s/%s", dir, name);
+    f = fopen(path, "wb");
+    fwrite(img, 1, sizeof(img), f);
+    fclose(f);
+    return path;
+}
+
+static void PutFile(const char *path, const u8 *d, size_t n) {
+    FILE *f = fopen(path, "wb");
+    fwrite(d, 1, n, f);
+    fclose(f);
+}
+
+// the file holds n bytes equal to d
+static int Holds(const char *path, const u8 *d, size_t n) {
+    static u8 buf[LC_SAVE_SIZE + 1];
+    FILE *f = fopen(path, "rb");
+    size_t k;
+
+    if (f == NULL) {
+        return 0;
+    }
+    k = fread(buf, 1, sizeof(buf), f);
+    fclose(f);
+    return k == n && memcmp(buf, d, n) == 0;
+}
+
+static char sR[400], sW[400];    // the case's root (Documents) and working directory
+
+// a new iOS-like pair of folders with the flat layout in them: save.bin (Black's, sSave) at the root, Black's ROM's files in the
+// working directory (from a ROM since deleted) and the link to the save there; extra: another game's files there instead
+static void FlatLayout(const char *name, const char *otherCode) {
+    char path[600];
+    const char *rom;
+
+    snprintf(sR, sizeof(sR), "%s/%s", sRoot, name);
+    mkdir(sR, 0755);
+    snprintf(sR, sizeof(sR), "%s/%s/Documents", sRoot, name);
+    snprintf(sW, sizeof(sW), "%s/%s/work", sRoot, name);
+    mkdir(sR, 0755);
+    mkdir(sW, 0755);
+    memset(sSave, 0, sizeof(sSave));
+    Gen5(0, 0x23f9c);
+    sSave[100] = 0x42;    // (this save's own bytes)
+    snprintf(path, sizeof(path), "%s/save.bin", sR);
+    PutFile(path, sSave, sizeof(sSave));
+    rom = FsRom(sW, "gone.nds", otherCode != NULL ? otherCode : "IRBO", otherCode != NULL ? 0x77 : 0x11);
+    LC_ExtractRom(rom, sW);
+    remove(rom);
+    snprintf(path, sizeof(path), "%s/save.bin", sW);
+    if (symlink("../Documents/save.bin", path) != 0) {
+        printf("note: no link to the save\n");
+    }
+    LC_Init(sR, sW);
+}
+
+// Black's folder has the save (and its copy in backups), the root has none, the link is gone
+static int Carried(void) {
+    char path[600], copy[600], link[600];
+    snprintf(path, sizeof(path), "%s/%s/save.bin", sR, LC_Games(&(int){0})[0].folder);
+    snprintf(copy, sizeof(copy), "%s/%s/backups/save-before-launcher.bin", sR, LC_Games(&(int){0})[0].folder);
+    snprintf(link, sizeof(link), "%s/save.bin", sW);
+    return Holds(path, sSave, sizeof(sSave)) && Holds(copy, sSave, sizeof(sSave)) && !Exists(link) && !LC_OldSaveWaits() &&
+           ({ snprintf(link, sizeof(link), "%s/save.bin", sR); !Exists(link); });
+}
+
+// the save still waits at the root, its bytes as they were
+static int Waits(void) {
+    char path[600];
+    snprintf(path, sizeof(path), "%s/save.bin", sR);
+    return Holds(path, sSave, sizeof(sSave)) && LC_OldSaveWaits();
+}
+
+// another playable game of this build (White, else Black 2): imported first, so the flat layout ends (LC_IsFlat), or NULL
+static const char *OtherGame(void) {
+    const char *codes[] = {"IRAO", "IREO"};
+    int i;
+    for (i = 0; i < 2; i++) {
+        const LC_Game *g = LC_GameByCode(codes[i]);
+        if (g != NULL && g->sha1[0] != NULL) {
+            return codes[i];
+        }
+    }
+    return NULL;
+}
+
+static void OldSave(void) {
+    char err[600], dir[600], path[600], away[600], note[600];
+    const char *other = OtherGame();
+    const LC_Game *black = LC_GameByCode("IRBO");
+    int r, k;
+
+    sAcceptDumps = 1;
+    snprintf(away, sizeof(away), "%s/away", sRoot);    // where the player's ROMs are (Files), outside the root
+    mkdir(away, 0755);
+
+    // A: the ROM deleted; the migration can't run: the save waits. Another game added, then Black's ROM through Add Game
+    FlatLayout("A", NULL);
+    Verdict(LC_IsFlat() && LC_OldSaveWaits(), 0, "old save: a flat layout without its ROM: the save waits");
+    r = LC_Migrate(err, sizeof(err));
+    Verdict(r == -1 && strstr(err, "is kept") != NULL && Waits(), 0, "old save: the migration can't run: %d, the save kept (%s)", r, err);
+    if (other != NULL) {
+        r = Import(FsRom(away, "other.nds", other, 0x22), err, sizeof(err));
+        Verdict(r == 0 && !LC_IsFlat() && Waits(), 0, "old save: %s added first: no flat layout now, the save still waits", other);
+        r = LC_Migrate(err, sizeof(err));
+        Verdict(r == -1 && Waits(), 0, "old save: the next start: still waiting (%d)", r);
+    }
+    r = Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+    Verdict(r == 0 && Carried(), 0, "old save: Black's ROM through Add Game: the save moved into Black's folder (%d %s)", r, err);
+
+    // B: the same, then Black's ROM put back at the root (Files) instead: the start's migration moves it all
+    FlatLayout("B", NULL);
+    LC_Migrate(err, sizeof(err));
+    if (other != NULL) {
+        Import(FsRom(away, "other.nds", other, 0x22), err, sizeof(err));
+    }
+    FsRom(sR, "Pokemon Black.nds", "IRBO", 0x11);
+    r = LC_Migrate(err, sizeof(err));
+    snprintf(path, sizeof(path), "%s/%s/a", sW, black->folder);
+    Verdict(r == 0 && Carried() && LC_HasRom(black) && LC_HasFiles(black) && Holds(path, (const u8 *)"\x11\x11\x11\x11\x11\x11\x11\x11"
+            "\x11\x11\x11\x11\x11\x11\x11\x11", 16), 0, "old save: Black's ROM back at the root%s: migrated with the save (%d %s)",
+            other != NULL ? " after another game" : "", r, err);
+
+    // C: the ROM was replaced by another game's, which the flat layout extracted: its files stay, Black's are extracted
+    FlatLayout("C", "IPKE");
+    FsRom(sR, "Pokemon Black.nds", "IRBO", 0x11);
+    r = LC_Migrate(err, sizeof(err));
+    snprintf(path, sizeof(path), "%s/%s/a", sW, black->folder);
+    snprintf(dir, sizeof(dir), "%s/a", sW);
+    Verdict(r == 0 && Carried() && Holds(path, (const u8 *)"\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11", 16) &&
+            Holds(dir, (const u8 *)"\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77", 16), 0,
+            "old save: another game's files in the working directory: not moved into Black's folder (%d %s)", r, err);
+
+    // D: Black's folder has a save of its own: neither save is touched
+    FlatLayout("D", NULL);
+    LC_GameDir(black, dir, sizeof(dir));
+    mkdir(dir, 0755);
+    snprintf(path, sizeof(path), "%s/save.bin", dir);
+    sSave[100] = 0x43;
+    PutFile(path, sSave, sizeof(sSave));
+    r = Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+    snprintf(dir, sizeof(dir), "%s/save.bin", sR);
+    Verdict(r == 0 && !LC_OldSaveWaits() && Holds(path, sSave, sizeof(sSave)) && (sSave[100] = 0x42, Holds(dir, sSave, sizeof(sSave))), 0,
+            "old save: Black's folder has its own save: both kept as they were");
+
+    // E: save.bin at the root is another game's (HeartGold's): not taken for Black's
+    if (LC_GameByCode("IPKE") != NULL) {
+        FlatLayout("E", NULL);
+        HgssSave(0, 0);
+        snprintf(path, sizeof(path), "%s/save.bin", sR);
+        PutFile(path, sSave, sizeof(sSave));
+        r = Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+        Verdict(r == 0 && !LC_OldSaveWaits() && Holds(path, sSave, sizeof(sSave)), 0,
+                "old save: a HeartGold save.bin at the root: not carried into Black's folder");
+    }
+
+    // F: Add Game of Black's ROM while the save can't be copied (Black's backups folder read-only, as a full disk would do): the
+    // game is added, with the note that the save is still at the root; it still waits, and Black doesn't start without it. The
+    // next start fails again (the same note), then carries it once it can
+    FlatLayout("F", NULL);
+    LC_GameDir(black, dir, sizeof(dir));
+    mkdir(dir, 0755);
+    snprintf(path, sizeof(path), "%s/backups", dir);
+    mkdir(path, 0555);
+    r = Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+    Verdict(r == 0 && LC_HasRom(black) && strstr(err, "still there") != NULL && Waits() && !LC_HasSave(black), 0,
+            "carry fails at Add Game: added, the note says the save is still there, it waits (%d %s)", r, err);
+    Verdict(LC_ReadyToPlay(black, note, sizeof(note)) == -1 && strstr(note, "still there") != NULL && Waits() &&
+            (other == NULL || LC_ReadyToPlay(LC_GameByCode(other), note, sizeof(note)) == 0), 0,
+            "carry fails: Black doesn't start (the move tried again), other games do");
+    r = LC_StartOld(NULL, err, sizeof(err));
+    Verdict(r == 0 && strstr(err, "still there") != NULL && Waits(), 0, "carry fails: the next start, still failing: the launcher's note");
+    chmod(path, 0755);
+    r = LC_StartOld(NULL, err, sizeof(err));
+    Verdict(r == 0 && Carried() && LC_ReadyToPlay(black, note, sizeof(note)) == 0, 0,
+            "carry fails, then the next start can: carried (%d %s)", r, err);
+
+    // G: the same failure, then Play of Black once it can: Play carries it first
+    FlatLayout("G", NULL);
+    LC_GameDir(black, dir, sizeof(dir));
+    mkdir(dir, 0755);
+    snprintf(path, sizeof(path), "%s/backups", dir);
+    mkdir(path, 0555);
+    Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+    chmod(path, 0755);
+    Verdict(LC_ReadyToPlay(black, note, sizeof(note)) == 0 && Carried(), 0, "carry fails, then Play of Black: carried first (%s)", note);
+
+    // H: an earlier copy in backups with other bytes stays as it is; the save's own checked copy goes beside it (dated). The
+    // same bytes there already: that copy serves, nothing new
+    for (r = 0; r < 2; r++) {
+        LC_BackupInfo b[8];
+        int k, n, moved = 0, dated = 0;
+        FlatLayout(r == 0 ? "H" : "H2", NULL);
+        LC_GameDir(black, dir, sizeof(dir));
+        mkdir(dir, 0755);
+        snprintf(path, sizeof(path), "%s/backups", dir);
+        mkdir(path, 0755);
+        snprintf(path, sizeof(path), "%s/backups/save-before-launcher.bin", dir);
+        sSave[100] = r == 0 ? 0x55 : 0x42;
+        PutFile(path, sSave, sizeof(sSave));
+        sSave[100] = 0x42;
+        Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+        n = LC_ListBackups(black, b, 8);
+        for (k = 0; k < n; k++) {
+            char p2[700];
+            snprintf(p2, sizeof(p2), "%s/backups/%s", dir, b[k].name);
+            moved += b[k].kind == LC_BACKUP_MIGRATION;
+            dated += b[k].kind == LC_BACKUP_MIGRATION && strcmp(b[k].name, "save-before-launcher.bin") != 0 && Holds(p2, sSave, sizeof(sSave));
+        }
+        sSave[100] = r == 0 ? 0x55 : 0x42;
+        k = Holds(path, sSave, sizeof(sSave));
+        sSave[100] = 0x42;
+        snprintf(path, sizeof(path), "%s/save.bin", dir);
+        Verdict(Holds(path, sSave, sizeof(sSave)) && !LC_OldSaveWaits() && k && moved == (r == 0 ? 2 : 1) && dated == (r == 0), 0,
+                r == 0 ? "carry: an earlier copy of other bytes kept, a dated copy of the save beside it (%d copies)"
+                       : "carry: an earlier copy of the same bytes serves (%d copies)", moved);
+    }
+
+    // I: something at Black's save.bin that isn't a save (a dangling link): the move never goes over it, the save waits
+    FlatLayout("I", NULL);
+    LC_GameDir(black, dir, sizeof(dir));
+    mkdir(dir, 0755);
+    snprintf(path, sizeof(path), "%s/save.bin", dir);
+    symlink("nowhere", path);
+    r = Import(FsRom(away, "black.nds", "IRBO", 0x11), err, sizeof(err));
+    {
+        struct stat st;
+        Verdict(r == 0 && strstr(err, "named save.bin") != NULL && Waits() && lstat(path, &st) == 0 && S_ISLNK(st.st_mode), 0,
+                "carry: never over a name already there (a link): the save waits (%s)", err);
+    }
+
+    // J: Black's and White's saves have the same footers; the version in the save tells them apart. A White save.bin at the
+    // root is not taken for Black's (also in a build without White), Black's is
+    FlatLayout("J", NULL);
+    snprintf(path, sizeof(path), "%s/save.bin", sR);
+    sSave[0x1941F] = 20;
+    PutFile(path, sSave, sizeof(sSave));
+    r = !LC_OldSaveWaits();
+    sSave[0x1941F] = 21;
+    PutFile(path, sSave, sizeof(sSave));
+    Verdict(r && LC_OldSaveWaits(), 0, "old save: a White save.bin (version 20) doesn't wait for Black's ROM, Black's (21) does");
+    sSave[0x1941F] = 0;
+
+    // K: the flat layout's save.bin is another game's (White's; it ran White's ROM), and Black's ROM is put at the root: the
+    // migration moves Black's files, the save stays at the root as it is, and the note says so
+    FlatLayout("K", NULL);
+    snprintf(path, sizeof(path), "%s/save.bin", sR);
+    sSave[0x1941F] = 20;
+    PutFile(path, sSave, sizeof(sSave));
+    FsRom(sR, "Pokemon Black.nds", "IRBO", 0x11);
+    r = LC_Migrate(err, sizeof(err));
+    LC_GameDir(black, dir, sizeof(dir));
+    snprintf(note, sizeof(note), "%s/backups/save-before-launcher.bin", dir);
+    Verdict(r == 0 && LC_HasRom(black) && LC_HasFiles(black) && !LC_HasSave(black) && Holds(path, sSave, sizeof(sSave)) &&
+            !Exists(note) && strstr(err, "Pokemon White save") != NULL && !LC_IsFlat() && !LC_OldSaveWaits(), 0,
+            "migration: another game's save.bin stays at the root, Black's files move (%d %s)", r, err);
+    sSave[0x1941F] = 0;
+
+    // K2: the reviewer's case, a HeartGold save.bin (the flat layout ran HeartGold's ROM), then Black's ROM at the root
+    if (LC_GameByCode("IPKE") != NULL) {
+        FlatLayout("K2", NULL);
+        HgssSave(0, 0);
+        snprintf(path, sizeof(path), "%s/save.bin", sR);
+        PutFile(path, sSave, sizeof(sSave));
+        FsRom(sR, "Pokemon Black.nds", "IRBO", 0x11);
+        r = LC_Migrate(err, sizeof(err));
+        Verdict(r == 0 && LC_HasRom(black) && !LC_HasSave(black) && Holds(path, sSave, sizeof(sSave)) &&
+                strstr(err, "Pokemon HeartGold save") != NULL, 0, "migration: a HeartGold save.bin stays at the root (%d)", r);
+    }
+
+    // L: the start's choice (main_start.c's LauncherStart, LC_StartOld) when the migration can't run (no Black ROM): the flat
+    // layout runs only Black on the save; one that would run another game, or none, brings up the launcher with the note
+    FlatLayout("L1", NULL);
+    r = LC_StartOld(NULL, err, sizeof(err));
+    Verdict(r == 1 && Waits(), 0, "start: a flat layout of Black's files without its ROM: it runs as before (%d)", r);
+    FlatLayout("L2", "IPKE");
+    r = LC_StartOld(NULL, err, sizeof(err));
+    Verdict(r == 0 && strstr(err, "is kept") != NULL && Waits(), 0, "start: a flat layout of another game's files: the launcher, the note (%d)", r);
+    FlatLayout("L3", NULL);
+    snprintf(path, sizeof(path), "%s/" LC_EXTRACTED_MARK, sW);
+    remove(path);
+    snprintf(path, sizeof(path), "%s/header.bin", sW);
+    remove(path);
+    r = LC_StartOld(FsRom(away, "hg.nds", "IPKE", 0x33), err, sizeof(err));
+    k = LC_StartOld(FsRom(away, "black2.nds", "IRBO", 0x11), note, sizeof(note));
+    Verdict(r == 0 && k == 1 && Waits(), 0, "start: no files, the ROM it would extract another game's: the launcher (%d); Black's: as before (%d)", r, k);
+    sAcceptDumps = 0;
+}
+
 int main(void) {
     snprintf(sRoot, sizeof(sRoot), "%s/lc_test.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
     if (mkdtemp(sRoot) == NULL) {
@@ -362,6 +691,7 @@ int main(void) {
     Saves();
     Roms();
     Names();
+    OldSave();
     {
         char cmd[400];
         snprintf(cmd, sizeof(cmd), "rm -rf '%s'", sRoot);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "location_def.h"
 #include "overlay_80_frontier_anim.h"
 #include "pokemon_summary_args.h"
 #include "sprite_resources_header.h"
@@ -25,6 +26,7 @@
 #include "unk_0200A090.h"
 #include "overlay_80_field_frontier_dto.h"
 #include "overlay_80_unk_struct_ov104_0223_c634.h"
+#include "frontier/frontier_script_manager.h"
 
 struct ApplicationManager;
 struct AreaDataManager;
@@ -60,7 +62,7 @@ struct MapObjectManager;
 struct MapObjectsToPreload;
 struct MapPropManager;
 struct Menu;
-struct MessageLoader;
+struct MsgData;
 struct Party;
 struct PlayerAvatar;
 struct PokedexMemory;
@@ -72,17 +74,17 @@ struct RadarChain;
 struct Signpost;
 struct SpriteList;
 struct SpriteManager;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct SpriteSystem;
 struct StringList;
-struct StringTemplate;
+struct MessageFormat;
 struct TVEpisode;
 struct TerrainAttributes;
 struct TerrainCollisionManager;
 struct TradeRoom;
 struct TradeRoomArgs;
 struct TrainerCase;
-struct TrainerInfo;
+struct PlayerProfile;
 struct UndergroundTopScreenContext_t;
 struct UnionRoomManager;
 struct UnkStruct_0205C22C_t;
@@ -97,88 +99,16 @@ struct UnkStruct_ov63_0222BCE8_t;
 struct UnkStruct_ov63_0222BE18_t;
 struct UnkStruct_ov63_0222BEC0_t;
 struct UnkStruct_ov63_0222D1C0_t;
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 struct UnkStruct_ov63_0222D848_t;
 struct WiFiList;
 typedef struct BattleFrontier BattleFrontier;
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
 typedef u16 charcode_t;
-typedef struct MessageLoader MessageLoader;
 typedef struct Menu Menu;
 typedef struct ManagedSprite ManagedSprite;
 typedef struct SpriteSystem SpriteSystem;
 typedef struct SpriteManager SpriteManager;
-typedef struct TrainerInfo TrainerInfo;
-struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-};
-typedef struct StringTemplate StringTemplate;
-typedef struct FrontierScriptManager FrontierScriptManager;
-typedef struct FrontierScriptContext FrontierScriptContext;
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    MessageLoader *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
 typedef struct FrontierMenuManager FrontierMenuManager;
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    u8 unk_39;
-    MessageLoader *msgLoader;
-    u8 *script;
-    StringTemplate *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    Menu *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 enum ObjectEventGfx {
     OBJ_EVENT_GFX_PLAYER_M = 0,
@@ -483,7 +413,6 @@ typedef struct {
     u8 unk_0A;
     u8 unk_0B;
 } UnkStruct_ov63_0222CD2C;
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 typedef struct UnkStruct_ov63_0222BCE8_t UnkStruct_ov63_0222BCE8;
 typedef struct {
     s16 unk_00;
@@ -493,99 +422,24 @@ typedef struct UnkStruct_ov63_0222D1C0_t UnkStruct_ov63_0222D1C0;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 typedef struct FrontierParticleSystem FrontierParticleSystem;
 typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
-typedef struct {
     u16 unk_00;
     u8 unk_02;
 } UnkStruct_ov104_0223C688;
-typedef struct {
-    ManagedSprite *unk_00[8];
-    u16 unk_20[8];
-    u32 unk_30;
-    u16 unk_34[8];
-} UnkStruct_ov104_0223D3B0_1;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-typedef struct FrontierGraphics FrontierGraphics;
-struct FrontierGraphics {
-    BgConfig *bgConfig;
-    PaletteData *plttData;
-    BattleFrontier *frontier;
-    G3DPipelineBuffers *g3dPipeline;
-    FrontierParticleSystem *particleSys;
-    UnkStruct_ov63_0222BE18 *unk_14;
-    UnkStruct_ov63_0222BCE8 *unk_18;
-    UnkStruct_ov63_0222D160 unk_1C;
-    UnkStruct_ov63_0222CD2C *unk_20;
-    UnkStruct_ov63_0222D1C0 *unk_24;
-    UnkStruct_ov63_0222D1C0 *unk_28;
-    UnkStruct_ov63_0222D848 *unk_2C;
-    UnkStruct_ov63_0222D77C *unk_30;
-    SpriteSystem *spriteSystem;
-    SpriteManager *spriteMan;
-    UnkStruct_ov104_0223D3B0_1 unk_3C;
-    ManagedSprite *unk_80[4];
-    void *unk_90;
-    SysTask *unk_94;
-    SysTask *unk_98;
-    SysTask *unk_9C;
-    SysTask *dummyExecuteOnVBlank;
-    UnkStruct_ov104_0223319C unk_A4;
-    UnkStruct_ov104_022331E8 unk_B0;
-    u16 unk_BC;
-    u16 unk_BE;
-    u8 unk_C0;
-    u8 sceneID;
-    u8 unk_C2;
-    u8 pad_C3[1];
-};
 void ov80_0223947C(FrontierGraphics *param0, const UnkStruct_ov104_0223C688 *param1);
 typedef struct BagCursor BagCursor;
 typedef struct JournalEntry JournalEntry;
-enum ObjectEventGfx ov80_0222A7EC(const TrainerInfo *playerInfo);
+enum ObjectEventGfx ov80_0222A7EC(const PlayerProfile *playerInfo);
 u32 FrontierScriptContext_ReadWord(FrontierScriptContext *ctx);
 FieldFrontierDTO *Frontier_GetLaunchArgs(BattleFrontier *frontier);
 FrontierGraphics *sub_0209680C(BattleFrontier *frontier);
-TrainerInfo *sub_02034818(int netId);
+PlayerProfile *sub_02034818(int netId);
 int sub_02037454(void);
 BOOL sub_02037474(void);
-TrainerInfo *Save_PlayerData_GetProfile(SaveData *saveData);
 #if defined(SDK_PORT) || defined(NONMATCHING)
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 #else
-void ov80_0222C7B0(u16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(u16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 #endif
 void ov80_022394D8(FrontierGraphics *param0, int param1);
 UnkStruct_ov63_0222BEC0 *ov80_02239510(FrontierGraphics *param0, const UnkStruct_ov104_0223D570 *param1, int param2);
@@ -1203,7 +1057,6 @@ typedef struct EasyChatSentence {
     u16 id;
     u16 words[2];
 } EasyChatSentence;
-typedef struct Party Party;
 typedef struct PokemonSpriteTemplate {
     u16 narcID;
     u16 character;
@@ -1255,7 +1108,6 @@ struct SpriteList {
     NNSG2dCellAnimBankData *defaultAnimBank;
     BOOL active;
 };
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface mainScreen;
@@ -1306,22 +1158,14 @@ enum PoketchAppID {
 typedef struct Poketch Poketch;
 typedef struct MapObjectManager MapObjectManager;
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-typedef struct Location {
-    enum MapHeaderID mapHeaderID;
-    int warpId;
-    int x;
-    int z;
-    int faceDirection;
-} Location;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
+    location->mapId = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
+    location->y = z;
+    location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct WiFiList WiFiList;
 typedef struct {
     int unk_00;
@@ -1429,8 +1273,8 @@ struct TradeRoom {
     u32 unk_154[3][2];
     int unk_16C;
     int unk_170;
-    StringTemplate *bgConfig;
-    MessageLoader *strTemplate;
+    MessageFormat *bgConfig;
+    MsgData *strTemplate;
     String *strTemplate2;
     String *unread_180;
     String *msgLoader;
@@ -1439,7 +1283,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -1495,7 +1339,7 @@ struct TradeRoom {
     int registrationTargetNetId;
     int friendToDeleteSlot;
     ListMenu *palPadStrTemplate;
-    struct MessageLoader *palPadMsgLoader;
+    struct MsgData *palPadMsgLoader;
     struct StringList *friendListChoices;
     struct ListMenu *friendListMenu;
     Window friendListWindow;
@@ -1558,7 +1402,7 @@ typedef void (*UnionRoomTask)(UnionRoomManager *);
 struct UnionRoomManager {
     FieldSystem *fieldSystem;
     SaveData *saveData;
-    TrainerInfo *trainerInfo;
+    PlayerProfile *trainerInfo;
     SysTask *sysTask;
     UnionRoomTask task;
     int timer;
@@ -1763,13 +1607,13 @@ BOOL FrtCmd_034(FrontierScriptContext *ctx) {
 
         if (v3.unk_00 == 0xEEEE) {
             FieldFrontierDTO *fieldData = Frontier_GetLaunchArgs(v0->frontier);
-            const TrainerInfo *trainerInfo = Save_PlayerData_GetProfile(fieldData->saveData);
+            const PlayerProfile *trainerInfo = Save_PlayerData_GetProfile(fieldData->saveData);
             v3.unk_00 = ov80_0222A7EC(trainerInfo);
 
             ov80_0223947C(v1, &v3);
         } else if (v3.unk_00 == 0xEEEF) {
             if (sub_02037474() == 1) {
-                const TrainerInfo *trainerInfo;
+                const PlayerProfile *trainerInfo;
                 int connectedCount = sub_02037454(), i;
 
                 for (i = 0; i < connectedCount; i++) {
@@ -1829,7 +1673,7 @@ BOOL FrtCmd_036(FrontierScriptContext *ctx) {
         v4.unk_02 = 0;
 
         if (v4.unk_00 == 0xEEEE) {
-            const TrainerInfo *trainerInfo;
+            const PlayerProfile *trainerInfo;
             FieldFrontierDTO *fieldData;
 
             fieldData = Frontier_GetLaunchArgs(v0->frontier);
@@ -1838,7 +1682,7 @@ BOOL FrtCmd_036(FrontierScriptContext *ctx) {
             v5 = (32 - 1);
         } else if (v4.unk_00 == 0xEEEF) {
             int netID = (*(ctx->scriptPtr++));
-            const TrainerInfo *trainerInfo = sub_02034818(netID);
+            const PlayerProfile *trainerInfo = sub_02034818(netID);
             v4.unk_00 = ov80_0222A7EC(trainerInfo);
         } else {
             (void)0;

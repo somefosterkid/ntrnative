@@ -1,8 +1,29 @@
 #include "global.h"
 
 #include "overlay_80_0222AEF8.h"
+#include "overlay_80_battle_factory.h"
 #include "unk_02035900.h"
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov80_0222B24C(s32 arg0, s32 arg1, u16 *arg2, void *arg3) {
+    BattleFactory *factory = arg3;
+    s32 i;
+
+    factory->msgsReceived++;
+    if ((arg0 != sub_0203769C()) && (sub_0203769C() != 0)) {
+        for (i = 0; i < 6; i++) {
+            factory->initialRentalSetIDs[i] = arg2[i];
+        }
+        for (i = 0; i < 6; i++) {
+            factory->initialRentalIVs[i] = arg2[6 + i];
+        }
+        for (i = 0; i < 6; i++) {
+            factory->initialRentalPersonalities[i] = arg2[12 + i];
+            factory->initialRentalPersonalities[i] |= arg2[18 + i] << 0x10;
+        }
+    }
+}
+#else
 void ov80_0222B24C(s32 arg0, s32 arg1, u16 *arg2, void *arg3) {
     s32 v4;
     s32 v5;
@@ -51,3 +72,4 @@ void ov80_0222B24C(s32 arg0, s32 arg1, u16 *arg2, void *arg3) {
         } while (v4 < 6);
     }
 }
+#endif

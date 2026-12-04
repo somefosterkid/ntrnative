@@ -1,4 +1,7 @@
 #include "global.h"
+#include "sprite.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "constants/heap.h"
 
@@ -15,69 +18,15 @@
 #include "gf_gfx_planes.h"
 
 struct G3DPipelineBuffers;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 struct WiFiPlazaNewsCountdown;
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
-typedef struct SpriteList SpriteList;
-typedef struct Sprite Sprite;
-struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-};
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-BOOL SpriteList_Delete(SpriteList *collection);
-typedef struct SpriteResource SpriteResource;
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-void Destroy2DGfxResObjMan(SpriteResourceCollection *spriteResources);
-typedef struct G2dRenderer {
-    NNSG2dRendererInstance renderer;
-    NNSG2dRenderSurface mainScreen;
-    NNSG2dRenderSurface subScreen;
-} G2dRenderer;
 typedef struct {
     BgConfig *unk_00;
     SpriteList *unk_04;
     G2dRenderer unk_08;
-    SpriteResourceCollection *unk_194[4];
+    GF_2DGfxResMan *unk_194[4];
     G3DPipelineBuffers *unk_1A4;
     NARC *unk_1A8;
 } UnkStruct_ov69_0225D35C;
@@ -103,7 +52,7 @@ typedef struct WiFiPlazaNewsGraphics {
     BgConfig *bgConfig;
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *spriteResources[4];
+    GF_2DGfxResMan *spriteResources[4];
     NARC *narc;
 } WiFiPlazaNewsGraphics;
 typedef struct ChooseStarterRotation {

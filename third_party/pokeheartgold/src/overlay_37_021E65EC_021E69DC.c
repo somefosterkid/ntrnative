@@ -22,7 +22,7 @@ void sub_02038C1C(s8 maxNumConnection);
 void sub_02038C1C(int maxNumConnection);
 #endif
 
-BOOL sub_02037030(int cmd, const void *data, int size);
+BOOL sub_02037030(int cmd, void *data, int size);
 
 int sub_02037454(void);
 

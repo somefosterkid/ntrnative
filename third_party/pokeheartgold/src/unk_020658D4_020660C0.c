@@ -3,9 +3,7 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -606,25 +604,25 @@ enum MapHeaderID {
     MAP_HEADER_DYNAMIC = 4095,
 };
 
-BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, MapObject **mapObj, int *startIdx, u32 status);
+BOOL MapObjectManager_GetNextObjectWithFlagFromIndex(const MapObjectManager *mapObjMan, LocalMapObject **mapObj, int *startIdx, u32 status);
 
-enum MapHeaderID MapObject_GetMapID(const MapObject *mapObj);
+enum MapHeaderID MapObject_GetMapID(const LocalMapObject *mapObj);
 
-u32 MapObject_GetType(const MapObject *mapObj);
+u32 MapObject_GetType(const LocalMapObject *mapObj);
 
-const MapObjectManager *MapObject_GetManager(const MapObject *mapObj);
+const MapObjectManager *MapObject_GetManager(const LocalMapObject *mapObj);
 
-int sub_02064518(MapObject *mapObj);
+int sub_02064518(LocalMapObject *mapObj);
 
-MapObject *sub_020660C0(MapObject *mapObj);
+LocalMapObject *sub_020660C0(LocalMapObject *mapObj);
 
-MapObject *sub_020660C0(MapObject *mapObj) {
+LocalMapObject *sub_020660C0(LocalMapObject *mapObj) {
     int v0 = 0;
     int v1 = MapObject_GetType(mapObj);
     enum MapHeaderID mapHeaderID = MapObject_GetMapID(mapObj);
     u32 v3 = sub_02064518(mapObj);
     const MapObjectManager *mapObjMan = MapObject_GetManager(mapObj);
-    MapObject *v5;
+    LocalMapObject *v5;
 
     switch (v1) {
     case 0x1:
@@ -647,15 +645,15 @@ MapObject *sub_020660C0(MapObject *mapObj) {
     return 0L;
 }
 
-void sub_020661CC(MapObject *mapObj, UnkStruct_02069F48 *param1, MapObject *param2);
+void sub_020661CC(LocalMapObject *mapObj, UnkStruct_02069F48 *param1, LocalMapObject *param2);
 
-int sub_02066150(MapObject *mapObj, UnkStruct_02069F48 *param1);
+int sub_02066150(LocalMapObject *mapObj, UnkStruct_02069F48 *param1);
 
-int sub_02066150(MapObject *mapObj, UnkStruct_02069F48 *param1) {
+int sub_02066150(LocalMapObject *mapObj, UnkStruct_02069F48 *param1) {
     int v0;
     enum MapHeaderID v1;
     u32 v2;
-    MapObject *v3;
+    LocalMapObject *v3;
     const MapObjectManager *mapObjMan = MapObject_GetManager(mapObj);
 
     v0 = 0;

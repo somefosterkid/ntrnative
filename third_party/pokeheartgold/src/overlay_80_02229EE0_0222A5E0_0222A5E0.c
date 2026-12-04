@@ -1,15 +1,8 @@
 #include "global.h"
+#include "frontier_pokemon.h"
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
-
-typedef struct FrontierPokemonBase {
-    u16 species;
-    u16 moves[4];
-    u8 evFlags;
-    u8 nature;
-    u16 item;
-    u16 form;
-} FrontierPokemonBase;
+#include "frontier_pokemon.h"
 
 typedef struct FrontierTrainerBase {
     u16 trainerType;

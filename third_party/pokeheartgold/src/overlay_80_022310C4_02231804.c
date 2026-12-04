@@ -4,6 +4,7 @@
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "overlay_80_0222AEF8.h"
 
 struct BattleHall;
 struct BattleHallSave;
@@ -50,7 +51,7 @@ struct BattleHall {
 };
 void ov80_0223157C(BattleHall *battleHall, u8 saveType);
 BOOL ov80_0222AF10(BattleHall *battleHall);
-BOOL ov80_0222AF54(BattleHall *battleHall);
+
 BOOL ov80_0222AFB8(BattleHall *battleHall);
 BOOL ov80_0222B024(BattleHall *battleHall, u8 param1);
 BOOL ov80_0222B070(BattleHall *battleHall);

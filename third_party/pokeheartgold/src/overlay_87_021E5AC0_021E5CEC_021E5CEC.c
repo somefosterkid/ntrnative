@@ -20,8 +20,6 @@ struct BgConfig;
 
 struct MessagePrinter;
 
-struct G2dRenderer;
-
 struct MsgData;
 
 struct NARC;
@@ -39,14 +37,6 @@ struct ScratchOffCardApp;
 struct ScratchOffCardsAppSprite;
 
 struct ScratchOffCardsAppSpriteManager;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 

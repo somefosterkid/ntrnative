@@ -25,7 +25,6 @@
 
 void ov01_021FCB90(FishingTask *, u32);
 
-struct MapObject;
 struct MsgData;
 struct MessageFormat;
 enum EncounterFishingRodType {
@@ -631,7 +630,6 @@ enum MapHeaderID {
     MAP_HEADER_INVALID,
     MAP_HEADER_DYNAMIC = 4095,
 };
-typedef struct MapObject MapObject;
 enum FishingActions {
     FUNC_FishingTask_Start,
     FUNC_FishingTask_PreparePlayerAvatar,
@@ -652,8 +650,8 @@ enum FishingActions {
     FUNC_FishingTask_DelayBeforeFishFishing,
     FUNC_FishingTask_FinishFishing
 };
-extern BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *);
-BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject);
+extern BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, LocalMapObject *);
+BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject);
 
 s32 ov01_021FCAE8(void);
 
@@ -686,7 +684,7 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 
-BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)
+BOOL ov01_021FC9DC(FishingTask *fishingTask, PlayerAvatar *playerAvatar, LocalMapObject *playerMapObject)
 {
     fishingTask->counter = 30 * 4;
     fishingTask->fishingTask = FUNC_FishingTask_WaitForNoFish;

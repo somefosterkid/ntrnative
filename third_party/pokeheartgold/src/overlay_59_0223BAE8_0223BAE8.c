@@ -9,7 +9,7 @@
 
 u8 sub_02032024(SaveApricornBox *arg0);
 
-s32 ov58_022379C0(void *, Party *, s32);
+s32 ov58_022379C0(ApricornJuice *, Party *, s32);
 
 extern s32 ov59_0223C99C[];
 

@@ -13,6 +13,7 @@
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "gf_gfx_loader.h"
 
 struct G3DPipelineBuffers;
 
@@ -38,7 +39,7 @@ ManagedSprite *SpriteSystem_NewSprite(SpriteSystem *spriteSys, SpriteManager *sp
 
 void ManagedSprite_TickTwoFrames(ManagedSprite *managedSprite);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 void Heap_Free(void *ptr);
 

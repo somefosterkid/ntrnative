@@ -59,8 +59,9 @@ int vc_p14_facing(const VC_Vertex *a, const VC_Vertex *b, const VC_Vertex *c) {
 /* ---- clipping ---- */
 
 /* the distance of a vertex inside plane p (>= 0 = inside): planes 0/1 x >= -w / x <= w, 2/3 y, 4/5 z */
-static s64 plane_dist(const VC_Vertex *v, int p) {
+static s64 plane_dist(const VC_Vertex *v, int p, int wt) {
   s64 c = v->clip[p >> 1], w = v->clip[3];
+  if (wt != 256 && p < 2) return (p & 1) ? w * (wt + 2) - c * 256 : w * wt + c * 256; /* widescreen's x planes, times 256 (the right one 1 pixel out: the DS's fill rule leaves a polygon's last column of a clipped edge unfilled: a dark column at the picture's edge) */
   return (p & 1) ? w - c : w + c;
 }
 
@@ -69,7 +70,7 @@ static s32 lerp32(s32 a, s32 b, s64 num, s64 den) {
 }
 
 /* the point where edge a->b meets plane p; da, db the distances of its ends (of different sign) */
-static void intersect(const VC_Vertex *a, const VC_Vertex *b, s64 da, s64 db, int plane, VC_Vertex *o) {
+static void intersect(const VC_Vertex *a, const VC_Vertex *b, s64 da, s64 db, int plane, VC_Vertex *o, int wt) {
   s64 num = da, den = da - db;
   memset(o, 0, sizeof *o);
   for (int i = 0; i < 4; i++) o->clip[i] = lerp32(a->clip[i], b->clip[i], num, den);
@@ -77,7 +78,14 @@ static void intersect(const VC_Vertex *a, const VC_Vertex *b, s64 da, s64 db, in
   for (int i = 0; i < 2; i++) o->tex[i] = (s16)lerp32(a->tex[i], b->tex[i], num, den);
   /* the new vertex lies exactly on its plane (the per-coordinate roundings above would leave it a unit off,
    * and a polygon clipped to the screen edge would then stop one dot short) */
-  o->clip[plane >> 1] = (plane & 1) ? o->clip[3] : -o->clip[3];
+  if (wt != 256 && plane < 2) {
+    /* rounded up (w > 0): the vertex lands at or past the plane's pixel (wt / 2 + 128 - E), never one short of it by truncation:
+     * a clipped edge at sx = 339 of 340 left the last column unfilled in rows the polygon's vertical edge ran through */
+    s32 e = (s32)(((s64)o->clip[3] * wt + 255) / 256);
+    o->clip[0] = (plane & 1) ? e : -e;
+  } else {
+    o->clip[plane >> 1] = (plane & 1) ? o->clip[3] : -o->clip[3];
+  }
   o->clipped = 1;
 }
 
@@ -90,19 +98,21 @@ enum { CLIP_MAX = 16 };
  * right/top/far, k = x, y, z. */
 static const int clip_order[6] = {4, 5, 0, 1, 2, 3};
 
-int vc_p14_clip(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out) {
+int vc_p14_clip(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out) { return vc_p14_clip_wide(in, n, far_ok, out, 256); }
+
+int vc_p14_clip_wide(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out, int wt) {
   VC_Vertex a[CLIP_MAX], b[CLIP_MAX];
   if (n > 10) n = 10;
   /* GBATEK 43 bit 12: a polygon that crosses the far plane is hidden unless the bit is set */
   if (!far_ok)
     for (int i = 0; i < n; i++)
-      if (plane_dist(&in[i], 5) < 0) return 0;
+      if (plane_dist(&in[i], 5, wt) < 0) return 0;
   const VC_Vertex *src = in;
   VC_Vertex *dst = a;
   for (int oi = 0; oi < 6; oi++) {
     int p = clip_order[oi];
     int outside = 0; /* every vertex inside the plane: its pass would give them back as they are */
-    for (int i = 0; i < n && !outside; i++) outside = plane_dist(&src[i], p) < 0;
+    for (int i = 0; i < n && !outside; i++) outside = plane_dist(&src[i], p, wt) < 0;
     if (!outside) {
       if (n < 3) return 0;
       continue;
@@ -110,12 +120,12 @@ int vc_p14_clip(const VC_Vertex *in, int n, int far_ok, VC_Vertex *out) {
     int m = 0;
     for (int i = 0, j = n - 1; i < n; j = i++) {
       const VC_Vertex *cur = &src[i], *prev = &src[j];
-      s64 dc = plane_dist(cur, p), dp = plane_dist(prev, p);
+      s64 dc = plane_dist(cur, p, wt), dp = plane_dist(prev, p, wt);
       if (dc >= 0) {
-        if (dp < 0 && m < CLIP_MAX) intersect(prev, cur, dp, dc, p, &dst[m++]);
+        if (dp < 0 && m < CLIP_MAX) intersect(prev, cur, dp, dc, p, &dst[m++], wt);
         if (m < CLIP_MAX) dst[m++] = *cur;
       } else if (dp >= 0 && m < CLIP_MAX) {
-        intersect(prev, cur, dp, dc, p, &dst[m++]);
+        intersect(prev, cur, dp, dc, p, &dst[m++], wt);
       }
     }
     n = m;
@@ -171,7 +181,7 @@ static void emit_polygon(VCoreState *s, VC_P14Pend *pv[4], int n) {
   u32 vpkey = (u32)st->vp_x1 | (u32)st->vp_y1 << 8 | (u32)st->vp_x2 << 16 | (u32)st->vp_y2 << 24;
   if (need_clip) {
     for (int i = 0; i < n; i++) cv[i] = pv[i]->v;
-    cnt = vc_p14_clip(cv, n, (st->attr >> 12) & 1, ov);
+    cnt = vc_p14_clip_wide(cv, n, (st->attr >> 12) & 1, ov, 256 + 2 * (s->p21.wide > 0 ? s->p21.wide : s->p21.clip_e));
     if (cnt < 3) return;
     for (int i = 0; i < cnt; i++) vc_p14_viewport(&ov[i], st->vp_x1, st->vp_y1, st->vp_x2, st->vp_y2);
   } else {

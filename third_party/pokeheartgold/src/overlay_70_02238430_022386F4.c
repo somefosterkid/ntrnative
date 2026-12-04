@@ -15,9 +15,9 @@ s32 ov70_0223887C(void *);
 
 s32 ov70_02238E98(void *);
 
-s32 ov70_022386F4(OverlayManager *man, s32 *state);
+BOOL ov70_022386F4(OverlayManager *man, s32 *state);
 
-s32 ov70_022386F4(OverlayManager *man, s32 *state) {
+BOOL ov70_022386F4(OverlayManager *man, s32 *state) {
     void *v0;
 
     v0 = OverlayManager_GetData(man);

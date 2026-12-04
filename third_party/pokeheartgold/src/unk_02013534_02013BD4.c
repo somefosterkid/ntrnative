@@ -6,6 +6,7 @@
 #include "error_handling.h"
 #include "sprite.h"
 #include "obj_char_transfer.h"
+#include "unk_struct_02013034.h"
 
 typedef struct {
     int unk_00;
@@ -19,14 +20,6 @@ typedef struct {
     UnkStruct_02012DE4 unk_10;
     u8 unk_20;
 } UnkStruct_02012D34;
-
-typedef struct UnkStruct_02013034_t {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    struct UnkStruct_02013034_t *unk_0C;
-    struct UnkStruct_02013034_t *unk_10;
-} UnkStruct_02013034;
 
 int sub_02013AF8(int param0, int param1);
 

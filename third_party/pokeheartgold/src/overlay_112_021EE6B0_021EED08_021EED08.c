@@ -28,7 +28,7 @@ int ov112_021EED08(Ov112PokewalkerApp *work) {
             ov112_021E9290(work->unk_1E430, work->unk_1D7AC, work->unk_1D79C, 0);
             ov112_021ED0C8(work);
             ov112_021EAA10(work);
-            work->unk_1F2C0[2] = 0;
+            work->unk_1F2C0.unk_2 = 0;
             PlayFanfare(0x4A2);
         } else {
             ov112_021EAA10(work);

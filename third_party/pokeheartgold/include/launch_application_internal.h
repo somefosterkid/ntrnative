@@ -52,7 +52,7 @@ typedef struct UnkStruct_0203E878 {
 
 typedef struct UnkStruct_0203F0D0 {
     Pokemon *mon;
-    SaveFashionDataSub *unk4;
+    DressUpPhoto *unk4;
     FashionCase *fashionCase;
     Options *options;
     GameStats *gameStats;

@@ -15,6 +15,10 @@
 #include "overlay_manager.h"
 #include "unk_02013534.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "render_window.h"
+#include "overlay_80_frontier_brain_encounter.h"
+
+s32 ov89_0225C91C(const void *arg0);
 
 struct OverlayManager;
 
@@ -243,7 +247,6 @@ int ov89_0225C84C(UnkStruct_ov113_02260818 *param0, int param1);
 
 void ov89_0225C8DC(UnkStruct_ov113_0225DBCC *param0);
 
-BOOL ov89_0225C91C(const UnkStruct_ov113_02260818 *param0);
 
 typedef struct {
     UnkStruct_ov113_02260818 unk_00;
@@ -251,7 +254,7 @@ typedef struct {
 
 typedef struct G3DPipelineBuffers G3DPipelineBuffers;
 
-void DrawFrameAndWindow2(Window *window, s32 skipTransfer, u16 tile, u8 palette);
+
 
 void ClearFrameAndWindow2(Window *window, u8 skipTransfer);
 
@@ -264,8 +267,6 @@ BOOL IsPaletteFadeFinished(void);
 void sub_0200FB70(void);
 
 BOOL PlaySE(u16 seqID);
-
-typedef u32 TextColor;
 
 u8 TextPrinterCheckActive(u8 printerID);
 

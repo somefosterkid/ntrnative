@@ -32,7 +32,7 @@ void ov83_02247844(void *arg0);
 
 u8 ov80_02237B58(u8, s32);
 
-s32 ov83_02244DA0(void *, s32 *, s32 *, u8);
+s32 ov83_02244DA0(BattleCastleOpponentApp *, s32 *, s32 *, u8);
 
 s32 ov83_02244DF4(void *, void *, s32 *, void *, s32 *);
 

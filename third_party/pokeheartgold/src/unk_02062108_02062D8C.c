@@ -1,10 +1,11 @@
 #include "global.h"
 
-s32 sub_02062D54(void *, s32);
+typedef struct LocalMapObject LocalMapObject;
 
-s32 MapObjectMovementCmd060_Step0(void *arg0);
+s32 sub_02062D54(LocalMapObject *, s32);
 
-struct MapObject;
+s32 MapObjectMovementCmd060_Step0(LocalMapObject *arg0);
+
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -164,81 +165,80 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-void sub_0205F328(MapObject *mapObj, u32 param1);
-void *sub_0205F3C0(MapObject *mapObj, int size);
-void MapObject_IncrementMovementStep(MapObject *mapObj);
-extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(MapObject *);
+void sub_0205F328(LocalMapObject *mapObj, u32 param1);
+void *sub_0205F3C0(LocalMapObject *mapObj, int size);
+void MapObject_IncrementMovementStep(LocalMapObject *mapObj);
+extern int (*const *const gMovementCmdTable[MAX_MOVEMENT_ACTION])(LocalMapObject *);
 typedef struct WarpMovementData {
     fx32 y;
     fx32 dy;
 } WarpMovementData;
-BOOL MapObjectMovementCmd067_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd068_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd071_Step0(MapObject *mapObj);
-void *sub_0205F3E4(MapObject *mapObj);
-void MapObject_SetFacingVector(MapObject *mapObj, const VecFx32 *vec);
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
-void MapObject_ClearFlagsBits(MapObject *mapObj, u32 flag);
-BOOL MapObjectMovementCmd067_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd067_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd068_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd068_Step1(MapObject *mapObj);
-BOOL MapObjectMovementCmd069_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd070_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd071_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd072_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd073_Step0(MapObject *mapObj);
-BOOL MapObjectMovementCmd074_Step0(MapObject *mapObj);
+BOOL MapObjectMovementCmd067_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd068_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd071_Step0(LocalMapObject *mapObj);
+void *sub_0205F3E4(LocalMapObject *mapObj);
+void MapObject_SetFacingVector(LocalMapObject *mapObj, const VecFx32 *vec);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
+void MapObject_ClearFlagsBits(LocalMapObject *mapObj, u32 flag);
+BOOL MapObjectMovementCmd067_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd067_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd068_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd068_Step1(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd069_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd070_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd071_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd072_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd073_Step0(LocalMapObject *mapObj);
+BOOL MapObjectMovementCmd074_Step0(LocalMapObject *mapObj);
 
-s32 MapObjectMovementCmd060_Step0(void *arg0) {
+s32 MapObjectMovementCmd060_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 1);
     return 1;
 }
 
-s32 MapObjectMovementCmd061_Step0(void *arg0);
+s32 MapObjectMovementCmd061_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd061_Step0(void *arg0) {
+s32 MapObjectMovementCmd061_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 2);
     return 1;
 }
 
-s32 MapObjectMovementCmd062_Step0(void *arg0);
+s32 MapObjectMovementCmd062_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd062_Step0(void *arg0) {
+s32 MapObjectMovementCmd062_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 4);
     return 1;
 }
 
-s32 MapObjectMovementCmd063_Step0(void *arg0);
+s32 MapObjectMovementCmd063_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd063_Step0(void *arg0) {
+s32 MapObjectMovementCmd063_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 8);
     return 1;
 }
 
-s32 MapObjectMovementCmd064_Step0(void *arg0);
+s32 MapObjectMovementCmd064_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd064_Step0(void *arg0) {
+s32 MapObjectMovementCmd064_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 0xF);
     return 1;
 }
 
-s32 MapObjectMovementCmd065_Step0(void *arg0);
+s32 MapObjectMovementCmd065_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd065_Step0(void *arg0) {
+s32 MapObjectMovementCmd065_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 0x10);
     return 1;
 }
 
-s32 MapObjectMovementCmd066_Step0(void *arg0);
+s32 MapObjectMovementCmd066_Step0(LocalMapObject *arg0);
 
-s32 MapObjectMovementCmd066_Step0(void *arg0) {
+s32 MapObjectMovementCmd066_Step0(LocalMapObject *arg0) {
     sub_02062D54(arg0, 0x20);
     return 1;
 }
 
-BOOL MapObjectMovementCmd067_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd067_Step0(LocalMapObject *mapObj) {
     WarpMovementData *data = sub_0205F3C0(mapObj, sizeof(WarpMovementData));
     data->dy = ((fx32)(((16) > 0) ? ((16) * (1 << 12) + 0.5f) : ((16) * (1 << 12) - 0.5f)));
 
@@ -248,7 +248,7 @@ BOOL MapObjectMovementCmd067_Step0(MapObject *mapObj) {
     return 1;
 }
 
-BOOL MapObjectMovementCmd067_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd067_Step1(LocalMapObject *mapObj) {
     WarpMovementData *data = sub_0205F3E4(mapObj);
     data->y += data->dy;
 
@@ -265,7 +265,7 @@ BOOL MapObjectMovementCmd067_Step1(MapObject *mapObj) {
     return 1;
 }
 
-BOOL MapObjectMovementCmd068_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd068_Step0(LocalMapObject *mapObj) {
     WarpMovementData *data = sub_0205F3C0(mapObj, sizeof(WarpMovementData));
 
     data->y = ((fx32)(((8) > 0) ? ((8) * (1 << 12) + 0.5f) : ((8) * (1 << 12) - 0.5f))) * 40;
@@ -277,7 +277,7 @@ BOOL MapObjectMovementCmd068_Step0(MapObject *mapObj) {
     return 1;
 }
 
-BOOL MapObjectMovementCmd068_Step1(MapObject *mapObj) {
+BOOL MapObjectMovementCmd068_Step1(LocalMapObject *mapObj) {
     WarpMovementData *data = sub_0205F3E4(mapObj);
     data->y += data->dy;
 
@@ -298,42 +298,42 @@ BOOL MapObjectMovementCmd068_Step1(MapObject *mapObj) {
     return 1;
 }
 
-BOOL MapObjectMovementCmd069_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd069_Step0(LocalMapObject *mapObj) {
     MapObject_SetFlagsBits(mapObj, (1 << 9));
     MapObject_IncrementMovementStep(mapObj);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd070_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd070_Step0(LocalMapObject *mapObj) {
     MapObject_ClearFlagsBits(mapObj, (1 << 9));
     MapObject_IncrementMovementStep(mapObj);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd071_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd071_Step0(LocalMapObject *mapObj) {
     MapObject_SetFlagsBits(mapObj, (1 << 7));
     MapObject_IncrementMovementStep(mapObj);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd072_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd072_Step0(LocalMapObject *mapObj) {
     MapObject_ClearFlagsBits(mapObj, (1 << 7));
     MapObject_IncrementMovementStep(mapObj);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd073_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd073_Step0(LocalMapObject *mapObj) {
     MapObject_SetFlagsBits(mapObj, (1 << 8));
     MapObject_IncrementMovementStep(mapObj);
 
     return 1;
 }
 
-BOOL MapObjectMovementCmd074_Step0(MapObject *mapObj) {
+BOOL MapObjectMovementCmd074_Step0(LocalMapObject *mapObj) {
     MapObject_ClearFlagsBits(mapObj, (1 << 8));
     MapObject_IncrementMovementStep(mapObj);
 

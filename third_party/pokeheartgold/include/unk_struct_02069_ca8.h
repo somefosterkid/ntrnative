@@ -8,11 +8,12 @@
 typedef struct UnkStruct_02069CA8 {
     u8 unk_00;
     u8 unk_01;
-    s16 unk_02;
+    u8 unk_02;
+    u8 unk_03;
     s16 unk_04;
-    u16 unk_06;
-    u16 unk_8;
-    u8 pad_A[0x2];
+    s16 unk_06;
+    u16 unk_08;
+    u16 unk_0A;
 } UnkStruct_02069CA8;
 
 // sizeof(UnkStruct_02069CA8) == 0xc

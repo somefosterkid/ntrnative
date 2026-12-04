@@ -103,7 +103,7 @@ void ov96_02211B94(PokeathlonCourseData *arg0) {
     s32 temp_r1_5;
     s8 temp_r0_5;
     u8 *temp_r0_2;
-    u8 *temp_r0_4;
+    PokeathlonTouchRecord *temp_r0_4;
     u8 *var_r3;
     u8 *var_r5;
     u8 temp_r0_8;
@@ -137,7 +137,7 @@ void ov96_02211B94(PokeathlonCourseData *arg0) {
     sp8 = temp_r0->unk_5C[0];
 loop_9:
     temp_r0_4 = ov96_021E8A20(spC);
-    if (*(s32 *)temp_r0_4 != 0) {
+    if (temp_r0_4->touching != 0) {
         temp_r1_3 = temp_r0->unk_704[var_r6].unk_0;
         if ((temp_r1_3 != 0) && (temp_r0->unk_704[var_r6].unk_4 != 0)) {
             temp_r0->unk_704[var_r6].unk_0 = 0;
@@ -150,7 +150,7 @@ loop_9:
         temp_r0->unk_704[var_r6].unk_4 = 0;
     }
     if (temp_r0->unk_704[var_r6].unk_0 != 0) {
-        temp_r0_5 = ov96_02213364(temp_r0, (u8)var_r6, *(u8 *)((u8 *)temp_r0_4 + 4), *(u8 *)((u8 *)temp_r0_4 + 5));
+        temp_r0_5 = ov96_02213364(temp_r0, (u8)var_r6, (u8)temp_r0_4->touchX, (u8)temp_r0_4->touchY);
         if (temp_r0_5 != 0xC) {
             temp_r1_4 = &sp8[temp_r0_5 % 3];
             temp_r0_6 = temp_r1_4->unk_78;
@@ -164,7 +164,7 @@ loop_9:
             if ((u32)temp_r0->unk_742 < 0x14U) {
                 temp_r0->unk_742 += 1;
             }
-            ov96_02213354(*(u8 *)((u8 *)temp_r0_4 + 4), *(u8 *)((u8 *)temp_r0_4 + 5), &sp8[(u8)((s32)temp_r0->unk_734[var_r6] % 3)].unk_24);
+            ov96_02213354((u8)temp_r0_4->touchX, (u8)temp_r0_4->touchY, &sp8[(u8)((s32)temp_r0->unk_734[var_r6] % 3)].unk_24);
         }
     } else {
         temp_r0_8 = temp_r0->unk_734[var_r6];

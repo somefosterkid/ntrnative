@@ -16,13 +16,6 @@
 #include "unk_02031B0C.h"
 #include "yes_no_prompt.h"
 
-// a juice taste rank entry as written by sub_02031DA0 (2 bytes)
-typedef struct Ov59JuiceRank {
-    u16 lo : 4;
-    u16 hi : 4;
-    u16 value : 8;
-} Ov59JuiceRank;
-
 // the 0x29c object of ov59_02237D40 / ov59_02237DA8 (Apricorn Kurt selection screen)
 typedef struct Ov59ApricornApp {
     enum HeapID heapId;                 // 0x00
@@ -38,10 +31,7 @@ typedef struct Ov59ApricornApp {
     u8 apricornCounts[7];               // 0x1A
     u8 unk_21;
     ApricornJuice juice;                // 0x22
-    Ov59JuiceRank ranks[3];             // 0x2A
-    u8 unk_30[6];
-    u8 rankCount;                       // 0x36
-    u8 unk_37;
+    ApricornJuiceRanks ranks;           // 0x2A
     s32 unk_38;
     u16 state;                          // 0x3C
     u16 subState;                       // 0x3E

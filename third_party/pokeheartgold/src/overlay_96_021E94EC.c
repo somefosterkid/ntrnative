@@ -31,8 +31,6 @@ struct SoftwareSprite;
 struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
-struct SpriteList;
-struct SpriteResourceCollection;
 typedef struct Menu Menu;
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -841,11 +839,21 @@ void *ov96_021E94EC(s32 *arg0, u32 arg1) {
 #endif
 }
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021E9510(void *arg0) {
+    Ov96TextList *list = arg0;
+
+    ov96_021E9394(list);
+    list->capacity = 4;
+    list->unk_04 = 0;
+}
+#else
 void ov96_021E9510(void *arg0) {
     ov96_021E9394(arg0);
     *(s32 *)arg0 = 4;
     *(s32 *)((u8 *)arg0 + 4) = 0;
 }
+#endif
 
 s32 ov96_021E9524(const Ov96TextList *list) {
     return list->capacity;
@@ -921,6 +929,24 @@ s32 ov96_021E9528(const Ov96TextList *list) {
     return list->unk_04;
 }
 
+#if defined(SDK_PORT) || defined(NONMATCHING)
+void ov96_021E952C(void *arg0) {
+    Ov96TextList *list = arg0;
+    s32 i;
+
+    if (list->unk_0C[1] != 0) {
+        GF_AssertFail();
+    }
+    if (list->unk_0C[1] == 0) {
+        for (i = 0; i < list->capacity; i++) {
+            Ov96TextEntry *e = list->sorted[i];
+
+            list->unk_0C[2 + e->unk_00] += e->score;
+        }
+        list->unk_0C[1] = 1;
+    }
+}
+#else
 void ov96_021E952C(void *arg0) {
     s32 v9;
     s32 v10;
@@ -953,3 +979,4 @@ void ov96_021E952C(void *arg0) {
         *(s32 *)((u8 *)arg0 + 0x10) = 1;
     }
 }
+#endif

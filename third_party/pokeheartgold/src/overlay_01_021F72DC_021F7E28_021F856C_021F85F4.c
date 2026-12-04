@@ -4,9 +4,7 @@
 #include "billboard_gfx_sequence.h"
 #include "overlay_01_021F944C.h"
 
-struct MapObject;
 
-typedef struct MapObject MapObject;
 
 void sub_02023EE0(Billboard *billboard, int animNum);
 
@@ -20,9 +18,9 @@ fx32 sub_02023F70(const Billboard *billboard);
 
 extern const int ov01_022089F8[4];
 
-void ov01_021F85F4(MapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, int param3);
+void ov01_021F85F4(LocalMapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, int param3);
 
-void ov01_021F85F4(MapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, int param3) {
+void ov01_021F85F4(LocalMapObject *mapObj, Billboard *param1, MapObjectBillboardWorkE *param2, int param3) {
     fx32 v0;
 
     if ((param3 != param2->unk_00) || (param2->unk_02 != 0x2)) {

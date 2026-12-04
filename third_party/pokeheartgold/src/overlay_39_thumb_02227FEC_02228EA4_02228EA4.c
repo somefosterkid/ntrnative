@@ -37,7 +37,6 @@
 #include "unk_0205C22C.h"
 #include "field/terrain_collision_manager.h"
 
-
 struct OverlayManager;
 
 struct AreaDataManager;
@@ -53,8 +52,6 @@ struct SOUND_CHATOT;
 struct FieldEffectManager;
 
 struct FieldProcessManager;
-
-
 
 struct FieldTask;
 
@@ -87,8 +84,6 @@ struct PokedexMemory;
 struct RadarChain;
 
 struct Signpost;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -797,8 +792,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -877,9 +870,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 

@@ -378,6 +378,32 @@ def compile_template(build):
     sys.exit('hg_assets: no HeartGold file in %s/compile_commands.json (build the HG port first)' % build)
 
 
+class unconst_headers:
+    """hg_root's headers with `const` dropped from the declarations of names, for a with block (restored after).
+
+    The build tree's headers are those of the vendor tree as it was before this run: just re-pinned, they still declare
+    `extern const T name[]`, and the blanked definition (const dropped) would not compile against them."""
+    def __init__(self, hg_root, names, headers):
+        self.hg_root, self.names, self.headers, self.saved = hg_root, names, headers, {}
+
+    def __enter__(self):
+        for h in self.headers:
+            p = os.path.join(self.hg_root, h)
+            if not os.path.isfile(p) or os.path.islink(p):
+                continue
+            old = open(p, 'rb').read()
+            new = old.decode('latin-1')
+            for n in self.names:
+                new = unconst_decls(new, n)
+            if new.encode('latin-1') != old:
+                self.saved[p] = old
+                open(p, 'wb').write(new.encode('latin-1'))
+
+    def __exit__(self, *_):
+        for p, old in self.saved.items():
+            open(p, 'wb').write(old)
+
+
 def compile_objects(text, path, tmpl, hg_root):
     """{symbol: (bytes, holds a pointer)} of a C text compiled as path (in hg_root, for its includes)."""
     args, cwd, orig = tmpl
@@ -669,16 +695,20 @@ def pass_files(files, paths, hg_root, build, roms, c_data, rows, asm_reg, tmpl):
             for a, b, s in sorted(edits, reverse=True):
                 moved = moved[:a] + s + moved[b:]
             text = moved.rstrip('\n') + '\n' + c_register(path, sorted(names), moved, lays)
-            for n in names:   # (the table's other declarations lose their const too: in the file and the headers)
+            hdrs = {}   # (the table's other declarations lose their const too: in the file and the headers)
+            for n in names:
                 text = unconst_decls(text, n)
                 for h in [h for h in files if h.endswith('.h') and h != path]:
                     if n.encode() in files[h]:
+                        hdrs.setdefault(h, files[h])
                         files[h] = unconst_decls(files[h].decode('latin-1'), n).encode('latin-1')
             try:   # (the blanked file must build: a header's extern of a table that lost its const would not)
                 if not via_patch:
-                    compile_objects(text, path, tmpl, hg_root)
+                    with unconst_headers(hg_root, names, hdrs):   # (the build's headers still hold the consts)
+                        compile_objects(text, path, tmpl, hg_root)
             except RuntimeError as e:
                 problems.append('blanked ' + str(e))
+                files.update(hdrs)   # (the file keeps its consts: so do the headers)
                 for g in rows:
                     rows[g] = [r for r in rows[g] if not r[0].startswith(path + ':')]
                 continue

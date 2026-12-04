@@ -18,6 +18,7 @@
 #include "sound.h"
 #include "filesystem_files_def.h"
 #include "gts_player_data.h"
+#include "gf_gfx_loader.h"
 
 struct AffineSpriteListTemplate;
 
@@ -57,7 +58,7 @@ void SetBothScreensModesAndDisable(const GraphicsModes *graphicsModes);
 
 BgConfig *BgConfig_Alloc(enum HeapID heapID);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 typedef struct G3DPipelineBuffers {
     enum HeapID heapID;

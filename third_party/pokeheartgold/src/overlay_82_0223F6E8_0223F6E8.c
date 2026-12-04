@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_02035900.h"
 #include "overlay_82_battle_hall_app.h"
 #include "pm_string.h"
 #include "save.h"
@@ -16,23 +17,15 @@
 #include "msgdata.h"
 #include "list_menu_items.h"
 #include "gf_gfx_planes.h"
+#include "list_menu_2d.h"
 
 struct BattleHallApp;
 
 struct BattleHallAppSprite;
 
-
-struct G2dRenderer;
-
 struct ListMenu2D;
 
 struct ListMenu2DTemplate;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct ListMenuItem;
 
@@ -42,20 +35,6 @@ typedef struct BattleHallAppSprite BattleHallAppSprite;
 
 BOOL ov80_0223792C(u8 challengeType);
 
-BOOL sub_02037030(int cmd, const void *data, int size);
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleHallAppState {
     STATE_FADE_IN = 0,

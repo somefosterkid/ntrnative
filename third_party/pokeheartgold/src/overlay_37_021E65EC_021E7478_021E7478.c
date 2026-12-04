@@ -6,6 +6,8 @@
 #include "gf_gfx_planes.h"
 #include "struct_defs/resdat_narc_structs.h"
 #include "font.h"
+#include "sprite.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct BgConfig;
 
@@ -69,7 +71,6 @@ typedef struct MessageBank {
     MessageBankEntry entries[];
 } MessageBank;
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
@@ -103,8 +104,6 @@ typedef struct YesNoButtonSprite {
 } YesNoButtonSprite;
 
 u16 sub_0203769C(void);
-
-typedef u32 TextColor;
 
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
 

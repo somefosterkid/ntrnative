@@ -49,7 +49,6 @@ struct JournalEntry;
 struct LandDataManager;
 struct MapHeaderData;
 struct MapLoadMode;
-struct MapObject;
 struct MapObjectManager;
 struct MapObjectsToPreload;
 struct MapPropManager;
@@ -59,8 +58,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -687,7 +684,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -749,7 +745,7 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-int sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
+BOOL sub_0206121C(FieldSystem *fieldSystem, VecFx32 *pos);
 typedef struct UnkStruct_ov5_021F2D20_t UnkStruct_ov5_021F2D20;
 typedef struct {
     int unk_00;
@@ -766,7 +762,6 @@ typedef struct {
     UnkStruct_021F3154 unk_10;
     Billboard *unk_24;
 } UnkStruct_021F31A8;
-typedef struct MapObject MapObject;
 BOOL sub_02023DA4(Billboard *billboard);
 typedef struct {
     FieldEffectManager *unk_00;
@@ -775,7 +770,7 @@ typedef struct {
     FieldSystem *fieldSystem;
     FieldEffectManager *unk_04;
     UnkStruct_ov5_021F32B0 *unk_08;
-    MapObject *unk_0C;
+    LocalMapObject *unk_0C;
 } UnkStruct_ov5_021F331C;
 typedef struct {
     int unk_00;

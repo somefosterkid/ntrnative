@@ -102,7 +102,7 @@ void ov96_02201CB0(BgConfig *bgConfig);
 void ov96_02201E10(Ov96_02203468Work *work, s32 arg1);
 void ov96_02201E70(Ov96SpriteMgr *mgr);
 void ov96_02201EF0(Ov96_02203468Work *work, void *mgr, s32 arg2);
-void ov96_02202738(Ov96_02203468Work *work, void *pkt);
+void ov96_02202738(Ov96_02203468Work *work, Ov96Packet *pkt);
 void ov96_02203310(Ov96_02203468Work *work);
 void ov96_0220382C(Ov96_02203468Work *work, PokeathlonCourseData *course);
 void ov96_021E92B0(ObjCharTransferTemplate *template, s32 arg1, enum HeapID heapID, GXOBJVRamModeChar modeMain, GXOBJVRamModeChar modeSub);

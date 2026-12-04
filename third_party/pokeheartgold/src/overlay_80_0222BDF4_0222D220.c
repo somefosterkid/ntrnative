@@ -25,6 +25,7 @@
 #include "unk_0200A090.h"
 #include "unk_02034B0C.h"
 #include "script.h"
+#include "frontier/frontier_script_context.h"
 #include "overlay_41_sprite_resource_collection.h"
 #include "unk_0202C034.h"
 #include "pokemon_summary_app.h"
@@ -77,8 +78,6 @@ struct PoketchSystem;
 struct RadarChain;
 struct ScriptContext;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -120,7 +119,6 @@ struct FieldTask {
 };
 typedef u16 charcode_t;
 typedef BOOL (*ShouldResumeScriptFunc)(ScriptContext *);
-void FrontierScriptContext_Pause(ScriptContext *ctx, ShouldResumeScriptFunc shouldResume);
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -752,7 +750,6 @@ enum PoketchAppID {
 };
 typedef struct Poketch Poketch;
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -860,10 +857,10 @@ typedef struct BerryPatchManager BerryPatchManager;
 void sub_02058284(void);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
-BOOL ov80_0222D244(ScriptContext *ctx);
+BOOL ov80_0222D244(FrontierScriptContext *ctx);
 BOOL sub_02037D78(void);
-BOOL FrtCmd_055(ScriptContext *ctx);
-BOOL ov80_0222D244(ScriptContext *ctx);
+BOOL FrtCmd_055(FrontierScriptContext *ctx);
+BOOL ov80_0222D244(FrontierScriptContext *ctx);
 
 s32 FrtCmd_054(void) {
     sub_02037BEC();
@@ -953,13 +950,13 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
     }
 }
 
-BOOL FrtCmd_055(ScriptContext *ctx) {
+BOOL FrtCmd_055(FrontierScriptContext *ctx) {
     sub_02058284();
     FrontierScriptContext_Pause(ctx, ov80_0222D244);
     return 1;
 }
 
-BOOL ov80_0222D244(ScriptContext *ctx) {
+BOOL ov80_0222D244(FrontierScriptContext *ctx) {
     if (sub_02037D78() != 1) {
         if (sub_02035650() != 1) {
             return 1;

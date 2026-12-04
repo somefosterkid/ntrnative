@@ -5,7 +5,6 @@
 
 #include "field_system.h"
 
-#define MAP_PROP_MAX 32
 
 void MapLoadManager_Tick(MapLoadManager *mapLoadManager);
 MapLoadManager *MapLoadManager_New(MapMatrix *mapMatrix, void *unk34, void *unkC0, MapPropAnimationManager *mapPropAnimationManager, void *unkCC, int unk64, SaveData *saveData);

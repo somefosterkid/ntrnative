@@ -37,7 +37,7 @@ struct Party;
 struct SaveData;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct StringList;
 struct MessageFormat;

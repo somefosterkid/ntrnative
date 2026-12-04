@@ -9,6 +9,7 @@
 #include "overlay_80_battle_factory.h"
 #include "pokemon_types_def.h"
 #include "overlay_12_field_battle_dto.h"
+#include "overlay_80_0222AEF8.h"
 
 struct BattleFactory;
 struct BattleFactorySave;
@@ -30,7 +31,7 @@ void ov80_0222A3BC(SaveData *saveData, Party *party, Pokemon *mon);
 u8 ov80_02236DD4(u8 challengeType);
 u8 ov80_02236DF8(u8 challengeType, BOOL param1);
 s32 ov80_02237120(BattleFactory *battleFactory);
-BOOL ov80_0222B108(BattleFactory *battleFactory);
+
 BOOL ov80_0222B174(BattleFactory *battleFactory);
 BOOL ov80_0222B1DC(BattleFactory *battleFactory);
 BOOL ov80_0222B2C4(BattleFactory *battleFactory);

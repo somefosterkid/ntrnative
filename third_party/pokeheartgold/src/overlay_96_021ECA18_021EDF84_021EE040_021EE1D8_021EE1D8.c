@@ -6,9 +6,9 @@ s32 _s32_div_f(s32, u32);
 
 u8 ov96_021E8448(PokeathlonCourseData *param_1, u32 param_2);
 
-void ov96_021EE1D8(u32 *param_1, PokeathlonCourseData *param_2, u8 param_3);
+void ov96_021EE1D8(PokeathlonTallyPair *param_1, PokeathlonCourseData *param_2, u8 param_3);
 
-void ov96_021EE1D8(u32 *param_1, PokeathlonCourseData *param_2, u8 param_3) {
+void ov96_021EE1D8(PokeathlonTallyPair *param_1, PokeathlonCourseData *param_2, u8 param_3) {
     u8 bVar1;
     PokeathlonParticipantData *pPVar2;
     PokeathlonMonKinds *pbVar3;
@@ -33,8 +33,8 @@ void ov96_021EE1D8(u32 *param_1, PokeathlonCourseData *param_2, u8 param_3) {
         }
     }
     bVar1 = ov96_021E8448(param_2, *(u32 *)pPVar2->field_00 & 0xff);
-    *param_1 = bVar1;
-    param_1[1] = param_1[1] & 0xff000000;
-    param_1[1] = (param_1[1] & 0x00ffffff) | (iVar4 << 0x18);
+    param_1->word0 = bVar1;
+    param_1->word1 = param_1->word1 & 0xff000000;
+    param_1->word1 = (param_1->word1 & 0x00ffffff) | (iVar4 << 0x18);
     return;
 }

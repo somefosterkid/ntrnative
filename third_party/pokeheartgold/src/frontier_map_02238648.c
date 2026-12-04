@@ -66,11 +66,11 @@ struct FogData;
 
 struct FollowMon;
 
-struct FrontierFieldSystem;
+struct BattleTower;
 
 struct FieldFrontierDTO;
 
-struct FrontierMap;
+struct FrontierGraphics;
 
 struct FrontierMapInternal;
 
@@ -170,14 +170,7 @@ struct UnkStruct_ov44_02232914;
 
 s32 ov80_0222ACA0(s32 index, s32 fieldSel);
 
-void ov80_0222AD9C(void *a0, void *a1, s32 index);
-
-typedef struct FrontierMapSpriteData {
-    ManagedSprite *sprites[8];
-    u16 ids[8];
-    u32 flags;
-    u16 resIds[8];
-} FrontierMapSpriteData;
+void ov80_0222AD9C(void *graphics, void **sceneData, s32 sceneID);
 
 extern void Sound_SetFieldBGM(u16 seqNo);
 
@@ -205,9 +198,9 @@ GF3DVramMan *ov80_022392DC(enum HeapID heapId);
 
 void ov80_02239384(FrontierMapInternal *map);
 
-FrontierMap *FrontierMap_Init(void *data);
+FrontierGraphics *FrontierMap_Init(void *data);
 
-FrontierMap *FrontierMap_Init(void *data) {
+FrontierGraphics *FrontierMap_Init(void *data) {
     FrontierMapInternal *map;
     FieldFrontierDTO *args;
     PlayerProfile *profile;
@@ -267,7 +260,7 @@ FrontierMap *FrontierMap_Init(void *data) {
     TextFlags_SetCanTouchSpeedUpPrint(0);
     Main_SetVBlankIntrCB(FrontierMap_VBlank, map);
     map->unkA0 = SysTask_CreateOnVBlankQueue(ov80_02238AAC, map, 0xA);
-    ov80_0222AD9C(map, map->unk90, map->scene);
+    ov80_0222AD9C(map, &map->unk90, map->scene);
     sub_0203A880();
-    return (FrontierMap *)map;
+    return (FrontierGraphics *)map;
 }

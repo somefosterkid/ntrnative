@@ -1,7 +1,7 @@
 #include "global.h"
 #include "overlay_112_sprite_app.h"
 
-s32 ov112_021F0F48(void *, s32);
+s32 ov112_021F0F48(Ov112Record *, s32);
 
 void ov112_021F1F3C(Ov112SpriteRec *, s32);
 

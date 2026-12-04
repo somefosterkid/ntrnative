@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "constants/heap.h"
 #include "pm_string.h"
@@ -46,12 +48,6 @@ struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 
 struct SoftwareSpritePalette;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -127,11 +123,10 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;
-
 
 enum Accessory {
     ACCESSORY_WHITE_FLUFF = 0,

@@ -43,10 +43,10 @@ void ov89_02259E10(void *);
 
 s32 ov89_0225A47C(void *);
 
-struct FontOAM;
+struct TextOBJ;
 struct G3DPipelineBuffers;
-struct MessageLoader;
-struct StringTemplate;
+struct MsgData;
+struct MessageFormat;
 struct UnkStruct_02012744_t;
 struct UnkStruct_ov113_0225DBCC_t;
 struct UnkStruct_ov113_0225E6B8_t;
@@ -66,7 +66,6 @@ typedef struct {
     u8 unk_0A;
     u8 unk_0B;
 } UnkStruct_ov113_02260818;
-typedef struct FontOAM FontOAM;
 typedef struct UnkStruct_02012744_t UnkStruct_02012744;
 typedef struct UnkStruct_ov66_0222DFF8_t WiFiPlazaSystem;
 typedef struct {
@@ -183,8 +182,6 @@ typedef struct {
     s16 unk_742;
 } UnkStruct_ov113_0225EB20;
 void ov89_0225A5EC(UnkStruct_ov113_0225EB20 *param0);
-typedef struct MessageLoader MessageLoader;
-typedef struct StringTemplate StringTemplate;
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
     ROTATION_AXIS_Y,
@@ -206,7 +203,7 @@ typedef struct {
     Easy3DObject unk_10;
 } UnkStruct_ov113_0225DBCC_sub1;
 typedef struct {
-    FontOAM *unk_00;
+    TextOBJ *unk_00;
     UnkStruct_02021AC8 unk_04;
     u16 unk_10;
 } UnkStruct_ov113_0225E250;
@@ -224,8 +221,8 @@ struct UnkStruct_ov113_0225DBCC_t {
     u8 unk_28;
     u8 unk_29;
     u8 pad_2A[2];
-    StringTemplate *unk_2C;
-    MessageLoader *unk_30;
+    MessageFormat *unk_2C;
+    MsgData *unk_30;
     Window unk_34[8];
     Window unk_B4;
     String *unk_C4;

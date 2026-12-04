@@ -4,18 +4,17 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 
-struct MapObject;
-
-typedef struct MapObject MapObject;
-
-void *sub_0205F394(MapObject *mapObj);
+typedef struct LocalMapObject LocalMapObject;
 
 
-extern int (*const _020FD4EC[])(MapObject *, UnkStruct_0206A0BC *);
+void *sub_0205F394(LocalMapObject *mapObj);
 
-void sub_02061C1C(MapObject *mapObj);
 
-void sub_02061C1C(MapObject *mapObj) {
+extern int (*const _020FD4EC[])(LocalMapObject *, UnkStruct_0206A0BC *);
+
+void sub_02061C1C(LocalMapObject *mapObj);
+
+void sub_02061C1C(LocalMapObject *mapObj) {
     UnkStruct_0206A0BC *v0 = sub_0205F394(mapObj);
 
     while (_020FD4EC[v0->unk_00](mapObj, v0) == 1) {

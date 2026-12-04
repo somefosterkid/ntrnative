@@ -26,6 +26,7 @@ static void free_input(VCoreState *s) {
 VCoreState *vcore_create(void) {
   VCoreState *s = (VCoreState *)calloc(1, sizeof(VCoreState));
   vc_aa_inner_init(); /* BWPORT_AA_INNER, once, before the first frame */
+  if (s != NULL) s->p21.fill = vc_wide_fill_env();
   if (s != NULL) vc_reset_work(s);
   return s;
 }

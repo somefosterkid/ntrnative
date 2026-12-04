@@ -16,13 +16,13 @@ s32 ov65_0221D57C(s32 arg0, Pokemon *arg1, void *arg2, PokepicTemplate *arg3);
 
 void ov65_0221D3E8(TradeRoom *arg0, NARC *narc) {
     GfGfxResType type;
-    struct SpriteResourceCollection **v0;
+    struct GF_2DGfxResMan **v0;
 
     NNS_G2dInitOamManagerModule();
     OamManager_Create(0, 0x64, 0, 0x20, 0, 0x64, 0, 0x20, HEAP_ID_26);
     arg0->spriteList = G2dRenderer_Init(0x2D, &arg0->spriteRenderer, HEAP_ID_26);
     type = GF_GFX_RES_TYPE_CHAR;
-    v0 = (struct SpriteResourceCollection **)arg0;
+    v0 = (struct GF_2DGfxResMan **)arg0;
     do {
         *(GF_2DGfxResMan **)((u8 *)v0 + offsetof(TradeRoom, spriteResourceCollections)) = Create2DGfxResObjMan(2, type, HEAP_ID_26);
         v0 += 1;

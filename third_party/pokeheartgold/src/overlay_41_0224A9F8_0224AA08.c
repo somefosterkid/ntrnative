@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 
 #include "bg_window.h"
 #include "options.h"
@@ -16,9 +17,9 @@ void ov41_0224AD0C(Window **, BgConfig *, int, int, int, int, int, BOOL);
 
 void ov41_0224AE24(Window *, u32, u32, u32, u32, u32, u32, u32);
 
-void ov41_0224AED8(UnkStruct_ov22_0225A914 *, SpriteList *, SpriteResourceCollection **, int, NARC *);
+void ov41_0224AED8(UnkStruct_ov22_0225A914 *, SpriteList *, GF_2DGfxResMan **, int, NARC *);
 
-void ov41_0224B118(UnkStruct_ov22_0225AB54 *, SpriteList *, SpriteResourceCollection **, int, BgConfig *, void *, NARC *);
+void ov41_0224B118(UnkStruct_ov22_0225AB54 *, SpriteList *, GF_2DGfxResMan **, int, BgConfig *, void *, NARC *);
 
 void ov41_0224AA08(UnkStruct_ov22_0225A428 *param_1, UnkStruct_ov22_02256BAC *param_2, u32 param_3);
 

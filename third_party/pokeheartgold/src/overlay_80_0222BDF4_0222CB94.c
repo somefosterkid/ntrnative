@@ -14,6 +14,7 @@
 #include "overlay_80_field_frontier_dto.h"
 #include "frontier/frontier_script_manager.h"
 #include "frontier/frontier_menu_manager.h"
+#include "unk_0202FBCC.h"
 
 struct BattleFrontier;
 struct FrontierMenuManager;
@@ -27,7 +28,7 @@ void NamingScreen_DeleteArgs(void *args);
 typedef struct BattleFrontier BattleFrontier;
 typedef struct Menu Menu;
 typedef struct JournalEntry JournalEntry;
-void sub_0202FBF0(SaveData *saveData, enum HeapID heapID, int *resultCode);
+
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);

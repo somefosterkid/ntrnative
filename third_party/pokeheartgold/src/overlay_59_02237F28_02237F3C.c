@@ -5,7 +5,7 @@
 
 void ov59_02238674(Ov59ApricornApp *arg0);
 
-s32 ov59_022386D0();
+void ov59_022386D0(Ov59ApricornApp *arg0);
 
 s32 ov59_02237F3C(Ov59ApricornApp *arg0);
 
@@ -19,7 +19,7 @@ s32 ov59_02237F3C(Ov59ApricornApp *arg0) {
         arg0->state = (u16)(arg0->state + 1);
         break;
     case 1:
-        ov59_022386D0();
+        ov59_022386D0(arg0);
         EnableTouchPad();
         InitializeTouchPad(1);
         arg0->state = 0U;

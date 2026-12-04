@@ -8,20 +8,13 @@ struct BattleFactoryApp;
 #include "unk_02019BA4.h"
 #include "overlay_81_battle_factory_app.h"
 
-typedef struct UnkStruct_ov81_022413F4 {
-    u8 unk_0[0x388];
-    void *unk_388;
-    u8 unk_38C[0xD8];
-    void *inputHandler;
-} UnkStruct_ov81_022413F4;
-
 s32 ov81_02242FDC(BgConfig *, void *);
 
 s32 ov81_022430E8(void *);
 
 void ov81_02242DAC(BattleFactoryAppPanelSprite *panelSprite, int x, int y);
 s32 ov81_02243228(GridInputHandler *, s32, s32 *, s32 *);
-void ov81_022413F4(UnkStruct_ov81_022413F4 *arg0, s32 arg1);
+void ov81_022413F4(BattleFactoryApp *arg0, s32 arg1);
 void ov81_02242DE4(BattleFactoryAppPanelSprite *panelSprite, s32 seq);
 void ov81_0224141C(struct BattleFactoryApp *arg0, s32 arg1);
 void ov81_02242D88(BattleFactoryAppPanelSprite *panelSprite, BOOL draw);
@@ -47,7 +40,7 @@ void ov81_022413E0(Window *window) {
     ClearWindowTilemapAndScheduleTransfer(window);
 }
 
-void ov81_022413F4(UnkStruct_ov81_022413F4 *arg0, s32 arg1) {
+void ov81_022413F4(BattleFactoryApp *arg0, s32 arg1) {
     s32 v1;
     s32 v0;
 

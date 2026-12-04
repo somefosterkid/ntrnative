@@ -46,7 +46,7 @@ index 9c7f9dafd7..a35120e652 100644
  void MI_CpuCopy8(const void *src, void *dest, u32 size);
  
 diff --git a/src/unk_020755E8_020772F8.c b/src/unk_020755E8_020772F8.c
-index 0915b981c1..098d126cf7 100644
+index fd099107c9..0ceb292ea6 100644
 --- a/src/unk_020755E8_020772F8.c
 +++ b/src/unk_020755E8_020772F8.c
 @@ -166,5 +166,9 @@ struct PaletteAnimator {

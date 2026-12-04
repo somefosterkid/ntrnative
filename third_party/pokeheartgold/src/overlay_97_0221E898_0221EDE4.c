@@ -5,22 +5,23 @@
 #include "message_format.h"
 #include "msgdata.h"
 #include "pm_string.h"
+#include "pokemon_types_def.h"
 #include "overlay_97_course_sub_screen.h"
 
 #if defined(SDK_PORT) || defined(NONMATCHING)
-s32 sub_0208B85C(void *, s32, s32, s8, s32);
+s32 sub_0208B85C(u8 *, s32, s32, s8, s32);
 #else
-s32 sub_0208B85C(void *, s32, s32, u32, s32);
+s32 sub_0208B85C(u8 *, s32, s32, u32, s32);
 #endif
 
-void ov97_0221EDE4(void *arg0, void *arg1, void *arg2, void *arg3);
+void ov97_0221EDE4(PokeathlonStatRecord *arg0, PokeathlonStatRecord *arg1, s8 *arg2, Ov97CourseCard *arg3);
 
-void ov97_0221EDE4(void *arg0, void *arg1, void *arg2, void *arg3) {
-    *(s8 *)((u8 *)arg3 + 0x28) = sub_0208B85C(arg3 + 0x29, *(u8 *)arg0, *(u8 *)arg1, (u32) (*(u16 *)((u8 *)arg1 + 6) << 0x1D) >> 0x1D, (s32) *(s8 *)arg2);
-    *(s8 *)((u8 *)arg3 + 0x30) = sub_0208B85C(arg3 + 0x31, *(u8 *)((u8 *)arg0 + 3), *(u8 *)((u8 *)arg1 + 3), (u32) (*(u16 *)((u8 *)arg1 + 6) << 0x14) >> 0x1D, (s32) *(s8 *)((u8 *)arg2 + 1));
-    *(s8 *)((u8 *)arg3 + 0x38) = sub_0208B85C(arg3 + 0x39, *(u8 *)((u8 *)arg0 + 4), *(u8 *)((u8 *)arg1 + 4), (u32) (*(u16 *)((u8 *)arg1 + 6) << 0x11) >> 0x1D, (s32) *(s8 *)((u8 *)arg2 + 2));
-    *(s8 *)((u8 *)arg3 + 0x40) = sub_0208B85C(arg3 + 0x41, *(u8 *)((u8 *)arg0 + 2), *(u8 *)((u8 *)arg1 + 2), (u32) (*(u16 *)((u8 *)arg1 + 6) << 0x17) >> 0x1D, (s32) *(s8 *)((u8 *)arg2 + 3));
-    *(s8 *)((u8 *)arg3 + 0x48) = sub_0208B85C(arg3 + 0x49, *(u8 *)((u8 *)arg0 + 1), *(u8 *)((u8 *)arg1 + 1), (u32) (*(u16 *)((u8 *)arg1 + 6) << 0x1A) >> 0x1D, (s32) *(s8 *)((u8 *)arg2 + 4));
+void ov97_0221EDE4(PokeathlonStatRecord *arg0, PokeathlonStatRecord *arg1, s8 *arg2, Ov97CourseCard *arg3) {
+    arg3->rows[0].value = sub_0208B85C(arg3->rows[0].data, arg0->v[0], arg1->v[0], (u32) (arg1->colors << 0x1D) >> 0x1D, (s32) arg2[0]);
+    arg3->rows[1].value = sub_0208B85C(arg3->rows[1].data, arg0->v[3], arg1->v[3], (u32) (arg1->colors << 0x14) >> 0x1D, (s32) arg2[1]);
+    arg3->rows[2].value = sub_0208B85C(arg3->rows[2].data, arg0->v[4], arg1->v[4], (u32) (arg1->colors << 0x11) >> 0x1D, (s32) arg2[2]);
+    arg3->rows[3].value = sub_0208B85C(arg3->rows[3].data, arg0->v[2], arg1->v[2], (u32) (arg1->colors << 0x17) >> 0x1D, (s32) arg2[3]);
+    arg3->rows[4].value = sub_0208B85C(arg3->rows[4].data, arg0->v[1], arg1->v[1], (u32) (arg1->colors << 0x1A) >> 0x1D, (s32) arg2[4]);
 }
 
 Ov97CourseSubScreen *ov97_0221EE84(enum HeapID heapID);

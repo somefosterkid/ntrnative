@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sprite.h"
 
 #include "constants/heap.h"
 
@@ -15,14 +16,14 @@ void ov01_021F05C4(UnkStruct_ov5_021DE47C *param0, s32 param1, s32 param2);
 
 void ov01_021F05C4(UnkStruct_ov5_021DE47C *param0, s32 param1, s32 param2) {
     SpriteList *pSVar1;
-    SpriteResourceCollection *pSVar2;
+    GF_2DGfxResMan *pSVar2;
     GfGfxResType type;
 
     pSVar1 = G2dRenderer_Init(param1, &param0->unk_04, HEAP_ID_FIELD1);
     param0->unk_00 = pSVar1;
     type = GF_GFX_RES_TYPE_CHAR;
     do {
-        pSVar2 = (SpriteResourceCollection *)Create2DGfxResObjMan(param2, type, HEAP_ID_FIELD1);
+        pSVar2 = (GF_2DGfxResMan *)Create2DGfxResObjMan(param2, type, HEAP_ID_FIELD1);
         param0->unk_190[0] = pSVar2;
         type = (GF_GraphicsResourceType)(type + GF_GFX_RES_TYPE_PLTT);
         param0 = (UnkStruct_ov5_021DE47C *)&param0->unk_04;

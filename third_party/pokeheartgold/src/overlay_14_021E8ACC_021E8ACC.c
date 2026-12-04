@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_41_unk_struct_ov22_02259d2c.h"
 
 #include "bag.h"
 #include "bag_view.h"
@@ -23,6 +24,7 @@
 #include "software_sprite.h"
 #include "touch_hitbox_controller.h"
 #include "yes_no_prompt.h"
+#include "overlay_41.h"
 
 struct CharTransferAllocation;
 
@@ -56,11 +58,9 @@ struct UnkStruct_02029C88_t;
 
 struct UnkStruct_ov22_02258A48_t;
 
-struct UnkStruct_ov22_02259C58_tag;
 
 struct YesNoPrompt;
 
-typedef struct UnkStruct_02029C88_t UnkStruct_02029C88;
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -95,25 +95,9 @@ typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 
 
-typedef struct UnkStruct_ov22_02259C58_tag {
-    Sprite *unk_00;
-    int unk_04;
-    void *unk_08;
-    void (*unk_0C)(struct UnkStruct_ov22_02259C58_tag *param0, void *param1);
-} UnkStruct_ov22_02259C58;
-
-typedef struct {
-    UnkStruct_ov22_02259C58 unk_00[4];
-    UnkStruct_ov22_0225A154 unk_40;
-    BOOL unk_60;
-    UnkStruct_02012744 *unk_64;
-    TouchHitboxController *unk_68;
-    TouchscreenHitbox unk_6C[5];
-    u8 *unk_80;
-} UnkStruct_ov22_02259D2C;
 
 
-void ov41_0224A5D4(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
+
 
 void ov22_02256AE4(UnkStruct_ov22_02259C58 *param0, void *param1);
 

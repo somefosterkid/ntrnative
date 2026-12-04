@@ -5,12 +5,12 @@
 #include "unk_02035900.h"
 #include "unk_02037C94.h"
 #include "unk_0208F814.h"
+#include "unk_proto_wide.h"
 
 void ov37_021E6FC8(UnkStruct_02095EAC *param0, int param1, u8 param2);
 
 void sub_0208FAF8(UnkStruct_02095EAC *param0, int param1);
 
-BOOL sub_02037108(int cmd, const void *data, int size);
 
 void sub_0208FA54(int param0, int param1, void *param2, void *param3) {
     UnkStruct_02095EAC *v0 = (UnkStruct_02095EAC *)param3;

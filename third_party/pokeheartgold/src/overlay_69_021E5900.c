@@ -18,9 +18,9 @@ s32 ov69_021E60F8(void);
 
 s32 ov69_021E6118(void);
 
-s32 GeonetGlobe_Init(OverlayManager *man, s32 *state);
+BOOL GeonetGlobe_Init(OverlayManager *man, s32 *state);
 
-s32 GeonetGlobe_Init(OverlayManager *man, s32 *state) {
+BOOL GeonetGlobe_Init(OverlayManager *man, s32 *state) {
     GeonetGlobe *globe;
     SaveData *saveData;
     SaveWiFiHistory *wifiHistory;

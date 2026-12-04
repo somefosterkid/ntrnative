@@ -1,16 +1,16 @@
 #include "global.h"
 
-u8 sub_02031C08(void *arg0);
+#include "unk_02031B0C.h"
 
-s32 sub_02031CA0(void *arg0);
+s32 sub_02031CA0(SaveApricornBox *arg0);
 
-s32 sub_02031CA0(void *arg0) {
+s32 sub_02031CA0(SaveApricornBox *arg0) {
     u32 v0;
 
     if (sub_02031C08(arg0) == 0) {
         return 0;
     }
-    v0 = (u32)(*(s32 *)((u8 *)arg0 + 0x1C) * 4) >> 2;
+    v0 = arg0->mixProgress;
     if (v0 < 0x32U) {
         return 1;
     }

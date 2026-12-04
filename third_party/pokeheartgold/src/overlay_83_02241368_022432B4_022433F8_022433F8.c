@@ -526,7 +526,7 @@ u32 ov83_022433F8(BattleCastleOpponentApp *param_1) {
         }
         break;
     case 0x11:
-        if ((((((u32 *)&gSystem)[0x12] & 0x20) == 0) && ((((u32 *)&gSystem)[0x12] & 0x10) == 0)) && (sVar12 = ov83_02247CF0(), sVar12 == 1)) {
+        if ((((gSystem.newKeys & 0x20) == 0) && ((gSystem.newKeys & 0x10) == 0)) && (sVar12 = ov83_02247CF0(), sVar12 == 1)) {
             PlaySE(0x5dc);
             ov83_022459A0(param_1);
             ov83_02244C58(param_1);
@@ -534,7 +534,7 @@ u32 ov83_022433F8(BattleCastleOpponentApp *param_1) {
         }
         break;
     case 0x12:
-        if ((((((u32 *)&gSystem)[0x12] & 0x20) == 0) && ((((u32 *)&gSystem)[0x12] & 0x10) == 0)) && (sVar12 = ov83_02247CF0(), sVar12 == 1)) {
+        if ((((gSystem.newKeys & 0x20) == 0) && ((gSystem.newKeys & 0x10) == 0)) && (sVar12 = ov83_02247CF0(), sVar12 == 1)) {
             PlaySE(0x5dc);
             ov83_022459A0(param_1);
             ov83_02244C58(param_1);

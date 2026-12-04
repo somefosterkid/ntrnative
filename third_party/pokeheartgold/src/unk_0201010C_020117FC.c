@@ -4,22 +4,9 @@
 #include "screen_fade_fx.h"
 #include "sys_task.h"
 
-typedef struct {
-    s32 cur[4];
-    s32 step[4];
-    s32 end[4];
-    enum DSScreen screen;
-    s32 window;
-    s32 division;
-    s32 sync;
-    s32 syncCount;
-    BOOL isOut;
-    HardwareWindowSettings *wnd;
-} WipeRectWork;
+void sub_02010A8C(UnkStruct_020101B0 *cur, UnkStruct_020101B0 *step);
 
-void sub_02010A8C(s32 *cur, s32 *step);
-
-BOOL sub_020117FC(WipeRectWork *work);
+BOOL sub_020117FC(UnkStruct_02010EA4 *work);
 
 struct HardwareWindowSettings;
 struct ScreenFade;
@@ -52,18 +39,18 @@ void sub_02011918(UnkStruct_0201109C *param0, const UnkStruct_0200FB7C *param1, 
 BOOL sub_020119F4(UnkStruct_0201109C *param0);
 void sub_02011A44(int param0, int param1, int param2, int param3, int *param4, int *param5);
 
-BOOL sub_020117FC(WipeRectWork *work) {
-    work->syncCount++;
-    if (work->syncCount >= work->sync) {
-        work->syncCount = 0;
-        if (work->division - 1 > 0) {
-            work->division--;
-            sub_02010A8C(work->cur, work->step);
+BOOL sub_020117FC(UnkStruct_02010EA4 *work) {
+    work->unk_40++;
+    if (work->unk_40 >= work->unk_3C) {
+        work->unk_40 = 0;
+        if (work->unk_38 - 1 > 0) {
+            work->unk_38--;
+            sub_02010A8C(&work->unk_00, &work->unk_10);
         } else {
-            sub_02013488(work->wnd, work->end[0], work->end[1], work->end[2], work->end[3], work->window, work->screen);
+            sub_02013488(work->unk_48, work->unk_20.unk_00, work->unk_20.unk_04, work->unk_20.unk_08, work->unk_20.unk_0C, work->unk_34, work->screen);
             return 1;
         }
-        sub_02013488(work->wnd, work->cur[0] / 128, work->cur[1] / 128, work->cur[2] / 128, work->cur[3] / 128, work->window, work->screen);
+        sub_02013488(work->unk_48, work->unk_00.unk_00 / 128, work->unk_00.unk_04 / 128, work->unk_00.unk_08 / 128, work->unk_00.unk_0C / 128, work->unk_34, work->screen);
     }
     return 0;
 }

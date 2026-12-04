@@ -1,15 +1,17 @@
 #include "global.h"
 
+#include "pokeathlon/pokeathlon.h"
+
 #include "overlay_96_ov96hurdle_hud.h"
 #include "overlay_96_ov96hurdle_work.h"
 
-s32 ov96_02206C90(Ov96HurdleHud *, void *, s32, s32, void *, s32, s32);
+s32 ov96_02206C90(Ov96HurdleHud *, void *, s32, s32, PokeathlonTally *, s32, s32);
 
-s32 ov96_02206D58(void *, s32, s32, void *, s32);
+s32 ov96_02206D58(void *, s32, s32, PokeathlonTally *, s32);
 
-void ov96_02206DEC(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, Ov96HurdleRace *arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6, s32 arg7, s32 arg8);
+void ov96_02206DEC(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, Ov96HurdleRace *arg2, s32 arg3, s32 arg4, PokeathlonTally *arg5, s32 arg6, s32 arg7, s32 arg8);
 
-void ov96_02206DEC(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, Ov96HurdleRace *arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6, s32 arg7, s32 arg8) {
+void ov96_02206DEC(Ov96HurdleHud *arg0, Ov96HurdleRunner *arg1, Ov96HurdleRace *arg2, s32 arg3, s32 arg4, PokeathlonTally *arg5, s32 arg6, s32 arg7, s32 arg8) {
     s32 var_r2;
     s32 var_r4;
     u8 temp_r2;

@@ -30,8 +30,6 @@ struct BoxPokemon;
 
 struct MailMessage;
 
-struct G2dRenderer;
-
 struct Mail;
 
 struct MainMenuSpriteManager;
@@ -75,14 +73,6 @@ struct SaveDataBody;
 struct SaveDataState;
 
 struct SavePageInfo;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -1531,10 +1521,6 @@ enum MysteryGiftType {
 
 typedef BOOL (*OverlayFunc)(OverlayManager *appMan, int *state);
 
-NNSG2dImageProxy *Sprite_GetImageProxy(Sprite *sprite);
-
-NNSG2dImagePaletteProxy *Sprite_GetPaletteProxy(Sprite *paletteProxy);
-
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
     SPRITE_RESOURCE_PLTT,
@@ -1550,7 +1536,6 @@ enum Gender {
     GENDER_FEMALE = 1,
     GENDER_NONE = 2,
 };
-
 
 u32 GetMonData(Pokemon *mon, int param, void *dest);
 

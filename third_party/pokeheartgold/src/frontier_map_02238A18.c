@@ -30,7 +30,6 @@ typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
 
 typedef struct UnkStruct_ov63_0222D1C0_t UnkStruct_ov63_0222D1C0;
 
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
 
@@ -41,57 +40,11 @@ struct FrontierParticleSystem {
     u16 heapID;
 };
 
-typedef struct {
-    SysTask *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s8 unk_08;
-    s8 unk_09;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_0223319C;
-
-typedef struct {
-    SysTask *unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    s16 unk_08;
-    s8 unk_0A;
-    u8 unk_0B;
-} UnkStruct_ov104_022331E8;
-
-typedef struct {
-    ManagedSprite *unk_00[8];
-    u16 unk_20[8];
-    u32 unk_30;
-    u16 unk_34[8];
-} UnkStruct_ov104_0223D3B0_1;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    s16 unk_02[7];
-} UnkStruct_ov104_0223D8F0;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-    UnkStruct_ov104_0223D8F0 unk_0E;
-} UnkStruct_ov104_0223D570;
-
 UnkStruct_ov63_0222BEC0 *ov80_02239510(FrontierGraphics *param0, const UnkStruct_ov104_0223D570 *param1, int param2);
 
 void ov80_02239828(FrontierGraphics *param0);
 
-s32 ov80_02239900(void *, UnkStruct_ov104_0223D570 *);
+void ov80_02239900(UnkStruct_ov104_0223C634 *param0, UnkStruct_ov104_0223D570 *param1);
 
 void *sub_02096864(BattleFrontier *);
 
@@ -103,7 +56,7 @@ void ov80_02238A18(FrontierGraphics *param0) {
     s32 v4;
     s32 v5;
     u16 v2;
-    void *v1;
+    UnkStruct_ov104_0223C634 *v1;
     void *v3;
 
     v3 = sub_02096864(param0->frontier);
@@ -119,7 +72,7 @@ void ov80_02238A18(FrontierGraphics *param0) {
     v4 = 0;
     do {
         v1 = sub_0209686C(param0->frontier, v4);
-        if (((UnkStruct_ov104_0223C634 *)v1)->unk_08.unk_04 != 0xFFFF) {
+        if (v1->unk_08.unk_04 != 0xFFFF) {
             ov80_02239900(v1, &v0);
             ov80_02239510(param0, &v0, v4);
         }

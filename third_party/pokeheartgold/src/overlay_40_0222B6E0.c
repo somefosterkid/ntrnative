@@ -3,6 +3,7 @@
 #include "filesystem_files_def.h"
 #include "palette.h"
 #include "msgdata.h"
+#include "unk_020210A0.h"
 
 struct BgConfig;
 
@@ -1610,7 +1611,7 @@ void HBlankInterruptDisable(void);
 
 void EnableTouchPad(void);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
+
 
 UnkStruct_02012744 *FontSystem_NewInit(int param0, enum HeapID heapID);
 

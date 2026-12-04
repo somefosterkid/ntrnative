@@ -12,11 +12,6 @@
 #include "overlay_90_unk_struct_ov114_0225cdb4.h"
 #include "overlay_90_unk_struct_ov114_0225ccd0.h"
 
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
-
 void ov90_02258FB8(UnkStruct_ov114_0225CCD0 *param0, UnkStruct_ov114_0225CDB4 *param1);
 
 void ov90_02258E10(UnkStruct_ov114_0225CCD0 *param0);

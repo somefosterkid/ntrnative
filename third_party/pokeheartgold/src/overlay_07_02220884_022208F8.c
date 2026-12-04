@@ -1,11 +1,10 @@
 #include "global.h"
 #include "overlay_07_battle_anim_funcs.h"
+#include "overlay_07.h"
 
-s32 ov07_0221BFC0(BattleAnimSystem *system);
 
 s32 ov07_0223192C(BattleAnimSystem *system, s32 battler);
 
-void ov07_02231AD0(s32, VecFx32 *, s32, s32);
 
 u8 sub_02015530(void *);
 

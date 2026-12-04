@@ -21,6 +21,8 @@
 #include "msgdata.h"
 #include "unk_struct_0209_c194.h"
 #include "comm_tool.h"
+#include "unk_02035900.h"
+#include "unk_0205C22C.h"
 
 
 void sub_02037B6C(s32 param_1, u32 param_2, u8 *param_3);
@@ -33,9 +35,7 @@ struct PlayerProfile;
 struct UnkStruct_0205C22C_t;
 struct UnkStruct_ov109_021D0F70_t;
 struct UnkStruct_ov109_021D5140_t;
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 typedef struct JournalEntry JournalEntry;
-BOOL sub_020376E0(int cmd, const void *data);
 int sub_02037B88(UnkStruct_ov109_021D0F70 *param0);
 void sub_02037B8C(u8 param0, u8 param1);
 

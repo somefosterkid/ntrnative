@@ -298,7 +298,10 @@ struct FieldObjMove;
 typedef struct FieldObjMove {
     Sprite *unk00;
     VecFx32 unk04;
-    u32 unk10;
+    s8 unk10;
+    u8 unk11;
+    s8 unk12;
+    s8 unk13;
     s8 unk14;
     u8 unk15;
     u8 unk16;
@@ -317,11 +320,11 @@ void ov01_021F8F08(LocalMapObject *object, BOOL on) {
         VecFx32 vec = { 0, 0, 0 };
         mv->unk17_2 = 1;
         ov01_021FD9CC(MapObject_GetFacingDirection(object), &vec);
-        ((s8 *)mv)[0x12] = vec.x / 0x1000;
-        ((s8 *)mv)[0x13] = vec.z / 0x1000;
+        mv->unk12 = vec.x / 0x1000;
+        mv->unk13 = vec.z / 0x1000;
     } else {
         mv->unk17_2 = 0;
-        ((s8 *)mv)[0x12] = 0;
-        ((s8 *)mv)[0x13] = 0;
+        mv->unk12 = 0;
+        mv->unk13 = 0;
     }
 }

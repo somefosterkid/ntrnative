@@ -8,6 +8,7 @@
 #include "filesystem.h"
 struct UnkStruct_ov109_021D5140_t;
 struct UnkStruct_ov109_021D0F70_t;
+struct UnkStruct_ov109_021D2FE0;
 
 s32 ov85_021E5A34(OverlayManager *arg0);
 
@@ -27,7 +28,7 @@ void ov85_021E7650(struct UnkStruct_ov109_021D0F70_t *param0);
 
 void ov85_021E7B8C(SysTask *param0, void *param1);
 
-s32 ov85_021E7BEC(void *arg0);
+s32 ov85_021E7BEC(struct UnkStruct_ov109_021D2FE0 *arg0);
 void ov85_021E7CE0(SysTask *param0, void *param1);
 void ov85_021E7E18(SysTask *param0, void *param1);
 void ov85_021E7F50(SysTask *param0, void *param1);
@@ -55,7 +56,7 @@ void ov85_021E8F88(struct UnkStruct_ov109_021D5140_t *arg0, NARC *arg1);
 
 void ov85_021E9160(struct UnkStruct_ov109_021D5140_t *arg0);
 
-s32 ov85_021E92F8(s32 arg0, s32 arg1);
+s32 ov85_021E92F8(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 
 s32 ov85_021E9440(struct UnkStruct_ov109_021D5140_t *arg0, s32 arg1);
 

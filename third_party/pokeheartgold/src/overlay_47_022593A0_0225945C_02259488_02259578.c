@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 
 #include "constants/heap.h"
 #include "overlay_47_unk_struct_ov68_0225_d128.h"
@@ -13,8 +14,6 @@
 
 struct BgConfig;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MessageLoader;
@@ -24,14 +23,6 @@ struct NARC;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -207,13 +198,13 @@ String *ov47_02258CEC(UnkStruct_ov68_0225CB70 *param0, u32 param1, u32 param2);
 
 String *ov47_02259D40(const UnkStruct_ov68_0225DB8C *param0, UnkStruct_ov68_0225CB70 *param1);
 
+void ov47_02259C3C(Window *windows, void *param1, UnkStruct_ov68_0225C91C *param2, enum HeapID heapID);
+
 void ov47_022599F0(UnkStruct_ov68_0225D388 *param0, const UnkStruct_ov68_0225DB8C *param1, UnkStruct_ov68_0225CB70 *param2, UnkStruct_ov68_0225C91C *param3, const UnkStruct_ov66_0222E908 *param4, enum HeapID heapID, u32 param6, u32 param7, BOOL param8);
 
 void ov47_02259B30(UnkStruct_ov68_0225D388 *param0, const UnkStruct_ov68_0225DC74 *param1, UnkStruct_ov68_0225C91C *param2, u32 param3);
 
 BOOL ov47_02259B74(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225C91C *param1);
-
-void ov47_02259C3C(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB70 *param1, UnkStruct_ov68_0225C91C *param2, u32 param3);
 
 void ov47_022592B4(UnkStruct_ov68_0225D128 *param0, const String *param1);
 
@@ -360,7 +351,7 @@ BOOL ov47_02259578(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB70 *par
         break;
     case 10:
         if (IsPaletteFadeFinished() == 1) {
-            ov47_02259C3C(param0, param1, param2, heapID);
+            ov47_02259C3C(param0->unk_00, param1, param2, heapID);
             param0->unk_60 = 11;
         }
         break;

@@ -77,7 +77,7 @@ struct Signpost;
 
 struct SpriteList;
 
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 
 struct StringList;
 
@@ -772,7 +772,6 @@ typedef struct SpriteResourcesHeader {
     u8 priority;
 } SpriteResourcesHeader;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
 
 typedef struct G2dRenderer {
     NNSG2dRendererInstance renderer;
@@ -1320,7 +1319,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
 
 typedef struct WiFiList WiFiList;
 
@@ -1448,7 +1446,7 @@ struct TradeRoom {
     struct String *itemLabelStr;
     struct SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    struct SpriteResourceCollection *spriteResourceCollections[4];
+    struct GF_2DGfxResMan *spriteResourceCollections[4];
     struct SpriteResource *spriteResources[4][2];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;

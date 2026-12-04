@@ -2,12 +2,13 @@
 
 #include "overlay_10_trainer_ai.h"
 #include "battle/battle.h"
+#include "battle/trainer_ai.h"
 
 s32 ov10_0221E74C(BattleContext *, s32, s32 *, s32 *, s32);
 
 int ov10_0221EEF0(BattleContext *);
 
-s32 ov10_0221EF24(BattleContext *, int);
+
 
 u8 ov10_0221EF34(BattleContext *, u8);
 

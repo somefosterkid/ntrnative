@@ -15,6 +15,6 @@ u8 ov80_0222A43C(u16 hp, u16 maxHp);
 
 s32 ov80_0222A7EC(PlayerProfile *arg0);
 
-BOOL ov80_0222A840(PlayerAvatar *playerAvatar);
+BOOL ov80_0222A840(SaveData *saveData);
 
 #endif // POKEHEARTGOLD_OVERLAY_80_02229EE0_H

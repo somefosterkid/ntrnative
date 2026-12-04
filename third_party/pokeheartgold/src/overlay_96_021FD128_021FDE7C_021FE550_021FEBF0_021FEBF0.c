@@ -1,5 +1,7 @@
 #include "global.h"
 
+#include "pokeathlon/pokeathlon.h"
+
 #include "overlay_96_ov96_mon_icon_work.h"
 #include "overlay_96_ov96_rower_work.h"
 #include "overlay_96_sprite_res_man.h"
@@ -12,9 +14,9 @@
 
 void ov96_021FFE38(s32 param_1, u32 param_2, s32 param_3);
 
-void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, u8 *param_6, s32 param_7, s32 param_8);
+void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, PokeathlonTally *param_6, s32 param_7, s32 param_8);
 
-void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, u8 *param_6, s32 param_7, s32 param_8) {
+void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 param_4, u8 param_5, PokeathlonTally *param_6, s32 param_7, s32 param_8) {
     VecFx32 VStack_20;
     VecFx32 *pVar;
     switch (param_2->unkA0) {
@@ -45,12 +47,12 @@ void ov96_021FEBF0(void *param_1, Ov96Rower *param_2, VecFx32 *param_3, u32 para
     case 2:
         if (param_8 != 0) {
             if (ov96_022006BC(param_1, param_5) != 0) {
-                param_6[8] = 1;
+                param_6->u8s[8] = 1;
                 (param_2->unkA0)++;
             }
         } else if (param_7 != 0) {
             if (ov96_02200900(param_1, param_4) != 0) {
-                param_6[8] = 1;
+                param_6->u8s[8] = 1;
                 (param_2->unkA0)++;
             }
         } else {

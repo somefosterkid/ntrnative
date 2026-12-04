@@ -17,6 +17,7 @@
 #include "unk_0200A090.h"
 #include "trainer_case.h"
 #include "union_room_manager.h"
+#include "unk_02035900.h"
 
 struct ScrollPrompts;
 struct ListMenuItem;
@@ -26,22 +27,6 @@ struct UndergroundItemListMenu;
 struct UnionRoomManager;
 typedef struct UndergroundItemListMenu UndergroundItemListMenu;
 typedef struct ScrollPrompts ScrollPrompts;
-typedef struct DecorationGoodsMenu {
-    FieldSystem *fieldSystem;
-    ScrollPrompts *scrollPrompts;
-    Window primaryWindow;
-    Window secondaryWindow;
-    ListMenuItem *menuOptions;
-    UndergroundItemListMenu *itemListMenu;
-    u8 padding[8];
-    u16 *startListPos;
-    u16 *startCursorPos;
-    u8 currentPlacedGoods;
-    u8 maxPlacedGoods;
-    u8 state;
-    u32 lastInput;
-    int goodsCount;
-} DecorationGoodsMenu;
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
     MAP_HEADER_NOTHING,
@@ -670,14 +655,13 @@ enum UnionRoomActivity {
     UR_ACTIVITY_SPIN_TRADE,
     UR_ACTIVITY_DECLINED,
 };
-BOOL sub_02037030(int cmd, const void *data, int size);
 
-const u32 sub_0205A478(DecorationGoodsMenu *menu);
+const u32 sub_0205A478(UnionRoomManager *manager);
 int sub_0205A47C(UnionRoomManager *manager, int result);
 
-const u32 sub_0205A478(DecorationGoodsMenu *menu)
+const u32 sub_0205A478(UnionRoomManager *manager)
 {
-    return menu->lastInput;
+    return manager->chatEnded;
 }
 
 int sub_0205A47C(UnionRoomManager *manager, int result)

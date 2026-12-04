@@ -10,10 +10,11 @@
 #include "player_data.h"
 #include "msgdata.h"
 #include "game_stats.h"
+#include "unk_02035900.h"
+#include "unk_0205C22C.h"
+#include "overlay_80_frontier_brain_encounter.h"
 
 struct BgConfig;
-
-struct G2dRenderer;
 
 struct GameStats;
 
@@ -26,14 +27,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -53,28 +46,14 @@ struct UnkStruct_020961E8_t;
 
 struct Window;
 
-
-typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
-
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
     TASK_STATE_INACTIVE,
 };
 
-
 typedef struct JournalEntry JournalEntry;
 
-
-
-
-
-
-
-typedef u32 TextColor;
-
 typedef struct Menu Menu;
-
-BOOL sub_02037030(int cmd, const void *data, int size);
 
 u16 sub_0203769C(void);
 
@@ -156,9 +135,9 @@ extern int (*_021EA7C0[31])(UnkStruct_020961E8 *, int);
 
 int ov73_021E746C(void);
 
-int ov73_021E5AB8(OverlayManager *appMan, int *param1);
+BOOL ov73_021E5AB8(OverlayManager *appMan, int *param1);
 
-int ov73_021E5AB8(OverlayManager *appMan, int *param1) {
+BOOL ov73_021E5AB8(OverlayManager *appMan, int *param1) {
     UnkStruct_020961E8 *v0 = OverlayManager_GetData(appMan);
 
     if ((sub_0203769C() == 0) && (v0->unk_4AB4 != 0)) {

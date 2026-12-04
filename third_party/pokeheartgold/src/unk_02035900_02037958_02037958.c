@@ -1,9 +1,9 @@
 #include "global.h"
 #include "unk_02035900_work.h"
 
-s32 sub_02037958(void);
+BOOL sub_02037958(void);
 
-s32 sub_02037958(void) {
+BOOL sub_02037958(void) {
     if (_021D4140.sCommunicationSystem->unk_6B1 != 0) {
         return 1;
     }

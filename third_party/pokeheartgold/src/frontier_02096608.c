@@ -8,13 +8,13 @@
 #include "heap.h"
 #include "overlay_manager.h"
 #include "poke_overlay.h"
+#include "frontier/frontier_script_manager.h"
 
 struct FieldFrontierDTO;
 
 struct FrontierScriptManager;
-typedef struct FrontierScriptManager FrontierScriptManager;
 
-struct FrontierMap;
+struct FrontierGraphics;
 
 struct FrontierWork;
 
@@ -30,7 +30,7 @@ typedef struct FrontierWork {
     u8 freeChildArg;
     u8 padding_011[3];
     FrontierScriptManager *system;
-    FrontierMap *map;
+    FrontierGraphics *map;
     u8 padding_01C;
     u8 mapCreated;
     u8 unk1E;
@@ -55,9 +55,9 @@ extern void FrontierSystem_Main(FrontierScriptManager *system);
 
 extern void FrontierSystem_AddTask(FrontierScriptManager *system, int a1, int a2);
 
-extern void ov80_022389C4(FrontierMap *map);
+extern void ov80_022389C4(FrontierGraphics *map);
 
-extern void ov80_02238A18(FrontierMap *map);
+extern void ov80_02238A18(FrontierGraphics *map);
 
 extern void ov80_0222A920(FrontierScriptManager *system);
 

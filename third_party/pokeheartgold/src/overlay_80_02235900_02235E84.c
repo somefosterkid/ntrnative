@@ -45,6 +45,8 @@
 #include "trainer_case.h"
 #include "union_room_manager.h"
 #include "overlay_80_wfcfacility_selector.h"
+#include "overlay_80_battle_tower.h"
+#include "unk_0204A3F4.h"
 
 struct OverlayManager;
 struct AreaDataManager;
@@ -80,8 +82,6 @@ struct PlayerAvatar;
 struct PokedexMemory;
 struct RadarChain;
 struct Signpost;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct ListMenuItem;
 struct MessageFormat;
 struct TerrainAttributes;
@@ -716,52 +716,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower BattleTower;
-struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-};
 typedef struct BattleRegulation BattleRegulation;
 typedef struct FieldTask FieldTask;
 typedef BOOL (*FieldTaskFunc)(FieldTask *);
@@ -775,7 +729,6 @@ struct FieldTask {
     FieldSystem *fieldSys;
     int *dummy1C;
 };
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -825,8 +778,6 @@ typedef struct FieldWildBattleMetadata {
 void ov80_02235FEC(WFCFacilitySelector *selector);
 void *Frontier_GetData(BattleFrontier *frontier);
 void Frontier_SetData(BattleFrontier *frontier, void *facilityData);
-BattleTower *FrontierFieldSystem_New(SaveData *saveData, BOOL param1, u32 challengeMode);
-void FrontierFieldSystem_SetRandomFrontierTrainers(BattleTower *battleTower, SaveData *saveData);
 u16 sub_0203769C(void);
 void HealParty(Party *party);
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
@@ -856,8 +807,8 @@ BOOL FrtCmd_179(FrontierScriptContext *ctx) {
         battleTower->selectedItems[i] = selector.selectedItems[i];
     }
 
-    battleTower->unk_16[0] = selector.partnersSelectedSpecies[0];
-    battleTower->unk_16[1] = selector.partnersSelectedSpecies[1];
+    battleTower->linkAllyMonSpecies[0] = selector.partnersSelectedSpecies[0];
+    battleTower->linkAllyMonSpecies[1] = selector.partnersSelectedSpecies[1];
     battleTower->partnerGender = selector.partnerGender;
     battleTower->partnerID = 5 + battleTower->partnerGender;
 

@@ -3,17 +3,15 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 #include "overlay_01_021F1348.h"
-#include "overlay_01_unk_struct_ov5_021f5a34.h"
+#include "overlay_01_022001E4.h"
 
 struct FieldEffectManager;
 
-struct MapObject;
 
 struct SysTask;
 
 struct SysTaskQueue;
 
-typedef struct MapObject MapObject;
 
 enum TaskState {
     TASK_STATE_ACTIVE = 0,
@@ -25,8 +23,8 @@ BOOL PlaySE(u16 seqID);
 typedef struct {
     int unk_00;
     FieldEffectManager *unk_04;
-    UnkStruct_ov5_021F5A34 *unk_08;
-    MapObject *unk_0C;
+    UnkOv01_022001E4 *unk_08;
+    LocalMapObject *unk_0C;
 } UnkStruct_ov5_021F5D8C;
 
 typedef struct {
@@ -42,19 +40,19 @@ typedef struct {
     Billboard *unk_40;
 } UnkStruct_ov5_021F5C4C;
 
-void ov5_021F5A7C(UnkStruct_ov5_021F5A34 *param0, int param1);
+void ov5_021F5A7C(UnkOv01_022001E4 *param0, int param1);
 
-void ov5_021F5BF0(UnkStruct_ov5_021F5A34 *param0, int param1);
+void ov5_021F5BF0(UnkOv01_022001E4 *param0, int param1);
 
 Billboard *ov5_021F5C18(FieldEffectManager *param0, int param1, VecFx32 *param2, u32 param3);
 
 int ov01_02200418(OverworldAnimManager *param0, void *param1);
 
-void ov01_0220039C(UnkStruct_ov5_021F5A34 *param0, int param1);
+void ov01_0220039C(UnkOv01_022001E4 *param0, int param1);
 
 Billboard *ov01_022003C4(FieldEffectManager *param0, int param1, VecFx32 *param2);
 
-void ov01_02200238(UnkStruct_ov5_021F5A34 *param0, int param1);
+void ov01_02200238(UnkOv01_022001E4 *param0, int param1);
 
 void sub_02023EA4(void *, u8 arg1);
 

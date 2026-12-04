@@ -4,7 +4,6 @@
 
 #include "field_types_def.h"
 
-struct MapObject;
 enum MovementAction {
     MOVEMENT_ACTION_FACE_NORTH = 0,
     MOVEMENT_ACTION_FACE_SOUTH = 1,
@@ -164,10 +163,9 @@ enum MovementAction {
     MOVEMENT_ACTION_END = 254,
     MOVEMENT_ACTION_NONE = 255,
 };
-typedef struct MapObject MapObject;
-MapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
-enum MovementAction MapObject_GetMovementCommand(const MapObject *mapObj);
-BOOL MapObject_AreBitsSetForMovementScriptInit(const MapObject *mapObj);
+LocalMapObject *PlayerAvatar_GetMapObject(PlayerAvatar *playerAvatar);
+enum MovementAction MapObject_GetMovementCommand(const LocalMapObject *mapObj);
+BOOL MapObject_AreBitsSetForMovementScriptInit(const LocalMapObject *mapObj);
 BOOL sub_0205DE64(enum MovementAction pamovementActionram0);
 BOOL sub_0205DE64(enum MovementAction movementAction);
 
@@ -175,7 +173,7 @@ BOOL sub_0205DE38(PlayerAvatar *playerAvatar);
 BOOL sub_0205DE64(enum MovementAction movementAction);
 
 BOOL sub_0205DE38(PlayerAvatar *playerAvatar) {
-    MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
+    LocalMapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     if (MapObject_AreBitsSetForMovementScriptInit(mapObj) == 1) {
         return 1;

@@ -4,12 +4,12 @@
 #include "unk_02035900.h"
 #include "unk_02037C94.h"
 #include "unk_02035900_work.h"
+#include "unk_proto_wide.h"
 
 s32 sub_02033DF0(CommQueueMan *, u32, void *, u32, u32, u32);
 
 u8 sub_02035FF0(void);
 
-u32 sub_02036FD8(u32, void *, u32);
 
 void sub_02037974(void);
 

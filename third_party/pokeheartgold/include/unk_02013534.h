@@ -5,7 +5,7 @@
 #include "heap.h"
 #include "sprite.h"
 
-typedef struct UnkStruct_02013534 UnkStruct_02013534; // size: 0x68
+typedef struct UnkStruct_02012744_t UnkStruct_02013534; // size: 0x68, the font system (see unk_02013534_font_system.h)
 typedef struct UnkStruct_02013910 UnkStruct_02013910;
 // TODO https://github.com/pret/pokeheartgold/issues/404: rename
 typedef struct TextOBJTemplate {
@@ -35,6 +35,7 @@ void sub_02013794(void *a0, int *a1, int *a2);
 int sub_02013688(Window *window, NNS_G2D_VRAM_TYPE vram, int a2);
 void sub_020135AC(UnkStruct_02013534 *a0);
 void sub_02013820(TextOBJ *textOBJ, int a1);
+void sub_02013FD0(TextOBJ *textObj, const Sprite *sprite);
 void sub_020136B4(TextOBJ *textOBJ, int a1, int a2);
 void TextOBJ_SetSpritesDrawFlag(TextOBJ *textOBJ, BOOL draw);
 void TextOBJ_SetPaletteNum(TextOBJ *textOBJ, int pltt);

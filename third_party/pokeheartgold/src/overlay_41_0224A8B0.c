@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_41_unk_struct_ov22_02259d2c.h"
 #include "unk_02005D10.h"
 #include "overlay_41_unk_struct_ov22_0225_a0_e4.h"
 #include "overlay_41_unk_struct_ov22_0225a154.h"
@@ -28,22 +29,14 @@ struct SoftwareSpriteManager;
 struct SoftwareSpritePalette;
 struct Sprite;
 struct SpriteList;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct TextPrinterTemplate;
-struct UnkStruct_ov22_02259C58_tag;
 struct UnkStruct_ov70_0225DEE8_t;
 struct UnkStruct_ov70_022630A4_t;
 struct UnkStruct_ov70_02263344_t;
 struct Window;
 typedef struct Sprite Sprite;
-typedef struct UnkStruct_ov22_02259C58_tag UnkStruct_ov22_02259C58;
-struct UnkStruct_ov22_02259C58_tag {
-    Sprite *unk_00;
-    int unk_04;
-    void *unk_08;
-    void (*unk_0C)(struct UnkStruct_ov22_02259C58_tag *param0, void *param1);
-};
 typedef struct FontOAM FontOAM;
 typedef struct CharTransferAllocation {
     u32 size;
@@ -292,7 +285,6 @@ enum NarcID {
     NARC_INDEX_GRAPHIC__LIBRARY_TV,
     NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA_GIRA,
 };
-typedef struct NARC NARC;
 typedef struct PokemonSpriteManager PokemonSpriteManager;
 typedef struct ResourceCollection ResourceCollection;
 typedef struct SoftwareSpriteChars SoftwareSpriteChars;

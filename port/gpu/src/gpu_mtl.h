@@ -49,18 +49,22 @@ void gpu_mtl_read_3d(GpuCore *g, uint32_t *out, uint32_t *aux);
 void gpu_mtl_read_raster(GpuCore *g, uint32_t *out);
 /* the span records the last frame's pass S wrote (n x GPU_SPAN_TEXELS x 4 words) */
 void gpu_mtl_spans_read(GpuCore *g, int n, uint32_t *out);
+/* gpu_spans_grab's and gpu_spans_grabbed's Metal half (the last frame's n records) */
+int gpu_mtl_spans_grab(GpuCore *g, int n);
+uint32_t *gpu_mtl_spans_grabbed(GpuCore *g, int *n);
 int gpu_mtl_pass_s(const GpuCore *g); /* 1 when this core builds the records (pass S's kernel is there) */
 void gpu_mtl_pass_s_off(GpuCore *g);
 int gpu_mtl_fast_ok(GpuCore *g); /* the fast 3D renderer's pipelines are made (at the first call): it can draw */
 
-GpuMtlC *gpu_mtl_c_create(int scale, char *err, size_t errlen);
+GpuMtlC *gpu_mtl_c_create(int scale, int e, char *err, size_t errlen); /* e: widescreen's sides (g07_create_metal_wide) */
 void gpu_mtl_c_destroy(GpuMtlC *c);
 /* pass C from G07Pack's stage (VC_H x VC_W x 4 words) and src (VC_H x 2 x VC_W words), pack serial (not uploaded again when it is
  * the last one's), plan: the plan made from the stage first (else the last one's is used), the 3D layer, SMAA's weights and the
- * captured bank a BG shows (cCapBank, 0: none) by texture name (gpu_mtl_texture), the uniforms; rows: the output's halves drawn
+ * captured bank a BG shows (cCapBank, 0: none) and widescreen's fill bounds (cFill, 0: none) by texture name (gpu_mtl_texture),
+ * the uniforms; rows: the output's halves drawn
  * (bit 0 the top, bit 1 the bottom; one: the other keeps its pixels) */
 int gpu_mtl_compose(GpuMtlC *c, const uint32_t *stage, const uint32_t *src, unsigned serial, int plan, unsigned tex3d, unsigned smaa,
-                    unsigned capbank, const GpuU *u, int rows);
+                    unsigned capbank, unsigned fill, const GpuU *u, int rows);
 unsigned gpu_mtl_c_upload_3d(GpuMtlC *c, const uint8_t *rgba8ui, int w, int h);
 unsigned gpu_mtl_c_frame_tex(const GpuMtlC *c);
 void gpu_mtl_c_read(GpuMtlC *c, uint8_t *rgba);
@@ -91,18 +95,21 @@ static inline int gpu_mtl_render(GpuCore *g, VCoreState *s, const GpuPrep *p, co
 static inline void gpu_mtl_read_3d(GpuCore *g, uint32_t *out, uint32_t *aux) { (void)g, (void)out, (void)aux; }
 static inline void gpu_mtl_read_raster(GpuCore *g, uint32_t *out) { (void)g, (void)out; }
 static inline void gpu_mtl_spans_read(GpuCore *g, int n, uint32_t *out) { (void)g, (void)n, (void)out; }
+static inline int gpu_mtl_spans_grab(GpuCore *g, int n) { return (void)g, (void)n, 0; }
+static inline uint32_t *gpu_mtl_spans_grabbed(GpuCore *g, int *n) { return (void)g, *n = -1, (uint32_t *)NULL; }
 static inline int gpu_mtl_pass_s(const GpuCore *g) { return (void)g, 0; }
 static inline void gpu_mtl_pass_s_off(GpuCore *g) { (void)g; }
 static inline int gpu_mtl_fast_ok(GpuCore *g) { return (void)g, 0; }
-static inline GpuMtlC *gpu_mtl_c_create(int scale, char *err, size_t errlen) {
+static inline GpuMtlC *gpu_mtl_c_create(int scale, int e, char *err, size_t errlen) {
   (void)scale;
+  (void)e;
   snprintf(err, errlen, "no Metal core in this build");
   return NULL;
 }
 static inline void gpu_mtl_c_destroy(GpuMtlC *c) { (void)c; }
 static inline int gpu_mtl_compose(GpuMtlC *c, const uint32_t *stage, const uint32_t *src, unsigned serial, int plan,
-                                  unsigned tex3d, unsigned smaa, unsigned capbank, const GpuU *u, int rows) {
-  (void)c, (void)stage, (void)src, (void)serial, (void)plan, (void)tex3d, (void)smaa, (void)capbank, (void)u, (void)rows;
+                                  unsigned tex3d, unsigned smaa, unsigned capbank, unsigned fill, const GpuU *u, int rows) {
+  (void)c, (void)stage, (void)src, (void)serial, (void)plan, (void)tex3d, (void)smaa, (void)capbank, (void)fill, (void)u, (void)rows;
   return -1;
 }
 static inline unsigned gpu_mtl_c_upload_3d(GpuMtlC *c, const uint8_t *rgba8ui, int w, int h) {

@@ -4,6 +4,11 @@
 #include "pokemon_icon_idx.h"
 #include "pokemon_types_def.h"
 #include "seal_case.h"
+#include "sprite.h"
+#include "overlay_49_plaza_api.h"
+#include "overlay_45_unk_struct_ov66_02234798.h"
+#include "overlay_45_unk_struct_ov66_02234548.h"
+#include "overlay_90_unk_struct_ov70_0225_ca20_t.h"
 
 struct Sprite;
 struct UnkStruct_ov63_0222BE18_t;
@@ -14,7 +19,6 @@ struct UnkStruct_ov66_02234798_t;
 struct UnkStruct_ov70_0225C894_t;
 struct UnkStruct_ov70_0225CA20_t;
 struct UnkStruct_ov70_0225CC54_t;
-typedef struct Sprite Sprite;
 void Sprite_Delete(Sprite *gfxElem);
 typedef struct {
     u16 unk_00;
@@ -22,14 +26,8 @@ typedef struct {
     u8 unk_03;
 } UnkStruct_ov63_0222D894;
 typedef struct UnkStruct_ov70_0225C894_t UnkStruct_ov70_0225C894;
-typedef struct UnkStruct_ov70_0225CA20_t UnkStruct_ov70_0225CA20;
-typedef struct UnkStruct_ov70_0225CC54_t UnkStruct_ov70_0225CC54;
 typedef struct UnkStruct_ov63_0222BE18_t UnkStruct_ov63_0222BE18;
-typedef struct UnkStruct_ov63_0222BEC0_t UnkStruct_ov63_0222BEC0;
 typedef struct UnkStruct_ov63_0222D848_t UnkStruct_ov63_0222D848;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
-typedef struct UnkStruct_ov66_02234548_t UnkStruct_ov66_02234548;
-typedef struct UnkStruct_ov66_02234798_t UnkStruct_ov66_02234798;
 typedef struct {
     fx32 unk_00;
     fx32 unk_04;
@@ -72,21 +70,6 @@ struct UnkStruct_ov70_0225CC54_t {
     UnkStruct_ov70_0225CC54_sub1 unk_0C;
     void (*unk_24)(struct UnkStruct_ov70_0225CC54_t *, UnkStruct_ov70_0225CA20 *);
 };
-struct UnkStruct_ov70_0225CA20_t {
-    UnkStruct_ov63_0222BE18 *unk_00;
-    UnkStruct_ov66_02234548 *unk_04;
-    UnkStruct_ov70_0225CC54 *unk_08;
-    u16 unk_0C;
-    u16 unk_0E;
-    UnkStruct_ov63_0222D848 *unk_10;
-    const UnkStruct_ov70_0225C894 *unk_14;
-    UnkStruct_ov70_0225D93C unk_18;
-    UnkStruct_ov70_0225CC54 *unk_20;
-    UnkStruct_ov70_0225CC54 *unk_24;
-};
-void Sprite_SetMatrix(Sprite *sprite, const VecFx32 *position);
-const VecFx32 *Sprite_GetMatrixPtr(const Sprite *sprite);
-void Sprite_TryChangeAnimSeq(Sprite *sprite, u32 animID);
 typedef struct BattleHallAppSprite {
     u32 unused[3];
     const u8 *isAlwaysNull;

@@ -8,6 +8,7 @@
 #include "filesystem.h"
 #include "palette.h"
 #include "sprite_system.h"
+#include "systask_environment.h"
 
 struct BgConfig;
 
@@ -34,7 +35,7 @@ void *SysTask_GetData(SysTask *task);
 
 SysTask * SysTask_CreateOnVWaitQueue(SysTaskFunc func, void *data, u32 priority);
 
-SysTask *CreateSysTaskAndEnvironment(SysTaskFunc callback, int paramSize, u32 priority, enum HeapID heapID);
+
 
 void ov80_0223A0EC(SysTask *task, void *data);
 

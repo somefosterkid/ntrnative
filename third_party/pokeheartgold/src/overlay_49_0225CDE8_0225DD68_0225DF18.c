@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_49_unk_struct_ov70_02260bb8.h"
 
 #include "error_handling.h"
 #include "heap.h"
@@ -24,8 +25,6 @@ void *ov49_0225D098(void *, int, u32, u32);
 s32 ov49_0225D1C4(void *, UnkStruct_ov49_0225DF18);
 
 u16 ov49_0225D1EC(void *);
-
-s32 ov49_0225D214(void *, void *, u8, s32);
 
 s32 ov49_0225D494(void *, s32);
 

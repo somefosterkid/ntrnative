@@ -5,11 +5,12 @@
 #include "player_data.h"
 #include "overlay_91_unk_struct_ov66_02230dbc.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
+#include "unk_02034354.h"
 
 struct PlayerProfile;
 struct UnkStruct_ov66_0222DFF8_t;
 int sub_020347A0(void);
-PlayerProfile *sub_02034818(int netId);
+
 u16 sub_0203769C(void);
 u32 ov90_0225886C(const UnkStruct_ov114_0225C76C *param0, u32 param1);
 PlayerProfile *Save_PlayerData_GetProfile(SaveData *saveData);

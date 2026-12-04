@@ -15,8 +15,8 @@ enum RotationAxis {
 };
 void sub_020181B0(Field3dObject *obj, Field3dModel *model);
 
-s32 sub_020181A4(void *arg0) {
-    return *(u16 *)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 8)) + 8)) + 4) << 0xC;
+s32 sub_020181A4(const Field3DModelAnimation *arg0) {
+    return ((NNSG3dResAnmCommon *)arg0->animObj->resAnm)->numFrame << 0xC;
 }
 
 void sub_020181B0(Field3dObject *obj, Field3dModel *model) {

@@ -15,7 +15,7 @@ void ov74_0222FEA0(u32 param0);
 u32 ov74_0222FEC8(void);
 BOOL ov74_0222FF28(void);
 
-void *ov74_02231054(void);
+WMParentParam *ov74_02231054(void);
 void ov74_0222FF68(void);
 
 s32 ov74_0222FE78(void) {
@@ -77,9 +77,9 @@ BOOL ov74_0222FF28(void) {
 }
 
 void ov74_0222FF68(void) {
-    void *v0;
+    WMParentParam *v0;
 
     v0 = ov74_02231054();
-    *(u16 *)((u8 *)v0 + 0x18) = WM_GetDispersionBeaconPeriod();
-    *(u16 *)((u8 *)v0 + 0xC) = WM_GetNextTgid();
+    v0->beaconPeriod = WM_GetDispersionBeaconPeriod();
+    v0->tgid = WM_GetNextTgid();
 }

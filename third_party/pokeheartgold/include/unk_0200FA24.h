@@ -4,7 +4,7 @@
 #include "global.h"
 #include "constants/heap.h"
 
-s32 IsPaletteFadeFinished(void);
+BOOL IsPaletteFadeFinished(void);
 
 void sub_0200FC20(u16 arg0);
 

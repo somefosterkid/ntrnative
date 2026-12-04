@@ -9,7 +9,7 @@
 #include "pokemon_types_def.h"
 #include "battle/battle.h"
 
-struct BallRotation;
+struct UnkBallData;
 struct BattleContext;
 struct BattleSystem;
 struct TextOBJ;

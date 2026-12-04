@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_07_battle_anim_common.h"
 
 #include "overlay_07_faint_attack_context.h"
 #include "overlay_07_battle_anim_funcs.h"
@@ -6,7 +7,7 @@
 #include "pokepic.h"
 #include "sprite_system.h"
 
-s32 ov07_02222A44(void *, s32, s32);
+void ov07_02222A44(XYTransformContext *, s32, s32);
 
 s32 ov07_02231E08(void *, s32, s32);
 

@@ -18,7 +18,7 @@ void ov96_021FB400(PokeathlonCourseData *arg0) {
     s32 spC;
     u8 *sp8;
     s32 sp4;
-    u8 *sp0;
+    u16 *sp0;
     u32 temp_r7;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -52,10 +52,10 @@ void ov96_021FB400(PokeathlonCourseData *arg0) {
 loop_2:
         temp_r7 = spC + sp4;
         temp_r4 = &nodes[temp_r7 + 1];
-        temp_r4->progress = *(u16 *)sp0;
-        temp_r4->finishFrame = *(u16 *)(sp0 + 0xA);
+        temp_r4->progress = sp0[0];
+        temp_r4->finishFrame = sp0[5];
         temp_r4->idx = temp_r7;
-        temp_r4->finished = *(u16 *)(sp0 + 0x10);
+        temp_r4->finished = sp0[8];
         temp_r4->tied = 0;
         var_r5 = nodes;
         var_r6 = 0;
@@ -79,7 +79,7 @@ loop_3:
             var_r5->next = temp_r4;
             temp_r4->prev = var_r5;
         }
-        sp0 += 2;
+        sp0 += 1;
         temp_r0_3 = spC + 1;
         spC = temp_r0_3;
         if (temp_r0_3 < 3) {

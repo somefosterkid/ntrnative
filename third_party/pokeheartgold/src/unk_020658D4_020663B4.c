@@ -5,24 +5,23 @@
 #include "overworld_anim_manager.h"
 #include "sys_task.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-void sub_02066420(MapObject *param0, OverworldAnimManager *param1);
-OverworldAnimManager *ov01_021FFF5C(MapObject *param0, int param1);
-void MapObject_ClearSingleMovement(MapObject *mapObj);
-void MapObject_ClearEndMovement(MapObject *mapObj);
-void sub_02066420(MapObject *mapObj, OverworldAnimManager *param1);
-OverworldAnimManager *sub_0206642C(MapObject *param0);
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
-int sub_0205F73C(const MapObject *mapObj);
-OverworldAnimManager *sub_0206642C(MapObject *mapObj);
-void *sub_0205F394(MapObject *mapObj);
+typedef struct LocalMapObject LocalMapObject;
+void sub_02066420(LocalMapObject *param0, OverworldAnimManager *param1);
+OverworldAnimManager *ov01_021FFF5C(LocalMapObject *param0, int param1);
+void MapObject_ClearSingleMovement(LocalMapObject *mapObj);
+void MapObject_ClearEndMovement(LocalMapObject *mapObj);
+void sub_02066420(LocalMapObject *mapObj, OverworldAnimManager *param1);
+OverworldAnimManager *sub_0206642C(LocalMapObject *param0);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
+BOOL sub_0205F73C(const LocalMapObject *mapObj);
+OverworldAnimManager *sub_0206642C(LocalMapObject *mapObj);
+void *sub_0205F394(LocalMapObject *mapObj);
 
-int sub_020663B4(MapObject *mapObj, UnkStruct_0206A0BC *param1);
-int sub_020663E4(MapObject *mapObj, UnkStruct_0206A0BC *param1);
-void sub_02066420(MapObject *mapObj, OverworldAnimManager *param1);
+int sub_020663B4(LocalMapObject *mapObj, UnkStruct_0206A0BC *param1);
+int sub_020663E4(LocalMapObject *mapObj, UnkStruct_0206A0BC *param1);
+void sub_02066420(LocalMapObject *mapObj, OverworldAnimManager *param1);
 
-int sub_020663B4(MapObject *mapObj, UnkStruct_0206A0BC *param1) {
+int sub_020663B4(LocalMapObject *mapObj, UnkStruct_0206A0BC *param1) {
     if (param1->unk_02 == 0) {
         OverworldAnimManager *v0 = ov01_021FFF5C(mapObj, param1->unk_01);
 
@@ -36,7 +35,7 @@ int sub_020663B4(MapObject *mapObj, UnkStruct_0206A0BC *param1) {
     return 0;
 }
 
-int sub_020663E4(MapObject *mapObj, UnkStruct_0206A0BC *param1) {
+int sub_020663E4(LocalMapObject *mapObj, UnkStruct_0206A0BC *param1) {
     if (param1->unk_02 == 0) {
         OverworldAnimManager *v0 = sub_0206642C(mapObj);
 
@@ -53,7 +52,7 @@ int sub_020663E4(MapObject *mapObj, UnkStruct_0206A0BC *param1) {
     return 0;
 }
 
-void sub_02066420(MapObject *mapObj, OverworldAnimManager *param1) {
+void sub_02066420(LocalMapObject *mapObj, OverworldAnimManager *param1) {
     UnkStruct_0206A0BC *v0 = sub_0205F394(mapObj);
 #if defined(SDK_PORT) || defined(NONMATCHING)
     v0->unk_04 = PortHg_DsAddr(param1);

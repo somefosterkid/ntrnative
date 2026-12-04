@@ -29,8 +29,6 @@ typedef struct JournalEntry JournalEntry;
 
 BgConfig *BgConfig_Alloc(enum HeapID heapID);
 
-typedef struct ListMenu2D ListMenu2D;
-
 void ov73_021EA374(SaveData *saveData, UnkStruct_ov59_021D30E0 *param1);
 
 void CommManager_SetState_MixRecords(void);
@@ -229,7 +227,7 @@ void ov59_021D16A0(UnkStruct_020961E8 *param0, OverlayManager *appMan);
 
 void ov73_021E5C74(SysTask *sysTask, void *param1);
 
-int ov73_021E5900(OverlayManager *appMan, int *param1);
+BOOL ov73_021E5900(OverlayManager *appMan, int *param1);
 
 void ov73_021E5D00(void);
 
@@ -255,7 +253,7 @@ BOOL InitializeTouchPad(int);
 
 void ov73_021E7230(UnkStruct_020961E8 *);
 
-int ov73_021E5900(OverlayManager *appMan, int *param1) {
+BOOL ov73_021E5900(OverlayManager *appMan, int *param1) {
     UnkStruct_020961E8 *v0;
     NARC *v1;
 

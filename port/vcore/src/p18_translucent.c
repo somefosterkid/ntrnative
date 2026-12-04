@@ -150,7 +150,7 @@ void vc_p18_plot(VCoreState *s, const VC_Poly *p, int x, int y, u32 depth, u32 r
     f->depth[y][x] = depth;
     f->opaque_id[y][x] = (u8)id;
     f->trans_id[y][x] = 0xFF;
-    *fl = (u8)((*fl & VC_F3_STENCIL) | VC_F3_WRITTEN | (fogbit ? VC_F3_FOG : 0) | (edge ? VC_F3_EDGE : 0));
+    *fl = (u8)((*fl & VC_F3_STENCIL) | VC_F3_WRITTEN | VC_F3_SOLID | (fogbit ? VC_F3_FOG : 0) | (edge ? VC_F3_EDGE : 0));
     return;
   }
 

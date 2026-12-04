@@ -26,6 +26,12 @@
 #include "screen_scroll_manager.h"
 #include "palette.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "sprite_system.h"
+#include "overlay_80_unk_struct_ov104_0223f174.h"
+#include "frontier/frontier_script_manager.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
+#include "frontier/frontier_menu_manager.h"
 
 struct BattleBagCursor;
 
@@ -39,7 +45,6 @@ struct FieldBagCursor;
 
 struct FieldFrontierDTO;
 
-
 struct FrontierGraphics;
 
 struct FrontierMenuManager;
@@ -49,8 +54,6 @@ struct FrontierParticleSystem;
 struct FrontierScriptContext;
 
 struct FrontierScriptManager;
-
-struct G2dRenderer;
 
 struct G3DPipelineBuffers;
 
@@ -78,29 +81,21 @@ struct MsgData;
 
 struct PaletteData;
 
-struct PaletteFadeControl;
+struct SelectedPaletteData;
 
 struct ParticleSystem;
 
-struct SPLAlphaAnim;
 
-struct SPLBehavior;
 
-struct SPLChildResource;
 
-struct SPLColorAnim;
 
 struct SPLEmitter;
 
-struct SPLEmitterState;
 
 struct SPLParticle;
 
-struct SPLResourceHeader;
 
-struct SPLScaleAnim;
 
-struct SPLTexAnim;
 
 struct SaveBlockInfo;
 
@@ -112,11 +107,7 @@ struct SavePageInfo;
 
 struct ScreenScrollManager;
 
-struct SpriteList;
-
 struct SpriteManager;
-
-struct SpriteResourceCollection;
 
 struct GF_2DGfxResObjList;
 
@@ -144,17 +135,11 @@ struct UnkStruct_ov104_0223EBD0_t;
 
 struct UnkStruct_ov104_0223F174_t;
 
-struct UnkStruct_ov63_0222D77C_t;
+struct UnkStruct_ov42_022299C0;
 
 struct Window;
 
 typedef struct BattleFrontier BattleFrontier;
-
-typedef struct {
-    u16 unk_00[8];
-} UnkStruct_ov104_0222E8C8;
-
-typedef u32 TextColor;
 
 typedef struct ListMenuCursor {
     TextColor color;
@@ -172,33 +157,6 @@ typedef struct MessageBank {
 
     MessageBankEntry entries[];
 } MessageBank;
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D {
-    ListMenu2DTemplate template;
-    ListMenuCursor *cursor;
-    int cancelKey;
-    u8 unk14;
-    u8 selectedIndex;
-    u8 maxItemWidth;
-    u8 x;
-    u8 y;
-    u8 maxGlyphWidth;
-    u8 maxGlyphHeight;
-    u8 scheduledScroll;
-    u8 heapID;
-    u8 pad_1D[3];
-} ListMenu2D;
 
 enum SaveBlockID {
     SAVE_BLOCK_ID_NORMAL = 0,
@@ -239,42 +197,12 @@ typedef struct SaveDataState {
     volatile BOOL locked;
 } SaveDataState;
 
-typedef struct PaletteFadeControl {
-    u16 unfadedMask;
-    u16 wait : 6;
-    u16 cur : 5;
-    u16 end : 5;
-    u16 target : 15;
-    u16 sign : 1;
-    u16 step : 4;
-    u16 waitStep : 6;
-    u16 unused : 6;
-} PaletteFadeControl;
-
 void PaletteData_FillPaletteInBuffer(PaletteData *paletteData, enum PaletteBufferId bufferID, enum PaletteSelector selector, u16 fillVal, u16 start, u16 end);
 
 typedef struct SpriteResourcesHeaderList {
     SpriteResourcesHeader *headers;
     int length;
 } SpriteResourcesHeaderList;
-
-typedef struct SpriteSystem {
-    enum HeapID heapID;
-    int spriteManagerCount;
-    BOOL inUse;
-    NNSG2dCellTransferState *cellTransferStates;
-    G2dRenderer renderer;
-} SpriteSystem;
-
-typedef struct SpriteManager {
-    SpriteList *sprites;
-    SpriteResourcesHeaderList *resourceHeaders;
-    GF_2DGfxResHeader *resourcePaths;
-    SpriteResourceCollection *ownedResources[GF_GFX_RES_TYPE_MAX];
-    GF_2DGfxResObjList *unownedResources[GF_GFX_RES_TYPE_MAX];
-    int loadedResourceCount[GF_GFX_RES_TYPE_MAX];
-    int numResourceTypes;
-} SpriteManager;
 
 typedef struct StringTemplateArgHeader {
     u8 unused_00;
@@ -288,102 +216,7 @@ typedef struct StringTemplateArg {
     String *string;
 } StringTemplateArg;
 
-typedef struct FrontierScriptManager FrontierScriptManager;
-
-typedef struct FrontierScriptContext FrontierScriptContext;
-
-typedef BOOL (*FrontierScrCmdFunc)(FrontierScriptContext *);
-
-typedef BOOL (*FrontierShouldResumeScriptFunc)(FrontierScriptContext *);
-
-struct FrontierScriptContext {
-    FrontierScriptManager *frontierSystem;
-    u8 padding[4];
-    u16 unk_08[8];
-    u8 stackPointer;
-    u8 state;
-    const u8 *scriptPtr;
-    const u8 *stack[20];
-    const FrontierScrCmdFunc *cmdTable;
-    u32 cmdTableSize;
-    u16 data[4];
-    struct MsgData *msgLoader;
-    u8 *scripts;
-    FrontierShouldResumeScriptFunc shouldResume;
-    u8 unk_8C;
-};
-
-typedef struct FrontierMenuManager {
-    FrontierScriptManager *scriptMan;
-    SysTask *sysTask;
-    Window window;
-    Window *parent;
-    String *choiceStringBuffers[28];
-    struct MsgData *msgLoader;
-    MessageFormat *strTemplate;
-    u8 sysTaskDelay;
-    u8 unused;
-    u8 initialCursorPos;
-    u8 canExitWithB : 1;
-    u8 freeMsgLoaderOnDelete : 1;
-    u8 unused2 : 4;
-    u8 anchorRight : 1;
-    u8 anchorBottom : 1;
-    u8 anchorX;
-    u8 anchorY;
-    u8 unused3;
-    u8 optionCount;
-    u16 *unused4;
-    u16 *selectedOptionPtr;
-    ListMenu2DTemplate menuTemplate;
-    ListMenu2D *menu;
-    ListMenuItem menuChoiceStrings[28];
-    ListMenuTemplate listMenuTemplate;
-    ListMenu *listMenu;
-    u16 unused5;
-    u16 listMenuAltTextIndex;
-    ListMenuItem listMenuChoiceStrings[28];
-    u16 choicesAltTextEntryIDs[28];
-    u16 cursorPos;
-} FrontierMenuManager;
-
-struct FrontierScriptManager {
-    BattleFrontier *frontier;
-    FrontierScriptContext *ctx[8];
-    UnkStruct_ov104_0222E8C8 unk_24;
-    enum HeapID heapID;
-    u8 unk_38;
-    u8 unk_39;
-    struct MsgData *msgLoader;
-    u8 *script;
-    MessageFormat *strTemplate;
-    String *string;
-    String *fmtString;
-    u8 printerID;
-    s8 numSetContexts;
-    u16 scene;
-    u8 unused[5];
-    u8 movementCount;
-    u8 isMsgBoxOpen;
-    int unused2;
-    FrontierMenuManager *menuMan;
-    Window msgWindow;
-    ListMenu2D *menu;
-    u16 *unused3;
-    void *savingIcon;
-    int unused4[10];
-    Window *castleHostInfoWin;
-    Window *castlePlayer2InfoWin;
-    u16 unk_B0;
-    u16 unk_B2;
-    u16 unk_B4;
-    u16 unk_B6;
-    u16 *unk_B8;
-};
-
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
-
-typedef struct UnkStruct_ov63_0222D77C_t UnkStruct_ov63_0222D77C;
 
 typedef struct CameraPositionHistory {
     int historySize;
@@ -396,220 +229,6 @@ typedef struct CameraPositionHistory {
     BOOL delayZ;
     VecFx32 *positions;
 } CameraPositionHistory;
-
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
-
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 
 typedef struct FrontierParticleSystem {
     ParticleSystem *particleSys[8];
@@ -677,9 +296,6 @@ typedef struct JournalEntry {
 
 void FrontierScriptContext_Pause(FrontierScriptContext *ctx, FrontierShouldResumeScriptFunc shouldResume);
 
-FrontierGraphics *FrontierSystem_GetFrontierMap(FrontierScriptManager *scriptMan);
-
-
 typedef struct UnkStruct_ov104_0223EBD0_t UnkStruct_ov104_0223EBD0;
 
 typedef struct {
@@ -687,9 +303,6 @@ typedef struct {
     SysTask *unk_04;
     u32 unk_08;
 } UnkStruct_ov104_0223F094;
-
-typedef struct UnkStruct_ov104_0223F174_t UnkStruct_ov104_0223F174;
-
 
 void *Frontier_GetData(BattleFrontier *frontier);
 
@@ -802,7 +415,7 @@ typedef struct {
 
 BOOL ov80_0222DCF0(FrontierScriptContext *ctx);
 
-void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, UnkStruct_ov63_0222D77C *param3, u8 *movementCount, enum HeapID heapID);
+void ov80_0222C7B0(s16 localID, UnkStruct_ov104_0223C634 *object, const FrontierAnimCmd *animCmd, struct UnkStruct_ov42_022299C0 *param3, u8 *movementCount, enum HeapID heapID);
 
 BOOL FrtCmd_063(FrontierScriptContext *ctx);
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "message_format.h"
 #include "overlay_82_battle_hall_app.h"
 #include "pm_string.h"
 #include "save.h"
@@ -20,12 +21,9 @@ struct BattleHallApp;
 
 struct BattleHallAppSprite;
 
-
 struct BgConfig;
 
 struct FontSpecialCharsContext;
-
-struct G2dRenderer;
 
 struct Menu;
 
@@ -45,27 +43,13 @@ struct PokemonSummary;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct String;
 
 struct StringList;
 
-struct StringTemplate;
-
 struct TextPrinterTemplate;
 
 struct Window;
-
-typedef struct StringTemplate StringTemplate;
-
-void StringExpandPlaceholders(const StringTemplate *template, String *dst, const String *fmtString);
 
 typedef struct ApplicationManager ApplicationManager;
 
@@ -106,7 +90,6 @@ enum BgLayer {
 void FillWindowPixelBuffer(Window *window, u8 val);
 
 typedef struct FontSpecialCharsContext FontSpecialCharsContext;
-
 
 void ReadMsgDataIntoString(const struct MsgData *loader, u32 entryID, String *string);
 

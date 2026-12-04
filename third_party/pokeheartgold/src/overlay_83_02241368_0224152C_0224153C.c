@@ -4,6 +4,8 @@
 
 #include "frontier/overlay_80_022340E8.h"
 
+#include "overlay_83_battle_castle_self_app.h"
+
 #include "bg_window.h"
 #include "filesystem.h"
 #include "options.h"
@@ -85,15 +87,15 @@ struct SpriteAnimFrame {
 
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
-void ov83_02240C8C(BattleFactoryApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font);
+void ov83_02240C8C(BattleCastleSelfApp *app, Window *window, u32 xOffset, u32 yOffset, u8 font);
 
-void ov83_02240CFC(BattleFactoryApp *, Window *, u32, u32, u8);
+void ov83_02240CFC(BattleCastleSelfApp *, Window *, u32, u32, u8);
 
-void ov83_02240F7C(BattleFactoryApp *, u16 *, u16 *, u16 *, u16 *);
+void ov83_02240F7C(BattleCastleSelfApp *, u16 *, u16 *, u16 *, u16 *);
 
-void ov83_0224153C(BattleFactoryApp *app, Window *window);
+void ov83_0224153C(BattleCastleSelfApp *app, Window *window);
 
-void ov83_0224153C(BattleFactoryApp *app, Window *window) {
+void ov83_0224153C(BattleCastleSelfApp *app, Window *window) {
     u16 x, y, playerXOffset, playerYOffset, partnerXOffset, partnerYOffset;
 
     ov83_02240F7C(app, &playerXOffset, &playerYOffset, &partnerXOffset, &partnerYOffset);

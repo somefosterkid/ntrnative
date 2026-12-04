@@ -11,6 +11,7 @@
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_afterimage_context.h"
 #include "overlay_07_quick_attack_context.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -171,7 +172,6 @@ void SetBgPriority(u8 bgLayer, u8 priority);
 
 int ov07_0221FAE8(BattleAnimSystem *system);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_0222BC7C(BattleAnimSystem *system);
 

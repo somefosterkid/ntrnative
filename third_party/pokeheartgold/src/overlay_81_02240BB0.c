@@ -19,7 +19,7 @@ void ov81_02241364(BattleFactoryApp *arg0);
 
 void ov81_0224275C(BattleFactoryApp *arg0);
 
-s32 ov81_02242B38(void *);
+void ov81_02242B38(BattleFactoryAppSpriteManager *spriteMan);
 
 void *ov81_02242D74(BattleFactoryAppPanelSprite *panelSprite);
 

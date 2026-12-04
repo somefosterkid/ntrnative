@@ -4,13 +4,14 @@ struct PokemonSummary;
 #include "touchscreen.h"
 #include "sprite.h"
 #include "pokemon_summary_app.h"
+#include "unk_0208B1AC.h"
 
 extern TouchscreenHitbox _021038B8;
 
 s32 sub_0208AEB4(void *unused);
 
 s32 sub_0208AF08(void *, s32);
-s32 sub_0208BCB4(PokemonSummary *);
+
 s32 sub_0208AED4(struct PokemonSummary *arg0);
 
 s32 sub_0208AEB4(void *unused) {

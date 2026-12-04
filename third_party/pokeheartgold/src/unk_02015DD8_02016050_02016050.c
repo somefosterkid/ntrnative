@@ -1,20 +1,18 @@
 #include "global.h"
 #include "constants/heap.h"
 
-struct SoftwareSpriteChars;
+struct SoftwareSpritePalette;
 
-typedef struct SoftwareSpriteChars SoftwareSpriteChars;
+typedef struct SoftwareSpritePalette SoftwareSpritePalette;
 
-struct SoftwareSpriteChars {
-    NNSGfdTexKey vramKey;
-    NNSG2dImageProxy proxy;
+struct SoftwareSpritePalette {
+    NNSGfdPlttKey vramKey;
+    NNSG2dImagePaletteProxy proxy;
 };
 
-SoftwareSpriteChars *sub_0201608C(int count, enum HeapID heapID);
+void sub_02016050(SoftwareSpritePalette *palette);
 
-void sub_02016050(SoftwareSpriteChars *chars);
-
-void sub_02016050(SoftwareSpriteChars *chars) {
-    chars->vramKey = 0;
-    NNS_G2dInitImagePaletteProxy((struct NNSG2dImagePaletteProxy *)(&chars->proxy));
+void sub_02016050(SoftwareSpritePalette *palette) {
+    palette->vramKey = 0;
+    NNS_G2dInitImagePaletteProxy(&palette->proxy);
 }

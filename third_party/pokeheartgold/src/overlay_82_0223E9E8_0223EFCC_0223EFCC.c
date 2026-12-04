@@ -17,15 +17,14 @@
 #include "pokemon_summary_app.h"
 #include "list_menu_items.h"
 #include "gf_gfx_planes.h"
+#include "overlay_80_frontier_brain_encounter.h"
+#include "list_menu_2d.h"
 
 struct BallSeal;
 
 struct BattleHallApp;
 
 struct BattleHallAppSprite;
-
-
-struct G2dRenderer;
 
 struct ListMenu2D;
 
@@ -34,12 +33,6 @@ struct ListMenu2DTemplate;
 struct Party;
 
 struct Pokemon;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -69,22 +62,7 @@ void CopyWindowToVram(Window *window);
 
 void FillWindowPixelBuffer(Window *window, u8 val);
 
-typedef u32 TextColor;
-
 u8 AddTextPrinterParameterizedWithColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color, PrinterCallback_t callback);
-
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
 
 enum BattleHallAppState {
     STATE_FADE_IN = 0,

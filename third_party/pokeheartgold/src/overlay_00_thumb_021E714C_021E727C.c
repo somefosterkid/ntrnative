@@ -1,4 +1,6 @@
 #include "global.h"
+
+#include "ptr_align.h"
 #include "gs/nonport.h"
 #include "overlay_00_nintendo_wfcmanager.h"
 #include "constants/heap.h"
@@ -26,6 +28,6 @@ void ov00_021E727C(int index) {
             _0221A680->receiveBuffersOnGlobalHeap[index] = 0;
         }
 
-        DWC_SetRecvBuffer(index, ((void *)(((size_t)(_0221A680->receiveBuffers[index]) + (32 - 1)) / (32) * (32))), 4096);
+        DWC_SetRecvBuffer(index, PTR_ALIGN_UP(_0221A680->receiveBuffers[index], 32), 4096);
     }
 }

@@ -17,10 +17,8 @@
 #include "sys_task.h"
 #include "unk_0200A090.h"
 
-struct MapObject;
-typedef struct MapObject MapObject;
-void MapObject_CopyPositionVector(const MapObject *mapObj, VecFx32 *pos);
-void MapObject_SetPositionVector(MapObject *mapObj, const VecFx32 *pos);
+void MapObject_CopyPositionVector(const LocalMapObject *mapObj, VecFx32 *pos);
+void MapObject_SetPositionVector(LocalMapObject *mapObj, const VecFx32 *pos);
 int sub_02061248(FieldSystem *fieldSystem, VecFx32 *pos, int dynamicHeightCalculationEnabled);
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -628,22 +626,22 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-void MapObject_SetFlagsBits(MapObject *mapObj, u32 flag);
-void MapObject_ClearFlagsBits(MapObject *mapObj, u32 flag);
-FieldSystem *MapObject_GetFieldSystem(const MapObject *mapObj);
-int MapObject_CheckIgnoreHeights(const MapObject *mapObj);
-int MapObject_CheckFlag29(const MapObject *mapObj);
-void MapObject_SetPreviousY(MapObject *mapObj, int y);
-int MapObject_GetYCoord(const MapObject *mapObj);
-void MapObject_SetCurrentY(MapObject *mapObj, int y);
+void MapObject_SetFlagsBits(LocalMapObject *mapObj, u32 flag);
+void MapObject_ClearFlagsBits(LocalMapObject *mapObj, u32 flag);
+FieldSystem *MapObject_GetFieldSystem(const LocalMapObject *mapObj);
+BOOL MapObject_CheckIgnoreHeights(const LocalMapObject *mapObj);
+BOOL MapObject_CheckFlag29(const LocalMapObject *mapObj);
+void MapObject_SetPreviousY(LocalMapObject *mapObj, int y);
+int MapObject_GetYCoord(const LocalMapObject *mapObj);
+void MapObject_SetCurrentY(LocalMapObject *mapObj, int y);
 u8 GetMetatileBehavior(const FieldSystem *fieldSystem, const int tileX, const int tileZ);
-void sub_0205F4FC(MapObject *mapObj, u16 tileBehavior);
-void sub_0205F50C(MapObject *mapObj, u16 tileBehavior);
-int sub_0205F8D0(const MapObject *mapObj);
-int MapObject_GetPreviousXCoord(const MapObject *mapObj);
-int MapObject_GetPreviousZCoord(const MapObject *mapObj);
-int MapObject_GetXCoord(const MapObject *mapObj);
-int MapObject_GetZCoord(const MapObject *mapObj);
+void sub_0205F4FC(LocalMapObject *mapObj, u16 tileBehavior);
+void sub_0205F50C(LocalMapObject *mapObj, u16 tileBehavior);
+BOOL sub_0205F8D0(const LocalMapObject *mapObj);
+int MapObject_GetPreviousXCoord(const LocalMapObject *mapObj);
+int MapObject_GetPreviousZCoord(const LocalMapObject *mapObj);
+int MapObject_GetXCoord(const LocalMapObject *mapObj);
+int MapObject_GetZCoord(const LocalMapObject *mapObj);
 enum MovementType {
     MOVEMENT_TYPE_NONE                       =  0,
     MOVEMENT_TYPE_PLAYER                     =  1,
@@ -715,17 +713,17 @@ enum MovementType {
     MOVEMENT_TYPE_067                        = 67,
     MAX_MOVEMENT_TYPE                        = 68,
 };
-u32 MapObject_GetMovement(const MapObject *mapObj);
-void sub_0205F430(MapObject *mapObj);
+u32 MapObject_GetMovement(const LocalMapObject *mapObj);
+void sub_0205F430(LocalMapObject *mapObj);
 
-void sub_0206101C(MapObject *mapObj, int dir, fx32 distance);
-int sub_02061070(MapObject *mapObj);
-int sub_02061108(MapObject *mapObj);
+void sub_0206101C(LocalMapObject *mapObj, int dir, fx32 distance);
+int sub_02061070(LocalMapObject *mapObj);
+int sub_02061108(LocalMapObject *mapObj);
 void sub_02061190(int dir, VecFx32 *vec, fx32 val);
 void sub_020611C8(int x, int z, VecFx32 *outVec);
-void sub_020611DC(MapObject *mapObj);
+void sub_020611DC(LocalMapObject *mapObj);
 
-void sub_0206101C(MapObject *mapObj, int dir, fx32 distance)
+void sub_0206101C(LocalMapObject *mapObj, int dir, fx32 distance)
 {
     VecFx32 pos;
 
@@ -749,7 +747,7 @@ void sub_0206101C(MapObject *mapObj, int dir, fx32 distance)
     MapObject_SetPositionVector(mapObj, &pos);
 }
 
-int sub_02061070(MapObject *mapObj)
+int sub_02061070(LocalMapObject *mapObj)
 {
     VecFx32 pos, updatedPos;
 
@@ -778,7 +776,7 @@ int sub_02061070(MapObject *mapObj)
     return heightUpdated;
 }
 
-int sub_02061108(MapObject *mapObj)
+int sub_02061108(LocalMapObject *mapObj)
 {
     u8 prevTileBehavior = GetMetatileBehavior_None();
     u8 currTileBehavior = prevTileBehavior;
@@ -830,7 +828,7 @@ void sub_020611C8(int x, int z, VecFx32 *outVec)
     outVec->z = (((z) << 4) * ((fx32) 0x0000000000001000L)) + ((16 * ((fx32) 0x0000000000001000L)) >> 1) ;
 }
 
-void sub_020611DC(MapObject *mapObj)
+void sub_020611DC(LocalMapObject *mapObj)
 {
     int movementType = MapObject_GetMovement(mapObj);
 

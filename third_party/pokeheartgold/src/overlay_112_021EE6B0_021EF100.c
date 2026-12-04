@@ -11,8 +11,6 @@ struct UnkStruct_ov112_021EA230;
 
 s32 ov112_021F051C(void *);
 
-s32 sub_02093354(void *);
-
 s32 ov112_021EF100(Ov112PokewalkerApp *arg0) {
     s32 v0;
 

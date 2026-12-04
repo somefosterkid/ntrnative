@@ -7,9 +7,7 @@
 #include "overlay_07_bg_scroll_context.h"
 #include "sys_task.h"
 
-void ov07_02222CAC(BgScrollContext *ctx);
-
-void ov07_02222B30(BgScrollContext *, BgScrollContext *, u8 *, u8 *);
+void ov07_02222CAC(void *param);
 
 void *ov07_02222D90(u32);
 
@@ -35,6 +33,6 @@ BgScrollContext *ov07_02222CCC(u8 startY, u8 endY, u16 angleIncrement, fx32 ampl
     pSVar3 = sub_02014AD8(heapID);
     pBVar1->screenScrollMgr = pSVar3;
     sub_02014B08(pBVar1->screenScrollMgr, startY, endY, angleIncrement, amplitude, (s32)speed, uVar2, initValue, priority);
-    ov07_02222B30(pBVar1, pBVar1, (u8 *)(ov07_02222CAC), (u8 *)(ov07_02222CC0));
+    ov07_02222B30(&pBVar1->dmaController, pBVar1, ov07_02222CAC, ov07_02222CC0);
     return pBVar1;
 }

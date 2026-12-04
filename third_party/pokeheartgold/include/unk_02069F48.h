@@ -12,7 +12,7 @@ typedef struct {
     s16 unk_04;
     u16 unk_06;
 #if defined(SDK_PORT) || defined(NONMATCHING)
-    u32 unk_08; // the MapObject followed, as a DS address (PortHg_DsAddr): saved with the map object (unkD8 buffer)
+    u32 unk_08; // the LocalMapObject followed, as a DS address (PortHg_DsAddr): saved with the map object (unkD8 buffer)
 #else
     struct LocalMapObject *unk_08;
 #endif

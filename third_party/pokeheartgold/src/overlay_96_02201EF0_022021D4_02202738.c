@@ -2,12 +2,6 @@
 
 #include "overlay_96_ov96_02203468work.h"
 
-typedef struct Ov96Packet {
-    u16 sums[4];   // 0x00
-    u16 cells[12]; // 0x08
-    u32 bits;      // 0x20
-} Ov96Packet;
-
 void ov96_02202738(Ov96_02203468Work *work, Ov96Packet *pkt);
 
 void ov96_02202738(Ov96_02203468Work *work, Ov96Packet *pkt) {

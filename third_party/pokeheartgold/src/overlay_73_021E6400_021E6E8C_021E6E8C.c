@@ -13,8 +13,6 @@
 
 struct BgConfig;
 
-struct G2dRenderer;
-
 struct GameStats;
 
 struct JournalEntry;
@@ -26,14 +24,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -53,8 +43,6 @@ struct UnkStruct_020961E8_t;
 
 struct Window;
 
-
-
 typedef struct UnkStruct_0205C22C_t UnkStruct_0205C22C;
 
 enum TaskState {
@@ -62,17 +50,9 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 
-
 typedef struct JournalEntry JournalEntry;
 
-
-
-
-
-
-
 typedef struct Menu Menu;
-
 
 enum FadeType {
     FADE_TYPE_BRIGHTNESS_OUT = 0,

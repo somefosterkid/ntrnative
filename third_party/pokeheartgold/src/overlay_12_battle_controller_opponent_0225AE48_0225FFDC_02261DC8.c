@@ -11,7 +11,7 @@ BOOL ov12_02261DC8(TrainerEncounterData *arg0, ManagedSprite *unused) {
     s32 v4;
     u32 v0;
     u8 v3;
-    void *v1;
+    s32 *v1;
 
     v4 = 0;
     v0 = ManagedSprite_GetUserAttrForCurrentAnimFrame(arg0->managedSprite);
@@ -19,9 +19,9 @@ BOOL ov12_02261DC8(TrainerEncounterData *arg0, ManagedSprite *unused) {
     case 0x1:
         if (arg0->ballFlashStarted == 0) {
             arg0->ballFlashStarted = 1;
-            v1 = Heap_Alloc(HEAP_ID_BATTLE, 8U);
-            *(s32 *)v1 = 0;
-            *(s32 *)((u8 *)v1 + 4) = 0;
+            v1 = Heap_Alloc(HEAP_ID_BATTLE, 2 * sizeof(s32));
+            v1[0] = 0;
+            v1[1] = 0;
             SysTask_CreateOnMainQueue(ov12_02261E40, v1, 0U);
         }
         break;

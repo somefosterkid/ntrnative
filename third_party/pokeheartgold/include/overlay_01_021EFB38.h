@@ -49,6 +49,7 @@ void ov01_021F0C7C(SysTask *param0, void *param1);
 
 void ov01_021F0DC8(int *param0);
 
+void ov01_021F0DDC(struct FieldSystem *fieldSystem);
 void ov01_021F0E74(void);
 u8 ov01_021F0E90(void);
 void ov01_021F0EAC(void);

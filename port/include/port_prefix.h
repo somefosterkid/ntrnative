@@ -43,7 +43,15 @@ _Static_assert((char)-1 < 0, "plain char must be signed (-fsigned-char)");
 // The game's exit() is MSL's, which returns (port/src/boot_exit.c), not the host's: the heap's debug dump calls it
 // where Black goes on. An object-like macro, after the host's <stdlib.h> (libntr's headers include it): the struct
 // members named exit (procs' function tables) are renamed alike in every game file.
+// The host's files (port/meson.build's porthost, BWPORT_HOST: port/src but the DS-side stand-ins) get an exit() that ends
+// the process: PORT_HostExit (port/src/quit_flush.c) closes the captures, flushes every stream and _Exits (no atexit
+// handlers under the game's live threads, as libntr's SIM_Quit). It never returns.
+#ifdef BWPORT_HOST
+void PORT_HostExit(int status) __attribute__((noreturn));
+#define exit PORT_HostExit
+#else
 void PORT_MslExit(int status);
 #define exit PORT_MslExit
+#endif
 
 #endif // BWPORT_PORT_PREFIX_H

@@ -33,7 +33,7 @@ struct SoftwareSpritePalette;
 struct Sprite;
 struct SpriteList;
 struct SpriteResource;
-struct SpriteResourceCollection;
+struct GF_2DGfxResMan;
 struct String;
 struct SysTask;
 struct Window;
@@ -56,7 +56,7 @@ typedef struct ChooseStarterApp {
     struct Menu *confirmationMenu;
     G2dRenderer g2dRenderer;
     struct SpriteList *spriteList;
-    struct SpriteResourceCollection *spriteResourceCollection[6];
+    struct GF_2DGfxResMan *spriteResourceCollection[6];
     struct PokemonSpriteManager *spriteManager;
     struct PokemonSprite *sprites[3];
     struct { struct PokemonSprite *sprite; struct { struct { s32 frameCount; s32 frameCountIncrement; s32 frameCountRange; s32 frameCountMax; } x; struct { s32 frameCount; s32 frameCountIncrement; s32 frameCountRange; s32 frameCountMax; } y; struct { s32 frameCount; s32 frameCountIncrement; s32 frameCountRange; s32 frameCountMax; } scale; int frameCount; int frameCountIncrement; } previewAnimation; struct SysTask *movementTask; } previewGraphics;

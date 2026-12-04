@@ -1,5 +1,8 @@
 #include "global.h"
 
+#include "battle/battle.h"
+#include "overlay_07_ball_rotation.h"
+
 #include "battle/battler_sprite_context.h"
 #include "sprite_resources_header.h"
 #include "constants/heap.h"
@@ -18,8 +21,9 @@
 #include "camera.h"
 #include "particle_system.h"
 #include "overlay_07_battle_anim_common.h"
+#include "overlay_07_value_lerp_context.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BallThrow;
 
@@ -47,25 +51,17 @@ struct PokemonSpriteShadow;
 
 struct PokemonSpriteTransforms;
 
-struct SPLAlphaAnim;
 
-struct SPLBehavior;
 
-struct SPLChildResource;
 
-struct SPLColorAnim;
 
 struct SPLEmitter;
 
-struct SPLEmitterState;
 
 struct SPLParticle;
 
-struct SPLResourceHeader;
 
-struct SPLScaleAnim;
 
-struct SPLTexAnim;
 
 struct SpriteAnimFrame;
 
@@ -83,13 +79,11 @@ struct SysTask;
 
 struct SysTaskManager;
 
-struct UnkStruct_ov12_02236648_t;
 
 struct ValueLerpContext;
 
 struct XYTransformContext;
 
-typedef struct BallRotation BallRotation;
 
 typedef struct SpriteAnimFrame {
     s8 spriteFrame;
@@ -193,245 +187,6 @@ typedef struct SpriteResourcesHeaderList {
 
 void ManagedSprite_SetAnimationFrame(ManagedSprite *managedSprite, u16 frame);
 
-typedef struct UnkStruct_ov12_02236648_t UnkStruct_ov12_02236648;
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    int unk_04;
-    enum HeapID heapID;
-    int unk_0C;
-    int unk_10;
-} UnkStruct_ov12_02236690;
-
-typedef struct BattleSystem BattleSystem;
-
-typedef struct BallThrow {
-    int type;
-    enum HeapID heapID;
-    int mode;
-    int target;
-    int ballID;
-    int bgPrio;
-    int surface;
-    SpriteSystem *cellActorSys;
-    PaletteData *paletteSys;
-    BattleSystem *battleSys;
-} BallThrow;
-
-typedef struct SPLBehavior {
-    void (*applyFunc)(const void *, struct SPLParticle *, VecFx32 *, struct SPLEmitter *);
-    const void *object;
-} SPLBehavior;
-
-typedef union SPLResourceFlags {
-    u32 all;
-    struct {
-        u32 emissionType : 4;
-        u32 drawType : 2;
-        u32 circleAxis : 2;
-        u32 hasScaleAnim : 1;
-        u32 hasColorAnim : 1;
-        u32 hasAlphaAnim : 1;
-        u32 hasTexAnim : 1;
-        u32 hasRotation : 1;
-        u32 randomInitAngle : 1;
-
-        u32 selfMaintaining : 1;
-        u32 followEmitter : 1;
-        u32 hasChildResource : 1;
-        u32 polygonRotAxis : 2;
-        u32 polygonReferencePlane : 1;
-        u32 randomizeLoopedAnim : 1;
-        u32 drawChildrenFirst : 1;
-        u32 hideParent : 1;
-        u32 useViewSpace : 1;
-        u32 hasGravityBehavior : 1;
-        u32 hasRandomBehavior : 1;
-        u32 hasMagnetBehavior : 1;
-        u32 hasSpinBehavior : 1;
-        u32 hasCollisionPlaneBehavior : 1;
-        u32 hasConvergenceBehavior : 1;
-        u32 hasFixedPolygonID : 1;
-        u32 childHasFixedPolygonID : 1;
-    };
-} SPLResourceFlags;
-
-typedef union SPLChildResourceFlags {
-    u16 all;
-    struct {
-        u16 usesBehaviors : 1;
-        u16 hasScaleAnim : 1;
-        u16 hasAlphaAnim : 1;
-        u16 rotationType : 2;
-        u16 followEmitter : 1;
-        u16 useChildColor : 1;
-        u16 drawType : 2;
-        u16 polygonRotAxis : 2;
-        u16 polygonReferencePlane : 1;
-        u16 : 4;
-    };
-} SPLChildResourceFlags;
-
-typedef union SPLCurveInOut {
-    u16 all;
-    struct {
-        u16 in : 8;
-        u16 out : 8;
-    };
-} SPLCurveInOut;
-
-typedef union SPLCurveInPeakOut {
-    u32 all;
-    struct {
-        u32 in : 8;
-        u32 peak : 8;
-        u32 out : 8;
-        u32 : 8;
-    };
-} SPLCurveInPeakOut;
-
-typedef struct SPLResourceHeader {
-    SPLResourceFlags flags;
-    VecFx32 emitterBasePos;
-    fx32 emissionCount;
-    fx32 radius;
-    fx32 length;
-    VecFx16 axis;
-    GXRgb color;
-    fx32 initVelPosAmplifier;
-    fx32 initVelAxisAmplifier;
-    fx32 baseScale;
-    fx16 aspectRatio;
-    u16 startDelay;
-    s16 minRotation;
-    s16 maxRotation;
-    u16 initAngle;
-    u16 reserved;
-    u16 emitterLifeTime;
-    u16 particleLifeTime;
-
-    struct {
-        u32 baseScale : 8;
-        u32 lifeTime : 8;
-        u32 initVel : 8;
-        u32 : 8;
-    } randomAttenuation;
-
-    struct {
-        u32 emissionInterval : 8;
-        u32 baseAlpha : 8;
-        u32 airResistance : 8;
-        u32 textureIndex : 8;
-        u32 loopFrames : 8;
-        u32 dbbScale : 16;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 scaleAnimDir : 3;
-        u32 dpolFaceEmitter : 1;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 : 30;
-    } misc;
-    fx16 polygonX;
-    fx16 polygonY;
-    struct {
-        u32 flags : 8;
-        u32 : 24;
-    } userData;
-} SPLResourceHeader;
-
-typedef struct SPLScaleAnim {
-    fx16 start;
-    fx16 mid;
-    fx16 end;
-    SPLCurveInOut curve;
-    struct {
-        u16 loop : 1;
-        u16 : 15;
-    } flags;
-    u16 padding;
-} SPLScaleAnim;
-
-typedef struct SPLColorAnim {
-    GXRgb start;
-    GXRgb end;
-    SPLCurveInPeakOut curve;
-    struct {
-        u16 randomStartColor : 1;
-        u16 loop : 1;
-        u16 interpolate : 1;
-        u16 : 13;
-    } flags;
-    u16 padding;
-} SPLColorAnim;
-
-typedef struct SPLAlphaAnim {
-    union {
-        u16 all;
-        struct {
-            u16 start : 5;
-            u16 mid : 5;
-            u16 end : 5;
-            u16 : 1;
-        };
-    } alpha;
-    struct {
-        u16 randomRange : 8;
-        u16 loop : 1;
-        u16 : 7;
-    } flags;
-    SPLCurveInOut curve;
-    u16 padding;
-} SPLAlphaAnim;
-
-typedef struct SPLTexAnim {
-    u8 textures[8];
-    struct {
-        u32 frameCount : 8;
-        u32 step : 8;
-        u32 randomizeInit : 1;
-        u32 loop : 1;
-        u32 : 14;
-    } param;
-} SPLTexAnim;
-
-typedef struct SPLChildResource {
-    SPLChildResourceFlags flags;
-    fx16 randomInitVelMag;
-    fx16 endScale;
-    u16 lifeTime;
-    u8 velocityRatio;
-    u8 scaleRatio;
-    GXRgb color;
-    struct {
-        u32 emissionCount : 8;
-        u32 emissionDelay : 8;
-        u32 emissionInterval : 8;
-        u32 texture : 8;
-        u32 textureTileCountS : 2;
-        u32 textureTileCountT : 2;
-        u32 flipTextureS : 1;
-        u32 flipTextureT : 1;
-        u32 dpolFaceEmitter : 1;
-        u32 : 25;
-    } misc;
-} SPLChildResource;
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 
 void ov07_022344B4(BallRotation *param0, u16 param1);
 
@@ -474,11 +229,6 @@ typedef struct CameraPositionHistory {
     VecFx32 *positions;
 } CameraPositionHistory;
 
-typedef struct ValueLerpContext {
-    s32 value;
-    s32 data[4];
-} ValueLerpContext;
-
 typedef struct PaletteFadeContext {
     BOOL active;
     SysTask *task;
@@ -511,51 +261,6 @@ PaletteFadeContext *ov07_02222F10(PaletteData *paletteData, enum HeapID heapID, 
 
 u16 LCRandom(void);
 
-struct UnkStruct_ov12_02236648_t {
-    UnkStruct_ov12_02236690 unk_00;
-    SPLEmitter *unk_14;
-    ParticleSystem *unk_18;
-    int unk_1C;
-    int unk_20;
-};
-
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-} UnkStruct_ov12_02237C54_sub1;
-
-struct BallRotation {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    int unk_10;
-    int unk_14;
-    int unk_18;
-    BOOL unk_1C;
-    u8 unk_20;
-    u8 unk_21;
-    s8 unk_22;
-    u8 pad_23[1];
-    BOOL unk_24;
-    BOOL unk_28;
-    SpriteManager *unk_2C;
-    ManagedSprite *unk_30;
-    ValueLerpContext unk_34;
-    XYTransformContext unk_48[2];
-    BallThrow unk_90;
-    UnkStruct_ov12_02237C54_sub1 unk_B8;
-    SysTask *unk_CC;
-    UnkStruct_ov12_02236648 *unk_D0;
-    PaletteFadeContext *unk_D4;
-    BattleMonOBJData *unk_D8;
-    int unk_DC;
-};
 
 BOOL ov07_02232540(int param0);
 
@@ -595,7 +300,7 @@ BOOL ov07_02233874(BallRotation *param0) {
                     int v1;
 
                     v1 = ManagedSprite_GetPaletteOverrideOffset(param0->unk_30);
-                    param0->unk_D4 = ov07_02222F10(param0->unk_90.paletteSys, param0->unk_90.heapID, (enum PaletteBufferId)(2), v1 * 16, 16, -2, 2, 0, 14, 0xFFFF, 1002);
+                    param0->unk_D4 = ov07_02222F10(param0->unk_90.paletteData, param0->unk_90.heapID, (enum PaletteBufferId)(2), v1 * 16, 16, -2, 2, 0, 14, 0xFFFF, 1002);
                 }
             }
         }
@@ -647,7 +352,7 @@ BOOL ov07_02233874(BallRotation *param0) {
                 int v2;
 
                 v2 = ManagedSprite_GetPaletteOverrideOffset(param0->unk_30);
-                param0->unk_D4 = ov07_02222F10(param0->unk_90.paletteSys, param0->unk_90.heapID, (enum PaletteBufferId)(2), v2 * 16, 16, -2, 2, 0, 14, 0xFFFF, 1002);
+                param0->unk_D4 = ov07_02222F10(param0->unk_90.paletteData, param0->unk_90.heapID, (enum PaletteBufferId)(2), v2 * 16, 16, -2, 2, 0, 14, 0xFFFF, 1002);
             }
 
             param0->unk_28 = 1;

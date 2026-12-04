@@ -21,26 +21,26 @@ void sub_02061874(LocalMapObject *param_1, void *param_2) {
 
 s32 sub_02062428(LocalMapObject *mapObj);
 
-u32 sub_02061894(LocalMapObject *param_1, void *param_2) {
+u32 sub_02061894(LocalMapObject *param_1, UnkStruct_02061754 *param_2) {
     s32 iVar1;
 
     iVar1 = sub_02062428(param_1);
     if (iVar1 == 0) {
         return 0;
     }
-    *(u32 *)((u8 *)param_2 + 4) = 0;
-    *(u8 *)((u8 *)param_2 + 2) = 2;
+    param_2->unk_04 = 0;
+    param_2->unk_02 = 2;
     return 1;
 }
 
-u32 sub_020618B0(LocalMapObject *param_1, void *param_2) {
+u32 sub_020618B0(LocalMapObject *param_1, UnkStruct_02061754 *param_2) {
     s32 iVar1;
 
-    iVar1 = *(s32 *)((u8 *)param_2 + 4) + 1;
-    *(s32 *)((u8 *)param_2 + 4) = iVar1;
+    iVar1 = param_2->unk_04 + 1;
+    param_2->unk_04 = iVar1;
     if (iVar1 < 0x18) {
         return 0;
     }
-    *(u8 *)((u8 *)param_2 + 2) = 3;
+    param_2->unk_02 = 3;
     return 1;
 }

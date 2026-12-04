@@ -11,6 +11,7 @@
 #include "overlay_07_battle_anim_common.h"
 #include "overlay_07_value_lerp_context.h"
 #include "pokepic.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
@@ -265,7 +266,6 @@ enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_DOUBLE,
 };
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 enum HeapID ov07_0221BFD0(BattleAnimSystem *system);
 
@@ -317,7 +317,6 @@ void ov07_0222CE10(BattleAnimSystem *system) {
 
 void ov07_022227A8(XYTransformContext *ctx, s16 extentX, s16 extentY, u32 interval, u32 amount);
 
-u8 ov07_02231924(BattleAnimSystem *system, int battler);
 
 void ov07_0222CEC0(BattleAnimSystem *system);
 

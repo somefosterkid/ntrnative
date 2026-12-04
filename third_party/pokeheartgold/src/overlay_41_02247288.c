@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "constants/heap.h"
 #include "filesystem_files_def.h"
@@ -48,12 +50,6 @@ struct SoftwareSpriteChars;
 struct SoftwareSpriteManager;
 
 struct SoftwareSpritePalette;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -133,11 +129,10 @@ typedef struct {
     int unk_3C;
     BgConfig *unk_40;
     SpriteList *unk_44;
-    SpriteResourceCollection *unk_48[4];
+    GF_2DGfxResMan *unk_48[4];
     G2dRenderer unk_58;
     NARC *unk_5C;
 } UnkStruct_ov22_0225A0E4;
-
 
 typedef struct {
     SoftwareSpriteManager *unk_00;
@@ -153,9 +148,9 @@ typedef struct {
 
 void ov41_02247F3C(UnkStruct_ov22_02257964 *param0, UnkStruct_ov22_0225B388 *param1);
 
-void ov41_02247FE0(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, int param3);
+void ov41_02247FE0(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, enum HeapID param3);
 
-void ov41_02247FFC(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, int param3);
+void ov41_02247FFC(UnkStruct_ov22_02257964 *param0, Pokemon *param1, PokepicTemplate *param2, enum HeapID param3);
 
 void ov41_02248158(UnkStruct_ov22_02257964 *param0);
 
@@ -365,9 +360,9 @@ void ov41_02247288(UnkStruct_ov22_02255D44 *param0, Pokemon *mon, int param2, BO
         PokepicTemplate v1;
 
         if (param3 == 0) {
-            ov41_02247FE0(&param0->unk_458, mon, &v1, 14);
+            ov41_02247FE0(&param0->unk_458, mon, &v1, HEAP_ID_14);
         } else {
-            ov41_02247FFC(&param0->unk_458, mon, &v1, 14);
+            ov41_02247FFC(&param0->unk_458, mon, &v1, HEAP_ID_14);
         }
 
         ov41_022495C8(&param0->unk_00, &v1);

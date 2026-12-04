@@ -2,7 +2,7 @@
 #include "global.h"
 #include "battle/battle.h"
 
-/* type copied from src/overlay_10_trainer_ai_0221C278.c:1022 (defined in a .c file) */
+/* type copied from src/overlay_10_trainer_ai_0221C278.c:729 (defined in a .c file) */
 typedef void (*AICommandFunc)(BattleSystem *, BattleContext *);
 
 extern char ov10_0221C384[];

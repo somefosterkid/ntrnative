@@ -67,15 +67,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -95,7 +91,6 @@ struct MapLoadMode;
 
 struct MapMatrix;
 
-struct MapObject;
 
 struct MapObjectManager;
 
@@ -132,14 +127,6 @@ struct RadarChain;
 struct SaveData;
 
 struct Signpost;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -180,8 +167,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct WiFiList;
 
 struct Window;
-
-typedef struct MapObject MapObject;
 
 
 enum MapHeaderID {
@@ -804,8 +789,6 @@ typedef struct JournalEntry JournalEntry;
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -894,9 +877,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 extern int (*const sMovementScriptMachineStateFuncs[])(MoveAnimData *);
 

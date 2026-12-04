@@ -1,5 +1,6 @@
 #include "global.h"
 #include "field/overlay_01_021FB878.h"
+#include "unk_02018000.h"
 
 enum RotationAxis {
     ROTATION_AXIS_X = 0,
@@ -20,7 +21,7 @@ typedef struct {
     u16 unk_22E;
 } UnkStruct_ov115_02263DF8;
 
-s32 sub_02018198(Field3DModelAnimation *, s32);
+
 
 extern s32 ov91_02261C12;
 

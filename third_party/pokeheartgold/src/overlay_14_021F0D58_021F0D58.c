@@ -1,4 +1,5 @@
 #include "global.h"
+#include "overlay_14.h"
 
 #include "sprite_system.h"
 #include "unk_02019BA4.h"
@@ -26,7 +27,7 @@ s32 ov14_021F0D58(void *arg0, s32 arg1) {
     u32 v0;
     u8 v1;
 
-    if (*(s32 *)((u8 *)(*(void **)arg0) + 8) == 3) {
+    if (((UnkStruct_ov14_boxapp *)arg0)->unk_0->unk8 == 3) {
         v2 = 0x82;
     } else {
         v2 = 0x29;

@@ -17,7 +17,9 @@ PIN the old commit), made again from the clone at HASH by the commit step. Exit 
    trailers, HANDOVER_TSV's backfill rows) are dropped whole; partly landed ones go hunk by hunk where they fail.
 2. The submodule to HASH. The three generated patches (widepointers, widepointers2, wideprotos: pokehg_widen.py --tsv,
    --casts, pokehg_protos.py) moved onto HASH as they are (HEAD's): a file whose hunks no longer apply is dropped from all
-   three (taken as pret has it) and made again by step 3. zhostfix (by hand) is left aside meanwhile.
+   three (taken as pret has it) and made again by step 3. zhostfix (by hand) is left aside meanwhile. Except wideprotos: it
+   is not applied at all (REDERIVE): protos --write makes it again from the tree, so a widening no pointer needs any more
+   goes away (a carried one hides its own evidence, rpt2).
 3. The generators again on that tree; they leave what they did already, so they add only what is new or dropped:
    widen --tsv; clang's analysis compile (pokehg_cc's args) of only the C a changed file reaches (the last build's
    `ninja -t deps`; all of it without one) and widen --casts on those logs; meson reconfigure; protos --write --chains.
@@ -49,6 +51,10 @@ W = os.path.join(ROOT, 'build/pokeheartgold')
 BUILD = G4.hgss_build()   # build/port/linux-hgss, or the all-games default build/port/linux (HGSS_BUILD names another)
 OUT = os.path.join(ROOT, 'build/hgss_repin')
 GENERATED = ['widepointers', 'widepointers2', 'wideprotos']
+# made again from the clean pin every re-pin, never carried (rpt2): pokehg_protos.py can only see a pointer in a slot the
+# tree still has as int / pointer; a carried widening takes the evidence away (def + decls all uintptr_t), so it was never
+# checked again and the ones upstream made right (sub_020376F8, Sprite_SetDrawFlag ... 64 rows at hgss aedf742f6) stayed.
+REDERIVE = 'wideprotos'
 DECOMP = os.path.abspath(os.environ.get('HGSS_DECOMP', os.path.join(ROOT, 'build/hgss-decomp')))
 HAND = 'zhostfix'
 FSVIEW = 'zfsview'      # tools/pokehg_fsview.py's diff on the tree with every other patch (hg23)
@@ -593,6 +599,12 @@ class Repin:
                 ex = []
                 if not os.path.exists(ins[n]):     # a hand patch hand_upstream() emptied
                     continue
+                if n == REDERIVE:      # not applied: protos() makes it from the tree as it is (its files: rederived.txt)
+                    t = self.git(W, 'write-tree').strip()
+                    trees[n] = (t, t)
+                    self.rederived = sorted(split_patch(open(ins[n]).read())[1])
+                    open(os.path.join(OUT, 'rederived.txt'), 'w').write(''.join(f + '\n' for f in self.rederived))
+                    continue
                 while True:
                     if n in GENERATED:
                         ex = ['--exclude=' + f for f in sorted(self.drop | bad)]
@@ -847,7 +859,7 @@ class Repin:
     def casts(self):
         import pokehg_cc as C
         changed = set(self.git(DECOMP, 'diff', '--name-only', self.old, self.new).split())
-        changed |= self.drop | self.tsv | self.partdrop
+        changed |= self.drop | self.tsv | self.partdrop | set(getattr(self, 'rederived', ()))   # back to the pin's text
         snap = json.load(open(os.path.join(OUT, 'mtimes.json')))      # the generated headers (message IDs, .naix)
         changed |= {'gen/' + p for p, (h, t) in G4.snapshot(os.path.join(W, 'gen')).items()
                     if snap.get('gen/' + p, [None])[0] != h}
@@ -857,7 +869,10 @@ class Repin:
         deps = parse_deps(r.stdout, os.path.join(ROOT, BUILD), W, set(srcs)) if not r.returncode else {}
         todo = affected(changed, deps, srcs) if deps else srcs
         # the cache only when few units are reached (hg_unitcache.cache_wanted): otherwise the old path, no -M keys
+        # the casts compile always goes through the cache (its key comes from the compile's own -MD run: a cold run costs
+        # no more than the old path, a re-run of the same pin hits); the declscan (a key is a clang -M for it) keeps the reach rule
         use_cache = bool(deps) and UC.cache_wanted(len(todo), len(srcs))
+        casts_cache = bool(deps)
         open(os.path.join(OUT, 'unitcache.txt'), 'w').write('%d\n' % use_cache)
         skip = os.path.join(OUT, 'unitcache_skip.txt')
         open(skip, 'w').write('\n'.join(sorted(c for c in changed if c.endswith('.c'))) + '\n')
@@ -894,7 +909,7 @@ class Repin:
             res = [(s, 1 if i < int(m.group(1) if m else 0) else 0, '') for i, s in enumerate(todo)]
         else:
             shutil.rmtree(cc, ignore_errors=True)
-            if use_cache:
+            if casts_cache:
                 os.environ['BWPORT_UNITCACHE_SKIP'] = skip
                 res, hits = UC.compile_all(W, C.hg_args(), [os.path.join(W, s) for s in todo], cc, ROOT)
                 UC.prune()
@@ -909,16 +924,20 @@ class Repin:
         why = reach_why(changed, deps, srcs) if len(todo) * 2 > len(srcs) else ''
         return '%d changed files reach %d of %d C files%s (%.0f s); compiled in %.0f s (%d failed; unit cache %s, %d hits), widened %d files' % (
             len(changed), len(todo), len(srcs), ' [%s]' % why if why else '', t1 - t, t2 - t1, failed,
-            'on' if use_cache else 'off: reach too wide', hits, len(n))
+            'casts on' if casts_cache else 'off', hits, len(n))
 
     def meson(self):
         self.sh(['meson', 'setup', '--reconfigure', BUILD, 'port'], log='meson.log')
         return ''
 
     def protos(self):
-        r = self.sh([sys.executable, 'tools/pokehg_protos.py', '--write', '--chains', BUILD], log='protos.log')
+        cmd = [sys.executable, 'tools/pokehg_protos.py', '--write', '--chains', BUILD]
+        if getattr(self, 'drop', None):       # the files whose hunks the rebase dropped follow the widening the rest of the tree carries
+            cmd += ['--follow', os.path.join(OUT, 'dropped.txt')]
+        cmd += ['--rederived', os.path.join(OUT, 'rederived.txt')]    # the old wideprotos' files: their locals again
+        r = self.sh(cmd, log='protos.log')
         n = self.fold()
-        s = [x for x in r.stdout.splitlines() if re.match(r'(slots in conflict|chains:)', x)]
+        s = [x for x in r.stdout.splitlines() if re.match(r'(slots in conflict|follow:|chains:)', x)]
         return '%d files changed; %s' % (len(n), '; '.join(s)[:200])
 
     def zcheck(self):
@@ -976,6 +995,13 @@ class Repin:
         other patch (the declarations narrower than their definitions); gen+check's pokehg_gen.py gates on it"""
         r = self.sh([sys.executable, 'tools/pokehg_abi.py'], log='abi.log', check=False)
         if r.returncode:
+            # rp54 12-02: its checkout applies every other patch (zversion included, which no earlier step checks): say which one
+            # failed, not 'could not rewrite' (zversion's overlay_74 hunks sat on a renamed field; the message sent us to the abi tool)
+            bad = [l for l in r.stdout.splitlines() if 'patch does not apply' in l or 'patch failed' in l]
+            if bad or 'CalledProcessError' in (r.stdout or ''):
+                raise RuntimeError('pokehg_abi.py failed applying a patch to the new pin (build/hgss_repin/abi.log, last lines: %s): '
+                                   'fix that patch (port/subprojects/pokeheartgold-NAME.patch; zversion and zheapalign are not '
+                                   'checked by the rebase step)' % ' | '.join(bad[-3:]))
             raise RuntimeError('pokehg_abi.py could not rewrite every declaration (build/hgss_repin/abi.log: its NOT '
                                'REWRITTEN lines): fix tools/pokehg_abi.py or list them in tools/hg_abi_exceptions.txt')
         return [x for x in r.stdout.splitlines() if 'declared as defined' in x][-1]
@@ -1086,10 +1112,25 @@ class Repin:
         finally:
             os.environ.update(saved)
 
+    def vendor_tree(self):
+        """The vendored tree of the new pin (tools/hg_vendor.py: its own checkout of the decomp clone + the patches as they
+        are now + the ROM rows, ~170 s) into build/hgss_repin/vendor. It reads the build dir's compile_commands.json and
+        nothing the boot/battle runs write, so it runs beside them (rpf1 12-01: it was a serial step after them);
+        commit() puts it in place of third_party/pokeheartgold."""
+        import hg_vendor
+        n = hg_vendor.vendor(DECOMP, self.new, dest=os.path.join(OUT, 'vendor'))[1]
+        return '%d files' % n
+
     def commit(self, run):
         subj = self.git(DECOMP, 'log', '-1', '--format=%s', self.new).strip()
-        import hg_vendor
-        hg_vendor.vendor(DECOMP, self.new)   # the new pin's tree (its own working copy: W stays as built)
+        vf = getattr(self, 'vendor_fut', None)
+        if vf is not None:      # rpf1 12-01: made beside the boot and battle runs (vendor_tree()); here only put in place
+            vf.result()
+            shutil.rmtree(os.path.join(ROOT, SUB), ignore_errors=True)
+            shutil.move(os.path.join(OUT, 'vendor'), os.path.join(ROOT, SUB))
+        else:
+            import hg_vendor
+            hg_vendor.vendor(DECOMP, self.new)   # the new pin's tree (its own working copy: W stays as built)
         self.asset_rows()     # rp36 11-28: before the post-vendor build (a pin that moves an asset row stops asset_rows.c)
         self.post_vendor()
         msg = os.path.join(OUT, 'commit.txt')
@@ -1208,6 +1249,7 @@ class Repin:
         # at a crash (or a wall cap, an old one) before it
         # the battle run does not depend on the boot run (and has its own run dir): both at once, ~1 min off the wall time
         import concurrent.futures as cf
+        self.vendor_fut = cf.ThreadPoolExecutor(1).submit(self.step, 'vendor', self.vendor_tree)
         pool = cf.ThreadPoolExecutor(1)
         btf = pool.submit(self.step, 'battle', self.battle, 'new')     # port_run's Xvfb display pick is atomic (flock)
         try:

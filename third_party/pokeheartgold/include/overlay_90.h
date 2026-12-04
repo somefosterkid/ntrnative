@@ -12,6 +12,7 @@ struct UnkStruct_ov114_0225F578;
 #include "global.h"
 #include "constants/heap.h"
 #include "bg_window.h"
+#include "overlay_90_unk_struct_ov114_0225_d084.h"
 struct UnkStruct_ov114_0225E854_t;
 
 void *ov90_02258914(void *arg0, s32 arg1);
@@ -69,7 +70,7 @@ void ov90_0225B6B0(struct UnkStruct_ov114_0225F578 *arg0, s8 arg1);
 
 s32 ov90_0225B978(struct UnkStruct_ov114_0225E854_t *arg0);
 
-void *ov90_0225BA14(struct UnkStruct_ov114_0225E854_t *arg0);
+u32 ov90_0225BA14(const struct UnkStruct_ov114_0225E854_t *arg0);
 
 void ov90_0225BAA0(struct UnkStruct_ov114_0225E854_t *arg0);
 
@@ -85,5 +86,9 @@ void ov90_0225C1A8(int param0, int param1, void *param2, void *param3);
 void ov90_0225C1B8(int param0, int param1, void *param2, void *param3);
 void ov90_0225C1C8(int param0, int param1, void *param2, void *param3);
 void ov90_0225C1D4(int param0, int param1, void *param2, void *param3);
+
+s32 ov90_0225927C(void *, s32);
+
+void ov90_02259210(UnkStruct_ov114_0225D084 *param0, u32 param1);
 
 #endif // POKEHEARTGOLD_OVERLAY_90_H

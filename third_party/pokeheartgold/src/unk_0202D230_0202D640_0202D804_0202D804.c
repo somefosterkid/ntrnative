@@ -7,6 +7,7 @@
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "filesystem_files_def.h"
 #include "msgdata.h"
+#include "gf_gfx_loader.h"
 
 struct MessageBank;
 
@@ -749,7 +750,7 @@ struct MsgData;
 
 void DestroyMsgData(struct MsgData *loader);
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 

@@ -1,10 +1,10 @@
 #include "global.h"
 #include "overlay_07_battle_anim_funcs.h"
 #include "overlay_07_battle_anim_system.h"
+#include "overlay_07.h"
 
 struct BattleAnimSystem;
 
-BOOL ov07_0221BFC0(BattleAnimSystem *system);
 
 enum Battler {
     BTLSCR_ALL_BATTLERS = 0,

@@ -2,6 +2,7 @@
 #include "overlay_45_unk_struct_ov66_0222e294.h"
 #include "overlay_88_unk_struct_ov66_02231428.h"
 #include "sys_task.h"
+#include "overlay_45.h"
 
 s32 ov45_0222A33C(void *);
 
@@ -63,8 +64,6 @@ struct ApplicationManager {
 };
 
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
-
-UnkStruct_ov66_0223177C *ov45_0222A210(WiFiPlazaSystem *param0);
 
 const UnkStruct_ov66_02231428 *ov45_0222A22C(const WiFiPlazaSystem *param0);
 

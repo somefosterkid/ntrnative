@@ -16,7 +16,6 @@ typedef struct FieldSystem FieldSystem;
 typedef struct TaskManager TaskManager;
 typedef struct MapLoadManager MapLoadManager;
 typedef struct LocalMapObject LocalMapObject;
-typedef struct FieldMapObject FieldMapObject;
 typedef struct PlayerAvatar PlayerAvatar;
 typedef struct MapObjectManager MapObjectManager;
 typedef struct BgEvent BgEvent;

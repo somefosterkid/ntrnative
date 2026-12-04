@@ -22,8 +22,6 @@
 #include "overlay_73_wifi_battle_tower_app_state.h"
 
 struct MsgData;
-struct SpriteList;
-struct SpriteResourceCollection;
 struct MessageFormat;
 struct UnkStruct_ov63_0222BB38_t;
 typedef struct UnkStruct_ov63_0222BB38_t UnkStruct_ov63_0222BB38;

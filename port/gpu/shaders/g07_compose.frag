@@ -2,7 +2,10 @@
 // p09's compositor (vc_compose_line) and p10's display (mode 1, master brightness) on integers: the 2D layers at the DS
 // pixel (x / N, y / N), the 3D layer at the N x pixel. Engine A's display modes 0/2/3 and engine B are vcore's 1x lines
 // (cSrc1x), nearest. With SMAA the 3D layer goes through SMAA's last pass here (2026-11-02). Out: RGBA8, both screens,
-// 256 N x 384 N, the top screen first.
+// 256 N x 384 N, the top screen first. Widescreen (docs/widescreen.md; uWide): the 3D layer is (256 + 2 E) N wide with the DS's 256
+// columns at E N, the output (256 + 2 E') N with the DS's at E' N; the sides of engine A's top screen are the 3D layer over the
+// backdrop composed as a pixel with no BG and no OBJ (the plan's columns 256 and 257, the window mask of the nearest DS column),
+// every other side pixel black (vcore p21_scale.c wide_side).
 // Two programs (2026-11-04, docs/gpu-cost.md): what the 2D layers decide does not change within a DS pixel, so this file
 // with C_PLAN defined works it out once a DS pixel, at 1x, into the plan (cPlan): the picture there without the 3D layer,
 // and what the 3D layer's pixel does where it is not transparent. The N x pass reads the plan and the 3D layer. The plan
@@ -12,11 +15,12 @@ uniform highp usampler2D cStage; // 256 x 192: x = OBJ pixel, y = BG0 | BG1 << 1
                                  // bit 15), w = window mask | bg_on << 8 | bg3d << 12
 layout(location = 0) out uvec2 oPlan;
 #else
-uniform highp usampler2D cPlan;  // 256 x 192, C_PLAN's (c_plan)
+uniform highp usampler2D cPlan;  // 256 x 192, C_PLAN's (c_plan); widescreen: 258 x 192 (columns 256, 257: the sides)
 uniform highp usampler2D c3d;    // the 3D layer, RGBA8UI (r6, g6, b6, a5), cScale3d x the DS size
 uniform highp usampler2D cSrc1x; // 256 x 384: rows 0-191 engine A's line (when it is not composed), 192-383 engine B's
 uniform sampler2D cSmaa;         // SMAA's blending weights (RGBA8, the 3D layer's size) when cSmaaOn is 1
 uniform highp usampler2D cCapBank; // the bank BG cCapBg shows, at N x (src/g07_capture.c: R16UI 256 N x 256 N), when cCapBg is set
+uniform highp usampler2D cFill;  // widescreen's fill (cWideFill): the 3D layer's rows' bounds a | b << 16, 1 x its height (g06_fill.frag)
 layout(location = 0) out vec4 oColor;
 #endif
 // cScale, cScale3d, cHave3d, cSmaaOn, cCompose, cATop, cObjOn, cPrios, cBld, cEva, cEvb, cEvy, cBackdrop, cHofs, cBright:
@@ -68,20 +72,42 @@ uint c_bright(uint px) {
 }
 
 #ifndef C_PLAN
-// the 3D layer at the N x pixel (X, Y): the 512 pixel wide BG0, scrolled by BG0HOFS times N; 0 = transparent. Bits 29-31:
-// the pixel's empty part in eighths where antialiasing left it partly covered (4 samples' resolve, SMAA's blending)
+// the 3D layer's pixel q (N x, its sides included: widescreen's DS 256 start at E N); 0 = transparent. Bits 29-31: the pixel's
+// empty part in eighths where antialiasing left it partly covered (4 samples' resolve, SMAA's blending)
+uint c_3d_q(ivec2 q) { // (q: on the layer's own grid, cScale3d)
+  uvec4 t = cSmaaOn != 0u ? smaa_blend(c3d, cSmaa, q) : texelFetch(c3d, q, 0);
+  uint a = t.a & 31u;
+  if (a == 0u) return 0u;
+  uint m = (uHiPrec & 2u) != 0u ? 255u : 63u; // Color=full: bits 6-7 of each are two fraction bits (g06_post.frag p_out)
+  return (t.r & m) | ((t.g & m) << 8) | ((t.b & m) << 16) | (a << 24) | (((t.a >> 5) & 7u) << 29);
+}
+uint c_3d_at(ivec2 p) {
+  return c_3d_q(cScale3d == cScale ? p : ivec2(p.x * cScale3d / cScale, p.y * cScale3d / cScale));
+}
+// widescreen: c_3d_at in the side strips, with the fill (docs/widescreen.md; vcore p21_scale.c fill_side, the same rule): a pixel
+// outside its row's run [a, b) (pass F's cFill) that shows the clear colour or a polygon past the ground's end takes the run's
+// pixel mirrored about the run's end (back and forth when the hole is wider than the run), or black; one whose 3D is transparent
+// (alpha 0: the 2D behind shows) stays
+uint c_3d_side(ivec2 p) {
+  ivec2 q = cScale3d == cScale ? p : ivec2(p.x * cScale3d / cScale, p.y * cScale3d / cScale);
+  uint l = c_3d_q(q);
+  if (l == 0u || cWideFill == 0u) return l;
+  uint ab = texelFetch(cFill, ivec2(0, q.y), 0).x;
+  int a = int(ab & 0xFFFFu), b = int(ab >> 16);
+  if (q.x >= a && q.x < b) return l;
+  if (cWideFill == 2u) return 31u << 24;
+  int n = b - a, m = (q.x < a ? a - 1 - q.x : q.x - b) % (2 * n);
+  m = m < n ? m : 2 * n - 1 - m;
+  return c_3d_q(ivec2(q.x < a ? a + m : b - 1 - m, q.y));
+}
+// the 3D layer at the N x pixel (X, Y) of the DS's 256: the 512 pixel wide BG0, scrolled by BG0HOFS times N (c_3d_at's)
 uint c_3d(ivec2 p) {
   if (cHave3d == 0u) return 0u;
   int W = 256 * cScale;
   int pos = p.x + cHofs * cScale; // (p.x + cHofs N) mod 2W: below 3W (p.x < W, cHofs < 512); no division (2W is no power
   if (pos >= 2 * W) pos -= 2 * W;   // of two at N = 3, 5, 6, 7, and an integer division costs ~10% of the pass on Apple GPUs)
   if (pos >= W) return 0u;
-  ivec2 q = cScale3d == cScale ? ivec2(pos, p.y) : ivec2(pos * cScale3d / cScale, p.y * cScale3d / cScale);
-  uvec4 t = cSmaaOn != 0u ? smaa_blend(c3d, cSmaa, q) : texelFetch(c3d, q, 0);
-  uint a = t.a & 31u;
-  if (a == 0u) return 0u;
-  uint m = (uHiPrec & 2u) != 0u ? 255u : 63u; // Color=full: bits 6-7 of each are two fraction bits (g06_post.frag p_out)
-  return (t.r & m) | ((t.g & m) << 8) | ((t.b & m) << 16) | (a << 24) | (((t.a >> 5) & 7u) << 29);
+  return c_3d_at(ivec2(pos + int(uWide & 0xFFFFu) * cScale, p.y));
 }
 #endif
 
@@ -133,7 +159,19 @@ uint c_apply(uint e, uint top, uint sec, int wa, int wb) {
 // the 3D). The N x pass reads those from the bank's N x texture (c_capbg); a 2D alpha blend with it stays 1x.
 void main() {
   ivec2 d = ivec2(gl_FragCoord.xy);
-  uvec4 st = texelFetch(cStage, d, 0);
+  bool side = d.x >= 256; // widescreen: columns 256 and 257 plan the left and the right side (main's comment at the top)
+  uvec4 st = texelFetch(cStage, side ? ivec2(d.x == 256 ? 0 : 255, d.y) : d, 0);
+  if (side) {
+    uint sbg = uWide >> 28; // the BGs that go on past the edge column as its pixel (SIM_SetWideSideBg)
+    if (((st.w >> 12) & 1u) == 0u && sbg == 0u) { // no 3D layer on this line, no BG to continue: black sides
+      oPlan = uvec2(0u);
+      return;
+    }
+    uvec4 e = st;
+    st.x = 0u; // no OBJ, no other BG pixel there
+    st.y = ((sbg & 1u) != 0u ? e.y & 0xFFFFu : 0u) | ((sbg & 2u) != 0u ? e.y & 0xFFFF0000u : 0u);
+    st.z = ((sbg & 4u) != 0u ? e.z & 0xFFFFu : 0u) | ((sbg & 8u) != 0u ? e.z & 0xFFFF0000u : 0u);
+  }
   uint mask = st.w & 0xFFu;
   uint bgon = (st.w >> 8) & 15u;
   bool bg3d = ((st.w >> 12) & 1u) != 0u, fx = (mask & 32u) != 0u;
@@ -197,6 +235,42 @@ uvec2 c_capbg(uvec2 pl, ivec2 d, ivec2 q) {
   return pl;
 }
 
+// a plan pl's pixel with the 3D layer's pixel l3d (c_3d's; read only where the plan's rank is not 0)
+uint c_planned3(uvec2 pl, uint l3d) {
+  uint c0 = pl.x & 0xFFFFFFu, rank = (pl.x >> 24) & 3u;
+  if (rank == 0u) return c0;
+  int a = int((l3d >> 24) & 31u);
+  if (a == 0) return c0;
+  uint t = l3d & 0xFFFFFFu, s = pl.y & 0xFFFFFFu, e = (pl.y >> 24) & 3u;
+  if (rank == 2u) return e == 1u ? c_bright(c_blend_alpha(s, t, int(pl.y >> 26), int(pl.x >> 26))) : s;
+  if (e == 1u) return c_bright(c_blend_3d(t, s, a));
+  uint c = c_bright(e == 2u ? c_blend_bright(t, cEvy) : e == 3u ? c_blend_dark(t, cEvy) : t);
+  int k = int(l3d >> 29);
+  if (k != 0)
+    c = c_mk((c_r(c) * (8 - k) + c_r(c0) * k + 4) >> 3, (c_g(c) * (8 - k) + c_g(c0) * k + 4) >> 3,
+             (c_b(c) * (8 - k) + c_b(c0) * k + 4) >> 3);
+  return c;
+}
+
+uvec3 c_v8(uint c) {
+  uint r = c & 63u, g = (c >> 8) & 63u, b = (c >> 16) & 63u;
+  uvec3 v = uvec3((r << 2) | (r >> 4), (g << 2) | (g >> 4), (b << 2) | (b >> 4));
+  // Color=full: the 3D pixel's fraction bits (c_3d; only a 3D pixel shown as it is keeps them, the blends drop them) add their
+  // quarter steps; with none, the DS's 6-bit value as before
+  return (uHiPrec & 2u) != 0u ? min(v + ((uvec3(c, c >> 8, c >> 16) >> 6) & 3u), uvec3(255u)) : v;
+}
+
+// widescreen: the output's pixel p outside the DS's 256 columns (q: within its screen, q.x < 0 left, >= 256 N right). Engine A's
+// top screen: its line's side plan (column 256 or 257) with the 3D layer's pixel at p.x (the 3D's sides are not scrolled by
+// BG0HOFS, as vcore's); anything else black
+vec4 c_side(ivec2 p, ivec2 q, bool topHalf) {
+  if (!topHalf || cATop == 0u || cCompose == 0u) return vec4(0.0, 0.0, 0.0, 1.0);
+  int dy = int((float(q.y) + 0.5) / float(cScale)); // (main's division)
+  uvec2 pl = texelFetch(cPlan, ivec2(q.x < 0 ? 256 : 257, dy), 0).xy;
+  uint l3d = ((pl.x >> 24) & 3u) != 0u && cHave3d != 0u ? c_3d_side(ivec2(p.x + (int(uWide & 0xFFFFu) - int((uWide >> 16) & 0xFFFu)) * cScale, q.y)) : 0u;
+  return vec4(vec3(c_v8(c_planned3(pl, l3d))) / 255.0, 1.0);
+}
+
 // the N x pixel q of engine A's screen (DS pixel d) from the plan and the 3D layer
 uint c_planned(ivec2 d, ivec2 q) {
   uvec2 pl = texelFetch(cPlan, d, 0).xy;
@@ -224,7 +298,11 @@ void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   int N = cScale, sh = 192 * N;
   bool topHalf = p.y < sh;
-  ivec2 q = ivec2(p.x, topHalf ? p.y : p.y - sh); // the pixel within its screen
+  ivec2 q = ivec2(p.x - int((uWide >> 16) & 0xFFFu) * N, topHalf ? p.y : p.y - sh); // the pixel within its screen
+  if (q.x < 0 || q.x >= 256 * N) { // widescreen's sides
+    oColor = c_side(p, q, topHalf);
+    return;
+  }
   // q / N without an integer division (a third of the pass on Apple GPUs): (q + 1/2) / N lies at least 1 / 2N from the
   // next integer, far beyond the float quotient's error at these sizes
   ivec2 d = ivec2((vec2(q) + 0.5) / float(N));
@@ -242,30 +320,7 @@ void main() {
 // leaves the UP blocks out of the non-UP programs' text.)
 uniform highp usampler2D cUpInfo; // 256 x 384 RGBA32UI: g11_up.frag's, engine order (rows 0-191 engine A, 192-383 B)
 
-// c_planned with the 3D layer's pixel given (l3d: c_3d(q), read once for both candidates; any value where the rank is 0)
-uint c_planned3(uvec2 pl, uint l3d) {
-  uint c0 = pl.x & 0xFFFFFFu, rank = (pl.x >> 24) & 3u;
-  if (rank == 0u) return c0;
-  int a = int((l3d >> 24) & 31u);
-  if (a == 0) return c0;
-  uint t = l3d & 0xFFFFFFu, s = pl.y & 0xFFFFFFu, e = (pl.y >> 24) & 3u;
-  if (rank == 2u) return e == 1u ? c_bright(c_blend_alpha(s, t, int(pl.y >> 26), int(pl.x >> 26))) : s;
-  if (e == 1u) return c_bright(c_blend_3d(t, s, a));
-  uint c = c_bright(e == 2u ? c_blend_bright(t, cEvy) : e == 3u ? c_blend_dark(t, cEvy) : t);
-  int k = int(l3d >> 29);
-  if (k != 0)
-    c = c_mk((c_r(c) * (8 - k) + c_r(c0) * k + 4) >> 3, (c_g(c) * (8 - k) + c_g(c0) * k + 4) >> 3,
-             (c_b(c) * (8 - k) + c_b(c0) * k + 4) >> 3);
-  return c;
-}
-
-uvec3 c_v8(uint c) {
-  uint r = c & 63u, g = (c >> 8) & 63u, b = (c >> 16) & 63u;
-  uvec3 v = uvec3((r << 2) | (r >> 4), (g << 2) | (g >> 4), (b << 2) | (b >> 4));
-  // Color=full: the 3D pixel's fraction bits (c_3d; only a 3D pixel shown as it is keeps them, the blends drop them) add their
-  // quarter steps; with none, the DS's 6-bit value as before
-  return (uHiPrec & 2u) != 0u ? min(v + ((uvec3(c, c >> 8, c >> 16) >> 6) & 3u), uvec3(255u)) : v;
-}
+// (c_planned3, c_v8: above, with the Off program's)
 
 // the N x pixel q (DS pixel d, sub-pixel centre f in 1 / 2N steps) of engine A (isA) or B: the pick's candidates, mixed in
 // 8 bits by w / 64 (deterministic integers)
@@ -296,7 +351,11 @@ void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   int N = cScale, sh = 192 * N;
   bool topHalf = p.y < sh;
-  ivec2 q = ivec2(p.x, topHalf ? p.y : p.y - sh);
+  ivec2 q = ivec2(p.x - int((uWide >> 16) & 0xFFFu) * N, topHalf ? p.y : p.y - sh);
+  if (q.x < 0 || q.x >= 256 * N) { // widescreen's sides (as Off's main)
+    oColor = c_side(p, q, topHalf);
+    return;
+  }
   ivec2 d = ivec2((vec2(q) + 0.5) / float(N)); // (as Off's main)
   bool isA = topHalf == (cATop != 0u);
   uvec3 v8 = up_apply(d, q, 2 * (q - d * N) + 1, isA);

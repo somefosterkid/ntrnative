@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_arcade_game_board.h"
 #include "overlay_80_battle_arcade.h"
 #include "save.h"
 #include "pokemon_types_def.h"
@@ -9,7 +10,6 @@
 struct BallCapsule;
 struct BallSeal;
 struct BattleArcade;
-struct BattleArcadeAppArgs;
 struct BattleArcadeSave;
 struct BattleArcadeStreakFlags;
 struct FrontierSave;
@@ -30,30 +30,7 @@ struct PokemonDataBlockC;
 struct PokemonDataBlockD;
 struct SaveData;
 void Heap_Free(void *ptr);
-typedef struct BattleArcadeAppArgs {
-    SaveData *saveData;
-    u8 challengeType;
-    u8 padding_05[2];
-    u8 performance;
-    int *weather;
-    u8 *rouletteSpeed;
-    u8 *selectedEffect;
-    u16 *randomIndex;
-    u16 partnersStreak;
-    u8 padding_1A[2];
-    u16 currentStreak;
-    u16 round;
-    u8 padding_20[16];
-    Party *party;
-    Party *opponentsParty;
-    u16 cursorPos;
-    u8 padding_3A[2];
-    void *battleArcade;
-    u8 padding_3E[2];
-    u8 randomizeCursorMovement;
-    u8 padding_41[3];
-} BattleArcadeAppArgs;
-static u16 ov80_02234574(BattleArcadeAppArgs *args, u8 i);
+static u16 ov80_02234574(GAME_BOARD_ARGS *args, u8 i);
 typedef struct BallSeal {
     u8 type;
     u8 x;
@@ -67,8 +44,6 @@ typedef union MailIconData {
     } asStruct;
     u16 asValue;
 } MailIconData;
-int Party_GetCount(const Party *party);
-Pokemon *Party_GetMonByIndex(const Party *party, int slot);
 u32 GetMonData(Pokemon *mon, int param, void *dest);
 void sub_02030EA0(BattleArcadeSave *save, BOOL didSave);
 void sub_02030EB4(BattleArcadeSave *save, u8 field, u8 index, u8 unused, const void *value);
@@ -90,8 +65,8 @@ u16 sub_02031108(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex
 u16 sub_0203126C(FrontierSave *frontier, enum BattleFrontierStatsIndex statIndex, int hostFriendID, u16 newValue);
 
 void BattleArcadeData_Free(BattleArcade *arcade);
-void ov80_02234550(BattleArcade *battleArcade, BattleArcadeAppArgs *args);
-static u16 ov80_02234574(BattleArcadeAppArgs *args, u8 i);
+void ov80_02234550(BattleArcade *battleArcade, GAME_BOARD_ARGS *args);
+static u16 ov80_02234574(GAME_BOARD_ARGS *args, u8 i);
 void ov80_02234588(BattleArcade *arcade, u8 saveType);
 
 void BattleArcadeData_Free(BattleArcade *arcade) {
@@ -113,19 +88,19 @@ void BattleArcadeData_Free(BattleArcade *arcade) {
     arcade = 0L;
 }
 
-void ov80_02234550(BattleArcade *battleArcade, BattleArcadeAppArgs *args) {
+void ov80_02234550(BattleArcade *battleArcade, GAME_BOARD_ARGS *args) {
     for (int i = 0; i < 6; i++) {
         battleArcade->appCursorPos[i] = ov80_02234574(args, i);
     }
 }
 
-static u16 ov80_02234574(BattleArcadeAppArgs *args, u8 i) {
+static u16 ov80_02234574(GAME_BOARD_ARGS *args, u8 i) {
     if (i >= 6) {
         ((0) ? (void)0 : GF_AssertFail());
         return 0;
     }
 
-    return args->cursorPos;
+    return args->returnWork;
 }
 
 void ov80_02234588(BattleArcade *arcade, u8 saveType) {

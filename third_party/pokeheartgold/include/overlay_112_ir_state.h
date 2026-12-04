@@ -26,6 +26,35 @@ typedef struct Ov112IrLink {
 
 // sizeof(Ov112IrLink) == 0x38 (_021FF9E0, the unit's first static block)
 
+typedef struct Ov112IrPeer {
+    u32 unk_00;
+    u32 unk_04;
+    u16 unk_08;
+    u16 unk_0A;
+    u32 unk_0C;
+    u32 unk_10[2]; // OS_GetOwnerRtcOffset() low, high
+    u32 unk_18[4]; // OS_GetLowEntropyData(&unk_10[2])
+    u8 unk_28[0x33];
+    u8 unk_5B_0 : 1;
+    u8 unk_5B_1 : 1;
+    u8 pad_5C;
+    u8 unk_5D;
+    u8 pad_5E[2];
+    u32 unk_60;
+    u8 pad_64[4];
+} Ov112IrPeer;
+
+// sizeof(Ov112IrPeer) == 0x68
+
+typedef struct Ov112IrPacket {
+    u8 cmd;
+    u8 arg;
+    u8 crcLo;
+    u8 crcHi;
+    u32 id;
+    u8 payload[1]; // 0x08, size - 8 bytes
+} Ov112IrPacket;
+
 typedef struct Ov112IrState {
     u16 unk_00;
     u8 pad_02[2];
@@ -36,8 +65,8 @@ typedef struct Ov112IrState {
     s32 unk_14; // error code
     BOOL unk_18;
     void *msgArray[1];
-    u8 *unk_20;
-    u8 *unk_24;
+    Ov112IrPeer *unk_20;
+    Ov112IrPeer *unk_24;
     u8 *unk_28;
     u8 *unk_2C;
     u8 *unk_30;
@@ -103,6 +132,7 @@ typedef struct Ov112IrHeader {
 // sizeof(Ov112IrHeader) == 0xD4C
 
 extern Ov112IrState ov112_021FFAA4;
+extern Ov112IrPacket ov112_021FFA18;
 extern Ov112IrXfer ov112_021FFB24;
 extern Ov112IrLink _021FF9E0;
 

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "player_data.h"
+#include "unk_02034354.h"
 
 struct PlayerProfile;
 enum BattleTowerMode {
@@ -11,7 +12,7 @@ enum BattleTowerMode {
     BATTLE_TOWER_MODE_5 = 5,
     BATTLE_TOWER_MODE_6 = 6,
 };
-PlayerProfile *sub_02034818(int netId);
+
 
 int ov80_02236B30(u8 challengeMode);
 

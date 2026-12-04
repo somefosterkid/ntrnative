@@ -40,7 +40,6 @@ struct GenericEmitterCallbackData;
 
 struct SPLEmitter;
 
-struct SPLEmitterState;
 
 enum CameraProjection {
     CAMERA_PROJECTION_PERSPECTIVE = 0,
@@ -49,21 +48,6 @@ enum CameraProjection {
 };
 
 typedef struct CameraPositionHistory CameraPositionHistory;
-
-typedef struct SPLEmitterState {
-    union {
-        u32 all;
-        struct
-        {
-            u32 terminate : 1;
-            u32 emissionPaused : 1;
-            u32 paused : 1;
-            u32 renderingDisabled : 1;
-            u32 started : 1;
-            u32 : 27;
-        };
-    };
-} SPLEmitterState;
 
 typedef struct PokemonSpriteTransforms_hk3 PokemonSpriteTransforms_hk3;
 
@@ -151,9 +135,7 @@ struct PokemonSpriteTransforms_hk3 {
     u32 padding_30_17 : 15;
 };
 
-typedef u32 (*SPLTexVRAMAllocFunc)(u32 size, BOOL is4x4comp);
 
-typedef u32 (*SPLPalVRAMAllocFunc)(u32 size, BOOL is4pal);
 
 enum BattleAnimSystemArc {
     BATTLE_ANIM_SYSTEM_ARC_BATT_BG = 0,
@@ -853,7 +835,7 @@ BOOL ov07_02221D88(SPLEmitter *emitter, GenericEmitterCallbackData_hk3 *data) {
     return 1;
 }
 
-s32 ov07_0221BFC0(void *arg0);
+BOOL ov07_0221BFC0(void *arg0);
 
 s32 ov07_02221DC4(SPLEmitter *emitter, GenericEmitterCallbackData_hk4 *data);
 

@@ -7,7 +7,7 @@
 
 u8 ov80_02236DD4(u8);
 
-s32 ov80_02237254(u8 challengeType);
+BOOL ov80_02237254(u8 challengeType);
 
 void ov81_02242D88(BattleFactoryAppPanelSprite *panelSprite, BOOL draw);
 

@@ -11,13 +11,11 @@
 #include "overlay_45_wifi_plaza_system.h"
 
 struct PasswordWordBank;
-struct UnkStruct_0207E060_t;
 struct UnkStruct_ov66_0222DFF8_t;
 struct UnkStruct_ov66_0223177C_t;
 typedef struct UnkStruct_ov66_0223177C_t UnkStruct_ov66_0223177C;
 typedef u16 charcode_t;
 void ov45_0222A844(const WiFiPlazaProfile *profile, PlayerProfile *param1, enum HeapID heapID);
-typedef struct UnkStruct_0207E060_t UnkStruct_0207E060;
 typedef struct {
     u32 unk_00;
     const PlayerProfile *unk_04;

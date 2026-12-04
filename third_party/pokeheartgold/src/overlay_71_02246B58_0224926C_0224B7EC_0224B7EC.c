@@ -16,7 +16,7 @@
 
 struct PokemonSprite;
 
-struct PokemonSpriteManager;
+struct PokepicManager;
 
 struct PokemonSpriteTransforms;
 
@@ -121,9 +121,9 @@ struct PokemonSprite {
     SpriteAnimFrame animFrames[10];
 };
 
-typedef struct PokemonSpriteManager PokemonSpriteManager;
+struct PokepicManager;
 
-PokemonSprite *PokepicManager_CreatePokepic(PokemonSpriteManager *monSpriteMan, PokepicTemplate *spriteTemplate, int x, int y, int z, int polygonID, SpriteAnimFrame *animFrames, PokemonSpriteCallback *callback);
+PokemonSprite *PokepicManager_CreatePokepic(struct PokepicManager *monSpriteMan, PokepicTemplate *spriteTemplate, int x, int y, int z, int polygonID, SpriteAnimFrame *animFrames, PokemonSpriteCallback *callback);
 
 void GetBoxmonSpriteCharAndPlttNarcIds(PokepicTemplate *spriteTemplate, BoxPokemon *mon, u8 face, BOOL preferDP);
 
@@ -140,7 +140,7 @@ typedef struct TradeReceivePhase {
     int subStepCounter;
     int timer;
     BOOL fanfarePlaying;
-    PokemonSpriteManager *spriteManager;
+    struct PokepicManager *spriteManager;
     PokemonSprite *pokemonSprite;
     SpriteAnimFrame animFrames[10];
     Sprite *sprites[2];

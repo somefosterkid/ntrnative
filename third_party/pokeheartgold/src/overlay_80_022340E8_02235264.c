@@ -10,10 +10,10 @@ struct BattleArcade;
 
 void ov80_02235264(BattleArcade *arcade, Party *party, u8 partySize);
 
-void ov80_022352BC(void *arg0);
-void ov80_022352E8(void *arg0);
-void ov80_022352F4(void *arg0);
-void ov80_02235300(void *arg0);
+void ov80_022352BC(BattleArcade *arg0);
+void ov80_022352E8(BattleArcade *arg0);
+void ov80_022352F4(BattleArcade *arg0);
+void ov80_02235300(BattleArcade *arg0);
 
 void ov80_02235264(BattleArcade *arcade, Party *party, u8 partySize) {
     for (int i = 0; i < partySize; i++) {
@@ -33,50 +33,50 @@ void ov80_02235264(BattleArcade *arcade, Party *party, u8 partySize) {
     }
 }
 
-void ov80_022352BC(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 0x3E9;
+void ov80_022352BC(BattleArcade *arg0) {
+    arg0->weather = 0x3E9;
 }
 
-void ov80_022352C8(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 1;
+void ov80_022352C8(BattleArcade *arg0) {
+    arg0->weather = 1;
 }
 
-void ov80_022352D0(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 7;
+void ov80_022352D0(BattleArcade *arg0) {
+    arg0->weather = 7;
 }
 
-void ov80_022352D8(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 4;
+void ov80_022352D8(BattleArcade *arg0) {
+    arg0->weather = 4;
 }
 
-void ov80_022352E0(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 9;
+void ov80_022352E0(BattleArcade *arg0) {
+    arg0->weather = 9;
 }
 
-void ov80_022352E8(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x14) = 0x3EA;
+void ov80_022352E8(BattleArcade *arg0) {
+    arg0->weather = 0x3EA;
 }
 
-void ov80_022352F4(void *arg0) {
+void ov80_022352F4(BattleArcade *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0x1C);
+    v0 = arg0->rouletteSpeed;
     if ((u32)v0 < 7U) {
-        *(u8 *)((u8 *)arg0 + 0x1C) = (u8)(v0 + 1);
+        arg0->rouletteSpeed = (u8)(v0 + 1);
     }
 }
 
-void ov80_02235300(void *arg0) {
+void ov80_02235300(BattleArcade *arg0) {
     u8 v0;
 
-    v0 = *(u8 *)((u8 *)arg0 + 0x1C);
+    v0 = arg0->rouletteSpeed;
     if (v0 != 0) {
-        *(u8 *)((u8 *)arg0 + 0x1C) = (u8)(v0 - 1);
+        arg0->rouletteSpeed = (u8)(v0 - 1);
     }
 }
 
-void ov80_0223530C(void *arg0) {
-    *(s8 *)((u8 *)arg0 + 0x12) = 1;
+void ov80_0223530C(BattleArcade *arg0) {
+    arg0->cursorRandomized = 1;
 }
 
 void ov80_02235314(void) {

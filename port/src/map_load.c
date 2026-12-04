@@ -35,6 +35,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <nitro.h>   // the master brightness registers (PortMapLoad_Frame), OS_GetVBlankCount
 
 static int sSync = -1, sCheck = -1;
 static double sAspect = 0;
@@ -110,6 +111,247 @@ void PortMapLoad_LogHeld(const char *game, unsigned frame, const char *what, uns
 void PortMapLoad_LogProps(const char *game, unsigned frame, unsigned n, unsigned hash) {
     if (PortMapLoad_CheckOn()) {
         fprintf(stderr, "bwport: mapload props f%u %s n %u hash %08x\n", frame, game, n, hash);
+    }
+}
+
+// widescreen, Gen 5 (field_g3d_mapper.c's ring of extra blocks, docs/widescreen.md "Gen 5's wide ring"):
+// BWPORT_WIDE_RING=0 turns it off (the DS's 2x2 window only, and the cap of 2.13 everywhere)
+int PortMapLoad_WideRingOn(void) {
+    static int on = -1;
+
+    if (on < 0) {
+        const char *e = getenv("BWPORT_WIDE_RING");
+        on = e == NULL || atoi(e) != 0;
+    }
+    return on;
+}
+
+int SIM_WideTopWidth(void);
+int SIM_WideOtherOn(void);
+void SIM_SetWideMax(float a);
+
+// 1 while the top screen is wider than the DS's 256 and the ring is on. Asked each frame, so the ring follows the
+// Widescreen setting changed while the game runs and a phone's turn to the orientation with the other setting
+// (WidescreenPortrait: libntr's SIM_WideTopWidth) from the next frame on
+// (BWPORT_MAPLOAD_CHECK: each change logged with the frame and the width)
+int PortMapLoad_WideRing(void) {
+    static int was = -1;
+    int width = SIM_WideTopWidth();
+    int on = PortMapLoad_WideRingOn() && width > 256;
+
+    if (on != was && PortMapLoad_CheckOn()) {
+        fprintf(stderr, "bwport: mapload ring f%u: the picture %d wide, the ring %s\n", OS_GetVBlankCount(), width,
+                on ? "on" : "off");
+    }
+    was = on;
+    return on;
+}
+
+// 1 while the ring's blocks load (field_g3d_mapper.c's PortRing_Update): the picture is wide (PortMapLoad_WideRing), or
+// a phone (the touch layout) shows it 256 wide while the other orientation's setting is wide (libntr's SIM_WideOtherOn):
+// the blocks then load as when wide, one a field frame, and are not drawn, so a turn shows them at once. The loads use
+// the ring's own heap and only read the ROM's files: the game's logic is the same
+int PortMapLoad_RingLoads(void) {
+    return PortMapLoad_WideRing() || (PortMapLoad_WideRingOn() && SIM_WideOtherOn());
+}
+
+// heapsys.c's GFL_HeapMgrInit, at each start of a game: 1 when it makes the ring's heap slot (about 36 bytes of GFL's
+// tables): whenever the ring is on, whatever the Widescreen settings, so turning Widescreen on later needs no restart.
+// The heap's memory is taken only when a map has a ring block to load (PortMapLoad_RingMemory)
+int PortMapLoad_RingHeapWanted(void) {
+    return PortMapLoad_WideRingOn();
+}
+
+// The ring's heap memory: one host block for the process, kept between maps and across the in-process resets (machine.c
+// puts the field overlay's statics back, so a block owned there would be lost at each reset: 0.54 MB each time), grown
+// only when a map asks for more. BWPORT_WIDE_RING_HEAP=N (tests): the heap gets N bytes instead
+void *PortMapLoad_RingMemory(unsigned *size) {
+    static void *memory;
+    static unsigned have;
+    static long test = -1;
+
+    if (test < 0) {
+        const char *e = getenv("BWPORT_WIDE_RING_HEAP");
+        test = e != NULL ? atol(e) : 0;
+    }
+    if (test > 0) {
+        *size = (unsigned)test;
+    }
+    if (*size > have) {
+        free(memory);
+        memory = malloc(*size);
+        have = memory != NULL ? *size : 0;
+    }
+    return memory;
+}
+
+// The Gen 5 cap of the picture's aspect: machine.c's 2.13 (where the DS's 2x2 runs out), 32:9 while the field's map is
+// one the ring covers (field_g3d_mapper.c's PortRing_SetMap: it can add blocks beside the 2x2; the 3x3 reaches 32 tiles
+// from the player). Other maps, and the battles and menus a field's close leads to (PortRing_Free asks for 2.13 when the
+// field closes), keep 2.13, as without the ring. A change waits for a frame whose top
+// screen is black or fading (its master brightness not 0 in this frame and the one before), so the width never changes
+// in view (map changes fade).
+static float sCapNow = 2.13f, sCapWanted;
+static int sCapDarkBefore;
+static int sCapShort;   // the ring's heap came up short (PortMapLoad_LogRingHeap): the cap's change is logged
+
+void PortMapLoad_RingCover(int covers) {
+    sCapWanted = covers && PortMapLoad_WideRingOn() ? 32.0f / 9.0f : 2.13f;
+}
+
+// machine.c's WideMax (a reset, a game chosen): it has set 2.13
+void PortMapLoad_RingCapReset(void) {
+    sCapNow = 2.13f;
+    sCapWanted = 0.0f;
+    sCapDarkBefore = 0;
+}
+
+// machine.c's PORT_MachineFrame, each frame of the game's main loop. Dark: the top screen's master brightness is not 0
+// (a fade, or black), or it shows no 3D layer (engine B on top, or engine A's BG0 not the shown 3D: a map coming up,
+// the sides then only the backdrop)
+void PortMapLoad_Frame(void) {
+    int aTop = (reg_GX_POWCNT & 0x8000) != 0;
+    unsigned b = aTop ? reg_GX_MASTER_BRIGHT : reg_GXS_DB_MASTER_BRIGHT;
+    unsigned d = (unsigned)reg_GX_DISPCNT;
+    int shown3d = aTop && (d >> 16 & 3) == 1 && (d & 0x108) == 0x108;
+    int dark = ((b >> 14 & 3) != 0 && (b & 0x1f) != 0) || !shown3d;
+
+    if (sCapWanted != 0.0f && sCapWanted != sCapNow && dark && sCapDarkBefore) {
+        SIM_SetWideMax(sCapWanted);
+        if (PortMapLoad_CheckOn() || sCapShort) {
+            fprintf(stderr, "bwport: mapload ring cap f%u %.2f -> %.2f brightness %s%u, 3D %s\n", OS_GetVBlankCount(),
+                    sCapNow, sCapWanted, (b >> 14 & 3) == 1 ? "+" : "-", (b >> 14 & 3) != 0 ? b & 0x1f : 0,
+                    shown3d ? "shown" : "hidden");
+        }
+        sCapNow = sCapWanted;
+        sCapShort = 0;
+    }
+    if (sCapWanted == sCapNow) {
+        sCapWanted = 0.0f;
+        sCapShort = 0;
+    }
+    sCapDarkBefore = dark;
+}
+
+// a ring block loaded (BWPORT_MAPLOAD_CHECK; size 0: an RD block, placed but not loaded)
+void PortMapLoad_LogRing(unsigned frame, unsigned id, int x, int z, unsigned kind, unsigned size,
+                         unsigned long long t0) {
+    if (PortMapLoad_CheckOn()) {
+        fprintf(stderr, "bwport: mapload ring f%u gen5 map %u block %d,%d kind %c%c size %u%s host-us %.1f\n", frame,
+                id, x, z, (int)(kind & 0xff), (int)(kind >> 8 & 0xff), size, size == 0 ? " (not drawn)" : "",
+                (PortMapLoad_Clock() - t0) / 1000.0);
+    }
+}
+
+// the ring's heap when it is made: its size, what is left once its blocks are made, what a block takes, the blocks
+// made (fewer than 9: the heap was short, no ring on this map; logged whatever the switches, and so is the cap's change
+// back to 2.13 it asks for, at the next dark frames: PortMapLoad_Frame)
+void PortMapLoad_LogRingHeap(unsigned size, unsigned left, unsigned blockSize, int made) {
+    sCapShort = made < 9;
+    if (PortMapLoad_CheckOn() || made < 9) {
+        fprintf(stderr, "bwport: mapload ring heap %u bytes, %u left, %u a block, %d blocks%s\n", size, left,
+                blockSize, made, made < 9 ? ": short, no ring on this map (the cap 2.13 from the next dark frames)" : "");
+    }
+}
+
+// a frame of the ring's update that loaded blocks or left some waiting (the game's 2x2 loaded, or one a frame): the
+// blocks loaded, those waiting and the host time of the whole update
+void PortMapLoad_LogRingFrame(unsigned frame, int loads, int waiting, unsigned long long t0) {
+    if (PortMapLoad_CheckOn() && (loads != 0 || waiting != 0)) {
+        fprintf(stderr, "bwport: mapload ring frame f%u loads %d waiting %d host-us %.1f\n", frame, loads, waiting,
+                (PortMapLoad_Clock() - t0) / 1000.0);
+    }
+}
+
+// BWPORT_WIDE_RING_DRAWS=N (tests): each ring block drawn N times, to fill the polygon RAM (docs/widescreen.md: the
+// ring is drawn last, so only its blocks drop)
+int PortMapLoad_RingDraws(void) {
+    static int n = -1;
+
+    if (n < 0) {
+        const char *e = getenv("BWPORT_WIDE_RING_DRAWS");
+        n = e != NULL && atoi(e) > 0 ? atoi(e) : 1;
+    }
+    return n;
+}
+
+// 1: the ring puts back the 3D state its draw changes (field_g3d_mapper.c's FieldG3DMapper_PortDrawRing), so the next
+// frame's logic reads what the DS leaves. BWPORT_WIDE_RING_RESTORE=0 (tests): not put back, as before 2026-12 (the next
+// frame's weather reads the field's projection instead of the cut-in camera's)
+int PortMapLoad_RingRestore(void) {
+    static int on = -1;
+
+    if (on < 0) {
+        const char *e = getenv("BWPORT_WIDE_RING_RESTORE");
+        on = e == NULL || atoi(e) != 0;
+    }
+    return on;
+}
+
+// the ring's draw (BWPORT_MAPLOAD_CHECK): its host time on the game's thread, the average of 600 frames
+void PortMapLoad_LogRingDraw(int drawn, unsigned long long t0) {
+    static unsigned long long sum;
+    static unsigned frames, blocks;
+
+    if (PortMapLoad_CheckOn()) {
+        sum += PortMapLoad_Clock() - t0;
+        blocks += drawn;
+        if (++frames == 600) {
+            fprintf(stderr, "bwport: mapload ring draw: %.1f us a frame, %.2f blocks drawn, over 600 frames\n",
+                    sum / 600 / 1000.0, blocks / 600.0);
+            sum = 0;
+            frames = blocks = 0;
+        }
+    }
+}
+
+// The ring's double-draw check (BWPORT_MAPLOAD_CHECK; field_g3d_mapper.c's PortRing_CheckDraws): a ring block drawn at a
+// place a game handle drew in the same frame. There must be none
+void PortMapLoad_LogRingTwice(unsigned frame, unsigned id, int x, int z) {
+    fprintf(stderr, "bwport: mapload ring TWICE f%u gen5 map %u at %d,%d: a game handle drew it too\n", frame, id, x, z);
+}
+
+// and its tally, each frame the ring is drawn: its blocks drawn, those drawn twice, whether the 2x2 moved since the
+// last frame and whether a game block streams (BWPORT_MAPLOAD_SYNC=0). The process's totals every 600 frames and at each
+// map's end (drawn < 0)
+void PortMapLoad_LogRingCheck(int drawn, int twice, int moved, int streams) {
+    static unsigned frames, moveFrames, streamFrames, blocks, moveBlocks, streamBlocks, twiceBlocks, shown;
+    static int last = -1;
+    static unsigned lastFrame;
+
+    if (!PortMapLoad_CheckOn()) {
+        return;
+    }
+    if (drawn >= 0) {   // =2: the blocks drawn, each change and after frames without the ring (the field draws every 2nd)
+        if ((drawn != last || OS_GetVBlankCount() - lastFrame > 2) && PortMapLoad_CheckOn() >= 2) {
+            fprintf(stderr, "bwport: mapload ring drawn f%u: %d blocks\n", OS_GetVBlankCount(), drawn);
+        }
+        last = drawn;
+        lastFrame = OS_GetVBlankCount();
+    }
+    if (drawn >= 0) {
+        frames++;
+        moveFrames += moved != 0;
+        streamFrames += streams != 0;
+        blocks += drawn;
+        moveBlocks += moved ? drawn : 0;
+        streamBlocks += streams ? drawn : 0;
+        twiceBlocks += twice;
+    }
+    if (frames != shown && (drawn < 0 || frames % 600 == 0)) {
+        shown = frames;
+        fprintf(stderr, "bwport: mapload ring check: %u frames (%u after a 2x2 move, %u with a game block streaming), "
+                "%u ring blocks drawn (%u, %u), %u drawn twice\n", frames, moveFrames, streamFrames, blocks, moveBlocks,
+                streamBlocks, twiceBlocks);
+    }
+}
+
+// a map's window (BWPORT_MAPLOAD_CHECK): the ring works on a 2x2 AROUND (1) or WRAP (2) window with shared textures, and
+// covers the map (the cap) when it can add blocks beside the 2x2
+void PortMapLoad_LogRingMap(unsigned type, unsigned dx, unsigned dz, int sharedTex, unsigned w, unsigned h, int covers) {
+    if (PortMapLoad_CheckOn()) {
+        fprintf(stderr, "bwport: mapload ring map: window %ux%u type %u, %s textures, matrix %ux%u, %s\n", dx, dz, type,
+                sharedTex ? "shared" : "own", w, h, covers ? "covered (cap 32:9)" : "not covered (cap 2.13)");
     }
 }
 

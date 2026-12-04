@@ -49,20 +49,20 @@ void ov97_0221F294(Ov97CourseSubScreen *screen) {
     CopyWindowToVram(&screen->windows[4]);
 }
 
-void ov97_0221F428(Ov97CourseSubScreen *screen, void *arg1);
+void ov97_0221F428(Ov97CourseSubScreen *screen, Ov97CourseCard *arg1);
 
-void ov97_0221F428(Ov97CourseSubScreen *screen, void *arg1) {
+void ov97_0221F428(Ov97CourseSubScreen *screen, Ov97CourseCard *arg1) {
     String *temp_r0_2;
     String *temp_r4;
     String *temp_r6;
     String *temp_r6_2;
     u8 temp_r0;
 
-    CopyU16ArrayToString(screen->string, arg1 + 0xA);
+    CopyU16ArrayToString(screen->string, arg1->name);
     FillWindowPixelBuffer(&screen->windows[2], 0U);
     AddTextPrinterParameterizedWithColor(&screen->windows[2], FONT_SYSTEM, screen->string, 0U, 0U, 0xFFU, 0x10200U, NULL);
     CopyWindowToVram(&screen->windows[2]);
-    temp_r0 = *(u8 *)((u8 *)arg1 + 8);
+    temp_r0 = arg1->gender;
     if (temp_r0 == 0) {
         temp_r6 = NewString_ReadMsgData(screen->msgData, 2);
         FillWindowPixelBuffer(&screen->windows[3], 0U);
@@ -79,7 +79,7 @@ void ov97_0221F428(Ov97CourseSubScreen *screen, void *arg1) {
         FillWindowPixelBuffer(&screen->windows[3], 0U);
         CopyWindowToVram(&screen->windows[3]);
     }
-    temp_r0_2 = GetSpeciesName(*(u16 *)((u8 *)arg1 + 4), screen->heapID);
+    temp_r0_2 = GetSpeciesName(arg1->species, screen->heapID);
     BufferString(screen->msgFormat, 0U, temp_r0_2, 2, 1, 2);
     String_Delete(temp_r0_2);
     temp_r4 = ReadMsgData_ExpandPlaceholders(screen->msgFormat, screen->msgData, 9U, screen->heapID);

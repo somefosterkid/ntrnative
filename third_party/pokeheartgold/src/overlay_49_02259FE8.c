@@ -1,4 +1,6 @@
 #include "global.h"
+#include "unk_0200A090.h"
+#include "g2d_renderer.h"
 
 #include "overlay_49_getters.h"
 #include "overlay_45_unk_struct_ov66_0222e294.h"
@@ -42,6 +44,7 @@
 #include "overlay_87_scratch_off_card_app.h"
 #include "save_palpad.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct ApplicationManager;
 struct OverlayManagerTemplate;
@@ -114,7 +117,6 @@ struct FieldTask;
 struct FieldTextureManager_t;
 struct FieldWildBattleMetadata;
 struct FogManager;
-struct G2dRenderer;
 struct G3DPipelineBuffers;
 struct HBlankSystem;
 struct HoneyTreeShakeList;
@@ -127,7 +129,6 @@ struct MapHeaderData;
 struct MapLoadMode;
 struct MapMatrix;
 struct MapNamePopUp;
-struct MapObject;
 struct MapObjectManager;
 struct MapObjectsToPreload;
 struct MapPropAnimationManager;
@@ -155,10 +156,6 @@ struct Signpost;
 struct Simple3DAnimation;
 struct Simple3DModel;
 struct Simple3DRenderObj;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct SpriteResourcesHeader;
 struct String;
 struct ListMenuItem;
@@ -963,7 +960,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->direction = faceDirection;
 }
 typedef struct BattleTower BattleTower;
-typedef struct MapLoadMode MapLoadMode;
 typedef struct {
     int unk_00;
     int unk_04;
@@ -972,7 +968,7 @@ typedef struct {
     int unk_10;
     int unk_14;
 } UnkStruct_02095E80_sub1;
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 typedef struct Menu Menu;
 typedef struct TradeRoomMonDisplayData {
     u16 species;
@@ -1089,7 +1085,6 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1) {
         }
     }
 }
-typedef struct MapObject MapObject;
 enum FaceDirection {
     FACE_NONE = -1,
     FACE_UP = 0,
@@ -1150,10 +1145,10 @@ enum FloorLoadDirection {
 typedef struct DistWorldSkyClouds {
     SpriteList *spriteList;
     G2dRenderer renderer;
-    SpriteResourceCollection *charResColl;
-    SpriteResourceCollection *plttResColl;
-    SpriteResourceCollection *cellResColl;
-    SpriteResourceCollection *animResColl;
+    GF_2DGfxResMan *charResColl;
+    GF_2DGfxResMan *plttResColl;
+    GF_2DGfxResMan *cellResColl;
+    GF_2DGfxResMan *animResColl;
     SpriteResource *charRes[7];
     SpriteResource *plttRes;
     SpriteResource *cellRes[7];
@@ -1299,7 +1294,7 @@ typedef struct DistWorldMovingPlatformPropAnimator {
     u8 preventDeletion;
     u16 mapHeaderID;
     DistWorldMovingPlatformTemplate template;
-    MapObject *mapObj;
+    LocalMapObject *mapObj;
     OverworldAnimManager *animMan;
 } DistWorldMovingPlatformPropAnimator;
 typedef struct DistWorldMovingPlatformPropManager {
@@ -1326,7 +1321,7 @@ typedef struct DistWorldSimplePropManager {
     DistWorldSimplePropAnimator animators[8];
 } DistWorldSimplePropManager;
 typedef struct DistWorldMapObjectManager {
-    MapObject *mapObjs[19];
+    LocalMapObject *mapObjs[19];
 } DistWorldMapObjectManager;
 typedef struct DistWorldEventCmd DistWorldEventCmd;
 typedef struct DistWorldLoadedEvent {
@@ -1408,7 +1403,7 @@ void LoadInactiveMapFile(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 const DistWorldFloatingPlatformJumpPointTemplate *FindFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
 const DistWorldCameraAngleTemplate *FindCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
 void LoadFloor(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *movingPlatformAnimator, enum FloorLoadDirection loadDir);
-BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum FaceDirection boulderDir);
+BOOL DistWorld_WillBoulderBeAtFallLocation(const LocalMapObject *boulderMapObj, enum FaceDirection boulderDir);
 typedef struct TVSegmentInstance {
     u8 segmentID;
     u8 timesPlayed;
@@ -1429,10 +1424,10 @@ UnkStruct_ov70_0225C894 *ov49_0225A000(UnkStruct_ov70_0225DEE8 *param0);
 UnkStruct_ov70_02260AD4 *ov49_0225A008(UnkStruct_ov70_0225DEE8 *param0);
 void ov49_0225A018(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
 BOOL ov49_0225A030(PoketchSystem *poketchSys);
-void ov49_0225A034(UnkStruct_ov115_02261C18 *param0, BOOL param1);
-void ov49_0225A038(DistWorldMovingPlatformPropAnimator *animator, BOOL preventDeletion);
+void ov49_0225A034(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
+void ov49_0225A038(UnkStruct_ov70_0225DEE8 *param0, BOOL param1);
 void ov49_0225A03C(UnkStruct_ov70_0225DEE8 *param0, u8 param1);
-int ov49_0225A040(const TVWifiEpisode *param0);
+int ov49_0225A040(const UnkStruct_ov70_0225DEE8 *param0);
 
 WiFiPlazaSystem *ov49_02259FE8(const UnkStruct_ov70_0225DEE8 *param0) {
     return param0->unk_34;
@@ -1474,18 +1469,18 @@ BOOL ov49_0225A030(PoketchSystem *poketchSys) {
     return poketchSys->touchingScreen;
 }
 
-void ov49_0225A034(UnkStruct_ov115_02261C18 *param0, BOOL param1) {
+void ov49_0225A034(UnkStruct_ov70_0225DEE8 *param0, BOOL param1) {
     param0->unk_00 = param1;
 }
 
-void ov49_0225A038(DistWorldMovingPlatformPropAnimator *animator, BOOL preventDeletion) {
-    animator->preventDeletion = preventDeletion;
+void ov49_0225A038(UnkStruct_ov70_0225DEE8 *param0, BOOL param1) {
+    param0->unk_01 = param1;
 }
 
 void ov49_0225A03C(UnkStruct_ov70_0225DEE8 *param0, u8 param1) {
     param0->unk_05 = param1;
 }
 
-int ov49_0225A040(const TVWifiEpisode *param0) {
-    return param0->gameVersion;
+int ov49_0225A040(const UnkStruct_ov70_0225DEE8 *param0) {
+    return param0->unk_05;
 }

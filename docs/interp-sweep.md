@@ -71,6 +71,46 @@ own pair, identity's too: identity's pairs, the live pairing's rules, could not 
 
 ## Findings
 
+2026-11-28 (smtag, scratch/smtag/NOTES.md; branch smtag): fastfix's two hunt items, the door blink and the Nimbasa gym copies.
+- Door blink (pt-eterna 9049, pt-mine 12021: one in-between interval without the player): Platinum makes a map object's billboard
+  again when its graphics change (ov5_021ECF1C) and shows a stand-in billboard with the old graphics while the new one loads
+  (ov5_021EE454). Each billboard had its own tag id, so the tags never paired the player across the change; at a skipped keyframe
+  the old texture was already rewritten (vc_ip_state drops the kept form) and the new sprite waited for KEY. The tags patches now
+  name a billboard by the actor it shows (PortG3Tag_SetBillboardActor / PortG3Tag_BillboardId; the shadow the same), and a map
+  object slot claimed for a new object drops its id; HG/SS the same (ov01_021F9528, the stand-in ov01_021FA97C). Sites: every class
+  0 (C_VANISH 1 and 2 before); the player's inst stays 826 over 9037-9049 (before: a new one at each re-make). BWPORT_INTERP_TAGID=0
+  gives the old ids (eterna C_VANISH 1 again). What else makes sprites again: a map change frees and makes the map objects (new
+  slots, new ids: a cut anyway); bike, surf, ledge, Cut, Rock Smash and the follower re-make the same object's billboard (now one id);
+  emotes and battle sprites are other objects (unchanged). hg-door: ids steady inside each map.
+- Sweep (71 plays, strides 1 / 2 / 4): only the Gen 4 plays whose player sprite is made again change: C_NEW / C_KEPT pt-bike
+  14 -> 2 / 12 -> 0, ss-bike and ss-follower 18 -> 6 / 18 -> 6, pt-surf 30 -> 26 / 30 -> 26, ss-surf 15 -> 11 / 8 -> 4, pt-ledge,
+  ss-cut, ss-smash 2 fewer each; C_VANISH 2 -> 0 at strides 2 and 4 in pt-bike, pt-surf, ss-bike, ss-follower. pt-surf stride 4
+  E_SPEED 3 -> 4 (the camera slowing 4.04 -> 2.02 px a tick at 7853: exactly the half threshold), pt-ledge 2 -> 1. The rest as before.
+- Nimbasa gym 248 (P_NONE 7 px, AL_MISPAIR 3): the identical copies are not separate props. The coaster's seven carts (16 lists
+  each) are nodes of one prop model (one instance, lists 119-269), and its animation moves each cart one spacing back at its loop
+  (f246 = f247; at f248 node k takes node k-1's place). Tagging the field's props (tried: FieldChunk_RenderProps' instances, kind 5)
+  pairs node k with itself across that wrap: the scorer, which takes the tags as the truth, went clean, but the in-betweens glide
+  every cart 44 px (scratch/smtag/pics/nim-sheet2.png) and three ground lists went AL_OFFMOTION. Not kept: no tag can tell those
+  nodes apart. Identity's to fix (KEY 187 <- OLD 187 at 41.6 px over OLD 171 at 0.1 px).
+
+2026-11-28 (fastfix, scratch/fastfix/NOTES.md): the bug hunt's two minor Smooth motion items (scratch/bhrender/TRIAGE.md 3 and 4),
+diagnosed, nothing changed.
+- pt-eterna 9049, pt-mine 12021 (C_VANISH, 32 px at the screen centre, walking into a door): the player. Platinum makes the player's
+  billboard again when its graphics change (overlay005's ov5_021ECF70: Billboard_Delete, then a new one, which the tag patch's
+  SIM_G3TagDrop gives a new inst): on keyframes 9037-9049 its inst is new each time (826, 1018, 1020, 1021, 1023), so no tag pairs it
+  and the in-betweens keep the old form until the keyframe and show the new one from it (C_KEPT + C_NEW: as without Smooth motion). At
+  9045 -> 9049 the game skipped a keyframe and the old billboard's texture had been written over by then: vc_ip_state drops the kept
+  form (BWPORT_INTERP_STATE=0 draws it: V_STALE, the wrong cell) and the new one waits for its keyframe, so the player is missing for
+  that one interval (pt-mine 12021 shows the same C_KEPT + C_NEW run at the player). The rule that then draws the new form for the
+  whole interval covers a tag swap (one owner and inst) only. The root fix is in the tags: a billboard made again for the same map
+  object keeps its id (Platinum's and HG/SS's patches), then swap_sets and that rule apply; a vcore rule matching by place would be a
+  guess. Not done: both Gen 4 patches and a sweep.
+- bw-nim-gym 248 (P_NONE, 7 px at 219,23): the symptom of a rest pair among identical untagged copies of a prop (ORC ds 2: two chosen
+  Ds; likely round 0 under the second): the rest paired KEY list 187 with OLD 187 (41.6 px off the camera's motion) although OLD 171
+  lies 0.1 px from where the camera's motion puts it; KEY's copy at 216-238 then has no partner (C_NEW) and OLD 171 is kept: one copy
+  drawn twice, one slid 41 px, the other not at all for the interval. The oracle calls all the window's rest pairs ambiguous. Needs
+  the props tagged (Gen 5) or the rest preferring the camera's D for copies; not done.
+
 2026-11-28 (townfix, scratch/townfix/NOTES.md; branch townfix): the townload review's follow-ups.
 - Pictures (scratch/townfix/pics: vcore_interp --f .5, GROUPCAM 0 vs 1): the old rule's V_JUMP sites are swaps. ss-cherry-run4 11015
   (strides 2 and 4): the house entering at the right edge was paired with the one leaving at the left and drawn a second time over the
@@ -260,7 +300,8 @@ bytes changed is not drawn. An owner whose lists differ in the two keyframes and
 and the new in [.5, 1]. Particles are never entering and overlays never glide. The cut (vc_ip_cut_id): fewer than half of the newer
 keyframe's on-screen vertices paired through identity or a tag, or the proven pairs moving more than half the screen width (128 px).
 BWPORT_INTERP_STATE=0 turns off the state, swap and kinds rules, BWPORT_INTERP_CUTID=0 the cut rule; both off = M3 (all 54 plays score
-M3's scorer's lines byte for byte).
+M3's scorer's lines byte for byte). BWPORT_INTERP_TAGID=0: a Platinum or HeartGold sprite the game makes again gets a new tag id, as
+before 2026-11-28 (the door blink, Findings; port/src/g3tag_identity.c).
 - 54-play sweep (scratch/m4/sweep-all.txt, recorded once, the new scorer vs M3's on the same captures): live classes = baseline and
   "same" in 54/54; strides 1, 2 and 4: no class changed in any play (162 play-strides; scratch/m4/strcmp.py). E_CUT 3 / 2 / 2 = M3:
   hg-violet, pt-r202, town-lab and b2-r19 stay 0 at every stride. Over the 9513 keyframe pairs (scratch/m4/m4stat.c): the cut

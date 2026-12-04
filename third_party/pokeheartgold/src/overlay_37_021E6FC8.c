@@ -6,8 +6,9 @@
 #include "options.h"
 #include "pm_string.h"
 #include "unk_0200A090.h"
+#include "unk_02034354.h"
 
-PlayerProfile *sub_02034818(int netId);
+
 
 u16 sub_0203769C(void);
 

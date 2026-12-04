@@ -605,7 +605,6 @@ typedef struct PGT {
     u16 : 14;
     GiftData data;
 } PGT;
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 enum MysteryGiftAppState {
     MG_APP_STATE_SETUP = 0,
     MG_APP_STATE_INIT_GRAPHICS,

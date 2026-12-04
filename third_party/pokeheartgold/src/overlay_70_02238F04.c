@@ -12,6 +12,7 @@
 #include "sav_chatot.h"
 #include "gts_player_data.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct AffineSpriteListTemplate;
 struct OverlayManager;
@@ -22,7 +23,6 @@ struct SOUND_CHATOT;
 struct ColoredArrow;
 struct DWCstInetControl;
 struct EvolutionData;
-struct G2dRenderer;
 struct GTSApplicationState;
 struct GTSBoxPokemonCriteria;
 struct GTSCharpadScrollState;
@@ -39,10 +39,6 @@ struct MsgData;
 struct NARC;
 struct Options;
 struct Pokemon;
-struct Sprite;
-struct SpriteList;
-struct SpriteResource;
-struct SpriteResourceCollection;
 struct SpriteResourcesHeader;
 struct String;
 struct ListMenuItem;
@@ -64,7 +60,7 @@ enum TaskState {
     TASK_STATE_INACTIVE,
 };
 typedef struct AffineSpriteListTemplate AffineSpriteListTemplate;
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 enum TradeType {
     TRADE_TYPE_NORMAL = 1,
     TRADE_TYPE_SEND_ONLY,

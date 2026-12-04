@@ -8,7 +8,6 @@
 #include "sprite.h"
 #include "application/pokedex/pokedex_internal.h"
 
-void ov18_021F111C(PokedexAppData *, s32, void *, s32, s32);
 
 void *ov18_021F148C(PokedexAppData *, u32, u32, NNSG2dCharacterData **);
 
@@ -28,7 +27,7 @@ void ov18_021F1534(PokedexAppData *arg0, u32 species, u32 arg2, s32 arg3) {
     form = arg2;
     ptr = ov18_021F148C(arg0, species, arg2, &v1);
     v0 = ptr;
-    ov18_021F111C(arg0, arg3, v1->pRawData, 0x200, 2);
+    ov18_021F111C(arg0, arg3, v1->pRawData, 0x200, NNS_G2D_VRAM_TYPE_2DSUB);
     v2 = SpriteManager_FindPlttResourceOffset(arg0->unk_066C, 0xC551, 2);
     ManagedSprite_SetPaletteOverride(arg0->unk_0670[arg3], v2 + GetBattleMonIconPaletteEx(species, form, 0));
     Heap_Free(ptr);

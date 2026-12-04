@@ -31,9 +31,6 @@ enum CharsetMode {
     CHARSET_MODE_EN,
 };
 
-typedef struct ListMenu2D ListMenu2D;
-
-
 u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 
 u16 ov80_0222CF6C(u32 number);

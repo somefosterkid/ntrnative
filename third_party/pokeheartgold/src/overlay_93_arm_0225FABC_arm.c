@@ -3,6 +3,7 @@
 #include "sprite_system.h"
 #include "overlay_93_unk_struct_ov117_02261280_t.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
+#include "gf_gfx_loader.h"
 
 struct OverlayManager;
 
@@ -71,7 +72,7 @@ typedef struct CharTransferAllocation {
     u16 atEnd;
 } CharTransferAllocation;
 
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 
 enum RotationAxis {
     ROTATION_AXIS_X = 0,

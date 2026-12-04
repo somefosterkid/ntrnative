@@ -7,6 +7,7 @@
 #include "overlay_41_sprite_resource_collection.h"
 #include "overlay_91_unk_struct_ov115_02261_adc.h"
 #include "struct_defs/resdat_narc_structs.h"
+#include "sprite.h"
 
 struct CameraPositionHistory;
 
@@ -34,7 +35,6 @@ enum AffineOverwriteMode {
 
 Sprite *Sprite_CreateAffine(const SpriteTemplate *template);
 
-void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
 
 typedef struct CameraPositionHistory {
     int historySize;

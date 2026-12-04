@@ -5,12 +5,8 @@
 #include "sprite.h"
 #include "sprite_system.h"
 #include "overlay_98.h"
+#include "overlay_98_sprite_ctx.h"
 
-typedef struct {
-    u32 species : 9;
-    u32 form : 5;
-    u32 rest : 18;
-} MonIconParam98;
 
 
 

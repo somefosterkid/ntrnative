@@ -11,11 +11,11 @@ struct ScratchOffCardApp;
 
 void ov87_021E6780(ScratchOffCardApp *app);
 
-s32 ScratchOffCards_Exit(OverlayManager *man, s32 *state);
+BOOL ScratchOffCards_Exit(OverlayManager *man, s32 *state);
 
 s32 ov87_021E5AFC(struct ScratchOffCardApp *arg0);
 
-s32 ScratchOffCards_Exit(OverlayManager *man, s32 *state) {
+BOOL ScratchOffCards_Exit(OverlayManager *man, s32 *state) {
     ScratchOffCardApp *app;
 
     app = OverlayManager_GetData(man);

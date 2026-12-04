@@ -6,15 +6,8 @@
 #include "overlay_40_unk_struct_0208_c06_c.h"
 #include "overlay_manager.h"
 #include "save.h"
-
-typedef struct UnkStruct_sub_02087A8C_OverlayManager_CreateAndGetData {
-    u8 unk_0[0xC];
-    SaveData *unk_C;
-    u8 unk_10[0x4];
-    UnkStruct_0208C06C *unk_14;
-    struct UnkStruct_0208BA84 unk_18;
-    void *unk_28;
-} UnkStruct_sub_02087A8C_OverlayManager_CreateAndGetData;
+#include "unk_02087A78.h"
+#include "field_system_def.h"
 
 UnkStruct_0208C06C *sub_02087A78(OverlayManager *param_1);
 
@@ -39,7 +32,7 @@ static void sub_02087A8C(OverlayManager *param_1, u32 param_2);
 
 static void sub_02087A8C(OverlayManager *param_1, u32 param_2) {
     UnkStruct_sub_02087A8C_OverlayManager_CreateAndGetData *dest;
-    void *pvVar1;
+    FieldSystem *pvVar1;
     struct UnkStruct_020F3DCC_t *uVar2;
     UnkStruct_0208C06C *puVar3;
 
@@ -48,7 +41,7 @@ static void sub_02087A8C(OverlayManager *param_1, u32 param_2) {
     MI_CpuFill8(dest, 0, sizeof(UnkStruct_sub_02087A8C_OverlayManager_CreateAndGetData));
     pvVar1 = OverlayManager_GetArgs(param_1);
     dest->unk_28 = pvVar1;
-    dest->unk_C = *(SaveData **)((u8 *)pvVar1 + 0xc);
+    dest->unk_C = pvVar1->saveData;
     dest->unk_14 = Heap_Alloc(HEAP_ID_126, sizeof(UnkStruct_0208C06C));
     MI_CpuFill8(dest->unk_14, 0, sizeof(UnkStruct_0208C06C));
     dest->unk_14->unk_868 = &dest->unk_18;

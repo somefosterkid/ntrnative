@@ -4,7 +4,7 @@
 #include "battle/battle.h"
 #include "overlay_07_ball_rotation.h"
 
-struct BallRotation;
+struct UnkBallData;
 
 struct BattleContext;
 

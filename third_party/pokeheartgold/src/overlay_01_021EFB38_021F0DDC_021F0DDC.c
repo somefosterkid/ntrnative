@@ -57,8 +57,6 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldTextureManager_t;
@@ -107,10 +105,6 @@ struct RadarChain;
 
 struct Signpost;
 
-struct SpriteList;
-
-struct SpriteResourceCollection;
-
 struct ListMenuItem;
 
 struct MessageFormat;
@@ -144,7 +138,6 @@ struct UnkStruct_ov5_021EB0E0;
 struct UnkStruct_ov5_021EF4F8_t;
 
 struct WiFiList;
-
 
 enum MapHeaderID {
     MAP_HEADER_EVERYWHERE,
@@ -793,8 +786,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
 typedef struct {
     int unk_00;
     int unk_04;
@@ -878,9 +869,6 @@ typedef struct FieldWildBattleMetadata {
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
 
-
-
-
 typedef struct PoketchButtonManager PoketchButtonManager;
 
 typedef struct PoketchGraphics_TaskData PoketchGraphics_TaskData;
@@ -948,7 +936,6 @@ typedef struct UnkStruct_ov5_021D5EF8_t UnkStruct_ov5_021D5EF8;
 typedef struct UnkStruct_ov5_021EF4F8_t UnkStruct_ov5_021EF4F8;
 
 typedef struct BerryPatchManager BerryPatchManager;
-
 
 typedef struct UnkStruct_ov5_02202120 {
     u16 unk_00;

@@ -11,6 +11,8 @@
 #include "list_menu.h"
 #include "frontier/frontier_script_context.h"
 #include "frontier/frontier_script_manager.h"
+#include "list_menu_2d.h"
+#include "frontier/frontier_menu_manager.h"
 
 struct BattleFrontier;
 
@@ -50,54 +52,6 @@ typedef struct BattleFrontier BattleFrontier;
 
 typedef struct ListMenuCursor ListMenuCursor;
 
-typedef struct ListMenu2DTemplate {
-    ListMenuItem *choices;
-    Window *window;
-    u8 fontID;
-    u8 xSize;
-    u8 ySize;
-    u8 lineSpacing : 4;
-    u8 suppressCursor : 2;
-    u8 loopAround : 2;
-} ListMenu2DTemplate;
-
-typedef struct ListMenu2D ListMenu2D;
-
-u32 Handle2dMenuInput(ListMenu2D *menu);
-
-typedef struct FrontierMenuManager {
-    FrontierScriptManager *scriptMan;
-    SysTask *sysTask;
-    Window window;
-    Window *parent;
-    String *choiceStringBuffers[28];
-    MsgData *msgLoader;
-    MessageFormat *strTemplate;
-    u8 sysTaskDelay;
-    u8 unused;
-    u8 initialCursorPos;
-    u8 canExitWithB : 1;
-    u8 freeMsgLoaderOnDelete : 1;
-    u8 unused2 : 4;
-    u8 anchorRight : 1;
-    u8 anchorBottom : 1;
-    u8 anchorX;
-    u8 anchorY;
-    u8 unused3;
-    u8 optionCount;
-    u16 *unused4;
-    u16 *selectedOptionPtr;
-    ListMenu2DTemplate menuTemplate;
-    ListMenu2D *menu;
-    ListMenuItem menuChoiceStrings[28];
-    ListMenuTemplate listMenuTemplate;
-    ListMenu *listMenu;
-    u16 unused5;
-    u16 listMenuAltTextIndex;
-    ListMenuItem listMenuChoiceStrings[28];
-    u16 choicesAltTextEntryIDs[28];
-    u16 cursorPos;
-} FrontierMenuManager;
 
 BOOL IsPaletteFadeFinished(void);
 
@@ -113,7 +67,6 @@ void ov80_0222E7C8(SysTask *task, void *data);
 
 BOOL System_GetTouchNew(void);
 
-u8 Get2dMenuSelection(void *);
 
 void ov80_0222E7C8(SysTask *task, void *data) {
     FrontierMenuManager *menuManager = data;

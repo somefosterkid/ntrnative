@@ -1,25 +1,24 @@
 #include "global.h"
 #include "unk_struct_02069_ca8.h"
 
-struct MapObject;
+typedef struct LocalMapObject LocalMapObject;
 
-typedef struct MapObject MapObject;
 
-void *sub_0205F394(MapObject *mapObj);
+void *sub_0205F394(LocalMapObject *mapObj);
 
-void MapObject_ClearFlag18(MapObject *mapObj, int param1);
+void MapObject_ClearFlag18(LocalMapObject *mapObj, int param1);
 
-int sub_02065CD0(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+int sub_02065CD0(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-extern int (*const _020FE404[])(MapObject *, UnkStruct_02069CA8 *);
+extern int (*const _020FE404[])(LocalMapObject *, UnkStruct_02069CA8 *);
 
-int sub_02065BE8(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+int sub_02065BE8(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-int sub_02065C2C(MapObject *mapObj, UnkStruct_02069CA8 *param1);
+int sub_02065C2C(LocalMapObject *mapObj, UnkStruct_02069CA8 *param1);
 
-void sub_02065900(MapObject *mapObj);
+void sub_02065900(LocalMapObject *mapObj);
 
-void sub_02065900(MapObject *mapObj) {
+void sub_02065900(LocalMapObject *mapObj) {
     UnkStruct_02069CA8 *v0 = sub_0205F394(mapObj);
 
     if (sub_02065CD0(mapObj, v0) == 0) {

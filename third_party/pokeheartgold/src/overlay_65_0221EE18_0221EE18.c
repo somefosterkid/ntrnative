@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 #include "pokemon_summary_args.h"
 #include "field_system_def.h"
 
@@ -35,15 +36,11 @@ struct FieldEffectManager;
 
 struct FieldProcessManager;
 
-
-
 struct FieldTask;
 
 struct FieldWildBattleMetadata;
 
 struct FogManager;
-
-struct G2dRenderer;
 
 struct HoneyTreeShakeList;
 
@@ -100,14 +97,6 @@ struct RadarChain;
 struct SaveData;
 
 struct Signpost;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -257,8 +246,6 @@ struct SysTaskManager {
     SysTask *nextTask;
 };
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
 typedef struct TrainerInfo TrainerInfo;
 
 typedef struct StringTemplate StringTemplate;
@@ -275,7 +262,6 @@ typedef struct {
     int unk_10;
     int unk_14;
 } UnkStruct_02095E80_sub1;
-
 
 typedef struct JournalEntry JournalEntry;
 
@@ -400,7 +386,7 @@ struct TradeRoom {
     String *itemLabelStr;
     SpriteList *spriteList;
     G2dRenderer spriteRenderer;
-    SpriteResourceCollection *spriteResourceCollections[4];
+    GF_2DGfxResMan *spriteResourceCollections[4];
     SpriteResource *spriteResources[2][4];
     SpriteResourcesHeader mainSpriteResourcesHeader;
     SpriteResourcesHeader subSpriteResourcesHeader;
@@ -1095,9 +1081,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 
 typedef struct BattleTower BattleTower;
 
-typedef struct MapLoadMode MapLoadMode;
-
-
 typedef struct MapPropAnimationManager MapPropAnimationManager;
 
 typedef struct MapPropOneShotAnimationManager MapPropOneShotAnimationManager;
@@ -1220,9 +1203,6 @@ typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
     u16 wildMonDefeated;
 } FieldWildBattleMetadata;
-
-
-
 
 typedef struct {
     SysTask *unk_00;

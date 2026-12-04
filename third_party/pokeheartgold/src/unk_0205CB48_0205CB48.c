@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0205CB48.h"
 
 #include "field_types_def.h"
 #include "overlay_01_021F1AFC.h"
@@ -16,15 +17,12 @@ void sub_0205CC94(PlayerAvatar *);
 
 s32 sub_0205D004(PlayerAvatar *, s32);
 
-void sub_0205D340(PlayerAvatar *, MapLoadManager *, s32, u32, u16);
 
 s32 sub_0205D40C(PlayerAvatar *, s32);
 
 s32 sub_0205DDD4(PlayerAvatar *, u16, u16);
 
-void PlayerAvatar_MoveControl(PlayerAvatar *playerAvatar, MapLoadManager *mapLoadManager, s32 a2, u16 a3, u16 a4, s32 a5);
-
-void PlayerAvatar_MoveControl(PlayerAvatar *playerAvatar, MapLoadManager *mapLoadManager, s32 a2, u16 a3, u16 a4, s32 a5) {
+void PlayerAvatar_MoveControl(PlayerAvatar *playerAvatar, MapLoadManager *mapLoadManager, int a2, u16 a3, u16 a4, int a5) {
     s32 iVar1;
     s32 sVar2;
 

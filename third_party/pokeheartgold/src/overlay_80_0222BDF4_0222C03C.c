@@ -1,4 +1,5 @@
 #include "global.h"
+#include "frontier/frontier_script_context.h"
 #include "overlay_41_unk_struct_ov22_02259560.h"
 #include "bg_window.h"
 #include "filesystem.h"
@@ -27,8 +28,8 @@ typedef struct SoftwareSprite SoftwareSprite;
 typedef struct SoftwareSpriteManager SoftwareSpriteManager;
 typedef void(PokemonSpriteCallback)(Pokepic *, PokepicDrawParam *);
 
-void ov80_0222C03C(UnkStruct_ov22_0225B1BC *param0, BOOL param1);
+void ov80_0222C03C(FrontierScriptContext *ctx, const u8 *ptr);
 
-void ov80_0222C03C(UnkStruct_ov22_0225B1BC *param0, BOOL param1) {
-    param0->unk_00.unk_1C = param1;
+void ov80_0222C03C(FrontierScriptContext *ctx, const u8 *ptr) {
+    ctx->scriptPtr = ptr;
 }

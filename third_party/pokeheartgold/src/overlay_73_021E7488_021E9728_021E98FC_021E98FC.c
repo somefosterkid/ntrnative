@@ -25,8 +25,6 @@ struct BoxPokemon;
 
 struct FrontierPokemon;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -34,14 +32,6 @@ struct MsgData;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct SpriteResourcesHeader;
 
@@ -74,7 +64,6 @@ struct Window;
 struct WorldExchangeTrainer;
 
 struct WorldExchangeTrainerError;
-
 
 typedef u16 charcode_t;
 

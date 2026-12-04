@@ -6,6 +6,9 @@
 #include "save.h"
 #include "overlay_12_field_battle_dto.h"
 #include "overlay_80_frontier_opponent.h"
+#include "save_frontier.h"
+#include "overlay_80_battle_tower.h"
+#include "battle_tower_mode.h"
 
 struct BattleTowerSave;
 struct FieldBattleDTO;
@@ -626,13 +629,6 @@ typedef struct UnkStruct_ov80_022357B4_022357B4_5C0E {
     u16 winMsg[4];
     u16 loseMsg[4];
 } UnkStruct_ov80_022357B4_022357B4_5C0E;
-typedef struct WifiBattleTowerRecord WifiBattleTowerRecord;
-typedef struct BattleTowerPartnerData {
-    u32 otID;
-    u16 monSetIDs[2];
-    u32 personalities[2];
-} BattleTowerPartnerData;
-typedef struct BattleTowerSave BattleTowerSave;
 static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
     location->mapId = mapHeaderID;
     location->warpId = warpId;
@@ -640,60 +636,6 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
     location->y = z;
     location->direction = faceDirection;
 }
-typedef struct BattleTower {
-    int sentinel;
-    enum HeapID heapID;
-    u32 rng;
-    u8 nextOpponentNum;
-    u8 currentBattle;
-    u8 partySize;
-    u8 challengeMode;
-    u8 defeatedSevenTrainers : 1;
-    u8 beatPalmer : 2;
-    u8 isRetiring : 1;
-    u8 ribbonsEarned : 1;
-    u8 partnerID : 3;
-    u8 playerGender;
-    u8 partnerGender;
-    u16 unk_14;
-    u16 unk_16[2];
-    u16 startingStreak;
-    u16 roomNum;
-    u32 victoryRecord;
-    u16 unk_24;
-    u16 unk_26;
-    u16 unk_28;
-    u8 partySlots[4];
-    u16 selectedSpecies[4];
-    u16 selectedItems[4];
-    u16 trainerIDs[7 * 2];
-    Location unused;
-    BattleTowerSave *towerSave;
-    WifiBattleTowerRecord *wifiRecord;
-    FrontierOpponent opponents[2];
-    FrontierOpponent partners[5];
-    BattleTowerPartnerData unk_7E8[5];
-    u8 partnerConflicts[5];
-    u16 commPayload[35];
-    u16 commBuffer[35];
-    int wonBattle;
-    FieldBattleDTO *dto;
-    u8 msgsReceived;
-    u8 unk_8D5;
-    u8 unk_8D6;
-    u8 unused2;
-    u16 unk_8D8;
-    u16 unk_8DA;
-} BattleTower;
-enum BattleTowerMode {
-    BATTLE_TOWER_MODE_SINGLE = 0,
-    BATTLE_TOWER_MODE_DOUBLE = 1,
-    BATTLE_TOWER_MODE_MULTI = 2,
-    BATTLE_TOWER_MODE_LINK_MULTI = 3,
-    BATTLE_TOWER_MODE_WIFI = 4,
-    BATTLE_TOWER_MODE_5 = 5,
-    BATTLE_TOWER_MODE_6 = 6,
-};
 BOOL ov80_02236450(BattleTower *battleTower, FrontierOpponent *opponent, u32 battleTowerTrainerID, int partySize, u16 *species, u16 *items, BattleTowerPartnerData *trainer, enum HeapID heapID);
 void ov80_02236698(SaveData *saveData, FrontierOpponent *oppponent, const u8 opponentID);
 u16 ov80_0222A30C(u8 trainerClass);

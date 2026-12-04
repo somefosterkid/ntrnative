@@ -5,7 +5,7 @@
 
 /* type copied from src/overlay_80_02239BF0_02239C28.c:16 (defined in a .c file) */
 typedef struct BattleFrontier BattleFrontier;
-/* type copied from src/overlay_80_02239BF0_02239C28.c:55 (defined in a .c file) */
+/* type copied from src/overlay_80_02239BF0_02239C28.c:37 (defined in a .c file) */
 typedef BOOL (*UnkFuncPtr_ov104_022418A8)(BattleFrontier *, UnkStruct_ov104_0223C634 *);
 
 extern char ov80_02239C80[];

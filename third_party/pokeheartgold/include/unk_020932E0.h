@@ -15,18 +15,22 @@
 #include "font.h"
 #include "unk_020957B0.h"
 
-struct PCStorage;
+struct PokemonStorageSystem;
 struct GF_2DGfxResMan;
 struct SpriteResource;
 
 typedef struct UnkStruct_020932E0_Info {
-    u32 unk_0;
-    u8 unk_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u16 unk_C;
-    u16 unk_E;
-    u8 unk_10[0x20];
+    u32 species;      // 0x00
+    u32 personality;  // 0x04
+    u16 isEgg;        // 0x08
+    u16 form;         // 0x0A
+    u16 heldItem;     // 0x0C
+    u16 unk_0E;       // 0x0E, always 0
+    u16 shiny;        // 0x10
+    u16 gender;       // 0x12
+    u16 level;        // 0x14
+    u16 markings;     // 0x16
+    u16 nickname[12]; // 0x18
 } UnkStruct_020932E0_Info; // 0x30
 
 typedef struct UnkStruct_020932E0_Slot {
@@ -68,8 +72,8 @@ typedef struct UnkStruct_020932E0_Pair {
 } UnkStruct_020932E0_Pair;
 
 typedef void (*UnkStruct_020932E0_SlotsFunc)(UnkStruct_020932E0_Slot20C *slots);
-typedef s32 (*UnkStruct_020932E0_GetInfoFunc)(struct PCStorage *pcStorage, u32 boxno, u32 slotno, UnkStruct_020932E0_Info *info);
-typedef void (*UnkStruct_020932E0_BoxNameFunc)(String *dest, struct PCStorage *pcStorage, u32 boxno);
+typedef s32 (*UnkStruct_020932E0_GetInfoFunc)(struct PokemonStorageSystem *pcStorage, u32 boxno, u32 slotno, UnkStruct_020932E0_Info *info);
+typedef void (*UnkStruct_020932E0_BoxNameFunc)(String *dest, struct PokemonStorageSystem *pcStorage, u32 boxno);
 typedef void (*UnkStruct_020932E0_SelectFunc)(s32 box, s32 slot, void *arg);
 
 typedef struct UnkStruct_sub_020932E0_Heap_Alloc {
@@ -107,7 +111,7 @@ typedef struct UnkStruct_sub_020932E0_Heap_Alloc {
     Sprite *unk_8C8[2];
     UnkStruct_020932E0_SlotC *unk_8D0;
     UnkStruct_020932E0_Slot20C unk_8D4[30];
-    struct PCStorage *unk_463C;
+    struct PokemonStorageSystem *unk_463C;
     Party *unk_4640;
     UnkStruct_020932E0_SlotsFunc unk_4644;
     UnkStruct_020932E0_GetInfoFunc unk_4648;
@@ -148,7 +152,7 @@ typedef UnkStruct_sub_020932E0_Heap_Alloc UnkStruct_020932E0;
 
 UnkStruct_020932E0 *sub_020932E0(enum HeapID heapID, u8 arg1, s8 arg2);
 void sub_02093354(UnkStruct_020932E0 *arg0);
-void sub_02093440(UnkStruct_020932E0 *arg0, BgConfig *bgConfig, struct PCStorage *pcStorage, Party *party, s32 arg4, s32 arg5, s32 arg6, s32 arg7, UnkStruct_020932E0_GetInfoFunc arg8, UnkStruct_020932E0_BoxNameFunc arg9, UnkStruct_020932E0_Pair *argA, UnkStruct_020932E0_SelectFunc argB, void *argC);
+void sub_02093440(UnkStruct_020932E0 *arg0, BgConfig *bgConfig, struct PokemonStorageSystem *pcStorage, Party *party, s32 arg4, s32 arg5, s32 arg6, s32 arg7, UnkStruct_020932E0_GetInfoFunc arg8, UnkStruct_020932E0_BoxNameFunc arg9, UnkStruct_020932E0_Pair *argA, UnkStruct_020932E0_SelectFunc argB, void *argC);
 void sub_02093594(UnkStruct_020932E0 *arg0);
 s32 sub_020935E0(UnkStruct_020932E0 *arg0);
 s32 sub_02093630(UnkStruct_020932E0 *arg0);

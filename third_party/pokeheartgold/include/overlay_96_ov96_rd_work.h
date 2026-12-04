@@ -103,4 +103,11 @@ typedef struct Ov96RdWork {
 
 // DS layout (sizeof(Ov96RdWork) == 0x814)
 
+// Per-player input flag word of the Pokeathlon rd event (ov96_021E8A20 record, word 0): bitfields used by ov96_02216770.
+typedef struct UnkStruct_ov96_02216770 {
+    u32 unk0_0 : 17;
+    u32 unk0_17 : 2;
+    u32 unk0_19 : 13;
+} UnkStruct_ov96_02216770;
+
 #endif // POKEHEARTGOLD_OVERLAY_96_OV96_RD_WORK_H

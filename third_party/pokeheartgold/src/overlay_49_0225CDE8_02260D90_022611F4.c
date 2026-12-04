@@ -2,6 +2,7 @@
 
 #include "overlay_42.h"
 #include "overlay_49_unk_struct_ov70_02263270.h"
+#include "overlay_49_unk_struct_ov70_02265104.h"
 
 struct UnkStruct_ov70_0225CC54_t;
 
@@ -17,16 +18,6 @@ typedef struct UnkStruct_ov70_02261E10_t UnkStruct_ov70_02261E10;
 
 void ov49_0225E420(const UnkStruct_ov70_02261E10 *param0, u32 param1, u32 param2, VecFx32 *param3);
 
-typedef struct {
-    u32 unk_00;
-    u16 unk_04;
-    u16 unk_06;
-    s16 unk_08;
-    u8 unk_0A;
-    u8 unk_0B;
-    UnkStruct_ov70_0225CC54 *unk_0C;
-    UnkStruct_ov70_02263270 unk_10;
-} UnkStruct_ov70_02265104;
 
 BOOL ov49_022611F4(const UnkStruct_ov70_02265104 *param0, const UnkStruct_ov70_02261E10 *param1);
 

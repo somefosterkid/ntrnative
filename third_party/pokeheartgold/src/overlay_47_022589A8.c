@@ -1,4 +1,5 @@
 #include "global.h"
+#include "unk_0200A090.h"
 
 #include "constants/heap.h"
 #include "overlay_47_unk_struct_ov68_0225_d128.h"
@@ -18,8 +19,6 @@ struct OverlayManagerTemplate;
 
 struct BgConfig;
 
-struct G2dRenderer;
-
 struct Menu;
 
 struct MsgData;
@@ -29,14 +28,6 @@ struct NARC;
 struct Options;
 
 struct SaveData;
-
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
 
 struct String;
 
@@ -148,9 +139,7 @@ BOOL ov68_0225CCB4(UnkUnion_ov68_0225CCA8 *param0, UnkStruct_ov68_0225CB70 *para
 
 void ov47_02259228(UnkStruct_ov68_0225D128 *param0, UnkStruct_ov68_0225C91C *param1, SaveData *saveData, enum HeapID heapID);
 
-
 void ov47_02259488(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB70 *param1, UnkStruct_ov68_0225C91C *param2, UnkStruct_ov66_02231374 *param3, enum HeapID heapID);
-
 
 void ov47_022599F0(UnkStruct_ov68_0225D388 *param0, const UnkStruct_ov68_0225DB8C *param1, UnkStruct_ov68_0225CB70 *param2, UnkStruct_ov68_0225C91C *param3, const UnkStruct_ov66_0222E908 *param4, enum HeapID heapID, u32 param6, u32 param7, BOOL param8);
 

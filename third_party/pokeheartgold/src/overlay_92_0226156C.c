@@ -10,6 +10,7 @@
 #include "overlay_92_unk_struct_ov116_02265d84.h"
 #include "overlay_73_wifi_battle_tower_app_state.h"
 #include "overlay_92_unk_struct_ov116_02262a8c.h"
+#include "gf_gfx_loader.h"
 
 struct BgConfig;
 struct Camera;
@@ -25,7 +26,7 @@ void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target);
 void ManagedSprite_SetPositionXY(ManagedSprite *managedSprite, s16 x, s16 y);
 void ManagedSprite_GetPositionXY(ManagedSprite *managedSprite, s16 *outX, s16 *outY);
 void Heap_Free(void *ptr);
-void *GfGfxLoader_GetPlttDataFromOpenNarc(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID);
+
 SysTask * SysTask_CreateOnMainQueue(SysTaskFunc func, void *data, u32 priority);
 SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, u32 priority);
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);

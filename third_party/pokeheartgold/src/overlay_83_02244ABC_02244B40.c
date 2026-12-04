@@ -23,8 +23,6 @@ struct ColoredArrow;
 
 struct FontSpecialCharsContext;
 
-struct G2dRenderer;
-
 struct ListMenu;
 
 struct ListMenuTemplate;
@@ -45,21 +43,11 @@ struct Party;
 
 struct SaveData;
 
-struct Sprite;
-
-struct SpriteList;
-
-struct SpriteResource;
-
-struct SpriteResourceCollection;
-
 struct String;
 
 struct StringList;
 
 struct MessageFormat;
-
-struct TrainerInfo;
 
 struct Window;
 
@@ -104,49 +92,6 @@ typedef struct PaletteData PaletteData;
 
 typedef struct Party Party;
 
-typedef struct SpriteList SpriteList;
-
-typedef struct Sprite {
-    VecFx32 position;
-    VecFx32 affineTranslation;
-    VecFx32 affineScale;
-    u16 affineZRotation;
-    u8 affineOverwriteMode;
-    u8 flip;
-    u8 overwriteFlags;
-    u8 explicitPalette;
-    u8 explicitPaletteOffset;
-    BOOL explicitMosaic;
-    GXOamMode explicitOamMode;
-    u8 draw;
-    u8 animate;
-    fx32 animSpeed;
-    SpriteList *list;
-
-    u32 animData[29];
-    NNSG2dImageProxy imageProxy;
-    NNSG2dImagePaletteProxy paletteProxy;
-    u32 type;
-    u16 activeAnimID;
-    u8 explicitPriority;
-    u16 priority;
-    enum NNS_G2D_VRAM_TYPE vramType;
-    struct Sprite *prev;
-    struct Sprite *next;
-} Sprite;
-
-struct SpriteList {
-    Sprite *sprites;
-    int capacity;
-    Sprite **freeSprites;
-    int freeSpriteHead;
-    Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
-    void *rawAnimData;
-    NNSG2dCellAnimBankData *defaultAnimBank;
-    BOOL active;
-};
-
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,
     SPRITE_RESOURCE_PLTT,
@@ -157,25 +102,9 @@ enum SpriteResourceType {
     SPRITE_RESOURCE_MAX,
 };
 
-typedef struct SpriteResource SpriteResource;
+typedef struct PlayerProfile PlayerProfile;
 
-typedef struct SpriteResourceCollection SpriteResourceCollection;
-
-typedef struct TrainerInfo {
-    charcode_t name[7 + 1];
-    u32 id;
-    u32 money;
-    u8 gender;
-    u8 language;
-    u8 badgeMask;
-    u8 appearance;
-    u8 gameCode;
-    u8 isMainStoryCleared : 1;
-    u8 hasNationalDex : 1;
-    u8 : 6;
-} TrainerInfo;
-
-u32 PlayerProfile_GetTrainerGender(const TrainerInfo *info);
+u32 PlayerProfile_GetTrainerGender(const PlayerProfile *info);
 
 enum Gender {
     GENDER_MALE = 0,
@@ -185,9 +114,7 @@ enum Gender {
 
 typedef struct MessageFormat MessageFormat;
 
-void BufferPlayersName(MessageFormat *template, u32 idx, const TrainerInfo *playerInfo);
-
-
+void BufferPlayersName(MessageFormat *template, u32 idx, const PlayerProfile *playerInfo);
 
 typedef struct BattleFrontierSave BattleFrontierSave;
 
@@ -205,7 +132,6 @@ enum BgLayer {
 
     BG_LAYER_MAX,
 };
-
 
 enum BattleCastleOpponentAppWindow {
     OPPONENT_APP_WINDOW_HEADER = 0,
@@ -313,7 +239,7 @@ typedef struct MenuTemplate {
 
 typedef struct Menu Menu;
 
-TrainerInfo *sub_02034818(int netId);
+PlayerProfile *sub_02034818(int netId);
 
 u16 sub_0203769C(void);
 
@@ -337,18 +263,16 @@ void LoadMovesListBackground(BattleCastleOpponentApp *app, enum BgLayer bgLayer)
 
 void LoadSubScreenBackground(BattleCastleOpponentApp *app, enum BgLayer bgLayer);
 
-
 u8 PrintMessage(BattleCastleOpponentApp *app, Window *window, int entryID, u32 xOffset, u32 yOffset, u32 renderDelay, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font, enum TextAlignment alignment);
 
 void PrintStaticMessage(BattleCastleOpponentApp *app, Window *window, int entryID, u16 xOffset, u16 yOffset, enum TextAlignment alignment);
-
 
 void ChangeState(BattleCastleOpponentApp *app, int *state, enum BattleCastleAppState newState);
 
 void ov83_02244B40(BattleCastleOpponentApp *app, Window *window, u32 xOffset, u32 yOffset, u8 unused);
 
 void ov83_02244B40(BattleCastleOpponentApp *app, Window *window, u32 xOffset, u32 yOffset, u8 unused) {
-    TrainerInfo *partnerInfo = sub_02034818(sub_0203769C() ^ 1);
+    PlayerProfile *partnerInfo = sub_02034818(sub_0203769C() ^ 1);
 
     TextColor textColor;
     if (PlayerProfile_GetTrainerGender(partnerInfo) == GENDER_MALE) {

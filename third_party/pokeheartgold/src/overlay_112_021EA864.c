@@ -15,8 +15,8 @@ s32 ov112_021EA6D8(void *, s32, s32, s32, s32);
 
 void ov112_021EAA34(Ov112PokewalkerApp *arg0, u16 arg1, s32 arg2);
 
-s32 ov112_021EA9A0(u8 *arg0);
-void ov112_021EA9BC(Ov112PokewalkerApp *arg0, void *arg1);
+s32 ov112_021EA9A0(Ov112PokewalkerRec *arg0);
+void ov112_021EA9BC(Ov112PokewalkerApp *arg0, Ov112PokewalkerRec *arg1);
 void ov112_021EAA10(Ov112PokewalkerApp *arg0);
 
 void ov112_021EA864(void *arg0) {
@@ -68,38 +68,38 @@ loop_1:
 
 void ov112_021EA984(Ov112PokewalkerApp *arg0) {
     s32 v1;
-    void *v0;
+    Ov112PokewalkerRec *v0;
 
     v1 = 0;
     v0 = arg0->unk_1EC80;
     do {
-        *(s8 *)v0 = 0;
-        *(s16 *)((u8 *)v0 + 0xE) = 0;
+        v0->unk_0[0] = 0;
+        v0->unk_E = 0;
         v1 += 1;
-        v0 += 0x10;
+        v0++;
     } while (v1 < 0x64);
 }
 
-s32 ov112_021EA9A0(u8 *arg0) {
+s32 ov112_021EA9A0(Ov112PokewalkerRec *arg0) {
     s32 v1;
-    u8 *v0;
+    Ov112PokewalkerRec *v0;
 
     v0 = arg0;
     v1 = 0;
 loop_1:
-    if (*v0 == 0) {
+    if (v0->unk_0[0] == 0) {
         return v1;
     }
     v1 += 1;
-    v0 += 0x10;
+    v0++;
     if (v1 >= 0x64) {
         return -1;
     }
     goto loop_1;
 }
 
-void ov112_021EA9BC(Ov112PokewalkerApp *arg0, void *arg1) {
-    if ((s32) * (s16 *)((u8 *)arg1 + 6) < 0) {
+void ov112_021EA9BC(Ov112PokewalkerApp *arg0, Ov112PokewalkerRec *arg1) {
+    if (arg1->unk_6 < 0) {
         ManagedSprite_SetDrawFlag(arg0->sprites[14], 1);
     } else {
         ManagedSprite_SetDrawFlag(arg0->sprites[13], 1);
