@@ -18,7 +18,7 @@ import re
 
 STUCK_FRAMES = 1200   # V-blanks (20 game seconds) without a new tile / a new picture
 END_SLACK = 6000      # V-blanks past a sweep's END the frame cap waits for a battle or a script still running at END
-NO_WALL_CAP = '0'     # port_run's -t: 0 = no wall watchdog, only the --hang stall rule ends a stuck run
+NO_WALL_CAP = os.environ.get("BWPORT_SWEEP_WALL", "0")     # port_run-t: 0 = no wall watchdog, only the --hang stall rule ends a stuck run; BWPORT_SWEEP_WALL=SECS = a hard per-case limit
 
 
 # WHERE a run that did not finish was (every sweep's hang / stuck rows group by it, like crashes):

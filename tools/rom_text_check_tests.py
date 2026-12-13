@@ -354,5 +354,25 @@ def main():
     sys.exit(1 if bad else 0)
 
 
+def test_dp_optional_note():
+    """Without D/P ROMs the tool says so on stderr and still checks the others; --rom runs stay quiet."""
+    with tempfile.TemporaryDirectory() as tmp:
+        old = T.OPTIONAL_ROMS
+        T.OPTIONAL_ROMS = [os.path.join('orig', 'baserom_nonexistent_us.nds')]
+        try:
+            T.ROMS, saved = [], T.ROMS
+            try:
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    rc = T.main([tmp])
+            finally:
+                T.ROMS = saved
+            assert rc == 2, rc   # no ROM at all: the same refusal as before
+            assert 'D/P not checked' in err.getvalue(), err.getvalue()
+        finally:
+            T.OPTIONAL_ROMS = old
+    assert T.ROMS[-2:] == ['orig/baserom_d_us.nds', 'orig/baserom_p_us.nds']
+
+
 if __name__ == '__main__':
     main()

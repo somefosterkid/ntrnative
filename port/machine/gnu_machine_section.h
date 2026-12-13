@@ -13,6 +13,9 @@
 #elif defined(WHITE2)
 #pragma data_seg(".w2machdata")
 #pragma bss_seg(".w2machbss")
+#elif defined(DIAMOND)   // (before the others: a few of its pieces compile with -DHEARTGOLD)
+#pragma data_seg(".dpmachdata")
+#pragma bss_seg(".dpmachbss")
 #elif defined(PLATINUM)
 #pragma data_seg(".plmachdata")
 #pragma bss_seg(".plmachbss")
@@ -20,16 +23,18 @@
 #pragma data_seg(".hgmachdata")
 #pragma bss_seg(".hgmachbss")
 #else
-#error "gnu_machine_section.h is for Black 2, White 2, Platinum and HeartGold"
+#error "gnu_machine_section.h is for Black 2, White 2, Platinum, HeartGold and Diamond"
 #endif
 #elif defined(BLACK2)
 #pragma clang section bss = ".b2machbss" data = ".b2machdata"
 #elif defined(WHITE2)
 #pragma clang section bss = ".w2machbss" data = ".w2machdata"
+#elif defined(DIAMOND)
+#pragma clang section bss = ".dpmachbss" data = ".dpmachdata"
 #elif defined(PLATINUM)
 #pragma clang section bss = ".plmachbss" data = ".plmachdata"
 #elif defined(HEARTGOLD)
 #pragma clang section bss = ".hgmachbss" data = ".hgmachdata"
 #else
-#error "gnu_machine_section.h is for Black 2, White 2, Platinum and HeartGold"
+#error "gnu_machine_section.h is for Black 2, White 2, Platinum, HeartGold and Diamond"
 #endif

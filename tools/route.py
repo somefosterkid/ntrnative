@@ -140,16 +140,23 @@ GAMES = {  # code, game folder in a launcher root, ROM
     "pt": ("CPUE", "Pokemon Platinum", "baserom_plat_us.nds"),
     "hg": ("IPKE", "Pokemon HeartGold", "baserom_hg_us.nds"),
     "ss": ("IPGE", "Pokemon SoulSilver", "baserom_ss_us.nds"),
+    # Diamond / Pearl (one module, two rows; tools/port_run.py rows diamond, pearl)
+    "dp": ("ADAE", "Pokemon Diamond", "baserom_d_us.nds"),
+    "pe": ("APAE", "Pokemon Pearl", "baserom_p_us.nds"),
 }
 GEN5 = ("b", "w", "b2", "w2")   # `route.py all`
-PORT_RUN_GAME = {"b": "black", "w": "white", "pt": "platinum", "hg": "heartgold", "ss": "soulsilver"}   # port_run.py --game
+PORT_RUN_GAME = {"b": "black", "w": "white", "pt": "platinum", "hg": "heartgold", "ss": "soulsilver",
+                 "dp": "diamond", "pe": "pearl"}   # port_run.py --game
 # A leg from a save: the pilot tokens that come before the leg's own. Black / White skip the title by themselves (a --save run
 # starts at the field, ~f220); Platinum passes it as a player does: the opening to the title (pinned: the same V-blanks each run),
 # START, A on CONTINUE (tools/plays/platinum/room-load's keys), then the field free. So no leg in tools/routes/pt.txt starts with it.
 # HeartGold / SoulSilver the same way (tools/plays/heartgold/room-load's keys: START, A on CONTINUE, A twice through the save's
 # summary), then nothing until the field is up (~V-blank 10500: the pulse key of a Wf during the load could reach the menus).
 _HG_START = "K0:7700 Ks:10 K0:590 Ka:10 K0:390 Ka:10 K0:390 Ka:10 K0:1400 Wf"
-SAVE_START = {"pt": "K0:6300 Ks:10 K0:390 Ka:10 Wf", "hg": _HG_START, "ss": _HG_START}
+# Diamond / Pearl (tools/plays/diamond/room-load's keys): their opening is longer (START at V-blank 6700), then the save check, CONTINUE and
+# the summary: A every 120 V-blanks
+_DP_START = "K0:6700 Ks:10 K0:290 " + "Ka:6 K0:114 " * 6 + "Wf"
+SAVE_START = {"pt": "K0:6300 Ks:10 K0:390 Ka:10 Wf", "hg": _HG_START, "ss": _HG_START, "dp": _DP_START, "pe": _DP_START}
 CLOCK = "2026-10-29T12:00:00"   # docs/port-worker.md: --pin's
 SEED_FRAME = "100"
 MAC_ADDR = "98e255000001"   # the DS MAC the game keeps in the save (block 0x25): fixed (pin_mac)
@@ -628,7 +635,7 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False, slot=0)
         env["BWPORT_NOENCOUNTER"] = "1"
     cfg = []
     if args.fast_opts and "defaultopts" not in leg["flags"]:
-        cfg.append(FAST_OPTS + (";f0:surfspeed=4" if game in ("pt", "hg", "ss") else ""))   # Gen 4: Surf 4x too (spd4, 2026-11-19)
+        cfg.append(FAST_OPTS + (";f0:surfspeed=4" if game in ("pt", "hg", "ss", "dp", "pe") else ""))   # Gen 4: Surf 4x too (spd4, 2026-11-19)
     if shot:
         # Max does not draw the shot frame itself (a stale picture): leave Max for the frames around the shot. Several
         # (--shot 2200,2400): route.png for one, routeN.png for each (the frames at least 9 apart: the Max steps between)
@@ -728,14 +735,21 @@ def run_leg(game, leg, args, produced, st=None, tag="", under_gdb=False, slot=0)
     where = f"{pos}" + (f" ({note})" if note else "") + extra
     if LINUX and not (under_gdb or getattr(args, "gdb", False)) and again_under_gdb(verdict, text):
         # a crash or a hang without gdb has no backtrace: the same leg once more under gdb (the same run: the exe's
-        # environment and ASLR are gdb's), its stop says where. The first run's logs stay as .nogdb
-        for f in (log, WORK / f"{game}-{name}.game.log"):
+        # environment and ASLR are gdb's), its stop says where. The first run's files stay as .nogdb (the logs, the save, the
+        # map dumps), also when the second run fails too: a fault gdb hides or moves is only in them
+        for f in (log, WORK / f"{game}-{name}.game.log", WORK / f"{game}-{name}.save.bin"):
             if f.exists():
-                f.replace(f.with_name(f.name.replace(".log", ".nogdb.log")))
+                f.replace(f.with_name(re.sub(r"(\.log|\.save\.bin)$", r".nogdb\1", f.name)))
+        if mapdir.exists():
+            first = mapdir.with_name(mapdir.name + ".nogdb")
+            shutil.rmtree(first, ignore_errors=True)
+            mapdir.rename(first)
+            where = where.replace(f" map={mapdir}/", f" map={first}/")
         v2, where2, out2 = run_leg(game, leg, args, produced, st, tag, under_gdb=True, slot=slot)
+        kept = f" (first run's log: {WORK / f'{game}-{name}.game.nogdb.log'})"
         if again_under_gdb(v2, ""):
-            return v2, where2, out2
-        return verdict, where + f" (not reproduced under gdb: {v2})", None
+            return v2, where2 + kept, out2
+        return verdict, where + f" (not reproduced under gdb: {v2})" + kept, None
     return verdict, where, out
 
 
@@ -835,7 +849,7 @@ def cache_hit(lc, g, leg, k, produced):
 
 # The title snapshot (on by default, ROUTE_SNAPSHOT=0 turns it off; Linux; PLAN B2, port/src/title_fork.c): a leg from a save starts from a game parked at the title (a fork
 # server, one per game and set of boot-time options) instead of booting: the V-blank before the save start's first wait ends
-FORK_AT = {"pt": 6290, "hg": 7690, "ss": 7690}
+FORK_AT = {"pt": 6290, "hg": 7690, "ss": 7690, "dp": 6690, "pe": 6690}   # (just before SAVE_START's START)
 SNAP_LOCK = threading.Lock()
 SNAP_SERVERS = set()   # the servers' sockets: ended when route.py is (snapshot_stop)
 SNAP_DIRS = {}   # socket -> the server's run dir (WORK/snap-GAME-KEY, ~250 MB: a copy of a leg's run dir); removed with the server (dk5 11-22: 5 GB per BD slot)

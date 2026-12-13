@@ -1,0 +1,17 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_MIGRATE_FROM_GBA_H
+
+#define MigrateFromGBA_Text_PleaseChooseSix 6
+#define MigrateFromGBA_Text_EggCannotMigrate 8
+#define MigrateFromGBA_Text_KnowsHiddenMove 9
+#define MigrateFromGBA_Text_SixChosenWillMigrate 10
+#define MigrateFromGBA_Text_CannotReturnToGBA 11
+#define MigrateFromGBA_Text_SafelyMigratedToPlatinum 29
+#define MigrateFromGBA_Text_CannotReturnToGBAMigrateToPlatinum 34
+#define MigrateFromGBA_Text_SaveFailed 36
+#define MigrateFromGBA_Text_MonNotPermittedToMigrate 38
+#define MigrateFromGBA_Text_MakingAdjustments 40
+#define MigrateFromGBA_Text_Level 43
+#define MigrateFromGBA_Text_Item 44
+
+#endif // MSGENC_RES_TEXT_BANK_MIGRATE_FROM_GBA_H

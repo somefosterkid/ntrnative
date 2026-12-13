@@ -318,6 +318,23 @@ class Tests(unittest.TestCase):
         self.assertRegex(out[2], r"work 0x40e6 VAR_\w+ = 1")
         self.assertEqual(story.zone_names("pt")[415], "TWINLEAF_TOWN_PLAYER_HOUSE_2F")
 
+    def test_apply_change_and_walk_dp(self):
+        """apply_change on a Gen 4 new game; walk() on Diamond leaves the opening in order (needs the Diamond ROM)."""
+        st = story.load_state("dp", "new")
+        story.apply_change(st, (0, "FlagSet", [("2", 0xea)], 0))
+        story.apply_change(st, (0, "WorkSetConst", [("v", 0x40a3), ("2", 1)], 0))
+        story.apply_change(st, (0, "Warp", [("2", 411)], 0))
+        self.assertEqual((st.flags[0xea // 8] >> (0xea % 8) & 1, st.works[0x40a3], st.zone), (1, 1, 411))
+        story.apply_change(st, (0, "FlagReset", [("2", 0xea)], 0))
+        self.assertEqual(st.flags[0xea // 8] >> (0xea % 8) & 1, 0)
+        if not (story.ROOT / "orig" / "baserom_d_us.nds").exists() or not (
+                story.src4("dp")[1] / story.GEN4_SRC["dp"][1]).exists():
+            print("skip walk: no Diamond ROM or no BW_DP_SRC (the decompilation's command table names the commands)")
+            return
+        g = story.Game("dp")
+        w = story.walk(g, story.load_state("dp", "new"), 3)
+        self.assertEqual([(z, tok) for _, tok, _, _, _, z in w], [(413, "scene 0"), (411, "G:trig:1 (105,876)"), (342, "G:trig:0 (110,857)")])
+
     def test_rom_black_decodes(self):
         self.rom_decodes("b", 200000)
 

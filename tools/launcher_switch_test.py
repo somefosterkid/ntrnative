@@ -22,10 +22,11 @@ sys.path.insert(0, os.path.join(REPO, 'tools'))
 import port_run  # noqa: E402
 
 ROMS = {'heartgold': 'baserom_hg_us.nds', 'soulsilver': 'baserom_ss_us.nds', 'platinum': 'baserom_plat_us.nds',
-        'black': 'baserom_b_us.nds', 'white': 'baserom_w_us.nds', 'b2': 'baserom_b2_us.nds', 'w2': 'baserom_w2_us.nds'}
+        'black': 'baserom_b_us.nds', 'white': 'baserom_w_us.nds', 'b2': 'baserom_b2_us.nds', 'w2': 'baserom_w2_us.nds',
+        'diamond': 'baserom_d_us.nds', 'pearl': 'baserom_p_us.nds'}   # (Diamond, Pearl: the exe of a -Ddp=true build, --exe build/port/linux-dp/bwport)
 CODES = {'heartgold': 'IPKE', 'soulsilver': 'IPGE', 'platinum': 'CPUE', 'black': 'IRBO', 'white': 'IRAO', 'b2': 'IREO',
-         'w2': 'IRDO'}
-ORDER = ['black', 'white', 'b2', 'w2', 'platinum', 'heartgold', 'soulsilver']   # the launcher table's (its list's order)
+         'w2': 'IRDO', 'diamond': 'ADAE', 'pearl': 'APAE'}
+ORDER = ['black', 'white', 'b2', 'w2', 'platinum', 'heartgold', 'soulsilver', 'diamond', 'pearl']   # the launcher table's (its list's order)
 
 
 def main():

@@ -92,8 +92,11 @@ EXE = os.path.join(BUILD, 'bwport')
 # its dir (e.g. the older build/port/linux-plat, build/port/linux-hgss); BWPORT_BUILD wins over both
 GAME_BUILD = {'platinum': os.environ.get('BWPORT_PLAT_BUILD', 'build/port/linux'),
               'heartgold': os.environ.get('BWPORT_HG_BUILD', 'build/port/linux'),
-              'soulsilver': os.environ.get('BWPORT_HG_BUILD', 'build/port/linux')}
-GAME_OPTION = {'platinum': 'platinum', 'heartgold': 'hgss', 'soulsilver': 'hgss'}   # the meson option that builds the module in
+              'soulsilver': os.environ.get('BWPORT_HG_BUILD', 'build/port/linux'),
+              # Diamond and Pearl (the `dp` option, off by default): their own build dir, made with -Ddp=true (BWPORT_DP_BUILD names another)
+              'diamond': os.environ.get('BWPORT_DP_BUILD', 'build/port/linux-dp'),
+              'pearl': os.environ.get('BWPORT_DP_BUILD', 'build/port/linux-dp')}
+GAME_OPTION = {'platinum': 'platinum', 'heartgold': 'hgss', 'soulsilver': 'hgss', 'diamond': 'dp', 'pearl': 'dp'}   # the meson option that builds the module in
 WANT_OPTION = None   # use_game_build's: build() turns it on in a build dir made before the modules were on by default
 TRACE = os.environ.get('ROUTE_TRACE') == '1'
 
@@ -176,7 +179,25 @@ def setup_args():
         args += ['-Dplatinum=true']        # Platinum's module (port/meson.build's `platinum`, docs/platinum.md)
     if os.path.basename(BUILD) == 'linux-hgss':
         args += ['-Dhgss=true']            # HeartGold's module (port/meson.build's `hgss`, docs/hgss.md)
+    args += ['-Ddp=' + ('true' if dp_wanted() else 'false')]   # Diamond's and Pearl's module (port/meson.build's `dp`): said every time, never inherited
     return args
+
+
+def dp_wanted():
+    """True when BUILD is the D/P build dir (linux-dp, BWPORT_DP_BUILD's) or the game asked for it"""
+    return os.path.basename(BUILD) == 'linux-dp' or WANT_OPTION == 'dp' or (
+        bool(os.environ.get('BWPORT_DP_BUILD')) and os.path.abspath(os.environ['BWPORT_DP_BUILD']) == os.path.abspath(BUILD))
+
+
+def dp_stale():
+    """True when BUILD exists with dp on though nobody asked: meson keeps a dir's options, so a dir an earlier D/P job turned on
+    builds dp.o (and its undefined names) into every later all-games build (the presubmit's "UNDEFINED DATA 61 (51 new)")"""
+    p = os.path.join(BUILD, 'meson-info', 'intro-buildoptions.json')
+    try:
+        with open(p) as f:
+            return not dp_wanted() and any(o['name'] == 'dp' and o['value'] is True for o in json.load(f))
+    except (OSError, ValueError, KeyError):
+        return False
 
 
 def build():
@@ -184,6 +205,11 @@ def build():
     err = port_wraps.refresh(BUILD, setup_args())
     if err:
         return err
+    if dp_stale():
+        print(f'port_run: {os.path.relpath(BUILD, REPO)} was made with -Ddp=true: meson configure -Ddp=false', flush=True)
+        r = sh(slice_cmd(['meson', 'configure', BUILD, '-Ddp=false']), cwd=REPO)
+        if r.returncode:
+            return r.stdout
     opt = module_option_off()
     if opt:
         print(f'port_run: {os.path.relpath(BUILD, REPO)} was made with -D{opt}=false: meson configure -D{opt}=true '
@@ -379,12 +405,40 @@ def x_listening(n):
         return False
 
 
+def _die_with_parent():
+    """preexec of the Xvfb child: SIGKILL it when this process dies (a killed sweep left 76 orphans that blocked the displays)"""
+    try:
+        import ctypes
+        ctypes.CDLL('libc.so.6', use_errno=True).prctl(1, signal.SIGKILL)   # PR_SET_PDEATHSIG
+    except Exception:
+        pass
+
+
+def _stale_xlock(n):
+    """/tmp/.X<n>-lock names a dead process: remove it (and its socket) and say the display is reusable"""
+    try:
+        pid = int(open(f'/tmp/.X{n}-lock').read().strip())
+        os.kill(pid, 0)
+        return False
+    except PermissionError:
+        return False
+    except (OSError, ValueError):
+        pass
+    for p in (f'/tmp/.X{n}-lock', f'/tmp/.X11-unix/X{n}'):
+        try:
+            os.unlink(p)
+        except OSError:
+            pass
+    return True
+
+
 def start_xvfb():
     """Xvfb on the first free display from :300 (-displayfd can't be used: WSL's /tmp/.X11-unix makes every display's
     socket fail, and it would then take :0's abstract socket, WSLg's)"""
     for n in range(300, 400):
         if os.path.exists(f'/tmp/.X{n}-lock'):
-            continue
+            if not _stale_xlock(n):
+                continue
         # claim the number atomically (a flock on a file of ours, held until this process ends; the kernel frees it when
         # the process dies): two port_runs starting together never pick the same display
         try:
@@ -395,7 +449,7 @@ def start_xvfb():
             continue
         _XCLAIMS.append(claim)
         xvfb = subprocess.Popen(['Xvfb', f':{n}', '-screen', '0', '1280x1024x24', '-nolisten', 'tcp'],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, preexec_fn=_die_with_parent)
         env = dict(os.environ, DISPLAY=f':{n}', SDL_VIDEODRIVER='x11', WAYLAND_DISPLAY='')
         for _ in range(200):
             if xvfb.poll() is not None:
@@ -480,6 +534,23 @@ HEAP_SUSPECTS = {
 HEAP_CODE = re.compile(r'(^|/)(heap\.c|expheap\.c|allocator\.c|nnsys_heapcheck\.c)$|^(PORT_HeapCheck|NNS_Fnd|Heap_|AllocFromHeapInternal|\?\?)')
 
 
+def nm_symbolize(addrs):
+    """addr2line's -f output shape (function, location) from nm alone: the symbol at or before each address, `?:0` as location
+    (the DWARF line table of the exe can be unreadable: `mangled line number section`)"""
+    syms = []
+    for ln in sh(['nm', '-n', '--defined-only', EXE]).stdout.splitlines():
+        p = ln.split()
+        if len(p) == 3 and p[1] in 'tTwW':
+            syms.append((int(p[0], 16), p[2]))
+    import bisect
+    keys = [s[0] for s in syms]
+    out = []
+    for a in addrs:
+        i = bisect.bisect_right(keys, a) - 1
+        out += [f'{syms[i][1]}+{a - syms[i][0]:#x}' if i >= 0 else f'?{a:#x}', '?:0']
+    return out + ['']
+
+
 def heapcheck_verdict(log):
     """The exe's heap checker (BWPORT_HEAPCHECK, port/src/nnsys_heapcheck.c) stopped it: one `heapcheck: kind=K frame=F ... owner=P
     ip=A ip=B ... anchor=X` line. The ips are runtime addresses; the exe's nm gives the anchor's own address, so each ip is
@@ -495,7 +566,12 @@ def heapcheck_verdict(log):
     anchor = re.search(r'^([0-9a-f]+) \w PORT_HeapCheckAnchor$', sh(['nm', '--defined-only', EXE]).stdout, re.M)
     if anchor and ips and kv.get('anchor', '').startswith('0x'):
         base = int(anchor.group(1), 16) - int(kv['anchor'], 16)
-        out = sh(['addr2line', '-f', '-C', '-e', EXE] + [hex(base + ip - 1) for ip in ips]).stdout.split('\n')
+        addrs = [base + ip - 1 for ip in ips]
+        out = [o for o in subprocess.run(['addr2line', '-f', '-C', '-e', EXE] + [hex(a) for a in addrs], stdout=subprocess.PIPE,
+                                          stderr=subprocess.DEVNULL, text=True).stdout.split('\n')   # its errors go to stderr only
+               if not o.startswith('addr2line:')]
+        if len(out) < 2 * len(addrs) or any(not o for o in out[:2 * len(addrs)]):
+            out = nm_symbolize(addrs)          # addr2line failed (DWARF error): raw address + nm's symbol
         for fn, loc in zip(out[0::2], out[1::2]):
             f = loc.rsplit(':', 1)[0]
             fns.append(fn)
@@ -581,7 +657,7 @@ def load_play(name):
 def game_of(save_name):
     """the game a library save belongs to, by the README's naming: b2-*, w2-*, white-*, pt-*, hg-*, ss-*, else Black"""
     name = os.path.basename(save_name)
-    for prefix, game in (('b2-', 'b2'), ('w2-', 'w2'), ('white-', 'white'), ('pt-', 'platinum'), ('hg-', 'heartgold'), ('ss-', 'soulsilver')):
+    for prefix, game in (('b2-', 'b2'), ('w2-', 'w2'), ('white-', 'white'), ('pt-', 'platinum'), ('hg-', 'heartgold'), ('ss-', 'soulsilver'), ('dp-', 'diamond'), ('pe-', 'pearl')):
         if name.startswith(prefix):
             return game
     return 'black'
@@ -599,9 +675,9 @@ def save_path(run_dir, game):
 
 
 ROMS = {'white': 'baserom_w_us.nds', 'b2': 'baserom_b2_us.nds', 'w2': 'baserom_w2_us.nds', 'platinum': 'baserom_plat_us.nds',
-        'heartgold': 'baserom_hg_us.nds', 'soulsilver': 'baserom_ss_us.nds'}
+        'heartgold': 'baserom_hg_us.nds', 'soulsilver': 'baserom_ss_us.nds', 'diamond': 'baserom_d_us.nds', 'pearl': 'baserom_p_us.nds'}
 CODES = {'black': 'IRBO', 'white': 'IRAO', 'b2': 'IREO', 'w2': 'IRDO', 'platinum': 'CPUE', 'heartgold': 'IPKE',
-         'soulsilver': 'IPGE'}   # BWPORT_GAME: the game the exe starts
+         'soulsilver': 'IPGE', 'diamond': 'ADAE', 'pearl': 'APAE'}   # BWPORT_GAME: the game the exe starts
 
 
 def import_game(run_dir, game):
@@ -666,7 +742,7 @@ def main():
     ap.add_argument('--play', metavar='NAME',
                     help='run the play script tools/plays/<game>/NAME.txt at maximum speed (tools/play_script.py); '
                          '--store NAME keeps the save at its end')
-    ap.add_argument('--game', help="black|white|b2|w2|platinum|heartgold|soulsilver (every game runs from the default build dir; "
+    ap.add_argument('--game', help="black|white|b2|w2|platinum|heartgold|soulsilver|diamond|pearl (diamond, pearl: a -Ddp=true build dir, build/port/linux-dp; every other game runs from the default build dir; "
                                          "BWPORT_PLAT_BUILD / BWPORT_HG_BUILD name another for Platinum / HeartGold and SoulSilver, BWPORT_BUILD for all; "
                                          "a dir with -Dplatinum or -Dhgss off is configured on; default: "
                                          "the play script's, else the save name's: white-*, pt-*, hg-*, ss-*)")
@@ -811,7 +887,7 @@ def main():
                BWPORT_ROM=find_rom())
     if game != 'black':
         env.setdefault('BWPORT_GAME', CODES[game])
-    if (game in ('platinum', 'heartgold', 'soulsilver') or play) and not args.no_pin:
+    if (game in ('platinum', 'heartgold', 'soulsilver', 'diamond', 'pearl') or play) and not args.no_pin:
         # the RTC and the boot seed pinned, the music on the frame clock (route.py's legs): frame-exact play scripts
         # (docs/platinum.md "Driving the new game"). Gen 4: every run; any game: a --play run (tools/play_pin.py: the one rule;
         # a play's own `env` line was set into os.environ above and wins)

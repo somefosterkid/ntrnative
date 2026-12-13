@@ -1,0 +1,26 @@
+pokediamond-widths.patch: by hand, what tools/pokedp_abi.py's class does not cover (64-bit sizes the DS source writes as literals). ov63_021DB450: the particle system's arena is 0x4800 bytes on the DS; its emitters hold pointers, so on the PC it is twice that (as pokeplatinum-widepointers3.patch's PARTICLE_HEAP_HOST_SIZE).
+
+diff --git a/arm9/overlays/63/src/ov63_021DB450.c b/arm9/overlays/63/src/ov63_021DB450.c
+index 68ad4b5..3068c5b 100644
+--- a/arm9/overlays/63/src/ov63_021DB450.c
++++ b/arm9/overlays/63/src/ov63_021DB450.c
+@@ -17,4 +17,10 @@ extern void ParticleSystem_RegisterTextureKey(u32 param0);
+ extern void ParticleSystem_RegisterPaletteKey(u32 param0);
+ 
++#ifdef SDK_PORT
++// the particle system's emitters hold 64-bit pointers: its arena needs twice the DS size (Platinum's PARTICLE_HEAP_HOST_SIZE)
++#define PARTICLE_HEAP_HOST_SIZE(size) ((size) * 2)
++#else
++#define PARTICLE_HEAP_HOST_SIZE(size) (size)
++#endif
+ extern void *sub_02012CDC(void *, void *, void *, u32, u32, enum HeapID);
+ 
+@@ -76,6 +82,6 @@ void Title_SetupMonAnimationSprites(struct UnkStruct63_021DB450 *arg0) // TODO:
+     arg0->field_10 = 1;
+     ParticleSystem_ZeroAll();
+-    arg0->field_14 = Heap_Alloc(HEAP_ID_76, 0x4800);
+-    arg0->field_18 = sub_02012CDC(ov63_021DB450, ov63_021DB474, arg0->field_14, 0x4800, 1, HEAP_ID_76);
++    arg0->field_14 = Heap_Alloc(HEAP_ID_76, PARTICLE_HEAP_HOST_SIZE(0x4800));
++    arg0->field_18 = sub_02012CDC(ov63_021DB450, ov63_021DB474, arg0->field_14, PARTICLE_HEAP_HOST_SIZE(0x4800), 1, HEAP_ID_76);
+     Camera_SetPerspectiveClippingPlane(0x1000, 0x384000, ParticleSystem_GetCamera(arg0->field_18));
+     ParticleSystem_SetResource(arg0->field_18, ParticleSystem_LoadResourceFromNARC(0x3D, 4, HEAP_ID_76), 10, 1);

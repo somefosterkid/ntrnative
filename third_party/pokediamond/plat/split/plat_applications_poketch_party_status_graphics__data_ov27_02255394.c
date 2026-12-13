@@ -1,0 +1,93 @@
+#include "applications/poketch/party_status/graphics.h"
+
+#include <nitro.h>
+
+#include "constants/graphics.h"
+#include "generated/items.h"
+
+#include "applications/poketch/poketch_animation.h"
+#include "applications/poketch/poketch_graphics.h"
+#include "applications/poketch/poketch_system.h"
+#include "applications/poketch/poketch_task.h"
+
+#include "graphics.h"
+#include "heap.h"
+#include "item.h"
+#include "narc.h"
+#include "pokemon_icon.h"
+#include "sys_task.h"
+#include "sys_task_manager.h"
+
+#include "res/graphics/poketch/poketch.naix"
+#include "res/sound/pl_sound_data.naix"
+
+#define POKE_ICON_TILE_COUNT 16
+#define POKE_ICON_SIZE_BYTES (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP)
+
+#define HEALTHBAR_WIDTH_TILES 8
+#define HEALTHBAR_SEGMENTS    ((HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS) / 2)
+
+void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, u32 offset);
+void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics);
+void FillHealthbars(Window *hpBar, u32 hpBarFill);
+u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp);
+void UnloadSprites(PartyStatusGraphics *graphics);
+void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+void StartMonIconBounceTask(PartyStatusGraphics *graphics);
+
+void EndTask(PoketchTaskManager *taskMan);
+void Task_DrawAppScreen(SysTask *task, void *taskMan);
+void Task_HandleMonIconBounce(SysTask *task, void *bounceAnimData);
+void Task_RedrawAppScreen(SysTask *task, void *taskMan);
+void Task_FreeBackground(SysTask *task, void *taskMan);
+
+extern const struct {
+    u16 x;
+    u16 y;
+} sMonPosition[6];
+
+BOOL PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig);
+
+void PartyStatusGraphics_Free(PartyStatusGraphics *graphics);
+
+const PoketchTask sPartyStatusTasks[] = {
+    { PARTY_STATUS_GRAPHICS_INIT, Task_DrawAppScreen, 0 },
+    { PARTY_STATUS_GRAPHICS_FREE, Task_FreeBackground, 0 },
+    { PARTY_STATUS_GRAPHICS_REFRESH, Task_RedrawAppScreen, 0 },
+    { 0 }
+};
+
+void PartyStatusGraphics_StartTask(PartyStatusGraphics *appData, enum PartyStatusTask taskID);
+
+BOOL PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID);
+
+BOOL PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphicsData);
+
+void EndTask(PoketchTaskManager *poketchTaskMan);
+
+void Task_DrawAppScreen(SysTask *task, void *taskMan);
+
+void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, u32 offset);
+
+void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics);
+
+void FillHealthbars(Window *hpBar, u32 hpBarFill);
+
+u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp);
+
+void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+
+void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+
+void StartMonIconBounceTask(PartyStatusGraphics *graphics);
+
+void Task_HandleMonIconBounce(SysTask *task, void *taskData);
+
+u32 PoketchPartyStatusGraphics_CheckTouchingMon(u32 x, u32 y, u32 partyCount);
+
+void UnloadSprites(PartyStatusGraphics *graphics);
+
+void Task_FreeBackground(SysTask *task, void *taskMan);
+
+void Task_RedrawAppScreen(SysTask *task, void *taskMan);

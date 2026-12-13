@@ -1,0 +1,5 @@
+/* ov11_02231244: no Platinum/HGSS twin; drafted by tools/dp/dpjob.py (m2c), matched to the D/P asm by tools/dp/dpmatch.py */
+
+s32 ov11_02231244(s32 arg0) {
+    return arg0 + 0x2224;
+}

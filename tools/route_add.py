@@ -292,11 +292,15 @@ def add_leg(game, spec, comments, desc, replace, ctx, build=True, runner=None, t
 
 
 POS_RE = re.compile(r"zone \d+ -?\d+,-?\d+")
+TWINS = {"hg": "ss", "dp": "pe"}   # `--both`: the game and the twin it also runs
 
 
 def twin_name(n):
-    """the ss name of an hg start/save (hg-x -> ss-x; NEWGAME, - and others stay)"""
-    return "ss-" + n[3:] if n.startswith("hg-") else n
+    """the twin's name of a start/save (hg-x -> ss-x, dp-x -> pe-x; NEWGAME, - and others stay)"""
+    for a, b in TWINS.items():
+        if n.startswith(a + "-"):
+            return b + "-" + n[3:]
+    return n
 
 
 def seg_paths(root, segment, both):
@@ -307,9 +311,10 @@ def seg_paths(root, segment, both):
         p = routes_file(root, "x").parent / p.name
     if not both:
         return p, None
-    if not p.name.startswith("hg"):
-        raise ValueError(f"--segment with --both: the file name must start with hg (got {p.name}); its twin is ss...")
-    return p, p.with_name("ss" + p.name[2:])
+    for a, b in TWINS.items():
+        if p.name.startswith(a):
+            return p, p.with_name(b + p.name[2:])
+    raise ValueError(f"--segment with --both: the file name must start with hg or dp (got {p.name}); its twin is ss... / pe...")
 
 
 def compact(game, name, ok, out):
@@ -333,7 +338,8 @@ def add_checked(game, both, spec, comments, desc, replace, ctx, build=True, segm
     """the --both / --segment path of add: (ok, [lines]). game hg + both: the hg leg, then its ss twin (after the same
     predecessor leg), one compact line each; an ss end or verdict unlike hg's is printed and not ok"""
     root, name = ctx["root"], spec["name"]
-    games = [game] + (["ss"] if both else [])
+    twin_game = TWINS.get(game, "ss")
+    games = [game] + ([twin_game] if both else [])
     if segment:
         files = seg_paths(root, segment, both)
         paths = {g: f for g, f in zip(games, files)}
@@ -356,7 +362,7 @@ def add_checked(game, both, spec, comments, desc, replace, ctx, build=True, segm
 
         def twin(end):
             return dict(spec, start=twin_name(spec["start"]), save=twin_name(spec["save"]), end=end)
-        ss_after = after if both and after and has_leg(paths["ss"], after) else None
+        ss_after = after if both and after and has_leg(paths[twin_game], after) else None
         res = {}
         if both and parallel:
             if build and not runners:
@@ -364,7 +370,7 @@ def add_checked(game, both, spec, comments, desc, replace, ctx, build=True, segm
                 if not ok:
                     return False, ["build failed: " + msg]
             ths = [threading.Thread(target=lambda: res.__setitem__(game, one(game, spec, None, False))),
-                   threading.Thread(target=lambda: res.__setitem__("ss", one("ss", twin(spec["end"]), ss_after, False)))]
+                   threading.Thread(target=lambda: res.__setitem__(twin_game, one(twin_game, twin(spec["end"]), ss_after, False)))]
             for t in ths:
                 t.start()
             for t in ths:
@@ -374,22 +380,22 @@ def add_checked(game, both, spec, comments, desc, replace, ctx, build=True, segm
             if both and res[game][0]:
                 m = POS_RE.search(res[game][1][0].split(": ", 1)[-1])
                 end = spec["end"] if spec["end"] != "?" or not m else m.group(0)   # the end hg reached: ss must reach it too
-                res["ss"] = one("ss", twin(end), ss_after, False)
+                res[twin_game] = one(twin_game, twin(end), ss_after, False)
         lines, ok = [], True
         for g in games:
             if g not in res:
                 continue
             ok = ok and res[g][0]
             lines += compact(g, name, *res[g])
-        if both and "ss" in res and res[game][0]:
-            h, s = res[game][1][0], res["ss"][1][0]
+        if both and twin_game in res and res[game][0]:
+            h, s = res[game][1][0], res[twin_game][1][0]
             hm, sm = POS_RE.search(h), POS_RE.search(s)
             hv, sv = h.split(": ", 1)[-1].split(" ", 1)[0], s.split(": ", 1)[-1].split(" ", 1)[0]
-            if res["ss"][0] and (hv != sv or (hm and sm and hm.group(0) != sm.group(0))):
-                lines.append(f"ss DIFFERS from hg: verdict {sv} vs {hv}, end {sm and sm.group(0)} vs {hm and hm.group(0)}")
+            if res[twin_game][0] and (hv != sv or (hm and sm and hm.group(0) != sm.group(0))):
+                lines.append(f"{twin_game} DIFFERS from {game}: verdict {sv} vs {hv}, end {sm and sm.group(0)} vs {hm and hm.group(0)}")
                 ok = False
-            elif not res["ss"][0]:
-                lines.append(f"ss DIFFERS from hg: hg {hv} {hm and hm.group(0)}, ss failed (the hg leg and save stay)")
+            elif not res[twin_game][0]:
+                lines.append(f"{twin_game} DIFFERS from {game}: {game} {hv} {hm and hm.group(0)}, {twin_game} failed (the {game} leg and save stay)")
         return ok, lines
     finally:
         if tmp:
@@ -496,8 +502,8 @@ def main(game, argv, root, saves, work, store):
     a = ap.parse_args(argv)
     if bool(a.spec) == bool(a.from_file):
         ap.error("give one leg line or --from-file SPEC")
-    if a.both and game != "hg":
-        ap.error("--both is for `route.py hg add` (it adds the ss twin)")
+    if a.both and game not in TWINS:
+        ap.error("--both is for `route.py hg add` (it adds the ss twin) and `route.py dp add` (pe)")
     if a.parallel and not a.both:
         ap.error("--parallel needs --both")
     try:

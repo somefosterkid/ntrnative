@@ -1,0 +1,4 @@
+# Diamond's and Pearl's units the PC build leaves out (tools/pokedp_cc.py --meson): the path in the tree, then the reason
+plat/split/plat_notwin__NNS_G3D_sbc.c NitroSystem's: lib/nnsys has it
+plat/split/plat_notwin__WifiBattleTower_AppExit.c online: port/game/dp_store/WifiBattleTower_App.c has it
+plat/split/plat_notwin__ov56_02213030.c online: port/game/dp_store/ov56_02213030.c has it

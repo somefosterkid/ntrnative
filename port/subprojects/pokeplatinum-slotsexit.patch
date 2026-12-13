@@ -1,0 +1,17 @@
+pokeplatinum-slotsexit.patch (tools/pokeplat_gen.py applies it to build/pokeplatinum): leaving a slot machine stopped the game.
+ov101_021D0EE4 frees the backgrounds' tilemap buffers (ov101_021D107C) and only then clears the message window (ov101_021D1458), which copies
+the window's tilemap to VRAM from a buffer that is gone: address 0. On the DS that read is harmless, on a PC it is a crash. The window goes
+first now. Diamond/Pearl have the same order and the same change (pokediamond-zzport.patch).
+diff --git a/src/overlay101/ov101_021D0D80.c b/src/overlay101/ov101_021D0D80.c
+--- a/src/overlay101/ov101_021D0D80.c
++++ b/src/overlay101/ov101_021D0D80.c
+@@ -154,8 +154,8 @@
+     ov101_021D0F3C(v0, v1);
+ 
+     ov101_021D1884(v1);
++    ov101_021D1458(v1);
+     ov101_021D107C(v1);
+-    ov101_021D1458(v1);
+ 
+     ov101_021D1A4C(v1);
+     ov101_021D18E4(v1);

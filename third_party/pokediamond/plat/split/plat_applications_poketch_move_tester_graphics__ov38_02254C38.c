@@ -1,0 +1,235 @@
+#include "applications/poketch/move_tester/graphics.h"
+
+#include "nitro/fx/fx.h"
+#include <nitro.h>
+
+#include "constants/graphics.h"
+#include "constants/heap.h"
+#include "constants/narc.h"
+#include "generated/pokemon_types.h"
+
+#include "applications/poketch/poketch_animation.h"
+#include "applications/poketch/poketch_graphics.h"
+#include "applications/poketch/poketch_system.h"
+#include "applications/poketch/poketch_task.h"
+
+#include "bg_window.h"
+#include "font.h"
+#include "graphics.h"
+#include "heap.h"
+#include "message.h"
+#include "palette.h"
+#include "string_gf.h"
+#include "sys_task_manager.h"
+#include "text.h"
+
+#include "res/graphics/poketch/poketch.naix"
+#include "res/sound/pl_sound_data.naix"
+#include "res/text/bank/poketch_move_tester.h"
+#include "dpcall/GfGfxLoader_LoadScrnData.h"
+
+extern const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[6];
+
+extern const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataExclamation;
+
+extern const BgTemplate sMoveTesterBgTemplate;
+
+void SetupSprites(PoketchMoveTesterGraphics *graphics);
+void UnloadSprites(PoketchMoveTesterGraphics *graphics);
+void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, u32 baseTile);
+void RemoveWindows(PoketchMoveTesterGraphics *graphics);
+
+void EndTask(PoketchTaskManager *taskMan);
+void Task_DrawAppScreen(SysTask *task, void *taskMan);
+void Task_FreeWindowsAndBG(SysTask *task, void *taskMan);
+void Task_ButtonPressed(SysTask *task, void *taskMan);
+void Task_ButtonReleased(SysTask *task, void *taskMan);
+void Task_UpdateGraphics(SysTask *task, void *taskMan);
+
+void UpdateGraphics(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData);
+void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enum PokemonType type);
+void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, u32 exclamCount);
+void DisplayExclamation(PoketchMoveTesterGraphics *graphics, u32 exclamCount);
+
+BOOL PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig);
+
+void SetupSprites(PoketchMoveTesterGraphics *graphics)
+{
+    int index;
+
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
+    PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, move_tester_cell_NCER_lz, move_tester_anim_NANR_lz, HEAP_ID_POKETCH_APP);
+
+    for (index = 0; index < 6; index++) {
+        graphics->animSpriteData[index] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sPoketchMoveTester_AnimDataButtons[index], &graphics->spriteData);
+    }
+
+    for (index = 0; index < 5; index++) {
+        graphics->exclamSprites[index] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sPoketchMoveTester_AnimDataExclamation, &graphics->spriteData);
+        PoketchAnimation_SetSpritePosition(graphics->exclamSprites[index], (44 + 8 * index) << FX32_SHIFT, FX32_CONST(48));
+    }
+}
+
+void UnloadSprites(PoketchMoveTesterGraphics *graphics)
+{
+    int index;
+
+    for (index = 0; index < 6; index++) {
+        if (graphics->animSpriteData[index]) {
+            PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->animSpriteData[index]);
+        }
+    }
+
+    for (index = 0; index < 5; index++) {
+        if (graphics->exclamSprites[index]) {
+            PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->exclamSprites[index]);
+        }
+    }
+
+    PoketchAnimation_FreeSpriteData(&graphics->spriteData);
+}
+
+void PoketchMoveTesterGraphics_Free(PoketchMoveTesterGraphics *graphics)
+{
+    if (graphics != NULL) {
+        String_Free(graphics->string);
+        MessageLoader_Free(graphics->msgLoaderTypes);
+        MessageLoader_Free(graphics->msgLoaderEffectiveness);
+        UnloadSprites(graphics);
+        Heap_Free(graphics);
+    }
+}
+
+extern const PoketchTask sMoveTesterTasks[6];
+
+void PoketchMoveTesterGraphics_StartTask(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID)
+{
+    PoketchTask_Start(sMoveTesterTasks, taskID, graphics, graphics->moveTesterData, graphics->activeTasks, 2, HEAP_ID_POKETCH_APP);
+}
+
+BOOL PoketchMoveTesterGraphics_TaskIsNotActive(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID)
+{
+    return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
+}
+
+BOOL PoketchMoveTesterGraphics_NoActiveTasks(PoketchMoveTesterGraphics *graphics)
+{
+    return PoketchTask_NoActiveTasks(graphics->activeTasks);
+}
+
+void EndTask(PoketchTaskManager *taskMan)
+{
+    PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
+    PoketchTask_EndTask(graphics->activeTasks, taskMan);
+}
+
+void Task_DrawAppScreen(SysTask *task, void *taskMan)
+{
+    GXSDispCnt dispCnt;
+    PoketchMoveTesterGraphics *graphics;
+    const MoveTesterData *moveTesterData;
+    void *unused;
+    NNSG2dPaletteData *paletteData;
+    u32 tileSize;
+
+    graphics = PoketchTask_GetTaskData(taskMan);
+    moveTesterData = PoketchTask_GetConstTaskData(taskMan);
+
+    Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &sMoveTesterBgTemplate, BG_TYPE_STATIC);
+
+    tileSize = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, move_tester_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
+    GfGfxLoader_LoadScrnData(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
+    PoketchGraphics_LoadActivePalette(0, 0);
+
+    tileSize /= 0x20;
+    AddWindows(graphics, moveTesterData, tileSize);
+    Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+
+    dispCnt = GXS_GetDispCnt();
+    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
+
+    EndTask(taskMan);
+}
+
+void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, u32 baseTile)
+{
+    Window_Add(graphics->bgConfig, &(graphics->windowAttackType), BG_LAYER_SUB_2, 6, 15, 6, 2, 0, baseTile);
+    baseTile += 12;
+
+    Window_Add(graphics->bgConfig, &(graphics->windowDefenderType1), BG_LAYER_SUB_2, 16, 4, 6, 2, 0, baseTile);
+    baseTile += 12;
+
+    Window_Add(graphics->bgConfig, &(graphics->windowDefenderType2), BG_LAYER_SUB_2, 16, 8, 6, 2, 0, baseTile);
+    baseTile += 12;
+
+    Window_Add(graphics->bgConfig, &(graphics->windowExclamations), BG_LAYER_SUB_2, 3, 19, 22, 2, 0, baseTile);
+
+    Window_PutToTilemap(&graphics->windowAttackType);
+    Window_PutToTilemap(&graphics->windowDefenderType1);
+    Window_PutToTilemap(&graphics->windowDefenderType2);
+    Window_PutToTilemap(&graphics->windowExclamations);
+
+    UpdateGraphics(graphics, moveTesterData);
+}
+
+void RemoveWindows(PoketchMoveTesterGraphics *graphics)
+{
+    Window_Remove(&graphics->windowAttackType);
+    Window_Remove(&graphics->windowDefenderType1);
+    Window_Remove(&graphics->windowDefenderType2);
+    Window_Remove(&graphics->windowExclamations);
+}
+
+void Task_FreeWindowsAndBG(SysTask *task, void *taskMan)
+{
+    PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
+
+    RemoveWindows(graphics);
+    Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+    EndTask(taskMan);
+}
+
+void Task_ButtonPressed(SysTask *task, void *taskMan)
+{
+    PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
+    const MoveTesterData *moveTesterData = PoketchTask_GetConstTaskData(taskMan);
+    u32 animIdx = (moveTesterData->lastButtonPressed & 1) ? 3 : 1;
+
+    PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[moveTesterData->lastButtonPressed], animIdx);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    EndTask(taskMan);
+}
+
+void Task_ButtonReleased(SysTask *task, void *taskMan)
+{
+    PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
+    const MoveTesterData *moveTesterData = PoketchTask_GetConstTaskData(taskMan);
+    u32 animIdx = (moveTesterData->lastButtonPressed & 1) ? 2 : 0;
+
+    PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[moveTesterData->lastButtonPressed], animIdx);
+    EndTask(taskMan);
+}
+
+void Task_UpdateGraphics(SysTask *task, void *taskMan)
+{
+    PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
+    const MoveTesterData *moveTesterData = PoketchTask_GetConstTaskData(taskMan);
+
+    UpdateGraphics(graphics, moveTesterData);
+    EndTask(taskMan);
+}
+
+void UpdateGraphics(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData)
+{
+    AddTypeText(graphics, &graphics->windowAttackType, moveTesterData->attackType);
+    AddTypeText(graphics, &graphics->windowDefenderType1, moveTesterData->defenderType1);
+    AddTypeText(graphics, &graphics->windowDefenderType2, moveTesterData->defenderType2);
+    AddEffectivenessText(graphics, &graphics->windowExclamations, moveTesterData->exclamCount);
+    DisplayExclamation(graphics, moveTesterData->exclamCount);
+}
+
+void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enum PokemonType type);
+
+void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, u32 exclamCount);
+
+void DisplayExclamation(PoketchMoveTesterGraphics *graphics, u32 exclamCount);

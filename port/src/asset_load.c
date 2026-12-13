@@ -42,6 +42,7 @@ typedef struct {
 
 static BwAssetReg sReg[REG_MAX];
 static int sNReg;
+static unsigned long long *sFilled;   // BWPORT_ASSET_VERIFY: each table's hash as filled (PORT_AssetsVerify)
 static char sRomFor[GAMES_MAX][5];
 static char sRomPath[GAMES_MAX][1024];
 static char sLoaded[GAMES_MAX][5];
@@ -54,6 +55,34 @@ void PORT_AssetAdd(const char *game, const char *name, void *p, unsigned long si
         sReg[sNReg++] = (BwAssetReg){game, name, p, size, layout};
     } else {
         sNReg = REG_MAX + 1;   // reported by PORT_AssetsLoad
+    }
+}
+
+static unsigned long long TableHash(const BwAssetReg *e) {
+    unsigned long long h = 0xCBF29CE484222325ULL;
+    unsigned long b;
+
+    for (b = 0; b < e->size; b++) {
+        h = (h ^ ((const unsigned char *)e->p)[b]) * 0x100000001B3ULL;
+    }
+    return h | 1;   // (0: not filled)
+}
+
+// BWPORT_ASSET_VERIFY=1, at the run's last frame (run_frames.c): which filled tables no longer hold what the ROM gave them (wiped by
+// an overlay load or a clear; a writable table the game itself changes is listed too)
+void PORT_AssetsVerify(void) {
+    int i, n = 0, bad = 0;
+
+    for (i = 0; sFilled != NULL && i < sNReg && i < REG_MAX; i++) {
+        if (sFilled[i] != 0) {
+            n++;
+            if (TableHash(&sReg[i]) != sFilled[i] && ++bad <= 40) {
+                fprintf(stderr, "bwport: asset verify: %s changed\n", sReg[i].name);
+            }
+        }
+    }
+    if (sFilled != NULL) {
+        fprintf(stderr, "bwport: asset verify: %d tables filled, %d changed since\n", n, bad);
     }
 }
 
@@ -887,6 +916,10 @@ static int LoadFrom(const char *path, const char *code, const BwAssetGame *g, in
         }
         memset(sRowsFor, 0, sizeof(sRowsFor));   // (a refusal halfway leaves the tables no game's: the next load fills them)
         img = Module(r, row->module, &base, &len);
+        if (log) {   // (flushed: a crash in the copy leaves its row as the last line)
+            printf("asset: %s -> %p, %lu bytes\n", e->name, e->p, e->size);
+            fflush(stdout);
+        }
         if (img == NULL || row->start < base || row->end > (unsigned long long)base + len || row->end < row->start ||
                 !Fill(row, e->layout != NULL ? e->layout : row->layout, img + (row->start - base), e->p, e->size)) {
             snprintf(msg, msgLen, "asset %s: %s has no module %d bytes %08x-%08x of the table's %lu (a ROM of "
@@ -895,9 +928,11 @@ static int LoadFrom(const char *path, const char *code, const BwAssetGame *g, in
         }
         PortOvl_Keep(e->p, e->size);
         PORT_MachineKeep(e->p, e->size);
+        if (getenv("BWPORT_ASSET_VERIFY") != NULL && (sFilled != NULL || (sFilled = calloc(REG_MAX, sizeof(*sFilled))) != NULL)) {
+            sFilled[i] = TableHash(e);
+        }
         if (log) {
-            printf("asset: %s module %d %08x-%08x -> %p (%lu bytes)\n", e->name, row->module, row->start, row->end,
-                   e->p, e->size);
+            printf("asset: %s module %d %08x-%08x: filled\n", e->name, row->module, row->start, row->end);
         }
         if (getenv("BWPORT_ASSET_DUMP") != NULL) {   // a test's: name, layout and the table's bytes as filled, one line each
             FILE *d = fopen(getenv("BWPORT_ASSET_DUMP"), "a");

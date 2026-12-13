@@ -1,0 +1,9 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+
+
+	.section .rodata
+
+	.global UNK_020F46D8
+UNK_020F46D8: ; 0x020F46D8
+	.byte 0x03, 0x19, 0x0D, 0x06, 0x04, 0x0D, 0x15, 0x03

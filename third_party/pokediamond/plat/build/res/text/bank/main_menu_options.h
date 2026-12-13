@@ -1,0 +1,14 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_MAIN_MENU_OPTIONS_H
+
+#define MainMenuOptions_Text_MigrateFromRuby 4
+#define MainMenuOptions_Text_MigrateFromSapphire 5
+#define MainMenuOptions_Text_MigrateFromLeafgreen 6
+#define MainMenuOptions_Text_MigrateFromFirered 7
+#define MainMenuOptions_Text_MigrateFromEmerald 8
+#define MainMenuOptions_Text_PlayerName 16
+#define MainMenuOptions_Text_PlayTime 17
+#define MainMenuOptions_Text_SeenSpeciesCount 18
+#define MainMenuOptions_Text_BadgeCount 19
+
+#endif // MSGENC_RES_TEXT_BANK_MAIN_MENU_OPTIONS_H

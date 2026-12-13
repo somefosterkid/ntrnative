@@ -69,6 +69,8 @@ void LC_PlayableNames(char *out, size_t n);
 // PORT_ExtractPercent; the copy's: LC_CopyPercent). A failed import leaves nothing behind. *game gets the game. 0 = added; err is
 // then "" or a note for the player (Black's ROM whose old save couldn't be carried in: section 6), which the launchers show.
 int LC_ImportRom(const char *path, const LC_Game **game, char *err, size_t n);
+// LC_ImportRom for every .nds in the root whose game is not there yet; the files stay. The count added; err: "" or the note
+int LC_ImportDropped(char *err, size_t n);
 int LC_CopyPercent(void);
 int LC_ExtractRom(const char *rom, const char *dir);    // the ROM's files into dir; the count of files (0: none)
 // Delete the ROM copy and the extracted files by the ROM's own file list; save.bin and backups/ stay

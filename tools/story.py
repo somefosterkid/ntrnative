@@ -73,7 +73,8 @@ GAMES = {"b": ("b_us", 57, "src", "ov010/scrcmd_vm.c", "data_ov010_0217062c"),
          "w": ("w_us", 57, "src", "ov010/scrcmd_vm.c", "data_ov010_0217062c"),
          "b2": ("b2_us", 56, "third_party/pokebw2/src", "ov012/scrcmd_vm.c", "EVCMD_TABLE"),
          "w2": ("w2_us", 56, "third_party/pokebw2/src", "ov012/scrcmd_vm.c", "EVCMD_TABLE"),
-         "pt": ("pt", None, None, None, None), "hg": ("hg", None, None, None, None), "ss": ("ss", None, None, None, None)}
+         "pt": ("pt", None, None, None, None), "hg": ("hg", None, None, None, None), "ss": ("ss", None, None, None, None),
+         "dp": ("dp", None, None, None, None), "pe": ("pe", None, None, None, None)}
 PRIM = {"VM_Read8": "1", "VM_Read16": "2", "VM_Read32": "4", "ScriptReadAny": "a", "ScriptReadVar": "v"}
 # how a family's handlers read their arguments: (primitives, the handler's parameter, its name, the wait call)
 FAM5 = (PRIM, r"\bVM\s*\*", "vm", "VM_SetNativeCallback")
@@ -86,7 +87,10 @@ FAM4 = {"pt": ({"ScriptContext_ReadByte": "1", "ScriptContext_ReadHalfWord": "2"
 GEN4_SRC = {"pt": ("third_party/pokeplatinum", "include/data/scripts/scrcmd.h", r"ScriptCommand\(\w+,\s*(\w+)\)",
                    "src/scrcmd.c", "TWINLEAF_TOWN_PLAYER_HOUSE_2F"),
             "hg": ("third_party/pokeheartgold", "src/data/fieldmap/script_cmd_table.h", "gScriptCmdTable",
-                   "src/scrcmd_c.c", "NEW_BARK_PLAYER_HOUSE_2F")}
+                   "src/scrcmd_c.c", "NEW_BARK_PLAYER_HOUSE_2F"),
+            # Diamond/Pearl: the command table is assembly (names only; the layouts come from the ROM: story_arm.py)
+            "dp": ("third_party/pokediamond", "arm9/asm/unk_02038C78.s", "gScriptCmdTable", "arm9/src/scrcmd.c",
+                   "TWINLEAF_PLAYER_HOUSE_2F")}
 # pret's names of the Gen 4 commands story.py models -> the Gen 5 names the queries know (CheckFlag: FlagCheck, its own)
 ALIAS4 = {"End": "VMHalt", "GoTo": "VMJump", "Call": "VMCall", "Return": "VMReturn", "GoToIf": "VMJumpIf",
           "CallIf": "VMCallIf", "SetFlag": "FlagSet", "ClearFlag": "FlagReset", "CheckFlag": "FlagCheck",
@@ -229,10 +233,11 @@ def table_names(text, symbol):
 
 def src4(game):
     """(kind 'pt'/'hg', the game's pret source tree)."""
-    kind = "pt" if game == "pt" else "hg"
+    kind = {"pt": "pt", "dp": "dp", "pe": "dp"}.get(game, "hg")
     root = ROOT / GEN4_SRC[kind][0]
-    if kind == "hg" and not (root / "src").exists() and "BW_HGSS_SRC" in __import__("os").environ:
-        root = Path(__import__("os").environ["BW_HGSS_SRC"])
+    env = {"hg": "BW_HGSS_SRC", "dp": "BW_DP_SRC"}.get(kind)
+    if env and env in __import__("os").environ and not (root / "arm9" / "asm").exists() and not (root / "src").exists():
+        root = Path(__import__("os").environ[env])
     return kind, root
 
 
@@ -241,8 +246,28 @@ def norm4(name):
     return ALIAS4.get(n, n)
 
 
+def load_cmds_dp(game):
+    """load_cmds for Diamond/Pearl: the layouts and the comparison writers from the ROM's handlers (story_arm.py), the
+    names from the decompilation's table when it is there (else Cmd0123). Only the commands in story_arm.PROVEN, whose
+    handlers are matched C with the same meaning as Platinum's, get the names the queries know (ALIAS4)."""
+    import story_arm
+    d = story_arm.load(game)
+    names = ["Cmd%04X" % k for k in range(len(d["layouts"]))]
+    table = src4(game)[1] / GEN4_SRC["dp"][1]
+    if table.exists():
+        text = table.read_text(errors="replace")
+        raw = re.findall(r"^\s*\.word (\w+)", text[text.index("gScriptCmdTable:"):], re.M)
+        names = [re.sub(r"^ScrCmd_(?=[A-Za-z])", "", n) for n in raw[:len(names)]] + names[len(raw):]
+    for k, (n, _) in story_arm.PROVEN.items():
+        names[k] = ALIAS4.get(n, n)
+    REG4.update({names[k] for k in d["reg"]} - set(ALIAS4.values()))
+    return names, d["layouts"], []
+
+
 def load_cmds4(game):
     """load_cmds for Gen 4: pret's command table, the layouts from its handlers (FAM4), no plugins; REG4 updated."""
+    if game in ("dp", "pe"):
+        return load_cmds_dp(game)
     kind, root = src4(game)
     src, table_file, rows, handlers, _ = GEN4_SRC[kind]
     cache = ROOT / "build" / "story" / ("cmds_%s.json" % kind)
@@ -715,6 +740,9 @@ def load_names4(game):
 
 def global_table(game):
     """[(start, end, file)] of the global script ranges, highest first (the order the game searches them)."""
+    if game in ("dp", "pe"):   # the compare chain of the ROM's script loader (story_arm.py)
+        import story_arm
+        return [tuple(r) for r in story_arm.load(game)["globals"]]
     if game in atlas_gen4.GEN4:   # Gen 4: a range ends where the next higher one starts
         kind, root = src4(game)
         text = (root / "src/script_manager.c").read_text()
@@ -878,7 +906,7 @@ def zone_names(game):
     White 2 all of them (pokebw2), Black and White the zones it uses so far (include/constants/zones.h)."""
     if game in atlas_gen4.GEN4:   # pret's enum MapHeaderID (Platinum) / MAP_* defines (HGSS)
         kind, root = src4(game)
-        if kind == "hg":
+        if kind in ("hg", "dp"):
             path = root / "include/constants/maps.h"
             return {int(n): name for name, n in re.findall(r"^#define MAP_(\w+)\s+(\d+)\b", path.read_text(), re.M)} \
                 if path.exists() else {}
@@ -998,9 +1026,10 @@ SAVE_BAG = (("items", 0x000, 310), ("key", 0x4D8, 83), ("tmhm", 0x624, 109), ("m
 SAVE_PKM = 0xDC              # a PartyPkm: pid, flags, checksum, 4 shuffled 0x20 blocks (0x08..0x87), then the party part
 DAILY_FLAGS = {"b": range(0xAA0, 0xB60), "w": range(0xAA0, 0xB60), "b2": range(0xAA0, 0xB04),
                "w2": range(0xAA0, 0xB04),   # EventWork_ResetDailyFlags: no story step
-               "pt": range(0xAA0, 0xB60), "hg": range(0), "ss": range(0)}   # pt: generated/vars_flags.txt; hg: TODO
+               "pt": range(0xAA0, 0xB60), "hg": range(0), "ss": range(0),   # pt: generated/vars_flags.txt; hg: TODO
+               "dp": range(0), "pe": range(0)}   # D/P: not read from the daily reset yet
 # Gen 4's VarsFlags (pret vars_flags.h / save_vars_flags.h): vars from 0x4000, flags; map-local flags (1..0x40) and vars
-VARS4 = {"pt": (0x120, 2912), "hg": (0x170, 2912), "ss": (0x170, 2912)}
+VARS4 = {"pt": (0x120, 2912), "hg": (0x170, 2912), "ss": (0x170, 2912), "dp": (0x120, 2912), "pe": (0x120, 2912)}
 TEMP_FLAGS = range(0x4000, 0x4040)   # the zone's own flags, cleared at each zone load: clear when a zone starts
 # FieldScript_ResetMapLocalEvents (script_sys.c, both games) clears these at each map change: a zone's own puzzle state
 LOCAL_FLAGS, LOCAL_WORKS = range(0, 0x64), range(0x4000, 0x4020)
@@ -1015,7 +1044,7 @@ class State:
         """A Gen 4 new game (no save reader yet): every value 0, in the start zone (GEN4_SRC)."""
         st = cls.__new__(cls)
         nw, nf = VARS4[game]
-        start = GEN4_SRC["pt" if game == "pt" else "hg"][4]
+        start = GEN4_SRC[src4(game)[0]][4]
         st.game, st.data, st.copy, st.tile = game, None, None, (0, 0)
         st.works, st.flags, st.nflags = dict.fromkeys(range(0x4000, 0x4000 + nw), 0), bytes(nf // 8), nf
         st.zone = next((z for z, n in zone_names(game).items() if n == start), 0)
@@ -1163,14 +1192,16 @@ def distances(data, start):
     return dist
 
 
-def next_steps(g, st, zone=None, n=15, blocked=5):
+def next_steps(g, st, zone=None, n=15, blocked=5, rec=None):
     """The runnable things (actor, trigger, BG event, scene table row) whose script's checks pass with st's values and
     that change a story value something else checks (or warp to another zone), nearest first; then a few that one
     condition blocks."""
     zone = st.zone if zone is None else zone
     dist = distances(g.atlas, zone)
-    gates = checkers(g)
-    want, memo = changer(st), {}
+    if not hasattr(g, "_gates"):   # the same for every state of one game: kept for walk()
+        g._gates, g._memo = checkers(g), {}
+    gates, memo = g._gates, g._memo
+    want = changer(st)
     ready, near = [], []
     for zd in g.atlas["zones"]:
         z = zd["zone"]
@@ -1200,6 +1231,8 @@ def next_steps(g, st, zone=None, n=15, blocked=5):
                     continue   # no change, or a value only its own script checks (a gift's "given" flag)
                 fails = [c for c in pre + list(conds) if st.holds(c, z == st.zone) is False]
                 if not fails:
+                    if rec is not None:
+                        rec.append((z, tok, sid, ins, None in gates.get(key, ())))
                     if what not in sets:
                         sets.append(what)
                     waited |= None in gates.get(key, ())
@@ -1225,6 +1258,61 @@ def next_steps(g, st, zone=None, n=15, blocked=5):
     out += ["can run now (atlas path length; *: changes what an actor spawn flag, trigger or scene row waits on):"]
     out += ["  %2d%s" % (d, t) for d, _, _, t, _ in sorted(ready)[:n]] or ["  nothing"]
     out += ["one condition away:"] + (["  %2d%s" % (d, t) for d, _, _, t in sorted(near)[:blocked]] or ["  nothing"])
+    return out
+
+
+def apply_change(st, ins):
+    """Apply one story_change command (flag, work, map change) to st."""
+    name, args = ins[1], ins[2]
+    if name in MAPCHANGE:
+        st.zone = args[0][1]
+    elif name in ("FlagSet", "FlagReset"):
+        f = bytearray(st.flags)
+        n = args[0][1]
+        f[n // 8] = f[n // 8] & ~(1 << (n % 8)) | (name == "FlagSet") << (n % 8)
+        st.flags = bytes(f)
+    else:
+        v = args[1][1]
+        new = v if name == "WorkSetConst" or name in ("WorkAdd", "WorkSub") and False else None
+        if name == "WorkSet":
+            new = st.works.get(v) if v >= 0x4000 else v
+        elif name in ("WorkAdd", "WorkSub"):
+            new = st.works[args[0][1]] + (v if name == "WorkAdd" else -v) & 0xFFFF
+        if new is not None:
+            st.works[args[0][1]] = new
+
+
+def walk(g, st, steps=300):
+    """The story as a chain: each round takes next_steps' nearest runnable step (the ready list), applies every change the
+    script makes under st's values, and repeats. [(zone before, token, script, [what each change did], zone after, zone of the step)]; it
+    stops when nothing can run or after `steps`."""
+    out, done = [], set()
+    for _ in range(steps):
+        rec = []
+        next_steps(g, st, rec=rec)
+        rec = [r for r in rec if (r[0], r[1], r[2]) not in done and r[3][1] not in ("WorkAdd", "WorkSub")]   # a step once
+        if not rec:
+            break
+        # the step = the first record's runner (next_steps lists them nearest first)
+        dist = distances(g.atlas, st.zone)
+        z, tok, sid, _, _ = min(rec, key=lambda r: (not r[4], dist.get(r[0], 1 << 30), r[1] != "scene", r[0]))   # what a trigger or
+        # scene row waits on first (the story), the nearest first
+        mine = [r[3] for r in rec if (r[0], r[1], r[2]) == (z, tok, sid)]
+        done.add((z, tok, sid))
+        before, whats, seen = st.zone, [], set()
+        st.zone = z
+        for ins in mine:   # the code's alternatives set a target more than once: its first change counts
+            key = ("map",) if ins[1] in MAPCHANGE else (ins[1][:4], ins[2][0][1])
+            if key in seen or key == ("map",) and tok.startswith("G:npc"):   # a talk's warp (a lift, a ride) is no progress
+                continue
+            seen.add(key)
+            w = story_change(ins, st, z)
+            if w:
+                whats.append(w)
+                apply_change(st, ins)
+        if len(distances(g.atlas, st.zone)) < 50:   # a lift or a ride that the atlas has no way out of: stay where the step began
+            st.zone = before
+        out.append((before, tok, sid, whats, st.zone, z))
     return out
 
 
@@ -1346,6 +1434,14 @@ def main(argv):
         g = Game(game)
         print("\n".join(next_steps(g, load_state(game, argv[2]), int(opt["--zone"], 0) if "--zone" in opt else None,
                                     int(opt.get("--n", "15"), 0))))
+        return
+    if cmd == "walk" and len(argv) >= 3:
+        opt = dict(zip(argv[3::2], argv[4::2]))
+        g = Game(game)
+        zn = zone_names(game)
+        for i, (a, tok, sid, whats, b, z) in enumerate(walk(g, load_state(game, argv[2]), int(opt.get("--n", "300"), 0)), 1):
+            print("%3d zone %d %s %s script %d: %s%s" % (i, z, zn.get(z, ""), tok, sid, "; ".join(whats[:6]),
+                                                    " -> zone %d" % b if b != z else ""))
         return
     if cmd == "state" and len(argv) >= 3:
         print("\n".join(state_lines(game, load_state(game, argv[2]), full)))

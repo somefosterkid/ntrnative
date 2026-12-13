@@ -8,6 +8,9 @@
 #define PORT_ROUTE_GAME "PT"
 #elif defined(HEARTGOLD)
 #define PORT_ROUTE_GAME "HG"
+#elif defined(DIAMOND)   // one module, the version a value (port/game/game_table.c)
+extern int gPortDpVersion;
+#define PORT_ROUTE_GAME (gPortDpVersion == 11 ? "PE" : "DP")
 #elif defined(SOULSILVER)
 #define PORT_ROUTE_GAME "SS"
 #elif defined(BLACK2)
@@ -21,7 +24,7 @@
 #endif
 
 typedef struct {
-    const char *game;    // "B", "W", "B2", "W2", "PT", "HG", "SS"
+    const char *game;    // "B", "W", "B2", "W2", "PT", "HG", "SS", "DP" (Diamond), "PE"
     unsigned zone;       // the player's zone ID
     int gx, gz;          // the player's grid position (the world position / 16 tiles' fixed point)
     int event;           // a game event is running (a scene, a menu); route_test.c makes it 2 in a battle (A, not B)

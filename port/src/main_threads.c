@@ -200,11 +200,17 @@ void PortPlat_WaitIrq(BOOL clear, OSIrqMask irqFlags) {
     PORT_BenchFrame();
     PortRoute_VBlank();
     PORT_MachineFrame();   // BWPORT_MACHINE_CHECK / _DUMP (machine.c), as Black's PORT_WaitIrq
+    PORT_WmFrame();   // (a pinned run only: without it the main menu's wireless search ended up to 30 frames earlier or later)
     OS_WaitIrq(clear, irqFlags);
 }
 
 // HeartGold's and SoulSilver's (port/include_hgss/port_hgss.h): the same hooks, no lock (a module build as Platinum's)
 void PortHg_WaitIrq(BOOL clear, OSIrqMask irqFlags) {
+    PortPlat_WaitIrq(clear, irqFlags);
+}
+
+// Diamond's and Pearl's (port/include_dp/port_dp.h)
+void PortDp_WaitIrq(BOOL clear, OSIrqMask irqFlags) {
     PortPlat_WaitIrq(clear, irqFlags);
 }
 

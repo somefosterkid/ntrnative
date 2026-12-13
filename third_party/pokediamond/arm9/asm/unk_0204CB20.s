@@ -1,0 +1,30 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+
+
+	.section .rodata
+
+	.global UNK_020F5800
+UNK_020F5800: ; 0x020F5800
+	.byte 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00
+
+	.global UNK_020F5808
+UNK_020F5808: ; 0x020F5808
+	.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F5814
+UNK_020F5814: ; 0x020F5814
+	.byte 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00
+
+	.global UNK_020F5824
+UNK_020F5824: ; 0x020F5824
+	.byte 0, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0x00, 0x00
+
+	.section .data
+	.section .bss
+
+	.global UNK_021C5A68
+UNK_021C5A68: ; 0x021C5A68
+	.space 0x4
+

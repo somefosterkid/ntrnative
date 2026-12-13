@@ -25463,7 +25463,7 @@ index 6c0f97c..43b5a78 100644
    }
  
 diff --git a/libraries/spi/src/tp.c b/libraries/spi/src/tp.c
-index 43aa437..f6dc1e8 100644
+index 43aa437..9e0c090 100644
 --- a/libraries/spi/src/tp.c
 +++ b/libraries/spi/src/tp.c
 @@ -5,6 +5,7 @@
@@ -25482,16 +25482,79 @@ index 43aa437..f6dc1e8 100644
      #else
      *result = tpState.buf;
      #endif
-@@ -478,6 +480,9 @@ void TP_GetLatestRawPointInAuto (TPData * result)
+@@ -390,6 +392,31 @@ u32 TP_WaitCalibratedResult (TPData * result)
+     return TP_GetCalibratedResult(result);
+ }
+ 
++#ifdef SDK_PORT
++// bw-port: on the DS the ARM7 writes `frequence` samples per frame into the game's ring (TPi_TpCallback, AUTO_SAMPLING); nothing does
++// here, so a game that reads the ring (frequency 1, or a pen stroke sample by sample: Gen 4's autograph screen) never saw the pen.
++// The samples of the V-blanks since the last read are written when the game asks for the latest one. (tpState.state does not tell: the
++// ARM7's answer sets it)
++static BOOL sPortAuto;
++static void TPi_PortFillRing (void)
++{
++    static u32 sLast;
++    u32 now = *(vu32 *)HW_VBLANK_COUNT_BUF, n = now - sLast, i;
++
++    if (!sPortAuto || n == 0) {
++        return;
++    }
++
++    sLast = now;
++    n = n >= tpState.bufSize ? tpState.bufSize : n * tpState.frequence;
++
++    for (i = 0; i < n && i < tpState.bufSize; i++) {
++        tpState.index = (u16)(tpState.index + 1 >= tpState.bufSize ? 0 : tpState.index + 1);
++        tpState.samplingBufs[tpState.index] = s_tpData;
++    }
++}
++#endif
++
+ void TP_RequestAutoSamplingStartAsync (u16 vcount, u16 frequence, TPData samplingBufs[], u16 bufSize)
+ {
+     u32 i;
+@@ -411,6 +438,9 @@ void TP_RequestAutoSamplingStartAsync (u16 vcount, u16 frequence, TPData samplin
+         tpState.samplingBufs[i].touch = TP_TOUCH_OFF;
+     }
+ 
++    #ifdef SDK_PORT
++    sPortAuto = TRUE;
++    #endif
+     enabled = OS_DisableInterrupts();
+ 
+     if ((u8)TPi_AutoSamplingOn(vcount, (u8)frequence) == FALSE) {
+@@ -432,6 +462,9 @@ void TP_RequestAutoSamplingStopAsync (void)
+     SDK_ASSERT(tpState.state == TP_STATE_AUTO_SAMPLING);
+     SDK_ASSERT(!(tpState.command_flg & TP_REQUEST_COMMAND_FLAG_AUTO_OFF));
+ 
++    #ifdef SDK_PORT
++    sPortAuto = FALSE;
++    #endif
+     enabled = OS_DisableInterrupts();
+ 
+     if (TPi_AutoSamplingOff() == FALSE) {
+@@ -478,6 +511,10 @@ void TP_GetLatestRawPointInAuto (TPData * result)
  
      result->validity = TP_VALIDITY_INVALID_XY;
  
 +    #ifdef SDK_PORT
 +    SIM_TouchSampled(&s_tpData);
++    TPi_PortFillRing();
 +    #endif
      curr_index = tpState.index;
  
      if (tpState.frequence == 1 || tpState.bufSize == 1) {
+@@ -542,6 +579,9 @@ void TP_GetLatestCalibratedPointInAuto (TPData * result)
+ 
+ u16 TP_GetLatestIndexInAuto (void)
+ {
++    #ifdef SDK_PORT
++    TPi_PortFillRing();
++    #endif
+     return tpState.index;
+ }
+ 
 diff --git a/libraries/std/src/std_sprintf.c b/libraries/std/src/std_sprintf.c
 index 3a82a6c..33f9b66 100644
 --- a/libraries/std/src/std_sprintf.c

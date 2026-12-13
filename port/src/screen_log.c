@@ -83,7 +83,7 @@ void PortScreen_Task(const void *fn, int script) {
 
 static const char *GameName(void) {
     static const struct { const char *code, *name; } t[] = {{"IRB", "b"}, {"IRA", "w"}, {"IRE", "b2"}, {"IRD", "w2"},
-                                                            {"CPU", "pt"}, {"IPK", "hg"}, {"IPG", "ss"}};
+                                                            {"CPU", "pt"}, {"IPK", "hg"}, {"IPG", "ss"}, {"ADA", "dp"}, {"APA", "pe"}};
     size_t i;
 
     for (i = 0; i < sizeof t / sizeof t[0]; i++) {

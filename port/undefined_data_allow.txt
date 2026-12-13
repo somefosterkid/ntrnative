@@ -37,3 +37,7 @@ ov112_021F36A4
 ov112_021F36B8
 ov75_022498E4
 ov75_022498F4
+
+# Diamond and Pearl (-Ddp=true): their tables are dp.o's; until the module is in (port/meson.build "dp_objs") nothing defines them. INTEGRATION: delete these two lines when dp.o is
+dp_bwgame
+pe_bwgame

@@ -35,6 +35,8 @@ extern const PortGame w2_bwgame;    // White 2 (BWPORT_W2 builds): the same file
 extern const PortGame pl_bwgame;    // Platinum (BWPORT_PLAT builds; pret's C, docs/platinum.md): the same file
 extern const PortGame hg_bwgame;    // HeartGold (BWPORT_HG builds; pret's pokeheartgold, docs/hgss.md): the same file
 extern const PortGame ss_bwgame;    // SoulSilver (BWPORT_HG builds): the same module and file, its main sets the version
+extern const PortGame dp_bwgame;    // Diamond (BWPORT_DP builds; the decomp's C, one module dp.o): the same file
+extern const PortGame pe_bwgame;    // Pearl (BWPORT_DP builds): the same module and file, its main sets the version
 extern const PortGame *PORT_Game;   // the game PORT_EnterGame chose; Black until then (port/src/games.c)
 
 const PortGame *PORT_GameByCode(const char *code);   // port/src/games.c: NULL when the build lacks that game

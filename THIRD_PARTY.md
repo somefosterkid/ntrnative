@@ -26,6 +26,7 @@ from another project says so in its header, with the project, the commit and the
 | --- | --- | --- | --- |
 | [pokebw2](https://github.com/fuddlesworth/pokebw2) | GPL-3.0 | Toolchain adapted (`configure.py`, `config/compiler_flags.toml`, `.claude/hooks/guard.py`); C for Black functions with a Black 2 twin (src/, lib/, include/); Black 2 / White 2 themselves: its C is vendored in `third_party/pokebw2` (commit 921123bed, patched by `port/subprojects/pokebw2-*.patch`, GPL-3.0, with LICENSE; the games' data tables removed: they are read from the user's ROM) and compiled; symbol names; `config/b_us/twins_b_us*.tsv`, `twin_files.tsv` | file header lines; same license as ours |
 | [pret/pokeheartgold](https://github.com/pret/pokeheartgold) | none upstream (no license file) | Vendored with our changes in `third_party/pokeheartgold` (`PIN` names the commit of our working fork, 79ce66778 at this release): pret's HeartGold / SoulSilver decompilation plus our decompilation of functions it still has in assembly (`port/nonmatching`) and 64-bit typed data (`port/asmdata`); only what the port's build reads: `main.lsf.in`, `include/`, `src/` (C), library headers (among them 11 DS Protect headers in `lib/dsprot/include`, as pret carries them; the dsprot project has no license either) and libspl's C, the data-only `.s` it links, the script headers of `files/`, and the generated message-ID / NARC-index headers (`gen/`). Removed: every asset (`files/`: graphics, sound, text, NARC sources), the assembly with functions, pret's tools, docs and build files; the game's text quoted in comments; the game's data is read from the user's ROM. Made by `tools/hg_vendor.py`; the port's patches (`port/subprojects/pokeheartgold-*.patch`) apply to a build-dir copy (`build/pokeheartgold`). All credit for the decompilation to pret and its contributors | none: pret has no license file to keep |
+| [pret/pokediamond](https://github.com/pret/pokediamond) | none upstream (no license file) | Vendored with our changes in `third_party/pokediamond` (`PIN` names the commit of our working fork, 1c0303a6b at this release): pret's Diamond / Pearl decompilation plus our decompilation of the functions it still has in assembly, many of them cut from pret's Platinum and HeartGold C, and 64-bit typed data. Kept: the C and headers, the assembly the link needs, the link scripts and the generated index headers. Removed: every asset (graphics, sound, text), the SDK sources, pret's tools and build files; the game's data is read from the user's ROM. Made by `tools/dp_vendor.py`; the port's patches (`port/subprojects/pokediamond-*.patch`, GPL-3.0) apply to a build-dir copy. |
 | [pret/pokeplatinum](https://github.com/pret/pokeplatinum) | none upstream (no license file) | **Not in this repository**: `third_party/pokeplatinum` is a git submodule that points at pret's repository (commit 1776eba4c), fetched by `git submodule update --init` or `tools/pokeplat_gen.py`. Ours: the port's patches to it (`port/subprojects/pokeplatinum-*.patch`, GPL-3.0), applied in a build-dir copy (`build/pokeplatinum`) | none needed: nothing of pret's is copied here (the patches say in their headers what they change) |
 | [swan](https://github.com/ds-pokemon-hacking/swan) | GPL-3.0 | Names of functions, scripts and structs, through pokebw2 (`include/app/**`, notes in headers) | header notes |
 | [libntr](https://github.com/cybervisi0n/libntr) | MIT | Headers and sources ported as they are: `lib/nitro/sdk`, `lib/nitro/include`, `lib/nitro/src` | `lib/nitro/LICENSE-libntr`, `lib/nitro/sdk/LICENSE-libntr`, `licenses/libntr-MIT.txt` |
@@ -40,7 +41,7 @@ from another project says so in its header, with the project, the commit and the
 | [Winpthreads / MinGW-w64](https://www.mingw-w64.org/) | MIT-style | Linked into the Windows exe (the DLL is shipped, see below) | `licenses/winpthreads-COPYING.txt` |
 
 Read, not copied. These projects were read for names, structure and behaviour; the C in this repository is written from them,
-not copied: pret's pokediamond and pmd-sky (no license; pokeplatinum is a submodule and pokeheartgold is vendored: both above), taxicat1/dsprot (no license), Martin
+not copied: pret's pmd-sky (no license; pokeplatinum is a submodule, pokeheartgold and pokediamond are vendored: all above), taxicat1/dsprot (no license), Martin
 Korth's GBATEK (the hardware reference for `port/vcore`, `port/gpu` and `port/acore`). No C or header in `lib/`, `src/` or
 `include/` is derived from [ntrtwl](https://github.com/ntrtwl)'s repositories any more (no license): see "Provenance".
 
@@ -76,7 +77,7 @@ What a Windows, Android or Apple build contains. libntr compiles its bundled sou
 | SMAA | MIT | static (`port/gpu`) | `licenses/SMAA-MIT.txt` |
 | MMPX | MIT | static (`port/gpu`) | `licenses/MMPX-MIT.txt` |
 | kh-recoded-decomp (names and layout of the card library's internals) | MIT | static (`lib/nitro/src/card`) | `licenses/kh-recoded-decomp-MIT.txt` |
-| pret's pokeplatinum and pokeheartgold C (the Platinum and HeartGold/SoulSilver builds only) | none upstream | static, one module object per game, with our patches | none: pret has no license file to keep |
+| pret's pokeplatinum, pokeheartgold and pokediamond C (the Platinum, HeartGold/SoulSilver and Diamond/Pearl builds only) | none upstream | static, one module object per game, with our patches | none: pret has no license file to keep |
 
 `tools/port_win64.sh` copies `licenses/`, `THIRD_PARTY.md` and `LICENSE` into the Windows folder; `tools/android_package.sh` puts them
 into the APK's assets; `tools/ios_package.sh` puts the same files in the app bundle's `licenses/` (added 2026-11-13: it did not before).
@@ -116,6 +117,6 @@ a type or file the SDK has (names and boundaries are facts), not text taken from
   the headers that still carried its text were rewritten on pokebw2's. "Provenance" lists what is left.
 - **No license: pret, taxicat1/dsprot.** From pret's other projects and from dsprot only names and layouts were taken, and
   the file headers say so. pokeplatinum's code is not in this repository (a submodule: the build fetches it from pret; our
-  patches to it carry a few of its lines as diff context). pokeheartgold's code is vendored with our changes, without a
-  license from pret: the maintainer's decision.
+  patches to it carry a few of its lines as diff context). pokeheartgold's and pokediamond's code is vendored with our changes,
+  without a license from pret: the maintainer's decision.
 - **Metrowerks MSL** (`lib/msl`) is a reconstruction of a proprietary library, published by zeldaret and others as CC0; their license is what we rely on.

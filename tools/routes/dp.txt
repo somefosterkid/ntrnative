@@ -1,0 +1,269 @@
+# Diamond's legs: name | start | pilot | end | save | flags (docs/port-worker.md "Route pilot", tools/route.py).
+# Zones are Platinum's map numbers: 415 and 414 the player's house, 411 the town, 342 Route 201. The same legs for both games.
+# tools/routes/dp/dp.txt has the drafts of the legs that are not here yet.
+
+# the new game, timed keys (tools/plays/diamond/room-save's): the intro, the two names by START + A, the room
+new-look | NEWGAME | K0:6700 Ks:10 K0:290 Ka:6 (K0:54 Ka:6)*33 K0:314 T:128,82:6 K0:444 Ka:6 K0:144 KD:6 K0:24 KD:6 K0:64 Ka:6 (K0:54 Ka:6)*10 K0:394 T:128,100:6 K0:44 T:128,100:6 K0:244 Ka:6 (K0:54 Ka:6)*20 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*4 K0:24 Ks:6 K0:24 Ka:6 (K0:54 Ka:6)*83 Wf S | zone 415 4,6 | dp-room
+room-look | dp-room | Md C | zone 415 4,6
+down | dp-room | G:warp:414 Wf | zone 414 10,3
+mom | dp-room | G:warp:414 Wf G:npc:0 Wf | zone 414 8,8
+out | dp-room | G:warp:414 Wf G:npc:0 Wf G:warp:411 Wf S | zone 411 116,886 | dp-out
+reset | dp-out | KD:100 K0:20 S KR:60 K0:20 Krles:2 Pa Mz:411 | zone 411 116,891
+barry | dp-out | G:trig:1 Wf:60 G:warp:412 Wf G:warp:413 Wf:200 S | zone 413 3,5 | dp-barry
+north | dp-barry | G:warp:412 Wf G:warp:411 Wf G:warp:342 Wf:60 S | zone 342 110,863 | dp-r201
+# D/P's own story: the rival walks along to the lake first, the briefcase is on the way back
+scene | dp-r201 | G:trig:0 Wf S | zone 342 110,857 | dp-scene
+# the lake, the briefcase and the first battle (a wild Pokemon against the starter), then back out to the lakefront
+lake1 | dp-scene | G:warp:334 Wf:60 G:trig:0 Pa Wf:120 S | zone 334 81,845 | dp-lake1
+# home: the rival's and the mother's scenes after the lake
+home | dp-lake1 | G:warp:342 Wf:60 G:trig:1 Pa Wf:120 S | zone 414 6,8 | dp-home
+# the professor and the starter's nickname at the lakefront, then the lab
+lab | dp-home | G:warp:411 Wf:60 G:warp:342 Wf:60 G:164,845 Pn Py Wf:120 S | zone 422 7,6 | dp-lab
+# the walk through Sandgem: the Center and the Mart are shown
+tour | dp-lab | G:warp:418 Wf:120 S | zone 418 187,844 | dp-tour
+# the mother's parcel at home
+parcel | dp-tour | G:warp:411 Wf:60 G:warp:414 Wf G:npc:0 Wf S | zone 414 6,8 | dp-parcel
+# Route 202: the catching lesson (the battle plays itself)
+catch | dp-parcel | G:warp:411 Wf:60 G:warp:342 Wf:60 G:warp:343 Wf:60 G:trig:0 Wf S | zone 343 178,829 | dp-catch
+# three trainer battles on Route 202
+r202 | dp-catch | G:warp:3 Wf S | zone 3 177,799 | dp-r202
+# Jubilife: the first scene, the school (the rival takes the parcel), the watch campaign's three clowns, the Poketch
+jubilife | dp-r202 | Pa G:trig:0 Wf:120 S | zone 3 175,796 | dp-jubilife
+school | dp-jubilife | Pa G:warp:29 Wf G:npc:1 Wf S | zone 29 7,3 | dp-school
+campaign | dp-school | Pa G:warp:3 Wf G:trig:4 Wf S | zone 3 172,776 | dp-campaign
+clowns | dp-campaign | Pa G:npc:25:nota Wf:20 Ka:5 Py Wf:60 G:npc:26:nota Wf:6 Ka:5 Py Wf:60 G:npc:28:nota Wf:20 Ka:5 Py Wf:60 G:163,752 Wf:10 S | zone 3 163,752 | dp-clowns
+poketch | dp-clowns | Pa G:npc:24:nota Wf:20 Ka:5 Wf:300 S | zone 3 174,770 | dp-poketch
+# Route 203: the rival's battle
+r203 | dp-poketch | G:warp:344 Wf:60 G:trig:0 Wf:60 S | zone 344 196,760 | dp-r203
+# Oreburgh Gate: the hiker gives HM06
+gate | dp-r203 | G:warp:258 Wf:60 G:trig:0 Wf:60 S | zone 258 7,22 | dp-gate
+# Oreburgh City: the guide to the gym
+oreburgh | dp-gate | Pa G:warp:45 Wf:60 G:trig:0 Wf:60 S | zone 45 279,759 | dp-oreburgh
+# the mine: the gym leader works there
+mine | dp-oreburgh | Pa G:warp:198 Wf:60 G:warp:199 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:400 S | zone 199 18,29 | dp-mine
+# the gym's trainers and its leader: badge 1
+gym | dp-mine | Pa G:warp:198 Wf:60 G:warp:45 Wf:60 G:warp:47 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:900 S | zone 47 5,4 | dp-gym
+# orerival: the second scene after the badge, at the city's trigger 1
+orerival | dp-gym | Pa G:warp:45 Wf:60 G:trig:1 Wf:60 S | zone 45 261,751 | dp-orerival
+# Jubilife: the tag battle with the counterpart against two grunts (the first target menu)
+galactic | dp-orerival | Pa G:warp:258 Wf:60 G:warp:344 Wf:60 G:warp:3 Wf:60 G:trig:1 Wf:60 S | zone 3 174,741 | dp-galactic
+r204s | dp-galactic | Pa G:warp:345 Wf:60 S | zone 345 174,735 | dp-r204s
+# Ravaged Path: three rocks smashed
+ravaged | dp-r204s | Pa G:warp:254 Wf:60 F:smash:2 F:smash:1 F:smash:0 G:warp:346 Wf:60 S | zone 346 180,699 | dp-ravaged
+floaroma | dp-ravaged | Pa G:warp:426 Wf:60 S | zone 426 172,671 | dp-floaroma
+# the little girl on Route 205, the meadow's two grunts, the works' key, the commander
+r205s | dp-floaroma | Pa G:warp:347 Wf:60 G:trig:0 Wf:60 S | zone 347 211,662 | dp-r205s
+meadow | dp-r205s | Pa G:warp:256 Wf:60 G:trig:0 Wf:60 S | zone 256 13,48 | dp-meadow
+windworks | dp-meadow | Pa G:warp:426 Wf:60 G:warp:347 Wf:60 G:warp:200 Wf:60 G:npc:0 Wf:60 G:bg:1 Wf:60 S | zone 200 243,655 | dp-windworks
+mars | dp-windworks | Pa G:warp:201 Wf:60 G:trig:0 Wf:60 S | zone 201 19,7 | dp-mars
+looker | dp-mars | Pa G:warp:200 Wf:300 S | zone 200 243,655 | dp-looker
+# by coordinates past the trainer who walks across the narrow way
+forest | dp-looker | Pa G:warp:347 Wf:60 G:217,656 G:210,652 Wf:10 G:209,632 Wf:10 G:207,626 Wf:60 G:207,622 Wf:60 G:207,618 Wf:10 G:warp:203 Wf:60 S | zone 203 29,86 | dp-forest
+# Eterna Forest with the partner (double battles)
+cheryl | dp-forest | Pa G:28,86 G:trig:0 Wf:60 S | zone 203 28,85 | dp-cheryl
+exitforest | dp-cheryl | Pa G:warp:349 Wf:60 S | zone 349 259,525 | dp-exitforest
+eterna | dp-exitforest | Pa G:warp:65 Wf:60 S | zone 65 288,533 | dp-eterna
+# Eterna: the champion gives HM01 (one scene; Platinum has the rival here and the HM later)
+etrival | dp-eterna | Pa G:trig:0 Wf:60 S | zone 65 303,525 | dp-etrival
+# D/P's gym is two zones: the leader stands in the entrance first, then the trainers come out one after the other
+gymin | dp-etrival | Pa G:304,549 Wf:10 G:warp:67 Wf:60 G:npc:1 Wf:60 G:warp:68 Wf:60 S | zone 68 16,29 | dp-gymin
+gymtr | dp-gymin | Pa G:npc:4 Wf:30 G:npc:1 Wf:30 G:npc:2 Wf:30 G:npc:3 Wf:30 S | zone 68 21,9 | dp-gymtr
+gardenia | dp-gymtr | Pa G:npc:0 Wf:60 S | zone 68 15,4 | dp-gardenia
+# the Galactic building: four floors, one stair up from each
+galin | dp-gardenia | Pa G:warp:67 Wf:60 G:warp:65 Wf:60 G:304,549 F:cut:15 Wf:30 G:warp:72 Wf:200 S | zone 72 11,12 | dp-galin
+galtop | dp-galin | Pa G:warp:73 Wf:60 G:warp:74 Wf:60 G:warp:75 Wf:60 S | zone 75 8,3 | dp-galtop
+jupiter | dp-galtop | Pa G:npc:0 Wf:120 S | zone 75 11,7 | dp-jupiter
+# the bicycle, the explorer kit, Cycling Road, Routes 206 to 208, Hearthome City
+bike | dp-jupiter | Pa G:warp:74 Wf:60 G:warp:73 Wf:60 G:warp:72 Wf:60 G:warp:65 Wf:60 F:cut:15 Wf:30 G:warp:71 Wf:60 G:npc:0 Wf:60 S | zone 71 3,6 | dp-bike
+explorer | dp-bike | Pa G:warp:65 Wf:60 G:warp:84 Wf:60 G:npc:2:nota Wf:20 Ka:5 Pn Wf:60 S | zone 84 6,6 | dp-explorer
+cycle | dp-explorer | Pa G:warp:65 Wf:60 Bk Ky:4 Wf:60 G:304,549 G:warp:80 Wf:60 G:warp:350 Wf:60 S | zone 350 304,577 | dp-cycle
+road | dp-cycle | Pa G:warp:351 Wf:60 S | zone 351 8,3 | dp-road
+r207 | dp-road | Pa G:door:5 Wf:30 G:warp:353 Wf:30 G:trig:0 Wf:60 S | zone 353 303,708 | dp-r207
+cyrus | dp-r207 | Pa G:warp:207 Wf:30 G:trig:0 Wf:60 S | zone 207 14,24 | dp-cyrus
+r208 | dp-cyrus | Pa G:warp:354 Wf:30 G:warp:109 Wf:30 S | zone 109 1,7 | dp-gate208
+hearth | dp-gate208 | Pa G:warp:86 Wf:60 G:trig:0 Wf:60 S | zone 86 484,718 | dp-hearth
+# Hearthome: the one who stands before the contest hall; after the hall's scene the people leave the east gate
+hall | dp-hearth | Pa G:npc:35 Wf:60 To:20000 G:warp:117 Wf:60 S | zone 117 16,11 | dp-hall
+gate209 | dp-hall | Pa G:warp:86 Wf:60 G:warp:110 Wf:60 S | zone 110 1,7 | dp-gate209
+# Routes 209, 210 and 215 to Veilstone City
+r209 | dp-gate209 | Pa G:warp:356 Wf:60 To:60000 G:warp:433 Wf:60 S | zone 433 560,671 | dp-r209
+r210 | dp-r209 | Pa To:60000 G:warp:362 Wf:60 To:60000 G:warp:382 Wf:60 S | zone 382 576,603 | dp-r210
+r215a | dp-r210 | Pa To:6000 G:592,597 Wf:5 To:6000 G:592,589 Wf:5 To:6000 G:587,588 Wf:5 To:6000 G:587,591 Wf:5 To:9000 G:605,593 Wf:30 To:9000 G:606,599 Wf:30 S | zone 382 606,599 | dp-r215a
+r215b | dp-r215a | Pa To:6000 G:614,599 Wf:5 To:6000 G:614,583 Wf:5 To:6000 G:602,579 Wf:5 To:6000 F:cut:10 Wf:30 To:6000 G:619,579 Wf:5 To:6000 G:619,584 Wf:5 To:6000 G:620,590 Wf:5 S | zone 382 620,590 | dp-r215b
+r215c | dp-r215b | Pa To:9000 G:639,583 Wf:5 To:9000 G:652,587 Wf:5 To:9000 G:652,591 Wf:5 To:9000 G:644,596 Wf:5 To:20000 G:warp:149 Wf:60 S | zone 149 1,7 | dp-r215c
+veil | dp-r215c | Pa G:warp:132 Wf:60 To:9000 G:trig:1 Wf:60 S | zone 132 684,616 | dp-veil
+# Veilstone's gym: D/P's own maze: stand on a stop and push the punching bag, the slab beside it slides
+vgym1 | dp-veil | Pa G:warp:133 Wf:60 To:9000 G:18,14 Wf:5 KR:8 Wf:10 KR:8 Wf:60 To:9000 G:18,19 Wf:5 KR:8 Wf:10 KR:8 Wf:60 To:9000 G:12,20 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:11,16 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:9,12 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:15,16 Wf:5 KR:8 Wf:10 KR:8 Wf:60 To:9000 G:15,13 Wf:5 KR:8 Wf:10 KR:8 Wf:60 S | zone 133 16,13 | dp-vgym1
+vgym2 | dp-vgym1 | Pa To:9000 G:22,10 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:21,16 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:16,10 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:9,18 Wf:5 KL:8 Wf:10 KL:8 Wf:60 To:9000 G:2,10 Wf:5 KR:8 Wf:10 KR:8 Wf:60 To:9000 G:2,20 Wf:5 KR:8 Wf:10 KR:8 Wf:60 To:9000 G:8,9 Wf:5 KR:8 Wf:10 KR:8 Wf:60 S | zone 133 9,9 | dp-vgym2
+vleader | dp-vgym2 | Pa To:20000 G:npc:0 Wf:60 S | zone 133 12,5 | dp-vleader
+vout | dp-vleader | Pa G:warp:132 Wf:120 S | zone 132 684,612 | dp-vout
+# the warehouse's tag battle with the counterpart, Route 214, the lake's hotel, Route 213, Pastoria and its gym
+vwh | dp-vout | Pa To:9000 G:npc:6:nota Wf:20 Ka:5 Py To:30000 Wf:200 S | zone 132 696,595 | dp-vwh
+r214a | dp-vwh | Pa G:warp:132 Wf:60 G:warp:381 Wf:60 G:warp:380 Wf:60 To:9000 G:718,665 Wf:30 To:9000 G:718,684 Wf:30 To:9000 G:712,702 Wf:30 To:9000 G:729,731 Wf:30 To:9000 G:720,762 Wf:30 S | zone 336 720,762 | dp-r214a
+r213a | dp-r214a | Pa To:9000 G:705,792 Wf:30 To:9000 G:700,799 Wf:30 To:9000 G:warp:376 Wf:60 To:3000 G:8,11 KD:20 Wf:60 To:9000 G:708,831 Wf:30 S | zone 373 708,831 | dp-r213a
+r213b | dp-r213a | Pa To:9000 G:679,833 Wf:30 To:30000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:60 S | zone 120 639,812 | dp-r213b
+pgym0 | dp-r213b | Pa To:30000 G:warp:122 Wf:60 S | zone 122 13,42 | dp-pgym0
+pgym1 | dp-pgym0 | Pa To:9000 G:13,26 Wf:10 To:9000 G:5,26 Wf:10 To:9000 G:5,34 Wf:10 To:9000 G:3,34 Wf:200 S | zone 122 3,34 | dp-pgym1
+pgym2 | dp-pgym1 | Pa To:9000 G:7,33 Wf:10 To:9000 G:7,28 Wf:10 To:9000 G:16,28 Wf:10 To:9000 G:16,22 Wf:10 To:9000 G:13,22 Wf:10 To:30000 G:13,9 Wf:10 To:9000 G:17,9 Wf:200 S | zone 122 17,9 | dp-pgym2
+pgym3 | dp-pgym2 | Pa To:9000 G:16,20 Wf:10 To:9000 G:5,20 Wf:10 To:9000 G:5,24 Wf:10 To:30000 G:9,24 Wf:200 S | zone 122 9,24 | dp-pgym3
+pgym4 | dp-pgym3 | Pa To:9000 G:6,24 Wf:10 To:9000 G:6,34 Wf:10 To:9000 G:14,33 Wf:10 To:9000 G:19,33 Wf:10 To:30000 G:19,26 Wf:10 To:9000 G:20,26 Wf:10 To:30000 G:20,13 Wf:10 To:9000 G:19,13 Wf:200 S | zone 122 19,13 | dp-pgym4
+pgym5 | dp-pgym4 | Pa To:9000 G:19,16 Wf:10 To:9000 G:21,16 Wf:10 To:9000 G:21,31 Wf:10 To:9000 G:23,31 Wf:200 S | zone 122 23,31 | dp-pgym5
+pgym6 | dp-pgym5 | Pa To:9000 G:23,7 Wf:10 To:30000 G:7,7 Wf:10 To:9000 G:7,16 Wf:10 To:30000 G:5,9 Wf:10 To:30000 G:4,6 Wf:10 To:9000 G:3,6 Wf:200 S | zone 122 3,6 | dp-pgym6
+pleader | dp-pgym6 | Pa To:30000 G:13,9 Wf:10 To:9000 G:13,5 Wf:10 To:30000 G:npc:0 Wf:60 S | zone 122 13,5 | dp-pleader
+pout | dp-pleader | Pa To:9000 G:12,3 Wf:10 To:9000 G:1,3 Wf:10 To:9000 G:1,37 Wf:10 To:9000 G:9,37 Wf:10 To:9000 G:9,41 Wf:10 To:9000 G:warp:120 Wf:300 S | zone 120 589,828 | dp-pout
+# Pastoria: the bomb scene at the marsh's gate and the rival's battle (two talks to the same person), then Route 213 to the lake
+pbomb | dp-pout | Pa To:9000 G:npc:21:nota Wf:20 Ka:5 Wf:400 G:613,810 Wf:10 S | zone 120 613,810 | dp-pbomb
+pgrunt | dp-pbomb | Pa To:9000 G:npc:21:nota Wf:20 Ka:5 Wf:600 S | zone 120 637,811 | dp-pgrunt
+r213c | dp-pgrunt | Pa To:9000 G:warp:374 Wf:30 To:9000 G:warp:373 Wf:30 To:9000 G:672,824 Wf:10 To:9000 G:npc:30:nota Wf:20 Ka:5 Wf:400 S | zone 373 683,834 | dp-r213c
+vlk1 | dp-r213c | Pa To:9000 G:708,831 Wf:30 To:9000 G:warp:376 Wf:60 To:9000 G:8,3 KU:20 Wf:60 To:9000 G:700,799 Wf:30 To:9000 G:npc:5:nota Wf:20 Ka:5 Wf:300 S | zone 336 719,791 | dp-vlk1
+vlk2 | dp-vlk1 | Pa To:30000 G:npc:5:nota Wf:20 Ka:5 Wf:600 S | zone 336 722,769 | dp-vlk2
+vlk3 | dp-vlk2 | Pa To:9000 G:npc:0:nota Wf:20 Ka:5 Wf:400 S | zone 336 722,760 | dp-vlk3
+pr1 | dp-vlk3 | Pa To:30000 G:720,791 Wf:10 To:30000 G:700,799 Wf:30 To:9000 G:warp:376 Wf:60 To:3000 G:8,11 KD:20 Wf:60 To:9000 G:708,831 Wf:30 To:30000 G:679,833 Wf:30 To:30000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:60 S | zone 120 639,812 | dp-pr1
+# Pastoria west over Route 212 (deep mud) to Hearthome, Routes 209 and 210 to Celestic Town
+r212a | dp-pr1 | Pa To:30000 G:606,833 Wf:10 To:30000 G:590,846 Wf:10 To:30000 G:578,847 Wf:10 To:30000 G:550,847 Wf:10 To:6000 G:522,847 Wf:60 S | zone 371 522,847 | dp-r212a
+r212b | dp-r212a | Pa To:9000 G:500,849 Wf:10 To:12000 G:460,836 Wf:60 S | zone 371 460,836 | dp-r212b
+r212c | dp-r212b | Pa To:12000 G:459,800 Wf:10 To:12000 G:459,770 Wf:10 To:9000 G:warp:111 Wf:60 To:9000 G:warp:86 Wf:60 S | zone 86 458,729 | dp-r212c
+hh1 | dp-r212c | Pa To:9000 G:warp:110 Wf:60 To:9000 G:warp:356 Wf:60 S | zone 356 512,726 | dp-hh1
+r209a | dp-hh1 | Pa To:12000 G:560,676 Wf:60 S | zone 356 560,676 | dp-r209a
+r210a | dp-r209a | Pa To:12000 G:560,650 Wf:10 To:12000 G:561,600 Wf:60 S | zone 362 561,600 | dp-r210a
+r210b | dp-r210a | Pa To:9000 G:npc:19:nota Wf:20 Ka:5 Wf:300 S | zone 362 561,588 | dp-r210b
+r210c | dp-r210b | Pa To:12000 G:561,560 Wf:10 To:12000 G:560,540 Wf:60 S | zone 363 560,540 | dp-r210c
+r210d | dp-r210c | Pa To:12000 G:545,533 Wf:10 To:12000 G:540,528 Wf:10 To:12000 G:538,524 Wf:10 To:12000 G:538,522 Wf:60 S | zone 363 538,522 | dp-r210d
+r210e | dp-r210d | Pa To:12000 G:521,528 Wf:5 To:12000 G:505,530 Wf:60 S | zone 363 505,530 | dp-r210e
+# Celestic Town: the grunt, the ruins' wall (it lets Hearthome's gym open), and back to Hearthome
+cel1 | dp-r210e | Pa To:12000 G:485,530 Wf:5 To:12000 G:476,538 Wf:5 To:12000 G:466,540 Wf:60 S | zone 442 466,540 | dp-cel1
+cel2 | dp-cel1 | Pa To:12000 G:trig:0 Wf:30 To:3000 Wf:60 S | zone 442 465,538 | dp-cel2
+cel3 | dp-cel2 | Pa To:12000 G:npc:2:nota Wf:20 Ka:5 Py Wf:1500 S | zone 442 463,523 | dp-cel3
+cel4 | dp-cel3 | Pa To:12000 G:warp:449 Wf:60 To:12000 G:bg:0:nota Wf:20 Ka:5 Wf:1500 S | zone 449 9,3 | dp-cel4
+cel5 | dp-cel4 | Pa To:12000 G:warp:442 Wf:600 S | zone 442 463,522 | dp-cel5
+cel6 | dp-cel5 | Pa To:12000 G:436,528 Wf:10 To:12000 G:warp:218 Wf:60 S | zone 218 29,35 | dp-cel6
+cel7 | dp-cel5 | Pa To:12000 G:466,540 Wf:5 To:12000 G:485,530 Wf:5 To:12000 G:495,530 Wf:5 To:12000 G:505,530 Wf:60 S | zone 363 505,530 | dp-cel7
+cel8 | dp-cel7 | Pa To:12000 G:510,531 Wf:5 To:12000 G:510,535 Wf:5 To:12000 G:517,535 Wf:5 To:12000 G:517,541 Wf:5 To:12000 G:521,541 Wf:5 To:12000 G:521,528 Wf:5 To:12000 G:538,522 Wf:5 To:12000 G:538,524 Wf:5 To:12000 G:538,527 Wf:5 To:12000 G:542,527 Wf:5 To:12000 G:542,531 Wf:5 To:12000 G:545,533 Wf:5 To:12000 G:560,540 Wf:60 S | zone 363 560,540 | dp-cel8
+cel9 | dp-cel8 | Pa To:12000 G:561,560 Wf:5 To:12000 G:561,588 Wf:5 To:12000 G:561,600 Wf:5 To:12000 G:560,650 Wf:5 To:12000 G:560,676 Wf:5 To:12000 G:558,689 Wf:5 To:12000 G:558,699 Wf:5 To:12000 G:560,707 Wf:5 To:12000 G:555,708 Wf:5 To:12000 G:555,712 Wf:5 To:12000 G:554,716 Wf:5 To:12000 G:549,716 Wf:5 To:12000 G:549,722 Wf:5 To:12000 G:545,722 Wf:5 To:12000 G:535,722 Wf:5 To:12000 G:527,724 Wf:5 To:12000 G:523,726 Wf:5 To:12000 G:512,726 Wf:5 To:12000 G:warp:110 Wf:60 To:12000 G:warp:86 Wf:60 S | zone 86 505,726 | dp-cel9
+# Hearthome's gym (D/P: the fifth, its badge is Surf's): the lift, then the right door, three rooms
+hg1 | dp-cel9 | Pa To:12000 G:warp:88 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:91 Wf:60 S | zone 91 9,22 | dp-hg1
+hg2 | dp-hg1 | Pa To:12000 G:trig:0 Wf:200 To:12000 G:warp:93 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:95 Wf:60 S | zone 95 9,22 | dp-hg2
+hg3 | dp-hg2 | Pa To:12000 G:trig:0 Wf:200 To:12000 G:warp:100 Wf:60 S | zone 100 9,12 | dp-hg3
+fantina | dp-hg3 | Pa To:30000 G:npc:0 Wf:60 S | zone 100 9,6 | dp-fantina
+hgout | dp-fantina | Pa To:12000 G:warp:95 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:93 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:91 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:88 Wf:60 To:12000 G:trig:0 Wf:200 To:12000 G:warp:86 Wf:60 S | zone 86 499,698 | dp-hgout
+# Mt. Coronet, Oreburgh, Jubilife, Route 218 by Surf to Canalave City
+cel10 | dp-hgout | Pa To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:426,719 Wf:5 To:12000 G:426,715 Wf:5 To:12000 G:422,715 Wf:5 To:12000 G:422,722 Wf:5 To:12000 G:421,724 Wf:5 To:12000 G:405,724 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:warp:353 Wf:60 S | zone 353 341,712 | dp-cel10
+cel11 | dp-cel10 | Pa To:12000 G:310,716 Wf:5 To:12000 G:306,717 Wf:5 KD:40 Wf:30 To:12000 G:300,735 Wf:5 To:12000 G:300,750 Wf:5 S | zone 45 300,750 | dp-cel11
+cel12 | dp-cel11 | Pa To:12000 G:warp:258 Wf:60 To:12000 G:warp:344 Wf:60 To:12000 G:warp:3 Wf:60 To:12000 G:191,757 Wf:5 S | zone 3 191,757 | dp-cel12
+cel13 | dp-cel12 | Pa To:12000 G:warp:389 Wf:60 To:12000 G:warp:388 Wf:60 S | zone 388 121,758 | dp-cel13
+cel14 | dp-cel13 | Pa To:12000 G:104,750 Wf:5 F:surf Wf:60 To:12000 G:78,745 Wf:5 To:12000 G:warp:390 Wf:60 S | zone 390 10,7 | dp-cel14
+cel15 | dp-cel14 | Pa To:12000 G:warp:33 Wf:60 S | zone 33 63,754 | dp-cel15
+# Canalave: the rival at the bridge, the gym (badge 6), the library
+cel16 | dp-cel15 | Pa To:12000 G:trig:0 Wf:60 S | zone 33 47,726 | dp-cel16
+cel17 | dp-cel16 | Pa To:12000 G:warp:35 Wf:60 To:12000 G:24,13 Wf:40 To:12000 G:29,22 Wf:40 To:12000 G:21,22 Wf:40 To:12000 G:18,22 Wf:40 To:12000 G:5,26 Wf:40 To:12000 G:2,22 Wf:40 S | zone 35 2,19 | dp-cel17
+cel18 | dp-cel17 | Pa To:12000 G:10,4 Wf:40 To:12000 G:19,4 Wf:40 To:12000 G:26,16 Wf:40 To:12000 G:29,22 Wf:40 To:12000 G:29,9 Wf:40 To:12000 G:25,9 Wf:40 To:12000 G:16,9 Wf:40 S | zone 35 16,9 | dp-cel18
+cel19 | dp-cel18 | Pa To:30000 G:npc:4 Wf:60 S | zone 35 16,4 | dp-cel19
+cel20 | dp-cel19 | Pa To:12000 G:19,4 Wf:40 To:12000 G:29,7 Wf:40 To:12000 G:26,26 Wf:40 To:12000 G:2,23 Wf:40 To:12000 G:7,9 Wf:40 To:12000 G:warp:33 Wf:60 S | zone 33 39,732 | dp-cel20
+cel22 | dp-cel20 | Pa To:12000 G:warp:38 Wf:60 To:12000 G:warp:39 Wf:60 To:12000 G:warp:40 To:15000 Wf:60 S | zone 40 7,7 | dp-cel22
+cel23 | dp-cel22 | Pa To:12000 G:warp:39 Wf:60 To:12000 G:warp:38 Wf:60 To:12000 G:warp:33 Wf:600 S | zone 33 37,719 | dp-cel23
+cel24 | dp-cel23 | Pa To:12000 G:warp:390 Wf:60 To:12000 G:warp:388 Wf:60 To:12000 G:78,745 Wf:5 F:surf Wf:60 To:12000 G:104,750 Wf:5 To:12000 G:warp:389 Wf:60 To:12000 G:warp:3 Wf:60 S | zone 3 128,758 | dp-cel24
+# back over Mt. Coronet to Hearthome and Pastoria
+cor1 | dp-cel24 | Pa To:12000 G:warp:344 Wf:60 To:12000 G:warp:258 Wf:60 To:12000 G:warp:45 Wf:60 Bk Ky:4 Wf:60 To:20000 G:warp:207 Wf:60 S | zone 207 4,8 | dp-cor1
+cor2 | dp-cor1 | Pa To:30000 G:warp:354 Wf:60 To:30000 G:warp:109 Wf:60 To:30000 G:warp:86 Wf:60 S | zone 86 454,726 | dp-cor2
+pas1 | dp-cor2 | Pa To:30000 Ky:4 Wf:60 G:warp:111 Wf:60 To:30000 G:warp:367 Wf:60 To:3000 G:458,752 To:3000 G:460,770 To:6000 G:458,788 To:6000 G:459,798 To:6000 G:464,809 To:6000 G:460,823 To:6000 G:459,830 To:6000 G:460,838 Wf:30 S | zone 371 460,838 | dp-pas1
+pas2 | dp-pas1 | Pa To:9000 G:500,849 Wf:10 To:9000 G:522,847 Wf:10 To:9000 G:540,849 Wf:10 To:9000 G:568,856 Wf:10 To:9000 G:578,847 Wf:30 S | zone 120 578,847 | dp-pas2
+pas3 | dp-pas2 | Pa To:9000 G:590,846 Wf:10 To:9000 G:606,833 Wf:10 To:9000 G:638,812 Wf:30 To:9000 G:warp:374 Wf:60 To:9000 G:warp:373 Wf:30 To:9000 G:672,824 Wf:10 To:9000 G:708,831 Wf:30 S | zone 373 708,831 | dp-pas3
+# Lake Valor: the bed, the cavern and its commander
+pas4 | dp-pas3 | Pa To:9000 G:warp:376 Wf:60 To:9000 G:8,3 KU:20 Wf:60 To:9000 G:700,799 Wf:30 To:9000 G:720,762 Wf:30 To:9000 G:718,761 KL:30 Wf:60 S | zone 314 52,11 | dp-pas4
+pas5 | dp-pas4 | Pa To:20000 G:warp:316 Wf:60 S | zone 316 14,29 | dp-pas5
+pas6 | dp-pas5 | Pa To:20000 G:npc:1 Wf:300 S | zone 316 14,20 | dp-pas6
+# the way back west to Lake Verity: the commander there
+wst1 | dp-pas6 | Pa To:20000 G:warp:314 Wf:60 To:20000 G:warp:336 Wf:60 S | zone 336 717,761 | dp-wst1
+wst2 | dp-wst1 | Pa To:9000 G:warp:376 Wf:60 To:9000 G:door:1 Wf:60 To:9000 G:672,824 Wf:10 To:9000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:30 S | zone 120 639,812 | dp-wst2
+wst3 | dp-wst2 | Pa To:9000 G:606,833 Wf:10 To:9000 G:590,846 Wf:10 To:9000 G:568,856 Wf:10 To:9000 G:540,849 Wf:10 To:9000 G:522,847 Wf:10 To:9000 G:500,849 Wf:10 To:9000 G:460,838 Wf:30 S | zone 371 460,838 | dp-wst3
+wst4 | dp-wst3 | Pa To:3000 G:459,830 To:6000 G:460,823 To:6000 G:464,809 To:6000 G:459,798 To:6000 G:458,788 To:6000 G:460,770 To:6000 G:458,752 To:9000 G:warp:111 Wf:60 To:9000 G:warp:86 Wf:30 S | zone 86 458,729 | dp-wst4
+wst5 | dp-wst4 | Pa To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:426,719 Wf:5 To:12000 G:426,715 Wf:5 To:12000 G:422,715 Wf:5 To:12000 G:422,722 Wf:5 To:12000 G:421,724 Wf:5 To:12000 G:405,724 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:warp:353 Wf:60 S | zone 353 341,712 | dp-wst5
+wst6 | dp-wst5 | Pa To:12000 G:310,716 Wf:5 To:12000 G:306,717 Wf:5 KD:40 Wf:30 To:12000 G:300,735 Wf:5 To:12000 G:300,750 Wf:5 S | zone 45 300,750 | dp-wst6
+wst7 | dp-wst6 | Pa To:12000 G:warp:258 Wf:60 To:12000 G:warp:344 Wf:60 To:12000 G:warp:3 Wf:60 To:12000 G:191,757 Wf:5 S | zone 3 191,757 | dp-wst7
+wst8 | dp-wst7 | Pa To:12000 G:warp:343 Wf:60 To:12000 G:warp:342 Wf:60 S | zone 342 159,845 | dp-wst8
+wst9 | dp-wst8 | Pa To:12000 G:warp:334 Wf:60 To:12000 G:warp:312 Wf:200 S | zone 312 47,54 | dp-wst9
+ver1 | dp-wst9 | Pa To:30000 G:npc:7 Wf:60 S | zone 312 55,39 | dp-ver1
+ver2 | dp-ver1 | Pa To:12000 G:warp:334 Wf:60 To:12000 G:warp:342 Wf:60 To:12000 G:warp:343 Wf:60 To:12000 G:warp:3 Wf:60 S | zone 3 177,799 | dp-ver2
+# up the Cycling Road and through Mt. Coronet to Routes 216 and 217
+ver3 | dp-ver2 | Pa To:12000 G:warp:344 Wf:60 To:12000 G:warp:258 Wf:60 To:12000 G:warp:45 Wf:60 Bk Ky:4 Wf:60 To:12000 G:warp:353 Wf:30 To:12000 G:warp:350 Wf:30 S | zone 350 306,701 | dp-ver3
+ver4 | dp-ver3 | Pa To:12000 G:warp:351 Wf:60 To:12000 G:door:2 Wf:60 To:12000 G:warp:80 Wf:60 To:12000 G:warp:65 Wf:60 S | zone 65 304,569 | dp-ver4
+ver5 | dp-ver4 | Pa To:12000 G:warp:365 Wf:60 To:12000 G:warp:218 Wf:60 S | zone 218 2,41 | dp-ver5
+ver6 | dp-ver5 | Pa To:12000 F:smash:5 Wf:30 To:12000 F:strength:9:R:2 Wf:30 To:12000 F:strength:7:U:3 Wf:30 To:12000 G:warp:219 Wf:60 S | zone 219 8,60 | dp-ver6
+ver7 | dp-ver6 | Pa To:3000 G:3,50 Wf:5 To:3000 G:3,30 Wf:5 To:3000 G:3,14 Wf:5 To:3000 G:3,5 Wf:5 To:3000 G:warp:217 Wf:60 To:6000 G:warp:383 Wf:60 S | zone 383 375,403 | dp-ver7
+ver8 | dp-ver7 | Pa To:12000 G:warp:385 Wf:60 S | zone 385 304,383 | dp-ver8
+ver9 | dp-ver8 | Pa To:12000 G:290,287 Wf:5 S | zone 385 290,287 | dp-ver9
+ver10 | dp-ver9 | Pa To:12000 G:290,272 Wf:5 To:12000 G:304,268 Wf:5 S | zone 385 304,268 | dp-ver10
+# Lake Acuity's front, Snowpoint City and its gym (badge 7)
+ver11 | dp-ver10 | Pa To:12000 G:warp:340 Wf:60 S | zone 340 310,255 | dp-ver11
+ver13 | dp-ver11 | Pa To:12000 G:warp:165 Wf:60 S | zone 165 352,238 | dp-ver13
+ver14 | dp-ver13 | Pa To:12000 G:warp:167 Wf:60 S | zone 167 11,28 | dp-ver14
+ver15 | dp-ver14 | Pa To:30000 G:11,27 Wf:10 To:30000 G:11,26 Wf:10 To:30000 G:11,25 Wf:10 To:30000 G:12,25 Wf:10 To:30000 G:20,25 Wf:10 To:30000 G:20,22 Wf:10 To:30000 G:20,19 Wf:10 To:30000 G:6,19 Wf:10 To:30000 G:4,19 Wf:10 To:30000 G:4,22 Wf:10 To:30000 G:3,22 Wf:10 To:30000 G:2,22 Wf:10 To:30000 G:2,18 Wf:10 To:30000 G:2,11 Wf:10 To:30000 G:16,11 Wf:10 To:30000 G:18,11 Wf:10 To:30000 G:18,22 Wf:10 To:30000 G:3,22 Wf:10 To:30000 G:2,22 Wf:10 To:30000 G:2,18 Wf:10 To:30000 G:1,18 Wf:10 To:30000 G:1,14 Wf:10 To:30000 G:5,14 Wf:10 To:30000 G:13,14 Wf:10 To:30000 G:14,14 Wf:10 To:30000 G:14,19 Wf:10 To:30000 G:6,19 Wf:10 To:30000 G:4,19 Wf:10 To:30000 G:4,22 Wf:10 To:30000 G:3,22 Wf:10 To:30000 G:2,22 Wf:10 To:30000 G:2,24 Wf:10 To:30000 G:4,24 Wf:10 To:30000 G:4,6 Wf:10 To:30000 G:1,6 Wf:10 To:30000 G:1,8 Wf:10 To:30000 G:12,8 Wf:10 To:30000 G:19,8 Wf:10 To:30000 G:21,8 Wf:10 To:30000 G:21,3 Wf:10 To:30000 G:18,3 Wf:10 To:30000 G:17,3 Wf:10 To:30000 G:17,16 Wf:10 To:30000 G:9,16 Wf:10 To:30000 G:7,16 Wf:10 To:30000 G:7,15 Wf:10 To:30000 G:15,15 Wf:10 To:30000 G:15,11 Wf:10 To:30000 G:16,11 Wf:10 To:30000 G:18,11 Wf:10 To:30000 G:18,22 Wf:10 To:30000 G:3,22 Wf:10 To:30000 G:2,22 Wf:10 To:30000 G:2,24 Wf:10 To:30000 G:2,28 Wf:10 To:30000 G:1,28 Wf:10 To:30000 G:1,26 Wf:10 To:30000 G:10,26 Wf:10 To:30000 G:10,25 Wf:10 To:30000 G:11,25 Wf:10 To:30000 G:11,23 Wf:10 To:30000 G:11,20 Wf:10 To:30000 G:11,17 Wf:10 To:30000 G:11,13 Wf:10 To:30000 G:11,10 Wf:10 To:30000 G:11,7 Wf:10 To:30000 G:11,5 Wf:10 Wf:20 S | zone 167 11,5 | dp-ver15
+ver16 | dp-ver15 | Pa To:30000 G:npc:0 Wf:60 S | zone 167 11,4 | dp-ver16
+# Lake Acuity's cavern, then Fly to Veilstone City
+ver17 | dp-ver16 | Pa To:20000 G:warp:165 Wf:60 To:12000 G:warp:340 Wf:60 To:12000 G:warp:385 Wf:60 To:12000 G:304,268 Wf:5 To:12000 G:290,272 Wf:5 To:12000 G:290,287 Wf:5 To:12000 G:npc:10 Wf:30 S | zone 385 296,304 | dp-ver17 | defaultopts
+ver18 | dp-ver17 | Pa To:12000 G:290,287 Wf:5 To:12000 G:290,272 Wf:5 To:12000 G:304,268 Wf:5 To:12000 G:warp:340 Wf:60 To:12000 G:warp:318 Wf:60 S | zone 318 16,45 | dp-ver18
+ver19 | dp-ver18 | To:12000 F:fly:132 Wf:60 S | zone 132 717,612 | dp-ver19
+# Veilstone: the warehouse's key and the team's building, its two lifts and the stairs, the boss and the three in the tanks
+ver20 | dp-ver19 | Pa To:12000 G:npc:24 Wf:60 G:item:23 Pa Wf:60 S | zone 132 722,594 | dp-ver20
+ver21 | dp-ver20 | Pa To:12000 G:warp:143 Wf:60 G:npc:3 Wf:60 S | zone 143 8,8 | dp-ver21
+ver22 | dp-ver21 | G:warp:310 Wf:30 G:38,17 Wf:10 To:12000 G:37,12 Wf:20 G:60,12 Wf:10 G:75,8 Wf:10 To:12000 G:warp:309 Wf:60 G:warp:305 Wf:60 G:door:10 Wf:30 G:door:12 Wf:30 G:door:3 Wf:30 G:door:5 Wf:30 G:door:1 Wf:30 G:warp:310 Wf:60 G:item:5 Pa Wf:60 S | zone 310 21,5 | dp-ver22
+ver23 | dp-ver22 | G:npc:6:nota Wf:20 Ka:5 Py Pa Wf:60 G:warp:143 Wf:40 G:warp:132 Wf:40 G:door:14 Wf:60 G:npc:5:nota Wf:20 Ka:5 Py Pa Wf:60 Wf:20 S | zone 305 22,19 | dp-ver23
+ver24 | dp-ver23 | G:door:4 Wf:40 To:12000 G:door:10 Wf:40 To:12000 G:door:4 Wf:40 To:12000 G:door:4 Wf:40 To:12000 G:door:2 Wf:60 S | zone 308 3,15 | dp-ver24
+ver25 | dp-ver24 | G:npc:1:nota Wf:20 Ka:5 Py Pa Wf:60 Wf:20 S | zone 308 8,15 | dp-ver25
+ver26 | dp-ver25 | Pa To:20000 G:trig:0 Wf:60 S | zone 308 8,11 | dp-ver26
+ver27 | dp-ver26 | G:warp:497 Wf:60 To:12000 G:warp:494 Wf:60 Pa To:20000 G:npc:0 Wf:60 S | zone 494 8,7 | dp-ver27
+ver28 | dp-ver27 | G:bg:3:nota Wf:20 Ka:5 Py Pa Pa Wf:60 S | zone 494 8,6 | dp-ver28
+# Fly to Hearthome City, Mt. Coronet from its south side: Surf, Rock Climb, the snow outside, up to the Spear Pillar
+ver29 | dp-ver28 | G:warp:497 Wf:60 G:warp:308 Wf:60 G:warp:305 Wf:60 To:12000 G:warp:132 Wf:60 F:fly:86 Wf:60 S | zone 86 465,698 | dp-ver29
+ver30 | dp-ver29 | To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:421,716 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:5,5 Wf:5 To:12000 G:6,5 Wf:5 F:surf Wf:60 To:12000 G:18,5 Wf:5 To:12000 G:27,10 Wf:5 F:climb Wf:30 To:12000 G:warp:208 Wf:60 S | zone 208 27,48 | dp-ver30
+ver31 | dp-ver30 | To:12000 G:14,44 Wf:5 To:12000 G:12,49 Wf:5 To:12000 G:12,40 Wf:5 To:12000 G:8,41 Wf:5 To:12000 G:8,33 Wf:5 To:12000 G:10,30 Wf:5 To:12000 G:26,30 Wf:5 To:12000 G:26,33 Wf:5 To:12000 G:22,33 Wf:5 To:12000 G:22,31 Wf:5 To:12000 G:16,31 Wf:5 To:12000 G:16,26 Wf:5 To:12000 G:12,25 Wf:5 To:12000 G:door:2 Wf:60 S | zone 208 7,12 | dp-ver31
+ver32 | dp-ver31 | To:12000 G:warp:209 Wf:60 Pa To:12000 G:warp:211 Wf:60 Pa To:12000 G:31,23 Wf:5 F:climb Wf:30 To:12000 G:door:1 Wf:60 Pa To:12000 G:7,17 Wf:5 F:climb Wf:30 To:12000 G:door:4 Wf:60 S | zone 210 42,40 | dp-ver32
+ver33 | dp-ver32 | To:12000 G:45,22 Wf:5 F:climb:45,22:L Wf:30 To:12000 G:door:1 Wf:60 To:12000 G:warp:214 Wf:60 To:12000 G:warp:215 Wf:60 To:12000 G:warp:220 Wf:60 Pa Wf:30 S | zone 220 31,53 | dp-ver33
+# the Spear Pillar. X:mon (a test cheat): the tag battle beside the rival wants more than the one Pokemon the route has; two join here and stay
+ver34 | dp-ver33 | To:30000 G:trig:0 Wf:60 Pa Wf:30 S | zone 220 31,49 | dp-ver34
+ver35 | dp-ver34 | X:mon:398:60 X:mon:405:60 Wf:30 To:30000 G:trig:1 Wf:60 Pa Wf:30 S | zone 220 31,35 | dp-ver35
+# the tag battle, the boss, then the legendary Pokemon's battle
+ver36 | dp-ver35 | Pa To:30000 G:trig:2 Wf:100 Pa Wf:30 S | zone 220 31,30 | dp-ver36
+ver37 | dp-ver36 | Pa To:30000 G:trig:3 Wf:100 Pa Wf:30 S | zone 220 31,52 | dp-ver37
+# down to the snow outside, Fly to Veilstone, Route 222's gate to Sunyshore City
+ver48 | dp-ver37 | Pa To:12000 G:warp:215 Wf:60 To:12000 G:warp:214 Wf:60 To:12000 G:warp:213 Wf:60 To:12000 G:warp:210 Wf:60 F:fly:132 Wf:60 To:30000 G:zone:132-395 Wf:30 To:60000 G:warp:398 Wf:60 To:12000 G:warp:150 Wf:60 Pa Wf:60 S | zone 150 832,790 | dp-ver48
+ver49 | dp-ver48 | To:12000 G:843,784 Wf:5 G:843,779 Wf:30 G:850,776 Wf:5 G:851,790 Wf:5 G:870,791 Wf:5 To:12000 G:warp:516 Wf:300 Pa To:12000 G:npc:2 Wf:60 S | zone 164 6,5 | dp-ver49
+ver50 | dp-ver49 | To:12000 G:warp:516 Wf:300 To:12000 G:872,780 Wf:5 G:872,772 Wf:5 G:876,771 Wf:5 G:876,753 Wf:5 G:852,751 Wf:5 G:846,749 Wf:5 Pa To:12000 G:npc:18 Wf:100 To:12000 G:warp:154 Wf:60 S | zone 154 8,14 | dp-ver50
+# Sunyshore's gym: three rooms of turning bridges (badge 8)
+ver51 | dp-ver50 | To:12000 G:8,8 Wf:5 G:13,8 Wf:60 G:13,11 Wf:5 G:8,11 Wf:5 G:8,8 Wf:5 G:3,8 Wf:60 G:8,8 Wf:5 G:8,5 Wf:5 Pa To:30000 G:warp:155 Wf:60 S | zone 155 9,21 | dp-ver51
+ver52 | dp-ver51 | Pa To:30000 G:9,16 Wf:5 G:6,16 Wf:5 G:6,13 Wf:60 G:5,13 Wf:5 G:6,13 Wf:60 G:6,12 Wf:5 G:6,13 Wf:60 G:11,13 Wf:5 G:11,20 Wf:5 G:3,20 Wf:5 G:3,16 Wf:5 G:2,16 Wf:5 G:2,4 Wf:5 G:5,4 Wf:5 G:5,5 Wf:5 G:6,5 Wf:5 G:6,8 Wf:60 G:11,8 Wf:60 G:11,13 Wf:5 G:14,13 Wf:5 G:14,14 Wf:5 G:15,14 Wf:5 G:15,3 Wf:5 G:9,3 Wf:5 To:30000 G:warp:156 Wf:60 S | zone 156 11,25 | dp-ver52
+ver53 | dp-ver52 | Pa To:30000 G:11,18 Wf:5 G:16,18 Wf:60 G:16,21 Wf:5 G:11,21 Wf:5 G:11,18 Wf:5 G:6,18 Wf:60 G:6,24 Wf:5 G:3,24 Wf:5 G:3,21 Wf:5 G:2,21 Wf:5 G:2,5 Wf:5 G:6,5 Wf:5 G:6,8 Wf:60 G:6,9 Wf:5 G:6,8 Wf:60 G:6,13 Wf:5 G:11,13 Wf:5 G:11,8 Wf:5 G:16,8 Wf:5 G:16,13 Wf:60 G:16,5 Wf:5 G:19,5 Wf:5 G:19,10 Wf:5 G:20,10 Wf:5 G:20,24 Wf:5 G:18,24 Wf:5 G:18,21 Wf:5 G:16,21 Wf:5 G:16,18 Wf:60 G:17,22 Wf:5 G:17,24 Wf:5 G:19,24 Wf:5 G:19,21 Wf:5 G:20,21 Wf:5 G:20,5 Wf:5 G:16,5 Wf:5 G:16,8 Wf:5 G:11,8 Wf:5 G:11,4 Wf:5 S | zone 156 11,4 | dp-ver53
+ver54 | dp-ver53 | Pa To:30000 G:npc:0 Wf:100 S | zone 156 11,4 | dp-ver54
+ver55 | dp-ver54 | Pa To:30000 G:11,8 Wf:5 G:16,8 Wf:5 G:16,5 Wf:5 G:19,5 Wf:5 G:19,10 Wf:5 G:20,10 Wf:5 G:20,24 Wf:5 G:warp:155 Wf:60 G:9,5 Wf:5 G:15,5 Wf:5 G:15,14 Wf:5 G:14,14 Wf:5 G:14,13 Wf:5 G:11,13 Wf:5 G:11,20 Wf:5 G:warp:154 Wf:60 G:8,8 Wf:5 G:3,8 Wf:60 G:3,7 Wf:5 G:3,8 Wf:60 G:3,9 Wf:5 G:3,8 Wf:60 G:8,8 Wf:5 G:8,13 Wf:5 G:warp:150 Wf:60 S | zone 150 845,748 | dp-ver55
+# the rival at the beach, Route 223 by Surf
+ver56 | dp-ver55 | To:12000 G:868,751 Wf:5 G:869,757 Wf:5 G:869,763 Wf:5 G:857,763 Wf:5 G:855,746 Wf:5 Pa To:12000 G:trig:0 Wf:100 S | zone 150 855,743 | dp-ver56
+ver57 | dp-ver56 | To:12000 G:857,739 Wf:5 F:surf Wf:20 To:12000 G:857,715 Wf:5 S | zone 468 857,715 | dp-ver57
+# Waterfall at the league's foot, then Victory Road: Rock Smash, Strength, Rock Climb, Surf, Waterfall
+ver58 | dp-ver57 | Pa To:12000 G:855,682 Wf:5 G:845,657 Wf:5 G:842,657 Wf:5 F:surf Wf:20 G:837,657 Wf:5 G:841,648 Wf:5 F:surf Wf:20 G:warp:172 Wf:5 F:waterfall Wf:20 G:846,599 Wf:5 S | zone 172 846,599 | dp-ver58
+ver59 | dp-ver58 | Pa To:30000 G:warp:244 Wf:60 G:31,62 Wf:5 G:33,61 Wf:5 G:33,48 Wf:5 G:36,48 Wf:5 F:climb:36,48:D Wf:30 G:25,54 Wf:5 G:25,56 Wf:5 G:13,56 Wf:5 G:13,44 Wf:5 To:12000 G:9,43 Wf:5 G:9,37 Wf:5 G:warp:245 Wf:60 S | zone 245 20,16 | dp-ver59
+ver60 | dp-ver59 | To:12000 F:smash:27 Wf:30 G:17,27 Wf:5 F:strength:16:D:1 Wf:20 F:push:15:L:1 Wf:10 F:push:17:D:3 Wf:10 Pa To:12000 G:5,31 Wf:30 F:push:19:D:1 Wf:10 G:4,34 Wf:5 F:smash:29 Wf:30 G:5,34 Wf:5 F:push:19:U:1 Wf:10 G:9,35 Wf:5 F:smash:14 Wf:30 Pa To:12000 G:22,37 Wf:30 F:strength:21:R:1 Wf:10 G:23,27 Wf:30 G:warp:244 Wf:60 S | zone 244 7,47 | dp-ver60
+ver61 | dp-ver60 | Pa To:12000 G:7,48 Wf:5 G:22,48 Wf:5 F:climb:22,48:D Wf:30 G:17,53 Wf:5 G:warp:246 Wf:60 S | zone 246 4,39 | dp-ver61
+ver62 | dp-ver61 | Pa To:12000 G:13,35 Wf:5 F:surf Wf:20 G:19,29 Wf:5 F:surf:19,29:U Wf:20 G:25,11 Wf:5 F:waterfall Wf:20 G:25,4 Wf:5 G:11,4 Wf:5 To:12000 G:10,4 Wf:30 F:surf:10,4:L Wf:20 G:4,4 Wf:5 G:4,16 Wf:5 G:warp:244 Wf:60 S | zone 244 41,24 | dp-ver62
+ver63 | dp-ver62 | Pa To:12000 G:29,24 Wf:5 G:29,37 Wf:5 G:38,37 Wf:5 F:climb:38,37:U Wf:30 G:38,17 Wf:5 G:35,5 Wf:5 G:warp:172 Wf:60 S | zone 172 853,582 | dp-ver63
+# the league: the rival at the door, the four rooms, the champion
+ver64 | dp-ver63 | Pa To:12000 G:846,574 Wf:5 F:surf Wf:20 F:waterfall Wf:20 G:846,563 Wf:5 G:warp:175 Wf:60 To:30000 G:trig:0 Wf:30 Pa To:12000 G:npc:0 Wf:30 Pa G:warp:176 Wf:60 S | zone 176 4,15 | dp-ver64
+ver65 | dp-ver64 | To:12000 G:trig:0 Wf:300 G:warp:177 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:178 Wf:60 S | zone 178 4,15 | dp-ver65
+ver66 | dp-ver65 | To:12000 G:trig:0 Wf:300 G:warp:179 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:180 Wf:60 S | zone 180 4,15 | dp-ver66
+ver67 | dp-ver66 | To:12000 G:trig:0 Wf:300 G:warp:181 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:182 Wf:60 S | zone 182 4,15 | dp-ver67
+ver68 | dp-ver67 | To:12000 G:trig:0 Wf:300 G:warp:183 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:184 Wf:60 S | zone 184 4,23 | dp-ver68
+# the champion, the Hall of Fame, the credits to their end, CONTINUE, and a walk out of the house
+ver69 | dp-ver68 | Pa To:12000 G:trig:0 Wf:300 To:60000 G:warp:185 To:100000 Wr To:30000 Mz:415 Wf:30 S | zone 415 4,6 | dp-ver69
+weather | dp-ver16 | X:warp:382:671:598 Wf:60 K0:300 X:warp:210:42:40 Wf:60 K0:300 X:warp:385:293:311 Wf:60 K0:300 X:warp:350:302:688 Wf:60 K0:300 X:warp:403:740:302 Wf:60 K0:300 X:warp:406:774:331 Wf:60 K0:300 X:warp:363:564:516 Wf:60 K0:300 X:warp:220:31:53 Wf:60 K0:300 X:warp:284:30:55 Wf:60 K0:300 X:warp:371:517:846 Wf:60 K0:300 X:warp:373:646:812 Wf:60 K0:300 X:warp:383:375:403 Wf:60 K0:300 X:warp:340:310:239 Wf:60 K0:300 X:warp:165:353:208 Wf:60 K0:300 X:warp:259:48:4 Wf:60 K0:300 Wf:30 | zone 259 48,4
+ver70 | dp-ver69 | G:warp:414 Wf:60 G:warp:411 Wf:60 S | zone 411 116,886 | dp-ver70
+# checks beside the story: the Center's heal and a purchase in the Mart
+heal | dp-tour | X:mon:396:5 X:money:5000 G:warp:420 Wf:60 G:8,6 KU:4 K0:10 Ka:5 Py Wf:60 G:warp:418 Wf:60 G:warp:419 Wf:60 G:3,7 KU:4 K0:10 Ka:5 K0:90 Ka:5 K0:90 Ka:5 K0:60 Ka:5 K0:60 KU:5 K0:30 Ka:5 K0:90 Ka:5 K0:120 Ka:5 K0:90 Kb:5 K0:90 Kb:5 K0:60 Kb:5 Wf:60 S | zone 419 3,7
+# the menu: party, summary, bag, card, Pokedex, the watch's button
+menu | dp-poketch | X:mon:396:5 X:item:17:5 Wf:30 Kx:4 K0:60 KD:4 K0:20 Ka:4 K0:150 Ka:4 K0:60 Ka:4 K0:200 KR:4 K0:100 Kb:4 K0:150 Kb:4 K0:200 KD:4 K0:20 Ka:4 K0:200 KR:4 K0:100 Ka:4 K0:60 Kb:4 K0:60 Kb:4 K0:200 KD:4 K0:20 Ka:4 K0:250 Kb:4 K0:250 KU:4 K0:20 KU:4 K0:20 KU:4 K0:20 Ka:4 K0:250 Ka:4 K0:200 Kb:4 K0:150 Kb:4 K0:250 Kb:4 K0:60 Wf:60 T:240,60 K0:120 T:240,130 K0:120 C | zone 3 174,770
+# a wild battle: a ball out of the bag, the catch, the new Pokedex page
+ball | dp-lake1 | X:item:1:3 X:item:17:5 G:warp:342 Wf:60 G:120,853 Wf:60 G:warp:411 Wf:60 G:warp:342 Wf:60 G:120,853 Wf:60 C:menu T:30,172 K0:90 T:190,40 K0:90 T:60,30 K0:90 T:100,172 K0:1500 Ka:4 K0:300 Ka:4 K0:200 Ka:4 K0:200 (Ka:4 K0:100)*10 Wf:60 S | zone 342 121,853
+# Fly from the party menu, to two towns: the town map, its pick, the take-off and the landing
+fly | dp-campaign | X:mon:396:20:1:19 X:badge:2 X:badge:5 Pa F:fly:418 Wf:60 F:fly:411 Wf:60 S | zone 411 116,886
+# leaving a slot machine (the Game Corner): the message window is cleared before the tilemap buffers go
+slots | dp-ver69 | Wf X:money:90000 X:item:444:1 X:warp:136:5:10 Wf:60 G:2,6 KU:4 K0:20 (Ka:4 K0:100)*12 (Kb:4 K0:80)*5 G:11,6 KR:4 K0:20 (Ka:4 K0:100)*3 K0:200 (Kx:4 K0:40 Kx:4 K0:40 Kx:4 K0:40 KD:4 K0:100 Ky:4 K0:60 Kb:4 K0:60 Ka:4 K0:240)*8 Ks:4 K0:300 KL:30 K0:100 Wf:60 S | zone 136 9,6
+# the Underground: the old man's lesson, some steps, up again (the link stream's variable-size command)
+underground | dp-explorer | Wf X:warp:65:305:533 Wf:60 KD:40 K0:60 Kx:4 K0:60 KD:4 K0:20 KD:4 K0:20 Ka:4 K0:200 KL:4 K0:150 (KD:4 K0:30)*5 Ka:4 K0:100 Ka:4 K0:600 (Ka:4 K0:120)*11 K0:900 (Ka:4 K0:120)*35 (Kb:4 K0:60)*4 KL:60 K0:40 KR:60 K0:40 Kx:4 K0:150 KU:4 K0:40 KU:4 K0:60 Ka:4 K0:200 Ka:4 K0:900 Wf:60 KD:30 K0:100 S | zone 80 5,3

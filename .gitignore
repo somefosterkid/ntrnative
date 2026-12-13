@@ -49,3 +49,7 @@ local.properties
 save.bin
 *.dsv
 saves/
+# the decomp's generated headers (third_party/pokediamond/plat/build, plat/hg/build: tools/dp_vendor.py)
+!/third_party/pokediamond/plat/build/
+!/third_party/pokediamond/plat/hg/build/
+!/third_party/pokediamond/plat/bw/build/

@@ -312,6 +312,7 @@ Start every leg with `Pa` (pulse key A through text; the default B cancels scrip
   | `X:mon` | yes (`:LEAD:MOVE`) | yes (`:LEAD`, no MOVE) | yes (`:LEAD:MOVE`) |
   | `X:heal` | yes | yes | yes |
   | `X:lv:SLOT:LEVEL` (a party member's level, stats and full HP) | no | yes | yes |
+  | `X:shoes` (the Running Shoes: B runs) | no | yes | yes |
   | `X:warp:ZONE:X:Z[:DIR]` | yes (grid zones) | yes (global tile) | yes (global tile) |
   | `R:script:ZONE:ID` | yes | no (refused) | no (refused) |
 

@@ -21,6 +21,7 @@ CACHE = os.environ.get('BW_CAPS') or os.path.expanduser('~/bw-cache/caps')
 KEYFILES = ['tools/play_script.py', 'port/subprojects/libntr/libraries/sim/src/sim_vcapture.cpp',
             'port/subprojects/libntr/libraries/sim/src/sim_g3_CommandProcessor.cpp',
             'port/subprojects/pokeplatinum-tags.patch', 'port/subprojects/pokeheartgold-tags.patch']
+DP_KEYFILES = ['port/subprojects/pokediamond-from-pokeplatinum-tags.patch', 'port/subprojects/pokediamond-zzport.patch']   # (its hand-made tag sites)
 SRC_TREES = ['src', 'include', 'port/src', 'port/game']
 
 
@@ -41,7 +42,7 @@ def key(play_path, src, game=None):
     h = hashlib.sha1()
     if game not in (None, 'platinum', 'heartgold', 'soulsilver'):   # a Gen 5 --play run is pinned since tools/play_pin.py: older captures of it are other frames
         h.update(json.dumps(play_pin.PIN, sort_keys=True).encode())
-    paths = [os.path.relpath(play_path, REPO)] + KEYFILES
+    paths = [os.path.relpath(play_path, REPO)] + KEYFILES + (DP_KEYFILES if game in ('diamond', 'pearl') else [])
     for p in paths:
         h.update(p.encode())
         if os.path.exists(os.path.join(REPO, p)):

@@ -1,0 +1,135 @@
+#include "overlay022/ov22_022589E0.h"
+
+#include <nitro.h>
+#include <string.h>
+
+#include "overlay022/ov22_02255094.h"
+#include "overlay022/ov22_022578F4.h"
+#include "overlay022/ov22_02257F50.h"
+#include "overlay022/ov22_022588F0.h"
+#include "overlay022/ov22_02259098.h"
+#include "overlay022/ov22_02259560.h"
+#include "overlay022/ov22_0225A428.h"
+#include "overlay022/struct_ov22_02255040.h"
+#include "overlay022/struct_ov22_02257964.h"
+#include "overlay022/struct_ov22_02257F50.h"
+#include "overlay022/struct_ov22_02258A48.h"
+#include "overlay022/struct_ov22_02259560.h"
+#include "overlay022/struct_ov22_0225A0E4.h"
+#include "overlay022/struct_ov22_0225A428.h"
+
+#include "heap.h"
+#include "math_util.h"
+#include "sound_playback.h"
+#include "sys_task_extensions.h"
+#include "sys_task_manager.h"
+#include "system.h"
+
+typedef struct {
+    UnkStruct_ov22_0225A0E4 *unk_00;
+    UnkStruct_ov22_02257964 *unk_04;
+    UnkStruct_ov22_02257F50 *unk_08;
+    UnkStruct_ov22_0225A428 *unk_0C;
+    UnkStruct_ov22_02259560 *unk_10;
+    int unk_14;
+    int unk_18;
+    s16 unk_1C;
+    s16 unk_1E;
+    u8 unk_20;
+    u8 unk_21;
+    int unk_24;
+    int unk_28;
+    BOOL unk_2C;
+    u32 unk_30;
+} UnkStruct_ov22_02258EE4;
+
+typedef struct {
+    UnkStruct_ov22_02257F50 *unk_00;
+    UnkStruct_ov22_02259560 *unk_04;
+    int unk_08;
+    int unk_0C;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    int unk_1C;
+    int unk_20;
+    int *unk_24;
+    u32 *unk_28;
+} UnkStruct_ov22_02258FC0;
+
+void ov22_02258A48(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258BB8(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258D4C(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258E88(UnkStruct_ov22_02258EE4 *param0, UnkStruct_ov22_02259560 *param1, int param2, int param3, int param4, int param5);
+void ov22_02258EE4(UnkStruct_ov22_02258EE4 *param0);
+void ov22_02259040(UnkStruct_ov22_02258EE4 *param0);
+void ov22_02258D7C(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258DAC(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258EF8(UnkStruct_ov22_02258A48 *param0, int *param1, int *param2, int *param3, int *param4);
+void ov22_02258F38(UnkStruct_ov22_02258A48 *param0, int *param1, int *param2, int *param3, int *param4);
+void ov22_02259074(UnkStruct_ov22_02258A48 *param0, int param1, int param2);
+void ov22_02258B78(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258B74(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258E5C(UnkStruct_ov22_02258A48 *param0);
+void ov22_02258F4C(UnkStruct_ov22_02258EE4 *param0, int param1, int param2, int param3, int param4, int param5);
+void ov22_02258FC0(SysTask *param0, void *param1);
+
+void ov22_022589E0(UnkStruct_ov22_02258A48 *param0, UnkStruct_ov22_02257964 *param1, UnkStruct_ov22_02257F50 *param2, UnkStruct_ov22_0225A0E4 *param3, UnkStruct_ov22_0225A428 *param4, BOOL param5)
+{
+    UnkStruct_ov22_02258EE4 *v0;
+
+    ov22_022588F0(param0);
+
+    param0->unk_00 = Heap_Alloc(HEAP_ID_13, sizeof(UnkStruct_ov22_02258EE4));
+    memset(param0->unk_00, 0, sizeof(UnkStruct_ov22_02258EE4));
+    v0 = param0->unk_00;
+
+    v0->unk_04 = param1;
+    v0->unk_08 = param2;
+    v0->unk_00 = param3;
+    v0->unk_0C = param4;
+    v0->unk_2C = param5;
+
+    param0->unk_04 = ov22_02258A48;
+    param0->unk_08 = ov22_02258BB8;
+    param0->unk_0C = ov22_02258D4C;
+    param0->unk_10 = ov22_02258A34;
+}
+
+void ov22_02258A34(UnkStruct_ov22_02258A48 *param0)
+{
+    Heap_Free(param0->unk_00);
+    ov22_022588F0(param0);
+}
+
+void ov22_02258A48(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258B74(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258B78(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258BB8(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258D4C(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258D7C(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258DAC(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258E5C(UnkStruct_ov22_02258A48 *param0);
+
+void ov22_02258E88(UnkStruct_ov22_02258EE4 *param0, UnkStruct_ov22_02259560 *param1, int param2, int param3, int param4, int param5);
+
+void ov22_02258EE4(UnkStruct_ov22_02258EE4 *param0);
+
+void ov22_02258EF8(UnkStruct_ov22_02258A48 *param0, int *param1, int *param2, int *param3, int *param4);
+
+void ov22_02258F38(UnkStruct_ov22_02258A48 *param0, int *param1, int *param2, int *param3, int *param4);
+
+void ov22_02258F4C(UnkStruct_ov22_02258EE4 *param0, int param1, int param2, int param3, int param4, int param5);
+
+void ov22_02258FC0(SysTask *param0, void *param1);
+
+void ov22_02259040(UnkStruct_ov22_02258EE4 *param0);
+
+void ov22_02259074(UnkStruct_ov22_02258A48 *param0, int param1, int param2);

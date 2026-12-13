@@ -21,7 +21,7 @@ from Black's ROM and White's from White's, and keeps the values in the overlay a
     python3 tools/port_assets.py list                          # the PC sources that include an asset (absolute paths)
     python3 tools/port_assets.py src IN OUT DEPFILE            # one rewritten source (the meson generator)
     python3 tools/port_assets.py incs OUTDIR STAMP             # placeholders: OUTDIR/asset (Black), OUTDIR/w_us/asset
-    python3 tools/port_assets.py rows OUT.c                    # the rows table for asset_load.c
+    python3 tools/port_assets.py rows OUT.c [dp]               # the rows table for asset_load.c (dp: Diamond's and Pearl's too)
     python3 tools/port_assets.py fnv [ROM_DIR]                 # port/asset_rows_fnv.tsv from the ROMs (default orig/)
 
     python3 tools/port_assets.py ptrs ROM_BUILD                # config/b_us/asset_ptrs.tsv from a ROM build's .inc files
@@ -88,16 +88,33 @@ def c_layout(decl, sym):
 
 # HeartGold's and SoulSilver's rows (one module, both games): tools/hg_assets.py writes them into the vendored tree
 HG_ROWS = {"hg": "IPKE", "ss": "IPGE"}
+# Diamond's and Pearl's (tools/dp_assets.py's; tools/pokedp_assets.py registers the tables): in the `rows` of a build with them
+DP_ROWS = {"d": "ADAE", "p": "APAE"}
+DP_PATCH = ROOT / "port/subprojects/pokediamond-zzport.patch"   # the rows we add to theirs
+
+
+def patched(tsv):
+    """The rows our own patch takes out of (-) and puts into (+) one of Diamond's and Pearl's lists."""
+    part = DP_PATCH.read_text().split("+++ b/" + tsv + "\n")[1].split("\ndiff ")[0]
+    return [l for l in part.splitlines() if l[0] in "-+" and "\t" in l]
 
 
 def rows(version):
     t = ROOT / "config" / version / "assets.tsv"
     if version in HG_ROWS:
         t = ROOT / "third_party/pokeheartgold/port" / f"assets_{version}.tsv"
+    if version in DP_ROWS:
+        t = ROOT / "third_party/pokediamond/port" / f"assets_{version}.tsv"
     if not t.exists():
         return []
     out = []
-    for line in t.read_text().splitlines()[1:]:
+    lines = t.read_text().splitlines()[1:]
+    for line in patched(f"port/assets_{version}.tsv") if version in DP_ROWS else []:
+        if line[0] == "-":
+            lines.remove(line[1:])
+        else:
+            lines.append(line[1:])
+    for line in lines:
         if line.strip():
             name, mod, start, end, kind = line.split("\t")
             out.append((name, mod, int(start, 16), int(end, 16), kind))
@@ -544,7 +561,7 @@ def write_incs(outdir, stamp):
 
 # ---------------------------------------------------------------- the rows
 FNV_FILE = ROOT / "port/asset_rows_fnv.tsv"
-ROM_NAME = {"hg": "baserom_hg_us.nds", "ss": "baserom_ss_us.nds"}   # (the rest: baserom_<version>.nds)
+ROM_NAME = {"hg": "baserom_hg_us.nds", "ss": "baserom_ss_us.nds", "d": "baserom_d_us.nds", "p": "baserom_p_us.nds"}   # (the rest: baserom_<version>.nds)
 
 
 def rows_sig(rs):
@@ -603,7 +620,7 @@ def write_fnv(rom_dir):
     """port/asset_rows_fnv.tsv: every version with rows whose ROM is in rom_dir (the others keep their line)."""
     old = read_fnv()
     lines = ["# tools/port_assets.py fnv: each version's rows (version, game code, the rows' signature, FNV-1a 64 of their ROM bytes)"]
-    for version, code in list(VERSIONS.items()) + list(HG_ROWS.items()):
+    for version, code in list(VERSIONS.items()) + list(HG_ROWS.items()) + list(DP_ROWS.items()):
         rs = rows(version)
         if not rs:
             if version in old:   # (a line is never dropped silently: the config is generated and ignored, so a fresh checkout lacks it)
@@ -625,13 +642,13 @@ def write_fnv(rom_dir):
     FNV_FILE.write_text("\n".join(lines) + "\n")
 
 
-def write_rows(out):
+def write_rows(out, dp=False):
     fnv = read_fnv()
     lines = ["// tools/port_assets.py rows: each version's assets.tsv rows, which port/src/asset_load.c reads the ROM by",
              "// (module: -1 the ARM9 static module, N overlay N, -2 another module, which the loader refuses)",
              '#include "asset_rows.h"', ""]
     games = []
-    for version, code in list(VERSIONS.items()) + list(HG_ROWS.items()):
+    for version, code in list(VERSIONS.items()) + list(HG_ROWS.items()) + (list(DP_ROWS.items()) if dp else []):
         rs = rows(version)
         if not rs:
             continue
@@ -665,8 +682,8 @@ def main():
         write_incs(*a[1:])
     elif a[:1] == ["ptrs"] and len(a) == 2:
         write_ptrs(a[1])
-    elif a[:1] == ["rows"] and len(a) == 2:
-        write_rows(a[1])
+    elif a[:1] == ["rows"] and (len(a) == 2 or a[2:] == ["dp"]):
+        write_rows(a[1], dp=len(a) == 3)
     elif a[:1] == ["fnv"] and len(a) <= 2:
         write_fnv(a[1] if len(a) == 2 else ROOT / "orig")
     else:

@@ -303,6 +303,15 @@ def test_write_leg_after_a_named_leg():
     assert p.read_text().splitlines()[-1].startswith("m |")
 
 
+def test_twin_dp_pe():
+    assert [A.twin_name(x) for x in ("dp-start", "NEWGAME", "-", "pe-x")] == ["pe-start", "NEWGAME", "-", "pe-x"]
+    d = Path("/r")
+    assert A.seg_paths(d, "dp_segA.txt", True) == (d / "tools/routes/dp_segA.txt", d / "tools/routes/pe_segA.txt")
+    assert A.TWINS == {"hg": "ss", "dp": "pe"}
+    r = subprocess.run([sys.executable, os.path.join(HERE, "route.py"), "pe", "add", HG_SPEC, "--both"], capture_output=True, text=True)
+    assert r.returncode == 2 and "--both is for" in r.stderr, (r.stdout, r.stderr)
+
+
 def test_twin_name_and_seg_paths():
     assert [A.twin_name(x) for x in ("hg-segD-seam", "NEWGAME", "-", "hg-x")] == ["ss-segD-seam", "NEWGAME", "-", "ss-x"]
     d = Path("/r")

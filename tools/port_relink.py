@@ -12,6 +12,7 @@ the overlay markers are checked from `nm -m` (Mach-O sections: __DATA,__ovldata 
 """
 import argparse
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -36,11 +37,61 @@ ap.add_argument("inputs", nargs="+")
 a = ap.parse_args()
 keep = a.keep.split(",")
 tmp = a.output + ".tmp.o"
+MACHO_SYM = re.compile(r"^(?:[0-9a-f]+ )?\(([^)]*)\) (.*?)\bexternal (?:\[[^]]*\] )*(\S+)$")
+
+
+def macho_aliases(nm, inputs):
+    """ld64 -alias pairs (the name that has the definition, the other one) for the ELF link names in the inputs. An asm label
+    (`__asm__("name")`: Diamond's and Pearl's tree and tools) is the object's symbol as written, with no leading underscore,
+    while the C name gets one: on ELF one symbol, on Mach-O two. A label's call then went to a name nothing defines (a stub
+    that traps), and a label's weak copy (tools/pokedp_statics.py) was a memory of its own beside the C name's definition. Each
+    pair becomes one symbol, the strong definition winning as on ELF. A label for a name the inputs do not define (the
+    host's) fails: ld64's alias of a name the -r link leaves undefined binds the wrong address."""
+    defs, weak, refs = set(), set(), set()
+    for line in subprocess.run(split(nm) + ["-m"] + inputs, capture_output=True, text=True, check=True).stdout.splitlines():
+        m = MACHO_SYM.match(line.strip())
+        if not m or m[2].endswith("non-"):
+            continue
+        if m[1] == "undefined":
+            refs.add(m[3])
+        else:
+            defs.add(m[3])
+            if "weak" in m[2]:
+                weak.add(m[3])
+    pairs, bad = [], []
+    for n in sorted(x for x in defs | refs if not x.startswith("_")):
+        c = "_" + n
+        if n in defs and c in defs:
+            if n in weak:
+                pairs.append((c, n))
+            elif c in weak:
+                pairs.append((n, c))
+            else:
+                bad.append(n + " (the label and the C name both define it)")
+        elif n in defs:
+            if c in refs:
+                pairs.append((n, c))
+        elif c in defs:
+            pairs.append((c, n))
+        else:
+            bad.append(n + " (a label for a name the module does not define)")
+    if bad:
+        sys.exit("port_relink.py: ELF link names Mach-O cannot join: " + ", ".join(bad[:8]))
+    return pairs
+
+
 if a.macho:
     cmd = split(a.cc) + ["-r", "-nostdlib", "-o", a.output] + ["-Wl,-exported_symbol,_" + k for k in keep] + [
         "-Wl,-all_load"] + a.inputs
+    pairs = macho_aliases(a.nm, a.inputs)
+    if pairs:
+        with open(tmp + ".alias", "w") as f:
+            f.write("".join(f"{s} {t}\n" for s, t in pairs))
+        cmd += ["-Wl,-alias_list," + tmp + ".alias"]
     if subprocess.call(cmd) != 0:
         sys.exit("port_relink.py: the relocatable link failed")
+    if pairs:
+        os.unlink(tmp + ".alias")
 cmd = split(a.cc) + ["-r", "-nostdlib", "-o", tmp, "-Wl,--whole-archive"] + a.inputs + ["-Wl,--no-whole-archive"]
 extra = ["--remove-section=.llvm_addrsig"]   # a PE image takes it as a section with a virtual address of 0x200000000 and the Windows loader refuses the exe
 if a.tag:
@@ -58,6 +109,31 @@ if not a.macho and subprocess.call(cmd) != 0:
     sys.exit("port_relink.py: the relocatable link failed")
 if a.tag:
     os.unlink(tmp + ".ld")
+    # PE: a weak definition (tools/pokedp_statics.py: one memory of several pieces) is a weak external X and its own copy,
+    # `.weak.X.default.<a name of its object>`. The -r link binds X only when some object defines it strongly; else X stays
+    # undefined, and the exe's link makes it address 0. So a second -r link gives each such X one of its copies, for all.
+    out = subprocess.run(split(a.nm) + [tmp], capture_output=True, text=True, check=True).stdout.splitlines()
+    copy, strong = {}, set()
+    for l in out:
+        m = re.fullmatch(r"[0-9a-f]+ ([A-Za-z]) (.+)", l.strip())
+        if m:
+            w = re.fullmatch(r"\.weak\.(.+)\.default\..+", m[2])
+            if w:
+                copy.setdefault(w[1], m[2])
+            elif m[1] not in "wWvV":
+                strong.add(m[2])
+    weak = {x: c for x, c in copy.items() if x not in strong}
+    if weak:
+        with open(tmp + ".ld", "w") as f:
+            f.write("".join(f'"{x}" = "{c}";{chr(10)}' for x, c in sorted(weak.items())) + "SECTIONS { } INSERT AFTER .text;" + chr(10))
+        if subprocess.call(split(a.cc) + ["-r", "-nostdlib", "-o", tmp + "2", tmp, "-Wl,-T," + tmp + ".ld"]) != 0:
+            sys.exit("port_relink.py: the weak names' link failed")
+        os.replace(tmp + "2", tmp)
+        os.unlink(tmp + ".ld")
+        left = {l.split()[-1] for l in subprocess.run(split(a.nm) + [tmp], capture_output=True, text=True, check=True).stdout.splitlines()
+                if l.split()[0] in "UwWvV"} & set(weak)
+        if left:
+            sys.exit("port_relink.py: weak names without a definition: " + " ".join(sorted(left)[:8]))
 if a.tag:
     # PE: the compiler reaches every extern datum through a COMDAT pointer section `.rdata$.refptr.X` (symbol `.refptr.X`), and the
     # linker keeps one section of each name: Black 2's pointer to ITS X would be dropped for Black's (or White 2's), and its code

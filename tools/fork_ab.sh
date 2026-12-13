@@ -8,7 +8,8 @@ GAME=${GAME:-pt}
 LEGS=${LEGS:-out barry}
 for arm in ${ARMS:-full fork snap}; do
   W=/tmp/forkab-$$-$arm; rm -rf $W; mkdir -p $W
-  unset BWPORT_FORK_AT ROUTE_SNAPSHOT
+  unset BWPORT_FORK_AT
+  export ROUTE_SNAPSHOT=0   # (on by default in route.py)
   [ $arm = fork ] && export BWPORT_FORK_AT=${FORK_AT:-6290}
   [ $arm = snap ] && export ROUTE_SNAPSHOT=1
   t0=$(date +%s.%N)

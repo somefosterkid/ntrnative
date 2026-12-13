@@ -1,0 +1,7 @@
+# game: pearl
+# from: pe-room1
+# reaches: the bag from the Start menu (third entry): the next pocket, B out
+# end: f2700
+# unmeasured: the frame numbers are Platinum's (this game has not booted in the port yet); the first boot run re-measures them and this line goes
+keys start*f10@f1000 start*f10@f1300 a*f10@f1600
+keys x*f4@f1800 down*f4@f1850 down*f4@f1890 a*f4@f1930 right*f4@f2150 b*f4@f2350 b*f4@f2450

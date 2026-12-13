@@ -4,6 +4,7 @@ a game's test-battle hooks, many cases per battle, crash-and-continue, one resul
 
     python3 tools/battle_sweep.py run --adapter hg --game heartgold --what moves --ids all -j 6 --out DIR
     python3 tools/battle_sweep.py run --adapter hg --what species-foe --ids 1-40,151 --out DIR
+    python3 tools/battle_sweep.py run --adapter dp --game pearl --what moves --ids all -j 6 --out DIR     # Diamond / Pearl (tools/battle_sweep_dp.py)
     python3 tools/battle_sweep.py submit --adapter hg --shards bd:3,bd:3,laptop:1 --what moves --out DIR --commit REF
     python3 tools/battle_sweep.py summary --out DIR
     python3 tools/battle_sweep.py merge --out DIR --merge DIR1 DIR2 ...   # the shards' out dirs (run --shard I/N) -> one table + summary
@@ -529,6 +530,7 @@ def cmd_run(a, ad):
 
 
 def run_core(a, ad):
+    a.out = os.path.abspath(a.out)   # the run dirs hold symlinks: a relative --out made them dangle
     os.makedirs(a.out, exist_ok=True)
     top = ad.MAX_MOVE if a.what == 'moves' else ad.MAX_SPECIES
     if a.pairs:
@@ -823,7 +825,7 @@ def main():
     ap.add_argument('--merge', nargs='+', metavar='DIR', help='merge: the shards\' --out dirs')
     ap.add_argument('--limit', type=int, default=0, help='only the first N cases of the list (before --shard): a small test subset')
     ap.add_argument('--adapter', default='hg', help='tools/battle_sweep_<name>.py')
-    ap.add_argument('--game', default='heartgold', help='the adapter\'s game (hg: heartgold | soulsilver)')
+    ap.add_argument('--game', default='heartgold', help='the adapter\'s game (hg: heartgold | soulsilver; dp: diamond | pearl)')
     ap.add_argument('--what', choices=KINDS, default='moves')
     ap.add_argument('--ids', default='all', help='all | 1-40,151 (move or species numbers)')
     ap.add_argument('--out', required=True)

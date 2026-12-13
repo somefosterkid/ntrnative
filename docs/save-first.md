@@ -14,6 +14,7 @@ function, the same file and format, the game's own two slots, footers and checks
   free, and runs the menu's save without its windows:
   - Platinum: `FieldSystem_Save` (what the start menu's save script's TrySaveGame calls: the map objects and the player's
     place, then `SaveData_Save`), from the field's frame hook (port/game/save_gen4.c, called by PortRoute4_Frame).
+  - Diamond / Pearl: the same text as Platinum's with the D/P names (`Field_SaveGame`; port/game/route_gen4_dp.h).
   - HeartGold / SoulSilver: `Field_SaveGameNormal` (what the start menu's touch save app calls), the same hook.
   - Black / White: an event of the port's (port/extern/src/system/game_event.c) doing what the field menu's report does after
     Yes: the times-saved record, `func_02012dac` (the game data's save start), `func_02012dd0` each frame until written.

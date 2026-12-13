@@ -165,6 +165,22 @@ static const LC_Game sGames[] = {
     {"IPGE", "Pokemon SoulSilver", "SoulSilver", "Pokemon SoulSilver", {"f8dc38ea20c17541a43b58c5e6d18c1732c7e582", NULL},
      "Pokemon - SoulSilver Version (USA)", 0x21a10, 0x40000, 0xf628, 0xf700, 16, 0x5a6fae, 0xeceef4, 0xaab6d8, 0},
 #endif
+    // Diamond and Pearl when the decomp's C is in the build (port/meson.build's `dp`, off by default; one module, dp.o, two rows).
+    // Their save is Gen 4's, the copies 0x40000 apart: the general block from 0 to 0xc100 and the boxes' block from there to
+    // 0x1e2e0 (size 0x121e0), a 20-byte footer ending each, the same footer as Platinum's (counter, block counter, size at +8,
+    // magic 0x20060623 at +12, the block's number at +16). Where the numbers come from: the decomp's src/save.c (the copy
+    // offset 0x40000: GetChunkOffsetFromCurrentSaveSlot; the footer: struct SaveChunkFooter, include/save.h, 20 bytes at
+    // spec->size - 20; the slots: sub_02023160 adds 20 to each slot's sizes) and its table UNK_020EE700 (src/save_arrays.c: 36
+    // chunks, the last one, PCStorage, in slot 1). The chunk sizes are the ROM's own: each size function of that table read
+    // from the arm9 of both ROMs (a size function is "mov r0, #n; lsl" or "ldr r0, =n"), each rounded up as
+    // SaveArray_sizeof does (+4 - n % 4): slot 0 0xc0ec, slot 1 0x121cc, 20 added to each. Diamond's and Pearl's tables agree.
+    // The two games' saves cannot be told apart by their footers (as HeartGold's and SoulSilver's)
+#ifdef BWPORT_DP
+    {"ADAE", "Pokemon Diamond", "Diamond", "Pokemon Diamond", {"a46233d8b79a69ea87aa295a0efad5237d02841e", NULL},
+     "Pokemon - Diamond Version (USA) (Rev 5)", 0x1e2e0, 0x40000, 0xc100, 0xc100, 20, 0x5b86d6, 0x0e1630, 0x9db8f2, 1},
+    {"APAE", "Pokemon Pearl", "Pearl", "Pokemon Pearl", {"99083bf15ec7c6b81b4ba241ee10abd9e80999ac", NULL},
+     "Pokemon - Pearl Version (USA) (Rev 5)", 0x1e2e0, 0x40000, 0xc100, 0xc100, 20, 0xe58fb4, 0xfbeef3, 0xffc2da, 0},
+#endif
 };
 #define GAME_COUNT ((int)(sizeof(sGames) / sizeof(sGames[0])))
 
@@ -210,7 +226,7 @@ void LC_Edition(const LC_Game *g, char *out, size_t n) {
     }
 }
 
-// "Black, White and Platinum": the games with a dump to check against (sha1 set), by their short names
+// "Black, White and Platinum" (BWPORT_DP: also Diamond and Pearl): the games with a dump to check against (sha1 set), by their short names
 void LC_PlayableNames(char *out, size_t n) {
     int i, left = 0, k = 0;
 
@@ -825,6 +841,48 @@ fail:
     return 0;
 }
 
+// The first .nds was imported once, whichever game was asked for: with two dropped in, the other one couldn't start
+int LC_ImportDropped(char *err, size_t n) {
+    DIR *d = opendir(sRoot);
+    struct dirent *e;
+    int count = 0;
+
+    err[0] = 0;
+    while (d != NULL && (e = readdir(d)) != NULL) {
+        size_t len = strlen(e->d_name);
+        char path[LC_PATH * 2], why[600];
+        const LC_Game *g;
+        long long chip;
+        FILE *f;
+
+        if (len <= 4 || (strcmp(e->d_name + len - 4, ".nds") != 0 && strcmp(e->d_name + len - 4, ".NDS") != 0)) {
+            continue;
+        }
+        snprintf(path, sizeof(path), "%s/%s", sRoot, e->d_name);
+        if ((f = fopen(path, "rb")) == NULL) {
+            continue;
+        }
+        fseek(f, 0, SEEK_END);
+        g = CheckHeader(f, ftell(f), &chip, why, sizeof(why));
+        fclose(f);
+        if (g != NULL && (LC_HasRom(g) || LC_HasFiles(g))) {
+            continue;
+        }
+        if (g == NULL || LC_ImportRom(path, NULL, why, sizeof(why)) != 0) {
+            fprintf(stderr, "bwport: launcher: %s not added: %s\n", path, why);
+            continue;
+        }
+        count++;
+        if (why[0] != 0) {
+            snprintf(err, n, "%s", why);
+        }
+    }
+    if (d != NULL) {
+        closedir(d);
+    }
+    return count;
+}
+
 int LC_RemoveRom(const LC_Game *g, char *err, size_t n) {
     char dir[LC_PATH * 2], work[LC_PATH * 2], rom[LC_PATH * 3], path[LC_PATH * 3];
     int r;
@@ -878,24 +936,48 @@ static int FooterOk(const LC_Game *g, const u8 *d, size_t copy) {
 // before it (+18). HeartGold's (pokeheartgold's SaveChunkFooter, 16 bytes): the save counter, the block's size (+4), the
 // magic (+8), the block's number (u16, +12) and the CRC-16 (+14). The CRC is not read: like Black's, the game itself falls
 // back to the other copy when it fails
-static int Gen4BlockOk(const LC_Game *g, const u8 *d, size_t end, unsigned size, unsigned id) {
+//
+// Diamond's and Pearl's blocks (a 20-byte footer, as Platinum's) are also tested by their CRC-16 (CCITT, start 0xffff, over the
+// block before its footer; stored at +18): a save the port wrote with its earlier, wrong polynomial is a new game to the game
+// itself, so it is refused here with a note of its own
+static int IsDP(const LC_Game *g) {
+    return g->code[0] == 'A' && (g->code[1] == 'D' || g->code[1] == 'P') && g->saveFooter == 20;
+}
+
+static unsigned Crc16Ccitt(const u8 *p, size_t n) {
+    unsigned c = 0xffff, i;
+    while (n-- > 0) {
+        c ^= (unsigned)*p++ << 8;
+        for (i = 0; i < 8; i++) {
+            c = (c & 0x8000 ? c << 1 ^ 0x1021 : c << 1) & 0xffff;
+        }
+    }
+    return c;
+}
+
+static int Gen4BlockOk(const LC_Game *g, const u8 *d, size_t end, unsigned size, unsigned id, int crc) {
     const u8 *f = d + end - g->saveFooter;
     if (g->saveFooter == 16) {
         return Get32(f + 4) == size && Get32(f + 8) == 0x20060623 && (f[12] | f[13] << 8) == id;
     }
-    return Get32(f + 8) == size && Get32(f + 12) == 0x20060623 && f[16] == id;
+    return Get32(f + 8) == size && Get32(f + 12) == 0x20060623 && f[16] == id
+        && (!crc || !IsDP(g) || Crc16Ccitt(f - (size - 20), size - 20) == (unsigned)(f[18] | f[19] << 8));
 }
 
 // g's save, by its footers. Black, White and the sequels: one footer ends each copy (FooterOk). Gen 4: the general block's
 // and the boxes' footers, each in either copy (a save writes a block to the copy it was not last in, so the two blocks can
 // be newest in different copies)
-static int SaveOk(const LC_Game *g, const u8 *d) {
+static int SaveOkC(const LC_Game *g, const u8 *d, int crc) {
     unsigned boxes = g->saveEnd - g->saveBoxes;
     if (g->saveBlock0 == 0) {
         return FooterOk(g, d, 0) || FooterOk(g, d, g->saveCopy);
     }
-    return (Gen4BlockOk(g, d, g->saveBlock0, g->saveBlock0, 0) || Gen4BlockOk(g, d, g->saveCopy + g->saveBlock0, g->saveBlock0, 0))
-        && (Gen4BlockOk(g, d, g->saveEnd, boxes, 1) || Gen4BlockOk(g, d, g->saveCopy + g->saveEnd, boxes, 1));
+    return (Gen4BlockOk(g, d, g->saveBlock0, g->saveBlock0, 0, crc) || Gen4BlockOk(g, d, g->saveCopy + g->saveBlock0, g->saveBlock0, 0, crc))
+        && (Gen4BlockOk(g, d, g->saveEnd, boxes, 1, crc) || Gen4BlockOk(g, d, g->saveCopy + g->saveEnd, boxes, 1, crc));
+}
+
+static int SaveOk(const LC_Game *g, const u8 *d) {
+    return SaveOkC(g, d, 1);
 }
 
 // Gen 5's saves also name their game: the player's version (PlayerInfo.version, include/save/player_info.h; VERSION_WHITE 20,
@@ -959,6 +1041,11 @@ int LC_CheckSave(const LC_Game *g, const u8 *d, size_t size, char *err, size_t n
             Say(err, n, "This is a %s save, not a %s save.", o[i].title, g->title);
             return -3;
         }
+    }
+    if (IsDP(g) && SaveOkC(g, d, 0)) {
+        Say(err, n, "This %s save has a wrong checksum (an earlier build of this port wrote it): the game would start a new game, "
+            "so it is not imported.", g->title);
+        return -4;
     }
     Say(err, n, "This file is the right size but holds no %s save.", g->title);
     return -2;
@@ -1935,6 +2022,8 @@ int LC_TestScript(const char *script) {
         } else if (strcmp(step, "importrom") == 0) {
             r = LC_ImportRom(arg, &g, err, sizeof(err));
             g = g != NULL ? g : &sGames[0];
+        } else if (strcmp(step, "importdropped") == 0) {
+            fprintf(stderr, "lctest: importdropped: %d\n", LC_ImportDropped(err, sizeof(err)));
         } else if (strcmp(step, "removerom") == 0) {
             r = LC_RemoveRom(g, err, sizeof(err));
         } else if (strcmp(step, "exportsave") == 0) {

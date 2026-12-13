@@ -84,13 +84,18 @@ def asm_value(item):
         return None
 
 
-def asm_objects(text):
-    """Each label's data: {name, span (chars), items [(size, value or None, (start, end) of a number)], ok}."""
-    out, cur, pos = [], None, 0
+def asm_objects(text, anon=False):
+    """Each label's data: {name, span (chars), items [(size, value or None, (start, end) of a number)], ok}.
+    anon: data lines that follow no label (after a directive, an .ifdef) are an object too, named '@' + its line number."""
+    out, cur, pos, nline = [], None, 0, 0
     for line in text.splitlines(True):
+        nline += 1
         code = line.split(';', 1)[0].split('//', 1)[0]
         m = LABEL.match(code.strip())
         w = code.split()
+        if anon and cur is None and not m and w and w[0] in DATA:
+            cur = {'name': '@%d' % nline, 'span': [pos, pos], 'items': [], 'ok': True}
+            out.append(cur)
         if m:
             cur = {'name': m[1], 'span': [pos + len(line), pos + len(line)], 'items': [], 'ok': True}
             out.append(cur)

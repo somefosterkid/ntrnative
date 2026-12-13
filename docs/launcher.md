@@ -688,6 +688,8 @@ folder. The logic is C (port/src/launcher_cover.c); only the GET is per platform
 
 ### Platinum, HeartGold and SoulSilver in the launcher (2026-11-16, Linux and Windows)
 
+- **Diamond and Pearl (dpr1, 2026-12-13)**: port/meson.options' `dp` is on too, on Linux, Windows and Android; macOS and iOS
+  since dp-mac (2026-12-13); docs/dp.md.
 - **Built in by default.** port/meson.options' `platinum` and `hgss` are on (`-Dplatinum=false`, `-Dhgss=false` leave a
   module out). As first built (11-16) Platinum's module read its ROM for the overlay layout and HeartGold and SoulSilver were
   not in the win64 build; since then both build with no ROM on Linux, Windows and Android (docs/port-build.md "A build with no
@@ -716,6 +718,13 @@ folder. The logic is C (port/src/launcher_cover.c); only the GET is per platform
   port/tests/run_launcher_hgss_save_test.sh [saves...] (synthetic saves; real ones imported, imported again, the backup
   restored). Gen 4 saves hold no date, so LC_SaveFileInfo has none for them; the desktop's and iOS's import dialogs now take
   a good save without one ("a HeartGold save") instead of refusing it with an empty message.
+- **Diamond and Pearl** (`-Ddp=true`, rows under BWPORT_DP; Diamond blue, Pearl pink). One save layout (saveBlock0 0xc100, saveEnd
+  0x1e2e0, 20-byte footers, copies 0x40000 apart); the launcher also tests each block's CRC-16 (CCITT, start 0xffff, over the block
+  before its footer, at footer +18), because the game itself drops a block with a wrong one and starts a new game: a save the port
+  wrote with its earlier polynomial (the `*-oldcrc` library saves) is refused with "wrong checksum (an earlier build of this port
+  wrote it)" (LC_CheckSave -4). Raw 512 KB saves and DeSmuME .dsv are read as for the other games. Tests:
+  port/tests/run_launcher_dp_save_test.sh [saves...]; tools/launcher_switch_test.py diamond pearl --exe build/port/linux-dp/bwport
+  starts both from imported ROMs alone (empty root).
 - **Extracted?** LC_ExtractRom writes `.bwport-extracted` last; LC_HasFilesIn (LC_HasFiles, main_start.c's flat layout) wants
   header.bin and that mark, or a/0/0/0 (a Gen 5 extraction older than the mark). Platinum's file system has no a/ tree, so
   before the mark every Play extracted it again.
@@ -800,7 +809,8 @@ patch makes sim_config.ini's and imgui.ini's paths absolute (taken at start), so
 **Import.** Pick a file. The core reads the header: an unsupported game code is refused, naming the title and code.
 It copies the file into the game's folder while hashing, as ios_import.m does today. A wrong sha1 is refused and the
 copy deleted. Then it extracts with the existing progress screen. A failed import leaves nothing behind.
-`BWPORT_ROM`, and a .nds in R on the desktop, import by themselves (the test tools rely on that). `BWPORT_DIR` keeps
+`BWPORT_ROM`, else every .nds in R, imports by itself at a start whose game isn't there (the test tools rely on that); Android's
+library adds every .nds in R at its start too, and deletes the dropped file once its game's folder has the copy. `BWPORT_DIR` keeps
 today's meaning exactly: one game, a flat folder, no launcher, no migration. port_run.py, mac_run.sh and the lockstep
 runs are unchanged.
 

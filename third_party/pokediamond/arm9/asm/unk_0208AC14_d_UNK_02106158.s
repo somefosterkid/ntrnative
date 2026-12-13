@@ -1,0 +1,10 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+
+
+	.section .data
+
+	.global sUpVector
+sUpVector: ; 0x02106168
+	.byte 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00
+

@@ -20,7 +20,7 @@ again (--redo runs the maps again).
 Row verdicts: ok (a script ran and the field was free again), no-script (A / the step began nothing: the person moved, the sign
 faces the other way, the variable did not fire), absent (the person is not on the map: its flag), collected (a hidden item that is
 gone), no-spot (no free tile next to it), unset (a person with no script), battle (a battle reached its first move menu), timeout
-(the script still ran at the budget), crash, hang (no frame for 30 s), heap, stub, wall-timeout (the run ended with no exit line,
+(the script still ran at the budget, and again at four times the budget), crash, hang (no frame for 30 s), heap, stub, wall-timeout (the run ended with no exit line,
 e.g. at the frame cap maxn * budget + 6000; there is no wall watchdog, a slow run is never killed: tools/sweep_wall.py),
 warp-timeout. `ran` lists the script ids the event began (the first is the event's own; later ones are scripts it started).
 Out dir: sweep.tsv, crash_groups.tsv (by top function and kind, with the script ids), summary.txt, maps/<id>/ (int_N.txt, bt_E.txt,
@@ -179,8 +179,13 @@ class Rows:
         return n, done, fin
 
 
-def run_segment(G, a, mid, tile, slot, start):
+LONG = 4   # a timed-out event / a landing scene longer than --budget is played once more with LONG times the budget: what is
+#            still a `timeout` then does not end; a first visit's scene or a double battle's opening only takes long
+
+
+def run_segment(G, a, mid, tile, slot, start, budget=None):
     """one exe run from event START of MID. Returns (parsed int log, verdict line, log text, wall s)"""
+    budget = budget or a.budget
     d = os.path.join(a.out, 'maps', str(mid))
     os.makedirs(d, exist_ok=True)
     run_dir = os.path.join(a.out, 'run', f'w{slot}')
@@ -189,7 +194,7 @@ def run_segment(G, a, mid, tile, slot, start):
     t = G.tag
     env = dict(os.environ, BWPORT_BUILD=a.build, PYTHONDONTWRITEBYTECODE='1', BWPORT_KEYS=a.reload, **G.extra_env)
     env.update({f'BWPORT_{t}_WARP': f'{mid}:{tile[0]}:{tile[1]}', f'BWPORT_{t}_WARP_LOG': os.path.join(d, 'warp.txt'),
-                f'BWPORT_{t}_INT': f'{start}:{a.budget}:{a.maxn}', f'BWPORT_{t}_INT_LOG': int_log})
+                f'BWPORT_{t}_INT': f'{start}:{budget}:{a.maxn}', f'BWPORT_{t}_INT_LOG': int_log})
     if a.no_force:
         env[f'BWPORT_{t}_INT_NOFORCE'] = '1'
     if a.no_show:
@@ -197,7 +202,7 @@ def run_segment(G, a, mid, tile, slot, start):
     if a.heapcheck is not None:
         env['BWPORT_HEAPCHECK'] = a.heapcheck
     cmd = ['python3', os.path.join(G.repo, 'tools/port_run.py'), '--game', G.name, '--no-build', '--save', a.save,
-           '--dir', run_dir, '--out', out_dir, '-t', sweep_wall.NO_WALL_CAP, '--frames', str(a.maxn * a.budget + sweep_wall.END_SLACK),
+           '--dir', run_dir, '--out', out_dir, '-t', sweep_wall.NO_WALL_CAP, '--frames', str(a.maxn * budget + sweep_wall.END_SLACK),
            '--shots', '0', '--hang', '30', '--hang-stop',
            '--skip', str(a.skip)]
     t0 = time.time()
@@ -220,13 +225,19 @@ def run_map(G, a, mid, name, tile, slot, rows):
     n, done, fin = rows.map_state(mid)
     d = os.path.join(a.out, 'maps', str(mid))
     segs = 0
+    long_ev = -1      # the event being played again with the long budget
+    map_budget = a.budget
     while True:
         # the first event not done
         start = next((i for i in range(0, n) if i not in done), None) if n is not None else 0
         if start is None:
             return
-        log_i, line, log, wall = run_segment(G, a, mid, tile, slot, start)
+        log_i, line, log, wall = run_segment(G, a, mid, tile, slot, start, a.budget * LONG if start == long_ev else map_budget)
         segs += 1
+        why = log_i['exit'][1] if log_i['exit'] else ''
+        if why == 'stuck-before-warp' and not log_i['ends'] and map_budget == a.budget:
+            map_budget = a.budget * LONG   # the landing's scene comes back in every run of this map
+            continue
         ev = log_i['events']
         if n is None and log_i['n'] is not None:
             n = log_i['n']
@@ -251,9 +262,13 @@ def run_map(G, a, mid, name, tile, slot, rows):
             crash_verdict = 'stub'
             top = line.split()[1]
             text = line
-        progressed = False
+        progressed = again = False
         for i, (fr, verdict, scripts, mp) in sorted(log_i['ends'].items()):
             if i in done or i not in ev:
+                continue
+            if verdict == 'timeout' and i != long_ev and map_budget == a.budget:
+                long_ev = i
+                again = True
                 continue
             k, sub, x, z, script = ev[i][:5]
             v = 'battle' if verdict.startswith('battle') else verdict
@@ -264,6 +279,8 @@ def run_map(G, a, mid, name, tile, slot, rows):
             rows.add([mid, name, i, kind_name(k, sub), x, z, script, v, ','.join(ran), fr, '', '', f'{wall:.0f}', f'{scripts} {mp} {note}'.strip()])
             done.add(i)
             progressed = True
+        if again:   # (a timeout ends the run: nothing comes after it)
+            continue
         # the event the run died in: the last begun with no end
         open_ev = [i for i in log_i['begun'] if i not in done]
         if open_ev:
@@ -389,7 +406,10 @@ def summarize(a, game, maps=None):
 
 
 def main(game=None):
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 epilog='verdicts: ok = the event ran and the player was free at its end; exit = the end line is missing, i.e. the '
+                                        'player was not free at END (not a fault by itself); no-field = the run never reached the free field '
+                                        '(a resume runs these again); crash/heap/hang = faults. Resuming: rows already in --out are kept.')
     if game is None:
         ap.add_argument('--game', default='platinum', choices=['platinum', 'heartgold'])
     ap.add_argument('--maps', default='all', help='all | ids and ranges: 60-70,33')
@@ -431,6 +451,10 @@ def main(game=None):
         again = {int(r[0]) for r in rows.rows if r[7] in want or (int(r[2]) == -1 and r[7] in want)}
         todo = [m for m in todo if m in again]
         rows.drop_maps(set(todo))
+    # resume: a map whose only row is the harness's (no-field: the exe or display was not there) is run again, not counted
+    harness = {int(r[0]) for r in rows.rows if int(r[2]) == -1 and r[7] in ('no-field', 'tool-error')}
+    if harness and not a.redo_verdicts:
+        rows.drop_maps(harness & set(todo))
     todo = [m for m in todo if not rows.map_state(m)[2]]
     slots = queue.Queue()
     for i in range(a.j):

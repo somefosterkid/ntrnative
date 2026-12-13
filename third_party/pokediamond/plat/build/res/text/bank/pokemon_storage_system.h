@@ -1,0 +1,6 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_POKEMON_STORAGE_SYSTEM_H
+
+#define PokemonStorageSystem_Text_Jump 24
+
+#endif // MSGENC_RES_TEXT_BANK_POKEMON_STORAGE_SYSTEM_H

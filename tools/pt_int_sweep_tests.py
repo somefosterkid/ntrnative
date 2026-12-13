@@ -50,6 +50,51 @@ class Tests(unittest.TestCase):
             self.assertEqual(int_sweep.ran_of(r, 1), ['3002'])
             self.assertEqual(int_sweep.parse_int_log(os.path.join(t, 'none.txt'))['n'], None)
 
+    def run_map(self, play):
+        """int_sweep.run_map over PLAY(start, budget) -> the int log's text; returns (the calls, {event: verdict})"""
+        calls = []
+
+        def seg(G, a, mid, tile, slot, start, budget=None):
+            calls.append((start, budget))
+            p = os.path.join(a.out, 'int.txt')
+            open(p, 'w').write(play(start, budget))
+            return int_sweep.parse_int_log(p), 'exit 0 at frame 9', '', 1.0
+
+        old, int_sweep.run_segment = int_sweep.run_segment, seg
+        try:
+            with tempfile.TemporaryDirectory() as t:
+                rows = int_sweep.Rows(os.path.join(t, 'sweep.tsv'))
+                a = argparse.Namespace(out=t, budget=1500, maxn=40)
+                int_sweep.run_map(None, a, 7, 'MAP_Z', (1, 1), 0, rows)
+                return calls, {int(r[2]): r[7] for r in rows.rows}
+        finally:
+            int_sweep.run_segment = old
+
+    HEAD3 = 'count 2 2 0 0\nev 0 0 0 5 5 1 0 0 0\nev 1 0 0 6 6 2 1 0 0\n'
+
+    def test_timeout_is_played_again_with_a_long_budget(self):
+        def play(start, budget):
+            if start == 0:   # a long scene: over within the long budget
+                return self.HEAD3 + ('begin 0 10\nend 0 1600 timeout scripts=1 map=7\nexit 1600 timeout\n' if budget == 1500 else
+                                     'begin 0 10\nend 0 4000 battle scripts=1 map=-1\nexit 4000 battle\n')
+            return self.HEAD3 + f'begin 1 10\nend 1 {budget} timeout scripts=1 map=7\nexit {budget} timeout\n'   # never ends
+        calls, got = self.run_map(play)
+        self.assertEqual(calls, [(0, 1500), (0, 6000), (1, 1500), (1, 6000)])
+        self.assertEqual((got[0], got[1]), ('battle', 'timeout'))
+
+    def test_a_landing_scene_gives_the_map_the_long_budget(self):
+        def play(start, budget):
+            if budget == 1500:
+                return self.HEAD3 + 'exit 3250 stuck-before-warp\n'
+            return self.HEAD3 + 'begin 0 10\nend 0 5000 ok scripts=1 map=7\nbegin 1 5001\nend 1 5400 ok scripts=1 map=7\nexit 5400 done\n'
+        calls, got = self.run_map(play)
+        self.assertEqual(calls, [(0, 1500), (0, 6000)])
+        self.assertEqual((got[0], got[1]), ('ok', 'ok'))
+
+    def test_a_map_that_stays_stuck_ends(self):
+        calls, got = self.run_map(lambda start, budget: self.HEAD3 + 'exit 3250 stuck-before-warp\n')
+        self.assertEqual((got[0], got[1]), ('no-progress', 'no-progress'))
+
     def test_kind_names(self):
         self.assertEqual(int_sweep.kind_name(0, 4), 'npc')
         self.assertEqual(int_sweep.kind_name(1, 2), 'hidden')

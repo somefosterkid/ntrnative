@@ -878,7 +878,7 @@ void ImportSave(const Game &g, const std::string &path) {
             Note("Import Save", err);
             return;
         }
-        // a good save without a date: Platinum's, HeartGold's and SoulSilver's (Gen 4 saves hold none)
+        // a good save without a date: Platinum's, HeartGold's, SoulSilver's, Diamond's and Pearl's (Gen 4 saves hold none)
         what = r == LC_SAVE_NEW ? "an empty save (a new game)" : "a " + g.title + " save";
     }
     const LC_Game *lc = g.lc;

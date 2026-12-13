@@ -1,6 +1,6 @@
 // The heap checker (BWPORT_HEAPCHECK=1, docs/nnsys-port.md "Heap checker"; hc1, 2026-11-15). Off unless the env var is set: each
 // wrapper in port/extern/lib/nnsys/src/fnd/expheap.c tests one int. On, it walks NitroSystem's expanded heaps (every game's
-// heaps are these: Heap_Alloc of Platinum and HGSS, GFL's of Black/White) and stops the exe on the first damaged one, naming the
+// heaps are these: Heap_Alloc of Platinum, HGSS, Diamond and Pearl, GFL's of Black/White) and stops the exe on the first damaged one, naming the
 // block before the damage and what allocated it. Why: a block written past its end (a DS-literal size, a work with 8-byte
 // pointers in a 4-byte-pointer size) cuts the heap's free list or a neighbour's header silently; the game then runs out of heap or
 // crashes frames or minutes later (hg38: the rival battle's "out of memory" was two such allocs). Found by walking the lists at

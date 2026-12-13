@@ -1,0 +1,694 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+
+
+	.section .rodata
+
+	.global sUnkGXObjOffsets1
+sUnkGXObjOffsets1: ; 0x020F9D28
+	.byte 0x60, 0x68, 0x50, 0x58
+
+	.global UNK_020F9D2C
+UNK_020F9D2C: ; 0x020F9D2C
+	.byte 0x04, 0x07, 0x0D, 0x0A
+
+	.global sCharsAltBgColor
+sCharsAltBgColor: ; 0x020F9D30
+	.byte 0x03, 0x06, 0x0C, 0x09, 0x09, 0x00, 0x00, 0x00
+
+	.global sHomeRowCursorAnimIDs
+sHomeRowCursorAnimIDs: ; 0x020F9D38
+	.byte 0x28, 0x28, 0x28, 0x28, 0x29, 0x29, 0x29, 0x00
+
+	.global sUnkGXObjOffsets0
+sUnkGXObjOffsets0: ; 0x020F9D40
+	.word 0x00000070
+	.word 0x0000004C
+	.word 0x00000048
+
+	.global UNK_020F9D4C
+UNK_020F9D4C: ; 0x020F9D4C
+	.byte 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global UNK_020F9D5C
+UNK_020F9D5C: ; 0x020F9D5C
+	.byte 0, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0, 0x00, 0x00, 0x00
+
+	.global sHomeRowCursorXCoords
+sHomeRowCursorXCoords: ; 0x020F9D6C
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0x0000
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+	.short 0
+
+	.global UNK_020F9DAA
+UNK_020F9DAA: ; 0x020F9DAA
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0
+
+	.global UNK_020F9DC4
+UNK_020F9DC4: ; 0x020F9DC4
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0
+
+	.global UNK_020F9DDE
+UNK_020F9DDE: ; 0x020F9DDE
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0x0000
+
+	.global UNK_020F9DFC
+UNK_020F9DFC: ; 0x020F9DFC
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global UNK_020F9E18
+UNK_020F9E18: ; 0x020F9E18
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9E34
+UNK_020F9E34: ; 0x020F9E34
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9E50
+UNK_020F9E50: ; 0x020F9E50
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9E6C
+UNK_020F9E6C: ; 0x020F9E6C
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9E88
+UNK_020F9E88: ; 0x020F9E88
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9EA4
+UNK_020F9EA4: ; 0x020F9EA4
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9EC0
+UNK_020F9EC0: ; 0x020F9EC0
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global UNK_020F9EDC
+UNK_020F9EDC: ; 0x020F9EDC
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9EF8
+UNK_020F9EF8: ; 0x020F9EF8
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9F14
+UNK_020F9F14: ; 0x020F9F14
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9F30
+UNK_020F9F30: ; 0x020F9F30
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9F4C
+UNK_020F9F4C: ; 0x020F9F4C
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9F68
+UNK_020F9F68: ; 0x020F9F68
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9F84
+UNK_020F9F84: ; 0x020F9F84
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9FA0
+UNK_020F9FA0: ; 0x020F9FA0
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global UNK_020F9FBC
+UNK_020F9FBC: ; 0x020F9FBC
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9FD8
+UNK_020F9FD8: ; 0x020F9FD8
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020F9FF4
+UNK_020F9FF4: ; 0x020F9FF4
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020FA010
+UNK_020FA010: ; 0x020FA010
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020FA02C
+UNK_020FA02C: ; 0x020FA02C
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020FA048
+UNK_020FA048: ; 0x020FA048
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0
+
+	.global UNK_020FA064
+UNK_020FA064: ; 0x020FA064
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0, 0x00
+	.byte 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00
+	.byte 0, 0x00, 0, 0x00, 0, 0x00, 0, 0x00, 0, 0, 0x00, 0x00
+
+	.global sPromptTextIndices
+sPromptTextIndices: ; 0x020FA0A0
+	.short 0x0000, 0x0000, 0, 0x0000, 0, 0x0000, 0, 0x0000
+	.short 0, 0x0000, 0, 0x0000, 0, 0x0000, 0, 0x0000
+
+	.global UNK_020FA0C0
+UNK_020FA0C0: ; 0x020FA0C0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0
+
+	.global UNK_020FA0E4
+UNK_020FA0E4: ; 0x020FA0E4
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0
+
+	.global UNK_020FA108
+UNK_020FA108: ; 0x020FA108
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0
+
+	.global UNK_020FA12C
+UNK_020FA12C: ; 0x020FA12C
+	.byte 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global sDpadMovementCoordDeltas
+sDpadMovementCoordDeltas: ; 0x020FA154
+	.word 0x00000000, 0x00000000
+	.word 0x00000000, 0
+	.word 0x00000000, 0
+	.word 0, 0x00000000
+	.word 0, 0x00000000
+
+	.global sHandakutenTable
+sHandakutenTable: ; 0x020FA17C
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+
+	.global sDakutenTable
+sDakutenTable: ; 0x020FA1A4
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+	.short 0, 0
+
+	.global UNK_020FA1D4
+UNK_020FA1D4: ; 0x020FA1D4
+	.word 0
+
+	.global UNK_020FA1D8
+UNK_020FA1D8: ; 0x020FA1D8
+	.word 0x00000044
+
+	.global UNK_020FA1DC
+UNK_020FA1DC: ; 0x020FA1DC
+	.word 0, 0 
+	.word 0, 0
+	.word 0, 0 
+	.word 0, 0
+	.word 0, 0 
+	.word 0x00000000, 0
+	.word 0, 0 
+	.word 0, 0
+	.word 0, 0
+
+	.global UNK_020FA224
+UNK_020FA224: ; 0x020FA224
+	.word 0, 0, 0, 0
+	.word 0, 0, 0, 0
+	.word 0, 0, 0, 0
+	.word 0, 0, 0, 0x00000000
+
+	.global sTouchHitboxes
+sTouchHitboxes: ; 0x020FA264
+	.byte 0x19, 0x3C
+	.short 0x0000
+	.byte 0x00, 0x00
+
+	.byte 0x39, 0x3C
+	.short 0x0000
+	.byte 0x02, 0x00
+
+	.byte 0x59, 0x3C
+	.short 0x0000
+	.byte 0x04, 0x00
+
+	.byte 0x00, 0xC0
+	.short 0x0000
+	.byte 0x04, 0x00
+
+	.byte 0x9D, 0x3C
+	.short 0x0001
+	.byte 0x08, 0x00
+
+	.byte 0xC5, 0x3C
+	.short 0x0001
+	.byte 0x0B, 0x00
+
+	.byte 0x1C, 0x58
+	.short 0x0002
+	.byte 0x00, 0x01
+
+	.byte 0x2C, 0x58
+	.short 0x0002
+	.byte 0x01, 0x01
+
+	.byte 0x3C, 0x58
+	.short 0x0002
+	.byte 0x02, 0x01
+
+	.byte 0x4C, 0x58
+	.short 0x0002
+	.byte 0x03, 0x01
+
+	.byte 0x5C, 0x58
+	.short 0x0002
+	.byte 0x04, 0x01
+
+	.byte 0x6C, 0x58
+	.short 0x0002
+	.byte 0x05, 0x01
+
+	.byte 0x7C, 0x58
+	.short 0x0002
+	.byte 0x06, 0x01
+
+	.byte 0x8C, 0x58
+	.short 0x0002
+	.byte 0x07, 0x01
+
+	.byte 0x9C, 0x58
+	.short 0x0002
+	.byte 0x08, 0x01
+
+	.byte 0xAC, 0x58
+	.short 0x0002
+	.byte 0x09, 0x01
+
+	.byte 0xBC, 0x58
+	.short 0x0002
+	.byte 0x0A, 0x01
+
+	.byte 0xCC, 0x58
+	.short 0x0002
+	.byte 0x0B, 0x01
+
+	.byte 0xDC, 0x58
+	.short 0x0002
+	.byte 0x0C, 0x01
+
+	.byte 0x1C, 0x6B
+	.short 0x0002
+	.byte 0x00, 0x02
+
+	.byte 0x2C, 0x6B
+	.short 0x0002
+	.byte 0x01, 0x02
+
+	.byte 0x3C, 0x6B
+	.short 0x0002
+	.byte 0x02, 0x02
+
+	.byte 0x4C, 0x6B
+	.short 0x0002
+	.byte 0x03, 0x02
+
+	.byte 0x5C, 0x6B
+	.short 0x0002
+	.byte 0x04, 0x02
+
+	.byte 0x6C, 0x6B
+	.short 0x0002
+	.byte 0x05, 0x02
+
+	.byte 0x7C, 0x6B
+	.short 0x0002
+	.byte 0x06, 0x02
+
+	.byte 0x8C, 0x6B
+	.short 0x0002
+	.byte 0x07, 0x02
+
+	.byte 0x9C, 0x6B
+	.short 0x0002
+	.byte 0x08, 0x02
+
+	.byte 0xAC, 0x6B
+	.short 0x0002
+	.byte 0x09, 0x02
+
+	.byte 0xBC, 0x6B
+	.short 0x0002
+	.byte 0x0A, 0x02
+
+	.byte 0xCC, 0x6B
+	.short 0x0002
+	.byte 0x0B, 0x02
+
+	.byte 0xDC, 0x6B
+	.short 0x0002
+	.byte 0x0C, 0x02
+
+	.byte 0x1C, 0x7E
+	.short 0x0002
+	.byte 0x00, 0x03
+
+	.byte 0x2C, 0x7E
+	.short 0x0002
+	.byte 0x01, 0x03
+
+	.byte 0x3C, 0x7E
+	.short 0x0002
+	.byte 0x02, 0x03
+
+	.byte 0x4C, 0x7E
+	.short 0x0002
+	.byte 0x03, 0x03
+
+	.byte 0x5C, 0x7E
+	.short 0x0002
+	.byte 0x04, 0x03
+
+	.byte 0x6C, 0x7E
+	.short 0x0002
+	.byte 0x05, 0x03
+
+	.byte 0x7C, 0x7E
+	.short 0x0002
+	.byte 0x06, 0x03
+
+	.byte 0x8C, 0x7E
+	.short 0x0002
+	.byte 0x07, 0x03
+
+	.byte 0x9C, 0x7E
+	.short 0x0002
+	.byte 0x08, 0x03
+
+	.byte 0xAC, 0x7E
+	.short 0x0002
+	.byte 0x09, 0x03
+
+	.byte 0xBC, 0x7E
+	.short 0x0002
+	.byte 0x0A, 0x03
+
+	.byte 0xCC, 0x7E
+	.short 0x0002
+	.byte 0x0B, 0x03
+
+	.byte 0xDC, 0x7E
+	.short 0x0002
+	.byte 0x0C, 0x03
+
+	.byte 0x1C, 0x91
+	.short 0x0002
+	.byte 0x00, 0x04
+
+	.byte 0x2C, 0x91
+	.short 0x0002
+	.byte 0x01, 0x04
+
+	.byte 0x3C, 0x91
+	.short 0x0002
+	.byte 0x02, 0x04
+
+	.byte 0x4C, 0x91
+	.short 0x0002
+	.byte 0x03, 0x04
+
+	.byte 0x5C, 0x91
+	.short 0x0002
+	.byte 0x04, 0x04
+
+	.byte 0x6C, 0x91
+	.short 0x0002
+	.byte 0x05, 0x04
+
+	.byte 0x7C, 0x91
+	.short 0x0002
+	.byte 0x06, 0x04
+
+	.byte 0x8C, 0x91
+	.short 0x0002
+	.byte 0x07, 0x04
+
+	.byte 0x9C, 0x91
+	.short 0x0002
+	.byte 0x08, 0x04
+
+	.byte 0xAC, 0x91
+	.short 0x0002
+	.byte 0x09, 0x04
+
+	.byte 0xBC, 0x91
+	.short 0x0002
+	.byte 0x0A, 0x04
+
+	.byte 0xCC, 0x91
+	.short 0x0002
+	.byte 0x0B, 0x04
+
+	.byte 0xDC, 0x91
+	.short 0x0002
+	.byte 0x0C, 0x04
+
+	.byte 0x1C, 0xA4
+	.short 0x0002
+	.byte 0x00, 0x05
+
+	.byte 0x2C, 0xA4
+	.short 0x0002
+	.byte 0x01, 0x05
+
+	.byte 0x3C, 0xA4
+	.short 0x0002
+	.byte 0x02, 0x05
+
+	.byte 0x4C, 0xA4
+	.short 0x0002
+	.byte 0x03, 0x05
+
+	.byte 0x5C, 0xA4
+	.short 0x0002
+	.byte 0x04, 0x05
+
+	.byte 0x6C, 0xA4
+	.short 0x0002
+	.byte 0x05, 0x05
+
+	.byte 0x7C, 0xA4
+	.short 0x0002
+	.byte 0x06, 0x05
+
+	.byte 0x8C, 0xA4
+	.short 0x0002
+	.byte 0x07, 0x05
+
+	.byte 0x9C, 0xA4
+	.short 0x0002
+	.byte 0x08, 0x05
+
+	.byte 0xAC, 0xA4
+	.short 0x0002
+	.byte 0x09, 0x05
+
+	.byte 0xBC, 0xA4
+	.short 0x0002
+	.byte 0x0A, 0x05
+
+	.byte 0xCC, 0xA4
+	.short 0x0002
+	.byte 0x0B, 0x05
+
+	.byte 0xDC, 0xA4
+	.short 0x0002
+	.byte 0x0C, 0x05
+
+	.global sJPCharConversionTable
+sJPCharConversionTable: ; 0x020FA40E
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+	.short 0, 0, 0
+
+	.global gNamingScreenAppTemplate
+	.balign 4, 0
+gNamingScreenAppTemplate: ; 0x020FA5FC
+	.word NamingScreen_Init, NamingScreen_Main, NamingScreen_Exit, 0xFFFFFFFF
+
+	.section .data
+
+	.global sHomeRowLayouts
+sHomeRowLayouts: ; 0x02106058
+	.word UNK_020F9DAA
+	.word UNK_020F9DAA
+	.word UNK_020F9DAA
+	.word UNK_020F9DAA
+	.word UNK_020F9DC4
+
+	.global sCharCodes
+sCharCodes: ; 0x0210606C
+	.word UNK_020F9E6C, UNK_020F9E88, UNK_020F9EA4, UNK_020F9E18, UNK_020F9E50
+	.word UNK_020F9EDC, UNK_020F9EF8, UNK_020FA048, UNK_020F9F4C, UNK_020FA010
+	.word UNK_020F9F84, UNK_020F9FBC, UNK_020F9FD8, UNK_020F9FF4, UNK_020FA02C
+	.word UNK_020F9F68, UNK_020F9DDE, UNK_020F9F30, UNK_020F9F14, UNK_020F9E34
+	.word UNK_020FA0C0, UNK_020FA0E4, UNK_020FA108, UNK_020FA108, UNK_020FA108
+
+	.section .bss
+
+	.global UNK_021C5C54
+UNK_021C5C54: ; 0x021C5C54
+	.space 0x4
+

@@ -19,6 +19,15 @@ One line per leg:
   STOP     anything else (another zone, other story changes, crash, hang, stuck, a repeat that ends elsewhere, a save name
            that exists): nothing is written; the report says the leg, the verdict line, how the story changes differ, the map
            dump (read it like any new leg's) and the line a writer starts from. Exit 1.
+route.py port pt dp [--plan] [--from LEG]: Platinum's legs on Diamond (tools/route_dpcarry.py reads both ROMs: every leg is carry / check /
+refuse with its reasons; --plan prints the list in story order and runs no game). Refused legs are skipped (the legs behind them follow
+by the chain rule), the rest are replayed STRICT: the end must be Platinum's zone and tile, else STOP (no learning, no story compare,
+frame totals never compared).
+
+route.py port pt dp --emit [DIR]: no game: writes tools/routes/dp/dp.txt and pe.txt, Platinum's legs as D/P's lines (saves dp-X / pe-X)
+with `# CHECK: reason`, `# REFUSED: reason` (the line itself commented out), `# BEHIND:`, `# VERSION:` (a script asks Diamond or
+Pearl) and `# MAP:` (the zone's people or triggers sit elsewhere in D/P) lines before them.
+
 A repeat that differs only in the end frame or the save bytes (the pokestar legs do in b2 too) is accepted with a comment line.
 """
 import argparse
@@ -30,9 +39,9 @@ from pathlib import Path
 import route as R
 
 ROUTES = R.ROOT / "tools/routes"
-NAME = {"b": "Black", "w": "White", "b2": "Black 2", "w2": "White 2"}
-ALIAS = {"b": ("b", "black"), "w": ("w", "white"), "b2": ("b2",), "w2": ("w2",)}   # the save-name prefixes of each game
-PAIRS = {("b", "w"), ("w", "b"), ("b2", "w2"), ("w2", "b2")}
+NAME = {"b": "Black", "w": "White", "b2": "Black 2", "w2": "White 2", "dp": "Diamond", "pe": "Pearl", "pt": "Platinum"}
+ALIAS = {"b": ("b", "black"), "w": ("w", "white"), "b2": ("b2",), "w2": ("w2",), "dp": ("dp", "diamond"), "pe": ("pe", "pearl"), "pt": ("pt", "platinum")}   # the save-name prefixes of each game
+PAIRS = {("b", "w"), ("w", "b"), ("b2", "w2"), ("w2", "b2"), ("dp", "pe"), ("pe", "dp"), ("pt", "dp")}
 CHANGE = re.compile(r"^\s+(flag|work) (0x[0-9a-f]+) = (\d+) \(was ", re.M)
 
 
@@ -65,6 +74,25 @@ def line_of(leg):
     while len(f) > 4 and f[-1] in ("", "-"):
         f.pop()
     return " | ".join(f)
+
+
+def emit_lines(legs, rows, src, dst):
+    """Platinum's legs as a D/P routes file (static, no game): every leg of `legs` as DST's line with the saves mapped, a `# CHECK: reason`
+    line before it when the verdict is check, a `# VERSION: spot` line where a script asks Diamond or Pearl, and a refused leg as comments
+    (`# REFUSED: reason`, then its line commented out). Lines of a leg behind a refused one say `# BEHIND: leg`."""
+    out = ["# %s's legs from %s's (route.py port %s %s --emit): carry = copy and replay; CHECK = a replay decides; REFUSED = a writer redoes it" % (NAME[dst], NAME[src], src, dst),
+           "# Copy the legs a writer has accepted into tools/routes/%s.txt (route.py reads it from here with BWPORT_ROUTES_DIR=tools/routes/%s)." % (dst, dst)]
+    for leg, r in zip(legs, rows):
+        have = {leg["start"]: map_save(leg["start"], src, dst) if leg["start"] != "NEWGAME" else "NEWGAME"}
+        d = dst_leg(leg, src, dst, have)
+        line = line_of(d)
+        out.append("")
+        out += [f"# CHECK: {w}" for w in r["why"]] if r["verdict"] == "check" else []
+        out += [f"# REFUSED: {w}" for w in r["why"]] if r["verdict"] == "refuse" else []
+        out += [f"# {w}" for w in r.get("version", [])]
+        out += [f"# BEHIND: {r['behind']} (a refused leg made its start save)"] if r["behind"] else []
+        out.append(("# " if r["verdict"] == "refuse" else "") + line)
+    return out
 
 
 def same_zone(a, b):
@@ -129,6 +157,9 @@ def port_one(a, args, leg, d):
     verdict, where, out = R.run_leg(a.dst, z, args, {}, st)
     st["verdict"] = verdict
     vline = f"{verdict} {where}"
+    if verdict == "off-route" and (a.src, a.dst) == ("pt", "dp"):
+        # Platinum -> D/P: the end must be Platinum's, zone and tile (the story differs: no learning, no run of the SRC leg)
+        return False, stop(a, leg, d, f"ends at {st['pos']} ({a.src}: {leg['end']})", vline, dump=mapdir)
     if verdict == "off-route":
         got = st["pos"]
         if not same_zone(got, leg["end"]):
@@ -184,7 +215,9 @@ def main(argv):
     ap = argparse.ArgumentParser(prog="route.py port", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src", choices=sorted(R.GAMES))
     ap.add_argument("dst", choices=sorted(R.GAMES))
-    ap.add_argument("--from", dest="first", required=True, metavar="LEG")
+    ap.add_argument("--from", dest="first", metavar="LEG")
+    ap.add_argument("--plan", action="store_true", help="pt -> dp: the verdict of every leg (carry / check / refuse and why), read from the two ROMs; no game")
+    ap.add_argument("--emit", nargs="?", const="", metavar="DIR", help="pt -> dp: write the D/P routes file and its Pearl twin (default tools/routes/dp/dp.txt, pe.txt; # CHECK / # REFUSED / # VERSION comments); no game")
     ap.add_argument("--to", metavar="LEG")
     ap.add_argument("--start", metavar="SAVE")
     ap.add_argument("--dry", action="store_true")
@@ -195,6 +228,27 @@ def main(argv):
     args = R.arg_parser().parse_args([a.dst] + rest)
     legs = R.read_legs(a.src)
     names = [l["name"] for l in legs]
+    verdicts = {}
+    if (a.src, a.dst) == ("pt", "dp"):
+        import route_dpcarry as C
+        rows = C.classify(legs, C.RomMaps("pt", R.ROOT), C.RomMaps("dp", R.ROOT), {l["name"] for l in R.read_legs("dp")})
+        verdicts = {r["name"]: r for r in rows}
+        if a.plan:
+            print("\n".join(C.plan_lines(rows)))
+            return 0
+        if a.emit is not None:
+            outdir = Path(a.emit) if a.emit else ROUTES / "dp"
+            outdir.mkdir(parents=True, exist_ok=True)
+            for g in ("dp", "pe"):   # Pearl: the same legs (the version spots are the only difference the scripts hold), its own saves
+                (outdir / f"{g}.txt").write_text("\n".join(emit_lines(legs, rows, a.src, g)) + "\n")
+            print(f"wrote {outdir}/dp.txt and pe.txt: " + C.plan_lines(rows)[-1])
+            return 0
+    elif a.emit is not None:
+        sys.exit("route port: --emit is for pt -> dp")
+    elif a.plan:
+        sys.exit("route port: --plan is for pt -> dp")
+    if not a.first:
+        sys.exit("route port: --from LEG is required")
     for n in (a.first, a.to):
         if n and n not in names:
             sys.exit(f"route port: no leg {n} in {a.src}.txt")
@@ -212,6 +266,10 @@ def main(argv):
             if leg["save"] != "-":
                 have[leg["save"]] = mine[leg["name"]]["save"]
             print(f"{a.dst} {leg['name']}: already in {a.dst}.txt", flush=True)
+            continue
+        v = verdicts.get(leg["name"])
+        if v and v["verdict"] == "refuse":
+            print(f"{a.dst} {leg['name']}: refused: {'; '.join(v['why'])}", flush=True)
             continue
         d = dst_leg(leg, a.src, a.dst, have)
         if d is None:

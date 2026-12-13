@@ -1,0 +1,6 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_UNK_0695_H
+
+#define pl_msg_00000695_00011 11
+
+#endif // MSGENC_RES_TEXT_BANK_UNK_0695_H

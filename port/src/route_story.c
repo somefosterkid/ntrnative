@@ -54,7 +54,7 @@ static int EnvOn(const char *name) {
 }
 
 static void Names(const char *game, const PortStoryName **t, int *n) {
-    if (game[0] == 'P' || game[0] == 'p') {   // Gen 4: "PT" (Platinum), "HG" / "SS" (HeartGold, SoulSilver: one table)
+    if (game[0] == 'P' || game[0] == 'p' || game[0] == 'D') {   // Gen 4: "PT" (Platinum; "DP" and "PE", Diamond and Pearl, use its numbers), "HG" / "SS" (HeartGold, SoulSilver: one table)
         *t = gPortStoryNamesPT;
         *n = gPortStoryNamesPTCount;
     } else if (game[0] == 'H' || game[0] == 'h' || game[0] == 'S' || game[0] == 's') {

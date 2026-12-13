@@ -1,0 +1,2 @@
+// port/include_dp/cstdlib: the C++ header name a Platinum file includes from C (pokeplatinum-cstdlib.patch)
+#include <stdlib.h>

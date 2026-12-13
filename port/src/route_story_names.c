@@ -6221,3 +6221,8 @@ const PortStoryName gPortStoryNamesHG[] = {
     {0, ""},
 };
 const int gPortStoryNamesHGCount = 2560;
+
+const PortStoryName gPortStoryNamesDP[] = {
+    {0, ""},
+};
+const int gPortStoryNamesDPCount = 0;

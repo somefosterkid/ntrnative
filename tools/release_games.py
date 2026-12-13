@@ -13,10 +13,14 @@ import zipfile
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def game_hashes(src=None):
-    """{name: sha1} of the table's rows (the first SHA-1 of each row, with the shortName before it)"""
+DP_CODES = ('ADAE', 'APAE')   # Diamond, Pearl: rows under BWPORT_DP (port/meson.options `dp`, on by default; --no-dp: a -Ddp=false build)
+
+
+def game_hashes(src=None, dp=True):
+    """{name: sha1} of the table's rows (the first SHA-1 of each row, with the shortName before it); Diamond's and Pearl's only with dp"""
     text = open(src or os.path.join(REPO, 'port/src/launcher_core.c')).read()
-    return {m.group(1): m.group(2) for m in re.finditer(r'\{"[A-Z0-9]{4}", "[^"]*", "([^"]*)", "[^"]*", \{"([0-9a-f]{40})", NULL\}', text)}
+    return {m.group(2): m.group(3) for m in re.finditer(r'\{"([A-Z0-9]{4})", "[^"]*", "([^"]*)", "[^"]*", \{"([0-9a-f]{40})", NULL\}', text)
+            if dp or m.group(1) not in DP_CODES}
 
 
 def members(path):
@@ -50,11 +54,15 @@ def check(path, hashes):
 
 
 def main(argv):
+    # Diamond and Pearl are in the games a package must hold; --no-dp (or RELEASE_GAMES_NO_DP=1, which release_check.sh passes on) is
+    # for a package built with -Ddp=false
+    dp = not ('--no-dp' in argv or os.environ.get('RELEASE_GAMES_NO_DP'))
+    argv = [a for a in argv if a not in ('--dp', '--no-dp')]
     if len(argv) < 2:
-        print('usage: tools/release_games.py PACKAGE...')
+        print('usage: tools/release_games.py [--no-dp] PACKAGE...')
         return 2
-    hashes = game_hashes()
-    if len(hashes) < 7:
+    hashes = game_hashes(dp=dp)
+    if len(hashes) < (9 if dp else 7):
         print(f'release_games: the launcher table gave {len(hashes)} games: {", ".join(hashes)}')
         return 2
     bad = [b for p in argv[1:] for b in check(p, hashes)]

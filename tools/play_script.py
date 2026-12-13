@@ -17,7 +17,8 @@ import re
 import sys
 
 GAMES = {'black': 'Pokemon Black', 'white': 'Pokemon White', 'b2': 'Pokemon Black 2', 'w2': 'Pokemon White 2',
-         'platinum': 'Pokemon Platinum', 'heartgold': 'Pokemon HeartGold', 'soulsilver': 'Pokemon SoulSilver'}
+         'platinum': 'Pokemon Platinum', 'heartgold': 'Pokemon HeartGold', 'soulsilver': 'Pokemon SoulSilver',
+         'diamond': 'Pokemon Diamond', 'pearl': 'Pokemon Pearl'}
 
 
 def walk(start, step, moves, hold='f6'):

@@ -1,0 +1,12 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_COMMON_STRINGS_H
+
+#define CommonStrings_Text_SavingDontTurnOffThePower 15
+#define CommonStrings_Text_PlayerSavedTheGame 16
+#define CommonStrings_Text_SaveError 18
+#define CommonStrings_Text_CantDoThatRightNow 36
+#define CommonStrings_Text_NotEvenANibble 54
+#define CommonStrings_Text_ThePokemonGotAway 55
+#define CommonStrings_Text_ReeledItInTooQuickly 56
+
+#endif // MSGENC_RES_TEXT_BANK_COMMON_STRINGS_H

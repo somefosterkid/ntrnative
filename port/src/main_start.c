@@ -404,15 +404,11 @@ static BOOL LauncherStart(void) {
         return TRUE;
     }
 #else
-    if (!LC_HasRom(g) && !LC_HasFiles(g)) {    // the desktop's drop-in: BWPORT_ROM, else a .nds in the root
-        char gameDir[1200], name[1100];
-        const char *rom = FindRom(name, sizeof(name));    // still in the root
-        if (rom != NULL) {
-            LC_GameDir(g, gameDir, sizeof(gameDir));
-            PORT_MKDIR(gameDir);
-            if (LC_ImportRom(rom, NULL, err, sizeof(err)) == 0 && err[0] != 0) {
-                OldSaveNote(err);    // (Black's ROM, its old save not carried in: LC_ReadyToPlay below keeps Black waiting)
-            }
+    if (!LC_HasRom(g) && !LC_HasFiles(g)) {    // the desktop's drop-in: BWPORT_ROM, else every .nds in the root
+        const char *rom = getenv("BWPORT_ROM");
+        int added = rom != NULL ? LC_ImportRom(rom, NULL, err, sizeof(err)) == 0 : LC_ImportDropped(err, sizeof(err)) > 0;
+        if (added && err[0] != 0) {
+            OldSaveNote(err);    // (Black's ROM, its old save not carried in: LC_ReadyToPlay below keeps Black waiting)
         }
     }
 #ifndef __ANDROID__

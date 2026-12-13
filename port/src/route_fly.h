@@ -59,8 +59,8 @@ static int FlyStep(const PortRouteState *st, const char *tok, int age) {
     switch (sPhase) {
     case 0:   // the field free for 8 frames, then X
         if (strcmp(st->game, "B") != 0 && strcmp(st->game, "W") != 0 && strcmp(st->game, "PT") != 0 && strcmp(st->game, "HG") != 0 &&
-            strcmp(st->game, "SS") != 0) {
-            End(st, "stuck: F:fly: written for Black, White, Platinum, HeartGold and SoulSilver only");
+            strcmp(st->game, "SS") != 0 && strcmp(st->game, "DP") != 0 && strcmp(st->game, "PE") != 0) {
+            End(st, "stuck: F:fly: written for Black, White and the Gen 4 games only");
         }
         if (gPortRouteFlySlot < 0) {
             End(st, "stuck: F:fly: no party member knows Fly (X:mon:SPECIES:LEVEL:1:19 gives one)");

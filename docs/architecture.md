@@ -212,6 +212,8 @@ A matching decompilation's compiled data is the ROM's data. When every built gam
 A build without the ROMs skips this step: the executable is the plain link, data compiled in as the C has it.
 `tools/rom_leak_check.py` finds ROM bytes in files and packages; `tools/release_check.sh` runs it over every package
 before it may leave the build machine; `tools/rom_text_check.py` keeps the game's text out of committed files.
+`tools/release_pack_check.sh KIND PACKAGE ROMDIR` runs on the packed Linux tar or Windows zip: the exe needs no newer glibc than
+Ubuntu 24.04's (2.39), and every one of the 7 games starts by its code to its first SCREEN line.
 Full description: [docs/port-build.md](port-build.md), "Game data from the ROM".
 
 ## Where each game's C comes from
@@ -221,6 +223,7 @@ Full description: [docs/port-build.md](port-build.md), "Game data from the ROM".
 | Black, White | `src/`, `lib/` (this repository) | compiled directly; White with `-DWHITE` and the `w_` rename |
 | Black 2, White 2 | [pokebw2](https://github.com/fuddlesworth/pokebw2) (GPL-3), vendored in `third_party/pokebw2` | `tools/pokebw2_fetch.sh --vendor` updates the vendored copy: a sparse checkout at the pinned commit, the port's patches (`port/subprojects/pokebw2-*.patch`) applied, the file set the build reads copied in. Builds need no network |
 | Platinum | pret's pokeplatinum, git submodule `third_party/pokeplatinum` (pinned) | `tools/pokeplat_gen.py` (below) |
+| Diamond, Pearl | pret's pokediamond with further decompilation and 64-bit work, vendored in `third_party/pokediamond` (`PIN` names the commit) | `tools/pokedp_gen.py`, `tools/pokedp_cc.py`; docs/dp.md |
 | HeartGold, SoulSilver | pret's pokeheartgold with further decompilation and 64-bit work, vendored in `third_party/pokeheartgold` (`PIN` names the commit) | `tools/pokehg_gen.py` (below) |
 
 Black 2 / White 2 details: [docs/black2-white2.md](black2-white2.md).

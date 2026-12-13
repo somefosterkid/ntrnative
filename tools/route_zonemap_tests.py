@@ -36,6 +36,45 @@ def test_ss_route41_island_matches_the_live_dump():
     assert [rows[z][232:246] for z in (340, 341, 342)] == [".####D####.~##", "..........####", ".........b##~~"]
 
 
+def test_dp_behaviour_table_matches_both_roms():
+    # the ids the decomp tree's constants name are the ones in the ROM: no land file holds an unnamed id, and the tile under
+    # a warp is a door / warp / stairs / escalator / entrance tile (or plain floor: the player walks off an edge onto it)
+    import collections
+    import struct
+    for game in ("dp", "pe"):
+        g = Z.atlas_gen4.GEN4[game]
+        if not (Z.atlas.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).exists():
+            print("  skip: no ROM for", game)
+            return
+        rom = (Z.atlas.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).read_bytes()
+        land, mats = Z.atlas.arc_path(rom, g["land"]), Z.atlas.arc_path(rom, g["matrix"])
+        seen = collections.Counter()
+        for b in land:
+            seen.update(a & 0xFF for a in Z.atlas_gen4.chunk_attrs4(b, g["attr"]))
+        assert set(seen) <= set(Z.DP_BEHAVIOR) | {0xFF}, sorted(set(seen) - set(Z.DP_BEHAVIOR))
+        d = Z.atlas_gen4.build4(rom, game, Z.atlas.arc_path, Z.atlas.matrix_edges)
+        at_warp = collections.Counter()
+        for z in d["zones"]:
+            m = Z.atlas_gen4.parse_matrix4(mats[z["matrix"]])
+            for w in z["warps"]:
+                if w["x"] // 32 < m["w"] and w["z"] // 32 < m["h"]:
+                    cid = m["chunks"][w["z"] // 32 * m["w"] + w["x"] // 32]
+                    if cid != 0xFFFFFFFF:
+                        at_warp[Z.DP_BEHAVIOR.get(Z.atlas_gen4.chunk_attrs4(land[cid], g["attr"])[w["z"] % 32 * 32 + w["x"] % 32] & 0xFF)] += 1
+        edge = sum(n for k, n in at_warp.items() if k and k.startswith(("WARP", "DOOR", "ESCALATOR")))
+        assert edge >= 0.9 * sum(at_warp.values()), at_warp.most_common(6)
+        assert struct.calcsize("<H") == 2
+
+
+def test_dp_zone_hints_and_game_diff():
+    assert Z.hint(411) == 411 and Z.hint(558) == 558   # Twinleaf Town; the last shared map
+    assert Z.hint(559) is None and Z.hint(-1) is None
+    if not (Z.atlas.ROOT / "orig" / "baserom_d_us.nds").exists() or not (Z.atlas.ROOT / "orig" / "baserom_p_us.nds").exists():
+        print("  skip: no D/P ROMs")
+        return
+    assert Z.diff_games("dp", "pe") == {}   # Diamond and Pearl share every map byte (version differences are in code)
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):

@@ -1,0 +1,227 @@
+# tools/pokedp_dsoffsets.py: KIND, NAME, proven|online|open, WHY. proven = right as it is; online = no offline game gets there; open = nobody has judged or cured it yet.
+raw	CalcTextureDataSizeFromResourceName	proven	NNSG3dResTex holds no pointer: the same size and offsets on both
+raw	GTSNetworkHandler_RemoveWindows	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+raw	GTSSelectMon_RemoveWindows	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+raw	GTSWFCInit_CleanupWindows	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+raw	ov82_0222E474	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+raw	ov83_02239A98	proven	rounds an address up to 32, no field offset
+raw	sub_020283A4	proven	WiFiList holds no pointer: the same size and offsets on both
+raw	sub_020283C0	proven	WiFiList holds no pointer: the same size and offsets on both
+raw	sub_020283E8	proven	WiFiList holds no pointer: the same size and offsets on both
+raw	sub_02028404	proven	WiFiList holds no pointer: the same size and offsets on both
+raw	sub_0202AB40	proven	SpecialEncounter holds no pointer: the same size and offsets on both
+raw	sub_0202B548	proven	TVBroadcast holds no pointer: the same size and offsets on both
+raw	sub_0202B584	proven	TVBroadcast holds no pointer: the same size and offsets on both
+pad	BDHCLoaderTaskContext	proven	the whole object: allocated and used by this struct alone
+pad	BoxPopupGraphics	proven	the whole object, the only definition of it
+pad	BoxView	proven	the whole object, the only definition of it
+pad	MonIconHelper	proven	the whole object, the only definition of it
+pad	NamingScreen	proven	the whole object; the narrower views of it carry its 64-bit offsets
+pad	UnkStruct_ov05_021E5898	proven	model has the same 64-bit offset as in UnkStruct_ov5_021F5158
+pad	UnkStruct_ov05_021F383C	proven	its array is allocated, cleared and walked by this view alone
+pad	UnkStruct_ov06_0223A660	proven	same 64-bit offset as in UnkStruct_ov06_0223A6DC
+pad	UnkStruct_ov06_022492B0	proven	same 64-bit offset as in UnkStruct_ov5_021F1388
+pad	UnkStruct_ov06_02249A00_1	proven	same 64-bit offsets as in UnkStruct_ov5_021F1A24
+pad	UnkStruct_ov55_021D868C	proven	the whole object; its pads hold no field any view uses
+pad	UnkStruct_ov80_02230B2C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02233618	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02233618_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02233684_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02233AC8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_022353B4_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02235410_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov82_0222EAA4	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_sub_0205CBF8	proven	same 64-bit offsets as in ApproachingTrainerData
+pad	UnkStruct_sub_0205CD90	proven	same 64-bit offset as in ApproachingTrainerData
+raw	DrawGauge	proven	adds tile offsets to a VRAM address
+raw	HealthBox_DrawBallCount	proven	adds tile offsets to a VRAM address
+raw	HealthBox_DrawBallsLeftMessage	proven	adds tile offsets to a VRAM address
+raw	ov38_0221BBD0	proven	the offset is in a string
+raw	ov97_02238D74	proven	aligns a buffer up to 32 bytes
+raw	ov54_021D93DC	proven	TVBroadcast is the same on 64 bits (no pointer in it)
+raw	ov54_021D93F8	proven	TVBroadcast is the same on 64 bits (no pointer in it)
+raw	ov54_021D9414	proven	TVBroadcast is the same on 64 bits (no pointer in it)
+gap	EternaGymFlowerClock	proven	the whole object, its pad holds no field any view uses
+gap	BoxView	proven	the whole object: allocated with this struct, its pads hold no field any view uses
+gap	BoxMenuGraphics	proven	the whole object: allocated with this struct, its pads hold no field any view uses
+gap	BoxPopupGraphics	proven	the whole object: allocated with this struct, its pads hold no field any view uses
+gap	NamingScreen	proven	the whole object: allocated with this struct, its pads hold no field any view uses
+gap	CommClubManager	proven	the whole object, the narrower views of it carry its 64-bit offsets
+gap	UnkStruct_ov55_021D868C	proven	the whole object: allocated with this struct, its pads hold no field any view uses
+gap	UnkStruct_ov56_02212F28	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+gap	UnkStruct_ov82_0222E138	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+gap	UnkStruct_ov82_0222F1D8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+gap	UnkStruct_ov83_02230714_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+gap	CommunicationInformation	proven	the whole object, the narrower views of it carry its 64-bit offsets
+pad	EternaGymFlowerClock	proven	the whole object: allocated with this struct
+pad	UnkStruct_ov05_021E55BC	proven	two ints, then the manager: 8 on both
+pad	UnkStruct_ov05_021E577C	proven	two ints, then the manager: 8 on both
+pad	UnkStruct_ov05_021E5918	proven	two ints, then the manager: 8 on both
+pad	UnkStruct_ov05_021E7818	proven	four ints before the manager: the same offset on both
+pad	UnkStruct_ov05_021E7864	proven	four ints before the manager: the same offset on both
+pad	UnkStruct_ov05_021F0604	proven	two ints before the pointer: 8 on both
+pad	UnkStruct_ov05_021F06F0	proven	two ints before the pointer: 8 on both
+pad	UnkStruct_ov05_021F071C	proven	two ints before the pointer: 8 on both
+pad	UnkStruct_ov05_021F5E64	proven	FishingContext: ints before fieldSystem (0x20), the animation is at 0x28 in both
+pad	UnkStruct_ov06_0223A208	proven	two ints before the pointer: 8 on both
+pad	UnkStruct_ov06_02249FE0	proven	the effect: ints before the render object
+pad	UnkStruct_ov63_021D8F38	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+pad	UnkStruct_ov63_021D9EE0	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+pad	UnkStruct_ov63_021D9F00	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+pad	UnkStruct_ov63_021D9F20	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+pad	UnkStruct_ov63_021D96A0	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+pad	UnkStruct_ov73_021D7AAC_3	proven	the Poffin game arguments: two ints before the case
+pad	UnkStruct_ov80_0222E87C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov80_02235948	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_ov82_0222F1D8_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+pad	UnkStruct_sub_02086F4C_1	proven	EggHatchApp.args.mon: 12 -> 16 in both
+pad	UnkStruct_EggHatch_CreateMonSprite_Args	proven	EggHatchApp.args.mon: 12 -> 16 in both
+pad	UnkStruct_sub_02088A78	proven	PoffinBerrySelectionData.bagCursor: 12 -> 16 in both
+pad	UnkStruct_sub_02086168_Args	proven	EggHatchApp.args.mon: 12 -> 16 in both
+num	BoxView	proven	the whole head of BoxView, numbers only
+num	UnkStruct_ov05_021DBEF4_Anim	proven	a file from the ROM: the DS layout on both
+num	UnkStruct_ov05_021E4B38	proven	FieldEffectManager.animManCount: 12 on both
+num	UnkStruct_ov05_021E5898_Model	proven	the render object behind the manager: 12 -> 16, as ov05_021E57A8 allocates it
+num	UnkStruct_ov05_021E7818	proven	four ints before the manager: the same offset on both
+num	UnkStruct_ov05_021E7864	proven	four ints before the manager: the same offset on both
+num	UnkStruct_ov05_021F5E64	proven	FishingContext: ints before fieldSystem (0x20), the animation is at 0x28 in both
+num	UnkStruct_ov05_021F5EF8	proven	FishingContext: ints before fieldSystem (0x20), the animation is at 0x28 in both
+num	BDHCLoaderTaskContext	proven	the whole object: allocated with this struct
+num	UnkStruct_ov06_0223A644	proven	ints before it, compared with the struct it is called with
+num	UnkStruct_ov06_02243E74	proven	BattleTower.defeatedSevenTrainers: 16 on both
+num	UnkStruct_ov06_02249A00_1	proven	UnkStruct_ov5_021F1A24: five ints, then the FieldSystem
+num	UnkStruct_ov06_02249FE0	proven	the effect: ints before the render object
+num	UnkStruct_ov11_02233598	proven	BattleContext: no pointer before these fields, the same offsets on both
+num	UnkStruct_ov11_022347B0	proven	BattleContext: no pointer before these fields, the same offsets on both
+num	UnkStruct_BtlCmd_PayPrizeMoney_1	proven	BattleContext: no pointer before these fields, the same offsets on both
+num	UnkStruct_ov11_02239578	proven	BattleContext: no pointer before these fields, the same offsets on both
+num	UnkStruct_ov11_02256C08	proven	SpriteTemplate.resources: no pointer in it
+num	UnkStruct_ov12_02240B5C	proven	a union of plain numbers
+num	UnkStruct_ov17_021D9A68_1	proven	no pointer before it: 0x16 on both
+num	UnkStruct_ov18_0224FF64	proven	PropBlinkContext.active: 16 on both
+num	UnkStruct_ov51_02255690_2	online	needs another console in the room: the field never gets there with one player
+num	UnkStruct_ov55_021DA298	proven	the constant table itself: numbers only
+num	UnkStruct_ov56_02212A1C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02212F28_sub	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_0221341C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022138A4_sub	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_0221432C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02213D98_sub	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022152A8_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022150A4_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022152E0_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02215388_2	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02215388_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022159B0_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02215C30_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_0221617C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_022161DC_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_0221620C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov56_02216248_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov63_021D9EE0	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+num	UnkStruct_ov63_021D9F00	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+num	UnkStruct_ov63_021D9F20	proven	the opening demo: heap id and ints before the BgConfig, 12 -> 16 in both views
+num	UnkStruct_ov68_021D7EEC_1	proven	BerryTagData.currentBerryID: 8 on both
+num	UnkStruct_ov68_021D7F98_1	proven	BerryTagData.currentBerryID: 8 on both
+num	BerryTagBoundsView0	proven	four views of one table of VecFx16 boxes
+num	BerryTagBoundsView1	proven	four views of one table of VecFx16 boxes
+num	BerryTagBoundsView2	proven	four views of one table of VecFx16 boxes
+num	BerryTagBoundsView3	proven	four views of one table of VecFx16 boxes
+num	UnkStruct_ov73_021D768C	proven	compared with the struct it is called with: the same offsets
+num	UnkStruct_ov73_021D83D0	proven	the stirring state inside the app: numbers only
+num	UnkStruct_ov73_021D810C	proven	the stirring state inside the app: numbers only
+num	UnkStruct_ov74_021D790C	proven	BattleTowerRecordsApp.subState and rows: no pointer before them
+num	UnkStruct_ov80_02230FF0_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov80_02233AC8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov80_022346F0	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov80_02235948	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov80_02236870	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222DE54_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222DE54	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222E604_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222E6F4	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222EAA4	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F0A8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222E7E8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222E8B0	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222E7F8_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222EC4C_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222EDBC_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F194_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F1D0	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F240_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F2A4_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov82_0222F430	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_InitWFCConnection	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_022371C4_1	proven	the GBA flash sector buffer: numbers only
+num	UnkStruct_ov83_02239DF0_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_02239E40_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_02239E40	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_02239EA8	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_02239EC8_1	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov83_02239F28	online	only in a Nintendo Wi-Fi Connection application: the PC answers "no connection" first (port/game/dp_online.c)
+num	UnkStruct_ov85_021D91D8	proven	UnkStruct_ov101_021D13C8.unk_24: 0x24 on both
+num	UnkStruct_02012174	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_0200FCC8_2	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_0200FCC8_1	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_0200FE20_1	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_02010280_2	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_0201047C_2	proven	the screen fades: scanline tables and numbers, no pointer in them
+num	UnkStruct_sub_0201F80C	proven	Billboard.draw: 24 on both
+num	UnkStruct_sub_0201F820	proven	Billboard.draw: 24 on both
+num	UnkStruct_sub_020272D4	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_02027448	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202766C	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_020276A8	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_02027C28	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_020296A8	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202AA14	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202AB54	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202AB80	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202AEC4	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0202AE90	proven	save data: no pointer in it, the same on both
+num	CommPlayerInfo	proven	save data: no pointer in it, the same on both
+num	UnkStruct_sub_0205E8F4	proven	saved with the map object: two ints, then a DS address
+ptrtab	ov57_021D9744	proven	a typed re-view of the host layout: bytes, then 8-byte pointers at +8, indexed as pointers
+size	ReplaceTransparentTiles	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	WaitingIcon_New	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	Sound_StartFilter	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	PokemonSpriteManager_New	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	FontSpecialChars_DrawBattleScreenText	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	BattleSubscreen_New	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	HealthBox_DrawLevelText	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov01_021FAC44	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov83_022354F0	online	GBA migration buffer (no offline game gets there)
+used	UnkStruct_ov55_021D868C	proven	fully typed view, allocated by sizeof of the host struct; its bytes are numbers
+size	ov55_021D8A28	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov11_02230FCC	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	PaletteShimmerEffect_New	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	TradePokemonRevealPhase_InitGraphics	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	TradeTubePhase_InitGraphics	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	JournalEntry_GetEmptyOnlineEvent	online	online event record of the journal: numbers only
+size	ov97_022341B4	online	GBA migration buffer (no offline game gets there)
+size	LoadIconGraphic	online	network icon graphics buffer (Wi-Fi icon)
+size	LoadIconPalette	online	network icon palette buffer (Wi-Fi icon)
+used	UnkStruct_ov05_021F383C	proven	entries of 0x5C bytes and a pointer: allocated and walked by the host sizeof in the same pieces; nothing else indexes them
+used	BDHCLoaderTaskContext	proven	dummy pads between typed fields; allocated by the host sizeof and read by field name only
+size	ov63_021D96A0	proven	a NARC member read whole: data bytes
+size	ov63_021D9810	proven	a NARC member read whole: data bytes
+size	ov63_021DA158	proven	a NARC member read whole: data bytes
+used	UnkStruct_ov80_02233618_1	online	GTS only (online); the host sizeof allocates it
+used	UnkStruct_ov80_02234668	proven	a table of numbers (two s16 behind 4 bytes) in the ROM data
+size	ov83_0223729C	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+used	UnkStruct_sub_020296A8	proven	save bytes of 0x2A per entry: numbers only
+used	UnkStruct_sub_0202AEC4_Entry	proven	save bytes of 0x104 per entry: numbers only
+size	sub_0202DBE0	online	regulation bytes of a link player (online play only)
+size	ov17_0223F88C	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov12_0223B4F8	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov17_0224F1F8	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov17_0224F26C	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov17_0224F35C	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov17_0224F3D8	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ov54_021D9350	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	sub_020118AC	proven	a byte buffer (tiles, palette, text or file data): no pointer inside
+size	ScriptContext_Load	proven	a NARC member read whole: script bytes
+size	ScriptContext_LoadScripts	proven	a NARC member read whole: script bytes
+size	sub_0207AAFC	proven	palette pad of the link battle: a byte buffer
+size	sub_02095A74	proven	a byte buffer (tiles, palette, text or file data): no pointer inside

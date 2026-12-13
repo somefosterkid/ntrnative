@@ -83,7 +83,7 @@ final class LauncherCore {
     static native String nativeRestore(String code, String name);
     static native void nativeSetLastGame(String code);
     static native String nativeLastGame();
-    /** "Black, White and Platinum": the games this build plays. */
+    /** "Black, White and Platinum" (with the dp build option also Diamond and Pearl): the games this build plays. */
     static native String nativePlayableNames();
     static native int nativeGet(int what);    // 0 start mode, 1 layout, 2 cover downloads, 3 skip title and menu
     static native void nativeSet(int what, int v);

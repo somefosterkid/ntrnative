@@ -14,6 +14,12 @@ def ran(files, full=False):
     return {c for c, w in why.items() if w}, tests
 
 
+def t_diamond_pearl_only():
+    r, _ = ran(['third_party/pokediamond/src/a.c', 'port/subprojects/pokediamond-x.patch', 'port/dp_symbols.tsv',
+                'port/include_dp/port_dp.h', 'port/game/dp_online.c', 'port/game/dp_store/a.c', 'tools/pokedp_gen.py'])
+    assert r == set(), r
+
+
 def t_apk_off_by_default():
     os.environ.pop('BWPORT_GATE_APK')
     try:

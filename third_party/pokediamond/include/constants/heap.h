@@ -1,0 +1,6 @@
+#ifndef POKEDIAMOND_CONSTANTS_HEAP_H
+#define POKEDIAMOND_CONSTANTS_HEAP_H
+
+#include "../../layer/heap_id.h"
+
+#endif // POKEDIAMOND_CONSTANTS_HEAP_H

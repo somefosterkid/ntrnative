@@ -156,6 +156,7 @@ def tokens(game, sp):
 def names_for(game):
     try:
         import route_story_names as N
+        # dp, pe: pokediamond's constants/flags.h and vars.h hold no flag or var names (only the counts): numbers only, no reader
         return N.read_pt() if game == "pt" else N.read_hg() if game in ("hg", "ss") else {}
     except (OSError, SystemExit):
         return {}

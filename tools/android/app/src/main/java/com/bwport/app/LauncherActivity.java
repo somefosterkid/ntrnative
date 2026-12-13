@@ -83,12 +83,17 @@ public class LauncherActivity extends Activity {
     private String mPendingCode;    // the game a picker or SAVE_AS answers for
     private String mPendingExport;    // the exported save waiting for SAVE_AS
     private boolean mFirst = true;
+    // Static: Android may replace this activity while a ROM is copied (a theme or wallpaper change); the new one takes the import over
+    private static final java.util.ArrayDeque<File> sDropped = new java.util.ArrayDeque<>();    // .nds files in the app's folder, to add
+    private static LauncherActivity sLive;
+    private static boolean sImporting;
 
     // ------------------------------------------------------------------------------------------------------------- life
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        sLive = this;
         // test runs: the BWPORT_* extras (BWPORT_COVER_FAIL, BWPORT_LCTEST ...) are environment variables of this process too
         if (getIntent() != null && getIntent().getExtras() != null) {
             for (String k : getIntent().getExtras().keySet()) {
@@ -165,6 +170,12 @@ public class LauncherActivity extends Activity {
     }
 
     @Override
+    protected void onDestroy() {
+        hideBusy();
+        super.onDestroy();
+    }
+
+    @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
         mRoot.requestApplyInsets();
@@ -189,6 +200,20 @@ public class LauncherActivity extends Activity {
             i.removeExtra("BWPORT_IMPORT_TEST");
             importFrom(null, new File(test));
             return;
+        }
+        if (mFirst && sImporting) {
+            showBusy("Copying the ROM...");
+            pollBusy(true);
+            return;
+        }
+        if (mFirst && play == null) {    // ROMs copied into the app's folder by hand (USB): added as Add Game does
+            File dir = getExternalFilesDir(null);
+            File[] l = dir == null ? null : dir.listFiles((d, n) -> n.toLowerCase(java.util.Locale.ROOT).endsWith(".nds"));
+            if (l != null && l.length > 0) {
+                java.util.Collections.addAll(sDropped, l);
+                importFrom(null, sDropped.peek());
+                return;
+            }
         }
         if (play != null) {    // the game's process is ending: give it a moment before the next one starts
             mUi.postDelayed(() -> play(play), 700);
@@ -893,6 +918,7 @@ public class LauncherActivity extends Activity {
 
     /** Add Game: LC_ImportRom (header, copy with its sha1, extraction) on a thread. The picker's file is read through its descriptor. */
     private void importFrom(Uri uri, File file) {
+        sImporting = true;
         showBusy("Copying the ROM...");
         pollBusy(true);
         new Thread(() -> {
@@ -919,21 +945,39 @@ public class LauncherActivity extends Activity {
                 }
             }
             final String fail = err;
-            mUi.post(() -> {
-                hideBusy();
-                if (fail != null && !fail.isEmpty()) {
-                    note("Couldn't add the game", fail);
-                    return;
-                }
-                if (out[0] != null) {
-                    mSelected = out[0];
-                }
-                reload();
-                if (out[1] != null && !out[1].isEmpty()) {
-                    note("Your old save", out[1]);    // added, but its old save couldn't be moved in (launcher_core.c)
-                }
-            });
+            mUi.post(() -> sLive.imported(file, fail, out));
         }).start();
+    }
+
+    private void imported(File file, String fail, String[] out) {
+        boolean dropped = file != null && file == sDropped.peek();
+        boolean ok = fail == null || fail.isEmpty();
+        sImporting = false;
+        if (dropped) {
+            sDropped.remove();
+            if (ok && !file.delete()) {    // the game's folder has its copy now
+                Log.w(TAG, "launcher: can't delete " + file);
+            }
+        }
+        if (isDestroyed()) {    // closed meanwhile: the next start looks for the other files again
+            sDropped.clear();
+            return;
+        }
+        hideBusy();
+        if (!ok) {
+            note("Couldn't add the game", dropped ? file.getName() + ": " + fail : fail);
+        } else {
+            if (out[0] != null) {
+                mSelected = out[0];
+            }
+            reload();
+            if (out[1] != null && !out[1].isEmpty()) {
+                note("Your old save", out[1]);    // added, but its old save couldn't be moved in (launcher_core.c)
+            }
+        }
+        if (!sDropped.isEmpty()) {
+            importFrom(null, sDropped.peek());
+        }
     }
 
     private void play(String code) {

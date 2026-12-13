@@ -120,6 +120,8 @@ def slot_args(game, machine, sha, wait):
     a += ["--wait", str(wait), "--commit", sha]
     if game in ("hg", "ss"):
         a += ["--hg", "--family", "hgss", "--no-port"]
+    elif game in ("dp", "pe"):
+        a += ["--family", "dp", "--no-port"]   # DP-MEASURE: the slot family name of Diamond / Pearl (offload.sh knows plat, hgss, gen5 today)
     elif game == "pt":
         a += ["--family", "plat"]   # route.py pt runs build/port/linux's exe: the slot's port build phase makes it
     else:

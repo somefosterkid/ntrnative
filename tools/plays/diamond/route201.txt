@@ -1,0 +1,20 @@
+# game: diamond
+# from: dp-room1
+# reaches: downstairs (the mother), Twinleaf Town, the rival's house (both floors), Route 201 up to his scene
+# end: f24600
+keys start*f10@f6700
+keys a*f6@f7000 a*f6@f7120 a*f6@f7240 a*f6@f7360 a*f6@f7480 a*f6@f7600
+keys up*f60@f9000 left*f32@f9100 up*f60@f9180 right*f40@f9300
+keys a*f6@f9800 a*f6@f9900 a*f6@f10000 a*f6@f10100 a*f6@f10200 a*f6@f10300 a*f6@f10400 a*f6@f10500 a*f6@f10600 a*f6@f10700 a*f6@f10800 a*f6@f10900 a*f6@f11000 a*f6@f11100 a*f6@f11200 a*f6@f11300
+keys down*f120@f11500 left*f160@f11700 down*f100@f11900
+keys a*f6@f12200 a*f6@f12300 a*f6@f12400 a*f6@f12500 a*f6@f12600 a*f6@f12700 a*f6@f12800 a*f6@f12900 a*f6@f13000 a*f6@f13100 a*f6@f13200 a*f6@f13300 a*f6@f13400
+keys right*f40@f13600 down*f80@f13700 left*f40@f13850 down*f80@f13950
+keys down*f60@f14400 left*f120@f14600 up*f120@f14900 right*f120@f15200 down*f200@f15500
+keys left*f300@f14400 up*f125@f14750 right*f48@f14920 up*f120@f15020
+keys a*f6@f15250 a*f6@f15350 a*f6@f15450 a*f6@f15550 a*f6@f15650 a*f6@f15750 a*f6@f15850 a*f6@f15950 a*f6@f16050 a*f6@f16150 a*f6@f16250 a*f6@f16350 a*f6@f16450 a*f6@f16550 a*f6@f16650
+keys up*f80@f16850 up*f40@f17200 left*f140@f17280 up*f120@f17450 right*f60@f17600
+keys a*f6@f18100 a*f6@f18200 a*f6@f18300 a*f6@f18400 a*f6@f18500 a*f6@f18600 a*f6@f18700 a*f6@f18800 a*f6@f18900
+keys up*f50@f19100 left*f50@f19170 up*f40@f19240
+keys left*f40@f19500 down*f160@f19560 right*f160@f19760 down*f90@f19950 left*f14@f20060 down*f60@f20110
+keys right*f104@f20400 up*f400@f20560
+keys a*f6@f21100 a*f6@f21210 a*f6@f21320 a*f6@f21430 a*f6@f21540 a*f6@f21650 a*f6@f21760 a*f6@f21870 a*f6@f21980 a*f6@f22090 a*f6@f22200 a*f6@f22310 a*f6@f22420 a*f6@f22530 a*f6@f22640 a*f6@f22750 a*f6@f22860 a*f6@f22970 a*f6@f23080 a*f6@f23190 a*f6@f23300 a*f6@f23410 a*f6@f23520 a*f6@f23630 a*f6@f23740 a*f6@f23850 a*f6@f23960 a*f6@f24070 a*f6@f24180 a*f6@f24290 a*f6@f24400 

@@ -285,7 +285,59 @@ def test_file_args():
     print("ok file_args")
 
 
+def test_dp_optional():
+    """D/P ROMs are used when present (orig/ or $ROMLEAK_ROMDIR); without them one 'not checked' line, never a failure;
+    a package that names a D/P row's ROM sha1 needs the ROM."""
+    import contextlib
+    import io
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in ("baserom_d_us.nds", "baserom_p_us.nds"):
+            open(os.path.join(tmp, f), "wb").write(b"x")
+        os.environ["ROMLEAK_ROMDIR"] = tmp
+        try:
+            got = {r[0]: r[1] for r in R._default_roms()}
+        finally:
+            del os.environ["ROMLEAK_ROMDIR"]
+        assert got["diamond"] == os.path.join(tmp, "baserom_d_us.nds") and got["pearl"].endswith("baserom_p_us.nds"), got
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        R.note_optional([("black", "b", None)])
+        R.note_optional([("black", "b", None), ("diamond", "d", None), ("pearl", "p", None)])
+        R.note_optional([])
+    lines = err.getvalue().splitlines()
+    assert len(lines) == 1 and "D/P not checked" in lines[0] and "diamond pearl" in lines[0], lines
+    assert R.GAME_ROM["ADAE"] == "diamond" and R.GAME_ROM["APAE"] == "pearl"
+    if not os.path.exists(os.path.join(R.REPO, "port/src/launcher_core.c")):
+        print("skip dp built_games: no port/src/launcher_core.c")
+    else:
+        with tempfile.TemporaryDirectory() as tmp:   # a package with no D/P row: the table need not have them
+            open(os.path.join(tmp, "x.bin"), "wb").write(b"nothing")
+            assert R.built_games([tmp]) == []
+    print("ok dp_optional")
+
+
+def test_dp_planted():
+    """A 64 KiB slice of each D/P ROM planted in a scratch folder is found by --package and --files; skipped without the ROMs."""
+    import subprocess
+    roms = {g: os.path.join(R.REPO, "orig", f"baserom_{g}_us.nds") for g in ("d", "p")}
+    if not all(os.path.exists(p) for p in roms.values()):
+        print("skip dp_planted: no D/P ROMs")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        for g, p in roms.items():
+            with open(p, "rb") as f:
+                f.seek(0x80000)
+                open(os.path.join(tmp, f"plant_{g}.bin"), "wb").write(f.read(65536))
+        tool = os.path.join(R.REPO, "tools", "rom_leak_check.py")
+        for args in (["--package", tmp], ["--files", os.path.join(tmp, "plant_d.bin"), os.path.join(tmp, "plant_p.bin")]):
+            r = subprocess.run([sys.executable, tool] + args, capture_output=True, text=True)
+            assert r.returncode == 1, (args, r.stdout[-300:], r.stderr[-300:])
+    print("ok dp_planted")
+
+
 if __name__ == "__main__":
+    test_dp_planted()
+    test_dp_optional()
     test_file_args()
     test_allow_shifted_cut()
     test_all()

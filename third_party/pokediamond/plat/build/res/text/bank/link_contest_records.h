@@ -1,0 +1,7 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_LINK_CONTEST_RECORDS_H
+
+#define LinkContestRecord_Text_PlayerName 0
+#define LinkContestRecord_Text_LinkContestRecord 1
+
+#endif // MSGENC_RES_TEXT_BANK_LINK_CONTEST_RECORDS_H

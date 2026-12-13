@@ -1,0 +1,9 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+	.section .rodata
+
+	.global ov05_021F765C
+ov05_021F765C: ; 0x021F765C
+	.word 0x00001000, 0x00000000, 0x00000000, 0x00000000
+	.word 0x00001000, 0x00000000, 0x00000000, 0x00000000
+	.word 0x00001000, 0x00001000, 0x00001000, 0x00001000

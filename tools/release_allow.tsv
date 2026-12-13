@@ -35,6 +35,8 @@ e862823ce7d274f673e411b6665e6813b1c2b906	60	win64 exe .bwrom_pl: 44 zeros and 2 
 d5324aad40976f073d9869fc7f74795d4e891ea4	51	win64 exe .bwrom_pl: 39 zeros and 2 other values, equal by chance to a sparse stretch of Black's ROM
 562ed8732dd4f3eb8a1769d1b082e5fcc5cf4312	48	win64 exe .bwrom_pl: 24 zeros and 2 other values, equal by chance to a sparse stretch of Black's ROM
 1183a00ecacd2931934713f58ef972be161cd0e7	56	win64 exe .bwrom_pl and .bwrom_hg: 48 zeros and 3 other values, equal by chance to a sparse stretch of Black 2's ROM
+# macOS app with Diamond and Pearl built in (arm64 Mach-O, dp-mac, 2026-12-13): host data only
+c475e3ed2c21b6358e95e960a3a06b4c04c95fde	48	arm64 Mach-O __bwconst, ld64's merged 16-byte literals: clang's vector constants for lib/nnsys/src/g3d/anm/nsbva.c's loop mapData[i] = NNS_G3D_ANMOBJ_MAPDATA_EXIST | i (the u16 ramp 0x1d0..0x1df, a compiler-made ramp, not a table of the game), then an 8-byte zero literal (g3d/glbstate.c) and its padding; equal by chance to a stretch of the Black ROM file
 # Third-party files as built from their own public sources (file, sha256 of the whole file, name, what): every run in
 # such a file is that library's data (byte ramps 0..255, 16-bit code point ramps, 256-entry lookup and CRC tables, mostly
 # zero tables, text), equal to ROM bytes because the ROM has the same generic tables or by chance. A new build of the
@@ -97,3 +99,8 @@ f01ef1027615fd52e356e3ee7a0142f18eb27c7b	52	arm64 Mach-O __bwcstring: the same a
 3351b7864cd4fb60d07000a8f80339dd5c51b923	48	Linux exe and arm64 libmain.so, .data: port/vcore/src/p20_frame.c vc_threads (1) and the host int statics after it (4 and -1 fills): 40 0xFF bytes, equal by chance to the 0xFF tail of HeartGold's ROM file a/0/6/1
 6b27a73cbad4fef57527118ef024a3a8a48277da	50	arm64 libmain.so, .bwrom_b2 and .bwrom_w2 .rodata.cst8 (clang's merged 8-byte vector constants of the game C, not in Black 2's or White 2's ROM): 42 zeros and a few small numbers, equal by chance to a zero-heavy stretch of Black's and White's ROM file a/0/7/1
 a2ab852d1881eb1c33a20ce06e58d7aeee2249ac	74	arm64 libmain.so, .bwrom_pl .rodata.cst16 (clang's merged 16-byte vector constants of Platinum's C, not in Platinum's ROM): 64 zeros and a 16-bit ramp, equal by chance to a stretch of Black's and White's ROM file a/0/3/4
+929e7860bd1e9bce761af3dc6c5c772e41f3c329	54	Linux exe .bwrom_dp .rodata.cst16 (clang's merged 16-byte vector constants of Diamond/Pearl's C, code and not a table): 34 zeros, then -0x1000 five times (the fixed-point -1), equal by chance to a stretch of the Platinum ROM file
+ab98c3ffbbd01d0f0f25e075f45456998cd97f39	49	Linux exe, the same constants as the 54-byte row above from one entry on: 33 zeros, then -0x1000 four times, equal by chance to another stretch of the Platinum ROM file
+78ded0f7216bd43d3dbc385f8dafbb091b63d480	71	Linux exe .bwrom_dp .rodata.cst16: 61 zeros (filled constants), then a ramp of 16-bit codes 0x3001, 0x3002 ... (the arm64 __bwconst row's ramp at another extent), equal by chance to the Black ROM file
+cc10c9ecd58c22d67adbcbbda4e57b4df3dbf8f2	76	win64 bwport.exe .bwrom_dp .rdata (gcc's merged vector constants of Diamond/Pearl's C): the fill patterns 0xAA.., 0xBB.., 0xCC.., 0xDD.., 0xEE.. (one palette index in each 4 bits), 16 bytes each, equal by chance to a solid-colour stretch of the Black ROM file
+bf045f315bc26534dc7e3e0e19219cf67c5f30b1	60	win64 bwport.exe: the same five fill patterns as the 76-byte row above, 60 bytes of them, equal by chance to the Black 2 ROM file

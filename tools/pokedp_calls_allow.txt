@@ -1,0 +1,140 @@
+# tools/pokedp_calls.py --allow / --check: rows judged one by one from the ROM's code (the arguments that the call passes, the overlay
+# KIND<TAB>function<TAB>callee<TAB>reason
+CALL	BattleAnimScriptCmd_StartBattlerSlideIn	ov12_02238390	the link name of ov08_0222A568: the C that the DS build matched there has it
+CALL	BoxDialGraphics_LoadGraphics	GfGfxLoader_GetAnimBank	called by ov14_021E36FC, which the ROM's ov14_021E3664 calls: two static helpers that the C has in place
+CALL	BoxDialGraphics_LoadGraphics	GfGfxLoader_GetCellBank	called by ov14_021E36FC, which the ROM's ov14_021E3664 calls: two static helpers that the C has in place
+CALL	BoxDialGraphics_LoadGraphics	GfGfxLoader_PartiallyLoadPalette	called by ov14_021E36FC, which the ROM's ov14_021E3664 calls: two static helpers that the C has in place
+CALL	BoxDialGraphics_LoadGraphics	NNS_G2dInitImagePaletteProxy	called by ov14_021E36FC, which the ROM's ov14_021E3664 calls: two static helpers that the C has in place
+CALL	BtlCmd_CalcCrit	BattleSystem_GetBattleStatusMask	the link name of ov11_02230C50 (the status word, 0x2408); the symbol table has it on the next function, which reads the word after it
+CALL	CalcMoveType	ov11_02246D1C	a static helper of Platinum's battle controller with the name of D/P's function of the battle library; its callers are compared with its calls in place
+CALL	FlashLoadChunk	fclose	the host reads the save file where the DS talks to the card
+CALL	FlashLoadChunk	fread	the host reads the save file where the DS talks to the card
+CALL	FlashLoadChunk	fseek	the host reads the save file where the DS talks to the card
+CALL	FlashWriteChunkInternal	fclose	the host reads and writes the save file where the DS talks to the card
+CALL	FlashWriteChunkInternal	fflush	the host reads and writes the save file where the DS talks to the card
+CALL	FlashWriteChunkInternal	fread	the host reads and writes the save file where the DS talks to the card
+CALL	FlashWriteChunkInternal	fseek	the host reads and writes the save file where the DS talks to the card
+CALL	GetNarcMemberSizeByIdPair	FS_CloseFile	the port closes the file that the DS leaves open
+CALL	PartyMenu_Main	Menu_GetCursorPos	the port's report of the cursor to its route player
+CALL	Task_PlayerSetCommandSelection	BattleSystem_GetBattleStatusMask	the link name of ov11_02230C50 (the status word, 0x2408); the symbol table has it on the next function, which reads the word after it
+CALL	Task_SetMoveAnimation	ov12_02238390	the link name of ov08_0222A568: the C that the DS build matched there has it
+CALL	Task_ToggleVanish	ov12_02238390	the link name of ov08_0222A568: the C that the DS build matched there has it
+CALL	Task_TrainerShowMoveSelectMenu	BattleSystem_GetBattleStatusMask	the link name of ov11_02230C50 (the status word, 0x2408); the symbol table has it on the next function, which reads the word after it
+CALL	TitleScreen_Render	Camera_PushLookAtToNNSGlb	the symbol table has this name on the title screen's release function (021D7970), which the C calls TitleScreen_Release3DGfx; both are called by their own names
+CALL	TitleScreen_Render	Easy3D_DrawRenderObj	the symbol table has this name on the title screen's release function (021D7970), which the C calls TitleScreen_Release3DGfx; both are called by their own names
+CALL	TitleScreen_Render	G3_RequestSwapBuffers	the symbol table has this name on the title screen's release function (021D7970), which the C calls TitleScreen_Release3DGfx; both are called by their own names
+CALL	TitleScreen_Render	G3_ResetG3X	the symbol table has this name on the title screen's release function (021D7970), which the C calls TitleScreen_Release3DGfx; both are called by their own names
+CALL	TitleScreen_Render	MTX_Rot33Vec	the symbol table has this name on the title screen's release function (021D7970), which the C calls TitleScreen_Release3DGfx; both are called by their own names
+CALL	TownMap_Init	Heap_Create	the symbol table has this name on main's 0205F7A0 (the C's TownMapContext_Init); in the tree it is the town map application's entry point of overlay 66
+CALL	TownMap_Init	OverlayManager_CreateAndGetData	the symbol table has this name on main's 0205F7A0 (the C's TownMapContext_Init); in the tree it is the town map application's entry point of overlay 66
+CALL	TownMap_Init	OverlayManager_GetField18	the symbol table has this name on main's 0205F7A0 (the C's TownMapContext_Init); in the tree it is the town map application's entry point of overlay 66
+CALL	TownMap_Init	Sound_SetSceneAndPlayBGM	the symbol table has this name on main's 0205F7A0 (the C's TownMapContext_Init); in the tree it is the town map application's entry point of overlay 66
+CALL	TownMap_Show	TownMap_Init	overlay 66's entry point (020F2CD4 has it); the symbol table has this name on main's 0205F7A0
+CALL	ov06_0223F0F8	sub_02033808	the link name of sub_0202E810: the same body, that of the C beside it
+CALL	ov06_0223F460	sub_02033808	the link name of sub_0202E810: the same body, that of the C beside it
+CALL	ov08_02228524	ov12_022360A0	the link name of ov08_022282B4: the C that the DS build matched there has it
+CALL	ov08_0222A294	ov12_022380DC	the link name of ov08_0222A2B4: the C that the DS build matched there has it
+CALL	ov08_0222A2A4	ov12_022380DC	the link name of ov08_0222A2B4: the C that the DS build matched there has it
+CALL	ov11_0224EDEC	ov12_02238390	the link name of ov08_0222A568: the C that the DS build matched there has it
+CALL	ov11_0224F7C4	ov12_02238390	the link name of ov08_0222A568: the C that the DS build matched there has it
+CALL	ov11_0225103C	BattleSystem_CheckInvalidMoves	the port's report of the move menu to its route player
+CALL	ov11_0225103C	BattleSystem_GetBattleContext	the port's report of the move menu to its route player
+CALL	ov79_02212030	strcpy	the DS compiler copies the constant string inline
+CALL	sub_0202E8F4	CommSys_IsInitialized	the C calls sub_02033808 of the same file, the link name of the sub_0202E810 that the ROM calls
+CALL	sub_0202E950	CommSys_IsInitialized	the C calls sub_02033808 of the same file, the link name of the sub_0202E810 that the ROM calls
+CALL	sub_0203AB00	Menu_GetCursorPos	the port's report of the cursor to its route player
+CALL	sub_0205E8D0	OS_Terminate	the port's check of a 32-bit address (PortPlat_DsAddr) stops there
+CALL	sub_0205E8F4	OS_Terminate	the port's check of a 32-bit address (PortPlat_DsAddr) stops there
+CALL	sub_0205E940	OS_Terminate	the port's check of a 32-bit address (PortPlat_DsAddr) stops there
+CALL	sub_0205EB14	OS_Terminate	the port's check of a 32-bit address (PortPlat_DsAddr) stops there
+CALL	sub_0205EB20	OS_Terminate	the port's check of a 32-bit address (PortPlat_DsAddr) stops there
+CALL	sub_020710C4	GetFieldMoveIndex	added by the port: the field moves of its party menu
+OVL?	ApplicationMain_Battle	Battle_Main	the battle application's own main function
+OVL?	BattleMain_HandleLinkBattleResult	ov07_02211E60	it loads overlay 7 itself just before
+OVL?	BattleMain_InitPartnerIntro	ov07_02211E60	it loads overlay 7 itself just before
+OVL?	BattleMain_InitTrainerIntro	ov07_02211E60	Battle_Main calls it before it unloads overlay 7, and loads 8 after that; 9 is the sub menus', loaded by BattleSystem_EnterSubMenu
+OVL?	RankingsMachine_FreeSprites	SpriteResourceManager_Cleanup	the argument is a sprite manager, not an application
+OVL?	RegisteredItem_GoToApp	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	ScrCmd_CloseDoorAnimation	DoorAnimation_PlayCloseAnimation	a script command of the field: the arguments are the field system's own data
+OVL?	ScrCmd_LockCamera	LandDataManager_TrackTarget	a script command of the field: the arguments are the field system's own data
+OVL?	ScrCmd_MessageFrom2	ScriptMessage_Show	called with the script context and a message bank; the other one takes one state block
+OVL?	ScrCmd_OpenDoorAnimation	DoorAnimation_PlayOpenAnimation	a script command of the field: the arguments are the field system's own data
+OVL?	ScrCmd_ReleaseCamera	LandDataManager_TrackTarget	a script command of the field: the arguments are the field system's own data
+OVL?	ScrCmd_ShowCurrentFloorNumber	PrintCurrentFloorInNewWindow	a script command of the field: the arguments are the field system's own data
+OVL?	ScrCmd_Unk002C	ScriptMessage_Show	called with the script context and a message bank; the other one takes one state block
+OVL?	ScrCmd_Unk002D	ScriptMessage_Show	called with the script context and a message bank; the other one takes one state block
+OVL?	ScrCmd_Unk002E	ScriptMessage_Show	called with the script context and a message bank; the other one takes one state block
+OVL?	ScrCmd_Unk019F	UndergroundVendors_PrintNPCMessage	the argument is a message number, the result a text printer; overlay 6's takes its block as the third argument
+OVL?	ScrCmd_Unk01A0	UndergroundVendors_EraseMessageBoxWindow	called without arguments; the battle's function takes three
+OVL?	ScrCmd_Unk020C	ScriptMessage_Show	called with the script context and a message bank; the other one takes one state block
+OVL?	ScrCmd_Unk0239	OpenBattleRegulationMenu	called with the task manager
+OVL?	ScrCmd_Unk025E	LakeGuardianContainmentUnit_InitAnimations	called with the field system alone
+OVL?	ScrCmd_WaitDoorAnimation	FieldSystem_WaitForAnimation	a script command of the field: the arguments are the field system's own data
+OVL?	ScrollPrompts_Free	SpriteResourceManager_Cleanup	the argument is a sprite manager, not an application
+OVL?	StartMenu_SelectChat	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	StartMenu_SelectOptions	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	StartMenu_SelectPokedex	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	StartMenu_SelectPokemon	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	StartMenu_SelectTrainerCase	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	StartWFCSettings	ov13_02211E60	the call before it loads the Wi-Fi settings' overlays, 13 among them
+OVL?	Task_ForgetMove	ov09_02211E60	after BattleSystem_EnterSubMenu, which unloads overlay 8 and loads 9
+OVL?	Task_PlayerShowBagMenu	ov09_02211E60	after BattleSystem_EnterSubMenu, which unloads overlay 8 and loads 9
+OVL?	Task_PlayerShowPartyMenu	ov09_02211E60	after BattleSystem_EnterSubMenu, which unloads overlay 8 and loads 9
+OVL?	ov05_021EFAAC	PoketchUnavailableScreen_Init	the call before it loads overlay 19
+OVL?	ov05_021EFBB4	PoketchUnavailableScreen_Init	the call before it loads overlay 19
+OVL?	sub_0200DCF8	SpriteResourceManager_Cleanup	the argument is a sprite manager, not an application
+OVL?	sub_0200DDAC	SpriteResourceManager_SetCapacities	four arguments: the manager, its capacities and the OAM ranges; the other one takes a cursor alone
+OVL?	sub_02030074	ov04_021D79B4	a buffer and its size, the result tested; overlay 5's takes the field system alone
+OVL?	sub_020313EC	NintendoWFC_GetVoiceChatEnabled	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_02032F34	ov04_021D7800	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_02032F98	ov04_021D7800	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_02032FDC	NintendoDWC_SetDataTransferCallbacks	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_02033060	NintendoDWC_SetDataTransferCallbacks	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_020333F0	NintendoWFC_ConnectToDWCServer	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_0203341C	NintendoWFC_Init	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_0203341C	ov04_021D83A8	an online-play function: no argument or a number, and the result is tested; the others take a state block
+OVL?	sub_02036284	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	sub_0204C5A0	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	sub_0204C89C	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	sub_020665C0	MapPropOneShotAnimationManager_IsAnimationLoopFinished	called with the field system's animation manager and a number
+OVL?	sub_02083E4C	ov53_021D8B64	a state block, a command number and 0: the other one sets a cursor position
+OVL?	sub_02083F88	ov53_021D8B64	a state block, a command number and 0: the other one sets a cursor position
+OVL?	sub_02083FC4	ov53_021D8B64	a state block, a command number and 0: the other one sets a cursor position
+OVL?	sub_02084114	ov54_021D88E4	a state block, a command number and 0: the other one takes a background
+OVL?	sub_02084238	ov54_021D88E4	a state block, a command number and 0: the other one takes a background
+OVL?	sub_0208A2C4	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+OVL?	sub_0208A458	FieldMap_FadeScreen	the argument is the fade direction (0 or 1): only overlay 5's function takes a number
+CALL	LandDataManager_LazyLoadWithoutAttributes	AreaLight_UseGlobalModelAttributes	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	LandDataManager_LazyLoadWithoutAttributes	NNS_G3dGetMdlSet	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	LandDataManager_LazyLoadWithoutAttributes	ov05_021F4CA8	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	LandDataManager_RenderLoadedMaps	GetMapData	port: only under BWPORT_MAPLOAD_CHECK (LandDataManager_PortCheckView), it reads the matrix and draws nothing
+CALL	MovementAction_RunEast_Step0	MapObject_GetID	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunEast_Step0	MapObject_GetPreviousXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunEast_Step0	MapObject_GetPreviousZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunEast_Step0	MapObject_GetXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunEast_Step0	MapObject_GetZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunNorth_Step0	MapObject_GetID	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunNorth_Step0	MapObject_GetPreviousXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunNorth_Step0	MapObject_GetPreviousZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunNorth_Step0	MapObject_GetXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunNorth_Step0	MapObject_GetZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunSouth_Step0	MapObject_GetID	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunSouth_Step0	MapObject_GetPreviousXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunSouth_Step0	MapObject_GetPreviousZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunSouth_Step0	MapObject_GetXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunSouth_Step0	MapObject_GetZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunWest_Step0	MapObject_GetID	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunWest_Step0	MapObject_GetPreviousXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunWest_Step0	MapObject_GetPreviousZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunWest_Step0	MapObject_GetXCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	MovementAction_RunWest_Step0	MapObject_GetZCoord	port: the RunSpeed setting's note of a run step (PortSpeed4_InitRun); at the default setting only the ROM's MovementAction_InitWalk call is made
+CALL	PlayerAvatar_GetPreviousXCoord	MapObject_GetPreviousZCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	PlayerAvatar_GetPreviousXCoord	MapObject_GetXCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	PlayerAvatar_GetPreviousXCoord	MapObject_GetZCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	PlayerAvatar_GetPreviousZCoord	MapObject_GetPreviousXCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	PlayerAvatar_GetPreviousZCoord	MapObject_GetXCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	PlayerAvatar_GetPreviousZCoord	MapObject_GetZCoord	port: the tile a 1-frame step left (PortSpeed4_PosPrev, 4x speed); without such a step it returns the ROM's value
+CALL	ov05_021EE114	AreaLight_UseGlobalModelAttributes	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	ov05_021EE114	NNS_G3dGetMdlSet	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	ov05_021EE114	ov05_021F4CA8	port: the map model is loaded when its task starts (PortMapLoad_Sync), so it gets LandDataManager_Tick's outdoor light at once; Tick makes the same calls
+CALL	ov06_02249608	ov05_021F0514	port: only with Smooth motion (PortG3Tag_Shadow), the map object's sprite names the shadow's tag

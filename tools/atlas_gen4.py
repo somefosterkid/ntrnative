@@ -43,6 +43,13 @@ GEN4 = {
            "hdr": "hg"},
 }
 GEN4["ss"] = dict(GEN4["hg"], rom="ss")
+# Diamond / Pearl (ADAE / APAE; the ROM files baserom_d_us.nds, baserom_p_us.nds): the same layouts as Platinum's,
+# proven against both ROMs by atlas_tests.py; only the archives' names differ (the *_release.narc ones).
+GEN4["dp"] = {"rom": "d", "matrix": "fielddata/mapmatrix/map_matrix.narc",
+              "events": "fielddata/eventdata/zone_event_release.narc",
+              "scripts": "fielddata/script/scr_seq_release.narc",
+              "land": "fielddata/land_data/land_data_release.narc", "attr": 0x10, "hdr": "pt", "type_max": 0x10}
+GEN4["pe"] = dict(GEN4["dp"], rom="p")
 # MapHeader fields: (matrix, scripts, init, text, events) u16 offsets
 HDR = {"pt": (2, 4, 6, 8, 0x10), "hg": (4, 6, 8, 0xA, 0x10)}
 
@@ -58,15 +65,18 @@ def parse_header4(b, kind, zone):
             "entities": g(eo), "parent": NONE16, "name": g(0x12) & 0xFF, "type": typ, "area": b[0] if kind == "pt" else b[1]}
 
 
-def header_table(image, kind, n_matrix, n_events, n_scripts):
-    """(offset, count) of the longest run of 0x18-byte records in image whose ids fit their archives."""
+def header_table(image, kind, n_matrix, n_events, n_scripts, type_max=0xFF):
+    """(offset, count) of the longest run of 0x18-byte records in image whose ids fit their archives (and whose
+    map type byte at 0x16 is at most type_max: D/P's table is preceded and followed by tables whose words pass the
+    id tests but not that one)."""
     mo, so, io, _, eo = HDR[kind]
     best = (0, 0)
     for phase in range(0, 0x18, 2):
         n = (len(image) - phase) // 0x18
         run = 0
         for i, r in enumerate(struct.iter_unpack("<12H", image[phase:phase + n * 0x18])):
-            if r[mo // 2] < n_matrix and r[eo // 2] < n_events and r[so // 2] < n_scripts and r[io // 2] < n_scripts:
+            if (r[mo // 2] < n_matrix and r[eo // 2] < n_events and r[so // 2] < n_scripts and r[io // 2] < n_scripts
+                    and r[0xB] & 0xFF <= type_max):
                 run += 1
                 if run > best[1]:
                     best = (phase + (i + 1 - run) * 0x18, run)
@@ -145,7 +155,7 @@ def build4(rom, game, arc_path, matrix_edges):
     raw = [arc_path(rom, g[k]) for k in ("matrix", "events", "scripts", "land")]
     mats, ents, scripts, land = raw
     image = arm9(rom)
-    off, n = header_table(image, g["hdr"], len(mats), len(ents), len(scripts))
+    off, n = header_table(image, g["hdr"], len(mats), len(ents), len(scripts), g.get("type_max", 0xFF))
     zones, bad, matrices = [], 0, {}
     for z in range(n):
         h = parse_header4(image[off + 0x18 * z:off + 0x18 * (z + 1)], g["hdr"], z)

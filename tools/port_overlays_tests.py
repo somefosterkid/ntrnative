@@ -4,6 +4,7 @@ against a made-up ROM's overlay table; the overlay markers of a relinked game mo
 
     python3 tools/port_overlays_tests.py        # prints "ok" per test, exits 1 on a failure
 """
+import collections
 import struct
 import sys
 import tempfile
@@ -159,6 +160,72 @@ def test_pe_markers_take_only_the_ms_pragmas():
         assert win == '#pragma data_seg(".hgovldata")\n#pragma bss_seg(".hgovlbss")\n', win
         assert elf.startswith('#pragma clang section bss=".hgovlbss" data=".hgovldata"\n#endif\n'), elf
         assert "unsigned char bwovl_b001[16];" in text, text
+
+
+DP_SPEC = """Static arm9
+{
+    Address 0x02000000
+    Object main.o
+    Object plat_x__piece.o
+    Object asmonly.o
+    Object OS_x.o
+}
+
+Autoload ITCM
+{
+    Object OS_x.o (.itcm)
+}
+
+Overlay OVERLAY_00
+{
+    After arm9
+    Object ov00_0210.o
+    Object plat_underground_menu.o
+    Object nowhere.o
+}
+
+Overlay OVERLAY_01
+{
+    After OVERLAY_00
+    Object ov01_0220.o
+}
+"""
+
+
+def dp_tree(d):
+    for f in ["arm9/src/main.c", "arm9/asm/asmonly.s", "arm9/lib/NitroSDK/src/OS_x.c", "arm9/overlays/00/src/ov00_0210.c",
+              "arm9/overlays/01/asm/ov01_0220.s", "plat/split/plat_x__piece.c", "plat/src/underground/menu.c",
+              "arm7/asm/main.s"]:
+        (d / f).parent.mkdir(parents=True, exist_ok=True)
+        (d / f).write_text("")
+    (d / "arm9/arm9.lsf").write_text(DP_SPEC)
+
+
+def test_dp_objects_resolve_by_name_asm_has_no_row():
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        dp_tree(d)
+        stats = collections.Counter()
+        got = P.dp_lsf(DP_SPEC, d, stats=stats)
+    assert got[0][3] == ["arm9/src/main.c", "plat/split/plat_x__piece.c"], got[0]   # (the SDK's C is libntr's)
+    assert got[1][3] == [] and got[2][3] == ["arm9/overlays/00/src/ov00_0210.c", "plat/src/underground/menu.c"], got
+    assert got[3][3] == [] and got[3][2] == "OVERLAY_00", got[3]
+    assert stats["missing: nowhere.o"] == 1 and stats["asm"] == 2 and stats["arm9/lib"] == 1, stats
+
+
+def test_dp_layout_checked_against_a_rom():
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        dp_tree(d)
+        rom(d / "rom.nds", [(0, 0x02100000, 0x100, 0x20), (1, 0x02100120, 0x40, 0)])
+        ovs, main = P.dp_overlays("d", d / "rom.nds", d)
+        assert [o[:4] for o in ovs] == [(0, 0x02100000, 0x100, 0x20), (1, 0x02100120, 0x40, 0)] and len(main) == 2
+        rom(d / "rom.nds", [(0, 0x02100000, 0x100, 0x20), (1, 0x02100140, 0x40, 0)])
+        try:
+            P.dp_overlays("d", d / "rom.nds", d)
+        except SystemExit:
+            return
+    raise AssertionError("an overlay off its After was accepted")
 
 
 def main():

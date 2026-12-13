@@ -1,0 +1,18 @@
+pokeplatinum-bgnotilemap.patch (tools/pokeplat_gen.py applies it to build/pokeplatinum): a layer without a tilemap buffer is not copied to
+VRAM. The watch takes the pen from its first frame to its last, also before its background is set up and after it is freed (a battle or a
+map change begins or ends): a touch on one of its two buttons then copied from address 0. The DS reads what lies there; the PC crashes.
+Found by the interaction sweep (docs/dp-sweeps.md). Diamond/Pearl's twin is in pokediamond-hand.patch.
+diff --git a/src/bg_window.c b/src/bg_window.c
+--- a/src/bg_window.c
++++ b/src/bg_window.c
+@@ -770,6 +770,10 @@
+ 
+ void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer)
+ {
++    if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
++        return;
++    }
++
+     Bg_CopyTilemapBufferRangeToVRAM(bgConfig,
+         bgLayer,
+         bgConfig->bgs[bgLayer].tilemapBuffer,

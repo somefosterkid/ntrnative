@@ -148,6 +148,63 @@ def test_gen4_rom():
             assert [w["to"] for w in data["zones"][a]["warps"]] == [412, 414, 416, 417]   # the four houses' doors
 
 
+def test_gen4_header_table_type_filter():
+    # D/P: a table of the same shape ahead of the headers passes the id tests; its map type byte (0x16) is too big
+    rec = lambda mat, typ: struct.pack("<BB9H4B", 0x55, 0x55, mat, 1, 2, 3, 0, 0, 0, 0, 0, 0x55, 0x55, typ, 0x55)  # noqa: E731
+    image = b"\xff" * 0x30 + rec(0, 0x18) + rec(1, 0x18) + rec(0, 1) + rec(1, 2) + b"\xff" * 0x30
+    assert len(rec(0, 0)) == 0x18
+    assert A.atlas_gen4.header_table(image, "pt", 2, 1, 4) == (0x30, 4)
+    assert A.atlas_gen4.header_table(image, "pt", 2, 1, 4, 0x10) == (0x30 + 2 * 0x18, 2)
+
+
+def test_dp_rom():
+    """Diamond and Pearl (dp, pe): 559 zones (pret's MAP_* count), every event file parses to its end, every warp leads to a
+    zone (but the 6 special ones, destination 0xFFF) and to an existing warp of it, the land files are laid out as
+    Platinum's (0x10 byte header, 0x800 attribute bytes), and the two ROMs hold the same map data."""
+    import struct as st
+    built = []
+    for game in ("dp", "pe"):
+        g = A.atlas_gen4.GEN4[game]
+        if not (A.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).exists():
+            print("skip test_dp_rom %s: no orig/baserom_%s_us.nds" % (game, g["rom"]))
+            return
+        rom = (A.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).read_bytes()
+        d = A.atlas_gen4.build4(rom, game, A.arc_path, A.matrix_edges)
+        zs = d["zones"]
+        assert len(zs) == 559 and d["header_table"] == [978364, 559] and d["entity_size_mismatch"] == 0 and d["matrices"] == 245
+        warps = [w for z in zs for w in z["warps"]]
+        assert (len(warps), sum(len(z["npcs"]) for z in zs), sum(len(z["bg"]) for z in zs),
+                sum(len(z["triggers"]) for z in zs)) == (1118, 3160, 566, 114)
+        special = [w for w in warps if w["to"] >= len(zs)]
+        assert len(special) == 6 and {w["to"] for w in special} == {0xFFF}
+        for w in warps:
+            if w["to"] < len(zs):
+                assert w["to_warp"] < len(zs[w["to"]]["warps"]), w
+        back = sum(zs[w["to"]]["warps"][w["to_warp"]]["to"] == z["zone"] for z in zs for w in z["warps"] if w["to"] < len(zs))
+        assert back == 988   # the rest are one-way (holes, ladders into a different room)
+        land = A.arc_path(rom, g["land"])
+        for b in land:
+            a, m, bd, sd = st.unpack_from("<4I", b, 0)
+            assert a == 0x800 and 0x10 + a + m + bd + sd == len(b)
+        built.append(d)
+    assert built[0]["zones"] == built[1]["zones"] and built[0]["edges"] == built[1]["edges"]
+
+
+def test_dp_scripted_doors():
+    """Diamond and Pearl have scripted doors from tools/story.py (the command reader of tools/story_arm.py); both ROMs the same."""
+    import story
+    got = []
+    for game in ("dp", "pe"):
+        g = A.atlas_gen4.GEN4[game]
+        if not (A.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).exists():
+            print("skip test_dp_scripted_doors %s: no ROM" % game)
+            return
+        data = A.atlas_gen4.build4((A.ROOT / "orig" / ("baserom_%s_us.nds" % g["rom"])).read_bytes(), game, A.arc_path, A.matrix_edges)
+        got.append(story.scripted_edges(game, data))
+    assert got[0] == got[1] and len(got[0]) >= 20, len(got[0])
+    assert all({"from", "to", "tok", "how"} <= set(e) for e in got[0])
+
+
 for name, fn in list(globals().items()):
     if name.startswith("test_"):
         fn()

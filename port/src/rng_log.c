@@ -1,7 +1,7 @@
 // BWPORT_RNGLOG=1: "bwport: rng f<V-blank> n<draws> h<hash>" on stderr for each V-blank in which the game drew random numbers
 // from its main generators: how many, and an FNV-1a hash of the values in order (Black, White: gfl_use.c's GFL_RandomLC and
 // GFL_RandomLCAlt, gf_standard.c's GFL_RandomMT; Black 2, White 2: pokebw2's same three; Platinum: math_util.c's LCRNG_Next
-// and MTRNG_Next; HeartGold, SoulSilver: math_util.c's LCRandom and MTRandom). Two pinned runs that draw the same numbers in
+// and MTRNG_Next; HeartGold, SoulSilver: math_util.c's LCRandom and MTRandom; Diamond, Pearl: the same two, their own math_util.c). Two pinned runs that draw the same numbers in
 // the same V-blanks print the same lines: the A/B check of a switch that must not change the game (docs/speed-options.md).
 // Every platform; nothing is printed unless it is set.
 #include <nitro.h>

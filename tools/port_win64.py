@@ -167,6 +167,7 @@ def build(tools, game, jobs, extra):
         f.write(f"[constants]\nmingw = '{mingw}'\n")
     game_args = {'platinum': ['-Dplatinum=true'], 'heartgold': ['-Dhgss=true'], 'soulsilver': ['-Dhgss=true']}.get(
         game, ['-Dplatinum=false', '-Dhgss=false', '-Db2w2=disabled'])
+    game_args = game_args + ['-Ddp=false']   # (a one-game or Gen 5 dev build: dp is on by default, a release build is port_win64.sh's)
     env = env_for(tools)
     py = os.path.join(tools, 'venv', 'Scripts', 'python.exe')
     subprocess.check_call([py, os.path.join(REPO, 'tools', 'port_wraps.py'), b, '--native-file', consts, '--native-file',

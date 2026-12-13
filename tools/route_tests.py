@@ -102,7 +102,7 @@ LEG = {"name": "t", "start": "NEWGAME", "pilot": "W1", "end": "zone 5 1,2", "sav
 DONE_LOG = "pilot: script done at V-blank 7\npos: black Z zone 5 1,2\n"
 
 
-def run_fake(leg, log_text, dump=False, map_kept=False, tag="", shot=0):
+def run_fake(leg, log_text, dump=False, map_kept=False, tag="", shot=0, game="b"):
     """R.run_leg with the game faked: (verdict, where, the env the game got, the map dir)"""
     import argparse
     import subprocess
@@ -126,11 +126,14 @@ def run_fake(leg, log_text, dump=False, map_kept=False, tag="", shot=0):
         saved = (R.WORK, R.base_root, subprocess.run)
         R.WORK, R.base_root, subprocess.run = Path(d) / "work", lambda g: base, fake
         try:
-            v, where, _ = R.run_leg("b", leg, args, {}, tag=tag)
-            mapdir = R.WORK / f"b-{leg['name']}{tag}-map"
+            v, where, _ = R.run_leg(game, leg, args, {}, tag=tag)
+            mapdir = R.WORK / f"{game}-{leg['name']}{tag}-map"
             return v, where, seen[0], mapdir.exists()
         finally:
             R.WORK, R.base_root, subprocess.run = saved
+
+
+KEPT = {}
 
 
 def run_cmds(leg, runs, gdb_flag=False):
@@ -149,6 +152,7 @@ def run_cmds(leg, runs, gdb_flag=False):
         out.mkdir(parents=True, exist_ok=True)
         (out / "log.txt").write_text(text)
         (out / "verdict.txt").write_text(pr + "\n")
+        (Path(env["BWPORT_MAPDUMP"]) / "run.txt").write_text(f"run {len(cmds)}")
 
     args = argparse.Namespace(chain=False, skip=8, cap=60, hang=20, fast_opts=True, cheat=True, gpu=False, map=False, shot=0,
                               gdb=gdb_flag)
@@ -159,6 +163,8 @@ def run_cmds(leg, runs, gdb_flag=False):
         R.WORK, R.base_root, subprocess.run = Path(d) / "work", lambda g: base, fake
         try:
             v, where, _ = R.run_leg("b", leg, args, {})
+            KEPT.clear()   # what the failed first run left (its game log, its map dir's file) and where the line says it is
+            KEPT.update({str(f.relative_to(R.WORK)): f.read_text() for f in R.WORK.rglob("*") if f.is_file() and "nogdb" in str(f)})
             return v, where, cmds
         finally:
             R.WORK, R.base_root, subprocess.run = saved
@@ -178,6 +184,8 @@ def test_legs_run_without_gdb_and_a_crash_or_hang_runs_again_under_gdb():
     assert v == "hang" and len(cmds) == 1
     v, where, cmds = run_cmds(LEG, [("pos: x\n", "crash SIGABRT in ?, frame 9"), (DONE_LOG, "reached-frame 5 in 1 s (5 fps)")])
     assert v == "crash" and "not reproduced under gdb: ok" in where and len(cmds) == 2
+    game_log, maps = f"b-{LEG['name']}.game.nogdb.log", f"b-{LEG['name']}-map.nogdb"   # the failed run's own files, not the second's
+    assert KEPT[game_log] == "pos: x\n" and KEPT[f"{maps}/run.txt"] == "run 1" and game_log in where and f"{maps}/" in where
     v, where, cmds = run_cmds(LEG, [("pos: x\n", crash)], gdb_flag=True)   # --gdb: gdb every time, no second run
     assert v == "crash" and len(cmds) == 1 and "--no-gdb" not in cmds[0]
 
@@ -189,6 +197,19 @@ def test_every_run_has_a_map_dump_and_keeps_it_on_failure():
     assert v == "ok" and kept
     v, where, env, kept = run_fake(LEG, "pilot: script done at V-blank 7\npos: black Z zone 5 9,9\n")
     assert v == "off-route" and kept and "(want zone 5 1,2)" in where and "map=" in where and where.rstrip().endswith("-map/")
+
+
+def test_dp_log_pos_line_and_end():
+    """Diamond's and Pearl's logs: the last `pos: GAME Z zone N x,z` (with or without the V-blank suffix, as route_test.c prints them)
+    is the leg's end; the same zone and tile passes, another tile or zone is off-route and names the end"""
+    for game in ("dp", "pe"):
+        log = f"pilot: script done at V-blank 7\npos: {game} Z zone 414 3,4\npos: {game} Z zone 5 1,2 (V-blank 9)\n"
+        v, where, env, kept = run_fake(LEG, log, game=game)
+        assert v == "ok", (game, v, where)
+        v, where, env, kept = run_fake(LEG, log.replace("zone 5 1,2", "zone 5 1,3"), game=game)
+        assert v == "off-route" and "(want zone 5 1,2)" in where, (game, v, where)
+        v, where, env, kept = run_fake(LEG, log.replace("zone 5 1,2", "zone 6 1,2"), game=game)
+        assert v == "off-route" and "(want zone 5 1,2)" in where, (game, v, where)
 
 
 def test_parallel_repeat_runs_have_a_work_dir_of_the_same_length():
@@ -690,6 +711,82 @@ def test_save_state_hg_fixture():
     both = bytearray(new)
     both[0:0xF628] = old[0:0xF628]   # the older slot holds old data with a valid footer; the newer one still wins
     assert S.Save("hg", bytes(both)).money == 8388
+
+
+def dp_save(counter, money, badges, party, items, var, flags, zone, tile, face=1, slot=0):
+    """a Diamond/Pearl-layout fixture of made-up bytes (route_state.GEN4['dp']): the 0x14 byte chunk footer at the end of the 0xC100 block"""
+    d = bytearray(0x80000)
+    for s in (0, 0x40000):
+        struct.pack_into("<4I", d, s + 0xC100 - 0x14, counter if s == slot else counter - 1, 1, 0xC100, 0x20060623)
+    o = slot
+    struct.pack_into("<5i", d, o + 0x1238, zone, -1, tile[0], tile[1], face)
+    struct.pack_into("<I", d, o + 0x78, money)
+    d[o + 0x7E] = badges
+    struct.pack_into("<ii", d, o + 0x90, 6, len(party))
+    for i, p in enumerate(party):
+        d[o + 0x98 + 0xEC * i: o + 0x98 + 0xEC * (i + 1)] = p
+    for i, (item, n) in enumerate(items):
+        struct.pack_into("<2H", d, o + 0x624 + 4 * i, item, n)
+    struct.pack_into("<H", d, o + 0xD9C + 2 * (var[0] - 0x4000), var[1])
+    for f in flags:
+        d[o + 0xD9C + 0x240 + f // 8] |= 1 << (f % 8)
+    return bytes(d)
+
+
+def test_save_state_dp_fixture():
+    """Diamond/Pearl save (made-up bytes): the newer slot, money, badges, party, bag, vars, flags, Location; Pearl reads the same layout"""
+    import route_state as S
+    mon = gen4_pkm(387, 5, ((33, 35), (45, 40), (0, 0), (0, 0)), 20)
+    new = dp_save(7, 3000, 0b11, [mon], [(4, 5)], (0x4010, 9), [0x77, 2000], 411, (100, 200), face=2, slot=0x40000)
+    s = S.Save("dp", new)
+    assert (s.zone, s.tile, s.face, s.money, s.badges) == (411, (100, 200), 2, 3000, 2), (s.zone, s.tile)
+    assert [p[:2] for p in s.party] == [(387, 5)] and s.bag["items"] == {4: 5} and s.works == {0x4010: 9} and s.flags == {0x77, 2000}
+    assert S.Save("pe", new).money == 3000 and S.GEN4["pe"] is S.GEN4["dp"]
+    old = dp_save(6, 1, 0, [mon], [], (0x4010, 0), [], 9, (1, 2))
+    both = bytearray(new)
+    both[0:0xC100] = old[0:0xC100]
+    assert S.Save("dp", bytes(both)).money == 3000
+    try:
+        S.Save("dp", bytes(0x80000))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a blank save was accepted")
+
+
+def test_dp_seam_names():
+    import route_seam
+    assert route_seam.names_for("dp") == {} and route_seam.names_for("pe") == {} and "dp" in route_seam.GEN4
+
+
+def test_dp_game_rows():
+    assert R.GAMES["dp"][0] == "ADAE" and R.GAMES["pe"][0] == "APAE" and R.GAMES["dp"][2] == "baserom_d_us.nds" and R.GAMES["pe"][2] == "baserom_p_us.nds"
+    assert R.PORT_RUN_GAME["dp"] == "diamond" and R.PORT_RUN_GAME["pe"] == "pearl"
+    assert set(R.SAVE_START) >= {"dp", "pe"} and set(R.FORK_AT) >= {"dp", "pe"}
+    dp, pe = R.read_legs("dp"), R.read_legs("pe")   # one story: the same legs, each on its own saves
+    assert dp and repr(dp).replace("dp-", "pe-") == repr(pe)
+    assert "dp" not in R.GEN5 and "pe" not in R.GEN5
+
+
+def test_port_pt_dp_strict():
+    """Platinum -> D/P: the end must be Platinum's zone and tile (no learning, no run of the Platinum leg); the pairs and save names"""
+    assert ("pt", "dp") in P.PAIRS and P.map_save("pt-room", "pt", "dp") == "dp-room" and P.map_save("platinum-x", "pt", "dp") == "dp-x"
+    leg = dict(PORT_LEG, start="pt-v7", save="pt-v8")
+    for game, runs, ok_, text in (("dp", {"dp": ("ok", "zone 568 14,18", 1, "aa")}, False, "STOP ends at zone 568 14,18 (pt: zone 568 14,12)"),
+                                  ("dp", {"dp": PORT_SAME}, True, "ported zone 568 14,12")):
+        w = PortWorld(tempfile.mkdtemp(), runs, {})
+        try:
+            ok, lines = P.port_one(argparse.Namespace(src="pt", dst="dp", repeat=2), argparse.Namespace(map=False), leg, P.dst_leg(leg, "pt", "dp", {"pt-v7": "dp-v7"}))
+            assert ok == ok_ and text in lines[0] and all(x[0] == "dp" for x in w.log), lines
+        finally:
+            w.restore()
+
+
+def test_port_dp_pe():
+    assert ("dp", "pe") in P.PAIRS and ("pe", "dp") in P.PAIRS
+    assert P.map_save("dp-gym1", "dp", "pe") == "pe-gym1" and P.map_save("diamond-x", "dp", "pe") == "pe-x" and P.map_save("-", "dp", "pe") == "-"
+    assert P.map_save("pe-gym1", "pe", "dp") == "dp-gym1" and P.map_save("dp-x", "pe", "dp") == "dp-dp-x"
+    assert P.swap_game("Diamond: Route 201 (route dp r201 from dp-start)", "dp", "pe") == "Pearl: Route 201 (route pe r201 from pe-start)"
 
 
 def seam_pair():

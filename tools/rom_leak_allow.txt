@@ -54,7 +54,7 @@ lib/dwcutil/src/keyboard10.c 57  # SDK / third-party constants (same in every DS
 lib/dwcutil/src/sceneSetList.c 49  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
 lib/dwcutil/src/sceneSetSelectAp.c 114  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
 lib/dwcutil/src/sceneSetSelectWay.c 130  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
-lib/msl/src/locale.c 191  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
+lib/msl/src/locale.c 381  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
 lib/msl/src/math/e_rem_pio2.c 392  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
 lib/msl/src/runtime/fp.c 512  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
 lib/msl/src/strtold.c 67  # SDK / third-party constants (same in every DS game): sine, CRC, MD5, SHA, JPEG, ADPCM, HW tables
@@ -126,8 +126,8 @@ third_party/pokeheartgold/asm/macros/movement.inc 138  # HG/SS decomp: movement 
 third_party/pokeheartgold/asm/overlay_70_02237F64_0223826C_02246358.s 257  # HG/SS decomp: the GTS server URL strings (.asciz), the same text in Platinum; limit raised by the fixed checker 2026-11-26 (lk3)
 third_party/pokeheartgold/asm/overlay_70_02237F64_0224613C.s 893  # HG/SS decomp: the GTS server URL strings (.asciz), the same text in Platinum; limit raised by the fixed checker 2026-11-26 (lk3)
 third_party/pokeheartgold/include/bg_window.h 55  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
-third_party/pokeheartgold/include/constants/battle.h 51  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
-third_party/pokeheartgold/include/map_object.h 63  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
+third_party/pokeheartgold/include/constants/battle.h 186  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
+third_party/pokeheartgold/include/map_object.h 64  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
 third_party/pokeheartgold/src/application/capsule_menu/graphics.c 52  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
 third_party/pokeheartgold/src/battle/battle_command.c 133  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
 third_party/pokeheartgold/src/battle/battle_system.c 133  # HG/SS decomp: numbers in code (case labels, call args, enum/flag values), chance match of another game's bytes
@@ -153,12 +153,12 @@ port/subprojects/libntr/include/twl/mi/common/dma.h 128  # libntr (MIT, upstream
 port/subprojects/libntr/include/twl/rtc/common/type_ex.h 128  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/libntr/include/twl/specfiles/default.bnr 1866  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data; limit raised by the fixed checker 2026-11-26 (lk3)
 port/subprojects/libntr/libraries/card/src/card_hash.c 128  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
-port/subprojects/libntr/libraries/dgt/prebuilt/libdgt.a 3853  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
+port/subprojects/libntr/libraries/dgt/prebuilt/libdgt.a 3869  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
 port/subprojects/libntr/libraries/fs/src/fs_overlay.c 128  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/libntr/libraries/fx/src/fx_atanidx.c 325  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/libntr/libraries/fx/src/fx_sincos.c 16449  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/libntr/libraries/rtc/src/convert.c 115  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
-port/subprojects/libntr/libraries/sim/src/imgui/imgui_draw.cpp 1155  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data; limit raised by the fixed checker 2026-11-26 (lk3)
+port/subprojects/libntr/libraries/sim/src/imgui/imgui_draw.cpp 1265  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data; limit raised by the fixed checker 2026-11-26 (lk3) (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
 port/subprojects/libntr/libraries/sim/src/sim_audio.cpp 598  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/libntr/libraries/sim/src/sim_main.cpp 189  # libntr (MIT, upstream cybervisi0n/libntr, tools/libntr_fold.py): third-party SDK code, tables and a prebuilt library, not game data
 port/subprojects/packagefiles/libntr-ours.patch 125  # our changes to libntr as a diff (public export): its sim_main.cpp hunks hold two chance runs of small integer literals (GL code), the same chance matches sim_main.cpp has above; not game data
@@ -177,7 +177,7 @@ port/subprojects/libntr/libraries/wm_arm7/src/wmsp_system.c 115  # libntr (MIT, 
 
 lib/dwc/src/ghttp/ghttpConnection.c 78  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
 lib/dwc/src/sc/sciWebServices.c 50  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
-lib/dwcutil/src/dwc_mov_wh.c 48  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
+lib/dwcutil/src/dwc_mov_wh.c 209  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game) (limit raised 12-12: Diamond/Pearl ROMs added to the scan)
 lib/msl/include/ctype.h 48  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
 lib/nitro/sdk/nitro/pad/common/pad.h 51  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
 lib/nnsys/include/nnsys/g2d.h 52  # found by the fixed checker 2026-11-26 (lk3.md): Nintendo SDK / third-party text or table (same in every game)
@@ -201,3 +201,60 @@ third_party/pokeheartgold/src/overlay_72_02237BD0_02237C30.c 50  # found by the 
 third_party/pokeheartgold/src/overlay_88_0225983C.c 50  # found by the fixed checker 2026-11-26 (lk3.md): HG/BW2 decomp: a coincidence pattern, an SDK/network string or an HG table to vendor out
 third_party/pokeheartgold/src/overlay_96_02209F8C_0220AF64_0220B0A4.c 51  # found by the fixed checker 2026-11-26 (lk3.md): HG/BW2 decomp: a coincidence pattern, an SDK/network string or an HG table to vendor out
 third_party/pokeheartgold/src/unk_02014A08_02014A08.c 49  # found by the fixed checker 2026-11-26 (lk3.md): HG/BW2 decomp: a coincidence pattern, an SDK/network string or an HG table to vendor out
+lib/nitro/sdk/nitro/wbt.h 112  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+port/subprojects/libntr/include/nitro/wbt.h 112  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+port/subprojects/libntr/include/simulator/imgui/imgui.hpp 498  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+port/subprojects/libntr/libraries/el/include/elf.h 51  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+port/subprojects/libntr/libraries/sim/include/ImGuiFileDialog.h 64  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+port/subprojects/libntr/libraries/sim/include/imgui_internal.h 118  # SDK / third-party (libntr upstream, Nintendo SDK constants, ImGui font): found 12-12 when Diamond/Pearl joined the scan; <=64-byte counter runs and library code, not game data
+src/system/wipe_sub.c 398  # REPORTED 12-12: u32 tables (start/end) matching Diamond/Pearl arm9 code data; small geometry parameters of the wipe effect, same kind as the listed src/ parameter tables
+third_party/pokebw2/include/constants/battle.h 56  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokebw2/include/constants/tr_ai.h 56  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokebw2/src/system/wipe_sub.c 398  # REPORTED 12-12: u32 tables (start/end) matching Diamond/Pearl arm9 code data; small geometry parameters of the wipe effect, same kind as the listed src/ parameter tables
+third_party/pokeheartgold/include/constants/global_fieldmap.h 60  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokeheartgold/include/constants/move_effects.h 51  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokeheartgold/include/constants/pokemon.h 100  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokeheartgold/src/overlay_07_02221AE4_02221C8C.c 55  # decomp header or table: <=64-byte counter/enum runs (0,1,2,...) that also occur in the Diamond/Pearl ROM, found 12-12 when they joined the scan; no game data
+third_party/pokediamond/arm9/src/filesystem.c 363  # D/P decomp: the NARC path names of the ROM filesystem (strings, names not data; the same paths as in the public decomp)
+third_party/pokediamond/arm9/src/rs_migrate_string.c 136  # D/P decomp: the table is blank (rows in port/assets_*.tsv); what matches is the zeros of its rows with the digit labels in the comments (0 1 2 ...)
+third_party/pokediamond/include/constants/battle.h 50  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/include/constants/pokemon.h 100  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/include/map_object.h 64  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build/generated/ai_flags.h 132  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build/generated/move_battle_effects.h 102  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build/generated/move_ranges.h 128  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build/generated/pokemon_data_params.h 200  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build/generated/vars_flags.h 204  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build_dp/battle/healthbox.h 56  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/build_dp/generated/pokemon_data_params.h 200  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/hg/include/constants/battle.h 186  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/hg/include/constants/global_fieldmap.h 60  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/hg/include/constants/move_effects.h 51  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/hg/include/constants/pokemon.h 100  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/hg/include/map_object.h 64  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/battle/healthbox.h 56  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/constants/battle/condition.h 238  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/constants/battle/moves.h 128  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/constants/battle/system_control.h 64  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/constants/dp_mon_data.h 102  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/constants/map_object.h 66  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/dp_mon_data.h 102  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/gts_application/networking.h 50  # D/P decomp: the GTS server URL string, the same text in Platinum and HG/SS (allowed there too)
+third_party/pokediamond/plat/include/player_avatar.h 52  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/include/wifi_battle_tower/http.h 50  # D/P decomp: the GTS server URL string, the same text in Platinum and HG/SS (allowed there too)
+third_party/pokediamond/plat/ly_dp/battle/healthbox.h 56  # D/P decomp: numbers in code (enum/flag/struct-field values, case labels, small coordinate lists), chance match of another game's bytes
+third_party/pokediamond/plat/split/notwin_charsprite_ld__CharacterSprite_LoadTiledData.c 100  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/notwin_charsprite_tiled__CharacterSprite_LoadTiledPokemonSprite.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_battle_battle_script__ov11_0223C490.c 133  # D/P decomp: case labels of a switch (TAG_* values) in code, chance match of Platinum bytes
+third_party/pokediamond/plat/split/plat_battle_battle_system__ov11_0223178C.c 133  # D/P decomp: case labels of a switch (TAG_* values) in code, chance match of Platinum bytes
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012004.c 108  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012110.c 100  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_0201219C.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_020122B8.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012394.c 104  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012400.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012420.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_0201244C.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_020124B4.c 104  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012530.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data
+third_party/pokediamond/plat/split/plat_character_sprite__sub_02012560.c 96  # D/P decomp: the SUB_REGION_ORDER macro, six 4-number rectangles (0..8) written in the code; chance match with HG code data

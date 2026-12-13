@@ -70,8 +70,9 @@ typedef struct {
 
 // Black 2 and White 2 on the PC (GNU ld, lld, PE): their overlays' data is outside the script's table (port/machine/gnu_ovl_section.h,
 // tools/port_overlays.py puts it at the end of .ovldata and .ovlbss), so they have a table of their own, made as the Mach-O build
-// makes each game's from the markers in PortGame; Black and White (ovlCount NULL) keep the script's.
-#if defined(BWPORT_OVL_SCRIPT) && !defined(BWPORT_OVL_MACHO) && (defined(BWPORT_B2) || defined(BWPORT_W2) || defined(BWPORT_PLAT))
+// makes each game's from the markers in PortGame; Black and White (ovlCount NULL) keep the script's. Any Gen 4 game the same, also
+// in a build without Black 2 and Platinum (Diamond with Black's table: overlays 5 and 6 at one address, the second never loaded).
+#if defined(BWPORT_OVL_SCRIPT) && !defined(BWPORT_OVL_MACHO) && (defined(BWPORT_B2) || defined(BWPORT_W2) || defined(BWPORT_PLAT) || defined(BWPORT_HGSS) || defined(BWPORT_DP))
 #define BWPORT_OVL_GAMES
 #endif
 
@@ -226,7 +227,7 @@ static struct {
     const PortGame *game;
     PortOvlTable *tab;
     u8 *snapshot;
-} sGames[8];   // (5 games have tables: Black 2, White 2, Platinum, HeartGold, SoulSilver)
+} sGames[8];   // (7 games have tables: Black 2, White 2, Platinum, HeartGold, SoulSilver, Diamond, Pearl)
 
 void PortOvl_SetGame(const PortGame *g) {
     u32 i, k, n;
@@ -524,7 +525,7 @@ BOOL FS_LoadOverlayImageAsync(FSOverlayInfo *p_ovi, FSFile *p_file) {
 }
 
 // Platinum's NitroStaticInit table (port/include_plat/nitro/sinit.h): each file's init and an address in its .ovlbss.
-#define BWOVL_SINIT_MAX 64
+#define BWOVL_SINIT_MAX 128   // Platinum's and Diamond/Pearl's: one exe holds both
 static struct {
     void (*fn)(void);
     const void *anchor;

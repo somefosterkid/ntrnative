@@ -1,8 +1,7 @@
 # NTR Native
 
 Decompiled Nintendo DS games rebuilt as native apps, with our own renderers and sound core, for Pokémon Black, White,
-Black 2, White 2, Platinum, HeartGold and SoulSilver; Diamond and Pearl will be added when their decompilation is
-finished. "NTR" is the DS's product code. Bring your own ROM: none is included or will be provided.
+Black 2, White 2, Platinum, HeartGold, SoulSilver, Diamond and Pearl. "NTR" is the DS's product code. Bring your own ROM: none is included or will be provided.
 
 ## Games
 
@@ -15,8 +14,11 @@ finished. "NTR" is the DS's product code. Bring your own ROM: none is included o
 | Platinum (Rev 1) | `0862ec35b24de5c7e2dcb88c9eea0873110d755c` |
 | HeartGold | `4fcded0e2713dc03929845de631d0932ea2b5a37` |
 | SoulSilver | `f8dc38ea20c17541a43b58c5e6d18c1732c7e582` |
+| Diamond | `a46233d8b79a69ea87aa295a0efad5237d02841e` |
+| Pearl | `99083bf15ec7c6b81b4ba241ee10abd9e80999ac` |
 
-All seven play on Windows, Linux, Android, macOS and iOS, in one app that switches between them. Scripted runs play
+The first seven play on Windows, Linux, Android, macOS and iOS, in one app that switches between them. Diamond and Pearl are built into the
+Windows, Linux, Android, macOS and iOS apps too. Scripted runs play
 Black, White, Black 2, White 2 and Platinum from a new game to the credits, and HeartGold and SoulSilver from a new
 game to the credits, then on through Kanto's eight gyms to Red on Mt. Silver. Online play, DS Protect and the DSi-only features are not supported. Black 2 and White 2:
 [docs/black2-white2.md](docs/black2-white2.md).
@@ -69,18 +71,18 @@ Linux or WSL: Python 3.11+, meson 1.3+, ninja, clang, g++, SDL2 and enet ([docs/
   Apple ID. Import your ROM in the app.
 
 The Windows build needs SDL2 and enet built for mingw-w64 ([docs/libntr/build.md](docs/libntr/build.md), "win64").
-Every game is built in on every platform: Black, White, Black 2, White 2, Platinum, HeartGold and SoulSilver; their data comes
-from the ROM the app imports. The Generation IV games' meson options `platinum` and `hgss` are on by default;
-`-Dplatinum=false` or `-Dhgss=false` leaves one out. A build directory made before that keeps its old options: delete it,
-or `meson configure DIR -Dplatinum=true -Dhgss=true`. Black 2 and White 2 are built from the vendored, patched pokebw2
-code in `third_party/pokebw2` (no network). The app imports your ROM on first start (any of the seven); saves and
+Every game is built in on Windows, Linux and Android: Black, White, Black 2, White 2, Platinum, HeartGold, SoulSilver, Diamond and
+Pearl, on macOS and iOS too; their data comes from the ROM the app imports. The Generation IV games' meson
+options `platinum`, `hgss` and `dp` are on by default; `-Dplatinum=false`, `-Dhgss=false` or `-Ddp=false` leaves one out. A build
+directory made before that keeps its old options: delete it, or `meson configure DIR -Dplatinum=true -Dhgss=true -Ddp=true`. Black 2 and White 2 are built from the vendored, patched pokebw2
+code in `third_party/pokebw2` (no network). The app imports your ROM on first start (any of the nine); saves and
 settings live beside it ([docs/launcher.md](docs/launcher.md)). The exe with every game is about 325 MB unstripped on
 Linux (Gen 5 only: 119 MB).
 
 Platinum's first build fetches pret's pokeplatinum (the git submodule `third_party/pokeplatinum`, pinned to one commit;
 `git submodule update --init` does the same by hand), a pinned meson and the helper projects pret's header generators
 use (metang, yyjson), so it needs the network once. HeartGold's and SoulSilver's first build needs it for the same
-meson and helpers; their game code is already in `third_party/pokeheartgold`.
+meson and helpers; their game code is already in `third_party/pokeheartgold`, and Diamond's and Pearl's in `third_party/pokediamond`.
 
 The ROM build (the matching decompilation: it rebuilds the DS ROMs byte for byte) needs your dumps in `orig/`.
 `baserom_b_us.nds` (Black) is required there, as the ROM build starts from it; `baserom_w_us.nds` (White) is optional and
@@ -105,7 +107,7 @@ A tour of the code for contributors (layers, the games in one app, the build wit
   plus Nintendo's online (Wi-Fi) library, which comes from your ROM and is unused: online play is stubbed. White builds from
   the same source ([docs/white.md](docs/white.md)).
 - **Generation IV**: Platinum compiles pret's decompiled C; HeartGold and SoulSilver compile our decompilation, built on
-  pret's unfinished pokeheartgold. Both run on libntr and our NitroSystem, with our 64-bit work (pointer widths, struct
+  pret's unfinished pokeheartgold; Diamond and Pearl the same way, on pret's unfinished pokediamond. All run on libntr and our NitroSystem, with our 64-bit work (pointer widths, struct
   layouts).
 - **Port**: the game's C runs natively on [libntr](https://github.com/cybervisi0n/libntr), a NitroSDK for PC, with our own
   NitroSystem (`lib/nnsys`, [docs](docs/nnsys-port.md)).
@@ -124,7 +126,7 @@ or links to them, will be closed.
 
 ## Status and license
 
-Work in progress. GPL-3.0, see [LICENSE](LICENSE); it covers our work, not pret's code in `third_party/pokeheartgold` or
+Work in progress. GPL-3.0, see [LICENSE](LICENSE); it covers our work, not pret's code in `third_party/pokeheartgold` and `third_party/pokediamond` or
 the pokeplatinum that Platinum's build fetches (no license file upstream). Every project we use and its license is in
 [THIRD_PARTY.md](THIRD_PARTY.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -141,7 +143,8 @@ the pokeplatinum that Platinum's build fetches (no license file upstream). Every
 - **[pret](https://github.com/pret)**: Platinum is built from their [pokeplatinum](https://github.com/pret/pokeplatinum),
   made to run on 64-bit hosts by our patches; the credit for that decompilation goes to pret and its contributors.
   HeartGold and SoulSilver start from their unfinished [pokeheartgold](https://github.com/pret/pokeheartgold): we
-  decompiled the rest of the game's code into C and typed its data structures for 64-bit hosts.
+  decompiled the rest of the game's code into C and typed its data structures for 64-bit hosts. Diamond and Pearl start from their
+  [pokediamond](https://github.com/pret/pokediamond) the same way.
 - The DS decompilation community: the other pret projects, [zeldaret](https://github.com/zeldaret)'s
   st and ph and the kh decompilations (Metrowerks library C), taxicat1's dsprot, and the authors of dsd and
   decomp-permuter.

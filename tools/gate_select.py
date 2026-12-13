@@ -12,14 +12,14 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from change_map import PLAT_ONLY, HG_ONLY, OTHER_PLATFORM, WIN_ONLY   # the map shared with the round's selector (A7)
+from change_map import PLAT_ONLY, HG_ONLY, DP_ONLY, OTHER_PLATFORM, WIN_ONLY   # the map shared with the round's selector (A7)
 
 CHECKS = ['rom', 'port', 'cores', 'switch', 'sweep', 'touch', 'apk']
 DECOMP = re.compile(r'^(src|lib|include|config|asm|extract)/|^(configure\.py|build\.ninja)$')
 HEADERS = re.compile(r'^(include|lib)/|\.h$')
 PORT = re.compile(r'^port/')
 CORES = re.compile(r'^port/(vcore|gpu|acore)/')
-# PLAT_ONLY / HG_ONLY (tools/change_map.py): compiled only into the Platinum / HeartGold/SoulSilver module builds: no Gen 5 check (build,
+# PLAT_ONLY / HG_ONLY / DP_ONLY (tools/change_map.py): compiled only into the Platinum / HeartGold/SoulSilver / Diamond/Pearl module builds: no Gen 5 check (build,
 # run, GUI, APK) looks at them; their builds, plays and chains are the merge round's job, not the gate's.
 # OTHER_PLATFORM / WIN_ONLY: in no Linux build: no port build, run, switch, sweep or touch check; the APK build for Android's
 SHARED = re.compile(r'^port/(src|subprojects|extern|extern_b2w2|include|include_b2w2|include_nnsys|bridge|machine|game)/')
@@ -37,7 +37,7 @@ def select(files, full=False):
     if full:
         return {c: 'FULL=1' for c in CHECKS}, []
     for f in files:
-        if PLAT_ONLY.search(f) or HG_ONLY.search(f):
+        if PLAT_ONLY.search(f) or HG_ONLY.search(f) or DP_ONLY.search(f):
             continue
         if OTHER_PLATFORM.search(f) or WIN_ONLY.search(f):
             if ANDROID.search(f):

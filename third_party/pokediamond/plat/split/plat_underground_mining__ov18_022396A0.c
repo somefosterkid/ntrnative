@@ -1,0 +1,741 @@
+#include "underground/mining.h"
+
+#include <nitro.h>
+#include <string.h>
+
+#include "constants/field/map.h"
+#include "constants/field/map_matrix.h"
+#include "constants/field_base_tiles.h"
+#include "generated/trainer_score_events.h"
+#include "generated/traps.h"
+
+#include "field/field_system.h"
+#include "field/field_system_sub2_t.h"
+#include "overlay005/hblank_system.h"
+#include "underground/manager.h"
+#include "underground/menus.h"
+#include "underground/player.h"
+#include "underground/secret_bases.h"
+#include "underground/spheres.h"
+#include "underground/text_printer.h"
+#include "underground/top_screen.h"
+#include "underground/traps.h"
+
+#include "bg_window.h"
+#include "brightness_controller.h"
+#include "char_transfer.h"
+#include "comm_player_manager.h"
+#include "communication_information.h"
+#include "communication_system.h"
+#include "coordinates.h"
+#include "field_system.h"
+#include "field_task.h"
+#include "game_records.h"
+#include "graphics.h"
+#include "gx_layers.h"
+#include "heap.h"
+#include "journal.h"
+#include "map_matrix.h"
+#include "math_util.h"
+#include "menu.h"
+#include "narc.h"
+#include "network_icon.h"
+#include "pltt_transfer.h"
+#include "pokedex.h"
+#include "render_oam.h"
+#include "render_window.h"
+#include "save_player.h"
+#include "savedata.h"
+#include "screen_fade.h"
+#include "sound.h"
+#include "sound_playback.h"
+#include "sprite.h"
+#include "sprite_resource.h"
+#include "sprite_transfer.h"
+#include "sprite_util.h"
+#include "string_gf.h"
+#include "sys_task.h"
+#include "sys_task_manager.h"
+#include "system.h"
+#include "system_flags.h"
+#include "system_vars.h"
+#include "terrain_collision_manager.h"
+#include "text.h"
+#include "trainer_info.h"
+#include "tv_segment.h"
+#include "underground.h"
+#include "vars_flags.h"
+#include "vram_transfer.h"
+
+#include "res/graphics/mining/animations/animations.naix"
+#include "res/graphics/mining/interface/interface.naix"
+#include "res/graphics/mining/objects/objects.naix"
+#include "res/graphics/trap_effects/trap_effects.naix"
+#include "res/text/bank/underground_common.h"
+
+#define MAX_BURIED_OBJECTS 8
+#define MAX_BURIED_ITEMS   4
+
+#define INITIAL_WALL_INTEGRITY 196
+
+#define MINING_GAME_WIDTH  13
+#define MINING_GAME_HEIGHT 10
+
+#define MINING_BASE_TILE_SCROLLING_MESSAGE_BOX (512 - SCROLLING_MESSAGE_BOX_TILE_COUNT)
+#define MINING_BASE_TILE_MESSAGE_WINDOW        (MINING_BASE_TILE_SCROLLING_MESSAGE_BOX - 73 - MESSAGE_WINDOW_TILE_COUNT)
+
+#define MINING_BASE_TILE_HAMMER_BUTTON_UNPRESSED  18
+#define MINING_BASE_TILE_HAMMER_BUTTON_TRANSITION 24
+#define MINING_BASE_TILE_HAMMER_BUTTON_PRESSED    30
+
+#define MINING_BASE_TILE_PICKAXE_BUTTON_UNPRESSED  36
+#define MINING_BASE_TILE_PICKAXE_BUTTON_TRANSITION 42
+#define MINING_BASE_TILE_PICKAXE_BUTTON_PRESSED    48
+
+#define MINING_BASE_TILE_CRACK_ROW_1 11
+#define MINING_BASE_TILE_CRACK_ROW_2 65
+#define MINING_BASE_TILE_CRACK_ROW_3 119
+#define MINING_BASE_TILE_CRACK_ROW_4 173
+
+#define CRACK_START_TILEMAP_INDEX_ROW_1 25
+#define CRACK_START_TILEMAP_INDEX_ROW_2 57
+#define CRACK_START_TILEMAP_INDEX_ROW_3 89
+#define CRACK_START_TILEMAP_INDEX_ROW_4 121
+
+#define ITEM_SHINE_ANIM_FRAME_DELAY 0xFE
+#define ITEM_SHINE_ANIM_END         0xFF
+
+#define BUTTON_ROW_GAP_LENGTH 54
+
+#define SIDEBAR_TOUCH_START 2
+
+#define DIRT_TILES_OFFSET 1
+#define DIRT_TILES_W      16
+#define DIRT_TILES_H      2
+#define DIRT_TILES_COUNT  (DIRT_TILES_W * DIRT_TILES_H)
+
+enum MiningButton {
+    MINING_BUTTON_HAMMER = 0,
+    MINING_BUTTON_PICKAXE,
+};
+
+enum MiningAnimation {
+    MINING_ANIM_PICKAXE_SWING = 0,
+    MINING_ANIM_HAMMER_SWING,
+    MINING_ANIM_HIT_ROCK_IMPACT,
+    MINING_ANIM_PICKAXE_IMPACT,
+    MINING_ANIM_HAMMER_IMPACT,
+    MINING_ANIM_ITEM_HIT_SPARKLE,
+    MINING_ANIM_HAMMER_BUTTON_PRESSED,
+    MINING_ANIM_PICKAXE_BUTTON_PRESSED,
+    MINING_ANIM_ITEM_DUG_UP_SPARKLES_1,
+    MINING_ANIM_ITEM_DUG_UP_SPARKLES_2,
+    MINING_ANIM_ITEM_DUG_UP_SPARKLES_3,
+};
+
+enum MiningSprite {
+    MINING_SPRITE_TOOL = 0,
+    MINING_SPRITE_CRACK_END,
+    MINING_SPRITE_BUTTON_PRESS_EFFECT,
+    MINING_SPRITE_IMPACT,
+    MINING_SPRITE_ITEM_HIT_SPARKLE,
+    MINING_SPRITE_ITEM_DUG_UP_SPARKLES_1,
+    MINING_SPRITE_ITEM_DUG_UP_SPARKLES_2,
+    MINING_SPRITE_ITEM_DUG_UP_SPARKLES_3,
+    MINING_SPRITE_COUNT,
+};
+
+enum MiningGameState {
+    MINING_STATE_INIT = 0,
+    MINING_STATE_FADE_OUT_START,
+    MINING_STATE_WAIT_FOR_FADE_OUT_START,
+    MINING_STATE_DESTROY_NETWORK_ICON,
+    MINING_STATE_INIT_GAME,
+    MINING_STATE_INIT_GRAPHICS,
+    MINING_STATE_FADE_IN_START,
+    MINING_STATE_WAIT_FOR_FADE_IN_START,
+    MINING_STATE_WAIT,
+    MINING_STATE_PRINT_MESSAGE,
+    MINING_STATE_WAIT_2,
+    MINING_STATE_PRINT_TUTORIAL,
+    MINING_STATE_WAIT_FOR_TUTORIAL,
+    MINING_STATE_MAIN,
+    MINING_STATE_EVERYTHING_DUG,
+    MINING_STATE_WAIT_FOR_TEXT,
+    MINING_STATE_PRINT_DUG_UP_ITEM,
+    MINING_STATE_PROCESS_DUG_UP_ITEM,
+    MINING_STATE_FADE_OUT_END,
+    MINING_STATE_FREE,
+    MINING_STATE_FADE_IN_END,
+    MINING_STATE_END,
+    MINING_STATE_COLLAPSE_SHAKE,
+    MINING_STATE_COLLAPSE_FADE_OUT,
+    MINING_STATE_COLLAPSE_WAIT_FOR_FADE,
+    MINING_STATE_CHANGE_BRIGHTNESS,
+    MINING_STATE_PRINT_COLLAPSE_MESSAGE,
+    MINING_STATE_UNUSED_27,
+};
+
+typedef struct MiningButtonRectangle {
+    u8 startX;
+    u8 startY;
+    u8 endX;
+    u8 endY;
+} MiningButtonRectangle;
+
+typedef struct MiningSpotRadarResult {
+    u16 x;
+    u16 z;
+    u8 netID; // also stores normal radar index in high bits
+} MiningSpotRadarResult;
+
+typedef struct MiningGameContext {
+    int state;
+    u8 padding[4];
+    int timer;
+    int itemCount;
+    FieldSystem *fieldSystem;
+    int soundEffectTimer;
+    void *nclrBuffers[MAX_BURIED_ITEMS];
+    NNSG2dPaletteData *buriedItemPalettes[MAX_BURIED_ITEMS];
+    int itemShineAnimIndices[MAX_BURIED_ITEMS];
+    int sizeOfCurrentSphere;
+    int textTimer;
+    u8 dugUpAllItems;
+} MiningGameContext;
+
+typedef struct MiningSpot {
+    u16 x;
+    u16 z;
+    u8 alwaysFF;
+    u8 saveDataIndex;
+} MiningSpot;
+
+typedef struct MiningObject {
+    void *shape;
+    u16 oddTIDWeight;
+    u16 evenTIDWeight;
+    u16 oddTIDNatDexWeight;
+    u16 evenTIDNatDexWeight;
+    u8 width;
+    u8 height;
+    u8 itemID;
+    u16 spriteNARCIndex;
+    u16 paletteNARCIndex;
+} MiningObject;
+
+typedef struct BuriedObject {
+    MiningObject *miningObject;
+    u8 itemID;
+    u8 x;
+    u8 y;
+    u8 unused;
+    u8 isDugUp;
+} BuriedObject;
+
+typedef struct TreasureRadarContext {
+    MiningSpotRadarResult results[MAX_MINING_SPOTS];
+    u8 index;
+    u16 timer;
+} TreasureRadarContext;
+
+typedef struct MiningEnv {
+    FieldSystem *fieldSystem;
+    BgConfig *bgConfig;
+    MATHRandContext32 rand;
+    SpriteList *spriteList;
+    G2dRenderer g2DRenderer;
+    SpriteResourceCollection *spriteResourceCollection[MAX_SPRITE_RESOURCE_GEN4];
+    SpriteResource *spriteResources[MAX_SPRITE_RESOURCE_GEN4 * 2];
+    u8 padding[36];
+    SpriteResourcesHeader resourceData[2];
+    Sprite *sprites[MINING_SPRITE_COUNT];
+    MiningSpot miningSpots[MAX_MINING_SPOTS];
+    Menu *confirmStartMiningMenu;
+    MiningSpot *currentUsedMiningSpots[MAX_CONNECTED_PLAYERS];
+    u8 isPlayerMining[MAX_CONNECTED_PLAYERS];
+    BuriedObject buriedObjects[MAX_BURIED_OBJECTS];
+    u8 treasureRadarIndex[MAX_CONNECTED_PLAYERS];
+    SysTask *treasureRadarTask;
+    SysTask *confirmStartMiningTask;
+    SysTask *miningGameTask;
+    TreasureRadarContext *treasureRadarContext;
+    MiningSpotRadarResult normalRadarResults[MAX_NORMAL_RADAR_BLIPS];
+    u8 normalRadarTimer[MAX_CONNECTED_PLAYERS];
+    u8 padding2[4];
+    u8 miningMessagesQueued[MAX_CONNECTED_PLAYERS];
+    u8 linkTouchX[MAX_CONNECTED_PLAYERS];
+    u8 linkTouchY[MAX_CONNECTED_PLAYERS];
+    u8 buriedObjectGrid[MINING_GAME_HEIGHT][MINING_GAME_WIDTH];
+    u8 dirtLayers[MINING_GAME_HEIGHT][MINING_GAME_WIDTH];
+    int printerID;
+    u8 pickaxeSelected;
+    u8 sidebarTouchState;
+    u8 buttonSelected;
+    u8 wallIntegrity;
+    u8 shakeTimer;
+    s8 screenShakeX;
+    s8 screenShakeY;
+    u8 spriteResourceIndex;
+    u8 spawnedTrapIndex;
+} MiningEnv;
+
+typedef struct MiningLinkInput {
+    u8 touchX;
+    u8 touchY;
+} MiningLinkInput;
+
+typedef struct MiningLinkInputWithNetID {
+    u8 netID;
+    u8 touchX;
+    u8 touchY;
+} MiningLinkInputWithNetID;
+
+void Mining_DrawWallCrack(BgConfig *bgConfig);
+void Mining_SpawnMiningSpotsAndTraps(MATHRandContext16 *rand, int unused);
+MiningSpot *Mining_FindEmptyMiningSpotSlot(void);
+MiningSpot *Mining_GetMiningSpotAtCoordinates(u16 x, u16 z);
+void Mining_ConfirmStartMiningTask(SysTask *sysTask, void *unused);
+void Mining_StartGameTask(FieldSystem *fieldSystem);
+void Mining_GenerateGameLayout(BgConfig *bgConfig, int unused, MiningGameContext *ctx);
+void Mining_DrawBuriedObjects(int buriedObjectCount, BgConfig *bgConfig, int unused, MiningGameContext *ctx);
+void Mining_RandomizeDirtLayers(BgConfig *bgConfig);
+void Mining_DrawDirt(BgConfig *bgConfig);
+BOOL Mining_MainGameLoop(MiningGameContext *ctx);
+void Mining_InitButtons(BgConfig *bgConfig);
+BOOL Mining_PrintNextDugUpItem(MiningGameContext *ctx);
+BOOL Mining_ProcessNextDugUpItem(MiningGameContext *ctx);
+void Mining_InitSpriteResources(void);
+void Mining_InitSprites(void);
+void Mining_InitCharPlttTransferBuffers(void);
+void Mining_VBlankCallback(void *data);
+void Mining_SendTreasureRadarResults(void);
+MiningSpot *Mining_AddNewMiningSpot(int x, int z);
+void Mining_DrawUncoveredItemShines(MiningGameContext *ctx);
+void Mining_QueueScreenShake(BgConfig *bgConfig);
+void Mining_SendNormalRadarResults(void);
+void Mining_LoadSavedMiningSpots(void);
+
+extern MiningEnv *sMiningEnv;
+
+extern u8 sRareBoneShape[6][3];
+
+extern u8 sRareBoneShape90deg[3][6];
+
+extern u8 sRockTShape[2][3];
+
+extern u8 sRockTShape90deg[3][2];
+
+extern u8 sRockTShape180deg[2][3];
+
+extern u8 sRockTShape270deg[3][2];
+
+extern u8 sRockZShape[2][3];
+
+extern u8 sRockZShape90deg[3][2];
+
+extern u8 sRockSShape[2][3];
+
+extern u8 sRockSShape90deg[3][2];
+
+extern u8 sHelixFossilShape[4][4];
+
+extern u8 sHelixFossilShape90deg[4][4];
+
+extern u8 sThunderstoneShape[3][3];
+
+extern u8 sOldAmberShape[4][4];
+
+extern u8 sOldAmberShape90deg[4][4];
+
+extern u8 sDomeFossilShape[4][5];
+
+extern u8 sWaterStoneShape[3][3];
+
+extern u8 sMoonStoneShape[2][4];
+
+extern u8 sMoonStoneShape90deg[4][2];
+
+extern u8 sClawFossilShape[5][4];
+
+extern u8 sClawFossilShape90deg[4][5];
+
+extern u8 sClawFossilShape180deg[5][4];
+
+extern u8 sClawFossilShape270deg[4][5];
+
+extern u8 sSunStoneShape[3][3];
+
+extern u8 sStarPieceReviveShape[3][3];
+
+extern u8 sLeafStoneShape90deg[3][4];
+
+extern u8 sLeafStoneShape[4][3];
+
+extern u8 sRootFossilShape[5][5];
+
+extern u8 sRootFossilShape90deg[5][5];
+
+extern u8 sRootFossilShape180deg[5][5];
+
+extern u8 sRootFossilShape270deg[5][5];
+
+extern u8 sRedShardShape[3][3];
+extern u8 sBlueShardShape[3][3];
+extern u8 sYellowShardShape[3][4];
+extern u8 sGreenShardShape[3][4];
+
+extern u8 sHeartScaleShape[2][2];
+
+extern u8 sArmorFossilShape[4][5];
+
+extern u8 sSkullFossilShape[4][4];
+
+extern u8 sLightClayShape[4][4];
+
+extern u8 sIcyRockShape[4][4];
+
+extern u8 sHeatRockShape[3][4];
+
+extern u8 sSmoothRockShape[4][4];
+
+extern u8 sDampRockShape[3][4];
+
+extern MiningObject sMiningObjects[85];
+
+extern const WindowTemplate sYesNoWindowTemplate;
+
+void Mining_InitGameState(void)
+{
+    int i;
+
+    for (i = 0; i < MAX_CONNECTED_PLAYERS; i++) {
+        sMiningEnv->linkTouchX[i] = TOUCHSCREEN_INPUT_NONE;
+        sMiningEnv->linkTouchY[i] = TOUCHSCREEN_INPUT_NONE;
+    }
+
+    sMiningEnv->pickaxeSelected = TRUE;
+    sMiningEnv->sidebarTouchState = 0;
+    sMiningEnv->wallIntegrity = INITIAL_WALL_INTEGRITY;
+
+    for (i = 0; i < MAX_BURIED_OBJECTS; i++) {
+        sMiningEnv->buriedObjects[i].miningObject = NULL;
+        sMiningEnv->buriedObjects[i].isDugUp = FALSE;
+    }
+
+    for (i = 0; i < MINING_GAME_WIDTH * MINING_GAME_HEIGHT; i++) {
+        sMiningEnv->buriedObjectGrid[i / MINING_GAME_WIDTH][i % MINING_GAME_WIDTH] = 0;
+        sMiningEnv->dirtLayers[i / MINING_GAME_WIDTH][i % MINING_GAME_WIDTH] = 2;
+    }
+}
+
+void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
+{
+    if (sMiningEnv) {
+        return;
+    }
+
+    sMiningEnv = dest;
+
+    MI_CpuFill8(sMiningEnv, 0, sizeof(MiningEnv));
+    CommSys_Seed(&sMiningEnv->rand);
+
+    sMiningEnv->fieldSystem = fieldSystem;
+
+    for (int i = 0; i < MAX_MINING_SPOTS; i++) {
+        sMiningEnv->miningSpots[i].alwaysFF = 0xFF;
+        sMiningEnv->miningSpots[i].x = 0xffff;
+        sMiningEnv->miningSpots[i].z = 0xffff;
+    }
+
+    Mining_InitGameState();
+
+    sMiningEnv->printerID = -1;
+    Underground *underground = SaveData_GetUnderground(sMiningEnv->fieldSystem->saveData);
+
+    if (Underground_ShouldSpawnNewBuriedObjects(underground)) {
+        MATHRandContext16 rand;
+        MATH_InitRand16(&rand, Underground_GetRandomSeed(underground));
+
+        for (int i = 0; i < 255; i++) {
+            Underground_RemoveMiningSpotAtIndex(underground, i);
+        }
+
+        for (int i = 0; i < MAX_SPAWNED_TRAPS; i++) {
+            Underground_SaveSpawnedTrap(underground, TRAP_NONE, i, 0, 0);
+        }
+
+        // this may have been intended to return the actual amount of buried spheres instead of the maximum possible amount
+        int maxBuriedSpheres = Spheres_SpawnMiningSpotsNearBuriedSpheres(&rand);
+        int spawnIterations = 25 - (maxBuriedSpheres / 10) - 1;
+
+        for (int i = 0; i < spawnIterations; i++) {
+            Mining_SpawnMiningSpotsAndTraps(&rand, i);
+        }
+
+        Underground_FlagSpawnedNewBuriedObjects(underground);
+    } else {
+        Mining_LoadSavedMiningSpots();
+        Traps_LoadSpawnedTraps();
+    }
+}
+
+int MiningEnv_Size(void)
+{
+    return sizeof(MiningEnv);
+}
+
+void Mining_Dummy(void)
+{
+    return;
+}
+
+void Mining_Dummy2(void)
+{
+    return;
+}
+
+void MiningEnv_Free(void)
+{
+    if (sMiningEnv) {
+        if (sMiningEnv->confirmStartMiningTask) {
+            SysTask_Done(sMiningEnv->confirmStartMiningTask);
+            sMiningEnv->confirmStartMiningTask = NULL;
+            UndergroundTextPrinter_EraseMessageBoxWindow(UndergroundMan_GetCommonTextPrinter());
+
+            if (sMiningEnv->confirmStartMiningMenu) {
+                Menu_DestroyForExit(sMiningEnv->confirmStartMiningMenu, HEAP_ID_FIELD1);
+            }
+
+            CommPlayerMan_ResumeFieldSystem();
+        }
+
+        Heap_Free(sMiningEnv);
+        sMiningEnv = NULL;
+    }
+}
+
+BOOL Mining_CheckForMiningSpotInteract(int netID, CoordinatesU16 *coordinates)
+{
+    MiningSpot *miningSpot = Mining_GetMiningSpotAtCoordinates(coordinates->x, coordinates->z);
+    u8 buffer = netID;
+
+    if (miningSpot != NULL && miningSpot->alwaysFF == 0xFF) {
+        if (UndergroundPlayer_BuriedObjectHeldFlagCheck(netID)) {
+            return TRUE;
+        }
+
+        CommSys_SendDataServer(64, &buffer, 1);
+        CommPlayerMan_SetMovementEnabled(netID, 0);
+
+        sMiningEnv->currentUsedMiningSpots[netID] = miningSpot;
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+BOOL Mining_CanSpawnMiningSpotOnCoordinates(FieldSystem *fieldSystem, int x, int z)
+{
+    if (UndergroundMan_AreCoordinatesInSecretBase(x, z)) {
+        return FALSE;
+    }
+
+    if (z > UNDERGROUND_MAX_Z - 1) {
+        return FALSE;
+    }
+
+    if (x > UNDERGROUND_MAX_X - 1) {
+        return FALSE;
+    }
+
+    if (TerrainCollisionManager_CheckCollision(fieldSystem, x, z)) {
+        if (!TerrainCollisionManager_CheckCollision(fieldSystem, x, z + 1)) {
+            return TRUE;
+        }
+
+        if (!TerrainCollisionManager_CheckCollision(fieldSystem, x, z - 1)) {
+            return TRUE;
+        }
+
+        if (!TerrainCollisionManager_CheckCollision(fieldSystem, x + 1, z)) {
+            return TRUE;
+        }
+
+        if (!TerrainCollisionManager_CheckCollision(fieldSystem, x - 1, z)) {
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+void Mining_SpawnMiningSpotsAndTraps(MATHRandContext16 *rand, int unused);
+
+void Mining_SpawnMiningSpotNearBuriedSphere(int buriedSphereX, int buriedSphereZ, MATHRandContext16 *rand);
+
+MiningSpot *Mining_FindEmptyMiningSpotSlot(void);
+
+MiningSpot *Mining_AddNewMiningSpot(int x, int z);
+
+void Mining_LoadSavedMiningSpots(void);
+
+void Mining_SendRadarResults(void);
+
+MiningSpot *Mining_GetMiningSpotAtCoordinates(u16 x, u16 z);
+
+int Mining_GetRandomNearbyMiningSpotIndex(u16 x, u16 z);
+
+void Mining_ForceEndConfirmStartMiningTask(SysTask *sysTask, void *data);
+
+void Mining_ProcessMiningSpotInteract(int unused0, int unused1, void *data, void *unused3);
+
+void Mining_ConfirmStartMiningTask(SysTask *sysTask, void *unused);
+
+void Mining_ProcessConfirmStartMiningResult(int netID, int unused1, void *data, void *unused3);
+
+void Mining_ProcessStartMiningConfirm(int unused0, int unused1, void *data, void *unused3);
+
+void Mining_ProcessMiningGameEnd(int netID, int unused1, void *unused2, void *unused3);
+
+void Mining_ProcessLinkInput(int netID, int unused1, void *data, void *unused3);
+
+int CommPacketSizeOf_MiningLinkInput(void);
+
+void Mining_ProcessLinkInputServer(int unused0, int unused1, void *data, void *unused3);
+
+int CommPacketSizeOf_MiningLinkInputWithNetID(void);
+
+void Mining_InitBackgrounds(BgConfig *bgConfig);
+
+void Mining_PlayHitAnimationsAndSoundEffects(int x, int y, BOOL pickaxeSelected, BOOL hitRock, BOOL foundItem);
+
+void Mining_InitGame(MiningGameContext *ctx);
+
+void Mining_InitGraphics(void);
+
+void Mining_FreeGameResources(MiningGameContext *ctx);
+
+void Mining_GameTask(SysTask *sysTask, void *data);
+
+void Mining_StartGameTask(FieldSystem *fieldSystem);
+
+BOOL Mining_IsBuriedObjectSlotAvailable(void);
+
+int Mining_AddBuriedObject(int index, int x, int y);
+
+BOOL Mining_AreCoordinatesWithinObjectShape(MiningObject *object, int x, int y);
+
+BOOL Mining_TryPlaceObject(int index, int x, int y);
+
+int Mining_GetWeightOfItem(MiningObject *item);
+
+int Mining_GetTotalItemWeight(void);
+
+int Mining_PickItem(int randNum);
+
+int Mining_GetTotalTypesOfRocks(void);
+
+void Mining_GenerateGameLayout(BgConfig *bgConfig, int unused, MiningGameContext *ctx);
+
+int Mining_DrawBuriedObject(int index, BgConfig *bgConfig, int baseTile, MiningGameContext *ctx);
+
+extern u8 sItemShineAnimSequence[16];
+
+void Mining_DrawUncoveredItemShines(MiningGameContext *ctx);
+
+void Mining_DrawBuriedObjects(int buriedObjectCount, BgConfig *bgConfig, int unused, MiningGameContext *ctx);
+
+void Mining_RandomizeDirtLayers(BgConfig *bgConfig);
+
+void Mining_DrawDirt(BgConfig *bgConfig);
+
+BOOL Mining_IsItemAtCoordinates(int x, int y);
+
+BOOL Mining_IsRockAtCoordinates(int x, int y);
+
+void Mining_RemoveDirt(int touchX, int touchY, BOOL pickaxeSelected, MiningGameContext *ctx);
+
+void Mining_DrawButton(u16 *tilemapBuffer, MiningButtonRectangle *rect, int baseTile, int rowGapLength);
+
+extern MiningButtonRectangle sHammerButtonRectangle;
+
+extern MiningButtonRectangle sPickaxeButtonRectangle;
+
+extern MiningButtonRectangle unused;
+
+void Mining_InitButtons(BgConfig *bgConfig);
+
+void Mining_ButtonTouchCheck(BgConfig *bgConfig, int touchX, int touchY, int sidebarTouchState);
+
+void Mining_CalcWallCrackEndPos(VecFx32 *out);
+
+void Mining_DrawWallCrack(BgConfig *bgConfig);
+
+void Mining_NearbyLinksRemoveDirt(MiningGameContext *ctx);
+
+int Mining_GenerateSizeOfMinedSphere(int itemID);
+
+void Mining_AddItem(int itemID, int sphereSize);
+
+BOOL Mining_IsRoomInBag(int itemID);
+
+BOOL Mining_AreAllItemsDugUp(MiningGameContext *ctx);
+
+BOOL Mining_PrintNextDugUpItem(MiningGameContext *ctx);
+
+BOOL Mining_ProcessNextDugUpItem(MiningGameContext *ctx);
+
+void Mining_QueueScreenShake(BgConfig *bgConfig);
+
+void Mining_ShakeScreen(BgConfig *bgConfig);
+
+BOOL Mining_MainGameLoop(MiningGameContext *ctx);
+
+void Mining_AddSpriteResource(SpriteResource *resource);
+
+void Mining_InitSpriteResources(void);
+
+void Mining_InitSprites(void);
+
+void Mining_InitCharPlttTransferBuffers(void);
+
+void Mining_VBlankCallback(void *data);
+
+BOOL Mining_IsMiningSpotAtCoordinates(int x, int z);
+
+int NormalRadar_GetXCoordOfMiningSpot(int radarIndex);
+
+int NormalRadar_GetZCoordOfMiningSpot(int radarIndex);
+
+int TreasureRadar_GetXCoordOfMiningSpot(int radarIndex);
+
+int TreasureRadar_GetZCoordOfMiningSpot(int radarIndex);
+
+void TreasureRadar_TimerTask(SysTask *unused, void *data);
+
+void TreasureRadar_Start(void);
+
+void TreasureRadar_Exit(void);
+
+void Mining_ProcessTreasureRadarStart(int netID, int unused1, void *unused2, void *unused3);
+
+void Mining_SendTreasureRadarResults(void);
+
+void Mining_ProcessMiningSpotRadarResult(int unused0, int unused1, void *data, void *unused3);
+
+int CommPacketSizeOf_MiningSpotRadarResult(void);
+
+void Mining_SendNormalRadarResults(void);
+
+BOOL Mining_GetQueuedMessage(String *dest);
+
+void Mining_ClearMessageQueue(void);
+
+BOOL Mining_IsPlayerMining(int netID);
+
+void Mining_ResetPlayerData(int netID);
+
+BOOL Mining_IsMiningGameTaskActive(void);
+
+void Mining_SetPlayerMiningStatus(int netID, int isMining);

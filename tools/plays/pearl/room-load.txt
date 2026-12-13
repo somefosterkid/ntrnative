@@ -1,0 +1,6 @@
+# game: pearl
+# from: pe-room1
+# reaches: the field from the room save: the title, CONTINUE, the free field
+# end: f9000
+keys start*f10@f6700
+keys a*f6@f7000 a*f6@f7120 a*f6@f7240 a*f6@f7360 a*f6@f7480 a*f6@f7600

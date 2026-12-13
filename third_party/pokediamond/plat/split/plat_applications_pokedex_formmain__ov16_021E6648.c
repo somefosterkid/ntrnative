@@ -1,0 +1,243 @@
+#include "applications/pokedex/formmain.h"
+
+#include <nitro.h>
+#include <string.h>
+
+#include "generated/gender_ratios.h"
+
+#include "applications/pokedex/ov21_021E29DC.h"
+#include "applications/pokedex/pokedex_app.h"
+#include "applications/pokedex/pokedex_data_manager.h"
+#include "applications/pokedex/pokedex_graphics.h"
+#include "applications/pokedex/pokedex_graphics_manager.h"
+#include "applications/pokedex/pokedex_main.h"
+#include "applications/pokedex/pokedex_sort.h"
+#include "applications/pokedex/pokedex_sort_data.h"
+#include "applications/pokedex/pokedex_text_manager.h"
+#include "applications/pokedex/struct_ov21_021E68F4.h"
+
+#include "bg_window.h"
+#include "heap.h"
+#include "inlines.h"
+#include "narc.h"
+#include "pltt_transfer.h"
+#include "pokemon.h"
+#include "sound_playback.h"
+#include "sprite.h"
+#include "sprite_resource.h"
+#include "sprite_transfer.h"
+#include "sprite_util.h"
+#include "unk_02012744.h"
+
+#include "res/graphics/pokedex/zukan.naix"
+#include "res/text/bank/pokedex.h"
+
+/*
+ * Pokedex Forms Page Main Screen
+ */
+
+// constants used in this file
+#define FORMMAIN_GRAPHIC_ID 14000
+#define TRANSITION_FRAMES   16
+#define ARROW_X             248
+#define ARROW_Y             96
+#define TEXT_WIDTH          16
+#define TEXT_HEIGHT         2
+#define FRONT_SPRITE_X      76
+#define SPRITE_X_GAP        104
+#define SPRITE_Y            88
+
+enum FormCategory {
+    FORMCATEGORY_GENDER = 0,
+    FORMCATEGORY_MALE_ONLY,
+    FORMCATEGORY_FEMALE_ONLY,
+    FORMCATEGORY_GENDERLESS,
+    FORMCATEGORY_SHELLOS,
+    FORMCATEGORY_GASTRODON,
+    FORMCATEGORY_BURMY,
+    FORMCATEGORY_WORMADAM,
+    FORMCATEGORY_UNOWN,
+    FORMCATEGORY_DEOXYS,
+    FORMCATEGORY_SHAYMIN,
+    FORMCATEGORY_GIRATINA,
+    FORMCATEGORY_ROTOM,
+};
+
+typedef struct FormMainData {
+    int *unk_00;
+    PokedexSortData *sortData;
+    const PokedexScreenManager *mainScreen;
+    enum FormCategory formCategory;
+    int numFormsSeen;
+    int formIndex;
+} FormMainData;
+
+typedef struct FormMainGraphics {
+    PokedexGraphicData *graphicData;
+    BOOL boxMoving;
+    BOOL boxStationary;
+} FormMainGraphics;
+
+typedef struct FormDisplayBox {
+    Sprite *boxSprite[NUM_VISIBLE_SPRITES];
+    SpriteResource *spriteResource[NUM_VISIBLE_SPRITES];
+    PokedexTextData *textData[2];
+    SpriteTransformation formBoxTransformation[NUM_VISIBLE_SPRITES];
+    int deltaY[NUM_VISIBLE_SPRITES];
+    int boxIndex;
+    Sprite *arrowSprite;
+    int arrowTimer;
+    BOOL arrowInvisible;
+    enum FormCategory formCategory;
+    int formIndex;
+} FormDisplayBox;
+
+static inline int SwapSpriteIndex(int boxIndex, int spriteIndex);
+static FormMainData *LoadAppData(enum HeapID heapID, PokedexApp *pokedexApp);
+static FormMainGraphics *LoadAppGraphics(enum HeapID heapID, PokedexApp *pokedexApp);
+static void FreeFormMainData(FormMainData *formMainData);
+static void FreeFormMainGraphics(FormMainGraphics *formMainGraphics);
+static int NumStates(void);
+static int NextFormIndex(int formCategory, int formIndex, int formDelta, int numFormsSeen);
+static BOOL FormMainDataEnter(PokedexDataManager *dataMan, void *data);
+static BOOL FormMainDataUpdate(PokedexDataManager *dataMan, void *data);
+static BOOL FormMainDataExit(PokedexDataManager *dataMan, void *data);
+static BOOL FormMainGraphicsEnter(void *graphics, PokedexGraphicsManager *graphicsMan, const void *data, const PokedexDataManager *dataMan);
+static BOOL FormMainGraphicsUpdate(void *graphics, PokedexGraphicsManager *graphicsMan, const void *data, const PokedexDataManager *dataMan);
+static BOOL FormMainGraphicsExit(void *graphics, PokedexGraphicsManager *graphicsMan, const void *data, const PokedexDataManager *dataMan);
+static void InitBlendTransition(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, BOOL isEntering);
+static BOOL AdvanceBlendTransition(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, BOOL isEntering);
+static void BlendPokemonSprite(FormMainGraphics *formMainGraphics);
+static void SetSpriteOAMModesXLU(FormDisplayBox *formDisplayBox);
+static void SetSpriteOAMModesNormal(FormDisplayBox *formDisplayBox);
+static void InitBoxTransform(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics);
+static BOOL AdvanceBoxTransform(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics);
+static void InitBoxResourceTypeTransform(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, int xOffset, int yOffset, int spriteIndex);
+BOOL BoxTransformStep(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, int spriteIndex);
+int SpeciesFormCategory(enum Species species, const FormMainData *formMainData);
+int NumberFormsSeen(enum Species species, const FormMainData *formMainData);
+static int SpeciesGenderFormCategory(enum Species species, const FormMainData *formMainData);
+static void LoadGraphics(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, enum HeapID heapID);
+static void FreeGraphics(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics);
+static void LoadBackgroundTilemaps(FormMainGraphics *formMainGraphics, enum HeapID heapID);
+static void LoadBoxSpriteResources(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, enum HeapID heapID);
+static void FreeBoxSpriteResources(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics);
+static void AnimateSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, enum HeapID heapID);
+static void FreeSprites(FormDisplayBox *formDisplayBox);
+static void DisplaySpecies(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData);
+static void DisplayNextFormSprite(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData);
+static void DisplayPokemonSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formCategory, int formIndex, int spriteIndex);
+static void DisplaySpeciesSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayBurmySprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayWormadamSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayShellosSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayGastrodonSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayUnownSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayDeoxysSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayShayminSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayGiratinaSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void DisplayRotomSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int species, int formIndex, int spriteIndex);
+static void SpriteEndXY(int spriteIndex, int *x, int *y);
+static void HidePokemonSprite(FormMainGraphics *formMainGraphics);
+static void LoadBoxText(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, enum HeapID heapID, int formCategory, int formIndex);
+static void DisplayNextFormText(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, enum HeapID heapID, int formCategory, int formIndex);
+static void DisplayFormText(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics, const FormMainData *formMainData, enum HeapID heapID, int formCategory, int formIndex, int spriteIndex, int textIndex);
+static int SpeciesGenderMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int SpeciesMaleMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int SpeciesFemaleMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int BlankMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int BurmyFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int WormadamFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int ShellosFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int GastrodonFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int UnownFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int DeoxysFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int ShayminFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int GiratinaFormMessage(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formIndex);
+static int RotomFormMessage(FormMainGraphics *parformMainGraphicsam0, const FormMainData *formMainData, int formIndex);
+static int FormMessageID(FormMainGraphics *formMainGraphics, const FormMainData *formMainData, int formCategory, int formIndex);
+static void FreeTextData(FormDisplayBox *formDisplayBox);
+static void ResetArrow(FormDisplayBox *formDisplayBox);
+static void AdvanceArrow(FormDisplayBox *formDisplayBox);
+
+void FormMain_Init(PokedexScreenManager *screenMan, PokedexApp *pokedexApp, enum HeapID heapID);
+
+void FormMain_Free(PokedexScreenManager *screenMan);
+
+BOOL FormMain_NextForm(PokedexScreenManager *screenMan, int formDelta);
+
+FormMainData *LoadAppData(enum HeapID heapID, PokedexApp *pokedexApp);
+
+FormMainGraphics *LoadAppGraphics(enum HeapID heapID, PokedexApp *pokedexApp);
+
+void FreeFormMainData(FormMainData *formMainData);
+
+void FreeFormMainGraphics(FormMainGraphics *formMainGraphics);
+
+int NumStates(void);
+
+int PokedexSort_CountSeenUnown(const PokedexSortData *sortData);
+int PokedexSort_CountSeenShellos(const PokedexSortData *sortData);
+int PokedexSort_CountSeenGastrodon(const PokedexSortData *sortData);
+int PokedexSort_CountSeenBurmy(const PokedexSortData *sortData);
+int PokedexSort_CountSeenWormadam(const PokedexSortData *sortData);
+int PokedexSort_CountSeenDeoxys(const PokedexSortData *sortData);
+
+// D/P: if-chain over the Sinnoh form species (no Shaymin/Giratina/Rotom)
+int SpeciesFormCategory(enum Species species, const FormMainData *formMainData)
+{
+    if (species == SPECIES_BURMY) {
+        return FORMCATEGORY_BURMY;
+    }
+
+    if (species == SPECIES_WORMADAM) {
+        return FORMCATEGORY_WORMADAM;
+    }
+
+    if (species == SPECIES_SHELLOS) {
+        return FORMCATEGORY_SHELLOS;
+    }
+
+    if (species == SPECIES_GASTRODON) {
+        return FORMCATEGORY_GASTRODON;
+    }
+
+    if (species == SPECIES_UNOWN) {
+        return FORMCATEGORY_UNOWN;
+    }
+
+    if (species == SPECIES_DEOXYS) {
+        return FORMCATEGORY_DEOXYS;
+    }
+
+    return SpeciesGenderFormCategory(species, formMainData);
+}
+
+int NumberFormsSeen(enum Species species, const FormMainData *formMainData)
+{
+    if (species == SPECIES_BURMY) {
+        return PokedexSort_CountSeenBurmy(formMainData->sortData);
+    }
+
+    if (species == SPECIES_WORMADAM) {
+        return PokedexSort_CountSeenWormadam(formMainData->sortData);
+    }
+
+    if (species == SPECIES_SHELLOS) {
+        return PokedexSort_CountSeenShellos(formMainData->sortData);
+    }
+
+    if (species == SPECIES_GASTRODON) {
+        return PokedexSort_CountSeenGastrodon(formMainData->sortData);
+    }
+
+    if (species == SPECIES_UNOWN) {
+        return PokedexSort_CountSeenUnown(formMainData->sortData);
+    }
+
+    if (species == SPECIES_DEOXYS) {
+        return PokedexSort_CountSeenDeoxys(formMainData->sortData);
+    }
+
+    return PokedexSort_NumGendersVisible(formMainData->sortData, species);
+}

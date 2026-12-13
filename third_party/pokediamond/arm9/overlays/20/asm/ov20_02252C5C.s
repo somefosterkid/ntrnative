@@ -1,0 +1,45 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+    .section .rodata
+
+	.global ov20_022545A4
+ov20_022545A4: ; 0x022545A4
+	.byte 0x00, 0x00, 0, 0x00, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global ov20_022545B4
+ov20_022545B4: ; 0x022545B4
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global ov20_022545D0
+ov20_022545D0: ; 0x022545D0
+	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0, 0x00, 0, 0, 0x00, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+
+	.global ov20_022545EC
+ov20_022545EC: ; 0x022545EC
+	.short 0x0000, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0, 0, 0, 0, 0
+	.short 0, 0, 0, 0
+
+	.global ov20_02254644
+ov20_02254644: ; 0x02254644
+	.word 0x00000000, ov20_02252ED0, 0x00000000
+	.word 0, ov20_02252FF0, 0
+	.word 0, ov20_02252FF0, 0
+	.word 0, ov20_02253228, 0
+	.word 0, ov20_02253100, 0
+	.word 0, ov20_0225328C, 0
+	.word 0, ov20_022532F0, 0x00000000
+	.word 0, ov20_02253338, 0x00000000
+	.word 0, ov20_02253378, 0x00000000
+	.word 0, ov20_022533C0, 0x00000000
+	.word 0, PoketchGraphics_UpdateAppCounterDigitsTask, 0x00000000
+	.word 0, PoketchGraphics_UnloadAppCounterAnimTask, 0x00000000
+	.word 0, ov20_022535CC, 0x00000000
+	.word 0, ov20_02253668, 0x00000000
+	.word 0, PoketchGraphics_FreeTilemapBufferTask, 0x00000000
+	.word 0, 0x00000000, 0x00000000

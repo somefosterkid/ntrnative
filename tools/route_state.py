@@ -43,6 +43,21 @@ GEN4["hg"] = GEN4["ss"] = {"slot": 0x40000, "block": 0xF628, "foot": 0x10, "ncou
                            "party": 0x90, "pkm": 0xEC, "bag": 0x644, "vars": 0xDE4, "nvars": 368, "nflags": 2912,
                            "pockets": (("items", 0, 165), ("key", 660, 50), ("tmhm", 860, 101), ("mail", 1264, 12),
                                        ("medicine", 1312, 40), ("berries", 1472, 64), ("balls", 1728, 24), ("battle", 1824, 30))}
+# Diamond / Pearl (pokediamond's save code: arm9/src/save.c, save_arrays.c). Each chunk's size is its sizeof rounded up to 4 PLUS 4
+# (SaveArray_sizeof: `ret += 4 - ret % 4`, also when already aligned); the chunks follow one another in the order of save_arrays.c's
+# UNK_020EE700 table, the group's last chunk is followed by the 20 byte SaveChunkFooter (u32 save counter, u32 block counter,
+# u32 size, u32 magic 0x20060623, u8 chunk id, u16 crc: the same 0x14 bytes and field order as Platinum's footer, so the default "foot"
+# 0x14 / "ncount" 2 read it). From the tree's structs: SaveSysInfo 0x5C -> 0x60; PlayerSave (Options 2, pad 2, PlayerProfile 0x20:
+# money u32 at +0x14, badges u8 at +0x1A; coins, IGT, pad) 0x2C -> 0x30 at 0x60, so the profile is at 0x64: money 0x78, badges 0x7E
+# (as HeartGold); Party {s32 capacity, s32 count, 6 x Pokemon 0xEC} 0x590 -> 0x594 at 0x90; Bag (476 BagItem slots + registeredItem,
+# layer/bag.h: pockets 165/50/100/12/40/64/15/30 as Platinum) 0x774 -> 0x778 at 0x624; SaveVarsFlags (NUM_VARS 0x120 u16, NUM_FLAGS 2912
+# bits: constants/vars.h, flags.h) at 0xD9C. DP-MEASURE: "block" (0xC100, the general block's size field incl. footer: the sum of the first
+# group's 34 chunk sizes + 20, the tree names most sizeof functions only as sub_0202xxxx) and "loc" (the Location chunk is not in the
+# tree: LocalFieldData is empty) are NOT derived: check both against the first real save (route.py dp state SAVE); a wrong block gives
+# "not a dp save", a wrong loc a nonsense zone.
+GEN4["dp"] = GEN4["pe"] = {"slot": 0x40000, "block": 0xC100, "loc": 0x1238, "money": 0x78, "badges": 0x7E,
+                           "party": 0x90, "pkm": 0xEC, "bag": 0x624, "vars": 0xD9C, "nvars": 288, "nflags": 2912,
+                           "pockets": GEN4["pt"]["pockets"]}
 HM_ITEMS4 = range(420, 428)                        # HM01-08 in Gen 4 (item numbers)
 
 

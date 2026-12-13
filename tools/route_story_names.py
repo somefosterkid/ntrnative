@@ -62,6 +62,13 @@ def read_hg():
     return names
 
 
+def read_dp():
+    """Diamond/Pearl: no names. Their decompilation's constants/flags.h and vars.h hold three constants between them
+    (a flag count, the temp flag base, one system flag), and Platinum's numbering is not the same, so the readout
+    prints numbers (a name is added only once a script proves it). The table exists so the port can index it."""
+    return {}
+
+
 def table(name, names):
     out = [f"const PortStoryName {name}[] = {{"]
     out += [f'    {{0x{i:04x}, "{n}"}},' for i, n in sorted(names.items())]
@@ -85,12 +92,13 @@ def main():
         "} PortStoryName;",
         "",
     ]
-    pt, hg = read_pt(), read_hg()
+    pt, hg, dp = read_pt(), read_hg(), read_dp()
     lines += table("gPortStoryNamesBW", bw) + table("gPortStoryNamesB2W2", b2)
-    lines += table("gPortStoryNamesPT", pt) + table("gPortStoryNamesHG", hg)
+    lines += table("gPortStoryNamesPT", pt) + table("gPortStoryNamesHG", hg) + table("gPortStoryNamesDP", dp)
     out = ROOT / "port/src/route_story_names.c"
     out.write_text("\n".join(lines))
-    print(f"{out.relative_to(ROOT)}: {len(bw)} Black/White names, {len(b2)} Black 2/White 2 names, {len(pt)} Platinum, {len(hg)} HeartGold/SoulSilver")
+    print(f"{out.relative_to(ROOT)}: {len(bw)} Black/White names, {len(b2)} Black 2/White 2 names, {len(pt)} Platinum, "
+          f"{len(hg)} HeartGold/SoulSilver, {len(dp)} Diamond/Pearl")
 
 
 if __name__ == "__main__":

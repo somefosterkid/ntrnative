@@ -3,7 +3,7 @@
 // b2_bwgame and White 2's w2_bwgame (pokebw2's C, the maintainers' notes), Platinum's pl_bwgame (pret's C, docs/platinum.md),
 // HeartGold's hg_bwgame (pret's pokeheartgold, docs/hgss.md).
 #include "port_game.h"
-#if !defined(PLATINUM) && !defined(HEARTGOLD)
+#if !defined(PLATINUM) && !defined(HEARTGOLD) && !defined(DIAMOND)
 #include "work_area.h"
 #endif
 #ifdef __APPLE__   // the host reads the table before the ROM fill: not in the game's __bwrom_* (macos_rom_section.h)
@@ -16,7 +16,7 @@ void NitroMain(void);
 extern unsigned char g_GFLSndHeap[];
 void GFL_RandomUpdateMT(unsigned seed);
 void PortGame_PinLC(void);   // port/extern*/src/system/gfl_use.c
-#if defined(BWPORT_OVL_MACHO) || defined(BLACK2) || defined(WHITE2) || defined(PLATINUM) || defined(HEARTGOLD)
+#if defined(BWPORT_OVL_MACHO) || defined(BLACK2) || defined(WHITE2) || defined(PLATINUM) || defined(HEARTGOLD) || defined(DIAMOND)
 extern const unsigned bwovl_count;
 extern const unsigned bwovl_ds[][4];
 extern unsigned char *const bwovl_dptr[];
@@ -176,12 +176,77 @@ static void HgSaveReload(void) {
     SaveData_PortReload();
     GF_SndSetMonoFlag(Save_PlayerData_GetOptionsAddr(SaveData_Get())->soundMethod);
 }
-const PortGame hg_bwgame = {"IPKE", HgMain, NULL, SND_HEAP_SIZE, SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
+// (the codes in .bwhro, as Platinum's plCode above: the fill zeroed SoulSilver's literal in hg.o's .bwrom_hg on win64)
+#ifdef __APPLE__
+static const char hgCode[] = "IPKE", ssCode[] = "IPGE";
+#else
+__attribute__((section(".bwhro"))) static const char hgCode[] = "IPKE";
+__attribute__((section(".bwhro"))) static const char ssCode[] = "IPGE";
+#endif
+const PortGame hg_bwgame = {hgCode, HgMain, NULL, SND_HEAP_SIZE, SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
     .ovlBattle = 12, .ovlEncFirst = 12, .ovlEncLast = 12, .ovlBag = 11, .ovlParty = 11, .pinLC = HgPinLC, .sndHeapFn = HgSndHeap,
     .frameHook = HgFrameHook, .saveReload = HgSaveReload};
-const PortGame ss_bwgame = {"IPGE", SsMain, NULL, SND_HEAP_SIZE, SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
+const PortGame ss_bwgame = {ssCode, SsMain, NULL, SND_HEAP_SIZE, SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
     .ovlBattle = 12, .ovlEncFirst = 12, .ovlEncLast = 12, .ovlBag = 11, .ovlParty = 11, .pinLC = HgPinLC, .sndHeapFn = HgSndHeap,
     .frameHook = HgFrameHook, .saveReload = HgSaveReload};
+#elif defined(DIAMOND)
+// Diamond and Pearl (the decomp's C; port/meson.build `dp`): one module, two tables, the version a value as HeartGold's and
+// SoulSilver's (gPortDpVersion: port/subprojects/pokediamond-version.patch). The names are the decomp's (math_util.h, sound.h).
+#include "sound.h"   // the decomp's: struct SoundData (the arc, the heap handle, heapBuffer[0xBBC00]), GetSoundDataPointer
+#include "math_util.h"
+static unsigned char *DpSndHeap(void) {   // the sound heap is SoundData's heapBuffer (sound.c keeps the struct to itself)
+    return GetSoundDataPointer()->heapBuffer;
+}
+static void DpPinLC(void) {
+    SetLCRNGSeed(0x89ABCDEFu);   // the same pinned seed as Platinum's and HeartGold's (port/src/bench_pin.c)
+}
+extern u32 GXi_DmaId;
+int gPortDpVersion = 10;
+void PortDp_SetVersion(int version);   // main.c's: gGameVersion
+// The music on its own real-time clock (BWPORT_MUSICPLAYERS, see PlatMain): the sound arc's player numbers are Platinum's
+// (sound.c: 1 PLAYER_FIELD and 7 PLAYER_BGM carry the field and battle music, 2 the jingles the game waits for); the first starts of
+// a run log them as nns-player 7 (the title), 1 (the field)
+#if defined(_WIN32)
+#define DP_SETENV(n, v) do { if (getenv(n) == NULL) _putenv_s(n, v); } while (0)
+#else
+#define DP_SETENV(n, v) setenv(n, v, 0)
+#endif
+static void DpStart(int version) {
+    DP_SETENV("BWPORT_MUSICPLAYERS", "82");
+    gPortDpVersion = version;
+    PortDp_SetVersion(version);
+    GXi_DmaId = GX_DEFAULT_DMAID;
+    NitroMain();
+}
+// title_fork.c's leg forked at the title: its own save.bin read into the boot's SaveData (pokediamond's save.c SaveData_PortReload), and
+// the sound mode its options say (InitSoundData took it from the boot's save)
+#include "save.h"
+#include "options.h"
+#include "unk_020040F4.h"   // GF_SndSetMonoFlag
+void SaveData_PortReload(void);
+static void DpSaveReload(void) {
+    SaveData_PortReload();
+    GF_SndSetMonoFlag(Save_PlayerData_GetOptionsAddr(SaveData_Ptr())->soundMethod);
+}
+static void DpMain(void) {
+    DpStart(10);
+}
+static void PeMain(void) {
+    DpStart(11);
+}
+// Overlay 11 = the battle (Platinum's 16), 8 = its move animations (loaded for the whole battle), 9 = its bag and party screens (Platinum's 13)
+// (the codes in .bwhro as Platinum's plCode above, and for its reason: the launcher reads them before the ROM fill, and the literals
+// are in dp.o's .bwrom_dp, where the fill zeroes what the ROM holds too: Diamond's was zero in the win64 exe)
+#ifdef __APPLE__
+static const char dpCode[] = "ADAE", peCode[] = "APAE";
+#else
+__attribute__((section(".bwhro"))) static const char dpCode[] = "ADAE";
+__attribute__((section(".bwhro"))) static const char peCode[] = "APAE";
+#endif
+const PortGame dp_bwgame = {dpCode, DpMain, NULL, sizeof(((struct SoundData *)0)->heapBuffer), SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
+    .ovlBattle = 11, .ovlEncFirst = 11, .ovlEncLast = 11, .ovlBag = 9, .ovlParty = 9, .pinLC = DpPinLC, .sndHeapFn = DpSndHeap, .saveReload = DpSaveReload};
+const PortGame pe_bwgame = {peCode, PeMain, NULL, sizeof(((struct SoundData *)0)->heapBuffer), SetMTRNGSeed, &bwovl_count, bwovl_ds, bwovl_dptr, bwovl_bptr,
+    .ovlBattle = 11, .ovlEncFirst = 11, .ovlEncLast = 11, .ovlBag = 9, .ovlParty = 9, .pinLC = DpPinLC, .sndHeapFn = DpSndHeap, .saveReload = DpSaveReload};
 #else
 #if defined(BLACK2)
 const PortGame b2_bwgame = {"IREO",

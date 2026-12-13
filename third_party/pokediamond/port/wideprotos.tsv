@@ -1,0 +1,320 @@
+fn	slot	sev	detail(class=file:line)
+Appearance_CalculateFromTrainerInfo	ret	1	16=arm9/src/scrcmd.c:229 | 32=arm9/overlays/52/src/overlay_52.c:13
+Appearance_GetData	ret	1	16=arm9/src/scrcmd.c:230 | 32=arm9/src/scrcmd_names.c:20
+Appearance_GetData	p1	1	16=arm9/src/scrcmd.c:230 | 32=arm9/src/scrcmd_names.c:20
+Appearance_GetData	p2	1	16=arm9/src/scrcmd.c:230 | 32=arm9/src/scrcmd_names.c:20
+BattleTowerSave_AddCounters	p1	1	32=arm9/src/unk_0202A1E0.c:105 | 8=plat/include/battle_tower_save.h:29
+BattleTowerSave_AddCounters	p2	1	16=plat/include/battle_tower_save.h:29 | 32=arm9/src/unk_0202A1E0.c:105
+BattleTowerSave_AddCounters	p3	1	16=plat/include/battle_tower_save.h:29 | 32=arm9/src/unk_0202A1E0.c:105
+BattleTower_ReceiveShouldRetire	ret	1	16=arm9/src/unk_0205FA2C.c:19 | 32=plat/include/battle_tower_trainers.h:17
+BerryPatches_GetGrowthStage	ret	1	32=plat/include/berry_patch_manager.h:43 | 8=arm9/src/scrcmd_berry_trees.c:8
+BerryPatches_GetMoisture	ret	1	16=arm9/src/scrcmd_berry_trees.c:12 | 32=plat/include/berry_patch_manager.h:47
+BerryPatches_GetYield	ret	1	16=arm9/src/scrcmd_berry_trees.c:13 | 32=plat/include/berry_patch_manager.h:48
+BerryPatches_SetMulchType	p2	1	16=plat/include/berry_patch_manager.h:40 | 32=arm9/src/scrcmd_berry_trees.c:9
+BerryTagData_Add	p2	1	16=plat/include/berry_tag_data.h:13 | 32=arm9/src/unk_020851B8.c:15
+BgCommitTilemapBufferToVram	p1	1	32=arm9/overlays/21/src/ov21_02254A6C.c:35 | 8=arm9/src/bg_window.c:722
+BuildPokemonSpriteTemplate	p1	1	16=plat/include/pokemon.h:458 | 32=arm9/src/pokemon.c:2118
+CanPokemonFormLearnTM	p2	1	32=arm9/src/pokemon.c:51 | 8=plat/include/pokemon.h:836
+CharacterSprite_LoadPalette	p0	1	16=arm9/overlays/59/src/ov59_Intro.c:303 | 32=plat/include/character_sprite.h:22
+CharacterSprite_LoadPalette	p1	1	16=arm9/overlays/59/src/ov59_Intro.c:303 | 32=plat/include/character_sprite.h:22
+CharacterSprite_LoadPalette	p2	1	16=arm9/src/render_window.c:57 | 32=arm9/overlays/59/src/ov59_Intro.c:303
+CharacterSprite_LoadSpriteRegion	p0	1	16=arm9/src/render_window.c:55 | 32=plat/include/character_sprite.h:19
+CharacterSprite_LoadSpriteRegion	p1	1	16=arm9/src/render_window.c:55 | 32=plat/include/character_sprite.h:19
+CharacterSprite_LoadSpriteRegion	p2	1	16=arm9/src/render_window.c:55 | 32=plat/include/character_sprite.h:19
+CharacterSprite_LoadTiles	p0	1	16=arm9/overlays/59/src/ov59_Intro.c:302 | 32=plat/include/character_sprite.h:21
+CharacterSprite_LoadTiles	p1	1	16=arm9/overlays/59/src/ov59_Intro.c:302 | 32=plat/include/character_sprite.h:21
+CommClub_StartBattleClient	p1	1	16=arm9/src/scrcmd.c:187 | 32=plat/include/overlay007/communication_club.h:6
+CommClub_StartBattleClient	p2	1	16=arm9/src/scrcmd.c:187 | 32=plat/include/overlay007/communication_club.h:6
+CommClub_StartBattleClient	p3	1	16=arm9/src/scrcmd.c:187 | 32=plat/include/overlay007/communication_club.h:6
+CommClub_StartBattleServer	p1	1	16=arm9/src/scrcmd.c:188 | 32=plat/include/overlay007/communication_club.h:9
+CommClub_StartBattleServer	p2	1	16=arm9/src/scrcmd.c:188 | 32=plat/include/overlay007/communication_club.h:9
+CommClub_StartBattleServer	p3	1	16=arm9/src/scrcmd.c:188 | 32=plat/include/overlay007/communication_club.h:9
+CommCmd_16	p0	1	32=plat/include/unk_020363E8.h:9 | 8=arm9/src/unk_02031480.c:44
+CommCmd_PacketSizeOf	ret	1	16=arm9/src/unk_0202F150.c:39 | 32=plat/include/unk_02032798.h:9
+CommManager_ConnectBattleClient	p0	1	32=plat/include/comm_manager.h:23 | 8=arm9/src/unk_02031734.c:200
+CommManager_SetErrorHandling	p0	1	32=plat/include/comm_manager.h:88 | 8=arm9/src/unk_02031734.c:1642
+CommManager_SetErrorHandling	p1	1	32=plat/include/comm_manager.h:88 | 8=arm9/src/unk_02031734.c:1642
+CommManager_SetMaxNumConnections	p0	1	32=plat/include/comm_manager.h:51 | 8=arm9/src/unk_02031734.c:1122
+CommManager_SetPauseUnderground	p0	1	32=plat/include/comm_manager.h:15 | 8=arm9/src/unk_02031734.c:140
+CommManager_StartRandomBattleClient	p1	1	32=plat/include/comm_manager.h:40 | 8=arm9/src/unk_02031734.c:356
+CommManager_StartRandomBattleServer	p1	1	32=plat/include/comm_manager.h:39 | 8=arm9/src/unk_02031734.c:348
+CommManager_ValidateConfirmationMessage	p0	1	32=plat/include/comm_manager.h:48 | 8=arm9/src/unk_02031734.c:1052
+CommPlayer_SetDir	p0	1	16=arm9/src/scrcmd.c:239 | 32=plat/include/comm_player_manager.h:151
+CommRing_ReadByte	ret	1	32=arm9/src/unk_0202F150.c:38 | 8=plat/include/comm_ring.h:15
+CommSys_IsAlone	ret	1	32=plat/include/communication_system.h:62 | 8=arm9/src/unk_0202F150.c:1884
+CommTool_GetSyncNo	ret	1	32=plat/include/unk_020363E8.h:15 | 8=arm9/src/unk_02031480.c:109
+CommTool_GetSyncNo	p0	1	32=plat/include/unk_020363E8.h:15 | 8=arm9/src/unk_02031480.c:109
+Contest_BufferContestRank	p2	1	16=arm9/src/scrcmd_3.c:27 | 32=plat/include/contest.h:61
+Contest_BufferContestType	p2	1	16=arm9/src/scrcmd_3.c:28 | 32=plat/include/contest.h:62
+Contest_BufferContestantTrainerName	p1	1	16=arm9/src/scrcmd_3.c:22 | 32=plat/include/contest.h:59
+Contest_BufferContestantTrainerName	p3	1	16=arm9/src/scrcmd_3.c:22 | 32=plat/include/contest.h:59
+Contest_BufferJudgeName	p1	1	16=arm9/src/scrcmd_3.c:21 | 32=plat/include/contest.h:58
+Contest_BufferJudgeName	p3	1	16=arm9/src/scrcmd_3.c:21 | 32=plat/include/contest.h:58
+Contest_BufferMonNickname	p1	1	16=arm9/src/scrcmd_3.c:23 | 32=plat/include/contest.h:60
+Contest_BufferMonNickname	p3	1	16=arm9/src/scrcmd_3.c:23 | 32=plat/include/contest.h:60
+Contest_BufferWinningContestantMonName	p2	1	16=arm9/src/scrcmd_3.c:31 | 32=plat/include/contest.h:64
+Contest_BufferWinningContestantTrainerName	p2	1	16=arm9/src/scrcmd_3.c:29 | 32=plat/include/contest.h:63
+Contest_CalcFirstTimeVictoryAccessoryReward	ret	1	16=arm9/src/scrcmd_3.c:41 | 32=plat/include/contest.h:79
+Contest_CheckPlayerMonHasRibbon	ret	1	16=arm9/src/scrcmd_3.c:39 | 32=plat/include/contest.h:77
+Contest_GetContestMode	ret	1	16=arm9/src/scrcmd_3.c:37 | 32=plat/include/contest.h:73
+Contest_GetContestantMonContestFame	ret	1	16=arm9/src/scrcmd_3.c:36 | 32=plat/include/contest.h:72
+Contest_GetContestantMonContestFame	p1	1	16=arm9/src/scrcmd_3.c:36 | 32=plat/include/contest.h:72
+Contest_GetContestantObjEventGFX	ret	1	16=arm9/src/scrcmd_3.c:35 | 32=plat/include/contest.h:71
+Contest_GetContestantObjEventGFX	p1	1	16=arm9/src/scrcmd_3.c:35 | 32=plat/include/contest.h:71
+Contest_GetPlayerContestPlacement	ret	1	16=arm9/src/scrcmd_3.c:32 | 32=plat/include/contest.h:68
+Contest_GetPlayerContestantEntryNum	ret	1	16=arm9/src/scrcmd_3.c:34 | 32=plat/include/contest.h:70
+Contest_GetWinningContestantEntryNum	ret	1	16=arm9/src/scrcmd_3.c:33 | 32=plat/include/contest.h:69
+Contest_SetRibbonName	p2	1	16=arm9/src/scrcmd_3.c:40 | 32=plat/include/contest.h:78
+Contest_StartCameraFlashTask	p1	1	16=arm9/src/scrcmd_3.c:44 | 32=plat/include/contest.h:80
+Contest_True	ret	1	16=arm9/src/scrcmd_3.c:30 | 32=plat/include/contest.h:65
+CopyToBgTilemapRect	p1	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p2	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p3	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p4	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p5	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p8	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p9	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+CopyToBgTilemapRect	p10	1	32=arm9/overlays/21/src/ov21_02254A6C.c:38 | 8=arm9/src/bg_window.c:943
+Daycare_BufferDaycarePriceBySlot	ret	1	16=arm9/src/scrcmd_daycare.c:12 | 32=plat/include/overlay005/daycare.h:19
+Daycare_BufferNicknameLevelGender	p1	1	32=plat/include/overlay005/daycare.h:27 | 8=arm9/src/scrcmd_daycare.c:17
+Daycare_BufferNicknameLevelGender	p2	1	32=plat/include/overlay005/daycare.h:27 | 8=arm9/src/scrcmd_daycare.c:17
+Daycare_BufferNicknameLevelGender	p3	1	32=plat/include/overlay005/daycare.h:27 | 8=arm9/src/scrcmd_daycare.c:17
+Daycare_GetState	ret	1	16=arm9/src/scrcmd_daycare.c:19 | 8=plat/include/overlay005/daycare.h:29
+Daycare_MoveToEmptySlotFromParty	p1	1	32=plat/include/overlay005/daycare.h:15 | 8=arm9/src/scrcmd_daycare.c:10
+EasyChatArgs_GetInstructionBankEntry	ret	1	32=plat/include/easy_chat_args.h:39 | 8=arm9/src/unk_02085338.c:82
+EasyChatArgs_GetType	ret	1	32=plat/include/easy_chat_args.h:38 | 8=arm9/src/unk_02085338.c:78
+EasyChatArgs_IsGameCompleted	ret	1	32=plat/include/easy_chat_args.h:43 | 8=arm9/src/unk_02085338.c:98
+EasyChatArgs_IsUnmodified	ret	1	32=plat/include/easy_chat_args.h:33 | 8=arm9/src/unk_02085338.c:57
+EasyChatArgs_New	p0	1	32=plat/include/easy_chat_args.h:26 | 8=arm9/src/unk_02085338.c:10
+EasyChatArgs_New	p1	1	32=plat/include/easy_chat_args.h:26 | 8=arm9/src/unk_02085338.c:10
+EasyChatArgs_WasUpdated	ret	1	32=plat/include/easy_chat_args.h:34 | 8=arm9/src/unk_02085338.c:61
+FashionCase_AddBackdrop	p1	1	16=arm9/src/scrcmd.c:284 | 32=plat/include/unk_020298BC.h:39
+FashionCase_CanFitAccessoryCount	p2	1	16=arm9/src/scrcmd.c:282 | 32=plat/include/unk_020298BC.h:31
+FashionCase_GetAccessoryCount	ret	1	16=arm9/src/scrcmd.c:283 | 32=plat/include/unk_020298BC.h:33
+FashionCase_GetAccessoryCount	p1	1	16=arm9/src/scrcmd.c:283 | 32=plat/include/unk_020298BC.h:33
+FashionCase_HasBackdrop	ret	1	16=arm9/src/scrcmd.c:285 | 32=plat/include/unk_020298BC.h:32
+FashionCase_HasBackdrop	p1	1	16=arm9/src/scrcmd.c:285 | 32=plat/include/unk_020298BC.h:32
+FashionCase_RemoveAccessory	p1	1	16=arm9/src/scrcmd.c:337 | 32=plat/include/unk_020298BC.h:38
+FashionCase_RemoveAccessory	p2	1	16=arm9/src/scrcmd.c:337 | 32=plat/include/unk_020298BC.h:38
+FieldMenuManager_AddListMenuEntry	p1	1	32=plat/build_dp/overlay005/field_menu.h:57 | 8=arm9/src/scrcmd.c:92
+FieldMenuManager_AddListMenuEntry	p2	1	32=plat/build_dp/overlay005/field_menu.h:57 | 8=arm9/src/scrcmd.c:92
+FieldMenuManager_AddListMenuEntry	p3	1	32=plat/build_dp/overlay005/field_menu.h:57 | 8=arm9/src/scrcmd.c:92
+FieldMenuManager_SetHorizontalAnchor	p1	1	32=plat/build_dp/overlay005/field_menu.h:74 | 8=arm9/src/scrcmd.c:95
+FieldMenuManager_SetVerticalAnchor	p1	1	32=plat/build_dp/overlay005/field_menu.h:75 | 8=arm9/src/scrcmd.c:96
+FieldMessage_AddSignpostWindow	p2	1	16=plat/include/field_message.h:16 | 32=arm9/src/text_02054590.c:56
+FieldMessage_AddSignpostWindow	p3	1	16=plat/include/field_message.h:16 | 32=arm9/src/text_02054590.c:56
+FieldMessage_LoadAndDrawSignpost	p1	1	16=plat/include/field_message.h:17 | 32=arm9/src/text_02054590.c:74
+FieldMessage_Print	ret	1	16=arm9/src/text_02054590.c:37 | 8=plat/include/field_message.h:13
+FieldSysGetAttrAddr	p1	1	32=arm9/src/scrcmd.c:62 | 8=arm9/src/scrcmd_3.c:12
+FieldSystem_CreateBagContext	p1	1	32=plat/include/unk_0203D1B8.h:38 | 8=arm9/src/scrcmd.c:154
+FieldSystem_GetPartyMenuMonSummary	p2	1	16=arm9/src/scrcmd.c:118 | 32=plat/include/unk_0203D1B8.h:56
+FieldSystem_LaunchGTSApp	p1	1	16=arm9/src/scrcmd.c:150 | 32=plat/include/unk_0203D1B8.h:93
+FieldSystem_OpenPartyMenu_SelectForContest	p2	1	16=arm9/src/scrcmd.c:117 | 32=plat/include/unk_0203D1B8.h:49
+FieldSystem_OpenPartyMenu_SelectForContest	p3	1	16=arm9/src/scrcmd.c:117 | 32=plat/include/unk_0203D1B8.h:49
+FieldSystem_OpenPartyMenu_SelectForContest	p4	1	16=arm9/src/scrcmd.c:117 | 32=plat/include/unk_0203D1B8.h:49
+FieldSystem_OpenPartyMenu_SelectForContest	p5	1	16=arm9/src/scrcmd.c:117 | 32=plat/include/unk_0203D1B8.h:49
+FieldSystem_OpenPartyMenu_SelectForDaycare	p2	1	16=arm9/src/scrcmd.c:350 | 32=plat/include/unk_0203D1B8.h:47
+FieldSystem_PlayBoatCutscene	p3	1	16=arm9/src/scrcmd.c:313 | 32=plat/include/cutscenes/boat_cutscene.h:32
+FieldSystem_PlayBoatCutscene	p4	1	16=arm9/src/scrcmd.c:313 | 32=plat/include/cutscenes/boat_cutscene.h:32
+FieldSystem_PlayBoatCutscene	p5	1	16=arm9/src/scrcmd.c:313 | 32=plat/include/cutscenes/boat_cutscene.h:32
+FieldSystem_SetTemporaryMapChange	p1	1	32=arm9/src/unk_0206015C.c:35 | 8=arm9/src/scrcmd.c:368
+FieldTask_StartChangeMapColosseum	p1	1	16=arm9/src/scrcmd.c:161 | 32=plat/include/field_map_change.h:55
+FieldTask_StartChangeMapColosseum	p3	1	16=arm9/src/scrcmd.c:161 | 32=plat/include/field_map_change.h:55
+FieldTask_StartChangeMapColosseum	p4	1	16=arm9/src/scrcmd.c:161 | 32=plat/include/field_map_change.h:55
+FieldTask_StartChangeMapColosseum	p5	1	16=arm9/src/scrcmd.c:161 | 32=plat/include/field_map_change.h:55
+FieldTask_StartMapChangeFly	p1	1	16=arm9/src/scrcmd.c:168 | 32=plat/include/field_map_change.h:43
+FieldTask_StartMapChangeFly	p3	1	16=arm9/src/scrcmd.c:168 | 32=plat/include/field_map_change.h:43
+FieldTask_StartMapChangeFly	p4	1	16=arm9/src/scrcmd.c:168 | 32=plat/include/field_map_change.h:43
+FreeBgTilemapBuffer	p1	1	32=arm9/overlays/21/src/ov21_02254A6C.c:36 | 8=arm9/src/bg_window.c:526
+GF_RTC_GetTimeOfDayByHour	ret	1	32=arm9/src/gf_rtc.c:136 | 8=arm9/src/unk_0204B0A0.c:12
+GetECWordIndexByPair	p0	1	16=arm9/src/mail_message.c:22 | 32=arm9/src/easy_chat.c:123
+GetECWordIndexByPair	p1	1	16=arm9/src/mail_message.c:22 | 32=arm9/src/easy_chat.c:123
+GetNumberDigitCount	ret	1	16=plat/include/unk_0205DFC4.h:9 | 32=arm9/src/scrcmd_names.c:25
+GetPalParkTransferMonCount	ret	1	16=arm9/src/scrcmd_13.c:14 | 32=plat/include/pal_park_transfers.h:20
+GiveOrTakeSeal	p1	1	16=arm9/src/scrcmd.c:111 | 32=plat/include/ball_seal_info.h:23
+GlobalTrade_IsPokemonListed	ret	1	16=arm9/src/unk_0202ABBC.c:20 | 32=plat/include/global_trade.h:18
+GreatMarshTram_CheckLocation	ret	1	16=arm9/src/scrcmd.c:297 | 32=plat/include/overlay006/great_marsh_tram.h:12
+InitBgFromTemplate	p1	1	32=arm9/overlays/21/src/ov21_02254A6C.c:31 | 8=arm9/src/bg_window.c:128
+InitBgFromTemplate	p3	1	32=arm9/overlays/21/src/ov21_02254A6C.c:31 | 8=arm9/src/bg_window.c:128
+IsObjectInView	arity	3	0=arm9/src/oam.c:9 | 3=plat/include/render_view.h:15
+Item_IsTMHM	ret	1	16=plat/include/unk_0205DFC4.h:10 | 32=arm9/src/scrcmd_items.c:6
+JournalEntry_CreateEventUsedMove	p0	1	32=arm9/src/field_move.c:81 | 8=arm9/src/scrcmd.c:278
+JournalEntry_SaveData	p2	1	32=arm9/src/encounter.c:60 | 8=plat/include/journal.h:78
+LoadPokemonSpriteYOffset	p0	1	16=plat/include/pokemon.h:507 | 32=arm9/src/pokemon.c:2242
+LoadPokemonSpriteYOffset	p2	1	32=arm9/src/pokemon.c:2242 | 8=plat/include/pokemon.h:507
+LoadStandardWindowTiles	p1	1	32=arm9/src/render_window.c:60 | 8=plat/include/render_window.h:65
+LoadStandardWindowTiles	p2	1	16=plat/include/render_window.h:65 | 32=arm9/src/render_window.c:60
+LoadStandardWindowTiles	p3	1	32=arm9/src/render_window.c:60 | 8=plat/include/render_window.h:65
+ManagedSprite_GetDrawFlag	ret	1	32=plat/include/sprite_system.h:143 | 8=arm9/src/unk_0200BB14.c:774
+ManagedSprite_GetExplicitPaletteOffset	ret	1	32=plat/include/sprite_system.h:147 | 8=arm9/src/unk_0200BB14.c:794
+ManagedSprite_GetPriority	ret	1	16=arm9/src/unk_0200BB14.c:822 | 32=plat/include/sprite_system.h:151
+ManagedSprite_OffsetPositionXY	p1	1	16=plat/include/sprite_system.h:161 | 32=arm9/src/unk_0200BB14.c:911
+ManagedSprite_OffsetPositionXY	p2	1	16=plat/include/sprite_system.h:161 | 32=arm9/src/unk_0200BB14.c:911
+ManagedSprite_SetAffineTranslation	p1	1	16=plat/include/sprite_system.h:175 | 32=arm9/src/unk_0200BB14.c:962
+ManagedSprite_SetAffineTranslation	p2	1	16=plat/include/sprite_system.h:175 | 32=arm9/src/unk_0200BB14.c:962
+ManagedSprite_SetPositionXY	p1	1	16=plat/include/sprite_system.h:153 | 32=arm9/src/unk_0200BB14.c:838
+ManagedSprite_SetPositionXY	p2	1	16=plat/include/sprite_system.h:153 | 32=arm9/src/unk_0200BB14.c:838
+ManagedSprite_SetPositionXYWithSubscreenOffset	p1	1	16=plat/include/sprite_system.h:155 | 32=arm9/src/unk_0200BB14.c:855
+ManagedSprite_SetPositionXYWithSubscreenOffset	p2	1	16=plat/include/sprite_system.h:155 | 32=arm9/src/unk_0200BB14.c:855
+MapHeaderData_SetWarpEventDestHeaderID	p1	1	16=plat/include/map_header_data.h:42 | 8=arm9/src/scrcmd.c:341
+MapHeader_GetCameraType	ret	1	32=plat/include/map_header.h:48 | 8=arm9/src/map_header.c:724
+MapHeader_GetMapEvolutionMethod	ret	1	16=arm9/src/map_header.c:820 | 32=plat/include/map_header.h:67
+MapHeader_GetMapType	ret	1	32=plat/include/map_header.h:53 | 8=arm9/src/map_header.c:749
+MapHeader_GetWeatherType	ret	1	32=plat/include/map_header.h:47 | 8=arm9/src/map_header.c:719
+MapHeader_IsBikeAllowed	ret	1	32=plat/include/map_header.h:52 | 8=arm9/src/map_header.c:744
+MapHeader_IsEscapeRopeAllowed	ret	1	32=plat/include/map_header.h:50 | 8=arm9/src/map_header.c:734
+MapHeader_IsFlyAllowed	ret	1	32=plat/include/map_header.h:51 | 8=arm9/src/map_header.c:739
+MapHeader_LoadString	p1	1	16=arm9/src/unk_02064E4C.c:11 | 32=plat/include/map_header_util.h:9
+MapMatrix_GetHeight	ret	1	32=plat/include/map_matrix.h:30 | 8=arm9/src/map_matrix.c:97
+MapMatrix_GetWidth	ret	1	32=plat/include/map_matrix.h:29 | 8=arm9/src/map_matrix.c:91
+MapMatrix_Load	p0	1	16=arm9/src/map_matrix.c:71 | 32=plat/include/map_matrix.h:23
+MapObject_GetPrevTileBehavior	ret	1	16=arm9/src/map_object.c:1342 | 32=plat/include/map_object.h:192
+Options_SetBattleScene	p1	1	16=arm9/src/options.c:84 | 32=plat/include/game_options.h:28
+Options_SetBattleStyle	p1	1	16=arm9/src/options.c:92 | 32=plat/include/game_options.h:30
+Options_SetButtonMode	p1	1	16=arm9/src/options.c:100 | 32=plat/include/game_options.h:32
+Options_SetFrame	p1	1	16=arm9/src/options.c:108 | 32=plat/include/game_options.h:34
+Options_SetTextSpeed	p1	1	16=arm9/src/options.c:54 | 32=plat/include/game_options.h:23
+PaletteData_StartFade	ret	1	32=arm9/src/palette.c:145 | 8=plat/include/palette.h:84
+PaletteData_StartFade	p3	1	16=arm9/src/palette.c:145 | 8=plat/include/palette.h:84
+PartyMenu_GetMenuSelectionResult	ret	1	16=arm9/src/scrcmd.c:116 | 32=plat/include/unk_0203D1B8.h:54
+PartyMenu_GetSelectedSlot	ret	1	16=arm9/src/scrcmd.c:115 | 32=plat/include/unk_0203D1B8.h:53
+PlatformLift_WasNotUsedWhenEnteredMap	ret	1	32=arm9/src/scrcmd.c:325 | 8=plat/include/platform_lift.h:8
+PlttTransfer_MarkReservedSlots	p0	1	16=plat/include/pltt_transfer.h:16 | 32=arm9/src/unk_02008AA4.c:15
+PoffinCase_CountFilledSlots	ret	1	16=plat/include/poffin.h:60 | 32=arm9/src/scrcmd.c:141
+PokeIconPaletteIndex	ret	1	16=arm9/src/mail.c:13 | 32=arm9/src/unk_0206B688.c:75 | 8=plat/include/pokemon_icon.h:62
+PokeIconPaletteIndex	p0	1	16=arm9/src/mail.c:13 | 32=arm9/src/unk_0206B688.c:75
+Pokedex_GetRatingMessageID_Local	p0	1	16=plat/include/unk_0205DFC4.h:11 | 32=arm9/src/scrcmd.c:195
+Pokedex_GetRatingMessageID_National	p0	1	16=plat/include/unk_0205DFC4.h:12 | 32=arm9/src/scrcmd.c:196
+PokemonSpriteManager_SetExcludeIdentity	p1	1	32=plat/include/pokemon_sprite.h:170 | 8=arm9/src/unk_02006D98.c:1238
+PokemonSummaryScreen_GetRibbonDescriptionID	p1	1	32=arm9/src/unk_0207FC5C.c:115 | 8=plat/include/ribbon.h:17
+PokemonSummary_GetPartySlot	ret	1	16=arm9/src/scrcmd.c:119 | 32=plat/include/unk_0203D1B8.h:55
+PokemonSummary_GetSelectedMoveSlot	ret	1	32=plat/include/unk_0203D1B8.h:59 | 8=arm9/src/scrcmd_move_relearner.c:12
+Pokemon_AddMove	ret	1	16=plat/include/pokemon.h:562 | 32=arm9/src/pokemon.c:2695
+Pokemon_CanLearnTM	p1	1	32=arm9/src/pokemon.c:3187 | 8=plat/include/pokemon.h:835
+Pokemon_LevelUpMove	ret	1	16=plat/include/pokemon.h:590 | 32=arm9/src/pokemon.c:2764
+PoketchTask_TaskIsNotActive	p1	1	32=arm9/overlays/21/src/ov21_02254A6C.c:23 | 8=arm9/overlays/24/src/ov24_02254CA0.c:21
+Save_VarsFlags_GetStarter	ret	1	16=arm9/src/scrcmd.c:185 | 32=arm9/src/scrcmd_names.c:21
+ScriptMessage_Show	p3	1	32=arm9/src/scrcmd.c:71 | 8=plat/include/overlay005/script_message.h:17
+ScriptMessage_ShowTemplate	p3	1	32=arm9/src/scrcmd.c:74 | 8=plat/include/overlay005/script_message.h:20
+SealCase_CountSealOccurrenceAnywhere	ret	1	16=arm9/src/scrcmd.c:110 | 32=plat/include/ball_seal_info.h:27 | 8=arm9/src/bag_view.c:25
+SealCase_CountSealOccurrenceAnywhere	p1	1	16=arm9/src/scrcmd.c:110 | 32=arm9/src/bag_view.c:25
+SealCase_CountUniqueSeals	ret	1	16=arm9/src/scrcmd.c:109 | 32=plat/include/ball_seal_info.h:26
+SetGBACartridgeVersion	p0	1	32=plat/include/system.h:80 | 8=arm9/src/game_init.c:314
+SetScreenColorBrightness	p1	1	16=plat/include/screen_fade.h:65 | 32=arm9/overlays/59/src/ov59_Intro.c:36
+Shop_Start	p3	1	32=arm9/overlays/06/include/overlay_06.h:15 | 8=plat/build_dp/overlay007/shop_menu.h:128
+Signpost_SetCommand	p1	1	32=arm9/src/scrcmd.c:79 | 8=plat/include/overlay005/signpost.h:19
+Signpost_SetTypeAndNARCMemberIdx	p1	1	16=plat/include/overlay005/signpost.h:18 | 8=arm9/src/scrcmd.c:78
+Sound_FadeOutAndPlayBGM	p0	1	32=arm9/src/unk_020040F4.c:885 | 8=plat/include/sound.h:196
+Sound_FadeOutAndPlayBGM	p2	1	16=arm9/src/unk_020040F4.c:885 | 32=plat/include/sound.h:196
+Sound_FadeToBGM	p0	1	32=arm9/src/unk_020040F4.c:895 | 8=plat/include/sound.h:197
+Sound_FadeToBGM	p2	1	16=arm9/src/unk_020040F4.c:895 | 32=plat/include/sound.h:197
+Sound_IsEffectPlaying	ret	1	16=arm9/src/unk_020051F4.c:214 | 32=plat/include/sound_playback.h:31
+Sound_PanEffect	p1	1	16=plat/include/sound_playback.h:36 | 32=arm9/src/unk_020051F4.c:228
+Sound_SetBGMPlayerPaused	p1	1	32=plat/include/sound.h:151 | 8=arm9/src/unk_020040F4.c:470
+Sound_SetInitialVolumeForSequence	p1	1	16=arm9/src/unk_020040F4.c:534 | 32=plat/include/sound.h:157
+Sound_SetPitchForSequence	p1	1	16=plat/include/sound.h:186 | 32=arm9/src/unk_020040F4.c:845
+SpriteSystem_LoadPlttResObj	ret	1	32=arm9/src/unk_0200BB14.c:398 | 8=plat/include/sprite_system.h:110
+SpriteSystem_SetTrainerFrontSpriteTemplate	p1	1	16=plat/include/pokemon.h:508 | 32=arm9/src/pokemon.c:2368
+Sprite_GetDrawFlag	ret	1	32=plat/include/sprite.h:166 | 8=arm9/src/unk_0200BB14.c:39
+Sprite_GetExplicitPalette	ret	1	32=plat/include/sprite.h:180 | 8=arm9/src/unk_0200BB14.c:28
+Sprite_GetExplicitPaletteOffset	ret	1	32=plat/include/sprite.h:183 | 8=arm9/src/unk_0200BB14.c:41
+Sprite_GetPriority	ret	1	16=arm9/src/unk_0200BB14.c:45 | 32=plat/include/sprite.h:185
+Sprite_OffsetPositionXY	p1	1	16=plat/include/sprite_system.h:160 | 32=arm9/src/unk_0200BB14.c:899
+Sprite_OffsetPositionXY	p2	1	16=plat/include/sprite_system.h:160 | 32=arm9/src/unk_0200BB14.c:899
+Sprite_SetPositionXY	p1	1	16=plat/include/sprite_system.h:152 | 32=arm9/src/unk_0200BB14.c:826
+Sprite_SetPositionXY	p2	1	16=plat/include/sprite_system.h:152 | 32=arm9/src/unk_0200BB14.c:826
+SystemFlag_GetAltMusicForHeader	ret	1	16=plat/include/system_flags.h:46 | 32=arm9/src/unk_0205EC84.c:179
+SystemFlag_HandleFirstArrivalToZone	p2	1	16=arm9/src/unk_0205EC84.c:381 | 32=plat/include/system_flags.h:73
+SystemVars_CheckDistributionEvent	ret	1	16=arm9/src/scrcmd.c:349 | 32=plat/include/system_vars.h:24
+SystemVars_CheckDistributionEvent	p1	1	32=plat/include/system_vars.h:24 | 8=arm9/src/scrcmd.c:349
+SystemVars_GetConsecutiveBonusRoundWins	ret	1	16=plat/include/system_vars.h:42 | 32=arm9/src/scrcmd.c:335
+SystemVars_GetNewsPressDeadline	ret	1	16=arm9/src/scrcmd.c:300 | 32=arm9/src/unk_0204B0A0.c:21
+SystemVars_GetPartnerTrainerID	ret	1	16=plat/include/system_vars.h:11 | 32=arm9/src/scrcmd_7.c:18
+SystemVars_SetHiddenLocationMagic	p1	1	16=arm9/src/scrcmd.c:333 | 32=plat/include/system_vars.h:25
+SystemVars_SetSizeContestRecord	p1	1	16=plat/include/system_vars.h:17 | 32=arm9/src/scrcmd.c:279
+TouchScreen_LocationHeld	ret	1	32=plat/include/touch_screen.h:42 | 8=arm9/src/unk_02021FF8.c:45
+TouchScreen_LocationPressed	ret	1	32=plat/include/touch_screen.h:43 | 8=arm9/src/unk_02021FF8.c:46
+TouchScreen_Tapped	ret	1	16=arm9/src/unk_02021FF8.c:44 | 32=plat/include/touch_screen.h:51
+TouchScreen_Touched	ret	1	16=arm9/src/unk_02021FF8.c:43 | 32=plat/include/touch_screen.h:44
+TrainerCaseApp_InitSpriteData	arity	3	2=plat/include/applications/trainer_case/sprites.h:12 | 1=plat/notwin/trainer_case_app_dp.c:63 | 1=plat/notwin/trainer_case_app_dp.c:88
+TrophyGarden_GetSlot1Species	ret	1	16=arm9/src/scrcmd.c:288 | 32=plat/include/overlay006/trophy_garden_daily_encounters.h:7
+UndergroundRecord_GetCapturedFlagCount	ret	1	16=arm9/src/scrcmd.c:316 | 32=plat/include/underground.h:202
+UndergroundVendors_PrintNPCMessage	ret	1	32=plat/include/underground/vendors.h:11 | 8=arm9/src/scrcmd.c:261
+UndergroundVendors_PrintNPCMessage	p0	1	16=arm9/src/scrcmd.c:261 | 32=plat/include/underground/vendors.h:11
+UndergroundVendors_ReturnFFFE	ret	1	16=arm9/src/scrcmd.c:260 | 32=plat/include/underground/vendors.h:9
+UndergroundVendors_ReturnNull	p0	1	16=arm9/src/scrcmd.c:259 | 32=plat/include/underground/vendors.h:10
+UndergroundVendors_SetTrapNameForPrinter	p0	1	32=plat/include/underground/vendors.h:14 | 8=arm9/src/scrcmd.c:264
+UndergroundVendors_SetTrapNameForPrinter	p1	1	16=arm9/src/scrcmd.c:264 | 32=plat/include/underground/vendors.h:14
+UndergroundVendors_SetTreasureNameForPrinter	p0	1	32=plat/include/underground/vendors.h:13 | 8=arm9/src/scrcmd.c:263
+UndergroundVendors_SetTreasureNameForPrinter	p1	1	16=arm9/src/scrcmd.c:263 | 32=plat/include/underground/vendors.h:13
+Underground_IsRoomForGoodsInPC	p1	1	16=arm9/src/scrcmd_underground.c:6 | 32=arm9/src/unk_0205FA2C.c:22
+Underground_TryAddGoodPC	p1	1	16=arm9/src/scrcmd_underground.c:5 | 32=plat/include/underground.h:124
+Underground_TryAddSphere	p1	1	16=arm9/src/scrcmd_underground.c:9 | 32=plat/include/underground.h:143
+Underground_TryAddSphere	p2	1	16=arm9/src/scrcmd_underground.c:9 | 32=plat/include/underground.h:143
+Underground_TryAddTrap	p1	1	16=arm9/src/scrcmd_underground.c:7 | 32=plat/include/underground.h:153
+UnionRoom_DoGreeting	p2	1	16=arm9/src/scrcmd.c:212 | 32=plat/include/union_room.h:208
+UnionRoom_GetInteractionType	ret	1	16=arm9/src/scrcmd.c:218 | 32=plat/include/union_room.h:182
+UnionRoom_GetTealaMessage	ret	1	16=arm9/src/scrcmd.c:208 | 32=plat/include/union_room.h:205
+UnionRoom_GetTrainerCasePlayerMessage	ret	1	16=arm9/src/scrcmd.c:207 | 32=plat/include/union_room.h:201
+UnionRoom_SetStatus	p0	1	16=arm9/src/scrcmd.c:211 | 32=plat/include/union_room.h:204
+WiFiHistory_GetGeonetCommunicatedWith	arity	3	4=arm9/src/unk_02033778.c:11 | 3=plat/include/wifi_history_save_data.h:14 | 3=plat/notwin/wifihistory_dp.c:24
+WiFiList_GetValidFriendsCount	ret	1	16=arm9/src/scrcmd.c:356 | 32=plat/include/wifi_list.h:24
+WirelessManager_ConnectClientAuto	p2	1	16=plat/include/wireless_manager.h:47 | 32=arm9/src/unk_0202E29C.c:45
+WirelessManager_ConnectClientScanCallback	p2	1	16=plat/include/wireless_manager.h:48 | 32=arm9/src/unk_0202E29C.c:38
+WirelessManager_ConnectServer	p3	1	16=plat/include/wireless_manager.h:59 | 32=arm9/src/unk_0202E29C.c:55
+WirelessManager_ConnectServer	p4	1	16=plat/include/wireless_manager.h:59 | 32=arm9/src/unk_0202E29C.c:55
+WirelessManager_SetMaxNumConnections	p0	1	32=plat/include/wireless_manager.h:67 | 8=arm9/src/unk_02031734.c:37
+sub_02004724	p0	1	16=arm9/src/unk_020040F4.c:424 | 32=arm9/src/scrcmd_7.c:23
+sub_02010E48	arity	3	1=plat/notwin/screen_fade_funcs_dp_10D1C.c:128 | 1=plat/notwin/screen_fade_funcs_dp_10D1C.c:444 | 6=plat/notwin/screen_fade_funcs_dp_10FD0.c:91 | 6=plat/notwin/screen_fade_funcs_dp_10FD0.c:370 | 6=plat/notwin/screen_fade_funcs_dp_11120.c:91 | 6=plat/notwin/screen_fade_funcs_dp_11120.c:370
+sub_02014C3C	ret	1	32=include/proto.h:14 | 8=plat/notwin/typeiconpltt.c:135
+sub_02014C3C	p0	1	32=plat/notwin/typeiconpltt.c:135 | 8=include/proto.h:14
+sub_0201B6C8	arity	3	1=arm9/src/render_window.c:36 | 0=arm9/src/text.c:25 | 1=arm9/src/unk_020051F4.c:20 | 0=arm9/src/unk_020061E8.c:8
+sub_020271A4	p1	1	16=arm9/src/scrcmd.c:281 | 32=plat/notwin/dressupphoto.c:253
+sub_020271A4	p2	1	16=arm9/src/scrcmd.c:281 | 32=plat/notwin/dressupphoto.c:253
+sub_0202A524	arity	3	1=arm9/src/unk_0202A1E0.c:238 | 1=include/unk_0202A1E0.h:167 | 2=plat/include/unk_020298BC.h:72 | 2=plat/notwin/dressupphoto.c:195 | 2=plat/notwin/dressupphoto_mon.c:195 | 2=plat/notwin/fashioncase.c:195
+sub_0202CB8C	ret	1	16=arm9/src/unk_0202F150.c:31 | 32=arm9/src/unk_0202E29C.c:56
+sub_02032E00	arity	3	0=arm9/src/unk_02031734.c:1256 | 1=plat/include/communication_information.h:24
+sub_02046948	p1	3	ptr=arm9/src/encounter.c:308 | 32=plat/notwin/ov06_0224CEA4.h:43
+TradeSequence_GetReceivingSpecies	call-arity	3	plat/split/dp_cutscenes_end_credits_ov84_main__ov84_021D8458.c:12 passes 2 args, declared 1
+Ascii_GetDelim	call-arity	3	plat/split/hg_overlay_01_021E90C0_021EA3E0_021EA3E0__ov05_021DB61C.c:68 passes 4 args, declared 3
+sub_0205F3C0	call-arity	3	plat/split/hg_unk_02062108_02062F48_02062F48__sub_0205BB90.c:17 passes 2 args, declared 1
+AllocFail	call-arity	3	plat/split/plat_applications_mail__sub_02085644.c:102 passes 3 args, declared 0
+InitWindow	call-arity	3	plat/split/plat_applications_pokedex_pokedex_graphics__ov16_021D8534.c:55 passes 2 args, declared 1
+SetMonData	call-arity	3	plat/split/plat_applications_pokemon_summary_screen_main__sub_0207B3F0.c:297 passes 1 args, declared 3
+sub_02058644	call-arity	3	plat/split/plat_comm_player_manager__CommPlayer_MoveClient.c:191 passes 1 args, declared 2
+sub_02058644	call-arity	3	plat/split/plat_comm_player_manager__sub_0204DD18.c:161 passes 1 args, declared 2
+sub_020335F0	call-arity	3	plat/split/plat_field_comm_manager__FieldCommManager_CheckExitRoom.c:247 passes 2 args, declared 0
+PartyMenu_DrawMemberSpeciesIcon	call-arity	3	plat/split/plat_notwin__DrawMemberPanels_TeachingMove.c:25 passes 4 args, declared 5
+PartyMenu_DrawMemberSpeciesIcon	call-arity	3	plat/split/plat_notwin__DrawMemberPanels_UsingEvoItem.c:25 passes 4 args, declared 5
+GTS_DrawTrainerInfo	call-arity	3	plat/split/plat_notwin__GTSApplication_SearchListing_Init.c:34 passes 3 args, declared 5
+GTSDeposit_DrawLevelTextAtOrigin	call-arity	3	plat/split/plat_notwin__GTSApplication_Search_Init.c:33 passes 6 args, declared 7
+SetMonData	call-arity	3	plat/split/plat_notwin__PokemonSummaryScreen_Init.c:124 passes 1 args, declared 3
+BattleTower_CheckIfPartyIsEligible	call-arity	3	plat/split/plat_notwin__ScrCmd_Unk01DD.c:66 passes 2 args, declared 3
+BattleTower_CheckIfPartyIsEligible	call-arity	3	plat/split/plat_notwin__ScrCmd_Unk01DD.c:68 passes 2 args, declared 3
+BattleTower_UpdateGameRecordsAndJournal	call-arity	3	plat/split/plat_notwin__ScrCmd_Unk01DD.c:137 passes 1 args, declared 3
+BattleController_SetMoveAnimation	call-p7	3	plat/split/plat_notwin__Task_PlayFaintingSequence.c:41 pointer NULL passed to a 16 parameter
+BattleController_SetMoveAnimation	call-p7	3	plat/split/plat_notwin__Task_PlayFaintingSequence.c:55 pointer NULL passed to a 16 parameter
+TextureResourceManager_RemoveTextureWithID	call-arity	3	plat/split/plat_notwin__ov05_021E5114.c:7 passes 1 args, declared 2
+BattleController_TryRecvLocalMessage	call-arity	3	plat/split/plat_notwin__ov11_0222DF4C.c:22 passes 1 args, declared 2
+WirelessDriver_IsReady	call-arity	3	plat/split/plat_notwin__ov56_02213194.c:30 passes 1 args, declared 0
+NintendoWFC_SetVoiceChatEnabled	call-arity	3	plat/split/plat_notwin__ov56_02213A94.c:57 passes 0 args, declared 1
+sub_020335F0	call-arity	3	plat/split/plat_notwin__ov73_021D758C.c:55 passes 2 args, declared 0
+Sound_Impl_GetCurrentBGM	call-arity	3	plat/split/plat_notwin__sub_0204AC54.c:13 passes 1 args, declared 0
+UndergroundPlayer_GetHeldFlagInfoBuffer	call-arity	3	plat/split/plat_notwin__sub_020502AC.c:21 passes 0 args, declared 3
+sub_0202D8D0	call-p0	3	plat/split/plat_notwin__sub_02083D48.c:7 pointer &UNK_020FC01C passed to a 32 parameter
+sub_0202D8D0	call-p0	3	plat/split/plat_notwin__sub_02084098.c:7 pointer &UNK_020FC52C passed to a 32 parameter
+PartyMenu_DrawMemberSpeciesIcon	call-arity	3	plat/split/plat_notwin_party_menu_panels__DrawMemberPanels_EnteringContest.c:54 passes 4 args, declared 5
+Ascii_CopyToTerminator	call-arity	3	plat/split/plat_overlay005_area_light__ov05_021DB7A0.c:55 passes 4 args, declared 3
+Ascii_CopyToTerminator	call-arity	3	plat/split/plat_overlay005_area_light__ov05_021DB7A0.c:64 passes 4 args, declared 3
+Ascii_CopyToTerminator	call-arity	3	plat/split/plat_overlay005_area_light__ov05_021DB7A0.c:71 passes 4 args, declared 3
+TryGetDestOffsets	call-arity	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:296 passes 5 args, declared 4
+ReserveVramSpace	call-arity	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:298 passes 3 args, declared 2
+ReserveTransferRange	call-p0	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:449 pointer &sTaskManager- passed to a 32 parameter
+ReserveTransferRange	call-p0	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:453 pointer &sTaskManager- passed to a 32 parameter
+ClearTransferRange	call-p0	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:460 pointer &sTaskManager- passed to a 32 parameter
+ClearTransferRange	call-p0	3	plat/split/plat_pltt_transfer__sub_0201E00C.c:464 pointer &sTaskManager- passed to a 32 parameter
+PokemonGraphics_SetCharCenterXY	call-arity	3	plat/split/plat_scrcmd_mystery_gift__sub_020433DC.c:116 passes 6 args, declared 3
+SecretBase_Size	call-arity	3	plat/split/plat_start_menu__sub_02035080.c:221 passes 1 args, declared 0
+SecretBase_Size	call-arity	3	plat/split/plat_start_menu__sub_020351A0.c:230 passes 1 args, declared 0
+sub_02012DE4	call-arity	3	plat/split/plat_unk_02012744__sub_02011744.c:136 passes 4 args, declared 1
+sub_02012DE4	call-arity	3	plat/split/plat_unk_02012744__sub_02011744.c:168 passes 4 args, declared 1

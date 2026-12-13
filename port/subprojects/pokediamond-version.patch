@@ -1,0 +1,392 @@
+Diamond and Pearl as one module: the version is a value (gPortDpVersion, port/game/game_table.c), not a define.
+diff --git a/arm9/src/filesystem.c b/arm9/src/filesystem.c
+--- a/arm9/src/filesystem.c
++++ b/arm9/src/filesystem.c
+@@ -5,14 +5,12 @@
+ #include "FS_file.h"
+ #include "heap.h"
+ 
++// (Pearl's own file: the third)
++#define PORT_NARC(i) ((i) == 2 && !PORT_DP_DIAMOND ? "poketool/personal_pearl/personal.narc" : sNarcFileList[i])
+ static char *sNarcFileList[] = {
+     "battle/skill/waza_seq.narc",
+     "battle/skill/sub_seq.narc",
+-#ifdef PEARL
+-    "poketool/personal_pearl/personal.narc",
+-#else
+     "poketool/personal/personal.narc",
+-#endif
+     "poketool/personal/growtbl.narc",
+     "poketool/pokegra/pokegra.narc",
+     "poketool/pokegra/height.narc",
+@@ -245,27 +243,27 @@
+ }
+ 
+ void ReadWholeNarcMemberByIdPair(void *dest, NarcId narc_id, s32 file_id) {
+-    ReadFromNarcMemberByPathAndId(dest, sNarcFileList[narc_id], file_id, 0, 0);
++    ReadFromNarcMemberByPathAndId(dest, PORT_NARC(narc_id), file_id, 0, 0);
+ }
+ 
+ void *AllocAndReadWholeNarcMemberByIdPair(NarcId narc_id, s32 file_id, enum HeapID heapID) {
+-    return AllocAndReadFromNarcMemberByPathAndId(sNarcFileList[narc_id], file_id, heapID, 0, 0, FALSE);
++    return AllocAndReadFromNarcMemberByPathAndId(PORT_NARC(narc_id), file_id, heapID, 0, 0, FALSE);
+ }
+ 
+ void *AllocAtEndAndReadWholeNarcMemberByIdPair(NarcId narc_id, s32 file_id, enum HeapID heapID) {
+-    return AllocAndReadFromNarcMemberByPathAndId(sNarcFileList[narc_id], file_id, heapID, 0, 0, TRUE);
++    return AllocAndReadFromNarcMemberByPathAndId(PORT_NARC(narc_id), file_id, heapID, 0, 0, TRUE);
+ }
+ 
+ void ReadFromNarcMemberByIdPair(void *dest, NarcId narc_id, s32 file_id, u32 offset, u32 size) {
+-    ReadFromNarcMemberByPathAndId(dest, sNarcFileList[narc_id], file_id, offset, size);
++    ReadFromNarcMemberByPathAndId(dest, PORT_NARC(narc_id), file_id, offset, size);
+ }
+ 
+ void *AllocAndReadFromNarcMemberByIdPair(NarcId narc_id, s32 file_id, enum HeapID heapID, u32 offset, u32 size) {
+-    return AllocAndReadFromNarcMemberByPathAndId(sNarcFileList[narc_id], file_id, heapID, offset, size, FALSE);
++    return AllocAndReadFromNarcMemberByPathAndId(PORT_NARC(narc_id), file_id, heapID, offset, size, FALSE);
+ }
+ 
+ void *AllocAtEndAndReadFromNarcMemberByIdPair(NarcId narc_id, s32 file_id, enum HeapID heapID, u32 offset, u32 size) {
+-    return AllocAndReadFromNarcMemberByPathAndId(sNarcFileList[narc_id], file_id, heapID, offset, size, TRUE);
++    return AllocAndReadFromNarcMemberByPathAndId(PORT_NARC(narc_id), file_id, heapID, offset, size, TRUE);
+ }
+ 
+ u32 GetNarcMemberSizeByIdPair(NarcId narc_id, s32 file_idx) {
+diff --git a/plat/split/main_menu_gba_migrator__GBAMigrator_Main.c b/plat/split/main_menu_gba_migrator__GBAMigrator_Main.c
+--- a/plat/split/main_menu_gba_migrator__GBAMigrator_Main.c
++++ b/plat/split/main_menu_gba_migrator__GBAMigrator_Main.c
+@@ -404,11 +404,11 @@
+         switch (boxPos) {
+         case YES_NO_TOUCH_MENU_YES:
+             YesNoTouchMenu_Reset(migrator->yesNoTouchMenu);
+-#ifdef DIAMOND
++            if (PORT_DP_DIAMOND) {
+             migrator->messageEntryID = MigrateFromGBA_Text_CannotReturnToGBAMigrateToPlatinum;
+-#else
++            } else {
+             migrator->messageEntryID = MigrateFromGBA_Text_CannotReturnToGBAMigrateToPlatinum + 1;
+-#endif
++            }
+             *state = GBA_MIGRATOR_STATE_4;
+             break;
+         case YES_NO_TOUCH_MENU_NO:
+@@ -637,11 +637,11 @@
+             Sound_PlayEffect(SEQ_SE_DP_SAVE_sseq);
+ 
+             if (v2 == 11) {
+-#ifdef DIAMOND
++                if (PORT_DP_DIAMOND) {
+                 migrator->unk_490.messageEntryID = MigrateFromGBA_Text_SafelyMigratedToPlatinum;
+-#else
++                } else {
+                 migrator->unk_490.messageEntryID = MigrateFromGBA_Text_SafelyMigratedToPlatinum + 1;
+-#endif
++                }
+             } else {
+                 migrator->unk_490.messageEntryID = MigrateFromGBA_Text_SaveFailed;
+             }
+diff --git a/plat/split/notwin_ov83_022332B4__ov83_022332B4.c b/plat/split/notwin_ov83_022332B4__ov83_022332B4.c
+--- a/plat/split/notwin_ov83_022332B4__ov83_022332B4.c
++++ b/plat/split/notwin_ov83_022332B4__ov83_022332B4.c
+@@ -24,11 +24,7 @@
+         validGames = ~0;
+     }
+ 
+-#ifdef DIAMOND
+-    if ((validGames & (1 << 10)) == 0) {
+-#else
+-    if ((validGames & (1 << 11)) == 0) {
+-#endif
++    if (PORT_DP_DIAMOND ? ((validGames & (1 << 10)) == 0) : ((validGames & (1 << 11)) == 0)) {
+         return 1;
+     }
+ 
+diff --git a/plat/split/notwin_trainer_case_dp__TrainerCase_Init.c b/plat/split/notwin_trainer_case_dp__TrainerCase_Init.c
+--- a/plat/split/notwin_trainer_case_dp__TrainerCase_Init.c
++++ b/plat/split/notwin_trainer_case_dp__TrainerCase_Init.c
+@@ -29,11 +29,7 @@
+ #include "unk_020559DC.h"
+ #include "vars_flags.h"
+ 
+-#ifdef DIAMOND
+-#define TRAINER_CASE_DP_GAME_VERSION VERSION_DIAMOND
+-#else
+-#define TRAINER_CASE_DP_GAME_VERSION VERSION_PEARL
+-#endif
++#define TRAINER_CASE_DP_GAME_VERSION (PORT_DP_DIAMOND ? (VERSION_DIAMOND) : (VERSION_PEARL))
+ 
+ // D/P game record 0x40 (link contest participations; Platinum numbers it 91)
+ #define TRAINER_CASE_DP_RECORD_040 0x40
+diff --git a/plat/split/plat_applications_naming_screen__NamingScreen_UseDefaultName.c b/plat/split/plat_applications_naming_screen__NamingScreen_UseDefaultName.c
+--- a/plat/split/plat_applications_naming_screen__NamingScreen_UseDefaultName.c
++++ b/plat/split/plat_applications_naming_screen__NamingScreen_UseDefaultName.c
+@@ -5,15 +5,9 @@
+ #include "message.h"
+ #include "string_gf.h"
+ 
+-#ifdef DIAMOND
+-#define DEFAULT_NAME_MALE_FIRST   0
+-#define DEFAULT_NAME_FEMALE_FIRST 0x12
+-#define DEFAULT_NAME_RIVAL        0x58
+-#else
+-#define DEFAULT_NAME_MALE_FIRST   0x2C
+-#define DEFAULT_NAME_FEMALE_FIRST 0x3E
+-#define DEFAULT_NAME_RIVAL        0x59
+-#endif
++#define DEFAULT_NAME_MALE_FIRST (PORT_DP_DIAMOND ? (0) : (0x2C))
++#define DEFAULT_NAME_FEMALE_FIRST (PORT_DP_DIAMOND ? (0x12) : (0x3E))
++#define DEFAULT_NAME_RIVAL (PORT_DP_DIAMOND ? (0x58) : (0x59))
+ 
+ void NamingScreen_UseDefaultName(NamingScreen *namingScreen, NamingScreenArgs *args)
+ {
+diff --git a/plat/split/plat_map_header_data__MapHeaderData_LoadWildEncounters.c b/plat/split/plat_map_header_data__MapHeaderData_LoadWildEncounters.c
+--- a/plat/split/plat_map_header_data__MapHeaderData_LoadWildEncounters.c
++++ b/plat/split/plat_map_header_data__MapHeaderData_LoadWildEncounters.c
+@@ -29,10 +29,10 @@
+ {
+     memset(data, 0, sizeof(WildEncounters));
+     if (MapHeader_HasWildEncounters(mapHeaderID)) {
+-#ifdef DIAMOND
++        if (PORT_DP_DIAMOND) {
+         NARC_ReadWholeMemberByIndexPair(data, NARC_FIELDDATA_ENCOUNTDATA_D_ENC_DATA, MapHeader_GetWildEncountersArchiveID(mapHeaderID));
+-#else
++        } else {
+         NARC_ReadWholeMemberByIndexPair(data, NARC_FIELDDATA_ENCOUNTDATA_P_ENC_DATA, MapHeader_GetWildEncountersArchiveID(mapHeaderID));
+-#endif
++        }
+     }
+ }
+diff --git a/plat/split/plat_notwin__Mining_GetWeightOfItem.c b/plat/split/plat_notwin__Mining_GetWeightOfItem.c
+--- a/plat/split/plat_notwin__Mining_GetWeightOfItem.c
++++ b/plat/split/plat_notwin__Mining_GetWeightOfItem.c
+@@ -19,32 +19,24 @@
+     int weight = 0;
+ 
+     if (isNationalDexObtained) {
+-#ifdef DIAMOND
++        if (PORT_DP_DIAMOND) {
+         weight += item->diamondNatDexWeight;
+-#else
++        } else {
+         weight += item->pearlNatDexWeight;
+-#endif
++        }
+     } else {
+-#ifdef DIAMOND
++        if (PORT_DP_DIAMOND) {
+         weight += item->diamondWeight;
+-#else
++        } else {
+         weight += item->pearlWeight;
+-#endif
++        }
+     }
+ 
+     if (unlocked) {
+-#ifdef DIAMOND
+-        if (item->itemID == 6) {
+-#else
+-        if (item->itemID == 7) {
+-#endif
++        if (PORT_DP_DIAMOND ? (item->itemID == 6) : (item->itemID == 7)) {
+             weight += 0x21;
+         }
+-#ifdef DIAMOND
+-        if (item->itemID == 1) {
+-#else
+-        if (item->itemID == 2) {
+-#endif
++        if (PORT_DP_DIAMOND ? (item->itemID == 1) : (item->itemID == 2)) {
+             weight += 0x42;
+         }
+     }
+diff --git a/plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c b/plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c
+--- a/plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c
++++ b/plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c
+@@ -5,11 +5,7 @@
+ void *PokedexEncData_GetDungeonCoordinates(enum HeapID heapID, u32 *count)
+ {
+     u32 size;
+-#ifdef DIAMOND
+-    void *data = LoadMemberFromNARC_OutFileSize(0x8b, 0, 0, heapID, 0, &size);
+-#else
+-    void *data = LoadMemberFromNARC_OutFileSize(0x8c, 0, 0, heapID, 0, &size);
+-#endif
++    void *data = PORT_DP_DIAMOND ? LoadMemberFromNARC_OutFileSize(0x8b, 0, 0, heapID, 0, &size) : LoadMemberFromNARC_OutFileSize(0x8c, 0, 0, heapID, 0, &size);
+ 
+     if (count) {
+         *count = size / 4;
+@@ -25,11 +21,7 @@
+ void *ov16_021DBE0C(enum HeapID heapID, u32 *count)
+ {
+     u32 size;
+-#ifdef DIAMOND
+-    void *data = LoadMemberFromNARC_OutFileSize(0x8b, 2, 0, heapID, 0, &size);
+-#else
+-    void *data = LoadMemberFromNARC_OutFileSize(0x8c, 2, 0, heapID, 0, &size);
+-#endif
++    void *data = PORT_DP_DIAMOND ? LoadMemberFromNARC_OutFileSize(0x8b, 2, 0, heapID, 0, &size) : LoadMemberFromNARC_OutFileSize(0x8c, 2, 0, heapID, 0, &size);
+ 
+     if (count) {
+         *count = size / 36;
+diff --git a/plat/split/plat_notwin__ov16_021DBC48.c b/plat/split/plat_notwin__ov16_021DBC48.c
+--- a/plat/split/plat_notwin__ov16_021DBC48.c
++++ b/plat/split/plat_notwin__ov16_021DBC48.c
+@@ -18,11 +18,11 @@
+     if (index == 6) {
+         GF_ASSERT(entryOffset < 1);
+         index = species + entryOffset;
+-#ifdef DIAMOND
++        if (PORT_DP_DIAMOND) {
+         bankID = 0x267;
+-#else
++        } else {
+         bankID = 0x268;
+-#endif
++        }
+     } else {
+         GF_ASSERT(entryOffset < 1);
+         index = index + entryOffset + 6 * dexNum;
+diff --git a/plat/split/plat_notwin__ov54_021D91C4.c b/plat/split/plat_notwin__ov54_021D91C4.c
+--- a/plat/split/plat_notwin__ov54_021D91C4.c
++++ b/plat/split/plat_notwin__ov54_021D91C4.c
+@@ -21,11 +21,11 @@
+         MIi_CpuClearFast(0, dst, sizeof(Ov54_ProfileEntry));
+         dst->trainerID = PlayerProfile_GetTrainerID(info);
+         dst->gender = PlayerProfile_GetTrainerGender(info);
+-#ifdef DIAMOND
++        if (PORT_DP_DIAMOND) {
+         dst->version = VERSION_DIAMOND;
+-#else
++        } else {
+         dst->version = VERSION_PEARL;
+-#endif
++        }
+         dst->unk_06 = 2;
+         CopyU16StringArrayN(dst->name, PlayerProfile_GetNamePtr(info), 8);
+         dst->payload = *src;
+diff --git a/plat/split/plat_overlay006_ov6_0223E140__ov06_02239F80.c b/plat/split/plat_overlay006_ov6_0223E140__ov06_02239F80.c
+--- a/plat/split/plat_overlay006_ov6_0223E140__ov06_02239F80.c
++++ b/plat/split/plat_overlay006_ov6_0223E140__ov06_02239F80.c
+@@ -382,7 +382,7 @@
+     VecFx32 v1;
+     CameraAngle v2;
+ 
+-#if (defined(DIAMOND) || 0)
++    if (PORT_DP_DIAMOND) {
+     Camera_SetFOV(0x1701, fieldSystem->camera);
+     Camera_SetDistance(0xc8a55, fieldSystem->camera);
+     v1.x = 0x2280ef;
+@@ -395,7 +395,7 @@
+     Camera_SetAngleAroundTarget(&v2, fieldSystem->camera);
+ 
+     Camera_SetClipping(2 * FX32_ONE, 2000 * FX32_ONE, fieldSystem->camera);
+-#elif (defined(PEARL))
++    } else {
+     Camera_SetFOV(0x10c1, fieldSystem->camera);
+     Camera_SetDistance(0xD5052, fieldSystem->camera);
+     v1.x = 0x1bffbd;
+@@ -408,7 +408,7 @@
+     Camera_SetAngleAroundTarget(&v2, fieldSystem->camera);
+ 
+     Camera_SetClipping(14 * FX32_ONE, 2031 * FX32_ONE, fieldSystem->camera);
+-#endif
++    }
+ 
+     v0->unk_04 = ov6_022409F4(HEAP_ID_FIELD1);
+     v0->unk_08 = ov6_02240AC8(HEAP_ID_FIELD1);
+diff --git a/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B598.c b/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B598.c
+--- a/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B598.c
++++ b/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B598.c
+@@ -566,11 +566,11 @@
+ 
+ void ov06_0223B598(UnkStruct_ov6_02240A00 *param0, fx32 param1, fx32 param2, fx32 param3)
+ {
+-#ifdef PEARL
++    if (PORT_DP_DIAMOND) {
++    ov6_02240994(param0, param1 + 170920, param2 + -225940, param3 + -747638, 62623, 32949, 32942);
++    } else {
+     ov6_02240994(param0, param1 + -307200, param2 + -87729, param3 + -629017, 58983, 30219, 34216);
+-#else
+-    ov6_02240994(param0, param1 + 170920, param2 + -225940, param3 + -747638, 62623, 32949, 32942);
+-#endif
++    }
+ }
+ 
+ 
+diff --git a/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B66C.c b/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B66C.c
+--- a/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B66C.c
++++ b/plat/split/plat_overlay006_ov6_0223E140__ov06_0223B66C.c
+@@ -580,11 +580,11 @@
+ 
+ void ov06_0223B66C(UnkStruct_ov6_02240774 *param0, fx32 param1, fx32 param2, fx32 param3)
+ {
+-#ifdef PEARL
++    if (PORT_DP_DIAMOND) {
++    ov6_0224067C(param0, param1 + 0x11000, param2 + 0xfff91000, param3 + 0xfff35000, 64, 62623, 32949, 32942);
++    } else {
+     ov6_0224067C(param0, param1 + -0x3e000, param2 + -0x4f000, param3 + -0xd0000, 64, 58983, 30219, 34216);
+-#else
+-    ov6_0224067C(param0, param1 + 0x11000, param2 + 0xfff91000, param3 + 0xfff35000, 64, 62623, 32949, 32942);
+-#endif
++    }
+ }
+ 
+ 
+diff --git a/plat/split/plat_src_applications_pokedex_pokedex_enc_data__PokedexEncData_PopulateEncounterLocations.c b/plat/split/plat_src_applications_pokedex_pokedex_enc_data__PokedexEncData_PopulateEncounterLocations.c
+--- a/plat/split/plat_src_applications_pokedex_pokedex_enc_data__PokedexEncData_PopulateEncounterLocations.c
++++ b/plat/split/plat_src_applications_pokedex_pokedex_enc_data__PokedexEncData_PopulateEncounterLocations.c
+@@ -6,11 +6,7 @@
+ #include "heap.h"
+ 
+ // D/P zukan_enc narc (Platinum: ZUKAN_ENC_PLATINUM) and its member layout: 4 + 495 * category
+-#ifdef DIAMOND
+-#define NARC_ZUKAN_ENC 0x8b
+-#else
+-#define NARC_ZUKAN_ENC 0x8c
+-#endif
++#define NARC_ZUKAN_ENC (PORT_DP_DIAMOND ? (0x8b) : (0x8c))
+ 
+ #define ZUKAN_ENC_CATEGORY_STRIDE 495
+ 
+diff --git a/include/config.h b/include/config.h
+--- a/include/config.h
++++ b/include/config.h
+@@ -18,11 +18,7 @@
+ #define LANGUAGE_KOREAN   8
+ #define LANGUAGE_COUNT    LANGUAGE_KOREAN
+ 
+-#ifdef DIAMOND
+-#define GAME_VERSION VERSION_DIAMOND
+-#else
+-#define GAME_VERSION VERSION_PEARL
+-#endif
++#define GAME_VERSION gPortDpVersion
+ 
+ #define GAME_LANGUAGE LANGUAGE_ENGLISH
+ 
+diff --git a/arm9/src/main.c b/arm9/src/main.c
+--- a/arm9/src/main.c
++++ b/arm9/src/main.c
+@@ -48,7 +48,7 @@
+ extern u8 SDK_STATIC_BSS_START[];
+ 
+ const int gGameLanguage = GAME_LANGUAGE;
+-const int gGameVersion = GAME_VERSION;
++int gGameVersion = VERSION_DIAMOND   /* (DpMain, PeMain set it) */;
+ 
+ __declspec(noreturn) void NitroMain(void) {
+     InitSystemForTheGame();
+diff --git a/arm9/src/map_header.c b/arm9/src/map_header.c
+--- a/arm9/src/map_header.c
++++ b/arm9/src/map_header.c
+@@ -17,7 +17,7 @@
+ 
+ #include "pokemon.h"
+ 
+-#define ENCDATA(dia, pea) ((GAME_VERSION == VERSION_DIAMOND) ? (dia) : (pea))
++#define ENCDATA(dia, pea) (dia)   /* (the same member number in both archives) */
+ 
+ // Static decls
+ u32 MapNumberBoundsCheck(u32 mapno);

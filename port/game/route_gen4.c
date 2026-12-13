@@ -12,9 +12,38 @@
 //   - y / yf: the BDHC height at the tile from the player's height (TerrainCollisionManager_GetHeight). Not done: a second
 //     plate (bridges: PORT_MAP_BRIDGE), the Distortion World, dynamic heights.
 //   - warps (1 x 1), coord events (triggers), BG events, map objects; zoneAt from the live MapMatrix.
+#include <stdio.h>
 #include <string.h>
 
-#if !defined(HEARTGOLD)   // Platinum
+// A script's menu (Pl:N, port/src/route_test.c ListStep) and the naming screen (Pk), the part both halves share (Platinum and
+// HeartGold / SoulSilver; Diamond / Pearl's pieces have the same callbacks): the game's menu tasks call their half's
+// PortRoute4_FieldMenu each frame they read keys (kind 1 the single-column or 2D menu, 2 the scrolling list) and at the answer
+// (kind 0, the value the script gets, -2 for B); this fills route_test.c's gPortRouteList*. The rows are the MenuItemAdd order;
+// a 2D menu of columns fills them top to bottom, column by column: gPortRouteListHigh is its rows a column, else 0.
+extern int gPortRouteList, gPortRouteListCount, gPortRouteListRow, gPortRouteListResult, gPortRouteListHigh;
+extern int gPortRouteNameIn;   // route_test.c: 1 while the naming screen runs (Pk)
+
+static void Pr4_ListPublish(int kind, int answer, int count, int row, int high) {
+    if (kind == 0) {
+        gPortRouteList = 0;
+        gPortRouteListResult = answer;
+        return;
+    }
+    gPortRouteList = 1;
+    gPortRouteListCount = count;
+    gPortRouteListRow = row;
+    gPortRouteListHigh = high;
+}
+
+// the naming screen's application: init (1) and exit (0)
+void PortRoute4_NameIn(int in) {
+    gPortRouteNameIn = in ? 2 : 0;   // 2: Generation IV (route_test.c NameStep holds each key 3 frames: the game polls the pad at 30 fps)
+}
+
+#if !defined(HEARTGOLD)   // Platinum; Diamond and Pearl under DIAMOND
+#if defined(DIAMOND)
+#include "route_gen4_dp.h"
+#endif
 #include "field/field_system.h"
 #include "vars_flags.h"
 #include "trainer_info.h"
@@ -25,6 +54,7 @@
 #include "struct_defs/events.h"
 
 #include "field_map_change.h"
+#include "field_overworld_state.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "poketch.h"
@@ -35,8 +65,10 @@
 #include "map_object.h"
 #include "map_object_move.h"
 #include "map_tile_behavior.h"
+#include "overlay005/enable_poketch_task.h"
 #include "overlay005/map_name_popup.h"
 #include "menu.h"
+#include "overlay005/field_menu.h"
 #include "player_avatar.h"
 #include "start_menu.h"
 #include "terrain_collision_manager.h"
@@ -81,8 +113,33 @@
 
 #include "system.h"
 
+#if defined(DIAMOND)
+#include "generated/moves.h"
+#include "generated/species.h"
+#include "pc_boxes.h"
+#include "savedata/save_table.h"
+#endif
+
 #include "port_route.h"
 #include "port_route_map.h"
+
+#if defined(DIAMOND)   // Diamond and Pearl: this half with the D/P names (route_gen4_dp.h), without the Distortion World
+#define PR4_ENV(n) "BWPORT_DP_" n
+#define TileBehavior_IsJumpNorthTwice(b) 0   // (no such tiles there)
+#define TileBehavior_IsJumpSouthTwice(b) 0
+#define TileBehavior_IsJumpWestTwice(b) 0
+#define TileBehavior_IsJumpEastTwice(b) 0
+#define GetNullTileBehaviorID() TILE_BEHAVIOR_MAX
+enum { DP_MON_DATA_HP = 162, DP_MON_DATA_MAX_HP = 163 };   // (Platinum's list has one more entry before them)
+#define START_MENU_STATE_SAVE PLAT_START_MENU_STATE_SAVE   // (the D/P header's names)
+#define START_MENU_STATE_SELECT PLAT_START_MENU_STATE_SELECT
+#define MON_DATA_HP DP_MON_DATA_HP
+#define MON_DATA_MAX_HP DP_MON_DATA_MAX_HP
+#undef DYNAMIC_MAP_FEATURES_COUNT
+#define DYNAMIC_MAP_FEATURES_COUNT 8   // (no Eterna clock, Distortion World, villa)
+#else
+#define PR4_ENV(n) "BWPORT_PT_" n
+#endif
 
 void PortRoute4_Frame(FieldSystem *fieldSystem);
 void PortSpeed4_MoveLog(int gx, int gz, int px, int pz, int fgx, int fgz, int fpx, int fpz, int fstate, int moveState);   // port/game/speed_gen4.c (BWPORT_MOVELOG4)
@@ -102,6 +159,7 @@ void PortRoute4_DeepMud(void) {
 }
 
 extern int gPortRouteFieldYesNo;   // port/src/route_test.c: the field's yes/no list is up, 1 + its cursor's row (Py, Pn)
+extern int gPortRouteFieldAsk;     // port/src/route_test.c: Py / Pn waits for that list
 
 #define PR4_TILE (16 << FX32_SHIFT)   // a tile in world units (MAP_OBJECT_TILE_SIZE)
 
@@ -119,10 +177,12 @@ static int Pr4_FieldUp(const FieldSystem *fs) {
 static int Pr4_ZoneAt(int x, int z) {
     const MapMatrix *mm = sPr4Fs != NULL ? sPr4Fs->mapMatrix : NULL;
 
+#if !defined(DIAMOND)
     if (mm != NULL && sPr4Fs->landDataMan != NULL) {
         x -= LandDataManager_GetOffsetTileX(sPr4Fs->landDataMan);
         z -= LandDataManager_GetOffsetTileZ(sPr4Fs->landDataMan);
     }
+#endif
     if (mm == NULL || x < 0 || z < 0 || x / 32 >= MapMatrix_GetWidth(mm) || z / 32 >= MapMatrix_GetHeight(mm)) {
         return -1;
     }
@@ -197,10 +257,10 @@ static void Pr4_DynTile(FieldSystem *fs, int id, int gx, int gz, fx32 py, u16 *a
 }
 
 BOOL CanalaveGym_PortPlatformAt(FieldSystem *fs, int index, int *x, int *y, int *z);   // pokeplatinum-route2.patch
-int DistWorld_PortJumpPoint(FieldSystem *fs, int index, int v[12]);   // pokeplatinum-route3.patch
-
 static int Pr4_Sees(MapObject *obj);
 
+#if !defined(DIAMOND)   // the Distortion World
+int DistWorld_PortJumpPoint(FieldSystem *fs, int index, int v[12]);   // pokeplatinum-route3.patch
 int DistWorld_PortPlatform(FieldSystem *fs, int index, int v[10], u16 *attr, int n);   // pokeplatinum-route3.patch
 
 // The Distortion World's floating platforms (the floating floors, walls and ceilings: ov9 FloatingPlatform templates). On one
@@ -400,6 +460,7 @@ static void Pr4_DwFill(PortMap *m, FieldSystem *fs, int k) {
     }
     m->ok = 1;
 }
+#endif   // the Distortion World
 
 static void Pr4_Fill(PortMap *m) {
     static const int dx[4] = {0, 0, -1, 1}, dz[4] = {-1, 1, 0, 0};
@@ -408,7 +469,10 @@ static void Pr4_Fill(PortMap *m) {
     MapObject *self, *obj;
     const VecFx32 *ppos;
     fx32 py;
-    int x, z, d, i, idx, dyn, dwk;
+    int x, z, d, i, idx, dyn;
+#if !defined(DIAMOND)
+    int dwk;
+#endif
 
     m->ok = 0;
     if (!Pr4_FieldUp(fs)) {
@@ -433,6 +497,7 @@ static void Pr4_Fill(PortMap *m) {
     m->rail = 0;
     m->nline = m->nlever = m->nplace = m->narm = 0;
     m->wind = m->gust = m->windHold = 0;
+#if !defined(DIAMOND)
     dwk = Pr4_DwKind(fs);
     if (dwk != 0) {   // on a floating platform: its own grid (Pr4_DwFill), in the planner's axes for it
         Pr4_DwLoad(fs);
@@ -447,6 +512,7 @@ static void Pr4_Fill(PortMap *m) {
         }
         return;
     }
+#endif
     dyn = Pr4_DynOn(fs);
     for (z = 0; z < PORT_MAP_N; z++) {
         for (x = 0; x < PORT_MAP_N; x++) {
@@ -943,8 +1009,14 @@ void PortRoute4_TownMapEnd(int flySelected, int mapHeader) {
 }
 
 // scrcmd.c ScriptContext_WaitForYesNoResult (a script's yes/no, the save's questions too): the cursor's row each frame it
-// waits, -1 once it has the answer
+// waits, -1 once it has the answer. Py's and Pn's own A pulse (through the messages before the question) can land on the list's
+// first frame: with Instant text the list took it as Yes in that frame, the pilot never saw a list and waited for one until the
+// hang limit (Diamond's leg `clowns`). That press is dropped; the token answers from the next frames, as in a battle (below).
 void PortRoute4_YesNo(int row) {
+    if (row >= 0 && gPortRouteFieldYesNo == 0 && gPortRouteFieldAsk && (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        gSystem.pressedKeys &= ~(PAD_BUTTON_A | PAD_BUTTON_B);
+        fprintf(stderr, "pilot: yes/no list: the key pulse of its first frame dropped (V-blank %u)\n", (unsigned)OS_GetVBlankCount());
+    }
     gPortRouteFieldYesNo = row < 0 ? 0 : 1 + (row & 1);
 }
 
@@ -981,8 +1053,9 @@ void PortRoute4_BattleMenu(int kind, int arg) {
         // The pilot's A pulse (every 4th frame, set a frame ahead) can land on the question's very first frame, before
         // gPortRouteYesNo says "answer B": the menu then reads A as Yes (a Yes to "switch Pokemon?" opens the party screen and the
         // leg waits there for ever: Platinum ver16, Candice, with Instant text, whose question has no printing delay to keep
-        // the pulse's phase). Drop that one A: the question is answered No by the B pulses that follow.
-        if (gPortRouteYesNo == 2 && sLast != 2 && (gSystem.pressedKeys & PAD_BUTTON_A)) {
+        // the pulse's phase). Drop that one A: the question is answered No by the B pulses that follow. In Diamond / Pearl the
+        // pulse can be a frame later (the second frame of the question): the pilot's A is dropped as long as the answer is No.
+        if (gPortRouteYesNo == 2 && (sLast != 2 || on) && (gSystem.pressedKeys & PAD_BUTTON_A)) {
             gSystem.pressedKeys &= ~PAD_BUTTON_A;
             fprintf(stderr, "pilot: battle yes/no question: the A pulse of its first frame dropped (V-blank %u)\n",
                     (unsigned)OS_GetVBlankCount());
@@ -1040,10 +1113,10 @@ int PortRoute4_BattleMove(BattleSystem *battleSys, int battler, int input, const
     if (input >= 1 && input <= 4) {
         Pr4_IntBattle(100);
     }
-    if (input >= 1 && input <= 4 && getenv("BWPORT_PT_TESTLIST") != NULL) {
+    if (input >= 1 && input <= 4 && getenv(PR4_ENV("TESTLIST")) != NULL) {
         return Pr4_TestList(battleSys, battler);
     }
-    if (input >= 1 && input <= 4 && getenv("BWPORT_PT_TESTSLOT") != NULL) {
+    if (input >= 1 && input <= 4 && getenv(PR4_ENV("TESTSLOT")) != NULL) {
         return Pr4_TestSlot(input, moves);
     }
     if (getenv("BWPORT_PILOT") == NULL || input < 1 || input > 4) {
@@ -1113,7 +1186,7 @@ int PortRoute4_TargetCursorKeep(int button, const u8 *present) {
 // BWPORT_PT_TESTLIST (the battle sweep, Pr4_TestList below): both sides always hit and use no PP, no hit takes more than an eighth
 // of the defender's HP and no script loss (recoil, a self-KO) its last one: neither Pokemon faints.
 static int Pr4_SweepOn(void) {
-    return getenv("BWPORT_PT_TESTLIST") != NULL;
+    return getenv(PR4_ENV("TESTLIST")) != NULL;
 }
 
 int PortRoute4_CheatSide(BattleSystem *battleSys, int battler) {
@@ -1122,7 +1195,7 @@ int PortRoute4_CheatSide(BattleSystem *battleSys, int battler) {
                 (unsigned)BattleSystem_GetBattleContext(battleSys)->moveTemp, (unsigned)OS_GetVBlankCount());
         return 1;
     }
-    return (PortRoute_CheatWin(PORT_ROUTE_GAME) || getenv("BWPORT_PT_TESTHIT") != NULL) && BattleSystem_GetBattlerSide(battleSys, battler) == 0;
+    return (PortRoute_CheatWin(PORT_ROUTE_GAME) || getenv(PR4_ENV("TESTHIT")) != NULL) && BattleSystem_GetBattlerSide(battleSys, battler) == 0;
 }
 
 void PortRoute4_CheatSpeed(BattleSystem *battleSys, int battler1, int battler2, u32 *speed1, u32 *speed2) {
@@ -1172,6 +1245,21 @@ int PortRoute4_CheatHpCalc(BattleSystem *battleSys, int battler, int hpCalc) {
 
 int PortRoute4_NoEncounter(void) {
     return PortRoute_NoEncounter(PORT_ROUTE_GAME);
+}
+
+// pokeplatinum-route6.patch: field_menu.c MenuSysTaskCallback (kind 1, the single-column menu) and ListMenuSysTaskCallback (kind 2,
+// the list: the elevators, the shops, the move tutor) call this; the same contract as the HeartGold one below
+void PortRoute4_FieldMenu(const FieldMenuManager *menuManager, int kind, int answer) {
+    if (kind != 0 && gPortRouteList == 0) {   // the menu's first frame: the pilot's pulse key that closed the question's text is still down
+        gSystem.pressedKeys &= ~(PAD_BUTTON_A | PAD_BUTTON_B);
+    }
+    if (kind == 0) {
+        Pr4_ListPublish(0, answer, 0, 0, 0);
+    } else if (kind == 1) {
+        Pr4_ListPublish(1, 0, menuManager->optionsCount, Menu_GetCursorPos(menuManager->menu), 0);
+    } else {
+        Pr4_ListPublish(1, 0, menuManager->listMenuTemplate.count, menuManager->cursorPos, 0);
+    }
 }
 
 // The field moves the scripts and the field's checks ask the party for (scrcmd_party.c ScrCmd_FindPartySlotWithMove: Cut, Rock Smash,
@@ -1232,18 +1320,18 @@ static void Pr4_TestSetMoves(Pokemon *mon, const u16 *moves) {
 
 static int Pr4_TestSlot(int input, const u16 *moves) {
     static int sTurn, sNext;
-    const char *e = getenv("BWPORT_PT_TESTSLOT");
+    const char *e = getenv(PR4_ENV("TESTSLOT"));
     int slot = input - 1;
 
     if (strcmp(e, "stop") == 0) {   // the send-out sweep: the first move menu is the end
         fprintf(stderr, "test: moves done (0) at V-blank %u\n", (unsigned)OS_GetVBlankCount());
-        if (getenv("BWPORT_PT_TESTEXIT") != NULL) {
+        if (getenv(PR4_ENV("TESTEXIT")) != NULL) {
             _exit(0);
         }
     } else if (strcmp(e, "cycle") == 0) {
         if (sNext >= 4 || moves[sNext] == 0) {   // each move once: the turn after the last
             fprintf(stderr, "test: moves done (%d) at V-blank %u\n", sNext, (unsigned)OS_GetVBlankCount());
-            if (getenv("BWPORT_PT_TESTEXIT") != NULL) {
+            if (getenv(PR4_ENV("TESTEXIT")) != NULL) {
                 _exit(0);
             }
             sNext = 0;
@@ -1270,7 +1358,7 @@ static u16 sListOur[1024], sListFoe[1024];
 static int sListN = -1, sListPos;
 
 static void Pr4_ListParse(void) {
-    const char *p = getenv("BWPORT_PT_TESTLIST");
+    const char *p = getenv(PR4_ENV("TESTLIST"));
     int o, f, n;
 
     sListN = 0;
@@ -1294,7 +1382,7 @@ static int Pr4_TestList(BattleSystem *battleSys, int battler) {
     }
     k = sListPos++;
     if (k >= sListN) {
-        PORT_SweepEnd("list", getenv("BWPORT_PT_TESTEXIT") != NULL);
+        PORT_SweepEnd("list", getenv(PR4_ENV("TESTEXIT")) != NULL);
         return 1;
     }
     for (b = 0; b < BattleSystem_GetMaxBattlers(battleSys); b++) {
@@ -1319,7 +1407,7 @@ static int Pr4_TestList(BattleSystem *battleSys, int battler) {
 }
 
 static void Pr4_TestBattle(FieldSystem *fs) {
-    const char *e = getenv("BWPORT_PT_TESTBATTLE"), *p;
+    const char *e = getenv(PR4_ENV("TESTBATTLE")), *p;
     int species = 0, level = 0, oppSpecies, oppLevel, n = 0, setOur = 0, setOpp = 0;
     u16 our[4], opp[4];
     Party *party;
@@ -1390,9 +1478,9 @@ static void Pr4_TestFrame(FieldSystem *fs, int free) {
         sPr4TestState = 3;
         fprintf(stderr, "test: battle over at V-blank %u\n", (unsigned)OS_GetVBlankCount());
         if (Pr4_SweepOn()) {
-            PORT_SweepEnd("battle", getenv("BWPORT_PT_TESTEXIT") != NULL);
+            PORT_SweepEnd("battle", getenv(PR4_ENV("TESTEXIT")) != NULL);
         }
-        if (getenv("BWPORT_PT_TESTEXIT") != NULL) {
+        if (getenv(PR4_ENV("TESTEXIT")) != NULL) {
             _exit(0);
         }
     }
@@ -1424,12 +1512,16 @@ static void Pr4_Sweep(FieldSystem *fs, int up, int freeNow) {
     unsigned fr;
 
     if (state < 0) {
-        const char *e = getenv("BWPORT_PT_WARP"), *l = getenv("BWPORT_PT_WARP_LOG");
+        const char *e = getenv(PR4_ENV("WARP")), *l = getenv(PR4_ENV("WARP_LOG"));
 
         state = 9;
         end = 0;
         if (e != NULL && sscanf(e, "%d:%d:%d:%u", &map, &x, &z, &end) >= 3) {
             state = 0;
+#if defined(DIAMOND)
+            e = getenv("BWPORT_DP_WARP_DIR");
+            sPr4WarpDir = e != NULL && *e >= '0' && *e <= '3' ? *e - '0' : DIR_SOUTH;
+#endif
             sPr4WarpMap = map;
             sPr4WarpX = x;
             sPr4WarpZ = z;
@@ -1447,6 +1539,13 @@ static void Pr4_Sweep(FieldSystem *fs, int up, int freeNow) {
         if (log != NULL) {
             fprintf(log, "warp %u %d\n", fr, (int)fs->location->mapHeaderID);
         }
+#if defined(DIAMOND)
+        if (map < 0) {   // no warp: the sweep's walk starts where the save is
+            sPr4WarpMap = (int)fs->location->mapHeaderID;
+            state = 1;
+            return;
+        }
+#endif
         sPr4WarpState = 0;
         MapNamePopUp_Hide(fs->unk_04->mapPopup);   // as field_system.c does before an event task starts (the popup's SysTask outlives the map)
         FieldSystem_CreateTask(fs, Pr4_WarpTask, NULL);
@@ -1461,8 +1560,25 @@ static void Pr4_Sweep(FieldSystem *fs, int up, int freeNow) {
                     (int)PlayerAvatar_GetZPos(fs->playerAvatar), fr);
         }
     }
+#if defined(DIAMOND)
+    if (up && state == 1 && sPr4Landed && log != NULL) {   // the player's way: a line for each tile
+        static int px = -1, pz = -1;
+        int gx = PlayerAvatar_GetXPos(fs->playerAvatar), gz = PlayerAvatar_GetZPos(fs->playerAvatar);
+
+        if (gx != px || gz != pz) {
+            px = gx;
+            pz = gz;
+            fprintf(log, "pos %u %d %d %s\n", fr, gx, gz,
+                    gx >= 0 && gz >= 0 && gx / 32 < MapMatrix_GetWidth(fs->mapMatrix) && gz / 32 < MapMatrix_GetHeight(fs->mapMatrix) ? "in" : "off");
+        }
+    }
+#endif
     if (state == 1 && end != 0 && fr >= end) {
-        if (log != NULL) {
+        if (log != NULL
+#if defined(DIAMOND)
+            && up && freeNow   // (no line: it ended in a battle or a script)
+#endif
+        ) {
             fprintf(log, "end %u\n", fr);
         }
         _exit(0);
@@ -1498,7 +1614,7 @@ static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
         fprintf(stderr, "cheat: item %d x%d %s\n", c->a, c->b,
                 Bag_TryAddItem(SaveData_GetBag(fs->saveData), (u16)c->a, (u16)c->b, HEAP_ID_FIELD2) ? "added" : "NOT added");
         break;
-    case PORT_CHEAT_MON:   // X:mon:SPECIES:LEVEL[:LEAD]
+    case PORT_CHEAT_MON:   // X:mon:SPECIES:LEVEL[:LEAD[:MOVE]]
         {
             Party *party = SaveData_GetParty(fs->saveData);
             Pokemon *mon = Pokemon_New(HEAP_ID_FIELD2);
@@ -1507,6 +1623,9 @@ static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
             Pokemon_Init(mon);
             Pokemon_InitWith(mon, c->a, c->b, INIT_IVS_RANDOM, FALSE, 0, OTID_NOT_SET, 0);
             Pokemon_SetCatchData(mon, ti, ITEM_POKE_BALL, fs->location->mapHeaderID, 0, HEAP_ID_FIELD2);
+            if (c->d > 0) {   // move slot 0, full PP
+                Pokemon_SetMoveSlot(mon, (u16)c->d, 0);
+            }
             ok = Party_AddPokemon(party, mon);
             n = Party_GetCurrentCount(party);
             Heap_Free(mon);
@@ -1516,6 +1635,10 @@ static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
             fprintf(stderr, "cheat: mon %d level %d %s, party %d%s\n", c->a, c->b, ok ? "added" : "NOT added (party full)", n,
                     ok && c->c == 1 ? " (lead)" : "");
         }
+        break;
+    case PORT_CHEAT_SHOES:   // X:shoes: the Running Shoes (ScrCmd_GiveRunningShoes)
+        PlayerData_SetRunningShoes(FieldOverworldState_GetPlayerData(SaveData_GetFieldOverworldState(fs->saveData)), TRUE);
+        fprintf(stderr, "cheat: running shoes given\n");
         break;
     case PORT_CHEAT_HEAL:   // X:heal: the Pokemon Center's own heal
         Party_HealAllMembers(SaveData_GetParty(fs->saveData));
@@ -1619,13 +1742,26 @@ static struct {
 
 // the pulses of a running script: A A A B A A A START, each held 4 V-blanks, 6 off (START finishes a name entry's keyboard; with
 // the field up it is an A: START opens the field menu there). From 600 V-blanks on: B B B A (a shop's or a counter's menus only
-// close with B; the A-heavy pattern buys again and again)
+// close with B; the A-heavy pattern buys again and again); with the field down the cycle B B B A, B UP A (a word list's question
+// to quit stands on NO), START A (a keyboard's OK) and a touch: the signature screen has no key, only the pen (a stroke, the button
+// in the corner, YES: one per cycle); the touch lasts its 10 V-blanks: the panel is read once per drawn frame (--skip)
+extern volatile unsigned int bwport_touch_force;   // libntr-touchforce.patch: 1 << 31 | y << 8 | x, 0: no pen
 static unsigned Pr4_IntPulse(unsigned dt, int up) {
+    static const unsigned kDown[10] = {2, 2, 2, 1, 2, 0x40, 1, 8, 1, 0};
+
+    bwport_touch_force = 0;
+    if (dt >= sInt.bAfter && !up && (dt / 10) % 10 == 9) {
+        static const unsigned kPen[3] = {100u << 8 | 110u, 180u << 8 | 228u, 65u << 8 | 228u};
+        unsigned k = (dt / 100) % 3;
+
+        bwport_touch_force = 0x80000000u | (kPen[k] + (k == 0 ? dt % 10 * 4 : 0));
+        return 0;
+    }
     if (dt % 10 >= 4) {
         return 0;
     }
     if (dt >= sInt.bAfter) {
-        return (dt / 10) % 4 == 3 ? 1u : 2u;
+        return !up ? kDown[(dt / 10) % 10] : (dt / 10) % 4 == 3 ? 1u : 2u;
     }
     switch ((dt / 10) % 8) {
     case 3: return 2u;
@@ -1654,6 +1790,7 @@ static void Pr4_IntEnd(FieldSystem *fs, unsigned fr, const char *verdict) {
         sInt.shown = 0;
     }
     PortRoute_SetKeysExternal(0);
+    bwport_touch_force = 0;
     fprintf(sInt.log, "end %d %u %s scripts=%d map=%d\n", sInt.idx, fr, verdict, sInt.scripts - sInt.scriptsBefore,
             fs->location != NULL ? (int)fs->location->mapHeaderID : -1);
     sInt.idx++;
@@ -1838,14 +1975,14 @@ static void Pr4_IntFrame(FieldSystem *fs, int up, int freeNow) {
     Pr4IntEv *e;
 
     if (sInit < 0) {
-        const char *s = getenv("BWPORT_PT_INT"), *l = getenv("BWPORT_PT_INT_LOG");
+        const char *s = getenv(PR4_ENV("INT")), *l = getenv(PR4_ENV("INT_LOG"));
 
         sInit = 0;
-        if (s != NULL && l != NULL && getenv("BWPORT_PT_WARP") != NULL) {
+        if (s != NULL && l != NULL && getenv(PR4_ENV("WARP")) != NULL) {
             sInt.start = 0;
             sInt.budget = 1500;
             sInt.maxn = 40;
-            sInt.bAfter = getenv("BWPORT_PT_INT_BAFTER") != NULL ? (unsigned)atoi(getenv("BWPORT_PT_INT_BAFTER")) : 600u;
+            sInt.bAfter = getenv(PR4_ENV("INT_BAFTER")) != NULL ? (unsigned)atoi(getenv(PR4_ENV("INT_BAFTER"))) : 600u;
             sscanf(s, "%d:%d:%d", &sInt.start, &sInt.budget, &sInt.maxn);
             sInt.log = fopen(l, "w");
             if (sInt.log != NULL) {
@@ -1911,7 +2048,7 @@ static void Pr4_IntFrame(FieldSystem *fs, int up, int freeNow) {
             Pr4_IntEnd(fs, fr, "no-spot");
             return;
         }
-        if (e->kind == 0 && e->b != 0 && getenv("BWPORT_PT_INT_NOSHOW") == NULL && FieldSystem_CheckFlag(fs, (u16)e->b)) {
+        if (e->kind == 0 && e->b != 0 && getenv(PR4_ENV("INT_NOSHOW")) == NULL && FieldSystem_CheckFlag(fs, (u16)e->b)) {
             FieldSystem_ClearFlag(fs, (u16)e->b);   // a person the story keeps hidden here: shown for the warp (the map loads its objects again)
             sInt.shown = e->b;
             fprintf(sInt.log, "show %d flag %d\n", sInt.idx, e->b);
@@ -1968,7 +2105,7 @@ static void Pr4_IntFrame(FieldSystem *fs, int up, int freeNow) {
                 Pr4_IntEnd(fs, fr, "collected");
                 return;
             }
-            if (e->kind == 2 && getenv("BWPORT_PT_INT_NOFORCE") == NULL && e->var >= VARS_START && e->var < SCRIPT_LOCAL_VARS_START) {
+            if (e->kind == 2 && getenv(PR4_ENV("INT_NOFORCE")) == NULL && e->var >= VARS_START && e->var < SCRIPT_LOCAL_VARS_START) {
                 u16 *v = FieldSystem_GetVarPointer(fs, (u16)e->var);
 
                 if (v != NULL && *v != (u16)e->val) {
@@ -2122,7 +2259,7 @@ static void Pr4_ScriptHook(FieldSystem *fs, int freeNow) {
     static unsigned from;
 
     if (id == -2) {
-        const char *e = getenv("BWPORT_PT_SCRIPT");
+        const char *e = getenv(PR4_ENV("SCRIPT"));
         unsigned f = 0;
 
         id = -1;
@@ -2132,7 +2269,7 @@ static void Pr4_ScriptHook(FieldSystem *fs, int freeNow) {
             id = -1;
         }
     }
-    if (id < 0 || done || !freeNow || OS_GetVBlankCount() < from || (getenv("BWPORT_PT_WARP") != NULL && sPr4WarpState < 2)) {
+    if (id < 0 || done || !freeNow || OS_GetVBlankCount() < from || (getenv(PR4_ENV("WARP")) != NULL && sPr4WarpState < 2)) {
         return;
     }
     done = 1;
@@ -2142,28 +2279,108 @@ static void Pr4_ScriptHook(FieldSystem *fs, int freeNow) {
 
 // BWPORT_PT_POKETCH=1 (test only, off by default; tools/plays/platinum/menu-poketch): the first free field frame enables the Poketch and
 // registers every app (POKETCH_APPID_DIGITALWATCH .. the last), so the play's taps on the app-switch buttons (the two at x 224-255,
-// y 32-96 and 96-160 of the touch screen) walk through all of them, each one's own overlay and heap.
+// y 32-96 and 96-160 of the touch screen) walk through all of them, each one's own overlay and heap. A save without a Poketch gets
+// it from the game's own task (the touch screen's "no Poketch" picture ends, PoketchSystem starts): with the flag alone the next
+// way out of the field shut down a PoketchSystem that was never made.
+static BOOL Pr4_PoketchTask(FieldTask *task) {
+    static int step;
+
+    if (step++ == 0) {
+        FieldSystem_EnablePoketch(task);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static void Pr4_PoketchAll(FieldSystem *fs) {
+    Poketch *poketch = SaveData_GetPoketch(fs->saveData);
+    int i, n = 0;
+
+    if (!Poketch_IsEnabled(poketch)) {
+        FieldSystem_CreateTask(fs, Pr4_PoketchTask, NULL);
+    }
+    for (i = 0; i < 40; i++) {
+        n += Poketch_RegisterApp(poketch, (enum PoketchAppID)i) ? 1 : 0;
+    }
+    fprintf(stderr, "test: poketch apps registered: %d at V-blank %u\n", n, (unsigned)OS_GetVBlankCount());
+}
+
 static void Pr4_PoketchHook(FieldSystem *fs, int freeNow) {
     static int on = -1, done;
 
     if (on < 0) {
-        on = getenv("BWPORT_PT_POKETCH") != NULL;
+        on = getenv(PR4_ENV("POKETCH")) != NULL;
     }
     if (!on || done || !freeNow) {
         return;
     }
     done = 1;
-    {
-        Poketch *poketch = SaveData_GetPoketch(fs->saveData);
-        int i, n = 0;
-
-        Poketch_Enable(poketch);
-        for (i = 0; i < 40; i++) {
-            n += Poketch_RegisterApp(poketch, (enum PoketchAppID)i) ? 1 : 0;
-        }
-        fprintf(stderr, "test: poketch apps registered: %d at V-blank %u\n", n, (unsigned)OS_GetVBlankCount());
-    }
+    Pr4_PoketchAll(fs);
 }
+
+#if defined(DIAMOND)
+// BWPORT_DP_CHEAT=LIST (test only, off by default; tools/dp_app_sweep.py): at the first free field frame, a comma list of items (some
+// of each pocket), badges (all 8), party (filled to 6; the field moves on the first three added), box (30 boxed Pokemon), poketch (every app)
+static void Pr4_CheatMon(FieldSystem *fs, int species, const u16 *moves, int box) {
+    Pokemon *mon = Pokemon_New(HEAP_ID_FIELD2);
+
+    Pokemon_Init(mon);
+    Pokemon_InitWith(mon, species, 40, INIT_IVS_RANDOM, FALSE, 0, OTID_NOT_SET, 0);
+    Pokemon_SetCatchData(mon, SaveData_GetTrainerInfo(fs->saveData), ITEM_POKE_BALL, fs->location->mapHeaderID, 0, HEAP_ID_FIELD2);
+    if (moves != NULL) {
+        Pr4_TestSetMoves(mon, moves);
+    }
+    if (box) {
+        PCBoxes_TryStoreBoxMon(SaveData_GetPCBoxes(fs->saveData), Pokemon_GetBoxPokemon(mon));
+    } else {
+        Party_AddPokemon(SaveData_GetParty(fs->saveData), mon);
+    }
+    Heap_Free(mon);
+}
+
+static void Pr4_CheatHook(FieldSystem *fs, int freeNow) {
+    static const u16 items[] = {ITEM_POKE_BALL, ITEM_GREAT_BALL, ITEM_POTION, ITEM_REVIVE, ITEM_ETHER, ITEM_REPEL, ITEM_ESCAPE_ROPE,
+                                ITEM_FIRE_STONE, ITEM_TM01, ITEM_TM26, ITEM_HM01, ITEM_CHERI_BERRY, ITEM_ORAN_BERRY, ITEM_GRASS_MAIL,
+                                ITEM_X_ATTACK, ITEM_GUARD_SPEC, ITEM_BICYCLE, ITEM_TOWN_MAP, ITEM_OLD_ROD, ITEM_VS_SEEKER};
+    static const u16 moves[2][4] = {{MOVE_CUT, MOVE_SURF, MOVE_STRENGTH, MOVE_ROCK_SMASH}, {MOVE_FLY, MOVE_WATERFALL, MOVE_ROCK_CLIMB, MOVE_DEFOG}};
+    static const u16 moves2[4] = {MOVE_FLASH, MOVE_TELEPORT, MOVE_DIG, MOVE_SWEET_SCENT};
+    static int done;
+    const char *e = getenv("BWPORT_DP_CHEAT");
+    unsigned i;
+
+    if (done || !freeNow) {
+        return;
+    }
+    done = 1;
+    if (e == NULL) {
+        return;
+    }
+    if (strstr(e, "items") != NULL) {
+        for (i = 0; i < sizeof items / sizeof items[0]; i++) {
+            Bag_TryAddItem(SaveData_GetBag(fs->saveData), items[i], 1, HEAP_ID_FIELD2);
+        }
+    }
+    if (strstr(e, "badges") != NULL) {
+        for (i = 0; i < 8; i++) {
+            TrainerInfo_SetBadge(SaveData_GetTrainerInfo(fs->saveData), i);
+        }
+    }
+    if (strstr(e, "party") != NULL) {
+        for (i = 0; i < 6 && Party_GetCurrentCount(SaveData_GetParty(fs->saveData)) < 6; i++) {
+            Pr4_CheatMon(fs, SPECIES_BIDOOF + (int)i, i < 2 ? moves[i] : i == 2 ? moves2 : NULL, 0);
+        }
+    }
+    if (strstr(e, "box") != NULL) {
+        for (i = 0; i < 30; i++) {
+            Pr4_CheatMon(fs, 1 + (int)i, NULL, 1);
+        }
+    }
+    if (strstr(e, "poketch") != NULL) {
+        Pr4_PoketchAll(fs);
+    }
+    fprintf(stderr, "test: cheats done: %s, party %d at V-blank %u\n", e, Party_GetCurrentCount(SaveData_GetParty(fs->saveData)), (unsigned)OS_GetVBlankCount());
+}
+#endif
 
 // BWPORT_HDUMP=x0,z0,x1,z1,V: once, at V-blank V (the field up), the terrain height of each tile of the box asked at a series of
 // object heights (tiles x 16: 0 8 16 24 32 48 64 80 96 128): a map with layers (Sunyshore's bridges over its avenues) answers
@@ -2195,6 +2412,7 @@ static void Pr4_HDump(FieldSystem *fs) {
     }
 }
 
+#if !defined(DIAMOND)
 // BWPORT_DWDUMP: the Distortion World floor's floating platform jump points, once per zone (stderr): the facing, the bounds
 // (start x y z, size x y z), the displacement, the platform kind, the handler
 static void Pr4_DwDump(FieldSystem *fs) {
@@ -2230,6 +2448,7 @@ static void Pr4_DwDump(FieldSystem *fs) {
                 v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11]);
     }
 }
+#endif
 
 // BWPORT_LDUMP=x0,z0,x1,z1,V: once, at V-blank V (the field up), a line per tile of the box (stderr): x z, the tile attribute (hex),
 // the side blocks of the tile as a leaver and as an entered tile (4 bits, u d l r), and the terrain height answered to an object
@@ -2311,8 +2530,9 @@ static void Pr4_NpcLog(FieldSystem *fs, const char *game) {
 void PortSave4_Frame(FieldSystem *fs);   // port/game/save_gen4.c: "Save first" (not a test hook: it runs in every game)
 
 void PortRoute4_Frame(FieldSystem *fs) {
-    static PortRouteState rs = {PORT_ROUTE_GAME, 0xffff, 0, 0, 1, -1, -1, 0, 0};
+    static PortRouteState rs = {"", 0xffff, 0, 0, 1, -1, -1, 0, 0};
 
+    rs.game = PORT_ROUTE_GAME;   // (Diamond and Pearl: a value, not a constant)
     PortSave4_Frame(fs);
     if (fs->location != NULL) {
         PortScreen_Map((int)fs->location->mapHeaderID);
@@ -2323,6 +2543,9 @@ void PortRoute4_Frame(FieldSystem *fs) {
     Pr4_ScriptHook(fs, Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
     Pr4_IntFrame(fs, Pr4_FieldUp(fs), Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
     Pr4_PoketchHook(fs, Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
+#if defined(DIAMOND)
+    Pr4_CheatHook(fs, Pr4_FieldUp(fs) && !fs->processManager->pause && !FieldSystem_IsRunningTask(fs));
+#endif
     if (Pr4_FieldUp(fs)) {
         // the follower: a partner trainer of the follow-the-player movement type (unk_02069BE0.c), -1 = none
         MapObject *partner = fs->mapObjMan != NULL ? MapObjMan_GetLocalMapObjByMovementType(fs->mapObjMan, MOVEMENT_TYPE_FOLLOW_PLAYER) : NULL;
@@ -2336,14 +2559,23 @@ void PortRoute4_Frame(FieldSystem *fs) {
         Pr4_PropDump(fs);
         Pr4_GymDump(fs);
         Pr4_HDump(fs);
+#if !defined(DIAMOND)
         Pr4_DwDump(fs);
+#endif
         Pr4_LDump(fs);
         rs.zone = fs->location->mapHeaderID;
+#if defined(DIAMOND)
+        rs.gx = PlayerAvatar_GetXPos(fs->playerAvatar);
+        rs.gz = PlayerAvatar_GetZPos(fs->playerAvatar);
+        rs.fx = PlayerAvatar_GetPos(fs->playerAvatar)->x >> FX32_SHIFT;
+        rs.fz = PlayerAvatar_GetPos(fs->playerAvatar)->z >> FX32_SHIFT;
+#else
         Pr4_DwPlayer(fs, Pr4_DwKind(fs), &rs.gx, &rs.gz, &rs.fx, &rs.fz);   // the world's x,z off the floating platforms
+#endif
         // free: the field takes keys (field_system.c's HandleFieldInput: not paused, the map running, no field task: a
         // script, a warp, the start menu are tasks)
         rs.event = fs->processManager->pause || FieldSystem_IsRunningTask(fs) ? 1 : 0;
-        if (getenv("BWPORT_PT_TESTBATTLE") != NULL) {
+        if (getenv(PR4_ENV("TESTBATTLE")) != NULL) {
             Pr4_TestFrame(fs, !rs.event);
         }
         // the deep-mud task is running (it ran this frame and did not end in it): the key of the direction opposite the one the
@@ -2409,6 +2641,7 @@ void PortRoute4_Frame(FieldSystem *fs) {
 #include "pokedex.h"
 #include "pokemon_storage_system.h"
 #include "save_arrays.h"
+#include "save_local_field_data.h"
 #include "save_vars_flags.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
@@ -2990,28 +3223,16 @@ void PortRoute4_YesNo(int row) {
     gPortRouteFieldYesNo = row < 0 ? 0 : 1 + (row & 1);
 }
 
-// A script's menu (Pl:N, port/src/route_test.c ListStep): pokeheartgold-route.patch's hunks in overlay 1's field menu tasks
-// (ScrCmd_MenuExec's 2D menu ov01_021EDE8C, the scrolling list ov01_021EE49C: the shrine's quiz, the elevators' floors) call this
-// each frame they read keys (kind 1 the 2D menu, 2 the list) and at the answer (kind 0, the value the script gets, -2 for B).
-// The rows are the MenuItemAdd order; a 2D menu of columns fills them top to bottom, column by column (list_menu_2d.c
-// TryMove2dMenuCursorInternal): gPortRouteListHigh.
-extern int gPortRouteList, gPortRouteListCount, gPortRouteListRow, gPortRouteListResult, gPortRouteListHigh;
-
+// pokeheartgold-route.patch's hunks in overlay 1's field menu tasks (ScrCmd_MenuExec's 2D menu ov01_021EDE8C, the scrolling list
+// ov01_021EE49C: the shrine's quiz, the elevators' floors) call this (list_menu_2d.c TryMove2dMenuCursorInternal: the column order).
 void PortRoute4_FieldMenu(const FieldMenuManager *menuManager, int kind, int answer) {
     if (kind == 0) {
-        gPortRouteList = 0;
-        gPortRouteListResult = answer;
-        return;
-    }
-    gPortRouteList = 1;
-    if (kind == 1) {
-        gPortRouteListCount = menuManager->optionsCount;   // the MenuItemAdd count
-        gPortRouteListRow = Get2dMenuSelection(menuManager->menu);
-        gPortRouteListHigh = menuManager->menuTemplate.itemsWide > 1 ? menuManager->menuTemplate.itemsHigh : 0;
+        Pr4_ListPublish(0, answer, 0, 0, 0);
+    } else if (kind == 1) {
+        Pr4_ListPublish(1, 0, menuManager->optionsCount, Get2dMenuSelection(menuManager->menu),   // the MenuItemAdd count
+                        menuManager->menuTemplate.itemsWide > 1 ? menuManager->menuTemplate.itemsHigh : 0);
     } else {
-        gPortRouteListCount = menuManager->listMenuTemplate.totalItems;
-        gPortRouteListRow = menuManager->cursorPos;
-        gPortRouteListHigh = 0;
+        Pr4_ListPublish(1, 0, menuManager->listMenuTemplate.totalItems, menuManager->cursorPos, 0);
     }
 }
 
@@ -3790,6 +4011,10 @@ static void Pr4_RouteCheat(FieldSystem *fs, int up, int freeNow) {
     case PORT_CHEAT_BADGE:
         PlayerProfile_SetBadgeFlag(prof, c->a);
         fprintf(stderr, "cheat: badge %d added, badges %d\n", c->a, (int)PlayerProfile_CountBadges(prof));
+        break;
+    case PORT_CHEAT_SHOES:   // X:shoes: the Running Shoes (ScrCmd_GiveRunningShoes)
+        PlayerSaveData_SetRunningShoesFlag(LocalFieldData_GetPlayer(Save_LocalFieldData_Get(fs->saveData)), TRUE);
+        fprintf(stderr, "cheat: running shoes given\n");
         break;
     case PORT_CHEAT_HEAL:   // X:heal: the Pokemon Center's own heal (ScrCmd_HealParty)
         HealParty(party);

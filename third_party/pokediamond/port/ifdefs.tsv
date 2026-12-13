@@ -1,0 +1,26 @@
+file	line	kind	game	differs
+arm9/lib/syscall/secure.s	6	ifdef	DIAMOND	ifdef DIAMOND: 151 lines `.byte 0xFF, 0xDE, 0xFF, 0xE7, 0xFF, 0xDE, 0xFF, 0xE7, 0xFF, ` || else : 214 lines `.byte 0xFF, 0xDE, 0xFF, 0xE7, 0xFF, 0xDE, 0xFF, 0xE7, 0xFF, `
+arm9/overlays/05/asm/ov05_021F4CF8.s	9	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `.word 2, 3, 4` || else : 1 lines `.word 5, 6, 7`
+arm9/overlays/83/asm/overlay_83.s	555	ifdef	DIAMOND	ifdef DIAMOND: 5 lines `.word 0x14` || else : 5 lines `.word 0x15`
+arm9/overlays/84/asm/overlay_84_thumb2.s	9	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `.short 0` || else : 1 lines `.short 1`
+arm9/src/filesystem.c	11	ifdef	PEARL	ifdef PEARL: 1 lines `"poketool/personal_pearl/personal.narc",` || else : 1 lines `"poketool/personal/personal.narc",`
+include/config.h	21	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `#define GAME_VERSION VERSION_DIAMOND` || else : 1 lines `#define GAME_VERSION VERSION_PEARL`
+plat/notwin/trainer_case_dp.c	32	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `#define TRAINER_CASE_DP_GAME_VERSION VERSION_DIAMOND` || else : 1 lines `#define TRAINER_CASE_DP_GAME_VERSION VERSION_PEARL`
+plat/split/main_menu_gba_migrator__GBAMigrator_Main.c	407	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `migrator->messageEntryID = MigrateFromGBA_Text_CannotReturnT` || else : 1 lines `migrator->messageEntryID = MigrateFromGBA_Text_CannotReturnT`
+plat/split/main_menu_gba_migrator__GBAMigrator_Main.c	640	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `migrator->unk_490.messageEntryID = MigrateFromGBA_Text_Safel` || else : 1 lines `migrator->unk_490.messageEntryID = MigrateFromGBA_Text_Safel`
+plat/split/notwin_ov83_022332B4__ov83_022332B4.c	27	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `if ((validGames & (1 << 10)) == 0) {` || else : 1 lines `if ((validGames & (1 << 11)) == 0) {`
+plat/split/notwin_trainer_case_dp__TrainerCase_Init.c	32	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `#define TRAINER_CASE_DP_GAME_VERSION VERSION_DIAMOND` || else : 1 lines `#define TRAINER_CASE_DP_GAME_VERSION VERSION_PEARL`
+plat/split/plat_applications_naming_screen__NamingScreen_UseDefaultName.c	8	ifdef	DIAMOND	ifdef DIAMOND: 3 lines `#define DEFAULT_NAME_MALE_FIRST   0` || else : 3 lines `#define DEFAULT_NAME_MALE_FIRST   0x2C`
+plat/split/plat_map_header_data__MapHeaderData_LoadWildEncounters.c	32	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `NARC_ReadWholeMemberByIndexPair(data, NARC_FIELDDATA_ENCOUNT` || else : 1 lines `NARC_ReadWholeMemberByIndexPair(data, NARC_FIELDDATA_ENCOUNT`
+plat/split/plat_notwin__Mining_GetWeightOfItem.c	22	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `weight += item->diamondNatDexWeight;` || else : 1 lines `weight += item->pearlNatDexWeight;`
+plat/split/plat_notwin__Mining_GetWeightOfItem.c	28	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `weight += item->diamondWeight;` || else : 1 lines `weight += item->pearlWeight;`
+plat/split/plat_notwin__Mining_GetWeightOfItem.c	36	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `if (item->itemID == 6) {` || else : 1 lines `if (item->itemID == 7) {`
+plat/split/plat_notwin__Mining_GetWeightOfItem.c	43	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `if (item->itemID == 1) {` || else : 1 lines `if (item->itemID == 2) {`
+plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c	8	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `void *data = LoadMemberFromNARC_OutFileSize(0x8b, 0, 0, heap` || else : 1 lines `void *data = LoadMemberFromNARC_OutFileSize(0x8c, 0, 0, heap`
+plat/split/plat_notwin__PokedexEncData_GetDungeonCoordinates.c	28	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `void *data = LoadMemberFromNARC_OutFileSize(0x8b, 2, 0, heap` || else : 1 lines `void *data = LoadMemberFromNARC_OutFileSize(0x8c, 2, 0, heap`
+plat/split/plat_notwin__ov16_021DBC48.c	21	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `bankID = 0x267;` || else : 1 lines `bankID = 0x268;`
+plat/split/plat_notwin__ov54_021D91C4.c	24	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `dst->version = VERSION_DIAMOND;` || else : 1 lines `dst->version = VERSION_PEARL;`
+plat/split/plat_overlay006_ov6_0223E140__ov06_02239F80.c	385	if	DIAMOND	if (defined(DIAMOND) || 0): 11 lines `Camera_SetFOV(0x1701, fieldSystem->camera);` || elif (defined(PEARL)): 11 lines `Camera_SetFOV(0x10c1, fieldSystem->camera);`
+plat/split/plat_overlay006_ov6_0223E140__ov06_0223B598.c	569	ifdef	PEARL	ifdef PEARL: 1 lines `ov6_02240994(param0, param1 + -307200, param2 + -87729, para` || else : 1 lines `ov6_02240994(param0, param1 + 170920, param2 + -225940, para`
+plat/split/plat_overlay006_ov6_0223E140__ov06_0223B66C.c	583	ifdef	PEARL	ifdef PEARL: 1 lines `ov6_0224067C(param0, param1 + -0x3e000, param2 + -0x4f000, p` || else : 1 lines `ov6_0224067C(param0, param1 + 0x11000, param2 + 0xfff91000, `
+plat/split/plat_src_applications_pokedex_pokedex_enc_data__PokedexEncData_PopulateEncounterLocations.c	9	ifdef	DIAMOND	ifdef DIAMOND: 1 lines `#define NARC_ZUKAN_ENC 0x8b` || else : 1 lines `#define NARC_ZUKAN_ENC 0x8c`

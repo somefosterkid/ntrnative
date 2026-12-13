@@ -1,0 +1,770 @@
+The D/P C on a 64-bit host: prototypes of SDK functions pret wrote by guess (the headers have them), assignments through a
+cast, a microphone request built by offsets, a string of Shift-JIS bytes written as
+\u escapes, the statics of a function exported as file-level names, and the tables
+that several pieces hold weak, and hardware registers by name.
+diff --git a/arm9/overlays/63/src/ov63_021DB450.c b/arm9/overlays/63/src/ov63_021DB450.c
+--- a/arm9/overlays/63/src/ov63_021DB450.c
++++ b/arm9/overlays/63/src/ov63_021DB450.c
+@@ -10,8 +10,6 @@
+ #include "unk_02006D98.h"
+ 
+ // todo resolve to static code
+-extern u32 (*NNS_GfdDefaultFuncAllocTexVram)(u32 param0, u32 param1, u32 param2);
+-extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(u32 param0, u32 param1, u32 param2);
+ 
+ extern void ParticleSystem_RegisterTextureKey(u32 param0);
+ extern void ParticleSystem_RegisterPaletteKey(u32 param0);
+@@ -26,7 +24,6 @@
+ extern void sub_02012DE4(void *);
+ 
+ extern void G3_ResetG3X(void);
+-extern void NNS_G2dSetupSoftwareSpriteCamera(void);
+ extern void G3_RequestSwapBuffers(u32, u32);
+ 
+ extern void ParticleSystem_SetCameraProjection(void *, u32);
+diff --git a/arm9/src/render_window.c b/arm9/src/render_window.c
+--- a/arm9/src/render_window.c
++++ b/arm9/src/render_window.c
+@@ -53,9 +53,7 @@
+     u32 param5);
+ extern struct UnkStruct_0200BB14_5 *SpriteResourceManager_CreateManagedSprite(struct UnkStruct_0200CABC_2 *param0, void *);
+ extern void CharacterSprite_LoadSpriteRegion(u16, u16, u16, void *, void *);
+-extern u32 NNS_G2dGetImageLocation(NNSG2dImageProxy *, u32);
+ extern void *CharacterSprite_LoadPalette(u16, u16, u16);
+-extern u32 NNS_G2dGetImagePaletteLocation(NNSG2dImagePaletteProxy *, u32);
+ 
+ u32 LoadStandardWindowTiles(struct BgConfig *bgConfig, u32 layer, u32 numTiles, u32 param3, enum HeapID heapID) {
+     if (param3 == 0) {
+diff --git a/arm9/src/sound_chatot.c b/arm9/src/sound_chatot.c
+--- a/arm9/src/sound_chatot.c
++++ b/arm9/src/sound_chatot.c
+@@ -85,18 +85,18 @@
+ }
+ 
+ u32 Chatot_startRecording(void) {
+-    struct MIC_SamplingData st0;
++    MICAutoParam st0;
+ 
+-    st0.unk00 = 2;
+-    st0.unk04 = sub_02004DB4();
+-    st0.unk08 = 2000;
+-    if ((st0.unk08 & 0x1f) != 0) {
+-        st0.unk08 &= ~0x1f;
++    st0.type = (MICSamplingType)2;
++    st0.buffer = (void *)sub_02004DB4();
++    st0.size = 2000;
++    if ((st0.size & 0x1f) != 0) {
++        st0.size &= ~0x1f;
+     }
+-    st0.unk0c = 0x4174;
+-    st0.unk10 = 0;
+-    st0.unk14 = 0;
+-    st0.unk18 = 0;
++    st0.rate = (MICSamplingRate)0x4174;
++    st0.loop_enable = FALSE;
++    st0.full_callback = NULL;
++    st0.full_arg = NULL;
+ 
+     return GF_MIC_StartAutoSampling(&st0);
+ }
+diff --git a/arm9/src/unk_020040F4.c b/arm9/src/unk_020040F4.c
+--- a/arm9/src/unk_020040F4.c
++++ b/arm9/src/unk_020040F4.c
+@@ -17,39 +17,6 @@
+ 
+ extern void sub_02005454();
+ extern void Sound_StopWaveOutAndSequences();
+-extern void NNS_SndPlayerPause(u32 *, u8);
+-extern void NNS_SndPlayerMoveVolume(u32 *, s32, s32);
+-extern void NNS_SndPlayerSetInitialVolume(u32 *, s32);
+-extern void *NNS_SndArcGetSeqParam(u32);
+-extern void NNS_SndArcPlayerStartSeqEx(u32 *, u32, s32, s32, u32);
+-extern u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(int);
+-extern u32 NNS_SndPlayerGetSeqNo(u32 *);
+-extern u32 NNS_SndArcGetBankInfo(u32);
+-extern u32 NNS_SndWaveOutAllocChannel(u32);
+-extern void NNS_SndWaveOutFreeChannel(u32);
+-extern u32 NNS_SndWaveOutStart(u32, u32, void *, u32, u32, u32, u32, s32, u32, s32);
+-extern void NNS_SndWaveOutStop(u32);
+-extern BOOL NNS_SndWaveOutIsPlaying(u32);
+-extern void NNS_SndWaveOutSetPan(u32, u32);
+-extern void NNS_SndWaveOutSetSpeed(u32, u32);
+-extern void NNS_SndWaveOutSetVolume(u32, s32);
+-extern struct WaveArcInfo *NNS_SndArcGetWaveArcInfo(u32);
+-extern u32 NNS_SndArcGetFileSize(u32);
+-extern s32 NNS_SndArcReadFile(u32, void *, u32, u32);
+-extern BOOL NNS_SndCaptureIsActive();
+-extern u32 NNS_SndCaptureStartReverb(void *, u32, u32, u32, u32);
+-extern void NNS_SndCaptureStopReverb(u32);
+-extern void NNS_SndCaptureSetReverbVolume(u32, u32);
+-extern u32 NNS_SndCaptureStartEffect(void *, u32, u32, u32, u32, void (*)(), void *);
+-extern void NNS_SndCaptureStopEffect();
+-extern void NNS_SndPlayerSetTrackPitch(u32 *, u32, s32);
+-extern void NNS_SndPlayerSetTrackPan(u32 *, u32, s32);
+-extern void NNS_SndSetMonoFlag(u32 param0);
+-extern void *NNS_SndArcGetFileAddress(u32);
+-extern struct SNDWaveData *SND_GetWaveDataAddress(void *, u32);
+-extern u32 NNS_SndPlayerGetTick(u32 *);
+-extern void NNS_SndPlayerSetAllocatableChannel(u32, u32);
+-extern void NNS_SndPlayerSetPlayerVolume(u32, u8);
+ 
+ void sub_020040F4(u8 param0) {
+     u8 *ptr = sub_02003D38(5);
+@@ -575,7 +542,7 @@
+     return *ptr;
+ }
+ 
+-u32 GF_MIC_StartAutoSampling(struct MIC_SamplingData *param0) {
++u32 GF_MIC_StartAutoSampling(const MICAutoParam *param0) {
+     return MIC_StartAutoSampling(param0);
+ }
+ 
+@@ -922,7 +889,7 @@
+         return NULL;
+     }
+ 
+-    return param0->sampleData;
++    return param0->samples;
+ }
+ 
+ u32 Sound_WaveData_GetLoopLength(u32 *param0) {
+diff --git a/arm9/src/unk_020051F4.c b/arm9/src/unk_020051F4.c
+--- a/arm9/src/unk_020051F4.c
++++ b/arm9/src/unk_020051F4.c
+@@ -11,12 +11,6 @@
+ #include "unk_020040F4.h"
+ #include "unk_0200CA44.h"
+ 
+-extern u32 NNS_SndArcPlayerStartSeq(u32 *, u32);
+-extern u32 NNS_SndArcPlayerStartSeqEx(u32 *, s32, s32, s32, u32);
+-extern void NNS_SndPlayerStopSeqBySeqNo(u32, u32);
+-extern void NNS_SndPlayerStopSeqAll(u32);
+-extern void NNS_SndPlayerStopSeq(u32 *, u32);
+-extern void NNS_SndPlayerSetTrackPan(u32 *, u32, u32);
+ extern void *sub_0201B6C8(SysTask *);
+ 
+ u32 Sound_PlayBasicBGM(u16 param0) {
+diff --git a/arm9/src/unk_02008DEC.c b/arm9/src/unk_02008DEC.c
+--- a/arm9/src/unk_02008DEC.c
++++ b/arm9/src/unk_02008DEC.c
+@@ -13,8 +13,6 @@
+ extern void ResourceCollection_Remove(struct ResourceCollection *param0, struct Resource *param1);
+ extern s32 Resource_GetID(struct Resource *);
+ extern void *sub_02020E0C(struct Resource *);
+-extern BOOL NNS_G2dGetUnpackedMultiCellBank(void *, void *);
+-extern BOOL NNS_G2dGetUnpackedMCAnimBank(void *, void *);
+ extern struct Resource *ResourceCollection_AddFromFile(struct ResourceCollection *, void *, s32, u32);
+ extern struct Resource *ResourceCollection_Add(struct ResourceCollection *, void *, s32);
+ extern u32 CharTransfer_Request(struct CharTransferTaskTemplate *param0);
+@@ -31,7 +29,6 @@
+ extern void sub_0201E1C8(s32);
+ extern NNSG2dImagePaletteProxy *sub_0201E258(s32, NNSG2dImageProxy *);
+ extern NNSG2dImagePaletteProxy *PlttTransfer_GetPaletteProxy(s32);
+-extern s32 NNS_G2dGetImagePaletteLocation(NNSG2dImagePaletteProxy *, u32);
+ 
+ struct UnkStruct_02008DEC_1 *SpriteResourceCollection_New(u32 param0, s32 param1, enum HeapID heapID) {
+     struct UnkStruct_02008DEC_1 *ptr = Heap_Alloc(heapID, sizeof(struct UnkStruct_02008DEC_1));
+diff --git a/arm9/src/unk_0202E29C.c b/arm9/src/unk_0202E29C.c
+--- a/arm9/src/unk_0202E29C.c
++++ b/arm9/src/unk_0202E29C.c
+@@ -27,8 +27,6 @@
+ 
+ extern u32 WirelessManager_GetHeapSize();
+ extern u32 BattleRegulation_Size();
+-extern u32 WVR_StartUpAsync(u32 param0, void (*param1)(u32, u32), u32 param2);
+-extern void WVR_TerminateAsync(void (*param0)(), u32 param1);
+ extern void WirelessManager_Initialize_DP(void *param0);
+ extern void WirelessManager_SetParentParamGGID(u32 param0);
+ extern void sub_0202D2F4();
+@@ -171,7 +169,7 @@
+ void WirelessDriver_Init() {
+     SleepLock(4);
+     UNK_021C59EC = 1;
+-    if (WVR_StartUpAsync(8, sub_0202E470, 0) != 1) {
++    if (WVR_StartUpAsync(8, (WVRCallbackFunc)sub_0202E470, NULL) != 1) {
+         OS_Terminate();
+     }
+ }
+diff --git a/arm9/src/unk_02031734.c b/arm9/src/unk_02031734.c
+--- a/arm9/src/unk_02031734.c
++++ b/arm9/src/unk_02031734.c
+@@ -11,7 +11,7 @@
+ #include "unk_0202F150.h"
+ 
+ const struct UnkStruct_02031734_const2 UNK_020EEC48 = {
+-    { (u32)sub_02032B84, 0 }
++    { (uintptr_t)sub_02032B84, 0 }
+ };
+ 
+ const struct UnkStruct_02031734_const1 UNK_020EEC50 = {
+diff --git a/include/unk_020040F4.h b/include/unk_020040F4.h
+--- a/include/unk_020040F4.h
++++ b/include/unk_020040F4.h
+@@ -65,7 +65,7 @@
+ u32 GF_SndPlayerGetSeqNo(u32 *param0);
+ u32 sub_020048F4(u16 param0);
+ u16 sub_02004900(u32 param0);
+-u32 GF_MIC_StartAutoSampling(struct MIC_SamplingData *param0);
++u32 GF_MIC_StartAutoSampling(const MICAutoParam *param0);
+ u32 GF_MIC_StopAutoSampling(void);
+ u32 GF_MIC_DoSamplingAsync(u32 param0, u32 param1, u32 param2, u32 param3);
+ void *sub_02004930(u32 param0);
+diff --git a/include/unk_02031734.h b/include/unk_02031734.h
+--- a/include/unk_02031734.h
++++ b/include/unk_02031734.h
+@@ -10,7 +10,7 @@
+ };
+ 
+ struct UnkStruct_02031734_const2 {
+-    u32 unk00[2];
++    uintptr_t unk00[2];   // a function, a number
+ };
+ 
+ struct UnkStruct_02031734 {
+diff --git a/plat/build/res/fonts/arrow_cursor.4bpp.h b/plat/build/res/fonts/arrow_cursor.4bpp.h
+--- a/plat/build/res/fonts/arrow_cursor.4bpp.h
++++ b/plat/build/res/fonts/arrow_cursor.4bpp.h
+@@ -1,7 +1,7 @@
+ #ifndef GUARD_EMBEDDABLE_sArrowCursorBitmap_H
+ #define GUARD_EMBEDDABLE_sArrowCursorBitmap_H
+ 
+-__attribute__((aligned(4))) const u8 sArrowCursorBitmap[] = {
++__attribute__((aligned(4), weak)) const u8 sArrowCursorBitmap[] = {
+     0,
+     0,
+     0,
+diff --git a/plat/build/res/graphics/battle/healthbox/healthbox_parts.4bpp.h b/plat/build/res/graphics/battle/healthbox/healthbox_parts.4bpp.h
+--- a/plat/build/res/graphics/battle/healthbox/healthbox_parts.4bpp.h
++++ b/plat/build/res/graphics/battle/healthbox/healthbox_parts.4bpp.h
+@@ -1,7 +1,7 @@
+ #ifndef GUARD_EMBEDDABLE_sHealthBoxPartsBitmap_H
+ #define GUARD_EMBEDDABLE_sHealthBoxPartsBitmap_H
+ 
+-__attribute__((aligned(4))) const u8 sHealthBoxPartsBitmap[] = {
++__attribute__((aligned(4), weak)) const u8 sHealthBoxPartsBitmap[] = {
+     0,
+     0,
+     0,
+diff --git a/plat/include/data/field/hidden_items.h b/plat/include/data/field/hidden_items.h
+--- a/plat/include/data/field/hidden_items.h
++++ b/plat/include/data/field/hidden_items.h
+@@ -12,7 +12,8 @@
+     }
+ 
+ // clang-format off
+-const HiddenItem gHiddenItems[] = {
++#if 0   // (Platinum's list, read by nothing here: the units that look an item up read D/P's own, UNK_020F2DB4)
++const HiddenItem gHiddenItems[] = {
+     HIDDEN_ITEM_ENTRY(ITEM_MAX_ELIXIR,   1, 2, FLAG_OBTAINED_HIDDEN_VALLEY_WINDWORKS_OUTSIDE_MAX_ELIXIR),
+     HIDDEN_ITEM_ENTRY(ITEM_INSECT_PLATE, 1, 0, FLAG_OBTAINED_HIDDEN_ETERNA_FOREST_INSECT_PLATE),
+     HIDDEN_ITEM_ENTRY(ITEM_DRACO_PLATE,  1, 0, FLAG_OBTAINED_HIDDEN_ETERNA_CITY_DRACO_PLATE),
+@@ -271,6 +272,7 @@
+     HIDDEN_ITEM_ENTRY(ITEM_NUGGET,       1, 2, FLAG_OBTAINED_HIDDEN_UNUSED_NUGGET_6),
+     HIDDEN_ITEM_ENTRY(ITEM_NUGGET,       1, 2, FLAG_OBTAINED_HIDDEN_UNUSED_NUGGET_7),
+ };
++#endif
+ // clang-format on
+ 
+ #endif
+diff --git a/plat/notwin/ov06_0224AE4C.h b/plat/notwin/ov06_0224AE4C.h
+--- a/plat/notwin/ov06_0224AE4C.h
++++ b/plat/notwin/ov06_0224AE4C.h
+@@ -12,7 +12,7 @@
+     SysTask *unk_0C;
+     s32 unk_10;
+     u8 unk_14[0x58];
+-    s32 unk_6C;
++    void *unk_6C;
+ } UnkStruct_ov06_0224AE4C;
+ 
+ typedef struct UnkStruct_ov06_0224AE78 {
+diff --git a/plat/split/applications_pc_boxes_application_manager__BoxAppMan_PutDownSelectedMons.c b/plat/split/applications_pc_boxes_application_manager__BoxAppMan_PutDownSelectedMons.c
+--- a/plat/split/applications_pc_boxes_application_manager__BoxAppMan_PutDownSelectedMons.c
++++ b/plat/split/applications_pc_boxes_application_manager__BoxAppMan_PutDownSelectedMons.c
+@@ -566,7 +566,7 @@
+     for (int i = 0; i < selection->selectedMonCount; i++) {
+         posInBox = selectionTopLeftPos + (selection->selectedMonsOrigBoxPos[i] - origSelectionTopLeftPos);
+         PCBoxes_TryStoreBoxMonAt(boxAppMan->pcBoxes, USE_CURRENT_BOX, posInBox, boxMon);
+-        (u8 *)boxMon += boxMonStructSize;
++        boxMon = (void *)((u8 *)boxMon + (boxMonStructSize));
+     }
+ 
+     BoxApp_SetPreviewedBoxMon(boxApp, PCBoxes_GetBoxMonAt(boxAppMan->pcBoxes, USE_CURRENT_BOX, BoxApp_GetCursorBoxPosition(boxApp)));
+diff --git a/plat/split/plat_cutscenes_hall_of_fame__ov69_0222D8C4.c b/plat/split/plat_cutscenes_hall_of_fame__ov69_0222D8C4.c
+--- a/plat/split/plat_cutscenes_hall_of_fame__ov69_0222D8C4.c
++++ b/plat/split/plat_cutscenes_hall_of_fame__ov69_0222D8C4.c
+@@ -307,7 +307,7 @@
+ 
+ BOOL HallOfFame_State_ShowIndividualPokemon(HallOfFameMan *hallOfFameMan)
+ {
+-#if defined(SDK_PORT) || defined(NONMATCHING)
++#if 0   // (a static of the function)
+ int monIndex __asm__("dp_plat_cutscenes_hall_of_fame_monIndex") __attribute__((weak)) = 0;
+ #else
+ static int monIndex = 0;
+diff --git a/plat/split/plat_cutscenes_trade_sequence_pokemon_reveal_phase__ov81_0223C1DC.c b/plat/split/plat_cutscenes_trade_sequence_pokemon_reveal_phase__ov81_0223C1DC.c
+--- a/plat/split/plat_cutscenes_trade_sequence_pokemon_reveal_phase__ov81_0223C1DC.c
++++ b/plat/split/plat_cutscenes_trade_sequence_pokemon_reveal_phase__ov81_0223C1DC.c
+@@ -150,7 +150,7 @@
+     tprPhase->scene = Trade3DScene_New(1, 0, 0, 0);
+     tprPhase->model = Trade3DModel_Load(tprPhase->scene, 0, NARC_INDEX_GRAPHIC__DEMO_TRADE, 27, 0, MODEL_Y_POSITION, 0, 1);
+ 
+-#if defined(SDK_PORT) || defined(NONMATCHING)
++#if 0   // (a static of the function)
+ CameraAngle cameraAngle __asm__("dp_plat_cutscenes_trade_sequence_pokemon_reveal_phase_cameraAngle") __attribute__((weak));
+ #else
+ static CameraAngle cameraAngle;
+diff --git a/plat/split/plat_cutscenes_trade_sequence_tube_phase__ov81_02239838.c b/plat/split/plat_cutscenes_trade_sequence_tube_phase__ov81_02239838.c
+--- a/plat/split/plat_cutscenes_trade_sequence_tube_phase__ov81_02239838.c
++++ b/plat/split/plat_cutscenes_trade_sequence_tube_phase__ov81_02239838.c
+@@ -187,7 +187,7 @@
+ 
+ int TradeTubePhase_WaitForAnimation(TradeTubePhase *ttPhase, int *subStepCounter)
+ {
+-#if defined(SDK_PORT) || defined(NONMATCHING)
++#if 0   // (a static of the function)
+ int frameCount __asm__("dp_plat_cutscenes_trade_sequence_tube_phase_frameCount") __attribute__((weak)) = 0;
+ #else
+ static int frameCount = 0;
+diff --git a/plat/split/plat_gts_application_networking__ov80_0222DBC4.c b/plat/split/plat_gts_application_networking__ov80_0222DBC4.c
+--- a/plat/split/plat_gts_application_networking__ov80_0222DBC4.c
++++ b/plat/split/plat_gts_application_networking__ov80_0222DBC4.c
+@@ -75,7 +75,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -90,7 +90,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -105,7 +105,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -120,7 +120,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+diff --git a/plat/split/plat_gts_application_networking__ov80_0222DD08.c b/plat/split/plat_gts_application_networking__ov80_0222DD08.c
+--- a/plat/split/plat_gts_application_networking__ov80_0222DD08.c
++++ b/plat/split/plat_gts_application_networking__ov80_0222DD08.c
+@@ -81,7 +81,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -94,7 +94,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+diff --git a/plat/split/plat_gts_application_networking__ov80_0222DD90.c b/plat/split/plat_gts_application_networking__ov80_0222DD90.c
+--- a/plat/split/plat_gts_application_networking__ov80_0222DD90.c
++++ b/plat/split/plat_gts_application_networking__ov80_0222DD90.c
+@@ -90,7 +90,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -111,7 +111,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -126,7 +126,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+diff --git a/plat/split/plat_gts_application_networking__ov80_0222DEBC.c b/plat/split/plat_gts_application_networking__ov80_0222DEBC.c
+--- a/plat/split/plat_gts_application_networking__ov80_0222DEBC.c
++++ b/plat/split/plat_gts_application_networking__ov80_0222DEBC.c
+@@ -93,7 +93,7 @@
+     } else {
+         sGTSNetworkingState.status = 0x16;
+         sGTSNetworkingState.result = GTS_RESULT_ERROR;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+diff --git a/plat/split/plat_http_http__data_ov79_02216760.c b/plat/split/plat_http_http__data_ov79_02216760.c
+--- a/plat/split/plat_http_http__data_ov79_02216760.c
++++ b/plat/split/plat_http_http__data_ov79_02216760.c
+@@ -20,7 +20,7 @@
+     char *hashStr;
+     char *b64DataStr;
+     int encodedDataSize;
+-} sHttpData = { 1, 0, 0, 0 };
++} sHttpData __attribute__((weak)) = { 1, 0, 0, 0 };
+ 
+ void HTTP_SetErrorCode(int requestHandle);
+ 
+diff --git a/plat/split/plat_http_http__ov79_02212308.c b/plat/split/plat_http_http__ov79_02212308.c
+--- a/plat/split/plat_http_http__ov79_02212308.c
++++ b/plat/split/plat_http_http__ov79_02212308.c
+@@ -20,7 +20,7 @@
+     char *hashStr;
+     char *b64DataStr;
+     int encodedDataSize;
+-} sHttpData = { 1, 0, 0, 0 };
++} sHttpData __attribute__((weak)) = { 1, 0, 0, 0 };
+ 
+ void HTTP_SetErrorCode(int requestHandle);
+ 
+diff --git a/plat/split/plat_http_http__ov79_022123A8.c b/plat/split/plat_http_http__ov79_022123A8.c
+--- a/plat/split/plat_http_http__ov79_022123A8.c
++++ b/plat/split/plat_http_http__ov79_022123A8.c
+@@ -20,7 +20,7 @@
+     char *hashStr;
+     char *b64DataStr;
+     int encodedDataSize;
+-} sHttpData = { 1, 0, 0, 0 };
++} sHttpData __attribute__((weak)) = { 1, 0, 0, 0 };
+ 
+ void HTTP_SetErrorCode(int requestHandle);
+ 
+diff --git a/plat/split/plat_main_menu_ov97_02232DC8__ov83_02233F24.c b/plat/split/plat_main_menu_ov97_02232DC8__ov83_02233F24.c
+--- a/plat/split/plat_main_menu_ov97_02232DC8__ov83_02233F24.c
++++ b/plat/split/plat_main_menu_ov97_02232DC8__ov83_02233F24.c
+@@ -101,19 +101,19 @@
+     v1->unk_0C = 0;
+ 
+     v1->unk_34 = param1;
+-    (u8 *)param1 += WM_SYSTEM_BUF_SIZE;
++    param1 = (void *)((u8 *)param1 + (WM_SYSTEM_BUF_SIZE));
+ 
+     v1->unk_38 = param1;
+-    (u8 *)param1 += v1->unk_2C = ov97_02232E28();
++    param1 = (void *)((u8 *)param1 + (v1->unk_2C = ov97_02232E28()));
+ 
+     v1->unk_3C = param1;
+-    (u8 *)param1 += v1->unk_30 = ov97_02232E30();
++    param1 = (void *)((u8 *)param1 + (v1->unk_30 = ov97_02232E30()));
+ 
+     v1->unk_28 = param1;
+-    (u8 *)param1 += sizeof(WMBssDesc);
++    param1 = (void *)((u8 *)param1 + (sizeof(WMBssDesc)));
+ 
+     v1->unk_24 = param1;
+-    (u8 *)param1 += sizeof(WMScanParam);
++    param1 = (void *)((u8 *)param1 + (sizeof(WMScanParam)));
+ 
+     (void)WM_Init(v1->unk_34, 2);
+ 
+@@ -149,10 +149,10 @@
+     ov97_02233548();
+ 
+     ov97_02233538()->unk_08 = param1;
+-    (u8 *)param1 += v1->unk_2C;
++    param1 = (void *)((u8 *)param1 + (v1->unk_2C));
+ 
+     ov97_02233538()->unk_0C = param1;
+-    (u8 *)param1 += v1->unk_30;
++    param1 = (void *)((u8 *)param1 + (v1->unk_30));
+ 
+     (void)WM_GetNextTgid();
+ }
+diff --git a/plat/split/plat_notwin__ov05_021E4C6C.c b/plat/split/plat_notwin__ov05_021E4C6C.c
+--- a/plat/split/plat_notwin__ov05_021E4C6C.c
++++ b/plat/split/plat_notwin__ov05_021E4C6C.c
+@@ -2,8 +2,8 @@
+ 
+ #include "../notwin/ov05_021E4C60.h"
+ 
+-s32 ov05_021F5AB8(s32, s32, s32, s32);
++void *ov05_021F5AB8(s32, s32, s32, s32);
+ 
+-void FieldEffectManager_AllocAndReadNARCWholeMember(UnkStruct_ov05_021E4C6C *arg0, s32 arg1, s32 arg2) {
+-    ov05_021F5AB8(arg0->unk_14, arg0->unk_20, arg1, arg2);
++void *FieldEffectManager_AllocAndReadNARCWholeMember(UnkStruct_ov05_021E4C6C *arg0, s32 arg1, s32 arg2) {
++    return ov05_021F5AB8(arg0->unk_14, arg0->unk_20, arg1, arg2);
+ }
+diff --git a/plat/split/plat_notwin__ov05_021E5114.c b/plat/split/plat_notwin__ov05_021E5114.c
+--- a/plat/split/plat_notwin__ov05_021E5114.c
++++ b/plat/split/plat_notwin__ov05_021E5114.c
+@@ -3,6 +3,6 @@
+ #include "../notwin/ov05_021E506C.h"
+ 
+ 
+-void ov05_021E5114(UnkStruct_ov05_021E5114 *arg0) {
+-    TextureResourceManager_RemoveTextureWithID(arg0->unk_28->unk_18);
++void ov05_021E5114(UnkStruct_ov05_021E5114 *arg0, int arg1) {
++    TextureResourceManager_RemoveTextureWithID(arg0->unk_28->unk_18, arg1);
+ }
+diff --git a/plat/split/plat_notwin__ov06_02249018.c b/plat/split/plat_notwin__ov06_02249018.c
+--- a/plat/split/plat_notwin__ov06_02249018.c
++++ b/plat/split/plat_notwin__ov06_02249018.c
+@@ -5,10 +5,10 @@
+ 
+ extern UnkStruct_ov06_02251738 ov06_02251738[];
+ 
+-void *ov06_02249018(void) {
++void *ov06_02249018(void *fieldSystem) {
+     u32 temp_r0;
+ 
+-    temp_r0 = ov06_02248D00();
++    temp_r0 = ov06_02248D00(fieldSystem);
+     if (temp_r0 > 8U) {
+         ErrorHandling_AssertFail();
+     }
+diff --git a/plat/split/plat_notwin__ov07_02212F2C.c b/plat/split/plat_notwin__ov07_02212F2C.c
+--- a/plat/split/plat_notwin__ov07_02212F2C.c
++++ b/plat/split/plat_notwin__ov07_02212F2C.c
+@@ -2,5 +2,5 @@
+ #include "nitro/gx/g2.h"
+ 
+ void ov07_02212F2C(void) {
+-    G2x_SetBlendAlpha_(0x04000050U, 3, 0x1C, 0x17, 8);
++    G2x_SetBlendAlpha_((u64)&reg_G2_BLDCNT, 3, 0x1C, 0x17, 8);
+ }
+diff --git a/plat/split/plat_notwin__ov63_021D8F38.c b/plat/split/plat_notwin__ov63_021D8F38.c
+--- a/plat/split/plat_notwin__ov63_021D8F38.c
++++ b/plat/split/plat_notwin__ov63_021D8F38.c
+@@ -32,8 +32,8 @@
+   Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 0x47U, PAL_LOAD_SUB_BG, 0U, 0x20U, HEAP_ID_76);
+   GXLayers_EngineAToggleLayers(4U, 0U);
+   GXLayers_EngineBToggleLayers(4U, 0U);
+-  G2x_SetBlendAlpha_(0x04000050U, 2, 8, 0, 0x10);
+-  G2x_SetBlendAlpha_(0x04001050U, 2, 8, 0, 0x10);
++  G2x_SetBlendAlpha_((u64)&reg_G2_BLDCNT, 2, 8, 0, 0x10);
++  G2x_SetBlendAlpha_((u64)&reg_G2S_DB_BLDCNT, 2, 8, 0, 0x10);
+   OS_WaitIrq(1, 1U);
+   SetMasterBrightnessNeutral(DS_SCREEN_MAIN);
+   SetMasterBrightnessNeutral(DS_SCREEN_SUB);
+diff --git a/plat/split/plat_notwin__ov63_021D99EC.c b/plat/split/plat_notwin__ov63_021D99EC.c
+--- a/plat/split/plat_notwin__ov63_021D99EC.c
++++ b/plat/split/plat_notwin__ov63_021D99EC.c
+@@ -87,7 +87,7 @@
+         break;
+     case 6:
+         if (IsScreenFadeDone()) {
+-            G2x_SetBlendAlpha_(0x04000050U, 0, 0x38, 0, 0);
++            G2x_SetBlendAlpha_((u64)&reg_G2_BLDCNT, 0, 0x38, 0, 0);
+             GXLayers_EngineAToggleLayers(6, 0);
+             GXLayers_EngineAToggleLayers(8, 1);
+             GXLayers_EngineAToggleLayers(1, 1);
+diff --git a/plat/split/plat_notwin__ov69_0222DB2C.c b/plat/split/plat_notwin__ov69_0222DB2C.c
+--- a/plat/split/plat_notwin__ov69_0222DB2C.c
++++ b/plat/split/plat_notwin__ov69_0222DB2C.c
+@@ -14,7 +14,7 @@
+     u32 sp4;
+     u32 sp0;
+ 
+-    if (!(0x08000000 & *(s32 *)0x04000600)) {
++    if (!(0x08000000 & (s32)reg_G3X_GXSTAT)) {
+         G3X_Reset();
+         NNS_G3dGeBufferOP_N(0x11U, NULL, 0U);
+         ov69_0222F11C(data->unk_1B38);
+diff --git a/plat/split/plat_notwin__ov80_02236910.c b/plat/split/plat_notwin__ov80_02236910.c
+--- a/plat/split/plat_notwin__ov80_02236910.c
++++ b/plat/split/plat_notwin__ov80_02236910.c
+@@ -1,3 +1,4 @@
++#include "dwc.h"
+ /* ov80_02236910: no Platinum/HGSS twin; drafted by tools/dp/dpjob.py (m2c+permute), matched to the D/P asm by tools/dp/dpmatch.py */
+ #include "base/dwc_connectinet.h"
+ #include "base/dwc_error.h"
+diff --git a/plat/split/plat_notwin__ov81_022394BC.c b/plat/split/plat_notwin__ov81_022394BC.c
+--- a/plat/split/plat_notwin__ov81_022394BC.c
++++ b/plat/split/plat_notwin__ov81_022394BC.c
+@@ -23,6 +23,6 @@
+         temp_r0->unk_0C = (s32) ((s32) (temp_r1 - temp_r0->unk_04) / arg3);
+         temp_r0->unk_10 = arg3;
+         arg0->unk_64 = SysTask_ExecuteOnVBlank(ov81_0223953C, temp_r0, 0U);
+-        G2x_SetBlendBrightness_(0x04000050U, 1, arg1);
++        G2x_SetBlendBrightness_((u64)&reg_G2_BLDCNT, 1, arg1);
+     }
+ }
+diff --git a/plat/split/plat_notwin__ov81_0223CCA8.c b/plat/split/plat_notwin__ov81_0223CCA8.c
+--- a/plat/split/plat_notwin__ov81_0223CCA8.c
++++ b/plat/split/plat_notwin__ov81_0223CCA8.c
+@@ -23,6 +23,6 @@
+         temp_r0->unk_0C = (s32) ((s32) (temp_r1 - temp_r0->unk_04) / arg3);
+         temp_r0->unk_10 = arg3;
+         arg0->unk_68 = SysTask_ExecuteOnVBlank(ov81_0223CD28, temp_r0, 0U);
+-        G2x_SetBlendBrightness_(0x04000050U, 1, arg1);
++        G2x_SetBlendBrightness_((u64)&reg_G2_BLDCNT, 1, arg1);
+     }
+ }
+diff --git a/plat/split/plat_notwin__ov82_0222E708.c b/plat/split/plat_notwin__ov82_0222E708.c
+--- a/plat/split/plat_notwin__ov82_0222E708.c
++++ b/plat/split/plat_notwin__ov82_0222E708.c
+@@ -1,3 +1,4 @@
++#include "dwc.h"
+ /* ov82_0222E708: no Platinum/HGSS twin; drafted by tools/dp/dpjob.py (m2c+prune+permute), matched to the D/P asm by tools/dp/dpmatch.py */
+ #include "base/dwc_connectinet.h"
+ #include "base/dwc_error.h"
+diff --git a/plat/split/plat_notwin__ov84_021D7AC8.c b/plat/split/plat_notwin__ov84_021D7AC8.c
+--- a/plat/split/plat_notwin__ov84_021D7AC8.c
++++ b/plat/split/plat_notwin__ov84_021D7AC8.c
+@@ -13,8 +13,8 @@
+     *(u16 *)0x04000060 &= 0xCFFB;
+     *(u16 *)0x04000060 &= 0xCFF7;
+     G3X_SetClearColor(0U, 0, (s32) (0xFFFFCFFDU >> 0x11), 0x3F, 0);
+-    (*(volatile s32 *)0x04000540) = 2;
+-    (*(volatile s32 *)0x04000580) = 0xBFFF0000;
++    reg_G3_SWAP_BUFFERS = 2;
++    reg_G3_VIEWPORT = 0xBFFF0000;
+     NNS_GfdInitFrmTexVramManager(1U, 1);
+     NNS_GfdInitFrmPlttVramManager(0x4000U, 1);
+     GXLayers_EngineAToggleLayers(1U, 1U);
+diff --git a/plat/split/plat_notwin__ov84_021D847C.c b/plat/split/plat_notwin__ov84_021D847C.c
+--- a/plat/split/plat_notwin__ov84_021D847C.c
++++ b/plat/split/plat_notwin__ov84_021D847C.c
+@@ -8,5 +8,5 @@
+     arg0->unk_00 = arg1;
+     arg0->unk_08 = 0;
+     arg0->unk_0C = 0x400;
+-    G2x_SetBlendAlpha_(0x04001050U, 2, 0x3F, 0, 0x10);
++    G2x_SetBlendAlpha_((u64)&reg_G2S_DB_BLDCNT, 2, 0x3F, 0, 0x10);
+ }
+diff --git a/plat/split/plat_notwin__sub_0200EE24.c b/plat/split/plat_notwin__sub_0200EE24.c
+--- a/plat/split/plat_notwin__sub_0200EE24.c
++++ b/plat/split/plat_notwin__sub_0200EE24.c
+@@ -8,11 +8,6 @@
+ UnkStruct_sub_0200EE24 sUnk_02105AF8b __asm__("dp_plat__root_gen4_dp_wt_w18s_build_dpmatch_src_sub_0200EE24_c_sUnk_02105AF8b") __attribute__((weak));
+ #else
+ static UnkStruct_sub_0200EE24 sUnk_02105AF8b;
+-#endif
+-#if defined(SDK_PORT) || defined(NONMATCHING)
+-UnkStruct_sub_0200EE24 UNK_02105AF8 __asm__("dp_plat__root_gen4_dp_wt_w18s_build_dpmatch_src_sub_0200EE24_c_UNK_02105AF8") __attribute__((weak));
+-#else
+-static UnkStruct_sub_0200EE24 UNK_02105AF8;
+ #endif
+ void sub_0200E420(u16 color);
+ void sub_02010F2C(ScreenFade *fade, UnkStruct_sub_0200EE24 *arg1);
+diff --git a/plat/split/plat_notwin__sub_02029AFC.c b/plat/split/plat_notwin__sub_02029AFC.c
+--- a/plat/split/plat_notwin__sub_02029AFC.c
++++ b/plat/split/plat_notwin__sub_02029AFC.c
+@@ -1,7 +1,7 @@
+ /* sub_02029AFC: no Platinum/HGSS twin; drafted by tools/dp/dpjob.py (m2c), matched to the D/P asm by tools/dp/dpmatch.py */
+ 
+-s32 SaveArray_Get(s32, s32);
++void *SaveArray_Get(void *, int);
+ 
+-void sub_02029AFC(s32 arg0) {
+-    SaveArray_Get(arg0, 0x1E);
++void *sub_02029AFC(void *arg0) {
++    return SaveArray_Get(arg0, 0x1E);
+ }
+diff --git a/plat/split/plat_underground_comm_manager__sub_020503F0.c b/plat/split/plat_underground_comm_manager__sub_020503F0.c
+--- a/plat/split/plat_underground_comm_manager__sub_020503F0.c
++++ b/plat/split/plat_underground_comm_manager__sub_020503F0.c
+@@ -109,7 +109,7 @@
+ void CommManUnderground_WaitForTrapDataReceiptTaskClient(void)
+ {
+     if (Traps_HaveLinksReceivedPlacedTraps()) {
+-        CommManUnderground_DebugPrintDummy("\u0090\u0065\u008B\u0040\u00E3\u00A9\u0083\u0066\u0081\u005B\u0083\u005E\u0093\u00CD\u0082\u00A2\u0082\u00BD\u0082\u00E7\u0082\u00B5\u0082\u00A2"); // 親機罠データ届いたらしい
++        CommManUnderground_DebugPrintDummy("\x90""\x65""\x8B""\x40""\xE3""\xA9""\x83""\x66""\x81""\x5B""\x83""\x5E""\x93""\xCD""\x82""\xA2""\x82""\xBD""\x82""\xE7""\x82""\xB5""\x82""\xA2"""); // 親機罠データ届いたらしい
+         Traps_ClearLinksReceivedPlacedTraps();
+         SecretBases_SendBaseInfo();
+         CommManUnderground_SetFieldCommManTask(CommManUnderground_WaitForBaseDataReceiptTaskClient, 0);
+@@ -122,7 +122,7 @@
+ void CommManUnderground_WaitForBaseDataReceiptTaskClient(void)
+ {
+     if (SecretBases_HaveLinksReceivedBaseData()) {
+-        CommManUnderground_DebugPrintDummy("\u0094\u00E9\u0096\u00A7\u008A\u00EE\u0092\u006E\u0082\u00CC\u0088\u00CA\u0092\u0075\u0082\u00AA\u0082\u00AB\u0082\u00BD"); // 秘密基地の位置がきた
++        CommManUnderground_DebugPrintDummy("\x94""\xE9""\x96""\xA7""\x8A""\xEE""\x92""\x6E""\x82""\xCC""\x88""\xCA""\x92""\x75""\x82""\xAA""\x82""\xAB""\x82""\xBD"""); // 秘密基地の位置がきた
+         SecretBases_ClearLinksReceivedBaseData();
+         CommPlayer_SendPos(TRUE);
+         CommSys_SendMessage(31);
+diff --git a/plat/split/plat_underground_mining__ov18_0223B480.c b/plat/split/plat_underground_mining__ov18_0223B480.c
+--- a/plat/split/plat_underground_mining__ov18_0223B480.c
++++ b/plat/split/plat_underground_mining__ov18_0223B480.c
+@@ -499,12 +499,12 @@
+ 
+ void Mining_RandomizeDirtLayers(BgConfig *bgConfig)
+ {
+-#if defined(SDK_PORT) || defined(NONMATCHING)
++#if 0   // (a static of the function)
+ const u8 dirtLayer4MapLength __asm__("dp_plat_underground_mining_dirtLayer4MapLength") __attribute__((weak)) = 8;
+ #else
+ static const u8 dirtLayer4MapLength = 8;
+ #endif
+-#if defined(SDK_PORT) || defined(NONMATCHING)
++#if 0   // (a static of the function)
+ const u8 dirtLayer6MapLength __asm__("dp_plat_underground_mining_dirtLayer6MapLength") __attribute__((weak)) = 5;
+ #else
+ static const u8 dirtLayer6MapLength = 5;
+diff --git a/plat/split/plat_wifi_battle_tower_http__ov82_0222D7F0.c b/plat/split/plat_wifi_battle_tower_http__ov82_0222D7F0.c
+--- a/plat/split/plat_wifi_battle_tower_http__ov82_0222D7F0.c
++++ b/plat/split/plat_wifi_battle_tower_http__ov82_0222D7F0.c
+@@ -67,7 +67,7 @@
+     } else {
+         httpState.requestState = 0xa;
+         httpState.result = BT_CODE_NETWORK_FAILURE;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -89,7 +89,7 @@
+     } else {
+         httpState.requestState = 0xa;
+         httpState.result = BT_CODE_NETWORK_FAILURE;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+diff --git a/plat/split/plat_wifi_battle_tower_http__ov82_0222D8A0.c b/plat/split/plat_wifi_battle_tower_http__ov82_0222D8A0.c
+--- a/plat/split/plat_wifi_battle_tower_http__ov82_0222D8A0.c
++++ b/plat/split/plat_wifi_battle_tower_http__ov82_0222D8A0.c
+@@ -77,7 +77,7 @@
+     } else {
+         httpState.requestState = 0xa;
+         httpState.result = BT_CODE_NETWORK_FAILURE;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 
+@@ -94,7 +94,7 @@
+     } else {
+         httpState.requestState = 0xa;
+         httpState.result = BT_CODE_NETWORK_FAILURE;
+-        ov56_0221244C();
++        HTTP_Shutdown();
+     }
+ }
+ 

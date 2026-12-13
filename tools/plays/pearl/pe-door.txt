@@ -1,0 +1,7 @@
+# game: pearl
+# from: pe-out
+# reaches: Twinleaf Town: up into the player's house door and out again (Smooth motion sweep, as pt-door)
+# end: f9500
+keys start*f10@f6700 a*f6@f7000 a*f6@f7120
+keys up*f160@f8500
+keys down*f100@f9000

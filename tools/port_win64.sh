@@ -8,6 +8,8 @@
 #                                         (in mesa\, used only when the system has no usable GL), bwport.bat, the ROM
 #                                         (copied once), licenses\ (THIRD_PARTY.md and the notices). Then double-click bwport.bat on Windows.
 #                                         Only the main session / an explicit deploy job does this; tests use --out DIR (tools/win_smoke.sh).
+#   tools/port_win64.sh stage [EXE]       --out DIR (required) filled from a PREBUILT exe (default the build dir's) and its DLLs:
+#                                         no build, no ROM; a scratch folder for a run
 #   tools/port_win64.sh run [SECONDS]     run the folder's bwport.bat from WSL (Windows interop) for SECONDS (default
 #                                         60, then killed); the log in <folder>/run/bwport.log, crash frames symbolized
 #                                         ALWAYS HIDDEN: run and gdb set BWPORT_HIDDEN=1 (libntr-hidden-pc.patch: the window is created
@@ -17,8 +19,7 @@
 #                                         instead, tools/port_win64_shot.ps1: <N>s.png, the window must be in view)
 #       --fresh                           the run dir emptied first (the ROM extracted again, no save.bin)
 #   tools/port_win64.sh symbolize [LOG]   bwport.exe+0x... frames (port/src/win64_console.c's) -> function file:line
-#   tools/port_win64.sh gdb [GDB ARGS]    the exe under gdb: Windows' gdbserver in the run dir, gdb here
-#                                         (e.g. gdb -batch -ex c -ex bt)
+#   tools/port_win64.sh gdb               refused: gdbserver.exe listens on the network and outlives its timeout (use run's log)
 #   tools/port_win64.sh layout            struct layouts of the linux and win64 builds compared (tools/port_layout.py)
 #   (deploy also writes bwport.exe.sha in the folder: the HEAD the exe was built from, "-dirty" appended when the tree had changes.)
 #   tools/port_win64.sh zip [ZIP]         needs a clean tree; builds and deploys HEAD into a temp folder itself (never an older deploy),
@@ -53,13 +54,12 @@ ROM=$MAIN/orig/baserom_b_us.nds
 MESA_ON=1
 DXIL=
 ALSO=()
-GDB_PORT=${GDB_PORT:-2345}
 
 cmd=
 args=()
 while [ $# -gt 0 ]; do
     case "$1" in
-        build|deploy|run|symbolize|gdb|layout|zip) if [ -z "$cmd" ]; then cmd=$1; else args+=("$1"); fi; shift ;;   # options may come before it
+        build|deploy|stage|run|symbolize|gdb|layout|zip) if [ -z "$cmd" ]; then cmd=$1; else args+=("$1"); fi; shift ;;   # options may come before it
         --out) OUT=$2; shift 2 ;;
         --rom) ROM=$2; shift 2 ;;
         --no-rom) ROM=; shift ;;
@@ -84,12 +84,17 @@ case "$GAME" in
               [ "$ROM" = "$MAIN/orig/baserom_b_us.nds" ] && ROM=$MAIN/orig/baserom_hg_us.nds ;;
     soulsilver) BUILD=$REPO/build/port/win64-hgss; GAME_ARGS=(-Dhgss=true)
               [ "$ROM" = "$MAIN/orig/baserom_b_us.nds" ] && ROM=$MAIN/orig/baserom_ss_us.nds ;;
+    # Diamond / Pearl (-Ddp=true, off by default: their own build dir, as Linux's build/port/linux-dp)
+    diamond) BUILD=$REPO/build/port/win64-dp; GAME_ARGS=(-Ddp=true)
+              [ "$ROM" = "$MAIN/orig/baserom_b_us.nds" ] && ROM=$MAIN/orig/baserom_d_us.nds ;;
+    pearl) BUILD=$REPO/build/port/win64-dp; GAME_ARGS=(-Ddp=true)
+              [ "$ROM" = "$MAIN/orig/baserom_b_us.nds" ] && ROM=$MAIN/orig/baserom_p_us.nds ;;
     ''|black) ;;
-    *) echo "port_win64: --game: platinum, heartgold, soulsilver, or none for the Gen 5 build"; exit 2 ;;
+    *) echo "port_win64: --game: platinum, heartgold, soulsilver, diamond, pearl, or none for the Gen 5 build"; exit 2 ;;
 esac
 # every game in the exe, said out loud: a build dir keeps the options it was made with, and one made before the default flip
 # (-Dplatinum=false) packed an exe without Platinum (v0.2.1 / v0.2.2)
-GAME_ARGS+=(-Dplatinum=true -Dhgss=true)
+GAME_ARGS+=(-Dplatinum=true -Dhgss=true -Ddp=true)
 EXE=$BUILD/bwport.exe
 
 # the worker slice when there is one (bw-port's WSL); interop can't start Windows programs inside it
@@ -175,13 +180,32 @@ exit /b %RC%
 BAT
 }
 
+# dll_fits EXE DLL: every function EXE imports from libwinpthread-1.dll is one DLL exports. Another toolchain's DLL of that name may
+# lack some: Windows then stops the exe at its start (0xC0000139, entry point not found)
+dll_fits() {
+    local need have
+    [ -f "$2" ] || return 1
+    need=$(x86_64-w64-mingw32-objdump -p "$1" | awk '/DLL Name:/ {on = tolower($3) == "libwinpthread-1.dll"; next} on && /^\t[0-9a-f]+\t/ {print $NF}' | sort -u)
+    have=$(x86_64-w64-mingw32-objdump -p "$2" | awk '/\[Ordinal\/Name Pointer\] Table/ {on = 1; next} on && NF == 0 {on = 0} on {print $NF}' | sort -u)
+    [ -n "$have" ] && [ -z "$(comm -23 <(echo "$need") <(echo "$have") | grep .)" ]
+}
+
 # the exe, its DLLs, mesa\, licenses\ and bwport.bat into one folder (not its run\ folder, not the ROM)
 fill_folder() {
     local dst=$1
     mkdir -p "$dst"
     cp "$EXE" "$dst/"
-    if [ -f "$BUILD/dlls/libwinpthread-1.dll" ]; then cp "$BUILD"/dlls/*.dll "$dst/"   # the build machine's (build() above)
-    else cp "$MINGW/bin/SDL2.dll" "$MINGW/bin/enet.dll" "$PTHREAD" "$dst/"; fi
+    # the DLLs of the toolchain that linked the exe: in dlls/ beside it (build() above; a shipped exe brings its own), else beside it
+    local d pt=
+    cp "$MINGW/bin/SDL2.dll" "$MINGW/bin/enet.dll" "$dst/" 2> /dev/null || true
+    for d in "$(dirname "$EXE")/dlls" "$(dirname "$EXE")" "$BUILD/dlls" "$(dirname "$PTHREAD")"; do
+        dll_fits "$EXE" "$d/libwinpthread-1.dll" || continue
+        pt=$d/libwinpthread-1.dll
+        case $d in */dlls) cp "$d"/*.dll "$dst/";; *) cmp -s "$pt" "$dst/libwinpthread-1.dll" || cp "$pt" "$dst/";; esac
+        break
+    done
+    [ -n "$pt" ] || { echo "port_win64: no libwinpthread-1.dll that fits $EXE: take dlls/ from the build dir that linked it, beside the exe"; exit 1; }
+    for d in SDL2.dll enet.dll; do [ -f "$dst/$d" ] || { echo "port_win64: no $d"; exit 1; }; done
     # Mesa's GL sits in a subfolder: next to the exe it would be loaded instead of the system's GL (a real
     # graphics driver's); the exe loads it itself (port/src/gl_select.c) when the system's GL is missing or unusable.
     # Older folders had both DLLs beside the exe: they must go. The bundled Mesa runs on the graphics card through Zink
@@ -205,6 +229,15 @@ fill_folder() {
     mkdir -p "$dst/licenses"
     cp "$REPO"/licenses/* "$REPO/THIRD_PARTY.md" "$REPO/LICENSE" "$dst/licenses/"
     write_bat "$dst"
+}
+
+# stage [EXE]: a prebuilt exe (default the build dir's) and its DLLs into --out DIR, no build and no ROM: a scratch folder to run from
+# (an exe from another machine: its build dir's dlls/ beside it, see fill_folder)
+stage() {
+    [ -n "${args[0]:-}" ] && EXE=${args[0]}
+    [ -f "$EXE" ] || { echo "port_win64: stage: no exe $EXE"; exit 1; }
+    fill_folder "$OUT"
+    echo "$OUT: $(cd "$OUT" && ls | tr '\n' ' ')"
 }
 
 deploy() {
@@ -247,7 +280,7 @@ symbolize() {
 wslenv() {
     local v e=
     for v in SDL_AUDIODRIVER GALLIUM_DRIVER BWPORT_OVL_LOG BWPORT_OVL_POISON BWPORT_TRACE_EXIT BWPORT_NOPAUSE \
-        BWPORT_GL BWPORT_KEYS BWPORT_FPSLOG LP_NUM_THREADS BWPORT_VCORE_THREADS BWPORT_VCORE_PIPE BWPORT_VCORE_BANDS BWPORT_SWITCH_TEST BWPORT_SWITCH_START BWPORT_RENDERER BWPORT_RESOLUTION BWPORT_FRAMESKIP BWPORT_AUDIOLOG BWPORT_VCORE_POOL BWPORT_NOPRESENT BWPORT_BREAKDOWN BWPORT_PERFLOG BWPORT_GAME BWPORT_ASSET_LOG BWPORT_CFGSCRIPT BWPORT_HIDDEN BWPORT_SHOTS BWPORT_SKIPMENU BWPORT_LCTEST BWPORT_BENCH_CLOCK BWPORT_BENCH_SEED BWPORT_MUSICNORMAL SDL_VIDEODRIVER \n        BWPORT_PANELHZ BWPORT_SMOOTH BWPORT_FRAMERATE BWPORT_INTERPLEAD BWPORT_SLOTCHAIN BWPORT_EARLYPRESENT BWPORT_PACELOG BWPORT_DRAWABLES; do
+        BWPORT_GAME BWPORT_GL BWPORT_KEYS BWPORT_FPSLOG LP_NUM_THREADS BWPORT_VCORE_THREADS BWPORT_VCORE_PIPE BWPORT_VCORE_BANDS BWPORT_SWITCH_TEST BWPORT_SWITCH_START BWPORT_RENDERER BWPORT_RESOLUTION BWPORT_FRAMESKIP BWPORT_AUDIOLOG BWPORT_VCORE_POOL BWPORT_NOPRESENT BWPORT_BREAKDOWN BWPORT_PERFLOG BWPORT_GAME BWPORT_ASSET_LOG BWPORT_CFGSCRIPT BWPORT_HIDDEN BWPORT_SHOTS BWPORT_SKIPMENU BWPORT_LCTEST BWPORT_BENCH_CLOCK BWPORT_BENCH_SEED BWPORT_MUSICNORMAL SDL_VIDEODRIVER \n        BWPORT_PANELHZ BWPORT_SMOOTH BWPORT_FRAMERATE BWPORT_INTERPLEAD BWPORT_SLOTCHAIN BWPORT_EARLYPRESENT BWPORT_PACELOG BWPORT_DRAWABLES; do
         if [ -n "${!v+x}" ]; then e=$e:$v; fi
     done
     for v in BWPORT_ROM BWPORT_DIR BWPORT_FRAMELOG BWPORT_PRESENTLOG; do
@@ -300,28 +333,8 @@ run() {
 }
 
 gdb_run() {
-    local tools=$OUT/tools
-    mkdir -p "$tools" "$RUN"
-    # gdbserver for Windows (apt: gdb-mingw-w64-target) serves on a port only, and WSL's NAT network doesn't reach
-    # the Windows host's 127.0.0.1: gdb talks to it through port_win64_relay.exe's stdio
-    [ -f "$tools/gdbserver.exe" ] || cp /usr/share/win64/gdbserver.exe "$tools/"
-    if [ ! -f "$tools/port_win64_relay.exe" ] || [ "$REPO/tools/port_win64_relay.c" -nt "$tools/port_win64_relay.exe" ]; then
-        x86_64-w64-mingw32-gcc -O2 -o "$tools/port_win64_relay.exe" "$REPO/tools/port_win64_relay.c" -lws2_32
-    fi
-    kill_win gdbserver.exe
-    # Windows programs started from WSL need a Windows working directory (a Linux one: "Invalid argument")
-    cd "$RUN"
-    export BWPORT_HIDDEN=${BWPORT_HIDDEN:-1}
-    WSLENV=$(wslenv) "$tools/gdbserver.exe" --once "127.0.0.1:$GDB_PORT" "$(wslpath -m "$OUT/bwport.exe")" \
-        > "$RUN/gdbserver.log" 2>&1 < /dev/null &
-    echo "bwport: the game's output in $RUN/gdbserver.log" >&2
-    set +e
-    x86_64-w64-mingw32-gdb -q -ex 'set pagination off' -ex 'set confirm off' \
-        -ex "target remote | $tools/port_win64_relay.exe $GDB_PORT" "${args[@]}" "$EXE"
-    kill_win gdbserver.exe
-    kill_win bwport.exe
-    wait
-    return 0
+    echo "port_win64: gdb: refused: gdbserver.exe listens on every network address (127.0.0.1 or not) and outlives its timeout; use run's crash log (symbolized) or log lines" >&2
+    exit 2
 }
 
 # The release package: the deployed folder's files a player needs, checked by the release gate before it exists
@@ -352,6 +365,7 @@ case $cmd in
     build) build; echo "bwport: built $EXE (not deployed: 'deploy' fills $OUT)" ;;
     deploy) deploy ;;
     zip) release_zip ;;
+    stage) stage ;;
     run) run ;;
     symbolize) if [ ${#args[@]} -gt 0 ]; then symbolize < "${args[0]}"; else symbolize; fi ;;
     gdb) gdb_run ;;

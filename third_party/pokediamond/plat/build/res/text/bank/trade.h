@@ -1,0 +1,5 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_TRADE_H
+
+
+#endif // MSGENC_RES_TEXT_BANK_TRADE_H

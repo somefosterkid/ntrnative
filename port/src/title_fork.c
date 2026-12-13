@@ -26,6 +26,9 @@
 // for good in the child, whose first SIM_Audio_FrameTick then waited in SDL_LockAudio: the random hangs one frame after the
 // fork), which the live clock does not need (sound time is the game's frames: docs/acore.md "The live clock"). SDL's timer
 // thread is ended the same way (SDL_AddTimer in the child starts a new one).
+// Mesa's software GL has raster threads (LP_NUM_THREADS of them, made at its first context): the child lacks them and its first
+// picture waited for them in the buffer swap for good (the plain fork's hang one frame after it, in every game; a leg from the
+// server never did, its server has none). A process that will fork has none either: ForkClient.
 // The child writes its pid to $BWPORT_FORK_PIDFILE: tools/port_run.py's frame watch follows it.
 #include <nitro.h>
 #include <SDL2/SDL.h>
@@ -512,6 +515,9 @@ __attribute__((constructor(101))) static void ForkClient(int argc, char **argv) 
     u32 n;
 
     (void)argc;
+    if (getenv("BWPORT_FORK_AT") != NULL) {
+        setenv("LP_NUM_THREADS", "0", 1);
+    }
     if (getcwd(sStartDir, sizeof(sStartDir)) == NULL) {
         sStartDir[0] = '\0';
     }

@@ -628,6 +628,8 @@ static void WideMax(void) {
                                                                 // (32:9 on a map the wide ring covers: map_load.c)
     if (strncmp(c, "CPU", 3) == 0) a = 2.48f;                   // Platinum: 8.6
     else if (strncmp(c, "IPK", 3) == 0 || strncmp(c, "IPG", 3) == 0) a = 2.37f;   // HeartGold, SoulSilver: 9.0
+    else if (strncmp(c, "ADA", 3) == 0 || strncmp(c, "APA", 3) == 0) a = 2.47f;   // Diamond, Pearl: 8.64 (the usual field camera,
+                                                                                  // type 0 of 16: each the same numbers as Platinum's)
     SIM_SetWideMax(a);
     PortMapLoad_RingCapReset();
 }

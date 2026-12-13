@@ -182,13 +182,19 @@ class Queue(unittest.TestCase):
             self.assertEqual(sorted(won), list(range(200)))
 
 
+def stand_in():
+    """a process in place of port_run; SIGINT at its default (a background shell's commands inherit it ignored)"""
+    return subprocess.Popen(['sleep', '120'], start_new_session=True,
+                            preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
+
+
 class Watchdog(unittest.TestCase):
     def run_fake(self, frames, secs, **kw):
         a = argparse.Namespace(watchdog=secs, max_log=300)
         with tempfile.TemporaryDirectory() as d:
             log = os.path.join(d, 'log.txt')
             open(log, 'w').close()
-            p = subprocess.Popen(['sleep', '120'], start_new_session=True)
+            p = stand_in()
             real = bs._frame_reader
             bs._frame_reader = lambda pid: FakeExe(pid, frames)
             try:
@@ -220,7 +226,7 @@ class Watchdog(unittest.TestCase):
             log = os.path.join(d, 'log.txt')
             with open(log, 'wb') as f:
                 f.write(b'x' * (2 * 1048576))
-            p = subprocess.Popen(['sleep', '120'], start_new_session=True)
+            p = stand_in()
             real = bs._frame_reader
             bs._frame_reader = lambda pid: FakeExe(pid, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])
             try:

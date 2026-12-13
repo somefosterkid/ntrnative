@@ -19,5 +19,25 @@ class Xvfb(unittest.TestCase):
         self.assertEqual(len(set(ds)), 4, ds)
 
 
+class Stale(unittest.TestCase):
+    def test_dead_pid_lock_is_reusable(self):
+        sys.path.insert(0, HERE)
+        import port_run as P
+        n = 399
+        lock = f'/tmp/.X{n}-lock'
+        if os.path.exists(lock):
+            self.skipTest('display 399 in use')
+        p = subprocess.Popen(['true']); p.wait()
+        open(lock, 'w').write('%10d\n' % p.pid)
+        try:
+            self.assertTrue(P._stale_xlock(n))
+            self.assertFalse(os.path.exists(lock))
+            open(lock, 'w').write('%10d\n' % os.getpid())
+            self.assertFalse(P._stale_xlock(n))
+        finally:
+            if os.path.exists(lock):
+                os.unlink(lock)
+
+
 if __name__ == '__main__':
     unittest.main()

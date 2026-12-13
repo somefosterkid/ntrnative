@@ -1,0 +1,92 @@
+pokeplatinum-route6.patch (tools/pokeplat_gen.py applies it to build/pokeplatinum): the route pilot's Pl:N (a script's list menu) and Pk (the
+naming screen) on Platinum. field_menu.c's two menu tasks (MenuSysTaskCallback, ListMenuSysTaskCallback) call PortRoute4_FieldMenu
+(port/game/route_gen4.c) each frame they read keys (kind 1 the single-column menu, 2 the list) and at the answer (kind 0), as
+pokeheartgold-route.patch does for HeartGold; naming_screen.c's NamingScreen_Init and NamingScreen_Exit call PortRoute4_NameIn(1 / 0).
+No game behaviour changes; the DS build never sees the patch.
+Handover-ID: none (port-only)
+
+diff --git a/src/overlay005/field_menu.c b/src/overlay005/field_menu.c
+--- a/src/overlay005/field_menu.c
++++ b/src/overlay005/field_menu.c
+@@ -220,6 +220,8 @@
+     }
+ }
+ 
++void PortRoute4_FieldMenu(const FieldMenuManager *menuManager, int kind, int answer); // the port's route pilot (port/game/route_gen4.c)
++
+ static void MenuSysTaskCallback(SysTask *sysTask, void *param)
+ {
+     FieldMenuManager *menuManager = (FieldMenuManager *)param;
+@@ -233,6 +235,7 @@
+         return;
+     }
+ 
++    PortRoute4_FieldMenu(menuManager, 1, 0);
+     u32 selectedEntry = Menu_ProcessInput(menuManager->menu);
+ 
+     switch (selectedEntry) {
+@@ -241,11 +244,13 @@
+     case MENU_CANCEL:
+         if (menuManager->canExitWithB == TRUE) {
+             *menuManager->selectedOptionPtr = MENU_CANCEL;
++            PortRoute4_FieldMenu(menuManager, 0, -2);
+             FieldMenuManager_DeleteWithMenu(menuManager);
+         }
+         break;
+     default:
+         *menuManager->selectedOptionPtr = selectedEntry;
++        PortRoute4_FieldMenu(menuManager, 0, (int)selectedEntry);
+         FieldMenuManager_DeleteWithMenu(menuManager);
+         break;
+     }
+@@ -449,6 +454,7 @@
+         return;
+     }
+ 
++    PortRoute4_FieldMenu(menuManager, 2, 0);
+     u32 selectedOption = ListMenu_ProcessInput(menuManager->listMenu);
+     u16 cursorPos = menuManager->cursorPos;
+ 
+@@ -469,12 +475,14 @@
+         if (menuManager->canExitWithB == TRUE) {
+             Sound_PlayEffect(SE_CONFIRM_sseq_3);
+             *menuManager->selectedOptionPtr = MENU_CANCEL;
++            PortRoute4_FieldMenu(menuManager, 0, -2);
+             FieldMenuManager_DeleteWithListMenu(param);
+         }
+         break;
+     default:
+         Sound_PlayEffect(SE_CONFIRM_sseq_3);
+         *menuManager->selectedOptionPtr = selectedOption;
++        PortRoute4_FieldMenu(menuManager, 0, (int)selectedOption);
+         FieldMenuManager_DeleteWithListMenu(param);
+         break;
+     }
+diff --git a/src/applications/naming_screen.c b/src/applications/naming_screen.c
+--- a/src/applications/naming_screen.c
++++ b/src/applications/naming_screen.c
+@@ -1062,6 +1062,8 @@
+ 
+ static NamingScreen *sNamingScreenDummy;
+ 
++void PortRoute4_NameIn(int in); // the port's route pilot (port/game/route_gen4.c)
++
+ static BOOL NamingScreen_Init(ApplicationManager *appMan, int *state)
+ {
+     NamingScreen *namingScreen;
+@@ -1069,6 +1071,7 @@
+ 
+     switch (*state) {
+     case 0:
++        PortRoute4_NameIn(1);
+         SetVBlankCallback(NULL, NULL);
+         DisableHBlank();
+         GXLayers_DisableEngineALayers();
+@@ -1466,6 +1469,7 @@
+     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
+     GXLayers_SwapDisplay();
+ 
++    PortRoute4_NameIn(0);
+     return TRUE;
+ }
+ 

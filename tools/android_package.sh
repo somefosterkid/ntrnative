@@ -36,7 +36,7 @@ if [ "${1:-}" = --build ]; then
     NABI=$(echo $ABIS | wc -w); J=${BW_JOBS:-8}
     [ "${BWPORT_ANDROID_PARALLEL:-0}" = 1 ] && [ "$NABI" -gt 1 ] && J=$(( (J + NABI - 1) / NABI ))
     build_abi() {
-        local B=$(builddir $1) cc=() o=(-Dplatinum=true -Dhgss=true)
+        local B=$(builddir $1) cc=() o=(-Dplatinum=true -Dhgss=true -Ddp=${BWPORT_ANDROID_DP:-true})   # Diamond and Pearl: in (BWPORT_ANDROID_DP=false leaves them out)
         [ "${BWPORT_ANDROID_CCACHE:-0}" = 1 ] && command -v ccache > /dev/null && cc=(--native-file port/machine/${B#build/port/}-ccache.ini)
         if [ -f $B/build.ninja ]; then meson configure $B "${o[@]}" < /dev/null > /dev/null
         else meson setup $B port --native-file port/machine/${B#build/port/}.ini "${cc[@]}" "${o[@]}" < /dev/null > /dev/null; fi

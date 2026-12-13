@@ -16,7 +16,10 @@
 // stand (the move state the menu key needs, field_control.c FieldInput_Update).
 #include "port_save_first.h"
 
-#if !defined(HEARTGOLD)   // Platinum
+#if !defined(HEARTGOLD)   // Platinum; Diamond and Pearl under DIAMOND
+#if defined(DIAMOND)
+#include "route_gen4_dp.h"
+#endif
 #include "field/field_system.h"
 #include "constants/field/map_load.h"
 #include "constants/fieldmap.h"

@@ -1,0 +1,9 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_MENU_ENTRIES_H
+
+#define pl_msg_00000361_00015 15
+#define pl_msg_00000361_00016 16
+#define pl_msg_00000361_00197 197
+#define pl_msg_00000361_00230 230
+
+#endif // MSGENC_RES_TEXT_BANK_MENU_ENTRIES_H

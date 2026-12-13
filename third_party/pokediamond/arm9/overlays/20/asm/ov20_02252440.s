@@ -1,0 +1,40 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+    .section .rodata
+
+    .global ov20_022544C4
+ov20_022544C4: ; 0x022544C4
+	.byte 0x60, 0xAC, 0xDC, 0xF4, 0x10, 0xAF, 0x10, 0xCF
+
+	.global ov20_022544CC
+ov20_022544CC: ; 0x022544CC
+	.word PoketchEvent_InitApp, PoketchEvent_UpdateApp, PoketchEvent_OnAppChange, PoketchEvent_OnShutdown
+    
+    .global sPoketchAppOverlayMapping
+sPoketchAppOverlayMapping: ; 0x022544DC
+	.word  0, SDK_OVERLAY_OVERLAY_21_ID
+	.word 23, SDK_OVERLAY_OVERLAY_22_ID
+	.word  1, SDK_OVERLAY_OVERLAY_23_ID
+	.word  2, SDK_OVERLAY_OVERLAY_24_ID
+	.word 11, SDK_OVERLAY_OVERLAY_25_ID
+	.word 17, SDK_OVERLAY_OVERLAY_26_ID
+	.word  4, SDK_OVERLAY_OVERLAY_27_ID
+	.word  5, SDK_OVERLAY_OVERLAY_28_ID
+	.word  6, SDK_OVERLAY_OVERLAY_29_ID
+	.word 10, SDK_OVERLAY_OVERLAY_30_ID
+	.word  3, SDK_OVERLAY_OVERLAY_31_ID
+	.word  8, SDK_OVERLAY_OVERLAY_35_ID
+	.word 18, SDK_OVERLAY_OVERLAY_36_ID
+	.word 14, SDK_OVERLAY_OVERLAY_37_ID
+	.word 15, SDK_OVERLAY_OVERLAY_38_ID
+	.word 22, SDK_OVERLAY_OVERLAY_39_ID
+	.word 24, SDK_OVERLAY_OVERLAY_40_ID
+	.word 20, SDK_OVERLAY_OVERLAY_41_ID
+	.word 12, SDK_OVERLAY_OVERLAY_42_ID
+	.word  7, SDK_OVERLAY_OVERLAY_43_ID
+	.word 21, SDK_OVERLAY_OVERLAY_44_ID
+	.word 16, SDK_OVERLAY_OVERLAY_45_ID
+	.word 13, SDK_OVERLAY_OVERLAY_47_ID
+	.word 19, SDK_OVERLAY_OVERLAY_48_ID
+	.word  9, SDK_OVERLAY_OVERLAY_49_ID
+

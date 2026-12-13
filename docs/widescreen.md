@@ -166,6 +166,7 @@ nearest edge, 16 tiles at the flip). Aspect limit = 4/3 x 16 / (half-width at 4:
 | --- | --- | --- | --- | --- |
 | Black, White, Black 2, White 2 | 2x2 blocks + the wide ring's 3x3: 32 tiles | 10.0 tiles | 32:9 (2.13 = 19.2:9 without the ring) | the ring's maps; 2.13 on RD, 1xN, 2xN |
 | Platinum | 2x2 maps, 16 at a quadrant line | 8.6 | 2.48 (22.3:9) | up to 21:9 |
+| Diamond, Pearl | 2x2 maps, 16 at a quadrant line | 8.64 | 2.47 (22.2:9) | up to 21:9 with the usual field camera; 4 of its 16 field cameras are wider (types 5, 8, 9, 13: limits 2.18, 2.09, 1.83, 2.24), as in Platinum |
 | HeartGold, SoulSilver | 2x2 maps, 16 at a quadrant line | 9.0 | 2.37 (21.3:9) | up to 21:9 |
 
 Gen 5 has it (below, "Gen 5's wide ring": a draw-only 3x3, about 1 MB of host memory). Gen 4 past its limit needs a new

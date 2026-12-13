@@ -19,7 +19,9 @@ option('hgss_cov', type: 'boolean', value: false,
        description: 'HG/SS function coverage for the crash sweep (tools/hg_sweep.py): the module compiled with -fsanitize-coverage=func,inline-bool-flag,pc-table, port/game/hg_cov.c writes BWPORT_HG_COV')
 option('hgss', type: 'boolean', value: true,
        description: 'build Pokemon HeartGold\'s and SoulSilver\'s hg.o (docs/hgss.md; pret\'s C and data) into the exe (-Dhgss=false leaves it out). The ROMs (orig/baserom_hg_us.nds, baserom_ss_us.nds), when they are there, give its overlay addresses and fill its data')
-option('games', type: 'array', choices: ['black', 'white', 'b2w2', 'platinum', 'hgss'], value: ['black', 'white', 'b2w2', 'platinum', 'hgss'],
+option('dp', type: 'boolean', value: true,
+       description: 'Pokemon Diamond and Pearl (one module, dp.o, two games: ADAE and APAE; the decomp in third_party/pokediamond; docs/dp.md): on by default, macOS and iOS too (-Ddp=false leaves it out). In: the launcher\'s two rows (port/src/launcher_core.c), the games table (games.c, port/game/game_table.c) and the ROM fill. Without orig/baserom_d_us.nds and baserom_p_us.nds the exe is built the same and the two games start only when their ROMs are there')
+option('games', type: 'array', choices: ['black', 'white', 'b2w2', 'platinum', 'hgss', 'dp'], value: ['black', 'white', 'b2w2', 'platinum', 'hgss', 'dp'],
        description: 'which games the exe holds (default: all). -Dgames=black builds Black alone: about a third of the compile steps and no HG/SS or Platinum generator at configure; it ANDs with the per-game options below (platinum, hgss, b2w2, white). Black is always built; the tools name it too (tools/port_run.py BWPORT_GAMES=black: build/port/linux-black)')
 option('pch', type: 'feature', value: 'auto',
        description: 'a precompiled prefix header per game target (clang .pch from the target\'s own flags, port/pch/): auto = on for clang on Linux; -Dpch=disabled compiles the prefix in every file as before')

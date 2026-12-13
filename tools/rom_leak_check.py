@@ -60,8 +60,11 @@ def _default_roms():
     Platinum (port/include_plat, port/subprojects/pokeplatinum-*.patch), HeartGold and SoulSilver (third_party/pokeheartgold)
     from orig/ (no extract: the raw ROM, its modules BLZ-decompressed and its LZ cache are searched)."""
     roots = [REPO, _main_checkout()]
+    romdir = os.environ.get("ROMLEAK_ROMDIR")   # a directory of extra baserom_*.nds (a scratch run)
 
     def find(*rel):
+        if romdir and rel[0] == "orig" and os.path.exists(os.path.join(romdir, *rel[1:])):
+            return os.path.join(romdir, *rel[1:])
         for r in roots:
             if os.path.exists(os.path.join(r, *rel)):
                 return os.path.join(r, *rel)
@@ -71,7 +74,7 @@ def _default_roms():
     if sys.platform == "darwin":   # the Mac: no dsd extract (dsd is a Linux program): modules and LZ cache from each ROM
         for name, f in (("black", "baserom_b_us.nds"), ("white", "baserom_w_us.nds"), ("black2", "baserom_b2_us.nds"),
                         ("white2", "baserom_w2_us.nds"), ("platinum", "baserom_plat_us.nds"), ("heartgold", "baserom_hg_us.nds"),
-                        ("soulsilver", "baserom_ss_us.nds")):
+                        ("soulsilver", "baserom_ss_us.nds"), ("diamond", "baserom_d_us.nds"), ("pearl", "baserom_p_us.nds")):
             if find("orig", f):
                 out.append((name, find("orig", f), None))
         return out
@@ -87,13 +90,23 @@ def _default_roms():
         out.append(("white", w, wx))
     for name, f in (("black2", "baserom_b2_us.nds"), ("white2", "baserom_w2_us.nds"),
                     ("platinum", "baserom_plat_us.nds"), ("heartgold", "baserom_hg_us.nds"),
-                    ("soulsilver", "baserom_ss_us.nds")):
+                    ("soulsilver", "baserom_ss_us.nds"), ("diamond", "baserom_d_us.nds"), ("pearl", "baserom_p_us.nds")):
         if find("orig", f):
             out.append((name, find("orig", f), None))
     return out
 
 
 DEFAULT_ROMS = _default_roms()
+OPTIONAL_GAMES = ("diamond", "pearl")   # games a machine may lack: the check then says so, and a package that plays one refuses
+
+
+def note_optional(roms):
+    """One line when a game of OPTIONAL_GAMES has no ROM here: its data is not looked for (the other games' checks still run)."""
+    have = {r[0] for r in roms}
+    lack = [g for g in OPTIONAL_GAMES if g not in have]
+    if lack and have:
+        print(f"rom_leak_check: D/P not checked: no ROM for {' '.join(lack)} here (orig/baserom_d_us.nds, baserom_p_us.nds); "
+              "the other games are checked", file=sys.stderr)
 # tracked non-text files that are ours (not game assets); anything else binary is a finding
 STATIC_BINARY_OK = {"tools/ios/AppIcon.png"}
 STATIC_MAX_NUMS = 400  # a text file with this many integer literals in a row, only punctuation between = a data table
@@ -815,14 +828,15 @@ def allowed_inside(d, lens, public):
 # the launcher's table (port/src/launcher_core.c sGames): a row's game code and the sha1 of its ROM, which a build holds only
 # for the games it plays (White's, Black 2's, ... rows have no sha1 without their C)
 GAME_ROM = {"IRBO": "black", "IRAO": "white", "IREO": "black2", "IRDO": "white2", "CPUE": "platinum", "IPKE": "heartgold",
-            "IPGE": "soulsilver"}
+            "IPGE": "soulsilver", "ADAE": "diamond", "APAE": "pearl"}
+OPTIONAL_CODES = ("ADAE", "APAE")   # rows the launcher table may not have yet: found by their sha1 when it has them
 
 
 def built_games(paths):
     """The ROM names (DEFAULT_ROMS') of the games the packages play: the launcher table's ROM sha1s found in their files."""
     text = open(os.path.join(REPO, "port/src/launcher_core.c"), encoding="utf-8").read()
     sha = {code: s for code, s in re.findall(r'\{"(\w{4})", "[^"]*", "[^"]*", "[^"]*", \{"([0-9a-f]{40})"', text)}
-    missing = sorted(set(GAME_ROM) - set(sha))
+    missing = sorted(set(GAME_ROM) - set(OPTIONAL_CODES) - set(sha))
     if missing:
         sys.exit(f"rom_leak_check: port/src/launcher_core.c's table has no ROM sha1 for {' '.join(missing)}")
     found = set()
@@ -1087,6 +1101,7 @@ def main():
             print(f"rom_leak_check: --package: the package plays {' '.join(lack)}, whose ROM (and extract) is not here "
                   "(DEFAULT_ROMS): it can't be checked for that game's bytes", file=sys.stderr)
             return 2
+        note_optional(roms)
         build_cache(roms, a.cache)
         build_index(roms, a.cache)
         return package_check(a.package, a.detail)
@@ -1101,6 +1116,8 @@ def main():
     jobs = int(os.environ.get("BW_JOBS", "8"))
     roms = [r for r in DEFAULT_ROMS if os.path.exists(r[1]) and (r[2] is None or os.path.isdir(r[2]))]
     meta = {}
+    if not a.static:
+        note_optional(roms)
     if a.static or not roms:
         if not a.static:
             print("rom_leak_check: no ROM here, only the static check ran", file=sys.stderr)

@@ -1,0 +1,7 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+	.section .rodata
+
+	.global ov05_021F8B44
+ov05_021F8B44: ; 0x021F8B44
+	.byte 0x03, 0x19, 0x0D, 0x06, 0x04, 0x0D, 0x15, 0x03

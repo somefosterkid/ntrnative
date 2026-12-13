@@ -138,12 +138,86 @@ def rom_table(f):
     return [struct.unpack_from("<4I", t, e) for e in range(0, ovt_size, 32)], main_end
 
 
-def plat_overlays(rom_path=PLAT_ROM, root=PLAT_ROOT, spec="platinum.us/main.lsf.in", libs=PLAT_LIBS):
+# Diamond/Pearl (docs/dp.md): the fork's arm9/arm9.lsf names its objects without paths ("Object bag.o"), so each one is
+# looked up by name among the C the tree has: pret's arm9/src, an overlay's own C, or a plat/split piece (a piece of a
+# Platinum or HeartGold file the fork split to match). An assembly object has no row. The SDK, NitroSystem and MSL
+# (arm9/lib) are libntr's, not compiled. One spec serves both ROMs: each is checked against it.
+DP_ROOT = ROOT / "build/pokediamond"
+DP_ROMS = {"d": ROOT / "orig/baserom_d_us.nds", "p": ROOT / "orig/baserom_p_us.nds"}
+DP_CLASSES = ("arm9/lib", "arm9/src", "arm9/overlays", "plat/split", "plat/src")
+
+
+def dp_index(root):
+    """{object stem: [relative C/asm path]} of the arm9 tree and the plat pieces (arm7 has the same names: left out)."""
+    idx = {}
+    for top in ("arm9", "plat"):
+        for p in sorted((Path(root) / top).rglob("*")):
+            if p.suffix in (".c", ".s", ".cpp") and p.is_file():
+                rel = p.relative_to(root).as_posix()
+                idx.setdefault(p.stem, []).append(rel)
+                if rel.startswith("plat/src/"):   # an object named by its path: plat_underground_player_status.o
+                    idx.setdefault("plat_" + rel[9:-len(p.suffix)].replace("/", "_"), []).append(rel)
+    return idx
+
+
+def dp_class(path):
+    """Where a resolved path lives: one of DP_CLASSES (or 'asm' for a .s)."""
+    if not path.endswith((".c", ".cpp")):
+        return "asm"
+    for c in DP_CLASSES:
+        if path.startswith(c + "/"):
+            return c
+    return "other"
+
+
+def dp_lsf(text, root, idx=None, stats=None):
+    """lsf()'s rows for arm9.lsf: [[kind, name, after, [C file]]]. stats (a Counter) gets the class of each object
+    ('arm9/src', 'arm9/overlays', 'plat/split', 'arm9/lib', 'asm') and 'missing: NAME'/'ambiguous: NAME' for an object
+    with no source or several C files (the first is taken: a .c wins over a .s of the same name)."""
+    idx = idx if idx is not None else dp_index(root)
+    out = []
+    for line in text.splitlines():
+        w = line.split()
+        if len(w) < 2:
+            continue
+        if w[0] in ("Static", "Autoload", "Overlay"):
+            out.append([w[0], w[1], None, []])
+        elif w[0] == "After":
+            out[-1][2] = w[1]
+        elif w[0] == "Object" and w[1].endswith(".o"):
+            if out[-1][0] == "Autoload":   # (SDK: libntr's)
+                continue
+            c = idx.get(w[1][:-2], [])
+            cs = [p for p in c if p.endswith((".c", ".cpp"))]
+            if not c:
+                if stats is not None:
+                    stats["missing: " + w[1]] += 1
+                continue
+            if len(cs) > 1 and stats is not None:
+                stats["ambiguous: " + w[1]] += 1
+            p = (cs or c)[0]
+            k = dp_class(p)
+            if stats is not None:
+                stats[k] += 1
+            if k in ("arm9/src", "arm9/overlays", "plat/split", "plat/src") and p not in out[-1][3]:
+                out[-1][3].append(p)
+    return out
+
+
+def dp_overlays(version, rom_path=None, root=DP_ROOT, stats=None, no_rom=False):
+    """plat_overlays() for D/P: rows of one game (version 'd' or 'p', its ROM) from the shared arm9.lsf. no_rom: the DS layout is zeros
+    (a build with no ROM in orig/, as HeartGold's: port/src/ovl.c reads the layout from the player's ROM at start)."""
+    secs = dp_lsf((Path(root) / "arm9/arm9.lsf").read_text(), root, stats=stats)
+    return plat_overlays(None if no_rom else (rom_path or DP_ROMS[version]), root, secs=secs, main_name="arm9")
+
+
+def plat_overlays(rom_path=PLAT_ROM, root=PLAT_ROOT, spec="platinum.us/main.lsf.in", libs=PLAT_LIBS, secs=None,
+                  main_name="main"):
     """overlays()' rows for Platinum (HGSS: its spec and libraries), and main's C files: the files by pret's spec, the
     layout by the ROM's overlay table, each checked against the other: as many overlays, ids 0..n-1, each where its spec's
     After puts it (the end of the overlay it follows, image and bss; main's static bss end). With no ROM (rom_path None:
     HGSS before its ROM is in orig/) the DS layout is zeros: the build links, and a run needs the ROM anyway."""
-    secs = lsf((Path(root) / spec).read_text(), root, libs)
+    secs = secs or lsf((Path(root) / spec).read_text(), root, libs)
     ovs = [s for s in secs if s[0] == "Overlay"]
     if rom_path is None:
         return [(i, 0, 0, 0, s[3]) for i, s in enumerate(ovs)], [f for s in secs if s[0] == "Static" for f in s[3]]
@@ -153,7 +227,7 @@ def plat_overlays(rom_path=PLAT_ROM, root=PLAT_ROOT, spec="platinum.us/main.lsf.
         sys.exit(f"port_overlays.py: main.lsf.in has {len(ovs)} overlays, the ROM's table {len(table)} (ids "
                  f"{[t[0] for t in table][:8]}...)")
     ends = {s[1]: t[1] + t[2] + t[3] for s, t in zip(ovs, table)}
-    ends["main"] = main_end
+    ends[main_name] = main_end
     bad = [f"ov{t[0]:03d} {s[1]} at {t[1]:#x}, after {s[2]} ({ends[s[2]]:#x})"
            for s, t in zip(ovs, table) if s[2] in ends and t[1] != ends[s[2]]]   # (After ITCM: dummy4, empty)
     if bad:
@@ -176,7 +250,7 @@ def pattern(c_file):
 # the overlay files' in .<tag>ovldata and .<tag>ovlbss (inside .ovldata and .ovlbss, after Black's range: the DS table covers only
 # Black's, theirs is built at start-up from the game's own markers), the rest in .<tag>machdata and .<tag>machbss (the machine's
 # range). (NOBITS for the bss ones, from the pragma.)
-GAME_TAGS = ["b2", "w2", "pl", "hg"]   # (pl: Platinum, hg: HeartGold; once they link)
+GAME_TAGS = ["b2", "w2", "pl", "hg", "dp"]   # (pl: Platinum, hg: HeartGold, dp: Diamond)
 OVL_GAME_SECTIONS = {"data": [(f".{t}ovldata",) for t in GAME_TAGS], "bss": [(f".{t}ovlbss",) for t in GAME_TAGS]}
 MACH_GAME_SECTIONS = {"data": [f".{t}machdata" for t in GAME_TAGS], "bss": [f".{t}machbss" for t in GAME_TAGS]}
 
@@ -358,6 +432,23 @@ def macho_files(ovs, outdir, gnu_tag=None):
     put("ovltab.c", "\n".join(w))
 
 
+def dp_check(root):
+    """Both ROMs against arm9.lsf (each must exist); the number of ROMs that disagree."""
+    bad = 0
+    for g, rom in DP_ROMS.items():
+        if not rom.exists():
+            print(f"{rom.name}: missing")
+            bad += 1
+            continue
+        try:
+            ovs, _ = dp_overlays(g, root=root)
+            print(f"{g}: {len(ovs)} overlays agree with {rom.name}")
+        except SystemExit as e:
+            print(f"{g}: {e}")
+            bad += 1
+    return bad
+
+
 def check(ovs):
     """The DS layout from the config against the ROM's own overlay table (extract/, git-ignored)."""
     if not ROM_TABLE.exists():
@@ -472,24 +563,37 @@ def main():
     ap.add_argument("--plat", nargs="?", const=PLAT_ROM, metavar="ROM", help="Platinum's overlays (main.lsf.in, the ROM's table)")
     ap.add_argument("--hgss", nargs="?", const=HG_ROM, metavar="ROM", help="HeartGold's overlays (its main.lsf.in, the ROM's"
                     " table; no ROM file: a DS layout of zeros)")
-    ap.add_argument("--sources", action="store_true", help="with --plat/--hgss: main's C files, then the overlays', absolute")
+    ap.add_argument("--dp", nargs="?", const="d", metavar="GAME", help="Diamond's (d, default) or Pearl's (p) overlays: the"
+                    " fork's arm9.lsf, the game's ROM table (--check: both ROMs against the one spec)")
+    ap.add_argument("--sources", action="store_true", help="with --plat/--hgss/--dp: main's C files, then the overlays', absolute")
     a = ap.parse_args()
-    if a.plat or a.hgss:
+    if a.dp:
+        a.root = a.root or DP_ROOT
+        if a.check and a.dp == "all":
+            sys.exit(1 if dp_check(a.root) else 0)
+        stats = Counter()
+        ovs, main_files = dp_overlays(a.dp, root=a.root, stats=stats)
+        if a.list:
+            print("objects: " + ", ".join(f"{k} {v}" for k, v in sorted(stats.items()) if ":" not in k))
+            print("unresolved: " + ", ".join(sorted(k for k in stats if ":" in k)))
+    if a.dp:
+        pass
+    elif a.plat or a.hgss:
         a.root = a.root or (PLAT_ROOT if a.plat else HG_ROOT)
         if a.plat:   # (no ROM: zeros, which port/src/ovl.c fills from the player's ROM at start)
             ovs, main_files = plat_overlays(a.plat if Path(a.plat).exists() else None, a.root)
         else:
             rom = a.hgss if Path(a.hgss).exists() else None
             ovs, main_files = plat_overlays(rom, a.root, "main.lsf.in", HG_LIBS)
-        if a.sources:
-            print("\n".join(str(Path(a.root) / f) for f in main_files + [f for *_, files in ovs for f in files]))
-            return
-        if a.check:
-            print(f"{len(ovs)} overlays: main.lsf.in and the ROM's table agree")
-            return
     else:
         a.root = a.root or ROOT
         ovs = overlays(a.version, a.root)
+    if (a.plat or a.hgss or a.dp) and a.sources:
+        print("\n".join(str(Path(a.root) / f) for f in main_files + [f for *_, files in ovs for f in files]))
+        return
+    if (a.plat or a.hgss or a.dp) and a.check:
+        print(f"{len(ovs)} overlays: the spec and the ROM's table agree")
+        return
     if a.macho_layout:
         srcs = [l for s in a.macho_layout for l in (Path(s[1:]).read_text().splitlines() if s.startswith("@") else [s]) if l]
         print("\n".join(macho_layout(ovs, srcs, a.root)))

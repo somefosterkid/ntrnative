@@ -1,0 +1,8 @@
+# game: diamond
+# from: dp-room1
+# reaches: the Jubilife mart's vendor script without walking there (BWPORT_DP_WARP map 4, BWPORT_DP_SCRIPT=1): greeting, BUY, the first item, back out (the script id is Platinum's: check the first run)
+# end: f3500
+# unmeasured: the frame numbers are Platinum's (this game has not booted in the port yet); the first boot run re-measures them and this line goes
+env BWPORT_DP_WARP=4:3:11 BWPORT_DP_SCRIPT=1:1700
+keys start*f10@f1000 start*f10@f1300 a*f10@f1600
+keys a*f4@f1900 a*f4@f1945 a*f4@f1990 a*f4@f2035 a*f4@f2080 a*f4@f2125 a*f4@f2170 a*f4@f2215 a*f4@f2260 a*f4@f2305 a*f4@f2350 a*f4@f2395 a*f4@f2440 a*f4@f2485 a*f4@f2530 a*f4@f2575 a*f4@f2620 a*f4@f2665 a*f4@f2710 a*f4@f2755 a*f4@f2800 b*f4@f2900 b*f4@f2960 b*f4@f3020 b*f4@f3080 b*f4@f3140 b*f4@f3200 b*f4@f3260 b*f4@f3320 b*f4@f3380

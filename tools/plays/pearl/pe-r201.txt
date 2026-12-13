@@ -1,0 +1,6 @@
+# game: pearl
+# from: pe-r201
+# reaches: Route 201 north, a held walk (Smooth motion sweep, as pt-r201)
+# end: f9100
+keys start*f10@f6700 a*f6@f7000 a*f6@f7120
+keys up*f500@f8500

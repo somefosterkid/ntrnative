@@ -1,0 +1,69 @@
+#include "applications/pokemon_summary_screen/subscreen.h"
+
+#include <nitro.h>
+#include <string.h>
+
+#include "applications/pokemon_summary_screen/main.h"
+#include "applications/pokemon_summary_screen/sprites.h"
+
+#include "bg_window.h"
+#include "sound_playback.h"
+#include "system.h"
+#include "touch_screen.h"
+
+#define MAX_BUTTON_ANIM_FRAMES 3
+#define BUTTON_TILE_COUNT      5
+
+typedef struct SummarySubscreenButton {
+    u8 page;
+    u8 paletteNum;
+    u8 x;
+    u8 y;
+} SummarySubscreenButton;
+
+int CheckSubscreenRectanglePress(PokemonSummaryScreen *summaryScreen);
+
+extern const SummarySubscreenButton sSubscreenButtons_Normal[9];
+
+extern const SummarySubscreenButton sSubscreenButtons_NoContestInfo[6];
+
+extern const SummarySubscreenButton sSubscreenButtons_UnusedMovesOnly[3];
+
+extern const SummarySubscreenButton *sSubscreenButtonTypes[];
+
+extern const TouchScreenRect sSubscreenRectangles_Normal[9];
+
+extern const TouchScreenRect sSubscreenRectangles_NoContestInfo[6];
+
+extern const TouchScreenRect sSubscreenRectangles_UnusedMovesOnly[3];
+
+extern const TouchScreenRect *sSubscreenRectangles[];
+
+void PokemonSummaryScreen_SetSubscreenType(PokemonSummaryScreen *summaryScreen);
+
+void UpdateSubscreenButtonTilemap(PokemonSummaryScreen *summaryScreen, const SummarySubscreenButton *button, u8 animID)
+{
+    u16 *bgSub0Tilemap = (u16 *)Bg_GetTilemapBuffer(summaryScreen->bgConfig, BG_LAYER_SUB_0);
+    u16 baseTile = (button->page & 1) * 15 + (button->page / 2) * (30 * 5) + animID * 5 + 30;
+    u8 y, x;
+
+    for (y = 0; y < BUTTON_TILE_COUNT; y++) {
+        for (x = 0; x < BUTTON_TILE_COUNT; x++) {
+            bgSub0Tilemap[(y + button->y) * 32 + x + button->x] = baseTile + y * 30 + x + (button->paletteNum << 12);
+        }
+    }
+}
+
+void PokemonSummaryScreen_UpdateSubscreenButtonGfx(PokemonSummaryScreen *summaryScreen);
+
+u8 PokemonSummaryScreen_CheckSubscreenButtonPress(PokemonSummaryScreen *summaryScreen);
+
+int CheckSubscreenRectanglePress(PokemonSummaryScreen *summaryScreen);
+
+int CheckSubscreenRectangleHeld(PokemonSummaryScreen *summaryScreen);
+
+u8 PokemonSummaryScreen_DrawSubscreenButtonAnim(PokemonSummaryScreen *summaryScreen);
+
+void PokemonSummaryScreen_CalcSubscreenButtonTapAnimPos(PokemonSummaryScreen *summaryScreen, s16 *outX, s16 *outY);
+
+u8 PokemonSummaryScreen_GetSubscreenButtonPage(PokemonSummaryScreen *summaryScreen, u8 button);

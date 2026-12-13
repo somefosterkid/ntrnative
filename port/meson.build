@@ -97,11 +97,15 @@ asset_tsvs = [repo / 'config/b_us/assets.tsv', repo / 'config/w_us/assets.tsv', 
               repo / 'config/w2_us/assets.tsv']
 # (HeartGold's and SoulSilver's: tools/hg_assets.py's, in the vendored tree; rows only, no placeholders step)
 asset_row_tsvs = asset_tsvs + [repo / 'third_party/pokeheartgold/port/assets_hg.tsv', repo / 'third_party/pokeheartgold/port/assets_ss.tsv']
+if get_option('dp')   # (Diamond's and Pearl's, tools/dp_assets.py's: only in a build with them)
+  asset_row_tsvs += [repo / 'third_party/pokediamond/port/assets_d.tsv', repo / 'third_party/pokediamond/port/assets_p.tsv',
+                     repo / 'port/subprojects/pokediamond-zzport.patch']
+endif
 # each version's rows for asset_load.c (names, DS ranges, layouts: no ROM bytes; every platform links the loader)
 asset_rows_c = custom_target('asset_rows',
   output: 'asset_rows.c',
   depend_files: [asset_tool, repo / 'port/asset_rows_fnv.tsv'] + asset_row_tsvs,
-  command: [python, asset_tool, 'rows', '@OUTPUT@'])
+  command: [python, asset_tool, 'rows', '@OUTPUT@'] + (get_option('dp') ? ['dp'] : []))
 # the placeholders (the rows' shapes, every number 1) in asset_ph/asset and asset_ph/w_us/asset
 asset_deps += declare_dependency(sources: custom_target('asset_placeholders',
   output: 'asset_placeholders.stamp',
@@ -139,6 +143,9 @@ build_plat = get_option('platinum') and 'platinum' in games_wanted
 # HeartGold's and SoulSilver's (below Platinum's): on by default, win64 too (port/subprojects/pokeheartgold-zwin64.patch),
 # macOS and iOS too (ld64: port_relink.py --macho, pokehg_asm.py's Mach-O names)
 build_hg = get_option('hgss') and 'hgss' in games_wanted
+# Diamond's and Pearl's (one module, dp.o; `dp`, docs/dp.md): on by default, macOS and iOS too (ld64: port_relink.py --macho's
+# aliases, pokedp_cc.py's Mach-O names). The launcher's rows and the games table are in with it
+build_dp = get_option('dp') and 'dp' in games_wanted
 
 # A precompiled prefix per target (docs/port-build.md "Precompiled prefix"): the forced prefix header (port_prefix.h) is ~75k lines of
 # libntr, SDL2 and the host's libc, parsed again by each of the 17k compiles (1.3 s of a 1.3-1.9 s compile, measured). meson's c_pch
@@ -194,6 +201,9 @@ if build_plat
 endif
 if build_hg
   game_args += '-DBWPORT_HG'   # port/src: HeartGold's table (games.c)
+endif
+if build_dp
+  game_args += '-DBWPORT_DP'   # port/src: Diamond's and Pearl's launcher rows (launcher_core.c) and tables (games.c: dp_bwgame, pe_bwgame)
 endif
 game_args += '-DBWPORT_OVL_SCRIPT'   # port/src/ovl.c: the overlays' data is gathered (a linker script, tools/port_overlays.py; on macOS BWPORT_OVL_MACHO)
 machine_args = is_mac ? ['-fno-common', '-include', meson.current_source_dir() / 'machine/macos_machine_section.h'] : []
@@ -479,7 +489,7 @@ if b2w2_games.length() > 0
     endif
   endforeach
 endif
-if b2w2_games.length() > 0 or build_plat or build_hg   # (Platinum's and HeartGold's modules below too)
+if b2w2_games.length() > 0 or build_plat or build_hg or build_dp   # (the Gen 4 modules below too)
   # Platinum's and HeartGold's writable data in sections of their own: ld64's by pragma (with their read-only data's group,
   # machine/macos_rom_section.h), the others' by the linker script
   gen4_mach = meson.current_source_dir() / (is_mac ? 'machine/macos_machine_section.h' : 'machine/gnu_machine_section.h')
@@ -511,7 +521,9 @@ if b2w2_games.length() > 0 or build_plat or build_hg   # (Platinum's and HeartGo
     endif
     relink += ['--objcopy', b2_objcopy.full_path()]
   endif
-  configure_file(input: 'machine/lines.in', output: 'ovl_src_b2w2.txt', configuration: {'LINES': '\n'.join(b2_sources)})   # (@FILE: above)
+  if b2w2_games.length() > 0
+    configure_file(input: 'machine/lines.in', output: 'ovl_src_b2w2.txt', configuration: {'LINES': '\n'.join(b2_sources)})   # (@FILE: above)
+  endif
   foreach g : b2w2_games
     tag = g[0]
     gen_dir = meson.current_build_dir() / 'ovlgen_' + tag
@@ -705,6 +717,109 @@ endif
 # pret keeps in assembly (4,395 .s files) is hg_data.o (tools/pokehg_asm.py). The files that do not compile on the pin
 # (port/hgss_exclude.txt) are left out: their functions are the link's undefined symbols (the exe's stub step). Behind the option
 # `hgss` (on by default: Linux, Windows and Android; not Apple)
+# Diamond and Pearl (the decomp's C: one relocatable object, dp.o, whose only globals are dp_bwgame and pe_bwgame, port/game/game_table.c
+# under DIAMOND; the ROMs orig/baserom_d_us.nds and baserom_p_us.nds give their overlay addresses and fill their data):
+# built like HeartGold's below; behind the option `dp` (on by default)
+dp_objs = []
+dp_rom = b2_rom_dir / 'baserom_d_us.nds'
+pe_rom = b2_rom_dir / 'baserom_p_us.nds'
+if build_dp
+  if not (fs.exists(dp_rom) and fs.exists(pe_rom))
+    message('Diamond and Pearl: orig/baserom_d_us.nds and baserom_p_us.nds are not both there: the exe is built, the two games start only with their ROMs')
+  endif
+  # its static libraries come from the decomp's own flag sets (tools/pokedp_cc.py --meson: 7,400 units, 20 flag sets; every unit of
+  # a set has one command line, a piece's names header is in its wrapper gen/u/): main's units one library per set, an overlay's one
+  # per set too, the overlays in order, each starting with its marker (ovlmarkNNN.c): the relink takes the archives in order, so an
+  # overlay's data is one run. The 41 entry points of its online play and the functions the decomp has only in assembly are
+  # port/game/dp_online.c and port/game/dp_store. port/dp_exclude.txt: units that do not compile (their functions are undefined)
+  run_command(python, repo / 'tools/pokedp_gen.py', check: true)
+  dp_gen = meson.current_build_dir() / 'ovlgen_dp'
+  # `meson test dp_args`: no unit reads a value its callee cuts or does not give (tools/pokedp_args.py; the judged rows with their
+  # reasons: tools/pokedp_args_allow.txt). A scan of all 7,400 units (minutes), so a test and not part of every build
+  test('dp_args', python, args: [repo / 'tools/pokedp_args.py', '--check', '--work', repo / 'build/pokediamond',
+                                 '--allow', repo / 'tools/pokedp_args_allow.txt'],
+       timeout: 3600, is_parallel: false, suite: 'dp')
+  # `meson test dp_calls`: every function calls what the ROM's function calls there, in the overlay that is loaded (tools/pokedp_calls.py,
+  # the ROM's names in port/dp_symbols.tsv; the judged rows: tools/pokedp_calls_allow.txt). The same scan's cost
+  if fs.exists(dp_rom)
+    test('dp_calls', python, args: [repo / 'tools/pokedp_calls.py', '--check', '--work', repo / 'build/pokediamond', '--rom', dp_rom,
+                                    '--allow', repo / 'tools/pokedp_calls_allow.txt'],
+         timeout: 3600, is_parallel: false, suite: 'dp')
+  endif
+  # `meson test dp_dsoffsets`: no piece reads a struct at a DS offset that is another field on 64 bits (tools/pokedp_dsoffsets.py; the
+  # judged rows: port/dp_dsoffsets_allow.tsv). Text only: a second
+  test('dp_dsoffsets', python, args: [repo / 'tools/pokedp_dsoffsets.py', repo / 'build/pokediamond', '--strict'], suite: 'dp')
+  dp_base = []
+  skip = false
+  foreach a : game_args
+    if skip
+      skip = false
+    elif a in ['-idirafter', '-include']
+      skip = true   # (Black's MSL headers and prefix, port_prefix.h: Diamond's is port_dp.h)
+    elif a not in game_includes
+      dp_base += a
+    endif
+  endforeach
+  dp_warn = ['-Werror=implicit-function-declaration', '-Wno-error=int-conversion', '-Wno-error=incompatible-pointer-types',
+             '-Wno-error=incompatible-function-pointer-types', '-Wno-error=implicit-int', '-Wno-error=return-type',
+             '-Wno-error=return-mismatch', '-ftrivial-auto-var-init=zero', '-fno-common']
+  dp_before = {}   # flag set -> the dirs before the port's line for a game file; dp_after: the tree's own, after it
+  dp_after = {}
+  dp_pret = ''     # the flag set of pret's own C
+  dp_libdefs = []  # [name, flag set, 'main' or 'ovl', sources]
+  foreach l : run_command([python, repo / 'tools/pokedp_cc.py', '--meson', dp_gen] + (is_mac ? [] : ['--gnu-tag', 'dp']), check: true).stdout().strip().split('\n')
+    w = l.split('\t')
+    if w[0] == 'before'
+      dp_before += {w[1]: w[2].split('\x1f')}
+    elif w[0] == 'pret'
+      dp_pret = w[1]
+    elif w[0] == 'after'
+      dp_after += {w[1]: w[2].split('\x1f')}
+    else
+      dp_libdefs += [[w[1], w[2], w[0], w[3].split('\x1f')]]
+    endif
+  endforeach
+  dp_kw = b2_kw
+  if use_pch   # (the probes, see "The Gen 4 and Black 2" above: two, port_dp.h differs between Platinum's headers and pret's)
+    foreach n, g : {'plat': '0', 'pret': dp_pret}
+      probe = static_library('dp_pchprobe_' + n, 'pch/pch_probe.c', c_args: dp_before[g] + dp_base + dp_after[g] + dp_warn,
+        kwargs: b2_kw + {'c_pch': pch_gen4})
+      pch_stamp = custom_target('dp_pch_' + n, output: 'dp_pch_' + n + '.stamp', depends: [probe],
+        command: [python, '-c', 'import sys; open(sys.argv[1], "w").close()', '@OUTPUT@'])
+      dp_kw += {'dependencies': dp_kw['dependencies'] + declare_dependency(sources: pch_stamp)}
+    endforeach
+  endif
+  dp_libs = []
+  foreach d : dp_libdefs
+    pch = use_pch ? ['-include-pch', 'libdp_pchprobe_plat.a.p/gen4_prefix.h.pch'] : []
+    if use_pch and '-DBWPORT_DP_PLAT' not in dp_after[d[1]]
+      pch = ['-include-pch', 'libdp_pchprobe_pret.a.p/gen4_prefix.h.pch']
+    endif
+    dp_libs += static_library(d[0], d[3], c_args: dp_before[d[1]] + dp_base + dp_after[d[1]] + dp_warn +
+      pch +
+      ['-include', d[2] == 'ovl' ? gen4_ovlh : gen4_mach], kwargs: dp_kw)
+  endforeach
+  dp_data = custom_target('dp_data',
+    output: 'dp_data.o',
+    depend_files: [repo / 'tools/pokedp_asm.py', repo / 'tools/pokehg_asm.py', repo / 'tools/pokedp_assets.py', repo / 'tools/hg_assets.py',
+                   repo / 'tools/pokedp_statics.py', repo / 'port/dp_statics.tsv', repo / 'port/dp_data_names.tsv',
+                   repo / 'tools/pokedp_records.py', repo / 'port/dp_records.tsv'],
+    depfile: 'dp_data.o.d',
+    command: [python, repo / 'tools/pokedp_asm.py', '--cc', ' '.join(b2_ld) + (build_target == 'win64' ? '' : ' -Wa,--noexecstack'),
+              '-o', '@OUTPUT@', '--depfile', '@DEPFILE@'])
+  dp_o = custom_target('dp_o',
+    output: 'dp.o',
+    input: dp_libs + [dp_data],
+    depend_files: repo / 'tools/port_relink.py',
+    command: relink + ['--keep', 'dp_bwgame,pe_bwgame', '-o', '@OUTPUT@', '--ovl-tag', 'dp']
+              + (build_target == 'win64' ? ['--tag', 'dp'] : []) + ['@INPUT@'])
+  dp_objs += dp_o
+  # `meson test dp_data`: no table of another game in dp.o (tools/dp_data_check.py: bytes that no D/P ROM has but Platinum's, HeartGold's or
+  # Black's does). An ELF dp.o only; some seconds
+  if build_target != 'win64' and not is_mac and fs.exists(dp_rom) and fs.exists(pe_rom)
+    test('dp_data', python, args: [repo / 'tools/dp_data_check.py', dp_o, '--roms', b2_rom_dir], timeout: 600, suite: 'dp')
+  endif
+endif
 hg_objs = []
 hg_rom = b2_rom_dir / 'baserom_hg_us.nds'
 ss_rom = b2_rom_dir / 'baserom_ss_us.nds'   # SoulSilver's (the same module: the version is a value, docs/hgss.md "SoulSilver")
@@ -1050,11 +1165,14 @@ endif
 if hg_objs.length() > 0
   alias_target('game-hgss', hg_objs)
 endif
+if dp_objs.length() > 0
+  alias_target('game-dp', dp_objs)
+endif
 
 # The link is C++'s (not objcpp: port/src/metal_present.mm). On win64 meson picks it itself: link_language: 'cpp' makes it
 # add -lstdc++, which finds libstdc++.dll.a before the static libstdc++ and the link fails on duplicate symbols
 link_kw = build_target == 'win64' ? {} : {'link_language': 'cpp'}
-bwport_nostubs = executable('bwport-nostubs', white_objs, b2w2_objs, pl_objs, hg_objs,
+bwport_nostubs = executable('bwport-nostubs', white_objs, b2w2_objs, pl_objs, hg_objs, dp_objs,
   name_suffix: exe_suffix,
   link_whole: [game, entry, vbridge, abridge, gbridge] + white_libs + host_libs + macho_ovl_libs + buildinfo,
   link_with: [gpu_lib, vcore_lib, acore_lib],
@@ -1074,12 +1192,14 @@ if get_option('allow_undefined')
   # an undefined DATA symbol is a table the game reads as zeros: in the HGSS build a new one fails the link step
   # (port/undefined_data_allow.txt names the known ones); the others (Black, Platinum) only list it (undefined.txt)
   data_args = ['--allow-data', repo / 'port/undefined_data_allow.txt'] + (build_hg ? ['--fail-on-data'] : [])
+  # Diamond/Pearl: a new undefined name of dp.o fails the step (port/dp_undefined_allow.txt: each known one with the reason it is dead)
+  data_args += build_dp ? ['--allow-dp', repo / 'port/dp_undefined_allow.txt'] : []
   stub_sources = custom_target('undefined_stubs',
     output: ['undefined_stubs.c', 'undefined.txt'],
     command: [python, repo / 'tools/port_undefined.py', meson.current_build_dir(), '--edge', 'bwport-nostubs',
               '--stubs', '@OUTPUT0@', '-o', '@OUTPUT1@'] + data_args + (dev_fast ? ['--cache'] : []),
-    depend_files: [repo / 'port/undefined_data_allow.txt', repo / 'tools/port_undefined.py'],
-    depends: [game, entry, vbridge, abridge, gbridge, gpu_lib, vcore_lib, acore_lib] + white_libs + host_libs + macho_ovl_libs + buildinfo + sdk_libs + [ovl_ld] + white_objs + b2w2_objs + pl_objs + hg_objs)[0]
+    depend_files: [repo / 'port/undefined_data_allow.txt', repo / 'port/dp_undefined_allow.txt', repo / 'tools/port_undefined.py'],
+    depends: [game, entry, vbridge, abridge, gbridge, gpu_lib, vcore_lib, acore_lib] + white_libs + host_libs + macho_ovl_libs + buildinfo + sdk_libs + [ovl_ld] + white_objs + b2w2_objs + pl_objs + hg_objs + dp_objs)[0]
 endif
 
 # The link is bwport-full, with the game's data as compiled, and bwport is it after tools/port_romfill.py: every byte of
@@ -1092,7 +1212,8 @@ endif
 # zeros (port/src/asset_load.c refuses to start a game the image's fill has no row for)
 rom_fill = fs.exists(b2_rom_dir / 'baserom_b_us.nds') and (not build_white or fs.exists(b2_rom_dir / 'baserom_w_us.nds')) and (
   not build_b2 or fs.exists(b2_rom_dir / 'baserom_b2_us.nds')) and (not build_w2 or fs.exists(b2_rom_dir / 'baserom_w2_us.nds')) and (
-  not build_plat or fs.exists(plat_rom)) and (not build_hg or (fs.exists(hg_rom) and fs.exists(ss_rom))) and not dev_fast
+  not build_plat or fs.exists(plat_rom)) and (not build_hg or (fs.exists(hg_rom) and fs.exists(ss_rom))) and (
+  not build_dp or dp_objs.length() == 0 or (fs.exists(dp_rom) and fs.exists(pe_rom))) and not dev_fast
 map_arg = is_mac ? '-map,' : '-Map='
 fill_link_args = ['-Wl,' + map_arg + meson.current_build_dir() / 'bwport-full.map']
 if is_mac
@@ -1102,7 +1223,7 @@ if is_mac
                      '-Wl,-rename_section,__DATA_CONST,__const,__DATA,__bwconstp',
                      '-Wl,-rename_section,__TEXT,__cstring,__DATA,__bwcstring']
 endif
-bwport_full = executable(rom_fill ? 'bwport-full' : 'bwport', stub_sources, white_objs, b2w2_objs, pl_objs, hg_objs,
+bwport_full = executable(rom_fill ? 'bwport-full' : 'bwport', stub_sources, white_objs, b2w2_objs, pl_objs, hg_objs, dp_objs,
   name_suffix: exe_suffix,
   link_whole: [game, entry, vbridge, abridge, gbridge] + white_libs + host_libs + macho_ovl_libs + buildinfo,
   link_with: [gpu_lib, vcore_lib, acore_lib],
@@ -1149,6 +1270,10 @@ if rom_fill
   if build_hg
     fill_games += ['--game', 'IPKE:hg:' + hg_rom + ':build/pokeheartgold']
     fill_games += ['--game', 'IPGE:hg:' + ss_rom + ':build/pokeheartgold']
+  endif
+  if build_dp and dp_objs.length() > 0   # Diamond and Pearl: one module, two ROMs (as HeartGold's and SoulSilver's)
+    fill_games += ['--game', 'ADAE:dp:' + dp_rom + ':build/pokediamond']
+    fill_games += ['--game', 'APAE:dp:' + pe_rom + ':build/pokediamond']
   endif
   bwport = custom_target('bwport',
     input: bwport_full,

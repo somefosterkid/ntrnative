@@ -55,6 +55,8 @@ GAMES = {
     "b2": ("IREO", ["b2.o"]),   # Black 2 / White 2: one relocatable object each (tools/port_relink.py), not archives
     "w2": ("IRDO", ["w2.o"]),
     "pl": ("CPUE", ["pl.o"]),   # Platinum (docs/platinum.md): pret's C, one relocatable object, pl.o
+    "dp": ("ADAE", ["dp.o"]),   # Diamond and Pearl (APAE: the same module, the same group, as hg's two ROMs; docs/dp.md): pret's
+                                # C and the Platinum pieces, one relocatable object, dp.o
     "hg": ("IPKE", ["hg.o"]),   # HeartGold and SoulSilver (IPGE: the same module, the same group; docs/hgss.md): its C's and
                                 # asm data's tables the blanks left (laid out as in the ROM, small tables next to each other
                                 # made runs of up to 13 KB in the Mac binary)

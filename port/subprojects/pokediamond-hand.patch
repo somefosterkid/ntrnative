@@ -1,0 +1,220 @@
+pokediamond-hand.patch: by hand, the port's fixes to Platinum whose Diamond/Pearl function reads otherwise (tools/dp_patchmap.py's
+"differs" rows) and their like in the files the later games do not have:
+- a list menu's value is as wide as a pointer (menus keep callbacks in it), the sentinels sign-extended (widepointers6);
+- the map object a follower keeps in its saved work area is a DS address there (saveptr): the one reader written for D/P, and
+  the two conversions, which the port's Platinum header gives the Platinum build;
+- GetNarcMemberSizeByIdPair closes its file (narcclose);
+- a layer without a tilemap buffer is not copied to VRAM (bgnotilemap);
+- the sound task's pointer and the intro's yes/no menu parameters keep their upper half.
+
+diff --git a/arm9/overlays/59/src/ov59_Intro.c b/arm9/overlays/59/src/ov59_Intro.c
+index f7294d4..a93af88 100644
+--- a/arm9/overlays/59/src/ov59_Intro.c
++++ b/arm9/overlays/59/src/ov59_Intro.c
+@@ -304,7 +304,7 @@ extern u32 *CharacterSprite_LoadPalette(u16 param0, u16 param1, enum HeapID heap
+ 
+ extern const struct OverlayManagerTemplate gNamingScreenAppTemplate;
+ 
+-extern void YesNoTouchMenu_InitWithParams(struct YesNoTouchMenu *param0, u32 param1[5]);
++extern void YesNoTouchMenu_InitWithParams(struct YesNoTouchMenu *param0, const void *param1);
+ extern u32 YesNoTouchMenu_ProcessInputInstant(struct YesNoTouchMenu *param0);
+ extern void YesNoTouchMenu_Reset(struct YesNoTouchMenu *param0);
+ 
+@@ -1819,8 +1819,11 @@ BOOL ov59_MasterController(ov59_IntroOverlayData *data) {
+             arr[i] = ov59_021D9E44[i];
+         }
+ #endif
+-        arr[0] = (u32)data->bgConfig;
+-        YesNoTouchMenu_InitWithParams(data->unk68, arr);
++        struct { // YesNoTouchMenuParams: the pointer, then the other four words
++            struct BgConfig *bgConfig;
++            u32 rest[4];
++        } params = { data->bgConfig, { arr[1], arr[2], arr[3], arr[4] } };
++        YesNoTouchMenu_InitWithParams(data->unk68, &params);
+         ToggleBgLayer(GF_BG_LYR_SUB_2, GX_PLANE_TOGGLE_ON);
+         data->scrnDataIndexSub = 3;
+         ov59_LoadSubScrnData(data);
+diff --git a/arm9/src/filesystem.c b/arm9/src/filesystem.c
+index c09b34e..1c106e4 100644
+--- a/arm9/src/filesystem.c
++++ b/arm9/src/filesystem.c
+@@ -298,7 +298,7 @@ u32 GetNarcMemberSizeByIdPair(NarcId narc_id, s32 file_idx) {
+     FS_SeekFile(&file, (s32)(chunk_starts[2] + 8 + file_start + 0), FS_SEEK_SET);
+     chunk_size = file_end - file_start;
+     GF_ASSERT(chunk_size != 0);
+-    // Bug: File is never closed
++    FS_CloseFile(&file); // (the DS leaves it open)
+     return chunk_size;
+ }
+ 
+diff --git a/arm9/src/list_menu_items.c b/arm9/src/list_menu_items.c
+index 21501f4..6f1057e 100644
+--- a/arm9/src/list_menu_items.c
++++ b/arm9/src/list_menu_items.c
+@@ -26,12 +26,21 @@ void ListMenuItems_Delete(struct StringList *items) {
+     Heap_Free(items);
+ }
+ 
++// PC port: the value is pointer-sized (menus keep their callbacks in it). The menus' sentinels arrive as an int (-2) or as a
++// u32 (0xfffffffe): both are stored sign-extended. A host address is never in 0xfffffff0-0xffffffff.
++static uintptr_t WideIndex(uintptr_t index) {
++    if (index >= 0xfffffff0u && index <= 0xffffffffu) {
++        return (uintptr_t)(intptr_t)(s32)(u32)index;
++    }
++    return index;
++}
++
+ void ListMenuItems_AppendFromMsgData(struct StringList *items, struct MsgData *msgData, u32 msgNo, uintptr_t value) {
+     enum HeapID heapID;
+     struct StringList *newItem = ListMenuItems_SeekEnd(items, &heapID);
+     if (newItem != NULL) {
+         newItem->entry = NewString_ReadMsgData(msgData, msgNo);
+-        newItem->index = value;
++        newItem->index = WideIndex(value);
+     }
+ }
+ 
+@@ -40,7 +49,7 @@ void ListMenuItems_AddItem(struct StringList *items, struct String *str, uintptr
+     struct StringList *newItem = ListMenuItems_SeekEnd(items, &heapID);
+     if (newItem != NULL) {
+         newItem->entry = StringDup(str, heapID);
+-        newItem->index = value;
++        newItem->index = WideIndex(value);
+     }
+ }
+ 
+diff --git a/arm9/src/unk_020051F4.c b/arm9/src/unk_020051F4.c
+index 1717d60..0c84633 100644
+--- a/arm9/src/unk_020051F4.c
++++ b/arm9/src/unk_020051F4.c
+@@ -480,7 +480,7 @@ void sub_02005AC8(u32 param0, int playerNo, s32 param2) {
+ }
+ 
+ void sub_02005AE0(u32 param0, enum HeapID heapID) {
+-    u32 *r6 = sub_02003D38(34);
++    SysTask **r6 = sub_02003D38(34);
+     sub_02005BA0();
+ 
+     u32 *ptr = Heap_Alloc(heapID, 2 * sizeof(u32));
+@@ -499,9 +499,7 @@ void sub_02005AE0(u32 param0, enum HeapID heapID) {
+     ((u8 *)ptr)[7] = 0;
+ 
+     ptr[0] = param0;
+-    u32 r0 = (u32)SysTask_CreateOnMainQueue((SysTaskFunc)sub_02005B2C, (void *)ptr, 0); // TODO: fix this func
+-    ptr[1] = r0;
+-    *r6 = r0;
++    *r6 = SysTask_CreateOnMainQueue((SysTaskFunc)sub_02005B2C, (void *)ptr, 0); // (ptr[1], the task again, is never read)
+ }
+ 
+ void sub_02005B2C(SysTask *task, s32 *param1) {
+diff --git a/include/sound.h b/include/sound.h
+index b668378..268dd0b 100644
+--- a/include/sound.h
++++ b/include/sound.h
+@@ -43,7 +43,7 @@ struct SoundData {
+     u8 unk_BCD3B;
+     u32 unk_BCD3C;
+     u64 unk_BCD40;
+-    u32 unk_BCD48;
++    void *unk_BCD48; // a SysTask (sub_02005BA0)
+     struct SaveChatotSoundClip *chatot;
+     u32 unk_BCD50;
+     u32 unk_BCD54;
+diff --git a/layer/string_list.h b/layer/string_list.h
+index e987ab9..e9ba3d2 100644
+--- a/layer/string_list.h
++++ b/layer/string_list.h
+@@ -8,7 +8,7 @@
+ struct StringList {
+     /* 0x00 */ void *entry;
+     /* 0x04 */ union {
+-        u32 index;
++        uintptr_t index; // (PC port: as wide as the callback)
+         void *callbackFunction;
+     };
+ };
+diff --git a/plat/include/unk_02069BE0.h b/plat/include/unk_02069BE0.h
+index 26a77dc..4e9bbec 100644
+--- a/plat/include/unk_02069BE0.h
++++ b/plat/include/unk_02069BE0.h
+@@ -5,6 +5,33 @@
+ 
+ #include "overworld_anim_manager.h"
+ 
++#ifndef PORT_PLAT_DS_MAIN_MEM // as the port's header for Platinum has them: a host pointer kept in a saved u32 as a DS address
++#define PORT_PLAT_DS_MAIN_MEM 0x02000000u
++static inline u32 PortPlat_DsAddr(const void *p)
++{
++    uintptr_t a = (uintptr_t)p;
++
++    if (p == NULL) {
++        return 0;
++    }
++    if (a < (uintptr_t)HW_MAIN_MEM || a >= (uintptr_t)HW_MAIN_MEM + HW_MAIN_MEM_SIZE) {
++        OS_Panic("PortPlat_DsAddr: %p is not in the main memory", p);
++    }
++    return PORT_PLAT_DS_MAIN_MEM + (u32)(a - (uintptr_t)HW_MAIN_MEM);
++}
++
++static inline void *PortPlat_HostAddr(u32 a)
++{
++    if (a == 0) {
++        return NULL;
++    }
++    if (a < PORT_PLAT_DS_MAIN_MEM || a - PORT_PLAT_DS_MAIN_MEM >= HW_MAIN_MEM_SIZE) {
++        OS_Panic("PortPlat_HostAddr: 0x%08x is not a main memory address", a);
++    }
++    return (void *)((uintptr_t)HW_MAIN_MEM + (a - PORT_PLAT_DS_MAIN_MEM));
++}
++#endif
++
+ void sub_02069BE0(MapObject *param0);
+ void sub_02069C0C(MapObject *param0);
+ void sub_02069C44(MapObject *param0);
+diff --git a/plat/notwin/sub_0205E8F4.h b/plat/notwin/sub_0205E8F4.h
+index a362a73..9dc3284 100644
+--- a/plat/notwin/sub_0205E8F4.h
++++ b/plat/notwin/sub_0205E8F4.h
+@@ -6,7 +6,7 @@
+ 
+ typedef struct UnkStruct_sub_0205E8F4 {
+     u8 unk_00[0x8];
+-    MapObject *unk_08;
++    u32 unk_08; // the MapObject followed, as a DS address (PortPlat_DsAddr): saved with the map object
+ } UnkStruct_sub_0205E8F4;
+ 
+ #endif /* DP_NOTWIN_SUB_0205E8F4_H */
+diff --git a/plat/split/plat_notwin__sub_0205E8F4.c b/plat/split/plat_notwin__sub_0205E8F4.c
+index 778abff..8d07fbe 100644
+--- a/plat/split/plat_notwin__sub_0205E8F4.c
++++ b/plat/split/plat_notwin__sub_0205E8F4.c
+@@ -2,6 +2,7 @@
+ #include "struct_decls/map_object.h"
+ #include "struct_decls/map_object_manager.h"
+ 
++#include "unk_02069BE0.h"
+ #include "../notwin/sub_0205E8F4.h"
+ 
+ u32 MapObject_GetPreviousXCoord(MapObject *);
+@@ -18,7 +19,7 @@ s32 sub_0205E8F4(MapObject *arg0, UnkStruct_sub_0205E8F4 *arg1) {
+     u32 temp_r6;
+     u32 temp_r7;
+ 
+-    temp_r5 = arg1->unk_08;
++    temp_r5 = PortPlat_HostAddr(arg1->unk_08);
+     temp_r4 = MapObject_GetXCoord(arg0);
+     temp_r6 = MapObject_GetZCoord(arg0);
+     temp_r7 = MapObject_GetPreviousXCoord(temp_r5);
+diff --git a/arm9/src/bg_window.c b/arm9/src/bg_window.c
+--- a/arm9/src/bg_window.c
++++ b/arm9/src/bg_window.c
+@@ -720,6 +720,9 @@
+ }
+ 
+ void BgCommitTilemapBufferToVram(BgConfig *bgConfig, u8 bgId) {
++    if (bgConfig->bgs[bgId].tilemapBuffer == NULL) { // the watch's buttons touched before its layer is there (bgnotilemap)
++        return;
++    }
+     BgCopyOrUncompressTilemapBufferRangeToVram(bgConfig, bgId, bgConfig->bgs[bgId].tilemapBuffer, bgConfig->bgs[bgId].bufferSize, bgConfig->bgs[bgId].baseTile);
+ }
+ 

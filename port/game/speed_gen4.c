@@ -20,13 +20,29 @@ extern void SIM_SetTransition(int speed);
 // step first, then the steps themselves (a rounded-up half, so a fade never goes below one step of one frame): 2x halves once,
 // 4x twice (6 steps of 1 frame: 3, then 2), Instant is one step of one frame. The default leaves both alone. The fade
 // functions take both as plain inputs (a step's size is range / steps), so any count from 1 up is a valid fade.
+static void PortSpeed4_FadeLog(int steps, int framesPerStep, int newSteps, int newFramesPerStep) {   // BWPORT_FADELOG=1: one line a fade
+    static int mode = -1;
+
+    if (mode < 0) {
+        const char *e = getenv("BWPORT_FADELOG");
+
+        mode = e != NULL && atoi(e) != 0;
+    }
+    if (mode) {
+        fprintf(stderr, "bwport: fade %d x %d -> %d x %d (frame %u)\n", steps, framesPerStep, newSteps, newFramesPerStep,
+                (unsigned)OS_GetVBlankCount());
+    }
+}
+
 void PortSpeed4_Fade(int *steps, int *framesPerStep) {
     int fade = SIM_UISettingGet("fadespeed");
     int halvings = fade == 1 ? 1 : fade == 2 ? 2 : 0;
+    int steps0 = *steps, frames0 = *framesPerStep;
 
     if (fade == 3) {
         *steps = 1;
         *framesPerStep = 1;
+        PortSpeed4_FadeLog(steps0, frames0, *steps, *framesPerStep);
         return;
     }
     for (; halvings > 0; halvings--) {
@@ -36,6 +52,7 @@ void PortSpeed4_Fade(int *steps, int *framesPerStep) {
             *steps = (*steps + 1) / 2;
         }
     }
+    PortSpeed4_FadeLog(steps0, frames0, *steps, *framesPerStep);
 }
 
 // The transition window: `on` is "a map change (door, warp, fly, Dig, the Waterfall climb, the Pokemon Center heal) is in the

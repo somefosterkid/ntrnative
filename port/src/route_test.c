@@ -78,6 +78,7 @@
 //                                   the game's own functions (port_route_story_game.h, port_route_cheat.h), one "cheat:" log line
 //                         X:work:ID:VAL X:flag:ID:0|1   set an event work value / clear or set an event flag (ID as story.py prints it)
 //                         X:lv:SLOT:LEVEL   (Gen 4) a party member's level (experience, stats, full HP): a seam save's party (tools/route_seam.py)
+//                         X:shoes   (Gen 4) the Running Shoes given (B runs)
 //                         X:warp:ZONE:X:Z[:DIR]   (a test save only) the game's own map change (EventMapChange_CreateGridDefault, the way a
 //                                   scripted warp does it) to a grid zone's tile, facing DIR (0 up 1 down 2 left 3 right, default down),
 //                                   once no event runs; follow it with `Wf:60`. Rail zones (the city plazas) are not supported
@@ -90,6 +91,9 @@
 //                                   ("script zone" end when the player is not in ZONE): the fallback for a puzzle, say so in the leg.
 //                                   Before Py, Pn, Pl:N or Pk it only starts the script and goes on (those wait for the event's own
 //                                   question), so `R:script:10:6 Pl:2` answers the script's list
+//                         C:menu    the battle's action menu waits: outside a battle encounters on and one step left and right (grass)
+//                                   until a wild one starts; in it A through the text. Presses nothing at the menu: T: taps after it do
+//                                   what a player does (Platinum, D/P: Bag T:30,172, Pokemon T:225,172, Run T:128,178)
 //                         C:ball[:ITEM]  catch a wild Pokemon with the first Poke Ball, or with the ball ITEM (a number, as X:item:
 //                                   takes it; it must be in the bag's Items pocket and on the first page of the Bag's balls: the
 //                                   pilot keys to its slot, "pilot: C:ball: item N is slot S" says where, and the leg fails when
@@ -192,6 +196,7 @@ int gPortRouteYesNo;   // port/extern/src/ov093/btlv_core.c (Black, White), port
 int gPortRouteFieldYesNo;   // port/extern/src/ov021/field_msgbg.c (Black, White), port/extern_b2w2/src/ov036/field_msgbg.c (Black 2,
                             // White 2): the field's yes/no list is up (a script's question): 1 + its cursor's row (0 Yes, 1 No); 3 + the row:
 // a two-item list menu (Black 2, White 2: a script's list such as the C-Gear's question), its row live, B no answer
+int gPortRouteFieldAsk;     // Py / Pn presses through the event and its yes/no list is not up yet (route_gen4.c PortRoute4_YesNo)
 int gPortRouteList;         // port/extern/src/ov021/field_msgbg.c, port/extern_b2w2/src/ov036/field_msgbg.c: a script's list menu (Pl:N) is up:
 int gPortRouteListCount;    // 1 while it has no answer; its row count, its cursor's row (0-based, live), and the last answer's value
 int gPortRouteListRow;      // (BMPMENULIST_CANCEL, -2, for B)
@@ -470,6 +475,7 @@ static int YesNoStep(const PortRouteState *st, const char *tok, int age) {
     if (age == 1) {
         sUp = sUpPressed = 0;
     }
+    gPortRouteFieldAsk = !sUp && gPortRouteFieldYesNo == 0;
     if (!sUp) {
         if (gPortRouteFieldYesNo == 0) {
             if (age >= HangLimit()) {
@@ -642,7 +648,7 @@ static int NameStep(const PortRouteState *st, int age, int password) {
         SetKeys(0);
         End(st, "hang");
     }
-    if (age - sUpAge < 120 || ((age - sUpAge) & 7) != 0) {
+    if (age - sUpAge < 120 || ((age - sUpAge) & 7) >= (gPortRouteNameIn == 2 ? 3 : 1)) {
         SetKeys(0);
     } else if (password) {
         // Pk:pw: the name box already holds the password; Start first (the cursor onto OK), then A: an A before the Start would type
@@ -1834,6 +1840,21 @@ static int CatchStep(const PortRouteState *st, int age, const char *tok) {
         }
         menu = gPortRouteBattle.menuVblank != 0 && gPortRouteBattle.menuVblank + 3 >= now;
         bag = gPortRouteBattle.bagVblank != 0 && gPortRouteBattle.bagVblank + 3 >= now;
+        if (strncmp(tok, "C:menu", 6) == 0) {
+            if (menu) {
+                SetKeys(0);
+                if (++sFree >= 30) {   // the menu's own start
+                    sEncOverride = 1;
+                    gPortRouteCatch = 0;
+                    fprintf(stderr, "pilot: C:menu done at V-blank %u\n", now);
+                    return 1;
+                }
+                return 0;
+            }
+            sFree = 0;
+            PressEvent(st);
+            return 0;
+        }
         if (bag) {
             if (sSeq != 2) {
                 sSeq = 2;
@@ -1951,6 +1972,8 @@ static int CheatStep(const char *tok) {
             c->kind = PORT_CHEAT_LEVEL;
         } else if (strncmp(tok, "X:heal", 6) == 0 && (tok[6] == '\0' || tok[6] == ' ')) {
             c->kind = PORT_CHEAT_HEAL;
+        } else if (strncmp(tok, "X:shoes", 7) == 0 && (tok[7] == '\0' || tok[7] == ' ')) {   // (Gen 4)
+            c->kind = PORT_CHEAT_SHOES;
         } else if (strncmp(tok, "X:work:", 7) == 0) {   // X:work:ID:VAL (ID as story.py prints it: 0x4088; VAL decimal or 0x)
             char *e;
 

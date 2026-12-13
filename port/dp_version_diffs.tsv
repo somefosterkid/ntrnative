@@ -1,0 +1,32 @@
+# Every difference between the code of Diamond and of Pearl (tools/dp_version_diffs.py finds them in the ROMs and checks this
+# table): where (Diamond's address), what, and the text in our sources that makes the choice at run time. Each ROM has its own
+# personal data archive (by name); every other file of the two is the same.
+module	address	what	file	text
+arm9	02034cd8	the archive of wild encounters	port/subprojects/pokediamond-version.patch	NARC_FIELDDATA_ENCOUNTDATA_P_ENC_DATA
+arm9	0203ebda	the script command that asks for the version	port/subprojects/pokediamond-version.patch	#define GAME_VERSION gPortDpVersion
+arm9	02064ed2	the trainer card's version	port/subprojects/pokediamond-version.patch	#define TRAINER_CASE_DP_GAME_VERSION (PORT_DP_DIAMOND ?
+arm9	020777de	default names: the first of the boys and the girls	port/subprojects/pokediamond-version.patch	#define DEFAULT_NAME_MALE_FIRST (PORT_DP_DIAMOND ?
+arm9	02077812	default names: the first of the girls	port/subprojects/pokediamond-version.patch	#define DEFAULT_NAME_FEMALE_FIRST (PORT_DP_DIAMOND ?
+arm9	02077840	default names: the rival's	port/subprojects/pokediamond-version.patch	#define DEFAULT_NAME_RIVAL (PORT_DP_DIAMOND ?
+arm9	020ecac0	gGameVersion: the title, the opening, mail, the met data of a caught one, the map matrix	port/game/game_table.c	PortDp_SetVersion(version);
+arm9	021058a8	the personal data's path in the list of archives	port/subprojects/pokediamond-version.patch	#define PORT_NARC(i) ((i) == 2 && !PORT_DP_DIAMOND ?
+ov05	021fc644	honey trees: the three encounter tables	port/subprojects/pokediamond-zzport.patch	ov05_021F4CF8.s:sEncounterTableIndexes_DPt
+ov06	02239f86	a scene of the story: the camera (code)	port/subprojects/pokediamond-version.patch	if (PORT_DP_DIAMOND) {
+ov06	0223a008	a scene of the story: the camera (its numbers)	port/subprojects/pokediamond-version.patch	Camera_SetFOV(0x10c1, fieldSystem->camera);
+ov06	0223b59c	a scene of the story: where an effect starts	port/subprojects/pokediamond-version.patch	ov6_02240994(param0, param1 + 170920,
+ov06	0223b67c	a scene of the story: where an effect starts, the second	port/subprojects/pokediamond-version.patch	ov6_0224067C(param0, param1 + 0x11000,
+ov06	02248c00	television: the version in a recorded programme	port/subprojects/pokediamond-version.patch	#define GAME_VERSION gPortDpVersion
+ov06	02248c5a	television: the version in a recorded programme, the second	port/subprojects/pokediamond-version.patch	#define GAME_VERSION gPortDpVersion
+ov16	021dbc62	the Pokedex: the text archive of its entries (code)	port/subprojects/pokediamond-version.patch	bankID = 0x268;
+ov16	021dbc8a	the Pokedex: the text archive of its entries (its numbers)	port/subprojects/pokediamond-version.patch	bankID = 0x268;
+ov16	021dbd8a	the Pokedex: the archive of where each lives	port/subprojects/pokediamond-version.patch	#define NARC_ZUKAN_ENC (PORT_DP_DIAMOND ?
+ov16	021dbdf4	the Pokedex: the archive of places (dungeons)	port/subprojects/pokediamond-version.patch	LoadMemberFromNARC_OutFileSize(0x8c, 0, 0,
+ov16	021dbe1c	the Pokedex: the archive of places (the third member)	port/subprojects/pokediamond-version.patch	LoadMemberFromNARC_OutFileSize(0x8c, 2, 0,
+ov18	0223aeb2	the Underground: how often each thing is in a wall	port/subprojects/pokediamond-version.patch	(item->itemID == 7)
+ov54	021d91f6	the version in a record that goes to the other player	port/subprojects/pokediamond-version.patch	dst->version = VERSION_PEARL;
+ov80	02234316	the version in a Global Trade Station record (the overlay is not run: no Wi-Fi)	port/game/dp_store/GTSApplication.c	return TRUE;
+ov83	022332f0	Mystery Gift: which games a gift is for	port/subprojects/pokediamond-version.patch	((validGames & (1 << 11)) == 0)
+ov83	0223692e	the move from the GBA cartridge: a text's number	port/subprojects/pokediamond-version.patch	MigrateFromGBA_Text_CannotReturnToGBAMigrateToPlatinum + 1;
+ov83	02236d30	the move from the GBA cartridge: a text's number, the second	port/subprojects/pokediamond-version.patch	MigrateFromGBA_Text_SafelyMigratedToPlatinum + 1;
+ov83	0223b28c	the move from the GBA cartridge: the texts' numbers	port/subprojects/pokediamond-zzport.patch	overlay_83.s:ov83_0223B288+4
+ov84	021da764	the end credits: which logo	port/subprojects/pokediamond-zzport.patch	overlay_84_thumb2.s:ov84_021DA764

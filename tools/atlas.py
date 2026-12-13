@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The world atlas of a Gen 5 game, read from the user's ROM: every zone's header, map matrix chunks and event data, and
-the connection graph (warps, and the edges where a map matrix walks on into the neighbour chunk's zone). Gen 4 (pt hg ss:
-orig/baserom_plat_us.nds, _hg_, _ss_) is read by tools/atlas_gen4.py into the same JSON; it has no scripted doors yet.
+the connection graph (warps, and the edges where a map matrix walks on into the neighbour chunk's zone). Gen 4 (pt hg ss dp pe:
+orig/baserom_plat_us.nds, _hg_, _ss_) is read by tools/atlas_gen4.py into the same JSON; its scripted doors come from tools/story.py.
 
-    python3 tools/atlas.py GAME build            # build/atlas/GAME.json from orig/baserom_GAME_us.nds (GAME: b w b2 w2 pt hg ss)
+    python3 tools/atlas.py GAME build            # build/atlas/GAME.json from orig/baserom_GAME_us.nds (GAME: b w b2 w2 pt hg ss dp pe)
     python3 tools/atlas.py GAME zone N           # one zone: header numbers, chunks, warps, actors, triggers, BG events
     python3 tools/atlas.py GAME path A B         # the shortest zone chain A -> B by warps, matrix edges and scripted
                                                  # doors (tools/story.py's scripted_edges: talk to an actor, step on a
@@ -48,7 +48,7 @@ from rom_leak_check import narc_members  # noqa: E402
 import atlas_gen4  # noqa: E402
 
 # the zone entities' archive per game; Gen 4 (pt hg ss): tools/atlas_gen4.py's GEN4
-GAMES = {"b": 125, "w": 125, "b2": 126, "w2": 126, "pt": None, "hg": None, "ss": None}
+GAMES = {"b": 125, "w": 125, "b2": 126, "w2": 126, "pt": None, "hg": None, "ss": None, "dp": None, "pe": None}
 ARC_ZONEDATA, ARC_MATRIX, ARC_TERRAIN = 12, 9, 8
 TRAINER_TYPES = {1, 4, 5, 6, 7, 8, 11, 12, 13}
 NONE16 = 0xFFFF
@@ -269,8 +269,9 @@ def load(game, rebuild=False):
         import story
         try:
             data["scripted"] = story.scripted_edges(game, data)
-        except FileNotFoundError as e:   # no pret source for the command table (HGSS lives off main): no scripted doors, no cache
-            print("atlas: %s without scripted doors (%s; set BW_HGSS_SRC)" % (game, e.filename), file=sys.stderr)
+        except (FileNotFoundError, KeyError) as e:   # no pret source for the command table (HGSS lives off main), or no
+            # command table of the game's decompilation: no scripted doors, no cache
+            print("atlas: %s without scripted doors (%s; set BW_HGSS_SRC)" % (game, getattr(e, "filename", e)), file=sys.stderr)
             data["scripted"] = []
             return data
         out.parent.mkdir(parents=True, exist_ok=True)

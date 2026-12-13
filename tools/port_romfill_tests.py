@@ -91,6 +91,18 @@ def test_match_is_cached_by_piece_cursor_and_ranges():
     assert len(c.used) == 3 and c.misses == 2
 
 
+def test_diamond_pearl_is_a_group_of_its_own():
+    """dp.o (Diamond's and Pearl's one relocatable object) is group dp, its .rodata the linker script's .bwrom_dp."""
+    import port_overlays
+    assert R.GAMES["dp"] == ("ADAE", ["dp.o"])
+    assert R.group_of("dp.o") == "dp" and R.group_of("/x/y/dp.o") == "dp" and R.group_of("pl.o") == "pl"
+    assert R.GROUP_SECTIONS[".bwrom_dp"] == "dp" and ".bwrom_dp" in R.GROUP_SECTIONS
+    assert "__DATA,__bwrom_dp" in R.MACHO_SECTIONS
+    for target in ("linux", "win64"):
+        text = "\n".join(port_overlays.romdata_script(target))
+        assert ".bwrom_dp" in text and "*dp.o(" in text
+
+
 def test_platinum_is_a_group_of_its_own():
     """pl.o (Platinum's one relocatable object) is group pl, its .rodata is the linker script's .bwrom_pl, and the SDK stays s."""
     import port_overlays

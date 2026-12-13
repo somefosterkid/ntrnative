@@ -1,0 +1,1239 @@
+# Diamond's legs from Platinum's (route.py port pt dp --emit): carry = copy and replay; CHECK = a replay decides; REFUSED = a writer redoes it
+# Copy the legs a writer has accepted into tools/routes/dp.txt (route.py reads it from here with BWPORT_ROUTES_DIR=tools/routes/dp).
+
+# CHECK: the new game's keys are timed for Platinum's intro: replay decides
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+new-look | NEWGAME | K0:6300 Ks:6 K0:394 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:294 Ka:6 K0:694 Ka:6 K0:174 KD:6 K0:34 KD:6 K0:34 Ka:6 K0:214 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Wf | zone 415 4,6 | - | defaultopts
+
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+room-look | dp-room | Md C | zone 415 4,6
+
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+down | dp-room | G:warp:414 Wf | zone 414 10,3
+
+# CHECK: script file of zone 414 differs
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+mom | dp-room | G:warp:414 Wf G:npc:0 Wf | zone 414 8,8
+
+# CHECK: script file of zone 414 differs
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+out | dp-room | G:warp:414 Wf G:npc:0 Wf G:warp:411 Wf S | zone 411 116,886 | dp-out
+
+# CHECK: script file of zone 411 differs
+barry | dp-out | G:trig:1 Wf:60 G:warp:412 Wf G:warp:413 Wf:200 S | zone 413 3,5 | dp-barry
+
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+north | dp-barry | G:warp:412 Wf G:warp:411 Wf G:warp:342 Wf:60 S | zone 342 110,863 | dp-r201
+
+# CHECK: script file of zone 342 differs
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+scene | dp-r201 | G:trig:0 Py Py Wf S | zone 342 114,854 | dp-briefcase | defaultopts
+
+# REFUSED: person 342:12 differs
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# starter | dp-briefcase | Pa G:npc:12:nota Wf:20 Ka:5 Py Wf:60 S W30 | zone 414 6,8 | dp-starter
+
+# REFUSED: trigger 342:5 differs
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: starter (a refused leg made its start save)
+# follow | dp-starter | G:warp:411 Wf G:warp:342 Wf:60 G:trig:5 Wf S | zone 342 113,857 | dp-follow
+
+# CHECK: script file of zone 334 differs
+# MAP: the people of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the triggers of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+lake | dp-follow | G:warp:334 Wf:60 G:trig:0 Wf S | zone 311 46,53 | dp-lake
+
+# MAP: the people of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the triggers of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+lab | dp-lake | G:warp:334 Wf:60 G:164,845 Pn Py Wf S | zone 422 7,6 | dp-lab
+
+# MAP: the people of zone 418 are not at the same tiles in D/P (15 in Platinum, 14 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+tour | dp-lab | G:warp:418 Wf S | zone 418 187,844 | dp-tour
+
+# CHECK: script file of zone 414 differs
+# MAP: the people of zone 418 are not at the same tiles in D/P (15 in Platinum, 14 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+parcel | dp-tour | G:warp:411 Wf:60 G:warp:414 Wf G:npc:0 Wf S | zone 414 6,8 | dp-parcel
+
+# CHECK: script file of zone 343 differs
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+catch | dp-parcel | G:warp:411 Wf:60 G:warp:342 Wf:60 G:warp:343 Wf:60 G:trig:0 Wf S | zone 343 178,829 | dp-catch
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+r202 | dp-catch | G:warp:3 Wf S | zone 3 177,799 | dp-r202
+
+# CHECK: script file of zone 3 differs
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+jubilife | dp-r202 | Pa G:trig:0 Py Wf S | zone 3 175,775 | dp-jubilife | defaultopts
+
+# CHECK: script file of zone 29 differs
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 29 are not at the same tiles in D/P (9 in Platinum, 8 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+school | dp-jubilife | Pa G:warp:29 Wf G:npc:1 Wf S | zone 29 7,3 | dp-school
+
+# CHECK: script file of zone 3 differs
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 29 are not at the same tiles in D/P (9 in Platinum, 8 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+campaign | dp-school | Pa G:warp:3 Wf G:trig:4 Wf S | zone 3 172,776 | dp-campaign
+
+# REFUSED: person 3:24 differs (D/P has uid 25 on that tile: map it by what its script does)
+# REFUSED: person 3:25 differs (D/P has uid 26 on that tile: map it by what its script does)
+# REFUSED: person 3:27 differs (D/P has uid 28 on that tile: map it by what its script does)
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: follow (a refused leg made its start save)
+# clowns | dp-campaign | Pa G:npc:24:nota Wf:20 Ka:5 Py Wf:60 G:npc:25:nota Wf:6 Ka:5 Py Wf:60 G:npc:27:nota Wf:20 Ka:5 Py Wf:60 S | zone 3 163,752 | dp-clowns | defaultopts
+
+# REFUSED: person 3:23 differs (D/P has uid 24 on that tile: map it by what its script does)
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: clowns (a refused leg made its start save)
+# poketch | dp-clowns | Pa G:npc:23:nota Wf:20 Ka:5 Wf:300 S | zone 3 174,770 | dp-poketch
+
+# CHECK: script file of zone 344 differs
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+r203 | dp-poketch | G:warp:344 Wf:60 G:trig:0 Wf:60 S | zone 344 196,760 | dp-r203
+
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+gate | dp-r203 | G:warp:258 Wf:60 G:trig:0 Wf:60 S | zone 258 7,22 | dp-gate
+
+# CHECK: script file of zone 45 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+oreburgh | dp-gate | G:warp:45 Wf:60 G:trig:0 Wf:60 S | zone 45 279,759 | dp-oreburgh
+
+# CHECK: script file of zone 199 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 198 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+mine | dp-oreburgh | G:warp:198 Wf:60 G:warp:199 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:400 S | zone 199 18,29 | dp-mine
+
+# CHECK: script file of zone 47 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 198 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+gym | dp-mine | G:warp:198 Wf:60 G:warp:45 Wf:60 G:warp:47 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:900 S | zone 47 5,4 | dp-gym
+
+# CHECK: script file of zone 45 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+oreburgh | dp-gate | Pa G:warp:45 Wf:60 G:trig:0 Wf:60 S | zone 45 279,759 | dp-oreburgh
+
+# CHECK: script file of zone 199 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 198 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+mine | dp-oreburgh | Pa G:warp:198 Wf:60 G:warp:199 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:400 S | zone 199 18,29 | dp-mine
+
+# CHECK: script file of zone 47 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 198 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+gym | dp-mine | Pa G:warp:198 Wf:60 G:warp:45 Wf:60 G:warp:47 Wf:60 G:npc:0:nota Wf:20 Ka:5 Wf:900 S | zone 47 5,4 | dp-gym
+
+# CHECK: script file of zone 45 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+orerival | dp-gym | Pa G:warp:45 Wf:60 G:trig:1 Wf:60 S | zone 45 261,751 | dp-orerival
+
+# CHECK: script file of zone 3 differs
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+galactic | dp-orerival | Pa G:warp:258 Wf:60 G:warp:344 Wf:60 G:warp:3 Wf:60 G:trig:1 Wf:60 S | zone 3 174,741 | dp-galactic
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+r204s | dp-galactic | Pa G:warp:345 Wf:60 S | zone 345 174,735 | dp-r204s
+
+# BEHIND: poketch (a refused leg made its start save)
+ravaged | dp-r204s | Pa G:warp:254 Wf:60 F:smash:2 F:smash:1 F:smash:0 G:warp:346 Wf:60 S | zone 346 180,699 | dp-ravaged
+
+# MAP: the people of zone 426 are not at the same tiles in D/P (13 in Platinum, 13 in D/P): a key run may meet one
+# MAP: the triggers of zone 426 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+floaroma | dp-ravaged | Pa G:warp:426 Wf:60 S | zone 426 172,671 | dp-floaroma
+
+# CHECK: script file of zone 347 differs
+# MAP: the people of zone 426 are not at the same tiles in D/P (13 in Platinum, 13 in D/P): a key run may meet one
+# MAP: the triggers of zone 426 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+r205s | dp-floaroma | Pa G:warp:347 Wf:60 G:trig:0 Wf:60 S | zone 347 211,662 | dp-r205s
+
+# CHECK: script file of zone 256 differs
+# MAP: the people of zone 256 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+meadow | dp-r205s | Pa G:warp:256 Wf:60 G:trig:0 Wf:60 S | zone 256 13,48 | dp-meadow
+
+# CHECK: script file of zone 200 differs
+# MAP: the people of zone 200 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# MAP: the people of zone 256 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# MAP: the people of zone 426 are not at the same tiles in D/P (13 in Platinum, 13 in D/P): a key run may meet one
+# MAP: the triggers of zone 426 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+windworks | dp-meadow | Pa G:warp:426 Wf:60 G:warp:347 Wf:60 G:warp:200 Wf:60 G:npc:0 Wf:60 G:bg:1 Wf:60 S | zone 200 243,655 | dp-windworks
+
+# CHECK: script file of zone 201 differs
+# MAP: the people of zone 200 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# MAP: the people of zone 201 are not at the same tiles in D/P (8 in Platinum, 7 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+mars | dp-windworks | Pa G:warp:201 Wf:60 G:trig:0 Wf:60 S | zone 201 19,7 | dp-mars
+
+# MAP: the people of zone 200 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# MAP: the people of zone 201 are not at the same tiles in D/P (8 in Platinum, 7 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+looker | dp-mars | Pa G:warp:200 Wf:300 S | zone 200 243,656 | dp-looker
+
+# MAP: the people of zone 200 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+forest | dp-looker | Pa G:warp:347 Wf:60 G:217,656 G:210,652 Wf:10 G:209,632 Wf:10 G:warp:203 Wf:60 S | zone 203 29,86 | dp-forest | defaultopts
+
+# CHECK: script file of zone 203 differs
+# BEHIND: poketch (a refused leg made its start save)
+cheryl | dp-forest | Pa G:28,86 G:trig:0 Wf:60 S | zone 203 28,85 | dp-cheryl
+
+# BEHIND: poketch (a refused leg made its start save)
+exitforest | dp-cheryl | Pa G:warp:349 Wf:60 S | zone 349 259,525 | dp-exitforest
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+eterna | dp-exitforest | Pa G:warp:65 Wf:60 S | zone 65 288,533 | dp-eterna
+
+# REFUSED: trigger 65:0 differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+# etrival | dp-eterna | Pa G:trig:0 Wf:60 S | zone 65 323,526 | dp-etrival
+
+# REFUSED: trigger 65:6 differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: etrival (a refused leg made its start save)
+# cutget | dp-etrival | Pa G:trig:6 Wf:60 S | zone 65 304,525 | dp-cutget
+
+# REFUSED: person 65:31 differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: cutget (a refused leg made its start save)
+# gymdoor | dp-cutget | Pa G:304,549 Wf:10 G:npc:31 Wf:30 S | zone 65 311,563 | dp-gymdoor
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 67 are not at the same tiles in D/P (5 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: gymdoor (a refused leg made its start save)
+gymin | dp-gymdoor | Pa G:warp:67 Wf:60 S | zone 67 11,27 | dp-gymin
+
+# REFUSED: person 67:2 differs
+# REFUSED: person 67:3 differs
+# REFUSED: person 67:4 differs
+# MAP: the people of zone 67 are not at the same tiles in D/P (5 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: gymdoor (a refused leg made its start save)
+# gymtr | dp-gymin | Pa G:npc:2 Wf:30 G:npc:3 Wf:30 G:npc:4 Wf:30 S | zone 67 3,7 | dp-gymtr
+
+# REFUSED: person 67:1 differs
+# MAP: the people of zone 67 are not at the same tiles in D/P (5 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: gymtr (a refused leg made its start save)
+# gardenia | dp-gymtr | Pa G:npc:1 Wf:60 S | zone 67 11,4 | dp-gardenia
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 67 are not at the same tiles in D/P (5 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 72 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: gardenia (a refused leg made its start save)
+galin | dp-gardenia | Pa G:warp:65 Wf:60 G:304,549 F:cut:15 Wf:30 G:warp:72 Wf:400 S | zone 72 11,15 | dp-galin
+
+# REFUSED: tile 72:20,8 is a wall in D/P
+# MAP: the people of zone 72 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 73 are not at the same tiles in D/P (5 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 74 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 75 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: gardenia (a refused leg made its start save)
+# galtop | dp-galin | G:20,8 G:warp:73 Wf:60 G:warp:74 Wf:60 G:warp:75 Wf:60 S | zone 75 3,3 | dp-galtop
+
+# REFUSED: person 75:0 differs
+# MAP: the people of zone 75 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: galtop (a refused leg made its start save)
+# jupiter | dp-galtop | Pa G:npc:0 Wf:120 S | zone 75 13,6 | dp-jupiter
+
+# CHECK: script file of zone 72 differs
+# CHECK: tile 72:11,15 behaviour differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 72 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 73 are not at the same tiles in D/P (5 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 74 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 75 are not at the same tiles in D/P (7 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+egg | dp-jupiter | Pa G:warp:74 Wf:60 G:warp:73 Wf:60 G:warp:72 Wf:60 G:11,15 KD:30 Wf:60 F:cut:15 Wf:30 G:trig:4 Wf:60 S | zone 65 308,541 | dp-egg
+
+# CHECK: script file of zone 71 differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+bike | dp-egg | Pa G:warp:71 Wf:60 G:npc:0 Wf:60 S | zone 71 3,6 | dp-bike
+
+# CHECK: script file of zone 84 differs
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 84 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+explorer | dp-bike | Pa G:warp:65 Wf:60 G:warp:84 Wf:60 G:npc:2:nota Wf:20 Ka:5 Pn Wf:60 S | zone 84 5,5 | dp-explorer
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 80 are not at the same tiles in D/P (3 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the triggers of zone 80 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 84 are not at the same tiles in D/P (4 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 350 are not at the same tiles in D/P (24 in Platinum, 23 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+cycle | dp-explorer | Pa G:warp:65 Wf:60 Bk Ky:4 Wf:60 G:304,549 G:warp:80 Wf:60 G:warp:350 Wf:60 S | zone 350 304,577 | dp-cycle
+
+# MAP: the people of zone 350 are not at the same tiles in D/P (24 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the triggers of zone 351 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+road | dp-cycle | Pa G:warp:351 Wf:60 S | zone 351 8,3 | dp-road
+
+# REFUSED: trigger 353:0 differs
+# MAP: the people of zone 350 are not at the same tiles in D/P (24 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the triggers of zone 351 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: jupiter (a refused leg made its start save)
+# r207 | dp-road | Pa G:door:5 Wf:30 G:warp:353 Wf:30 G:trig:0 Wf:60 S | zone 353 340,712 | dp-r207
+
+# REFUSED: trigger 207:0 differs
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r207 (a refused leg made its start save)
+# cyrus | dp-r207 | Pa G:warp:207 Wf:30 G:trig:0 Wf:60 S | zone 207 14,24 | dp-cyrus
+
+# MAP: the people of zone 354 are not at the same tiles in D/P (24 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: cyrus (a refused leg made its start save)
+r208 | dp-cyrus | Pa G:warp:354 Wf:30 G:warp:109 Wf:30 S | zone 109 1,7 | dp-gate208
+
+# REFUSED: trigger 86:0 differs
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: cyrus (a refused leg made its start save)
+# hearth | dp-gate208 | Pa G:warp:86 Wf:60 G:trig:0 Wf:60 S | zone 86 461,726 | dp-hearth
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 117 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the triggers of zone 117 are not at the same tiles in D/P (0 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: hearth (a refused leg made its start save)
+hall | dp-hearth | Pa G:warp:117 Wf:60 S | zone 117 16,11 | dp-hall
+
+# REFUSED: person 117:10 differs
+# MAP: the people of zone 117 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the triggers of zone 117 are not at the same tiles in D/P (0 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: hearth (a refused leg made its start save)
+# lobbyfan | dp-hall | Pa G:npc:10 Wf:60 S | zone 117 22,10 | dp-lobbyfan
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 88 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 88 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 117 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the triggers of zone 117 are not at the same tiles in D/P (0 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: lobbyfan (a refused leg made its start save)
+hgym | dp-lobbyfan | Pa G:warp:86 Wf:60 G:warp:88 Wf:60 S | zone 88 4,8 | dp-hgym
+
+# REFUSED: warp 89->90 is not in D/P
+# MAP: the people of zone 88 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 88 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 89 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 90 are not at the same tiles in D/P (4 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: lobbyfan (a refused leg made its start save)
+# hgym1 | dp-hgym | Pa G:warp:89 Wf:60 G:warp:90 Wf:60 S | zone 90 14,22 | dp-hgym1
+
+# REFUSED: warp 90->91 is not in D/P
+# REFUSED: person 91:0 differs
+# MAP: the people of zone 90 are not at the same tiles in D/P (4 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 91 are not at the same tiles in D/P (3 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 91 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: hgym1 (a refused leg made its start save)
+# fantina | dp-hgym1 | Pa G:warp:91 Wf:60 G:npc:0 Wf:60 S | zone 91 4,11 | dp-fantina
+
+# REFUSED: trigger 110:0 differs
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 88 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 88 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 91 are not at the same tiles in D/P (3 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 91 are not at the same tiles in D/P (0 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 110 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 110 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: fantina (a refused leg made its start save)
+# gate209 | dp-fantina | Pa G:warp:88 Wf:60 G:warp:86 Wf:60 G:warp:110 Wf:60 G:trig:0 Wf:60 S | zone 110 5,7 | dp-gate209
+
+# MAP: the people of zone 110 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 110 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 356 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the people of zone 433 are not at the same tiles in D/P (21 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the triggers of zone 433 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: gate209 (a refused leg made its start save)
+r209 | dp-gate209 | Pa G:warp:356 Wf:60 To:60000 G:warp:433 Wf:60 S | zone 433 560,671 | dp-r209
+
+# REFUSED: trigger 433:0 differs
+# MAP: the people of zone 433 are not at the same tiles in D/P (21 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the triggers of zone 433 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: gate209 (a refused leg made its start save)
+# solaceon | dp-r209 | Pa G:trig:0 Wf:60 S | zone 433 560,669 | dp-solaceon
+
+# MAP: the people of zone 382 are not at the same tiles in D/P (29 in Platinum, 28 in D/P): a key run may meet one
+# MAP: the people of zone 433 are not at the same tiles in D/P (21 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the triggers of zone 433 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: solaceon (a refused leg made its start save)
+r210 | dp-solaceon | Pa To:60000 G:warp:362 Wf:60 To:60000 G:warp:382 Wf:60 S | zone 382 576,603 | dp-r210
+
+# MAP: the people of zone 382 are not at the same tiles in D/P (29 in Platinum, 28 in D/P): a key run may meet one
+# BEHIND: solaceon (a refused leg made its start save)
+r215a | dp-r210 | Pa To:6000 G:592,597 Wf:5 To:6000 G:592,589 Wf:5 To:6000 G:587,588 Wf:5 To:6000 G:587,591 Wf:5 To:9000 G:605,593 Wf:30 To:9000 G:606,599 Wf:30 S | zone 382 606,599 | dp-r215a
+
+# MAP: the people of zone 382 are not at the same tiles in D/P (29 in Platinum, 28 in D/P): a key run may meet one
+# BEHIND: solaceon (a refused leg made its start save)
+r215b | dp-r215a | Pa To:6000 G:614,599 Wf:5 To:6000 G:614,583 Wf:5 To:6000 G:602,579 Wf:5 To:6000 F:cut:10 Wf:30 To:6000 G:619,579 Wf:5 To:6000 G:619,584 Wf:5 To:6000 G:620,590 Wf:5 S | zone 382 620,590 | dp-r215b
+
+# MAP: the people of zone 382 are not at the same tiles in D/P (29 in Platinum, 28 in D/P): a key run may meet one
+# BEHIND: solaceon (a refused leg made its start save)
+r215c | dp-r215b | Pa To:9000 G:639,583 Wf:5 To:9000 G:652,587 Wf:5 To:9000 G:652,591 Wf:5 To:9000 G:644,596 Wf:5 To:20000 G:warp:149 Wf:60 S | zone 149 1,7 | dp-r215c
+
+# REFUSED: trigger 132:1 differs
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: solaceon (a refused leg made its start save)
+# veil | dp-r215c | Pa G:warp:132 Wf:60 To:9000 G:trig:1 Wf:60 S | zone 132 684,616 | dp-veil
+
+# REFUSED: tile 133:14,26 is a wall in D/P
+# REFUSED: tile 133:3,9 is a wall in D/P
+# REFUSED: tile 133:9,17 is a wall in D/P
+# REFUSED: tile 133:3,16 is a wall in D/P
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 133 are not at the same tiles in D/P (6 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: veil (a refused leg made its start save)
+# vgym1 | dp-veil | Pa G:warp:133 Wf:60 To:9000 G:14,26 Wf:5 KR:8 Wf:10 Ka:4 Wf:60 To:9000 G:3,9 Wf:5 KD:8 Wf:10 Ka:4 Wf:60 To:9000 G:2,14 Wf:5 KR:8 Wf:10 Ka:4 Wf:60 To:9000 G:8,21 Wf:5 KU:8 Wf:10 Ka:4 Wf:60 To:9000 G:9,17 Wf:5 KL:8 Wf:10 Ka:4 Wf:60 To:9000 G:3,16 Wf:5 KD:8 Wf:10 Ka:4 Wf:60 S | zone 133 3,16 | dp-vgym1
+
+# REFUSED: tile 133:20,18 is a wall in D/P
+# REFUSED: tile 133:17,10 is a wall in D/P
+# MAP: the people of zone 133 are not at the same tiles in D/P (6 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: vgym1 (a refused leg made its start save)
+# vgym2 | dp-vgym1 | Pa To:9000 G:4,23 Wf:5 KU:8 Wf:10 Ka:4 Wf:60 To:9000 G:3,12 Wf:5 KR:8 Wf:10 Ka:4 Wf:60 To:9000 G:20,18 Wf:5 KU:8 Wf:10 Ka:4 Wf:60 To:9000 G:17,10 Wf:5 KL:8 Wf:10 Ka:4 Wf:60 To:9000 G:14,10 Wf:5 KL:8 Wf:10 Ka:4 Wf:60 To:9000 G:7,7 Wf:5 KR:8 Wf:10 Ka:4 Wf:60 S | zone 133 7,7 | dp-vgym2
+
+# CHECK: script file of zone 133 differs
+# MAP: the people of zone 133 are not at the same tiles in D/P (6 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: vgym2 (a refused leg made its start save)
+vleader | dp-vgym2 | Pa To:20000 G:npc:0 Wf:60 S | zone 133 12,5 | dp-vleader
+
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 133 are not at the same tiles in D/P (6 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: vgym2 (a refused leg made its start save)
+vout | dp-vleader | Pa G:warp:132 Wf:120 S | zone 132 684,612 | dp-vout
+
+# REFUSED: person 132:6 differs (D/P has uid 6 on that tile: map it by what its script does)
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 143 are not at the same tiles in D/P (5 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 143 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: vgym2 (a refused leg made its start save)
+# vwh | dp-vout | Pa To:9000 G:npc:6:nota Wf:20 Ka:5 Py To:30000 Wf:200 S | zone 143 8,11 | dp-vwh
+
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 143 are not at the same tiles in D/P (5 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 143 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 380 are not at the same tiles in D/P (28 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the people of zone 381 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+r214a | dp-vwh | Pa G:warp:132 Wf:60 G:warp:381 Wf:60 G:warp:380 Wf:60 To:9000 G:718,665 Wf:30 To:9000 G:718,684 Wf:30 To:9000 G:712,702 Wf:30 To:9000 G:729,731 Wf:30 To:9000 G:720,762 Wf:30 S | zone 336 720,762 | dp-r214a
+
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 376 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+r213a | dp-r214a | Pa To:9000 G:705,792 Wf:30 To:9000 G:700,799 Wf:30 To:9000 G:warp:376 Wf:60 To:3000 G:8,11 KD:20 Wf:60 To:9000 G:708,831 Wf:30 S | zone 373 708,831 | dp-r213a
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 374 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+r213b | dp-r213a | Pa To:9000 G:679,833 Wf:30 To:30000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:60 S | zone 120 639,812 | dp-r213b
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+pgym0 | dp-r213b | Pa To:30000 G:warp:122 Wf:60 S | zone 122 13,42 | dp-pgym0
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym1 | dp-pgym0 | Pa To:9000 G:13,26 Wf:10 To:9000 G:5,26 Wf:10 To:9000 G:5,34 Wf:10 To:9000 G:3,34 Wf:200 S | zone 122 3,34 | dp-pgym1
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym2 | dp-pgym1 | Pa To:9000 G:7,33 Wf:10 To:9000 G:7,28 Wf:10 To:9000 G:16,28 Wf:10 To:9000 G:16,22 Wf:10 To:9000 G:13,22 Wf:10 To:30000 G:13,9 Wf:10 To:9000 G:17,9 Wf:200 S | zone 122 17,9 | dp-pgym2
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym3 | dp-pgym2 | Pa To:9000 G:16,20 Wf:10 To:9000 G:5,20 Wf:10 To:9000 G:5,24 Wf:10 To:30000 G:9,24 Wf:200 S | zone 122 9,24 | dp-pgym3
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym4 | dp-pgym3 | Pa To:9000 G:6,24 Wf:10 To:9000 G:6,34 Wf:10 To:9000 G:14,33 Wf:10 To:9000 G:19,33 Wf:10 To:30000 G:19,26 Wf:10 To:9000 G:20,26 Wf:10 To:30000 G:20,13 Wf:10 To:9000 G:19,13 Wf:200 S | zone 122 19,13 | dp-pgym4
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym5 | dp-pgym4 | Pa To:9000 G:19,16 Wf:10 To:9000 G:21,16 Wf:10 To:9000 G:21,31 Wf:10 To:9000 G:23,31 Wf:200 S | zone 122 23,31 | dp-pgym5
+
+# BEHIND: vwh (a refused leg made its start save)
+pgym6 | dp-pgym5 | Pa To:9000 G:23,7 Wf:10 To:30000 G:7,7 Wf:10 To:9000 G:7,16 Wf:10 To:30000 G:5,9 Wf:10 To:30000 G:4,6 Wf:10 To:9000 G:3,6 Wf:200 S | zone 122 3,6 | dp-pgym6
+
+# CHECK: script file of zone 122 differs
+# BEHIND: vwh (a refused leg made its start save)
+pleader | dp-pgym6 | Pa To:30000 G:13,9 Wf:10 To:9000 G:13,5 Wf:10 To:30000 G:npc:0 Wf:60 S | zone 122 13,5 | dp-pleader
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+pout | dp-pleader | Pa To:9000 G:12,3 Wf:10 To:9000 G:1,3 Wf:10 To:9000 G:1,37 Wf:10 To:9000 G:9,37 Wf:10 To:9000 G:9,41 Wf:10 To:9000 G:warp:120 Wf:300 S | zone 120 589,829 | dp-pout
+
+# REFUSED: trigger 120:2 differs
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: vwh (a refused leg made its start save)
+# pbomb | dp-pout | Pa To:30000 G:trig:2 Wf:60 S | zone 120 611,811 | dp-pbomb
+
+# CHECK: script file of zone 120 differs
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: pbomb (a refused leg made its start save)
+pgrunt | dp-pbomb | Pa To:9000 G:637,811 G:npc:21:nota Wf:20 Ka:5 Wf:200 S | zone 120 637,811 | dp-pgrunt
+
+# REFUSED: person 373:30 differs
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 374 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: pbomb (a refused leg made its start save)
+# r213c | dp-pgrunt | Pa To:9000 G:warp:374 Wf:30 To:9000 G:warp:373 Wf:30 To:9000 G:npc:30:nota Wf:20 Ka:5 Wf:300 S | zone 373 653,812 | dp-r213c
+
+# REFUSED: person 373:30 differs
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# BEHIND: r213c (a refused leg made its start save)
+# r213d | dp-r213c | Pa To:9000 G:672,824 Wf:10 To:9000 G:npc:30:nota Wf:20 Ka:5 Wf:400 S | zone 373 683,834 | dp-r213d
+
+# CHECK: script file of zone 376 differs
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 376 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+vlk1 | dp-r213d | Pa To:9000 G:708,831 Wf:30 To:9000 G:warp:376 Wf:60 To:9000 G:8,3 KU:20 Wf:60 To:9000 G:700,799 Wf:30 To:9000 G:npc:5:nota Wf:20 Ka:5 Wf:300 S | zone 336 719,791 | dp-vlk1
+
+# CHECK: script file of zone 336 differs
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+vlk2 | dp-vlk1 | Pa To:30000 G:npc:5 Wf:300 S | zone 336 722,769 | dp-vlk2
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 374 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 376 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+pr1 | dp-vlk2 | Pa To:30000 G:720,791 Wf:10 To:30000 G:700,799 Wf:30 To:9000 G:warp:376 Wf:60 To:3000 G:8,11 KD:20 Wf:60 To:9000 G:708,831 Wf:30 To:30000 G:679,833 Wf:30 To:30000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:60 S | zone 120 639,812 | dp-pr1
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r212a | dp-pr1 | Pa To:30000 G:606,833 Wf:10 To:30000 G:590,846 Wf:10 To:30000 G:578,847 Wf:10 To:30000 G:550,847 Wf:10 To:6000 G:522,847 Wf:60 S | zone 371 522,847 | dp-r212a
+
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r212b | dp-r212a | Pa To:9000 G:500,849 Wf:10 To:12000 G:460,836 Wf:60 S | zone 371 460,836 | dp-r212b
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r212c | dp-r212b | Pa To:12000 G:459,800 Wf:10 To:12000 G:459,770 Wf:10 To:9000 G:warp:111 Wf:60 To:9000 G:warp:86 Wf:60 S | zone 86 458,729 | dp-r212c
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 110 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 110 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 356 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+hh1 | dp-r212c | Pa To:9000 G:warp:110 Wf:60 To:9000 G:warp:356 Wf:60 S | zone 356 512,726 | dp-hh1
+
+# MAP: the people of zone 356 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r209a | dp-hh1 | Pa To:12000 G:560,676 Wf:60 S | zone 356 560,676 | dp-r209a
+
+# MAP: the people of zone 356 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r210a | dp-r209a | Pa To:12000 G:560,650 Wf:10 To:12000 G:561,600 Wf:60 S | zone 362 561,600 | dp-r210a
+
+# CHECK: script file of zone 362 differs
+# BEHIND: r213d (a refused leg made its start save)
+r210b | dp-r210a | Pa To:9000 G:npc:19:nota Wf:20 Ka:5 Wf:300 S | zone 362 561,588 | dp-r210b
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r210c | dp-r210b | Pa To:12000 G:561,560 Wf:10 To:12000 G:560,540 Wf:60 S | zone 363 560,540 | dp-r210c
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r210d | dp-r210c | Pa To:12000 G:545,533 Wf:10 To:12000 G:540,528 Wf:10 To:12000 G:538,524 Wf:10 To:12000 G:538,522 Wf:60 S | zone 363 538,522 | dp-r210d
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+r210e | dp-r210d | Pa To:12000 G:521,528 Wf:5 To:12000 G:505,530 Wf:60 S | zone 363 505,530 | dp-r210e
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel1 | dp-r210e | Pa To:12000 G:485,530 Wf:5 To:12000 G:476,538 Wf:5 To:12000 G:466,540 Wf:60 S | zone 442 466,540 | dp-cel1
+
+# CHECK: script file of zone 442 differs
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel2 | dp-cel1 | Pa To:12000 G:trig:0 Wf:30 To:3000 Wf:60 S | zone 442 465,538 | dp-cel2
+
+# CHECK: script file of zone 442 differs
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel3 | dp-cel2 | Pa To:12000 G:npc:2:nota Wf:20 Ka:5 Py Wf:1500 S | zone 442 463,523 | dp-cel3
+
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# MAP: the people of zone 449 are not at the same tiles in D/P (3 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel4 | dp-cel3 | Pa To:12000 G:warp:449 Wf:60 To:12000 G:bg:0:nota Wf:20 Ka:5 Py Wf:1500 S | zone 449 9,3 | dp-cel4
+
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# MAP: the people of zone 449 are not at the same tiles in D/P (3 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel5 | dp-cel4 | Pa To:12000 G:warp:442 Wf:600 S | zone 442 463,522 | dp-cel5
+
+# MAP: the people of zone 218 are not at the same tiles in D/P (19 in Platinum, 16 in D/P): a key run may meet one
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel6 | dp-cel5 | Pa To:12000 G:436,528 Wf:10 To:12000 G:warp:218 Wf:60 S | zone 218 29,35 | dp-cel6
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# MAP: the people of zone 442 are not at the same tiles in D/P (12 in Platinum, 11 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel7 | dp-cel5 | Pa To:12000 G:466,540 Wf:5 To:12000 G:485,530 Wf:5 To:12000 G:495,530 Wf:5 To:12000 G:505,530 Wf:60 S | zone 363 505,530 | dp-cel7
+
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel8 | dp-cel7 | Pa To:12000 G:510,531 Wf:5 To:12000 G:510,535 Wf:5 To:12000 G:517,535 Wf:5 To:12000 G:517,541 Wf:5 To:12000 G:521,541 Wf:5 To:12000 G:521,528 Wf:5 To:12000 G:538,522 Wf:5 To:12000 G:538,524 Wf:5 To:12000 G:538,527 Wf:5 To:12000 G:542,527 Wf:5 To:12000 G:542,531 Wf:5 To:12000 G:545,533 Wf:5 To:12000 G:560,540 Wf:60 S | zone 363 560,540 | dp-cel8
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 110 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the triggers of zone 110 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 363 are not at the same tiles in D/P (26 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel9 | dp-cel8 | Pa To:12000 G:561,560 Wf:5 To:12000 G:561,588 Wf:5 To:12000 G:561,600 Wf:5 To:12000 G:560,650 Wf:5 To:12000 G:560,676 Wf:5 To:12000 G:558,689 Wf:5 To:12000 G:558,699 Wf:5 To:12000 G:560,707 Wf:5 To:12000 G:555,708 Wf:5 To:12000 G:555,712 Wf:5 To:12000 G:554,716 Wf:5 To:12000 G:549,716 Wf:5 To:12000 G:549,722 Wf:5 To:12000 G:545,722 Wf:5 To:12000 G:535,722 Wf:5 To:12000 G:527,724 Wf:5 To:12000 G:523,726 Wf:5 To:12000 G:512,726 Wf:5 To:12000 G:warp:110 Wf:60 To:12000 G:warp:86 Wf:60 S | zone 86 505,726 | dp-cel9
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 354 are not at the same tiles in D/P (24 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel10 | dp-cel9 | Pa To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:426,719 Wf:5 To:12000 G:426,715 Wf:5 To:12000 G:422,715 Wf:5 To:12000 G:422,722 Wf:5 To:12000 G:421,724 Wf:5 To:12000 G:405,724 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:warp:353 Wf:60 S | zone 353 341,712 | dp-cel10
+
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel11 | dp-cel10 | Pa To:12000 G:310,716 Wf:5 To:12000 G:306,717 Wf:5 KD:40 Wf:30 To:12000 G:300,735 Wf:5 To:12000 G:300,750 Wf:5 S | zone 45 300,750 | dp-cel11
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel12 | dp-cel11 | Pa To:12000 G:warp:258 Wf:60 To:12000 G:warp:344 Wf:60 To:12000 G:warp:3 Wf:60 To:12000 G:191,757 Wf:5 S | zone 3 191,757 | dp-cel12
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 388 are not at the same tiles in D/P (21 in Platinum, 14 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel13 | dp-cel12 | Pa To:12000 G:warp:389 Wf:60 To:12000 G:warp:388 Wf:60 S | zone 388 121,758 | dp-cel13
+
+# MAP: the people of zone 388 are not at the same tiles in D/P (21 in Platinum, 14 in D/P): a key run may meet one
+# MAP: the triggers of zone 390 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel14 | dp-cel13 | Pa To:12000 G:104,750 Wf:5 F:surf Wf:60 To:12000 G:78,745 Wf:5 To:12000 G:warp:390 Wf:60 S | zone 390 10,7 | dp-cel14
+
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the triggers of zone 390 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel15 | dp-cel14 | Pa To:12000 G:warp:33 Wf:60 S | zone 33 63,754 | dp-cel15
+
+# CHECK: script file of zone 33 differs
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel16 | dp-cel15 | Pa To:12000 G:trig:0 Wf:60 S | zone 33 47,726 | dp-cel16
+
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel17 | dp-cel16 | Pa To:12000 G:warp:35 Wf:60 To:12000 G:24,13 Wf:40 To:12000 G:29,22 Wf:40 To:12000 G:21,22 Wf:40 To:12000 G:18,22 Wf:40 To:12000 G:5,26 Wf:40 To:12000 G:2,22 Wf:40 S | zone 35 2,19 | dp-cel17
+
+# BEHIND: r213d (a refused leg made its start save)
+cel18 | dp-cel17 | Pa To:12000 G:10,4 Wf:40 To:12000 G:19,4 Wf:40 To:12000 G:26,16 Wf:40 To:12000 G:29,22 Wf:40 To:12000 G:29,9 Wf:40 To:12000 G:25,9 Wf:40 To:12000 G:16,9 Wf:40 S | zone 35 16,9 | dp-cel18
+
+# CHECK: script file of zone 35 differs
+# BEHIND: r213d (a refused leg made its start save)
+cel19 | dp-cel18 | Pa To:30000 G:npc:4 Wf:60 S | zone 35 16,4 | dp-cel19
+
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+cel20 | dp-cel19 | Pa To:12000 G:19,4 Wf:40 To:12000 G:29,7 Wf:40 To:12000 G:26,26 Wf:40 To:12000 G:2,23 Wf:40 To:12000 G:7,9 Wf:40 To:12000 G:warp:33 Wf:60 S | zone 33 39,732 | dp-cel20
+
+# REFUSED: person 33:18 differs
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# BEHIND: r213d (a refused leg made its start save)
+# cel21 | dp-cel20 | Pa To:12000 G:npc:18 Wf:60 S | zone 33 36,719 | dp-cel21
+
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the people of zone 38 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 39 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+cel22 | dp-cel21 | Pa To:12000 G:warp:38 Wf:60 To:12000 G:warp:39 Wf:60 To:12000 G:warp:40 To:15000 Wf:60 S | zone 40 7,7 | dp-cel22
+
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the people of zone 38 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 39 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+cel23 | dp-cel22 | Pa To:12000 G:warp:39 Wf:60 To:12000 G:warp:38 Wf:60 To:12000 G:warp:33 Wf:600 S | zone 33 37,719 | dp-cel23
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 33 are not at the same tiles in D/P (19 in Platinum, 18 in D/P): a key run may meet one
+# MAP: the people of zone 388 are not at the same tiles in D/P (21 in Platinum, 14 in D/P): a key run may meet one
+# MAP: the triggers of zone 390 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+cel24 | dp-cel23 | Pa To:12000 G:warp:390 Wf:60 To:12000 G:warp:388 Wf:60 To:12000 G:78,745 Wf:5 F:surf Wf:60 To:12000 G:104,750 Wf:5 To:12000 G:warp:389 Wf:60 To:12000 G:warp:3 Wf:60 S | zone 3 128,758 | dp-cel24
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+cor1 | dp-cel24 | Pa To:12000 G:warp:344 Wf:60 To:12000 G:warp:258 Wf:60 To:12000 G:warp:45 Wf:60 Bk Ky:4 Wf:60 To:20000 G:warp:207 Wf:60 S | zone 207 4,8 | dp-cor1
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 354 are not at the same tiles in D/P (24 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+cor2 | dp-cor1 | Pa To:30000 G:warp:354 Wf:60 To:30000 G:warp:109 Wf:60 To:30000 G:warp:86 Wf:60 S | zone 86 454,726 | dp-cor2
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 367 are not at the same tiles in D/P (30 in Platinum, 28 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+pas1 | dp-cor2 | Pa To:30000 Ky:4 Wf:60 G:warp:111 Wf:60 To:30000 G:warp:367 Wf:60 To:3000 G:458,752 To:3000 G:460,770 To:6000 G:458,788 To:6000 G:459,798 To:6000 G:464,809 To:6000 G:460,823 To:6000 G:459,830 To:6000 G:460,838 Wf:30 S | zone 371 460,838 | dp-pas1
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+pas2 | dp-pas1 | Pa To:9000 G:500,849 Wf:10 To:9000 G:522,847 Wf:10 To:9000 G:540,849 Wf:10 To:9000 G:568,856 Wf:10 To:9000 G:578,847 Wf:30 S | zone 120 578,847 | dp-pas2
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 374 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+pas3 | dp-pas2 | Pa To:9000 G:590,846 Wf:10 To:9000 G:606,833 Wf:10 To:9000 G:638,812 Wf:30 To:9000 G:warp:374 Wf:60 To:9000 G:warp:373 Wf:30 To:9000 G:672,824 Wf:10 To:9000 G:708,831 Wf:30 S | zone 373 708,831 | dp-pas3
+
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 376 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+pas4 | dp-pas3 | Pa To:9000 G:warp:376 Wf:60 To:9000 G:8,3 KU:20 Wf:60 To:9000 G:700,799 Wf:30 To:9000 G:720,762 Wf:30 To:9000 G:718,761 KL:30 Wf:60 S | zone 314 52,11 | dp-pas4
+
+# BEHIND: cel21 (a refused leg made its start save)
+pas5 | dp-pas4 | Pa To:20000 G:warp:316 Wf:60 S | zone 316 14,29 | dp-pas5
+
+# CHECK: script file of zone 316 differs
+# BEHIND: cel21 (a refused leg made its start save)
+pas6 | dp-pas5 | Pa To:20000 G:npc:1 Wf:300 S | zone 316 14,20 | dp-pas6
+
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst1 | dp-pas6 | Pa To:20000 G:warp:314 Wf:60 To:20000 G:warp:336 Wf:60 S | zone 336 717,761 | dp-wst1
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 336 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 373 are not at the same tiles in D/P (34 in Platinum, 33 in D/P): a key run may meet one
+# MAP: the people of zone 374 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 376 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst2 | dp-wst1 | Pa To:9000 G:warp:376 Wf:60 To:9000 G:door:1 Wf:60 To:9000 G:672,824 Wf:10 To:9000 G:warp:374 Wf:60 To:9000 G:warp:120 Wf:30 S | zone 120 639,812 | dp-wst2
+
+# MAP: the people of zone 120 are not at the same tiles in D/P (29 in Platinum, 27 in D/P): a key run may meet one
+# MAP: the triggers of zone 120 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst3 | dp-wst2 | Pa To:9000 G:606,833 Wf:10 To:9000 G:590,846 Wf:10 To:9000 G:568,856 Wf:10 To:9000 G:540,849 Wf:10 To:9000 G:522,847 Wf:10 To:9000 G:500,849 Wf:10 To:9000 G:460,838 Wf:30 S | zone 371 460,838 | dp-wst3
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 371 are not at the same tiles in D/P (44 in Platinum, 42 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst4 | dp-wst3 | Pa To:3000 G:459,830 To:6000 G:460,823 To:6000 G:464,809 To:6000 G:459,798 To:6000 G:458,788 To:6000 G:460,770 To:6000 G:458,752 To:9000 G:warp:111 Wf:60 To:9000 G:warp:86 Wf:30 S | zone 86 458,729 | dp-wst4
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 354 are not at the same tiles in D/P (24 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst5 | dp-wst4 | Pa To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:426,719 Wf:5 To:12000 G:426,715 Wf:5 To:12000 G:422,715 Wf:5 To:12000 G:422,722 Wf:5 To:12000 G:421,724 Wf:5 To:12000 G:405,724 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:warp:353 Wf:60 S | zone 353 341,712 | dp-wst5
+
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst6 | dp-wst5 | Pa To:12000 G:310,716 Wf:5 To:12000 G:306,717 Wf:5 KD:40 Wf:30 To:12000 G:300,735 Wf:5 To:12000 G:300,750 Wf:5 S | zone 45 300,750 | dp-wst6
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst7 | dp-wst6 | Pa To:12000 G:warp:258 Wf:60 To:12000 G:warp:344 Wf:60 To:12000 G:warp:3 Wf:60 To:12000 G:191,757 Wf:5 S | zone 3 191,757 | dp-wst7
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst8 | dp-wst7 | Pa To:12000 G:warp:343 Wf:60 To:12000 G:warp:342 Wf:60 S | zone 342 159,845 | dp-wst8
+
+# MAP: the people of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the triggers of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+wst9 | dp-wst8 | Pa To:12000 G:warp:334 Wf:60 To:12000 G:warp:312 Wf:200 S | zone 312 47,54 | dp-wst9
+
+# CHECK: script file of zone 312 differs
+# BEHIND: cel21 (a refused leg made its start save)
+ver1 | dp-wst9 | Pa To:30000 G:npc:7 Wf:60 S | zone 312 55,39 | dp-ver1
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the triggers of zone 334 are not at the same tiles in D/P (1 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 342 are not at the same tiles in D/P (13 in Platinum, 12 in D/P): a key run may meet one
+# MAP: the triggers of zone 342 are not at the same tiles in D/P (6 in Platinum, 3 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver2 | dp-ver1 | Pa To:12000 G:warp:334 Wf:60 To:12000 G:warp:342 Wf:60 To:12000 G:warp:343 Wf:60 To:12000 G:warp:3 Wf:60 S | zone 3 177,799 | dp-ver2
+
+# MAP: the people of zone 3 are not at the same tiles in D/P (33 in Platinum, 32 in D/P): a key run may meet one
+# MAP: the triggers of zone 3 are not at the same tiles in D/P (6 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 344 are not at the same tiles in D/P (15 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the people of zone 350 are not at the same tiles in D/P (24 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 353 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the triggers of zone 353 are not at the same tiles in D/P (1 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver3 | dp-ver2 | Pa To:12000 G:warp:344 Wf:60 To:12000 G:warp:258 Wf:60 To:12000 G:warp:45 Wf:60 Bk Ky:4 Wf:60 To:12000 G:warp:353 Wf:30 To:12000 G:warp:350 Wf:30 S | zone 350 306,701 | dp-ver3
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 80 are not at the same tiles in D/P (3 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the triggers of zone 80 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# MAP: the people of zone 350 are not at the same tiles in D/P (24 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the triggers of zone 351 are not at the same tiles in D/P (2 in Platinum, 1 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver4 | dp-ver3 | Pa To:12000 G:warp:351 Wf:60 To:12000 G:door:2 Wf:60 To:12000 G:warp:80 Wf:60 To:12000 G:warp:65 Wf:60 S | zone 65 304,569 | dp-ver4
+
+# MAP: the people of zone 65 are not at the same tiles in D/P (34 in Platinum, 31 in D/P): a key run may meet one
+# MAP: the triggers of zone 65 are not at the same tiles in D/P (7 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 218 are not at the same tiles in D/P (19 in Platinum, 16 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver5 | dp-ver4 | Pa To:12000 G:warp:365 Wf:60 To:12000 G:warp:218 Wf:60 S | zone 218 2,41 | dp-ver5
+
+# MAP: the people of zone 218 are not at the same tiles in D/P (19 in Platinum, 16 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver6 | dp-ver5 | Pa To:12000 F:smash:5 Wf:30 To:12000 F:strength:9:R:2 Wf:30 To:12000 F:strength:7:U:3 Wf:30 To:12000 G:warp:219 Wf:60 S | zone 219 8,60 | dp-ver6
+
+# MAP: the people of zone 383 are not at the same tiles in D/P (17 in Platinum, 15 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver7 | dp-ver6 | Pa To:3000 G:3,50 Wf:5 To:3000 G:3,30 Wf:5 To:3000 G:3,14 Wf:5 To:3000 G:3,5 Wf:5 To:3000 G:warp:217 Wf:60 To:6000 G:warp:383 Wf:60 S | zone 383 375,403 | dp-ver7
+
+# MAP: the people of zone 383 are not at the same tiles in D/P (17 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver8 | dp-ver7 | Pa To:12000 G:warp:385 Wf:60 S | zone 385 304,383 | dp-ver8
+
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver9 | dp-ver8 | Pa To:12000 G:290,287 Wf:5 S | zone 385 290,287 | dp-ver9
+
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver10 | dp-ver9 | Pa To:12000 G:290,272 Wf:5 To:12000 G:304,268 Wf:5 S | zone 385 304,268 | dp-ver10
+
+# MAP: the people of zone 340 are not at the same tiles in D/P (4 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the triggers of zone 340 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+ver11 | dp-ver10 | Pa To:12000 G:warp:340 Wf:60 S | zone 340 310,255 | dp-ver11
+
+# REFUSED: trigger 340:0 differs
+# MAP: the people of zone 340 are not at the same tiles in D/P (4 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the triggers of zone 340 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: cel21 (a refused leg made its start save)
+# ver12 | dp-ver11 | Pa To:12000 G:trig:0 Wf:60 S | zone 340 310,244 | dp-ver12
+
+# MAP: the people of zone 165 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 340 are not at the same tiles in D/P (4 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the triggers of zone 340 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver12 (a refused leg made its start save)
+ver13 | dp-ver12 | Pa To:12000 G:warp:165 Wf:60 S | zone 165 352,238 | dp-ver13
+
+# MAP: the people of zone 165 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 167 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: ver12 (a refused leg made its start save)
+ver14 | dp-ver13 | Pa To:12000 G:warp:167 Wf:60 S | zone 167 11,28 | dp-ver14
+
+# CHECK: tile 167:5,3 behaviour differs
+# CHECK: tile 167:5,11 behaviour differs
+# CHECK: tile 167:7,14 behaviour differs
+# CHECK: tile 167:15,16 behaviour differs
+# CHECK: tile 167:1,8 behaviour differs
+# MAP: the people of zone 167 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: ver12 (a refused leg made its start save)
+ver15 | dp-ver14 | Pa To:30000 G:1,3 Wf:10 G:5,3 Wf:10 G:5,11 Wf:10 G:16,11 Wf:10 G:7,11 Wf:10 G:7,14 Wf:10 G:13,14 Wf:10 G:15,14 Wf:10 G:15,16 Wf:10 G:9,16 Wf:10 G:1,22 Wf:10 G:1,8 Wf:10 G:19,8 Wf:10 G:4,8 Wf:10 G:4,22 Wf:10 G:11,5 Wf:20 S | zone 167 11,5 | dp-ver15
+
+# CHECK: script file of zone 167 differs
+# MAP: the people of zone 167 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: ver12 (a refused leg made its start save)
+ver16 | dp-ver15 | Pa To:30000 G:npc:0 Wf:60 S | zone 167 11,4 | dp-ver16
+
+# REFUSED: person 385:10 differs (D/P has uid 10 on that tile: map it by what its script does)
+# MAP: the people of zone 165 are not at the same tiles in D/P (12 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 167 are not at the same tiles in D/P (27 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 340 are not at the same tiles in D/P (4 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the triggers of zone 340 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver12 (a refused leg made its start save)
+# ver17 | dp-ver16 | Pa To:20000 G:warp:165 Wf:60 To:12000 G:warp:340 Wf:60 To:12000 G:warp:385 Wf:60 To:12000 G:304,268 Wf:5 To:12000 G:290,272 Wf:5 To:12000 G:290,287 Wf:5 To:12000 G:npc:10 Wf:30 S | zone 385 296,304 | dp-ver17 | defaultopts
+
+# MAP: the people of zone 340 are not at the same tiles in D/P (4 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the triggers of zone 340 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 385 are not at the same tiles in D/P (19 in Platinum, 15 in D/P): a key run may meet one
+# MAP: the triggers of zone 385 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver17 (a refused leg made its start save)
+ver18 | dp-ver17 | Pa To:12000 G:290,287 Wf:5 To:12000 G:290,272 Wf:5 To:12000 G:304,268 Wf:5 To:12000 G:warp:340 Wf:60 To:12000 F:climb Wf:30 To:12000 G:warp:318 Wf:60 S | zone 318 16,45 | dp-ver18
+
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: ver17 (a refused leg made its start save)
+ver19 | dp-ver18 | F:fly:132 Wf:60 S | zone 132 717,612 | dp-ver19
+
+# REFUSED: person 132:23 differs
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# BEHIND: ver17 (a refused leg made its start save)
+# ver20 | dp-ver19 | Pa To:12000 G:npc:23 Wf:60 S | zone 132 722,593 | dp-ver20
+
+# REFUSED: trigger 143:0 differs
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 143 are not at the same tiles in D/P (5 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 143 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver20 (a refused leg made its start save)
+# ver21 | dp-ver20 | Pa To:12000 G:warp:143 Wf:60 G:trig:0 Wf:60 S | zone 143 8,8 | dp-ver21
+
+# MAP: the people of zone 143 are not at the same tiles in D/P (5 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 143 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 305 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 306 are not at the same tiles in D/P (7 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: ver21 (a refused leg made its start save)
+ver22 | dp-ver21 | G:warp:310 Wf:30 G:38,17 Wf:10 To:12000 G:37,12 Wf:20 G:60,12 Wf:10 G:75,8 Wf:10 To:12000 G:warp:309 Wf:60 G:warp:305 Wf:60 G:door:10 Wf:30 G:door:12 Wf:30 G:door:3 Wf:30 G:door:5 Wf:30 G:door:1 Wf:30 G:warp:310 Wf:60 G:item:5 Pa Wf:60 S | zone 310 21,5 | dp-ver22
+
+# CHECK: script file of zone 310 differs
+# CHECK: script file of zone 305 differs
+# MAP: the people of zone 132 are not at the same tiles in D/P (30 in Platinum, 26 in D/P): a key run may meet one
+# MAP: the people of zone 143 are not at the same tiles in D/P (5 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 143 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 305 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# BEHIND: ver21 (a refused leg made its start save)
+ver23 | dp-ver22 | G:npc:6:nota Wf:20 Ka:5 Py Pa Wf:60 G:warp:143 Wf:40 G:warp:132 Wf:40 G:door:14 Wf:60 G:npc:5:nota Wf:20 Ka:5 Py Pa Wf:60 Wf:20 S | zone 305 22,19 | dp-ver23
+
+# REFUSED: door 306:10 differs
+# REFUSED: Platinum-only zone 569
+# REFUSED: ends in Platinum-only zone 569
+# MAP: the people of zone 305 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 306 are not at the same tiles in D/P (7 in Platinum, 5 in D/P): a key run may meet one
+# BEHIND: ver21 (a refused leg made its start save)
+# ver24 | dp-ver23 | G:door:4 Wf:40 G:door:10 Wf:60 Pa To:12000 G:trig:0 Wf:60 S | zone 569 19,13 | dp-ver24
+
+# REFUSED: Platinum-only zone 569
+# BEHIND: ver24 (a refused leg made its start save)
+# ver25 | dp-ver24 | G:door:1 Wf:40 G:door:4 Wf:40 Pa To:20000 G:door:4 Wf:40 G:door:2 Wf:60 G:npc:1:nota Wf:20 Ka:5 Py Pa Wf:60 Wf:20 S | zone 308 8,15 | dp-ver25
+
+# CHECK: script file of zone 308 differs
+# BEHIND: ver25 (a refused leg made its start save)
+ver26 | dp-ver25 | Pa To:20000 G:trig:0 Wf:60 S | zone 308 8,11 | dp-ver26
+
+# CHECK: script file of zone 494 differs
+# MAP: the people of zone 494 are not at the same tiles in D/P (5 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 497 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: ver25 (a refused leg made its start save)
+ver27 | dp-ver26 | G:warp:497 Wf:60 To:12000 G:warp:494 Wf:60 Pa To:20000 G:npc:0 Wf:60 S | zone 494 8,7 | dp-ver27
+
+# MAP: the people of zone 494 are not at the same tiles in D/P (5 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: ver25 (a refused leg made its start save)
+ver28 | dp-ver27 | G:bg:3:nota Wf:20 Ka:5 Py Pa Pa Wf:60 S | zone 494 8,6 | dp-ver28
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 305 are not at the same tiles in D/P (11 in Platinum, 10 in D/P): a key run may meet one
+# MAP: the people of zone 494 are not at the same tiles in D/P (5 in Platinum, 4 in D/P): a key run may meet one
+# MAP: the people of zone 497 are not at the same tiles in D/P (3 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: ver25 (a refused leg made its start save)
+ver29 | dp-ver28 | G:warp:497 Wf:60 G:warp:308 Wf:60 G:warp:305 Wf:60 To:12000 G:warp:132 Wf:60 F:fly:86 Wf:60 S | zone 86 465,698 | dp-ver29
+
+# MAP: the people of zone 86 are not at the same tiles in D/P (36 in Platinum, 36 in D/P): a key run may meet one
+# MAP: the triggers of zone 86 are not at the same tiles in D/P (1 in Platinum, 3 in D/P): a key run may meet one
+# MAP: the people of zone 208 are not at the same tiles in D/P (9 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 208 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 354 are not at the same tiles in D/P (24 in Platinum, 24 in D/P): a key run may meet one
+# BEHIND: ver25 (a refused leg made its start save)
+ver30 | dp-ver29 | To:12000 G:warp:109 Wf:60 To:12000 G:warp:354 Wf:60 To:12000 G:421,716 Wf:5 To:12000 G:warp:207 Wf:60 To:12000 G:5,5 Wf:5 To:12000 G:6,5 Wf:5 F:surf Wf:60 To:12000 G:18,5 Wf:5 To:12000 G:27,10 Wf:5 F:climb Wf:30 To:12000 G:warp:208 Wf:60 S | zone 208 27,48 | dp-ver30
+
+# REFUSED: trigger 208:0 differs
+# MAP: the people of zone 208 are not at the same tiles in D/P (9 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 208 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver25 (a refused leg made its start save)
+# ver31 | dp-ver30 | To:12000 G:14,44 Wf:5 F:strength:8:D:5 Wf:30 To:12000 G:12,49 Wf:5 To:12000 G:12,40 Wf:5 To:12000 G:8,41 Wf:5 To:12000 G:8,33 Wf:5 To:12000 G:10,30 Wf:5 To:12000 G:26,30 Wf:5 To:12000 G:26,33 Wf:5 To:12000 G:22,33 Wf:5 To:12000 G:22,31 Wf:5 To:12000 G:16,31 Wf:5 To:12000 G:16,26 Wf:5 To:12000 G:12,25 Wf:5 Pa To:20000 G:trig:0 Wf:60 S | zone 208 11,25 | dp-ver31
+
+# MAP: the people of zone 208 are not at the same tiles in D/P (9 in Platinum, 5 in D/P): a key run may meet one
+# MAP: the triggers of zone 208 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the people of zone 212 are not at the same tiles in D/P (10 in Platinum, 8 in D/P): a key run may meet one
+# BEHIND: ver31 (a refused leg made its start save)
+ver32 | dp-ver31 | To:12000 G:door:2 Wf:60 To:12000 G:warp:209 Wf:60 Pa To:12000 G:warp:211 Wf:60 Pa To:12000 G:31,23 Wf:5 F:climb Wf:30 To:12000 G:door:1 Wf:60 Pa To:12000 G:7,17 Wf:5 F:climb Wf:30 To:12000 G:door:4 Wf:60 S | zone 210 42,40 | dp-ver32
+
+# MAP: the people of zone 220 are not at the same tiles in D/P (6 in Platinum, 14 in D/P): a key run may meet one
+# MAP: the triggers of zone 220 are not at the same tiles in D/P (3 in Platinum, 8 in D/P): a key run may meet one
+# BEHIND: ver31 (a refused leg made its start save)
+ver33 | dp-ver32 | To:12000 G:45,22 Wf:5 F:climb:45,22:L Wf:30 To:12000 G:door:1 Wf:60 To:12000 G:warp:214 Wf:60 To:12000 G:warp:215 Wf:60 To:12000 G:warp:220 Wf:60 Pa Wf:30 S | zone 220 31,53 | dp-ver33
+
+# CHECK: script file of zone 220 differs
+# VERSION: Spear Pillar: the scene around the legendary asks the version
+# MAP: the people of zone 220 are not at the same tiles in D/P (6 in Platinum, 14 in D/P): a key run may meet one
+# MAP: the triggers of zone 220 are not at the same tiles in D/P (3 in Platinum, 8 in D/P): a key run may meet one
+# BEHIND: ver31 (a refused leg made its start save)
+ver34 | dp-ver33 | To:30000 G:trig:0 Wf:60 Pa Wf:30 S | zone 220 31,48 | dp-ver34
+
+# REFUSED: trigger 220:1 differs
+# VERSION: Spear Pillar: the scene around the legendary asks the version
+# MAP: the people of zone 220 are not at the same tiles in D/P (6 in Platinum, 14 in D/P): a key run may meet one
+# MAP: the triggers of zone 220 are not at the same tiles in D/P (3 in Platinum, 8 in D/P): a key run may meet one
+# MAP: the people of zone 221 are not at the same tiles in D/P (6 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver31 (a refused leg made its start save)
+# ver35 | dp-ver34 | To:30000 G:trig:1 Wf:60 S | zone 221 30,30 | dp-ver35
+
+# REFUSED: person 221:0 differs
+# REFUSED: ends in Platinum-only zone 573
+# MAP: the people of zone 221 are not at the same tiles in D/P (6 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver35 (a refused leg made its start save)
+# ver36 | dp-ver35 | G:npc:0:nota Wf:20 Ka:5 Py Mz:573 Wf:30 S | zone 573 54,40 | dp-ver36
+
+# REFUSED: Platinum-only zone 573
+# REFUSED: ends in Platinum-only zone 574
+# BEHIND: ver36 (a refused leg made its start save)
+# ver37 | dp-ver36 | To:12000 G:40,49 Wf:5 KD:30 Wf:300 To:12000 G:40,54 Mz:574 Wf:30 S | zone 574 40,54 | dp-ver37
+
+# REFUSED: Platinum-only zone 574
+# REFUSED: ends in Platinum-only zone 575
+# BEHIND: ver37 (a refused leg made its start save)
+# ver38 | dp-ver37 | To:12000 G:15,58 Wf:400 G:12,58 Wf:5 KL:6 Wf:60 KR:80 Wf:10 KD:8 Wf:60 To:12000 G:33,45 Mz:575 Wf:60 S | zone 575 33,45 | dp-ver38
+
+# REFUSED: Platinum-only zone 575
+# REFUSED: ends in Platinum-only zone 575
+# BEHIND: ver38 (a refused leg made its start save)
+# ver39 | dp-ver38 | To:6000 G:33,36 Wf:200 G:31,23 Wf:5 KL:6 Wf:60 KU:48 Wf:10 KR:16 Wf:10 Ka:5 Wf:300 KL:8 Wf:10 KD:64 Wf:60 S | zone 575 31,23 | dp-ver39
+
+# REFUSED: Platinum-only zone 575
+# REFUSED: ends in Platinum-only zone 576
+# BEHIND: ver39 (a refused leg made its start save)
+# ver40 | dp-ver39 | KL:6 Wf:60 G:497,279 Wf:10 KD:8 Wf:60 G:35,15 Wf:40 G:51,15 Wf:40 G:65,17 Wf:40 G:63,45 Wf:40 G:49,36 Wf:40 G:51,31 Wf:40 To:6000 G:65,31 Mz:576 Wf:60 S | zone 576 65,31 | dp-ver40
+
+# REFUSED: Platinum-only zone 576
+# REFUSED: ends in Platinum-only zone 579
+# BEHIND: ver40 (a refused leg made its start save)
+# ver41 | dp-ver40 | To:12000 G:65,41 Wf:60 To:12000 G:96,43 Mz:579 Wf:60 S | zone 579 96,43 | dp-ver41
+
+# REFUSED: ends in Platinum-only zone 579
+# BEHIND: ver41 (a refused leg made its start save)
+# ver42 | dp-ver41 | To:12000 F:strength:130:1 Wf:200 To:12000 F:strength:128:3 Wf:200 S | zone 579 74,68 | dp-ver42
+
+# REFUSED: Platinum-only zone 579
+# REFUSED: ends in Platinum-only zone 579
+# BEHIND: ver42 (a refused leg made its start save)
+# ver43 | dp-ver42 | To:12000 G:78,77 Mz:577 Wf:60 To:12000 G:79,62 Mz:576 Wf:60 To:12000 G:95,70 Mz:577 Wf:60 To:12000 G:90,60 Wf:5 F:surf Wf:20 To:6000 G:105,56 Wf:10 KR:6 Wf:60 G:573,343 Wf:10 KU:6 Wf:60 F:surf Wf:20 G:104,435 Wf:10 KR:4 Mz:579 Wf:60 To:6000 G:99,67 Wf:10 To:12000 F:strength:129:2 Wf:200 S | zone 579 99,67 | dp-ver43
+
+# REFUSED: Platinum-only zone 579
+# REFUSED: ends in Platinum-only zone 581
+# BEHIND: ver43 (a refused leg made its start save)
+# ver44 | dp-ver43 | To:6000 G:87,67 Mz:580 Wf:60 To:12000 F:strength:130:1:4 Wf:200 G:87,60 Wf:10 KL:20 Wf:30 Pa Wf:200 G:81,64 Wf:5 G:77,69 Wf:5 To:12000 F:push:128:2:7 Wf:100 G:68,69 Wf:10 KU:20 Wf:30 Pa Wf:200 G:81,62 Wf:5 G:92,64 Wf:5 G:98,66 Wf:5 To:12000 F:push:129:2 Wf:100 G:96,66 Wf:10 KD:20 Wf:30 Pa Wf:200 To:12000 G:npc:134 Wf:60 To:12000 G:85,86 Mz:581 Wf:400 S | zone 581 85,86 | dp-ver44
+
+# REFUSED: Platinum-only zone 581
+# REFUSED: ends in Platinum-only zone 582
+# BEHIND: ver44 (a refused leg made its start save)
+# ver45 | dp-ver44 | To:12000 G:85,76 Wf:60 Pa Wf:60 To:20000 G:npc:129 Wf:60 G:89,58 Wf:5 KU:8 Mz:582 Wf:100 To:12000 G:15,24 Wf:30 Pa Wf:100 To:12000 G:15,17 Wf:30 Pa Wf:100 To:12000 G:15,14 Wf:30 Pa Wf:100 To:30000 G:npc:128 Wf:100 S | zone 582 15,14 | dp-ver45
+
+# REFUSED: Platinum-only zone 582
+# MAP: the people of zone 267 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver45 (a refused leg made its start save)
+# ver46 | dp-ver45 | G:npc:131:nota Wf:20 Ka:5 Py Wf:300 S | zone 267 32,17 | dp-ver46
+
+# MAP: the people of zone 267 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver46 (a refused leg made its start save)
+ver47 | dp-ver46 | F:fly:418 Wf:60 To:12000 G:warp:422 Wf:60 Pa Wf:60 S | zone 422 7,15 | dp-ver47
+
+# CHECK: G:zone path 132-395 (the way is searched in D/P's maps)
+# MAP: the people of zone 150 are not at the same tiles in D/P (21 in Platinum, 20 in D/P): a key run may meet one
+# MAP: the people of zone 395 are not at the same tiles in D/P (32 in Platinum, 30 in D/P): a key run may meet one
+# BEHIND: ver46 (a refused leg made its start save)
+ver48 | dp-ver47 | To:6000 G:warp:418 Wf:60 F:fly:132 Wf:60 To:30000 G:zone:132-395 Wf:30 To:60000 G:warp:398 Wf:60 To:12000 G:warp:150 Wf:60 Pa Wf:60 S | zone 150 832,790 | dp-ver48
+
+# MAP: the people of zone 150 are not at the same tiles in D/P (21 in Platinum, 20 in D/P): a key run may meet one
+# BEHIND: ver46 (a refused leg made its start save)
+ver49 | dp-ver48 | To:12000 G:843,784 Wf:5 G:843,779 Wf:30 G:850,776 Wf:5 G:851,790 Wf:5 G:870,791 Wf:5 To:12000 G:warp:516 Wf:300 Pa To:12000 G:npc:2 Wf:60 S | zone 164 6,5 | dp-ver49
+
+# BEHIND: ver46 (a refused leg made its start save)
+ver50 | dp-ver49 | To:12000 G:warp:516 Wf:300 To:12000 G:872,780 Wf:5 G:872,772 Wf:5 G:876,771 Wf:5 G:876,753 Wf:5 G:852,751 Wf:5 G:846,749 Wf:5 Pa To:12000 G:npc:18 Wf:100 To:12000 G:warp:154 Wf:60 S | zone 154 8,14 | dp-ver50
+
+# BEHIND: ver46 (a refused leg made its start save)
+ver51 | dp-ver50 | To:12000 G:8,8 Wf:5 G:13,8 Wf:60 G:13,11 Wf:5 G:8,11 Wf:5 G:8,8 Wf:5 G:3,8 Wf:60 G:8,8 Wf:5 G:8,5 Wf:5 Pa To:30000 G:warp:155 Wf:60 S | zone 155 9,21 | dp-ver51
+
+# BEHIND: ver46 (a refused leg made its start save)
+ver52 | dp-ver51 | Pa To:30000 G:9,16 Wf:5 G:6,16 Wf:5 G:6,13 Wf:60 G:5,13 Wf:5 G:6,13 Wf:60 G:6,12 Wf:5 G:6,13 Wf:60 G:11,13 Wf:5 G:11,20 Wf:5 G:3,20 Wf:5 G:3,16 Wf:5 G:2,16 Wf:5 G:2,4 Wf:5 G:5,4 Wf:5 G:5,5 Wf:5 G:6,5 Wf:5 G:6,8 Wf:60 G:11,8 Wf:60 G:11,13 Wf:5 G:14,13 Wf:5 G:14,14 Wf:5 G:15,14 Wf:5 G:15,3 Wf:5 G:9,3 Wf:5 To:30000 G:warp:156 Wf:60 S | zone 156 11,25 | dp-ver52
+
+# BEHIND: ver46 (a refused leg made its start save)
+ver53 | dp-ver52 | Pa To:30000 G:11,18 Wf:5 G:16,18 Wf:60 G:16,21 Wf:5 G:11,21 Wf:5 G:11,18 Wf:5 G:6,18 Wf:60 G:6,24 Wf:5 G:3,24 Wf:5 G:3,21 Wf:5 G:2,21 Wf:5 G:2,5 Wf:5 G:6,5 Wf:5 G:6,8 Wf:60 G:6,9 Wf:5 G:6,8 Wf:60 G:6,13 Wf:5 G:11,13 Wf:5 G:11,8 Wf:5 G:16,8 Wf:5 G:16,13 Wf:60 G:16,5 Wf:5 G:19,5 Wf:5 G:19,10 Wf:5 G:20,10 Wf:5 G:20,24 Wf:5 G:18,24 Wf:5 G:18,21 Wf:5 G:16,21 Wf:5 G:16,18 Wf:60 G:17,22 Wf:5 G:17,24 Wf:5 G:19,24 Wf:5 G:19,21 Wf:5 G:20,21 Wf:5 G:20,5 Wf:5 G:16,5 Wf:5 G:16,8 Wf:5 G:11,8 Wf:5 G:11,4 Wf:5 S | zone 156 11,4 | dp-ver53
+
+# CHECK: script file of zone 156 differs
+# BEHIND: ver46 (a refused leg made its start save)
+ver54 | dp-ver53 | Pa To:30000 G:npc:0 Wf:100 S | zone 156 11,4 | dp-ver54
+
+# MAP: the people of zone 150 are not at the same tiles in D/P (21 in Platinum, 20 in D/P): a key run may meet one
+# BEHIND: ver46 (a refused leg made its start save)
+ver55 | dp-ver54 | Pa To:30000 G:11,8 Wf:5 G:16,8 Wf:5 G:16,5 Wf:5 G:19,5 Wf:5 G:19,10 Wf:5 G:20,10 Wf:5 G:20,24 Wf:5 G:warp:155 Wf:60 G:9,5 Wf:5 G:15,5 Wf:5 G:15,14 Wf:5 G:14,14 Wf:5 G:14,13 Wf:5 G:11,13 Wf:5 G:11,20 Wf:5 G:warp:154 Wf:60 G:8,8 Wf:5 G:3,8 Wf:60 G:3,7 Wf:5 G:3,8 Wf:60 G:3,9 Wf:5 G:3,8 Wf:60 G:8,8 Wf:5 G:8,13 Wf:5 G:warp:150 Wf:60 S | zone 150 845,748 | dp-ver55
+
+# REFUSED: trigger 150:0 differs
+# REFUSED: tile 150:855,746 behaviour differs
+# MAP: the people of zone 150 are not at the same tiles in D/P (21 in Platinum, 20 in D/P): a key run may meet one
+# BEHIND: ver46 (a refused leg made its start save)
+# ver56 | dp-ver55 | To:12000 G:868,751 Wf:5 G:869,757 Wf:5 G:869,763 Wf:5 G:857,763 Wf:5 G:855,746 Wf:5 Pa To:12000 G:trig:0 Wf:100 S | zone 150 855,743 | dp-ver56
+
+# MAP: the people of zone 150 are not at the same tiles in D/P (21 in Platinum, 20 in D/P): a key run may meet one
+# MAP: the people of zone 468 are not at the same tiles in D/P (18 in Platinum, 16 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver57 | dp-ver56 | To:12000 G:857,739 Wf:5 F:surf Wf:20 To:12000 G:857,715 Wf:5 S | zone 468 857,715 | dp-ver57
+
+# MAP: the people of zone 172 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 468 are not at the same tiles in D/P (18 in Platinum, 16 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver58 | dp-ver57 | Pa To:12000 G:855,682 Wf:5 G:845,657 Wf:5 G:842,657 Wf:5 F:surf Wf:20 G:837,657 Wf:5 G:841,648 Wf:5 F:surf Wf:20 G:warp:172 Wf:5 F:waterfall Wf:20 G:846,599 Wf:5 S | zone 172 846,599 | dp-ver58
+
+# MAP: the people of zone 172 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver59 | dp-ver58 | Pa To:30000 G:warp:244 Wf:60 G:31,62 Wf:5 G:33,61 Wf:5 G:33,48 Wf:5 G:36,48 Wf:5 F:climb:36,48:D Wf:30 G:25,54 Wf:5 G:25,56 Wf:5 G:13,56 Wf:5 G:13,44 Wf:5 To:12000 G:9,43 Wf:5 G:9,37 Wf:5 G:warp:245 Wf:60 S | zone 245 20,16 | dp-ver59
+
+# BEHIND: ver56 (a refused leg made its start save)
+ver60 | dp-ver59 | To:12000 F:smash:27 Wf:30 G:17,27 Wf:5 F:strength:16:D:1 Wf:20 F:push:15:L:1 Wf:10 F:push:17:D:3 Wf:10 Pa To:12000 G:5,31 Wf:30 F:push:19:D:1 Wf:10 G:4,34 Wf:5 F:smash:29 Wf:30 G:5,34 Wf:5 F:push:19:U:1 Wf:10 G:9,35 Wf:5 F:smash:14 Wf:30 Pa To:12000 G:22,37 Wf:30 F:strength:21:R:1 Wf:10 G:23,27 Wf:30 G:warp:244 Wf:60 S | zone 244 7,47 | dp-ver60
+
+# MAP: the people of zone 246 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver61 | dp-ver60 | Pa To:12000 G:7,48 Wf:5 G:22,48 Wf:5 F:climb:22,48:D Wf:30 G:17,53 Wf:5 G:warp:246 Wf:60 S | zone 246 4,39 | dp-ver61
+
+# MAP: the people of zone 246 are not at the same tiles in D/P (8 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver62 | dp-ver61 | Pa To:12000 G:13,35 Wf:5 F:surf Wf:20 G:19,29 Wf:5 F:surf:19,29:U Wf:20 G:25,11 Wf:5 F:waterfall Wf:20 G:25,4 Wf:5 G:11,4 Wf:5 To:12000 G:10,4 Wf:30 F:surf:10,4:L Wf:20 G:4,4 Wf:5 G:4,16 Wf:5 G:warp:244 Wf:60 S | zone 244 41,24 | dp-ver62
+
+# MAP: the people of zone 172 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver63 | dp-ver62 | Pa To:12000 G:29,24 Wf:5 G:29,37 Wf:5 G:38,37 Wf:5 F:climb:38,37:U Wf:30 G:38,17 Wf:5 G:35,5 Wf:5 G:warp:172 Wf:60 S | zone 172 853,582 | dp-ver63
+
+# CHECK: script file of zone 175 differs
+# CHECK: script file of zone 175 differs
+# MAP: the people of zone 172 are not at the same tiles in D/P (2 in Platinum, 2 in D/P): a key run may meet one
+# MAP: the people of zone 175 are not at the same tiles in D/P (7 in Platinum, 6 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver64 | dp-ver63 | Pa To:12000 G:846,574 Wf:5 F:surf Wf:20 F:waterfall Wf:20 G:846,563 Wf:5 G:warp:175 Wf:60 To:30000 G:trig:0 Wf:30 Pa To:12000 G:npc:0 Wf:30 Pa G:warp:176 Wf:60 S | zone 176 4,15 | dp-ver64
+
+# CHECK: script file of zone 177 differs
+# BEHIND: ver56 (a refused leg made its start save)
+ver65 | dp-ver64 | To:12000 G:trig:0 Wf:300 G:warp:177 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:178 Wf:60 S | zone 178 4,15 | dp-ver65
+
+# CHECK: script file of zone 179 differs
+# BEHIND: ver56 (a refused leg made its start save)
+ver66 | dp-ver65 | To:12000 G:trig:0 Wf:300 G:warp:179 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:180 Wf:60 S | zone 180 4,15 | dp-ver66
+
+# CHECK: script file of zone 181 differs
+# BEHIND: ver56 (a refused leg made its start save)
+ver67 | dp-ver66 | To:12000 G:trig:0 Wf:300 G:warp:181 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:182 Wf:60 S | zone 182 4,15 | dp-ver67
+
+# CHECK: script file of zone 183 differs
+# BEHIND: ver56 (a refused leg made its start save)
+ver68 | dp-ver67 | To:12000 G:trig:0 Wf:300 G:warp:183 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:184 Wf:60 S | zone 184 4,23 | dp-ver68
+
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+# BEHIND: ver56 (a refused leg made its start save)
+ver69 | dp-ver68 | Pa To:12000 G:trig:0 Wf:300 To:60000 G:warp:185 To:100000 Wr To:30000 Mz:415 Wf:30 S | zone 415 4,6 | dp-ver69
+
+# CHECK: script file of zone 48 differs
+# MAP: the people of zone 45 are not at the same tiles in D/P (28 in Platinum, 23 in D/P): a key run may meet one
+# MAP: the people of zone 48 are not at the same tiles in D/P (9 in Platinum, 4 in D/P): a key run may meet one
+# BEHIND: poketch (a refused leg made its start save)
+lmenu | dp-oreburgh | G:warp:48 Wf:60 G:npc:0:nota Wf:20 Ka:5 Pl:2 Wf:300 | zone 48 5,10
+
+# CHECK: the new game's keys are timed for Platinum's intro: replay decides
+# MAP: the people of zone 415 are not at the same tiles in D/P (1 in Platinum, 0 in D/P): a key run may meet one
+# MAP: the triggers of zone 415 are not at the same tiles in D/P (4 in Platinum, 0 in D/P): a key run may meet one
+newpk | NEWGAME | K0:6300 Ks:6 K0:394 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:114 Ka:6 K0:294 Ka:6 K0:694 Ka:6 K0:174 KD:6 K0:34 KD:6 K0:34 Ka:6 K0:214 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ka:6 K0:200 T:128,100:11 K0:20 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Pk Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Ks:4 K0:30 Ka:4 K0:120 Wf | zone 415 4,6 | - | defaultopts
+
+# a wild battle without the cheat (--no-cheat): a move, the Potion, the party's switch, running away
+run | dp-lake1 | X:item:1:3 X:item:17:5 X:mon:396:5 G:warp:342 Wf:60 G:120,853 Wf:60 G:warp:411 Wf:60 G:warp:342 Wf:60 G:120,853 Wf:60 C:menu T:128,90 K0:60 T:60,50 K0:200 C:menu T:30,172 K0:90 T:60,40 K0:90 T:60,30 K0:90 T:100,172 K0:120 T:60,30 K0:400 C:menu T:225,172 K0:150 T:190,30 K0:120 T:128,60 K0:400 C:menu T:128,178 K0:200 Wf:60 S | zone 342 120,853

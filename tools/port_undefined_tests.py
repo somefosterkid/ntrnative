@@ -10,6 +10,9 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import port_undefined as U  # noqa: E402
+os.environ.pop("BWPORT_ROM_DEFS_FROZEN", None)   # a held slot exports it; the tests set it themselves
+
+os.environ.pop("BWPORT_ROM_DEFS_FROZEN", None)   # a build machine's own setting; the one test about it sets it itself
 
 
 def objects(d):
@@ -140,6 +143,28 @@ def test_reloc_uses_aarch64_calls():
     assert (called, addressed) == ({"called_fn"}, {"callback_fn", "tbl"})
 
 
+def test_reloc_uses_macho_calls():
+    """Mach-O (macOS, iOS): the branch relocation is a call and the names lose their leading underscore; in a BSD archive
+    (macOS's ar) a long member name is "#1/N", the member's first N bytes"""
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            src, obj = Path(d, "uses.c"), Path(d, "a_member_name_of_more_than_16.o")
+            src.write_text(USES_C)
+            subprocess.run(["clang", "--target=arm64-apple-macos11", "-c", "-O0", "-o", str(obj), str(src)],
+                           check=True, capture_output=True)
+            files = [obj]
+            if sys.platform == "darwin":
+                lib = Path(d, "uses.a")
+                subprocess.run(["ar", "rcs", str(lib), obj.name], check=True, cwd=d, capture_output=True)
+                files.append(lib)
+            got = [U.reloc_uses([f], {"called_fn", "callback_fn", "tbl"}) for f in files]
+    except (OSError, subprocess.CalledProcessError):
+        print("skip (no clang for Mach-O)", end=" ")
+        return
+    for g in got:
+        assert g == ({"called_fn"}, {"callback_fn", "tbl"}), g
+
+
 def test_is_data_prefers_a_call_then_the_rom_kind_then_the_name_then_an_address():
     kinds = {"rom_data": ("D", 8), "rom_fn": ("T", 4), "called_but_data": ("D", 8)}
     called, addressed = {"called_but_data", "plain_called"}, {"rom_fn", "rom_data", "plain_addr", "sTable"}
@@ -165,6 +190,17 @@ def test_port_definitions_flags_port_hooks_only():
     got = U.port_definitions({"PortSpeed4_TrackLooks", "PortRoute4_MoveLog", "libfn", "PORT_Other", "other_gap"})
     assert sorted(got) == ["PortRoute4_MoveLog", "PortSpeed4_TrackLooks"], got
     assert U.port_definitions(set()) == {}
+
+
+def test_allow_names_drops_the_reasons():
+    assert U.allow_names("A  # r\n# B\nC D # x\n") == {"A", "C", "D"}
+
+
+def test_dp_undefined_names_what_dp_o_refers_to_and_the_allow_file_lacks():
+    refs = {"A": {"dp.o"}, "B": {"build/x/dp.o", "x.c"}, "C": {"libfoo.c"}, "D": {"dp.o"}}
+    new, stale = U.dp_undefined(refs, "A  # reason\n# B is not here\nGONE # was fixed\n")
+    assert new == ["B", "D"] and stale == ["GONE"], (new, stale)
+    assert U.dp_undefined({}, "") == ([], [])
 
 
 if __name__ == "__main__":

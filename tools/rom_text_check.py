@@ -38,7 +38,7 @@ happens to be in the game.
     python3 tools/rom_text_check.py PATH...            # files or directories (git-tracked files under them)
     git log -p main..HEAD | python3 tools/rom_text_check.py --stdin    # a stream (history), reported by line
     python3 tools/rom_text_check.py --rom FILE PATH... # these ROMs only (repeatable); the default is every ROM of
-                                                       # ROMS (orig/baserom_{plat,b,w,b2,w2,hg,ss}_us.nds) that exists
+                                                       # ROMS (orig/baserom_{plat,b,w,b2,w2,hg,ss,d,p}_us.nds) that exists
 
 Exit 1 when something is found; 2 when no ROM was found (nothing to compare with).
 """
@@ -54,7 +54,8 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOW = os.path.join(ROOT, 'tools/rom_text_allow.txt')
-ROMS = ['orig/baserom_%s_us.nds' % g for g in ('plat', 'b', 'w', 'b2', 'w2', 'hg', 'ss')]
+ROMS = ['orig/baserom_%s_us.nds' % g for g in ('plat', 'b', 'w', 'b2', 'w2', 'hg', 'ss', 'd', 'p')]
+OPTIONAL_ROMS = ['orig/baserom_%s_us.nds' % g for g in ('d', 'p')]   # Diamond, Pearl: a machine may lack them (a note, not a failure)
 RUN = 4
 LONG = 6       # a stretch of this many words always counts
 COVER = 0.6    # a shorter one must be this share of the prose words of its lines
@@ -398,6 +399,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     roms = [find_rom(r) for r in a.rom] if a.rom else \
         [r for r in (find_rom(os.path.join(ROOT, r)) for r in ROMS) if os.path.exists(r)]
+    lack = [os.path.basename(r) for r in OPTIONAL_ROMS if not os.path.exists(find_rom(os.path.join(ROOT, r)))]
+    if lack and not a.rom:
+        print('rom_text_check: D/P not checked: no %s here%s' % (' '.join(lack), '; the other games are checked' if roms else ''),
+              file=sys.stderr)
     if not roms or not all(os.path.exists(r) for r in roms):
         print('rom_text_check: no ROM to take the text from (orig/baserom_*_us.nds)', file=sys.stderr)
         return 2

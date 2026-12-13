@@ -294,7 +294,7 @@ void JFN(nativeSetLastGame)(JNIEnv *env, jclass cls, jstring code) {
     }
 }
 
-// "Black, White and Platinum": the games this build plays (for the empty library's and the refusal's text)
+// "Black, White and Platinum" (-Ddp: Diamond and Pearl too): the games this build plays (for the empty library's and the refusal's text)
 jstring JFN(nativePlayableNames)(JNIEnv *env, jclass cls) {
     char names[200];
 

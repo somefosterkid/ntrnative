@@ -1,0 +1,7 @@
+# game: diamond
+# from: dp-room1
+# reaches: the free field from the room save, then walks in the room (speed options: BWPORT_MOVELOG4=1 prints the tiles)
+# end: f10400
+keys start*f10@f6700
+keys a*f6@f7000 a*f6@f7120 a*f6@f7240 a*f6@f7360 a*f6@f7480 a*f6@f7600
+keys down*f100@f9100 right*f100@f9300 up*f100@f9500 left*f100@f9700 down*f100@f9900 right*f100@f10100

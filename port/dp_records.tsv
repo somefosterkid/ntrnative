@@ -1,0 +1,53 @@
+# tools/pokedp_records.py: assembly tables of numbers whose C records have a pointer the game fills in at run time
+# (label, DS offsets of the pointers or FIRST+STRIDE, the functions they hold where the ROM has addresses)
+UNK_02105AF8	0
+UNK_02105B00	0
+UNK_02105B08	0
+UNK_02105B10	0
+UNK_02105B18	0
+UNK_02105B20	0
+UNK_02105B28	0
+UNK_02105B30	0
+UNK_02105B38	0
+UNK_02105B40	0
+UNK_02105B48	36
+UNK_02105B78	36
+# the 23 weather records (36 bytes: three numbers, two pointers, two numbers, two pointers)
+ov05_021FD2D4	12,16,28,48,52,64,84,88,100,120,124,136,156,160,172,192,196,208,228,232,244,264,268,280,300,304,316,336,340,352,372,376,388,408,412,424,444,448,460,480,484,496,516,520,532,552,556,568,588,592,604,624,628,640,660,664,676,696,700,712,732,736,748,768,772,784,804,808,820
+# (NULLs and marks in a column of pointers)
+UNK_02105DB8	0
+friendListMenuTemplate	0,4,8,12,28
+gObjectEventGfxModelAnimsTable	6012
+ov05_021F9494	1540
+ov06_0224F490	0,4,8,12,28
+ov06_0224F4B0	0,12,28
+ov06_0224F704	0,4,8,12,28
+ov11_0225FAAC	20,24,28,32,36,40,44,468,516,660,708,756,804,852
+ov12_02245074	20,24,28,32,36,44,68,72,76,80,84,88,92
+ov12_022456D8	0
+ov12_02246094	20,24,32
+ov18_022507D0	0,4,8,12,28
+ov55_021DA3F8	0,4,8,12,28
+ov55_021DA418	0,4,8,12,28
+ov56_022163F4	0,12,28
+ov56_02216414	0,8,12,28
+ov77_021D8FB4	0,4,8,12,28
+ov77_021D8FD4	0,4,8,12,28
+ov80_02237474	0,4,8,12,28
+ov83_0223A794	24
+ov83_0223AE00	0,8,12,28
+ov83_0223AE90	0,8,12,28
+ov83_0223B240	0
+sActionMenuTemplate	0,8,12,28
+sFieldEffectRendererHandlers	388,392
+sInterviews	0
+sItemListMenuTemplate	0,12,28
+sMarkingMapTasks	28
+sMiningObjects	0
+ov18_02250B3C	8+20
+sPartyMenuActions	36,40,120
+sPocketButtonCoordLists	0
+sPoffinMenuTemplate	0,12,28
+ov83_0223AEB0	36+48	DoNothing*2,DetermineGiftStatus,PrintWondercardTitle,SetupDateString,PrintWondercardDescription,ov83_02231BD8,DoNothing,ov83_02231C58,InitConfirmWondercardShareMenu,ov83_02231D60,DoNothing*4,SetupEntriesCount,DoNothing*3
+ov83_0223B41C	0
+ov06_0224F38C	0,12,28

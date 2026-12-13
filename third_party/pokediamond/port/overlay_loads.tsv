@@ -1,0 +1,9 @@
+overlay	token	site	line	in	kind	callers_of_in
+04	nintendo_wfc	plat/split/plat_wifi_overlays__sub_02088858.c	20	sub_02088858	load	ov83_02239F34@arm9/overlays/83/asm/ov83_02239F34.s:81; ov56_02212084@plat/split/plat_notwin__ov56_02212084.c:46; StartWFCSettings@plat/split/plat_wifi_overlays__sub_02088898.c:28
+04	nintendo_wfc	plat/split/plat_wifi_overlays__sub_02088858.c	25	sub_02088868	load	ov83_02239F34@arm9/overlays/83/asm/ov83_02239F34.s:377; ov83_02239F34@arm9/overlays/83/asm/ov83_02239F34.s:394; ov83_02239F34@arm9/overlays/83/asm/ov83_02239F34.s:461
+13	wfc_settings	plat/split/plat_wifi_overlays__sub_02088858.c	30	Overlay_LoadWFCSettingsOverlay	load	sub_0206F1F0@arm9/asm/unk_0206F1F0.s:207; StartWFCSettings@plat/split/plat_wifi_overlays__sub_02088898.c:29
+13	wfc_settings	plat/split/plat_wifi_overlays__sub_02088858.c	35	Overlay_UnloadWFCSettingsOverlay	load	StartWFCSettings@plat/split/plat_wifi_overlays__sub_02088898.c:33
+79	nintendo_wfc	plat/split/plat_wifi_overlays__sub_020888BC.c	20	sub_020888BC	load	
+79	nintendo_wfc	plat/split/plat_wifi_overlays__sub_020888BC.c	25	sub_020888CC	load	
+80	SDK_OVERLAY_OVERLAY_80_ID	arm9/asm/unk_020377F0.s	84		template	
+82	SDK_OVERLAY_OVERLAY_82_ID	arm9/asm/unk_020377F0.s	89		template	

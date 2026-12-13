@@ -353,6 +353,46 @@ def elf_uses(buf, base, want, called, addressed):
                 (called if info & 0xffffffff in calls else addressed).add(name)
 
 
+# Mach-O (macOS, iOS): the branch relocation, by cputype: CPU_TYPE_ARM64 ARM64_RELOC_BRANCH26, CPU_TYPE_X86_64 X86_64_RELOC_BRANCH
+MACHO_CALL_RELOCS = {0x0100000C: 2, 0x01000007: 2}
+
+
+def macho_uses(buf, base, want, called, addressed):
+    """elf_uses for a 64-bit Mach-O object: its names without the leading underscore (as the link's undefined names). Without
+    it a called function with a table's name (GTSDeposit_BuildSeenSpeciesList) was a zeroed block in __DATA, out of the
+    call's +/-128 MB on arm64, and the link failed."""
+    if bytes(buf[base:base + 4]) != b"\xcf\xfa\xed\xfe":
+        return
+    cpu, _, _, ncmds = struct.unpack_from("<IIII", buf, base + 4)
+    call = MACHO_CALL_RELOCS.get(cpu)
+    if call is None:
+        return
+    pos, secs, symtab = base + 32, [], None
+    for _ in range(ncmds):
+        cmd, size = struct.unpack_from("<II", buf, pos)
+        if cmd == 0x19:   # LC_SEGMENT_64: its sections' (reloff, nreloc)
+            nsects, = struct.unpack_from("<I", buf, pos + 64)
+            secs += [struct.unpack_from("<II", buf, pos + 72 + i * 80 + 56) for i in range(nsects)]
+        elif cmd == 0x2:   # LC_SYMTAB: symoff, nsyms, stroff
+            symtab = struct.unpack_from("<III", buf, pos + 8)
+        pos += size
+    if symtab is None:
+        return
+    symoff, nsyms, stroff = symtab
+    found = {}   # symbol index -> name, of the undefined external symbols in want
+    for j, (n, typ, _, _, _) in enumerate(struct.iter_unpack("<IBBHQ", memoryview(buf)[base + symoff:base + symoff + nsyms * 16])):
+        if typ & 0x0F == 0x01 and n:   # N_UNDF | N_EXT
+            s = base + stroff + n
+            name = bytes(buf[s:buf.find(b"\0", s)]).decode(errors="replace")
+            if name.startswith("_") and name[1:] in want:
+                found[j] = name[1:]
+    for reloff, nreloc in secs:
+        for _, info in struct.iter_unpack("<iI", memoryview(buf)[base + reloff:base + reloff + nreloc * 8]):
+            name = found.get(info & 0xFFFFFF) if info >> 27 & 1 else None   # r_extern: r_symbolnum is a symbol
+            if name:
+                (called if info >> 28 == call else addressed).add(name)
+
+
 def archive_files(buf, path):
     """(buf, offset) of each object of the ar archive in buf: its members, or for a thin archive the files it names"""
     thin = bytes(buf[:8]) == b"!<thin>\n"
@@ -369,7 +409,8 @@ def archive_files(buf, path):
                 name = names[int(name[1:]):].split(b"\n")[0].decode(errors="replace")
             name = name.removesuffix("/")
             if not thin:
-                yield buf, pos
+                # (BSD ar, macOS: "#1/N", the name is the member's first N bytes)
+                yield buf, pos + (int(name[3:]) if name.startswith("#1/") and name[3:].isdigit() else 0)
             else:
                 for p in (path.parent / name, path.parent.parent / name):   # beside the archive, or relative to the build dir
                     if p.is_file():
@@ -393,8 +434,10 @@ def reloc_uses(files, syms):
                 if bytes(buf[:8]) in (b"!<arch>\n", b"!<thin>\n"):
                     for b, base in archive_files(buf, path):
                         elf_uses(b, base, want, called, addressed)
+                        macho_uses(b, base, want, called, addressed)
                 else:
                     elf_uses(buf, 0, want, called, addressed)
+                    macho_uses(buf, 0, want, called, addressed)
         except (OSError, ValueError, IndexError, struct.error) as e:   # a file we can't read: its symbols fall back to kind and name
             print(f"port_undefined: {path}: not read for relocations ({e})", file=sys.stderr)
     return called, addressed - called
@@ -490,6 +533,20 @@ def game_definitions(syms):
 PORT_HOOK = re.compile(r"^Port(Speed4|Route4)_")
 
 
+def allow_names(text):
+    """the names of an allow file's text (a reason after `#`)"""
+    return {w for l in text.splitlines() for w in l.split("#")[0].split()}
+
+
+def dp_undefined(refs, allow_text):
+    """(new, stale): the undefined symbols Diamond's and Pearl's module (dp.o) refers to that the allow file's text does not name, and
+    the names it gives that are not undefined any more. A name is allowed with a reason after `#`; the callers that make it dead
+    (tools/pokedp_dead.py) belong in that reason, so a new undefined name of dp.o is seen where it appears."""
+    allowed = allow_names(allow_text)
+    mine = {s for s, users in refs.items() if any(Path(u).name == "dp.o" for u in users)}
+    return sorted(mine - allowed), sorted(allowed - set(refs))
+
+
 def port_definitions(syms, root=None):
     """{symbol: why} of the undefined symbols that are port hooks (PORT_HOOK): the exe would link a stub for something the
     port's own sources define, so an object that calls it is stale. ivf2 11-25: a slot's incremental build kept an object
@@ -507,6 +564,7 @@ def main():
     ap.add_argument("--edge", default="bwport-nostubs", help="the executable whose link to run (build.ninja)")
     ap.add_argument("--stubs", type=Path, help="write a C file that defines every undefined symbol there")
     ap.add_argument("--allow-data", type=Path, help="a file of the undefined data symbols that are known (one per line, # comments)")
+    ap.add_argument("--allow-dp", type=Path, help="a file of the undefined names Diamond's and Pearl's dp.o may refer to (a reason after # each); any other fails")
     ap.add_argument("--fail-on-data", action="store_true", help="exit 1 for an undefined datum that --allow-data does not name")
     ap.add_argument("--cache", action="store_true", help="skip the link while the changed input files' global symbols are as at the last run (dev builds)")
     a = ap.parse_args()
@@ -544,7 +602,9 @@ def main():
             lines.append(f"{g}\t{sym}\t{src or '-'}\t{' '.join(users[:6])}{' ...' if len(users) > 6 else ''}")
     allowed = set()
     if a.allow_data:
-        allowed = {w for l in a.allow_data.read_text().splitlines() for w in l.split("#")[0].split()}
+        allowed = allow_names(a.allow_data.read_text())
+    if a.allow_dp:   # with dp on, the names dp.o may refer to are known undefined data too (dp_undefined fails a new one)
+        allowed |= allow_names(a.allow_dp.read_text())
     data = [(g, sym, src, users) for g in GROUPS for sym, src, users in by[g] if is_data(sym, kinds, called, addressed)]
     new = [sym for _, sym, _, _ in data if sym not in allowed]
     lines.append(f"\n## UNDEFINED DATA: {len(data)} ({len(new)} not in the allow file)")
@@ -573,7 +633,15 @@ def main():
         print(f"error: {sym} is undefined, but {where}: the exe would link its abort stub, so an object that calls it is stale "
               "(compiled from a patch set or source that is no longer there: touch/rebuild what calls it; tools/pokegen4.py keep_mtimes)",
               file=sys.stderr)
-    if bad or stale or (new and a.fail_on_data):
+    dp_new = []
+    if a.allow_dp:
+        dp_new, dp_old = dp_undefined(refs, a.allow_dp.read_text())
+        if dp_old:
+            print(f"note: {a.allow_dp} names {len(dp_old)} symbols that are not undefined any more: {' '.join(dp_old[:8])}")
+        if dp_new:
+            print(f"error: dp.o refers to undefined {' '.join(dp_new[:12])}{' ...' if len(dp_new) > 12 else ''} ({len(dp_new)}): a stub that "
+                  f"traps if the game reaches it. Define each, or name it in {a.allow_dp} with the reason it cannot be reached", file=sys.stderr)
+    if bad or stale or dp_new or (new and a.fail_on_data):
         sys.exit(1)
 
 

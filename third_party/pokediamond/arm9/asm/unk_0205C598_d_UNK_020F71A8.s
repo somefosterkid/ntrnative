@@ -1,0 +1,13 @@
+	.include "asm/macros.inc"
+	.include "global.inc"
+
+	.section .rodata
+
+	.global sApproachingTrainerTask
+sApproachingTrainerTask: ; 0x020F71B8
+	.word ApproachingTrainerTask_UnpauseMovement, ApproachingTrainerTask_TryFaceDirection, ApproachingTrainerTask_CheckRevealOrFaceDirection, ApproachingTrainerTask_FaceDirection
+	.word ApproachingTrainerTask_WaitFaceDirection, ApproachingTrainerTask_Unk_05, ApproachingTrainerTask_Unk_06, ApproachingTrainerTask_RevealTrainer
+	.word ApproachingTrainerTask_WaitRevealTrainer, ApproachingTrainerTask_DelayCheckNextToPlayer, ApproachingTrainerTask_CheckNextToPlayer, ApproachingTrainerTask_StepTowardsPlayer
+	.word ApproachingTrainerTask_WaitStepTowardsPlayer, ApproachingTrainerTask_DelayNextToPlayer, ApproachingTrainerTask_TryPlayerFaceTrainer, ApproachingTrainerTask_WaitPlayerFaceTrainer
+	.word ApproachingTrainerTask_SwitchMovementTypeNone, sub_0205CDAC
+

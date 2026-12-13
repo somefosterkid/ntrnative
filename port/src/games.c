@@ -31,6 +31,10 @@ static const PortGame *const sBuilt[] = {
     &hg_bwgame,
     &ss_bwgame,   // SoulSilver: the same module, its version value set by its table's main
 #endif
+#ifdef BWPORT_DP
+    &dp_bwgame,   // Diamond and Pearl (port/meson.build's `dp`, off by default): one module, dp.o, two tables
+    &pe_bwgame,
+#endif
 };
 
 // The game of this code in the exe; NULL: not built (a NULL code is Black's)
@@ -41,7 +45,7 @@ const PortGame *PORT_GameByCode(const char *code) {
         return &bwgame;
     }
     for (i = 0; i < sizeof(sBuilt) / sizeof(sBuilt[0]); i++) {
-        if (strcmp(sBuilt[i]->code, code) == 0) {
+        if (sBuilt[i] != NULL && strcmp(sBuilt[i]->code, code) == 0) {   // (NULL: a table whose module is not linked yet)
             return sBuilt[i];
         }
     }

@@ -1,0 +1,32 @@
+fn	flagset	checked	note
+BeginSleep	-	-	not needed: the sound library's own sleep callback (static in nns_snd_main.c)
+ClearMenuSlotBg	FS0059	run against the asm	export as it is
+FieldSystem_LoadCanalaveBridgeAnimation	FS0001	run against the asm	the model is taken with NNS_G3dGetMdlByIdx; the same but for a set of no models, where that gives NULL
+GTSApplication	FS0001	caller read	the three application slots; the exit frees the arguments, as the original does
+GenericEmitterCallback_ApplyFixedAngle4	FS0001	run against the asm	export as it is
+InitFrontierPokemon	FS0001	run against the asm	fixed: no form write, the personality loop's condition; returns the given personality where the ROM returns an unset register (that caller ignores it)
+PartyGaugeData_New	FS0001	run against the asm	export as it is
+RadarSpawnPatches	FS0001	run against the asm	export as it is
+SaveInfoWindow_PrintText	FS0001	run against the asm	rewritten from the asm
+SaveTargetSelectMenuCursorPos	FS0059	run against the asm	hand-written from the asm
+TownMapContext_Init	FS0001	run against the asm	written: Platinum's without the Distortion World offsets
+TradeReceivePhase_InitGraphics	FS0001	run against the asm	rewritten: the decomp's D/P struct, SDK register calls
+WiFiEarth_LoadGraphics	FS0001	run against the asm	fixed: the overlay's struct, two colours read past the array
+WifiBattleTower_App	FS0001	caller read	the three application slots; the result the caller reads is written
+ov05_021E4080	FS0001	run against the asm	export as it is
+ov05_021E67C0	FS0001	run against the asm	rewritten in plain C
+ov05_021EB764	FS0001	run against the asm	fixed: the last fade is for the main screen only
+ov06_0224249C	FS0001	run against the asm	export; the two hit paths read against the asm (not reached in the runs)
+ov06_02249CC8	FS0001	run against the asm	export as it is
+ov06_0224EC5C	FS0001	run against the asm	export as it is
+ov12_0223D0E8	FS0001	run against the asm	export as it is
+ov12_0223DF18	FS0001	run against the asm	export as it is
+ov16_021ED548	FS0001	read	hand-written; includes the ov16_021ED54C label; read against the asm (not run)
+ov55_021D86D4	FS0001	run against the asm	export as it is
+ov56_02213030	FS0001	read against the asm	the error code is passed (the export leaves it in r0)
+ov56_0221375C	FS0001	run against the asm	export as it is
+ov56_022149D8	FS0001	run against the asm	export as it is
+ov70_021D7FF8	FS0001	run against the asm	export as it is
+ov84_021D82B8	FS0001	run against the asm	export as it is
+sub_0201C878	FS0001	run against the asm	export as it is
+sub_0206F1F0	FS0001	run against the asm	written from the asm (the export was Platinum's other state machine); needs sizeof in sub_0206F38C, which allocates its structs by DS sizes

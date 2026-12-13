@@ -1,0 +1,262 @@
+#include "applications/pokedex/pokedex_main.h"
+
+#include <nitro.h>
+#include <nnsys.h>
+#include <string.h>
+
+#include "applications/pokedex/crysub.h"
+#include "applications/pokedex/formmain.h"
+#include "applications/pokedex/formsub.h"
+#include "applications/pokedex/funcptr_ov21_021E9B74.h"
+#include "applications/pokedex/funcptr_ov21_021E9B9C.h"
+#include "applications/pokedex/infomain.h"
+#include "applications/pokedex/infomain_foreign.h"
+#include "applications/pokedex/ov21_021D423C.h"
+#include "applications/pokedex/ov21_021D4340.h"
+#include "applications/pokedex/ov21_021D5AEC.h"
+#include "applications/pokedex/ov21_021D76B0.h"
+#include "applications/pokedex/ov21_021D94BC.h"
+#include "applications/pokedex/ov21_021DC9BC.h"
+#include "applications/pokedex/ov21_021DDD2C.h"
+#include "applications/pokedex/ov21_021E1924.h"
+#include "applications/pokedex/ov21_021E29DC.h"
+#include "applications/pokedex/ov21_021E3FFC.h"
+#include "applications/pokedex/ov21_021E68F4.h"
+#include "applications/pokedex/ov21_021E737C.h"
+#include "applications/pokedex/pokedex_app.h"
+#include "applications/pokedex/pokedex_graphics.h"
+#include "applications/pokedex/pokedex_height_check.h"
+#include "applications/pokedex/pokedex_search.h"
+#include "applications/pokedex/pokedex_sort.h"
+#include "applications/pokedex/pokedex_text.h"
+#include "applications/pokedex/pokedex_text_manager.h"
+#include "applications/pokedex/pokedex_updater.h"
+#include "applications/pokedex/species_caught_status.h"
+
+#include "bg_window.h"
+#include "brightness_controller.h"
+#include "char_transfer.h"
+#include "genders.h"
+#include "gx_layers.h"
+#include "heap.h"
+#include "message.h"
+#include "overlay_manager.h"
+#include "pltt_transfer.h"
+#include "pokedex.h"
+#include "pokedex_data_index.h"
+#include "pokemon.h"
+#include "render_oam.h"
+#include "screen_fade.h"
+#include "sound.h"
+#include "sprite.h"
+#include "sprite_resource.h"
+#include "sprite_transfer.h"
+#include "string_gf.h"
+#include "system.h"
+#include "text.h"
+#include "touch_pad.h"
+#include "touch_screen.h"
+#include "unk_02012744.h"
+#include "unk_0202419C.h"
+#include "vram_transfer.h"
+
+#include "res/text/bank/pokedex.h"
+
+enum PokedexState {
+    POKEDEX_STATE_TRANSITION_IN,
+    POKEDEX_STATE_USE,
+    POKEDEX_STATE_TRANSITION_OUT,
+    POKEDEX_STATE_WAIT_EXIT
+};
+
+void VBlankCallBack(void *data);
+void EntranceTransition(PokedexApp **appPtr);
+void ExitTransition(PokedexApp **appPtr);
+BOOL TransitionComplete(PokedexApp **appPtr);
+void FreePokedexApp(PokedexApp *pokedexApp);
+void SetGXBanks(void);
+void InitG2(enum HeapID heapID);
+void InitG3(void);
+void ResetFrm(void);
+void ov21_021D1EEC(PokedexApp *pokedexApp);
+
+int PokedexMain_Init(ApplicationManager *appMan, int *state);
+
+int PokedexMain_Main(ApplicationManager *appMan, int *state);
+
+int PokedexMain_Exit(ApplicationManager *appMan, int *state);
+
+void VBlankCallBack(void *data);
+
+void EntranceTransition(PokedexApp **appPtr);
+
+void ExitTransition(PokedexApp **appPtr);
+
+BOOL TransitionComplete(PokedexApp **appPtr);
+
+extern const UnkFuncPtr_ov21_021E9B74 Unk_ov21_021E9B74[10];
+
+extern const UnkFuncPtr_ov21_021E9B74 Unk_ov21_021E9B34[8];
+
+extern const UnkFuncPtr_ov21_021E9B9C Unk_ov21_021E9B9C[10];
+
+extern const UnkFuncPtr_ov21_021E9B9C Unk_ov21_021E9B54[8];
+
+PokedexApp *PokedexMain_NewPokedexApp(enum HeapID heapID, const PokedexOverlayArgs *pokedexOverlayArgs);
+
+BOOL ov21_021D10B8(PokedexApp *pokedexApp);
+
+void PokedexMain_InitGX(enum HeapID heapID);
+
+void PokedexMain_FreeGraphics(void);
+
+void ov21_021D12D8(PokedexApp *pokedexApp);
+
+PokedexUpdater *ov21_021D12EC(PokedexApp *pokedexApp);
+
+PokedexUpdater *ov21_021D1300(PokedexApp *pokedexApp);
+
+PokedexUpdater *ov21_021D1314(PokedexApp *pokedexApp);
+
+PokedexUpdater *ov21_021D1328(PokedexApp *pokedexApp);
+
+UnkStruct_ov21_021D423C *ov21_021D133C(PokedexApp *pokedexApp);
+
+UnkStruct_ov21_021D423C *ov21_021D1350(PokedexApp *pokedexApp);
+
+UnkStruct_ov21_021D423C *ov21_021D1364(PokedexApp *pokedexApp);
+
+UnkStruct_ov21_021D423C *ov21_021D1378(PokedexApp *pokedexApp);
+
+int *ov21_021D138C(PokedexApp *pokedexApp);
+
+int *ov21_021D13A0(PokedexApp *pokedexApp);
+
+int *ov21_021D13B4(PokedexApp *pokedexApp);
+
+int *ov21_021D13C8(PokedexApp *pokedexApp);
+
+BOOL *ov21_021D13DC(PokedexApp *pokedexApp);
+
+PokedexSortData *PokedexMain_GetSortData(PokedexApp *pokedexApp);
+
+PokedexGraphicData *PokedexMain_GetGraphicData(PokedexApp *pokedexApp);
+
+PokedexScreenManager *ov21_021D1410(PokedexApp *pokedexApp, int param1);
+
+PokedexScreenManager *ov21_021D1430(PokedexApp *pokedexApp, int param1);
+
+void ov21_021D144C(Sprite *param0, int param1);
+
+void PokedexMain_SetButtonY(Sprite *sprite, PokedexTextData *textData, int setY);
+
+void ov21_021D1524(Sprite *param0, PokedexTextData *textData, int param2, int param3, int param4);
+
+void PokedexMain_SetHitTableRect(TouchScreenHitTable *hitTable, int top, int bottom, int left, int right);
+
+void PokedexMain_SetLoadingScreenParams(PokedexLoadingScreen *pokedexLoadingScreen, BgConfig *bgConfig, int layer, NNSG2dScreenData *screenData, int topStart, int topEnd, int bottomStart, int bottomEnd, int duration);
+
+BOOL PokedexMain_LoadingScreenMove(PokedexLoadingScreen *loadingScreen);
+
+void PokedexMain_DisplayNameNumberText(Window *window, int dexNumber, int species, enum HeapID heapID);
+
+Window *PokedexMain_DisplayNameNumber(PokedexGraphicData *pokedexgraphicData, const PokedexSortData *pokedexSortData, enum HeapID heapID, int species);
+
+Window *PokedexMain_DisplayNameNumberNational(PokedexTextManager *textMan, enum HeapID heapID, int species);
+
+Window *PokedexMain_DisplayNameNumberLocal(PokedexTextManager *textMan, enum HeapID heapID, int species);
+
+void PokedexMain_EntryNameNumber(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, enum HeapID heapID, int statusIndex, fx32 x, fx32 y);
+
+void ov21_021D1848(PokedexGraphicData *param0, int param1, int param2);
+
+void ov21_021D1858(PokedexSpeciesLabel *pokedexSpeciesLabel, int param1, int param2);
+
+void PokedexMain_DisplayPokemonSprite(PokedexGraphicData *pokedexGraphicData, PokedexSortData *pokedexSortData, int species, int face, int x, int y);
+
+u32 PokedexMain_DisplaySpeciesSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int species, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayUnownSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayShellosSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayGastrodonSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayBurmySprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayWormadamSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayDeoxysSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayShayminSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayGiratinaSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+u32 PokedexMain_DisplayRotomSprite(PokedexGraphicData *pokedexGraphicData, const PokedexSortData *pokedexSortData, int face, int x, int y, int formIndex, int spriteIndex);
+
+String *PokedexMain_GetMessage(int entryID, enum HeapID heapID);
+
+void FreePokedexApp(PokedexApp *pokedexApp)
+{
+    int i;
+
+    ov21_021D4660(&pokedexApp->unk_1A80);
+
+    GF_ASSERT(pokedexApp->unk_1A70);
+    Heap_Free(pokedexApp->unk_1A70);
+
+    GF_ASSERT(pokedexApp->unk_1A74);
+    Heap_Free(pokedexApp->unk_1A74);
+
+    GF_ASSERT(pokedexApp->unk_1A78);
+    Heap_Free(pokedexApp->unk_1A78);
+
+    GF_ASSERT(pokedexApp->unk_1A7C);
+    Heap_Free(pokedexApp->unk_1A7C);
+
+    GF_ASSERT(pokedexApp->unk_1D64);
+    Heap_Free(pokedexApp->unk_1D64);
+
+    GF_ASSERT(pokedexApp->unk_1D68);
+    Heap_Free(pokedexApp->unk_1D68);
+
+    GF_ASSERT(pokedexApp->unk_1D6C);
+    Heap_Free(pokedexApp->unk_1D6C);
+
+    GF_ASSERT(pokedexApp->unk_1D70);
+    Heap_Free(pokedexApp->unk_1D70);
+
+    for (i = 0; i < 10; i++) {
+        if (Unk_ov21_021E9B9C[i]) {
+            Unk_ov21_021E9B9C[i](&pokedexApp->unk_1A94[i]);
+        }
+    }
+
+    for (i = 0; i < 8; i++) {
+        if (Unk_ov21_021E9B54[i]) {
+            Unk_ov21_021E9B54[i](&pokedexApp->unk_1C24[i]);
+        }
+    }
+
+    PokedexMemory_SetCurrentSpecies(pokedexApp->pokedexMemory, PokedexSort_GetCurrentSpecies(&pokedexApp->sortData));
+
+    if (ov21_021D36A4(&pokedexApp->sortData, 1) == 1) {
+        PokedexMemory_SetBootMode(pokedexApp->pokedexMemory, PokedexSort_GetBootMode(&pokedexApp->sortData));
+    } else {
+        PokedexMemory_SetBootMode(pokedexApp->pokedexMemory, POKEDEX_BOOT_DEFAULT);
+    }
+
+    PokedexSort_PokedexStatusFreeHWData(&pokedexApp->sortData);
+    PokedexGraphics_Free(&pokedexApp->graphicData);
+    Heap_Free(pokedexApp);
+}
+
+void SetGXBanks(void);
+
+void InitG2(enum HeapID heapID);
+
+void ov21_021D1EEC(PokedexApp *pokedexApp);
+
+void InitG3(void);
+
+void ResetFrm(void);

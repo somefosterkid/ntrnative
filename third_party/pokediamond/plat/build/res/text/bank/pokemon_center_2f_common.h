@@ -1,0 +1,12 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_POKEMON_CENTER_2F_COMMON_H
+
+#define PokemonCenter2FCommon_Text_WhichSetOfRules 106
+#define PokemonCenter2FCommon_Text_NeedXPokemonForCup 107
+#define PokemonCenter2FCommon_Text_Cup 113
+#define PokemonCenter2FCommon_Text_Cancel 114
+#define PokemonCenter2FCommon_Text_CantFormTeamWithLevelLimit 121
+#define PokemonCenter2FCommon_Text_NoRestrictions 123
+#define PokemonCenter2FCommon_Text_CommsWillBeLaunched 124
+
+#endif // MSGENC_RES_TEXT_BANK_POKEMON_CENTER_2F_COMMON_H

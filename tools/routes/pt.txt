@@ -458,3 +458,9 @@ ver67 | pt-ver66 | To:12000 G:trig:0 Wf:300 G:warp:181 Wf:60 To:40000 G:npc:0 Wf
 ver68 | pt-ver67 | To:12000 G:trig:0 Wf:300 G:warp:183 Wf:60 To:40000 G:npc:0 Wf:30 Pa To:12000 G:warp:184 Wf:60 S | zone 184 4,23 | pt-ver68
 # ver69: the lift to the champion, the door (G:warp:185): the room scene, the battle, the hallway, the Hall of Fame (an auto-save) and the credits are one event; the credits end in the game resetting itself (FieldTask_DoClearGameSequence: OS_ResetSystem, now the port in-process restart on Platinum too, port_plat.h), Wr waits for that reset, Mz:415 passes the title and CONTINUE of the new boot into the room of the house
 ver69 | pt-ver68 | Pa To:12000 G:trig:0 Wf:300 To:60000 G:warp:185 To:100000 Wr To:30000 Mz:415 Wf:30 S | zone 415 4,6 | pt-ver69
+# lmenu: a single-column script menu (Pl:N, pokeplatinum-route6.patch): the Oreburgh Pokecenter 1F psychic (uid 0) asks which kind of trainer; the second entry
+lmenu | pt-oreburgh | G:warp:48 Wf:60 G:npc:0:nota Wf:20 Ka:5 Pl:2 Wf:300 | zone 48 5,10 | -
+# newpk: new-look with Pk on the player's naming screen instead of the timed Start / A presses (Pk types a letter, Start, A)
+newpk | NEWGAME | K0:6300 Ks:6 K0:394 (Ka:6 K0:114)*6 Ka:6 K0:294 Ka:6 K0:694 Ka:6 K0:174 KD:6 K0:34 KD:6 K0:34 Ka:6 K0:214 (Ka:6 K0:200 T:128,100:11 K0:20)*5 (Ks:4 K0:30 Ka:4 K0:120)*18 Pk (Ks:4 K0:30 Ka:4 K0:120)*32 Wf | zone 415 4,6 | - | defaultopts
+# leaving a slot machine (the Game Corner): the message window is cleared before the tilemap buffers go
+slots | pt-poketch | Wf X:money:90000 X:item:444:1 X:warp:136:5:10 Wf:60 G:2,6 KU:4 K0:20 (Ka:4 K0:100)*12 (Kb:4 K0:80)*5 G:11,6 KR:4 K0:20 (Ka:4 K0:100)*3 K0:200 (Kx:4 K0:40 Kx:4 K0:40 Kx:4 K0:40 KD:4 K0:100 Ky:4 K0:60 Kb:4 K0:60 Ka:4 K0:240)*3 Ks:4 K0:300 KL:30 K0:100 Wf:60 S | zone 136 9,6

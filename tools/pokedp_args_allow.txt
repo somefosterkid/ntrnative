@@ -1,0 +1,26 @@
+# tools/pokedp_args.py --allow / --check: rows judged one by one. Harmless ones say why (the function, C that matches the ROM, never
+# reads the missing argument); a new row fails --check. The names are link names.
+ARITY	BattleTower_CheckIfPartyIsEligible	checkItems (3rd parameter) is never read by the definition
+ARITY	IsObjectInView	only its address is passed (a callback the render surface calls with its own arguments); no call here
+ARITY	PrintCurrentFloorInNewWindow	the extra parameter is unused in the definition
+ARITY	TrainerCase_LoadTrainerAppearancePalette	narc (2nd parameter) is never read
+ARITY	WirelessManager_Initialize_DP	isNotListening (2nd parameter) is never read
+ARITY	ov05_021E4C48	the ROM is a thunk: NARC_Delete(manager->unk_20), one argument; the slotID the C passes on is ignored
+ARITY	ov84_021D7BBC	same thunk as ov05_021E4C48 (one argument reaches the callee); slotID is ignored
+ARITY	ov05_021F37DC	empty body: neither parameter is read
+ARITY	ov12_0222E0FC	param1 is never read
+ARITY	ov12_0222F7F4	param1 is never read
+ARITY	ov12_02230880	param1 is never read
+ARITY	ov12_022309D0	param1 is never read
+ARITY	ov16_021D99F4	the wrapper hands formIndex to Pokedex_CountSeenUnown(pokedex), which takes the pokedex only
+ARITY	ov16_021D9A00	species and formIndex go to Pokedex_CountSeenShellos(pokedex), which takes the pokedex only
+ARITY	ov16_021D9A0C	species goes to Pokedex_CountSeenGastrodon(pokedex), which takes the pokedex only
+ARITY	ov16_021D9A18	formIndex goes to Pokedex_CountSeenBurmy(pokedex), which takes the pokedex only
+ARITY	ov16_021D9A24	species and formIndex go to Pokedex_CountSeenWormadam(pokedex), which takes the pokedex only
+RESULT	GfGfx_SetBanks	ov55_021D780C is a thunk (GfGfx_SetBanks on the overlay variable the C calls sCatchingShow); no caller reads a result
+RESULT	PoketchTask_EndTask	the DS returns whatever Heap_Free left in r0; nothing in the Poketch task code reads it as a condition (not proven: look here if a Poketch task ends oddly)
+RESULT	ov06_0223A790	the stale r1 is the 2nd argument of ov06_0223B73C, a thunk to Heap_Free(r0): ignored
+RESULT	ov06_0223AD9C	the stale r1 is the 2nd argument of ov06_0223B93C, which takes one argument: ignored
+TRUNC	GfGfxLoader_LoadCharData	the caller passes a small constant (an archive number) cast to a pointer; it comes back as the same number
+TRUNC	ov06_0223A3AC	the caller passes the archive number 98 where the piece declares a pointer; the number goes on unchanged
+TRUNC	sub_020471C0	the pointer is stored in encounter->unkC (s32) and nothing reads it

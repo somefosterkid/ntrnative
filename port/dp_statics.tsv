@@ -1,0 +1,28 @@
+# tools/pokedp_statics.py: file statics whose D/P label no names header says (its docstring has the columns; offsets are the host's)
+static	plat_underground_traps	sMicSample	ov18_022513A0	0
+static	plat_underground_traps	trapsEnv	ov18_022513A0	8
+static	plat_notwin	sUnionRoomData	UNK_021C5A70	0
+static	plat_union_room	Unk_021C0850	UNK_021C5A70	0
+static	plat_union_room	Unk_021C0854	UNK_021C5A70	8
+static	plat_union_room	Unk_021C0858	UNK_021C5A70	16
+static	plat_notwin__BoxView_ReloadWallpaperTask	tilemapRow	ov14_021E6B90	0
+static	plat_notwin__BoxView_ReloadWallpaperTask	sWallpaperReloadStep	ov14_021E6B90	12
+static	plat_applications_pc_boxes_view	sWallpaperReloadStep	ov14_021E6B90	12
+static	plat_cutscenes_hall_of_fame	Unk_ov86_0223D564	ov69_0222F960	4
+static	plat_http_http	sHttpData	ov79_02216760	0
+static	plat_cutscenes_hall_of_fame	Unk_ov86_0223D540	ov69_0222F940	0
+# the Continue box's labels (the array starts 4 bytes before the label its loop reads) and the two tables of the GBA cartridge check
+static	main_menu_main_menu_continue	sContinueOptionStringsIDs	ov83_0223A784	-4
+static	plat_notwin__VerifyCartridgeAuthenticity	sSignaturePubKey	ov83_0223A6B4	0
+static	plat_notwin__VerifyCartridgeAuthenticity	sDistributionCartridgeGameCodes	ov83_0223B69C	0
+# strings with the same text in the C and at the label
+known	ov79_022167AC
+known	ov79_022167B4
+# (used only by functions these pieces do not keep)
+known	dp_plat_scrcmd_Unk_021C07E0
+# (the piece that has them is empty on the PC: MainMenuUtil_InitSpriteLoader's has its function)
+known	ov83_0223BC64
+known	ov83_0223BE30
+# (statics of one function; the other pieces use what is after them)
+known	ov69_0222F960
+known	ov81_0223D444

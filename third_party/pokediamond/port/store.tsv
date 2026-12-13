@@ -1,0 +1,30 @@
+fn	asm_unit	area	bytes	score	status	cfile
+BeginSleep	arm9/asm/NNS_SND_stream.s	arm9	0		NONE	
+ClearMenuSlotBg	arm9/overlays/11/asm/ov11_0225AB50.s	ov11	188	44.5	PORTOK	export/nonmatching/ClearMenuSlotBg.c
+FieldSystem_LoadCanalaveBridgeAnimation	arm9/asm/sub_02060BDC_s.s	arm9	164	3.5	CLOSE	export/nonmatching/FieldSystem_LoadCanalaveBridgeAnimation.c
+GenericEmitterCallback_ApplyFixedAngle4	arm9/overlays/08/asm/GenericEmitterCallback_ApplyFixedAngle4.s	ov08	96	7.5	NEAR	export/nonmatching/GenericEmitterCallback_ApplyFixedAngle4.c
+InitFrontierPokemon	arm9/overlays/06/asm/ov06_02244878.s	ov06	444	32.5	PORTOK	export/nonmatching/InitFrontierPokemon.c
+PartyGaugeData_New	arm9/overlays/11/asm/ov11_022569DC.s	ov11	556	6.5	PORTOK	export/nonmatching/PartyGaugeData_New.c
+RadarSpawnPatches	arm9/asm/sub_0205DD80.s	arm9	340	4.5	CLOSE	export/nonmatching/RadarSpawnPatches.c
+SaveInfoWindow_PrintText	arm9/overlays/05/asm/ov05_021E8410.s	ov05	228	24.5	PORTOK	export/nonmatching/SaveInfoWindow_PrintText.c
+SaveTargetSelectMenuCursorPos	arm9/overlays/11/asm/SaveTargetSelectMenuCursorPos.s	ov11	92	21.5	PORTOK	export/nonmatching/SaveTargetSelectMenuCursorPos.c
+TownMapContext_Init	arm9/asm/unk_0205F7A0.s	arm9	300		NONE	
+TradeReceivePhase_InitGraphics	arm9/overlays/81/asm/TradeReceivePhase_InitGraphics.s	ov81	464	9.5	PORTOK	export/nonmatching/TradeReceivePhase_InitGraphics.c
+WiFiEarth_LoadGraphics	arm9/overlays/77/asm/ov77_021D7FAC.s	ov77	668	6.5	PORTOK	export/nonmatching/WiFiEarth_LoadGraphics.c
+ov05_021E4080	arm9/overlays/05/asm/ov05_021E4014.s	ov05	110	55.5	PORTOK	export/nonmatching/ov05_021E4080.c
+ov05_021E67C0	arm9/overlays/05/asm/ov05_021E67A0.s	ov05	280	16.5	PORTOK	export/nonmatching/ov05_021E67C0.c
+ov05_021EB764	arm9/overlays/05/asm/ov05_021EB448.s	ov05	1124	59.5	PORTOK	export/nonmatching/ov05_021EB764.c
+ov06_0224249C	arm9/overlays/06/asm/ov06_0224249C.s	ov06	144	33.5	PORTOK	export/nonmatching/ov06_0224249C.c
+ov06_02249CC8	arm9/overlays/06/asm/ov06_02249CC8.s	ov06	152	17.5	PORTOK	export/nonmatching/ov06_02249CC8.c
+ov06_0224EC5C	arm9/overlays/06/asm/ov06_0224EC5C.s	ov06	152	34.5	PORTOK	export/nonmatching/ov06_0224EC5C.c
+ov12_0223D0E8	arm9/overlays/12/asm/ov12_0223D0E8.s	ov12	228	70.5	PORTOK	export/nonmatching/ov12_0223D0E8.c
+ov12_0223DF18	arm9/overlays/12/asm/ov12_0223DF18.s	ov12	336	67.5	PORTOK	export/nonmatching/ov12_0223DF18.c
+ov16_021ED548	arm9/overlays/16/asm/ov16_021ED548.s	ov16	4	2.5	PORTOK	export/nonmatching/ov16_021ED548.c
+ov16_021ED54C	arm9/overlays/16/asm/ov16_021ED548.s	ov16	14		NONE	
+ov55_021D86D4	arm9/overlays/55/asm/ov55_021D868C.s	ov55	508	109.5	PORTOK	export/nonmatching/ov55_021D86D4.c
+ov56_0221375C	arm9/overlays/56/asm/ov56_0221375C.s	ov56	328	38.5	PORTOK	export/nonmatching/ov56_0221375C.c
+ov56_022149D8	arm9/overlays/56/asm/ov56_022149D8.s	ov56	484	4.5	PORTOK	export/nonmatching/ov56_022149D8.c
+ov70_021D7FF8	arm9/overlays/70/asm/ov70_021D7FF8.s	ov70	208	21.5	FAR	export/nonmatching/ov70_021D7FF8.c
+ov84_021D82B8	arm9/overlays/84/asm/ov84_021D82B8.s	ov84	396	42.5	PORTOK	export/nonmatching/ov84_021D82B8.c
+sub_0201C878	arm9/asm/sub_0201C878.s	arm9	560	192.5	PORTOK	export/nonmatching/sub_0201C878.c
+sub_0206F1F0	arm9/asm/unk_0206F1F0.s	arm9	412	9000	FAR	export/nonmatching/sub_0206F1F0.c

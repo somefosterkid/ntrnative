@@ -14,6 +14,7 @@ const volatile u32 *const bwport_vblank_count = (const volatile u32 *)HW_VBLANK_
 // BWPORT_HGTRACE: flushed per line) end the same on every run. _exit, as a route leg's (route_test.c) and the lockstep
 // dump's (lstep_dump.c Finish): the sound captures are closed by hand, stdio flushed.
 extern void acapture_close(void);   // acapture.c
+extern void PORT_AssetsVerify(void);   // asset_load.c (BWPORT_ASSET_VERIFY)
 extern void PORT_HeapCheckFrame(void);   // nnsys_heapcheck.c (BWPORT_HEAPCHECK): every heap checked once per V-blank wait
 extern int FS_PortOpenFiles(int *peak);  // libntr fs_file.c (libntr-openfiles.patch): host files open now, the most at once
 extern void ab_wav_close(void);     // port/bridge/acore_bridge.c
@@ -144,6 +145,7 @@ void PORT_ExitFrame(void) {
     if (sState > 0 && OS_GetVBlankCount() >= sFrame) {
         PORT_StateLine();
         PORT_OpenFilesLine();
+        PORT_AssetsVerify();
         fprintf(stderr, "bwport: exit-frame %u\n", (unsigned)OS_GetVBlankCount());
         acapture_close();
         ab_wav_close();

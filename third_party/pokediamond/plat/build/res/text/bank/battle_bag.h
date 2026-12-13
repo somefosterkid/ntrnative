@@ -1,0 +1,40 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_BATTLE_BAG_H
+
+#define BattleBag_Text_MenuTitleHPPP 0
+#define BattleBag_Text_MenuTitleRestore 1
+#define BattleBag_Text_MenuTitleStatus 2
+#define BattleBag_Text_MenuTitleHealers 3
+#define BattleBag_Text_MenuTitleBattleItems 6
+#define BattleBag_Text_MenuTitlePokeBalls 7
+#define BattleBag_Text_ItemUsedLast 8
+#define BattleBag_Text_PocketSlot1ItemName 9
+#define BattleBag_Text_PocketSlot1ItemAmount 10
+#define BattleBag_Text_PocketSlot2ItemName 11
+#define BattleBag_Text_PocketSlot2ItemAmount 12
+#define BattleBag_Text_PocketSlot3ItemName 13
+#define BattleBag_Text_PocketSlot3ItemAmount 14
+#define BattleBag_Text_PocketSlot4ItemName 15
+#define BattleBag_Text_PocketSlot4ItemAmount 16
+#define BattleBag_Text_PocketSlot5ItemName 17
+#define BattleBag_Text_PocketSlot5ItemAmount 18
+#define BattleBag_Text_PocketSlot6ItemName 19
+#define BattleBag_Text_PocketSlot6ItemAmount 20
+#define BattleBag_Text_PocketNameHPPP 22
+#define BattleBag_Text_PocketNameRestore 23
+#define BattleBag_Text_PocketNameStatus 24
+#define BattleBag_Text_PocketNameHealers 25
+#define BattleBag_Text_PocketNamePokeBalls 26
+#define BattleBag_Text_PocketNameBattleItems 27
+#define BattleBag_Text_PocketPageDivider 28
+#define BattleBag_Text_PocketCurrentPage 29
+#define BattleBag_Text_PocketPageNum 30
+#define BattleBag_Text_Use 31
+#define BattleBag_Text_ItemHasNoUse 34
+#define BattleBag_Text_CantUseBallTwoPokemon 44
+#define BattleBag_Text_CantUseBallNoRoomLeft 45
+#define BattleBag_Text_EmbargoBlockingItemUse 46
+#define BattleBag_Text_CantUseBallPokemonHidden 47
+#define BattleBag_Text_CantUseBallPokemonSubstituted 48
+
+#endif // MSGENC_RES_TEXT_BANK_BATTLE_BAG_H

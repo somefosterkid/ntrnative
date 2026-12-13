@@ -76,6 +76,17 @@ static void Plat(unsigned copy, unsigned end, unsigned size, unsigned id) {
     Put32(f + 8, size);
     Put32(f + 12, 0x20060623);
     f[16] = id;
+    {   // the CRC-16 (CCITT, start 0xffff) of the block before the footer, at +18 (Diamond's and Pearl's are checked by it)
+        unsigned c = 0xffff, i, k;
+        for (i = 0; i < size - 20; i++) {
+            c ^= (unsigned)(f - (size - 20))[i] << 8;
+            for (k = 0; k < 8; k++) {
+                c = (c & 0x8000 ? c << 1 ^ 0x1021 : c << 1) & 0xffff;
+            }
+        }
+        f[18] = c;
+        f[19] = c >> 8;
+    }
 }
 
 // HeartGold, SoulSilver: a chunk's 16-byte footer, the chunk at `start` of `size` bytes in the copy
@@ -92,6 +103,13 @@ static void HgssSave(unsigned generalCopy, unsigned boxesCopy) {
     memset(sSave, 0, sizeof(sSave));
     Hgss(generalCopy, 0, 0xf628, 0);
     Hgss(boxesCopy, 0xf700, 0x12310, 1);
+}
+
+// Diamond, Pearl: the same 20-byte footer as Platinum's; the general block ends at 0xc100, the boxes' at 0x1e2e0
+static void DpSave(unsigned generalCopy, unsigned boxesCopy) {
+    memset(sSave, 0, sizeof(sSave));
+    Plat(generalCopy, 0xc100, 0xc100, 0);
+    Plat(boxesCopy, 0x1e2e0, 0x121e0, 1);
 }
 
 static void Check(const char *what, const char *code, int want, const char *wantMsg, int item) {
@@ -120,11 +138,11 @@ static void Cross(const char *from, const char *code, int item) {
 }
 
 static void Saves(void) {
-    static const char *const codes[] = {"IRBO", "IRAO", "IREO", "IRDO", "CPUE", "IPKE", "IPGE"};
+    static const char *const codes[] = {"IRBO", "IRAO", "IREO", "IRDO", "CPUE", "IPKE", "IPGE", "ADAE", "APAE"};
     int i;
     char err[200];
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < 9; i++) {
         memset(sSave, 0xff, sizeof(sSave));
         Check("all 0xff (a new game)", codes[i], LC_SAVE_NEW, NULL, 0);
         memset(sSave, 0, sizeof(sSave));
@@ -193,6 +211,31 @@ static void Saves(void) {
     HgssSave(0, 0);
     sSave[0xf700 + 0x12310 - 16 + 12] = 0;
     Check("a HeartGold save, the boxes' chunk in slot 0", "IPKE", -2, NULL, 0);
+
+    // Diamond and Pearl (the decomp's save.c: 20-byte footers as Platinum's, the blocks 0xc100 and 0x121e0 bytes): one layout, each
+    // block in either copy, refused by name as other games' saves and the others' as theirs
+    DpSave(0, 0);
+    Check("a Diamond save (main copy)", "ADAE", LC_SAVE_GOOD, NULL, 1);
+    Check("a Diamond save (main copy)", "APAE", LC_SAVE_GOOD, NULL, 1);
+    Cross("ADAE", "CPUE", 1);
+    Cross("ADAE", "IPKE", 1);
+    Cross("ADAE", "IRBO", 1);
+    DpSave(0x40000, 0x40000);
+    Check("a Diamond save (backup copy)", "ADAE", LC_SAVE_GOOD, NULL, 1);
+    DpSave(0x40000, 0);
+    Check("a Pearl save (blocks in different copies)", "APAE", LC_SAVE_GOOD, NULL, 1);
+    memset(sSave, 0, sizeof(sSave));
+    Plat(0, 0xc100, 0xc100, 0);
+    Check("a Diamond save without the boxes' footer", "ADAE", -2, NULL, 0);
+    DpSave(0, 0);
+    sSave[0x1e2e0 - 20 + 16] = 0;
+    Check("a Diamond save, the boxes' block numbered 0", "ADAE", -2, NULL, 0);
+    HgssSave(0, 0);
+    Cross("IPKE", "ADAE", 1);
+    memset(sSave, 0, sizeof(sSave));
+    Plat(0, 0xcf2c, 0xcf2c, 0);
+    Plat(0, 0x1f110, 0x121e4, 1);
+    Cross("CPUE", "ADAE", 1);
     HgssSave(0, 0);
     Put32(sSave + 0xf700 + 0x12310 - 16 + 4, 0x12300);
     Check("a HeartGold save, the boxes' size wrong", "IPKE", -2, NULL, 0);
@@ -318,8 +361,11 @@ static void Names(void) {
         {"IRBO", "USA / Europe  \xc2\xb7  NDSi Enhanced"}, {"IRAO", "USA / Europe  \xc2\xb7  NDSi Enhanced"},
         {"IREO", "USA / Europe  \xc2\xb7  NDSi Enhanced"}, {"IRDO", "USA / Europe  \xc2\xb7  NDSi Enhanced"},
         {"CPUE", "USA  \xc2\xb7  Rev 1"}, {"IPKE", "USA"}, {"IPGE", "USA"},
+        {"ADAE", "USA  \xc2\xb7  Rev 5"}, {"APAE", "USA  \xc2\xb7  Rev 5"},
     };
-#if defined(BWPORT_WHITE) && defined(BWPORT_B2) && defined(BWPORT_W2) && defined(BWPORT_PLAT) && defined(BWPORT_HG)
+#if defined(BWPORT_WHITE) && defined(BWPORT_B2) && defined(BWPORT_W2) && defined(BWPORT_PLAT) && defined(BWPORT_HG) && defined(BWPORT_DP)
+    const char *names = "Black, White, Black 2, White 2, Platinum, HeartGold, SoulSilver, Diamond and Pearl";
+#elif defined(BWPORT_WHITE) && defined(BWPORT_B2) && defined(BWPORT_W2) && defined(BWPORT_PLAT) && defined(BWPORT_HG)
     const char *names = "Black, White, Black 2, White 2, Platinum, HeartGold and SoulSilver";
 #elif defined(BWPORT_WHITE)
     const char *names = "Black and White";

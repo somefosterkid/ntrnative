@@ -182,7 +182,7 @@ frames walk the game's frames by it. GNU ld sorts a `.pdata` output section by i
 the relinked modules (pl.o, b2.o, w2.o: tools/port_relink.py works around it, docs/launcher.md "Platinum, HeartGold and
 SoulSilver in the launcher"). Check a new exe with `x86_64-w64-mingw32-objdump -p bwport.exe | grep -c "same begin"` (0).
 
-The exe holds all seven games (Black, White, Black 2, White 2, Platinum, HeartGold, SoulSilver), as Linux's does, whatever
+The exe holds all nine games (Black, White, Black 2, White 2, Platinum, HeartGold, SoulSilver, Diamond, Pearl: `dp` is on by default, docs/dp.md), as Linux's does, whatever
 is in orig/ at build time: port/meson.build's `white`, `b2w2`, `platinum` and `hgss` default to on, and a missing ROM only
 means no whole-image fill (11-18, w64g: a default build and one with `-Drom_dir=` an empty folder both accept all seven ROMs).
 The launcher's library lists a game only when its ROM or files are in the library (launcher_gui.cpp), so a run that imported
@@ -196,7 +196,7 @@ four ROMs shows four tabs. The table itself: `BWPORT_LCTEST="importrom=B.nds;imp
     tools/win_smoke.sh --save room 30   # the exe HIDDEN from a save for 30 s in C:\bwsmoke: window check, shots, killed (below)
     tools/port_win64.sh run 200 --shots 10    # run it from WSL for 200 s, a screenshot every 10 s
     SDL_AUDIODRIVER=dummy BWPORT_KEYS="start@112 a@124" tools/port_win64.sh run 200 --shots 10
-    tools/port_win64.sh gdb -batch -ex c -ex bt   # under gdb (Windows' gdbserver, gdb in WSL)
+    # (no gdb on Windows: gdbserver.exe listens on every network address; `port_win64.sh gdb` refuses)
     tools/port_win64.sh symbolize LOG   # a crash report's bwport.exe+0x... frames as function and line
     tools/port_win64.sh layout          # the linux and win64 builds' struct layouts compared (tools/port_layout.py)
 
@@ -317,10 +317,9 @@ What is win64's own (the rest is the same C and libntr as Linux):
   gdb (the exception, the address read or written, the stack walked with x64's unwind tables as module+offset;
   `symbolize`, which `run` applies, adds function and line); an undefined function's stub prints its caller the same
   way; BWPORT_TRACE_EXIT=1 prints the stack of whoever calls exit() (GFL_HeapDumpOnFailure's exit(1) printed nothing).
-- **gdb**: `apt install gdb-mingw-w64 gdb-mingw-w64-target` (x86_64-w64-mingw32-gdb, /usr/share/win64/gdbserver.exe).
-  Windows' gdbserver serves on a TCP port only, and WSL's NAT network reaches neither the host's 127.0.0.1 nor its
-  other addresses through the firewall, so gdb talks to it through tools/port_win64_relay.c (a stdio-to-TCP relay
-  that runs on Windows: `target remote | port_win64_relay.exe 2345`). The game's output goes to run\gdbserver.log.
+- **No gdb on Windows**: gdbserver.exe serves on a TCP port only, listens on every address whatever host it is given (the
+  firewall asks on the desktop) and outlives the script's timeout, with the game. `port_win64.sh gdb` refuses. The crash
+  report, symbolized, names function and line; a log line flushed before the suspect call gives the rest.
 - **Interop details** (WSL starting Windows programs): a Windows program started from a Linux working directory fails
   with "Invalid argument" (the script runs them from the folder); not inside `systemd-run` either (build there, run
   outside); environment only through WSLENV (`run` passes SDL_AUDIODRIVER, GALLIUM_DRIVER, BWPORT_* with paths

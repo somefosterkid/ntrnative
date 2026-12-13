@@ -62,6 +62,11 @@ def test_strip_remote():
         pass
 
 
+def test_slot_args_dp():
+    a = R.slot_args("dp", "auto", "abc", 9)
+    assert a == R.slot_args("pe", "auto", "abc", 9) and "--hg" not in a and a[-3:] == ["--family", "dp", "--no-port"]
+
+
 def test_slot_args():
     assert R.slot_args("hg", "auto", "abc", 900) == ["--wait", "900", "--commit", "abc", "--hg", "--family", "hgss", "--no-port"]
     assert R.slot_args("pt", "bd", "abc", 0)[:2] == ["--on", "bd"] and "plat" in R.slot_args("pt", "bd", "abc", 0)

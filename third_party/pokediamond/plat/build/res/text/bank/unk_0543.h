@@ -1,0 +1,7 @@
+
+#ifndef MSGENC_RES_TEXT_BANK_UNK_0543_H
+
+#define pl_msg_00000543_00018 18
+#define pl_msg_00000543_00019 19
+
+#endif // MSGENC_RES_TEXT_BANK_UNK_0543_H
